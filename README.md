@@ -5,6 +5,9 @@
 **SD Gundam G Generation DS**（任天堂 DS，日版）完整独立汉化构建系统<br>
 一条命令，把日版卡带镜像转换为完整汉化 ROM。
 
+**最新版本 · v1.6** — 界面汉化收尾（标题页 / BackStage / 设置 / 章节标题 / 图鉴）<br>
+<sub>汉化 ROM sha1 <code>d5f8f7544241769b192abed7cca3d503515cb740</code>（30,364,008 字节）</sub>
+
 </div>
 
 <table>
@@ -25,6 +28,101 @@
 </table>
 
 > 机体、武器、驾驶员、战斗、剧情、图鉴与界面——**全流程汉化**，构建结果按哈希逐项校验、可复现。
+
+## v1.6 更新（最新）
+
+v1.6 把**界面汉化收了尾**：此前只在文本层汉化的部分，这一版连**图块画面**一起补齐——
+标题页、附加菜单、BackStage 全层级、系统设置、战斗中的 START 菜单、章节标题、存读档
+界面、战场上的势力与地形标记，以及图鉴标题与 EV 回顾。这些不是字符串而是**图形**，
+因此全部在原版 NitroFS 文件与 ARM9 既有压缩块里就地重绘重排：**不新增 ROM 资源、不扩大
+原文件**，共享图块按原容量做写时复制与去重。另修掉四处显示问题，其中一处会把战斗直接
+打卡死（详见 [v1.6 发布说明](https://github.com/cnut1648/sd-gundam-g-generation-ds/releases/tag/v1.6)）。
+
+### 标题页 · 附加菜单 · BackStage 全层级
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="figs/v1.6-title-menu.png" alt="标题页与附加菜单汉化对比"><br>
+      <sub><b>标题 / New Game+ / 附加菜单</b> · <code>按START键！</code>、<code>开始</code>/<code>继续</code>、<code>普通模式</code>/<code>特殊模式</code>、<code>资料</code>/<code>角色</code>/<code>机体</code>/<code>EV回顾</code>/<code>声音</code>（左为 v1.5，右为 v1.6）</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="figs/v1.6-backstage.png" alt="BackStage 场景菜单汉化对比"><br>
+      <sub><b>BackStage 四个根标签及全部子菜单</b> · <code>作战</code>/<code>编成</code>/<code>MS开发</code>/<code>系统</code>，连同各级说明文字（左为 v1.5，右为 v1.6）</sub>
+    </td>
+  </tr>
+</table>
+
+### 系统设置 · 战斗中 START 菜单
+
+<table>
+  <tr>
+    <td align="center" width="60%">
+      <img src="figs/v1.6-settings.png" alt="系统设置页日版与汉化对比"><br>
+      <sub><b>系统 · 设置</b> · 七个设置项与全部取值（<code>快</code>/<code>慢</code>、<code>开</code>/<code>关</code>、<code>个别</code>/<code>近战</code>/<code>射击</code>、<code>确定</code>）；首周目/二周目的显示条件保持原版判定</sub>
+    </td>
+    <td align="center" width="40%">
+      <img src="figs/v1.6-turn-end.png" alt="战斗中 START 菜单回合确认"><br>
+      <sub><b>战斗 START 菜单</b> · <code>回合结束</code>/<code>保存</code>/<code>读取</code>/<code>设置</code>，以及 <code>结束回合？</code> 与 <code>是</code>/<code>否</code> 的焦点态</sub>
+    </td>
+  </tr>
+</table>
+
+### 章节标题 · 战场 HUD
+
+101 条关卡记录的**两条**标题路径全部汉化（章节卡片、存档列表 / 战斗下屏，共 356 条、
+404 个指针位）。标题用到的新字形没有扩容字库：9 个只在图鉴传记里出现的字先挪进日文区
+空格，腾出来的中文格才安置下全部标题字形。
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="figs/v1.6-chapter-card.png" width="250" alt="章节卡片"><br>
+      <sub><b>章节卡片</b><br><code>章节 00 桑吉巴尔级追击</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="figs/v1.6-chapter-advance.png" width="250" alt="作战 · 进击"><br>
+      <sub><b>作战 · 进击</b><br><code>进入下一章节</code> · 特殊编号（21A/SP/X…）沿用原版紧凑字形</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="figs/v1.6-battle-hud.png" width="250" alt="战斗下屏标题栏与地形栏"><br>
+      <sub><b>战斗下屏</b><br>章节标题栏 · 势力表 <code>战舰/自军/友军/敌军</code> · 地形栏 <code>回避/万/泛/宇/空/地/水</code></sub>
+    </td>
+  </tr>
+</table>
+
+### 图鉴标题与 EV 回顾
+
+<div align="center">
+  <img src="figs/v1.6-gallery.png" width="620" alt="图鉴：EV 回顾列表、人物与机体图鉴"><br>
+  <sub><b>EV 回顾 54 条 · 人物图鉴 274 条 · 机体图鉴 239 条</b>（名称与登场作品名）——
+  这六个资源的元数据存的是相对偏移，字符串不能单独替换，故成对确定性重建并逐条回读校验；
+  EV 回放脚本尾部文本一并补齐，事件文本 1,267 → <b>1,297</b> 条</sub>
+</div>
+
+### 修复
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="figs/v1.6-id-detail.png" width="250" alt="战斗内 ID 指令详情不再被裁切"><br>
+      <sub><b>战斗内 ID 指令详情不再裁切</b>（#27）<br>面板一行只画得下 20 格，22 个超宽模板（44 条记录）重新断行，<code>反应+40、装甲+4</code> 完整可见</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="figs/v1.6-carrier-frames.png" width="250" alt="永恒号六格配属栏边框"><br>
+      <sub><b>永恒号六格配属栏边框</b>（PR #32）<br>搭载数提到 6 后，第四母舰栏仍按原版两格布局画，第 3～6 格缺背景与边框，现补齐</sub>
+    </td>
+  </tr>
+</table>
+
+此外：修复**强夺高达交战卡死**（#29、#31）——第一武器名 108px 超出交战确认画面 96px 的
+行宽，越界写进隔壁战斗图形显存打坏后续战斗数据；现改名并给该绘制区加运行时行宽裁剪
+（当前武器 96px、当前 ID 64px）。以及 **EV 鉴赏列表首字缺笔**、**章节标题字形槽位冲突**
+（本轮自引回归，「逅」曾占用「目」的槽位）。静态门禁由 48 项增至 **57 项**。
+
+> ⚠️ **已知问题**：在 nds-bootstrap ≥ v2.3.0（TWiLight Menu++ ≥ v27.12.3）上，简报文本库与
+> loader 的 NitroFS FNT/FAT 缓存重叠，可能 Data Abort（[#26](https://github.com/cnut1648/sd-gundam-g-generation-ds/issues/26)，尚未修复）。
+> 受影响的玩家可暂用 TWiLight Menu++ v27.12.2 或模拟器。
 
 ## v1.2 更新
 
