@@ -384,11 +384,13 @@ def _read_span(rom: GameROM, off: int, ln: int) -> bytes:
 
 
 def _pool_b_bounds(zh: GameROM) -> tuple[int, int]:
-    """Briefing pool B bounds straight from the ZH build's autoload list."""
-    for lo, hi, _delta in zh._segs:
-        if lo == 0x023E7000:
-            return lo, hi
-    return 0x023E7000, 0x023E7000
+    """Resident briefing allocation declared by the canonical placement data."""
+    pool = json.loads((REPO / "data/zh/placements/briefing_blobs.json").read_text())
+    lo = int(pool["ram_base"], 16)
+    hi = lo + int(pool["size"], 16)
+    if zh.file_off(lo) is None or zh.file_off(hi - 1) is None:
+        raise ValueError("briefing allocation is not mapped by the built ROM")
+    return lo, hi
 
 
 def _brief_zh_blobs(zh: GameROM, zblk: bytes, lo: int, hi: int) -> list[bytes]:

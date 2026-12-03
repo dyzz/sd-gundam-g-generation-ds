@@ -4,7 +4,7 @@
 This is a canonical data importer, not a post-build ROM fixer. It verifies all
 101 descriptor records against the Japanese ROM, encodes the stage-opening
 renderA strings and the shared save-list/battle-header trampoline strings, then
-emits one deduplicated high-bank fragment consumed by ``utils.arm9_layout``.
+emits one deduplicated resident-bank fragment consumed by ``utils.arm9_layout``.
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ from utils.extract import layout as L  # noqa: E402
 RECORD_COUNT = L.STAGE_DESC_N
 RECORD_STRIDE = L.STAGE_DESC_STRIDE
 TABLE_FILE_OFFSET = L.STAGE_DESC
-BANK_RAM = 0x023E7000
+BANK_RAM = L.ZH_BRIEF_RAM
 DEFAULT_FRAGMENT_OFFSET = 0x9AA0
 MIN_PARENT_SIZE = 0xA3B4
 

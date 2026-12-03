@@ -1,0 +1,2087 @@
+{
+ "_generated": {
+  "tool": "build/extract_data_from_game.py",
+  "schema": 1,
+  "rom_sha1": "12443b91297a57bcd2ace8da989c26ae635a79fd",
+  "note": "machine-generated JP ground truth; regenerate, never edit"
+ },
+ "table": {
+  "offset": "0x16AC64",
+  "stride": 28,
+  "count": 15,
+  "sentinel_offset": "0x16AE08"
+ },
+ "condition_semantics": "each predicate matches a battle member; zero is wildcard; first complete table match wins",
+ "combinations": [
+  {
+   "index": 0,
+   "table_offset": "0x16AC64",
+   "text_pointer": "0x216A5E0",
+   "conditions": [
+    {
+     "slot": 0,
+     "offset": "0x16AC68",
+     "member_profile_id": 18,
+     "cid": 55,
+     "unit_family": 132,
+     "unit_flag": 8,
+     "unused": 0
+    },
+    {
+     "slot": 1,
+     "offset": "0x16AC70",
+     "member_profile_id": 3,
+     "cid": 10,
+     "unit_family": 90,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 2,
+     "offset": "0x16AC78",
+     "member_profile_id": 15,
+     "cid": 40,
+     "unit_family": 148,
+     "unit_flag": 0,
+     "unused": 0
+    }
+   ],
+   "record_offsets": [
+    "0x16A5E0",
+    "0x16A5FF",
+    "0x16A61F"
+   ]
+  },
+  {
+   "index": 1,
+   "table_offset": "0x16AC80",
+   "text_pointer": "0x216A64C",
+   "conditions": [
+    {
+     "slot": 0,
+     "offset": "0x16AC84",
+     "member_profile_id": 18,
+     "cid": 56,
+     "unit_family": 132,
+     "unit_flag": 8,
+     "unused": 0
+    },
+    {
+     "slot": 1,
+     "offset": "0x16AC8C",
+     "member_profile_id": 3,
+     "cid": 10,
+     "unit_family": 90,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 2,
+     "offset": "0x16AC94",
+     "member_profile_id": 15,
+     "cid": 40,
+     "unit_family": 148,
+     "unit_flag": 0,
+     "unused": 0
+    }
+   ],
+   "record_offsets": [
+    "0x16A64C",
+    "0x16A66B",
+    "0x16A68B"
+   ]
+  },
+  {
+   "index": 2,
+   "table_offset": "0x16AC9C",
+   "text_pointer": "0x216A724",
+   "conditions": [
+    {
+     "slot": 0,
+     "offset": "0x16ACA0",
+     "member_profile_id": 4,
+     "cid": 0,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 1,
+     "offset": "0x16ACA8",
+     "member_profile_id": 24,
+     "cid": 0,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 2,
+     "offset": "0x16ACB0",
+     "member_profile_id": 27,
+     "cid": 0,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    }
+   ],
+   "record_offsets": [
+    "0x16A724",
+    "0x16A74B",
+    "0x16A76E"
+   ]
+  },
+  {
+   "index": 3,
+   "table_offset": "0x16ACB8",
+   "text_pointer": "0x216A79C",
+   "conditions": [
+    {
+     "slot": 0,
+     "offset": "0x16ACBC",
+     "member_profile_id": 6,
+     "cid": 19,
+     "unit_family": 15,
+     "unit_flag": 8,
+     "unused": 11
+    },
+    {
+     "slot": 1,
+     "offset": "0x16ACC4",
+     "member_profile_id": 16,
+     "cid": 0,
+     "unit_family": 13,
+     "unit_flag": 8,
+     "unused": 11
+    },
+    {
+     "slot": 2,
+     "offset": "0x16ACCC",
+     "member_profile_id": 33,
+     "cid": 106,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 11
+    }
+   ],
+   "record_offsets": [
+    "0x16A79C",
+    "0x16A7C5",
+    "0x16A7ED",
+    "0x16A80B"
+   ]
+  },
+  {
+   "index": 4,
+   "table_offset": "0x16ACD4",
+   "text_pointer": "0x216A838",
+   "conditions": [
+    {
+     "slot": 0,
+     "offset": "0x16ACD8",
+     "member_profile_id": 30,
+     "cid": 0,
+     "unit_family": 75,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 1,
+     "offset": "0x16ACE0",
+     "member_profile_id": 6,
+     "cid": 0,
+     "unit_family": 15,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 2,
+     "offset": "0x16ACE8",
+     "member_profile_id": 37,
+     "cid": 0,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    }
+   ],
+   "record_offsets": [
+    "0x16A838",
+    "0x16A85A",
+    "0x16A875",
+    "0x16A89D"
+   ]
+  },
+  {
+   "index": 5,
+   "table_offset": "0x16ACF0",
+   "text_pointer": "0x216A8BC",
+   "conditions": [
+    {
+     "slot": 0,
+     "offset": "0x16ACF4",
+     "member_profile_id": 19,
+     "cid": 0,
+     "unit_family": 52,
+     "unit_flag": 0,
+     "unused": 43
+    },
+    {
+     "slot": 1,
+     "offset": "0x16ACFC",
+     "member_profile_id": 26,
+     "cid": 0,
+     "unit_family": 54,
+     "unit_flag": 0,
+     "unused": 43
+    },
+    {
+     "slot": 2,
+     "offset": "0x16AD04",
+     "member_profile_id": 50,
+     "cid": 0,
+     "unit_family": 55,
+     "unit_flag": 0,
+     "unused": 43
+    }
+   ],
+   "record_offsets": [
+    "0x16A8BC",
+    "0x16A8DD",
+    "0x16A8F4"
+   ]
+  },
+  {
+   "index": 6,
+   "table_offset": "0x16AD0C",
+   "text_pointer": "0x216A904",
+   "conditions": [
+    {
+     "slot": 0,
+     "offset": "0x16AD10",
+     "member_profile_id": 19,
+     "cid": 0,
+     "unit_family": 53,
+     "unit_flag": 0,
+     "unused": 43
+    },
+    {
+     "slot": 1,
+     "offset": "0x16AD18",
+     "member_profile_id": 26,
+     "cid": 0,
+     "unit_family": 170,
+     "unit_flag": 0,
+     "unused": 43
+    },
+    {
+     "slot": 2,
+     "offset": "0x16AD20",
+     "member_profile_id": 50,
+     "cid": 0,
+     "unit_family": 55,
+     "unit_flag": 0,
+     "unused": 43
+    }
+   ],
+   "record_offsets": [
+    "0x16A904",
+    "0x16A925",
+    "0x16A93C"
+   ]
+  },
+  {
+   "index": 7,
+   "table_offset": "0x16AD28",
+   "text_pointer": "0x216A94C",
+   "conditions": [
+    {
+     "slot": 0,
+     "offset": "0x16AD2C",
+     "member_profile_id": 34,
+     "cid": 0,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 2
+    },
+    {
+     "slot": 1,
+     "offset": "0x16AD34",
+     "member_profile_id": 36,
+     "cid": 0,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 2
+    },
+    {
+     "slot": 2,
+     "offset": "0x16AD3C",
+     "member_profile_id": 4,
+     "cid": 14,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 2
+    }
+   ],
+   "record_offsets": [
+    "0x16A94C",
+    "0x16A96C",
+    "0x16A98E"
+   ]
+  },
+  {
+   "index": 8,
+   "table_offset": "0x16AD44",
+   "text_pointer": "0x216A9B8",
+   "conditions": [
+    {
+     "slot": 0,
+     "offset": "0x16AD48",
+     "member_profile_id": 51,
+     "cid": 0,
+     "unit_family": 66,
+     "unit_flag": 9,
+     "unused": 15
+    },
+    {
+     "slot": 1,
+     "offset": "0x16AD50",
+     "member_profile_id": 59,
+     "cid": 0,
+     "unit_family": 21,
+     "unit_flag": 8,
+     "unused": 15
+    },
+    {
+     "slot": 2,
+     "offset": "0x16AD58",
+     "member_profile_id": 17,
+     "cid": 0,
+     "unit_family": 43,
+     "unit_flag": 8,
+     "unused": 15
+    }
+   ],
+   "record_offsets": [
+    "0x16A9B8",
+    "0x16A9DC",
+    "0x16A9F9",
+    "0x16AA08"
+   ]
+  },
+  {
+   "index": 9,
+   "table_offset": "0x16AD60",
+   "text_pointer": "0x216AA28",
+   "conditions": [
+    {
+     "slot": 0,
+     "offset": "0x16AD64",
+     "member_profile_id": 7,
+     "cid": 0,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 1,
+     "offset": "0x16AD6C",
+     "member_profile_id": 68,
+     "cid": 0,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 2,
+     "offset": "0x16AD74",
+     "member_profile_id": 42,
+     "cid": 0,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    }
+   ],
+   "record_offsets": [
+    "0x16AA28",
+    "0x16AA45",
+    "0x16AA5A"
+   ]
+  },
+  {
+   "index": 10,
+   "table_offset": "0x16AD7C",
+   "text_pointer": "0x216AA84",
+   "conditions": [
+    {
+     "slot": 0,
+     "offset": "0x16AD80",
+     "member_profile_id": 59,
+     "cid": 0,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 1,
+     "offset": "0x16AD88",
+     "member_profile_id": 38,
+     "cid": 119,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 2,
+     "offset": "0x16AD90",
+     "member_profile_id": 81,
+     "cid": 0,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    }
+   ],
+   "record_offsets": [
+    "0x16AA84",
+    "0x16AAA4",
+    "0x16AACB",
+    "0x16AAF2"
+   ]
+  },
+  {
+   "index": 11,
+   "table_offset": "0x16AD98",
+   "text_pointer": "0x216AB14",
+   "conditions": [
+    {
+     "slot": 0,
+     "offset": "0x16AD9C",
+     "member_profile_id": 84,
+     "cid": 225,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 1,
+     "offset": "0x16ADA4",
+     "member_profile_id": 38,
+     "cid": 119,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 2,
+     "offset": "0x16ADAC",
+     "member_profile_id": 81,
+     "cid": 0,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    }
+   ],
+   "record_offsets": [
+    "0x16AB14",
+    "0x16AB37",
+    "0x16AB4F"
+   ]
+  },
+  {
+   "index": 12,
+   "table_offset": "0x16ADB4",
+   "text_pointer": "0x216AB68",
+   "conditions": [
+    {
+     "slot": 0,
+     "offset": "0x16ADB8",
+     "member_profile_id": 84,
+     "cid": 225,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 1,
+     "offset": "0x16ADC0",
+     "member_profile_id": 38,
+     "cid": 121,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 2,
+     "offset": "0x16ADC8",
+     "member_profile_id": 81,
+     "cid": 0,
+     "unit_family": 0,
+     "unit_flag": 0,
+     "unused": 0
+    }
+   ],
+   "record_offsets": [
+    "0x16AB68",
+    "0x16AB8B",
+    "0x16ABA3"
+   ]
+  },
+  {
+   "index": 13,
+   "table_offset": "0x16ADD0",
+   "text_pointer": "0x216ABBC",
+   "conditions": [
+    {
+     "slot": 0,
+     "offset": "0x16ADD4",
+     "member_profile_id": 87,
+     "cid": 231,
+     "unit_family": 150,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 1,
+     "offset": "0x16ADDC",
+     "member_profile_id": 3,
+     "cid": 10,
+     "unit_family": 90,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 2,
+     "offset": "0x16ADE4",
+     "member_profile_id": 18,
+     "cid": 56,
+     "unit_family": 132,
+     "unit_flag": 8,
+     "unused": 0
+    }
+   ],
+   "record_offsets": [
+    "0x16ABBC",
+    "0x16ABCE",
+    "0x16ABE0"
+   ]
+  },
+  {
+   "index": 14,
+   "table_offset": "0x16ADEC",
+   "text_pointer": "0x216ABF4",
+   "conditions": [
+    {
+     "slot": 0,
+     "offset": "0x16ADF0",
+     "member_profile_id": 87,
+     "cid": 231,
+     "unit_family": 150,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 1,
+     "offset": "0x16ADF8",
+     "member_profile_id": 3,
+     "cid": 10,
+     "unit_family": 90,
+     "unit_flag": 0,
+     "unused": 0
+    },
+    {
+     "slot": 2,
+     "offset": "0x16AE00",
+     "member_profile_id": 18,
+     "cid": 56,
+     "unit_family": 132,
+     "unit_flag": 8,
+     "unused": 0
+    }
+   ],
+   "record_offsets": [
+    "0x16ABF4",
+    "0x16AC06",
+    "0x16AC18"
+   ]
+  }
+ ],
+ "records": [
+  {
+   "offset": "0x16A5E0",
+   "body_offset": "0x16A5E8",
+   "end_offset": "0x16A5FB",
+   "next_offset": "0x16A5FF",
+   "voiceset": 26,
+   "cid": 55,
+   "header_hex": "00051a0000063700",
+   "body_hex": "f02a02e3fc410003b94bf0432f1717f0c00909",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A5E8",
+     "length": 6,
+     "raw_hex": "f02a02e3fc41",
+     "text": "もう、誰も"
+    },
+    {
+     "offset": "0x16A5F0",
+     "length": 11,
+     "raw_hex": "b94bf0432f1717f0c00909",
+     "text": "戦わなくていい世界……"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A5EE",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "もう、誰も\n戦わなくていい世界……"
+  },
+  {
+   "offset": "0x16A5FF",
+   "body_offset": "0x16A607",
+   "end_offset": "0x16A61B",
+   "next_offset": "0x16A61F",
+   "voiceset": 5,
+   "cid": 10,
+   "header_hex": "0005050000060a00",
+   "body_hex": "f06a46f0a71802f0980600030909f005b9174c06",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A607",
+     "length": 10,
+     "raw_hex": "f06a46f0a71802f09806",
+     "text": "終わらせよう、キラ！"
+    },
+    {
+     "offset": "0x16A613",
+     "length": 8,
+     "raw_hex": "0909f005b9174c06",
+     "text": "……この戦いを！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A611",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "終わらせよう、キラ！\n……この戦いを！"
+  },
+  {
+   "offset": "0x16A61F",
+   "body_offset": "0x16A627",
+   "end_offset": "0x16A645",
+   "next_offset": "0x16A649",
+   "voiceset": 21,
+   "cid": 40,
+   "header_hex": "0005150000062800",
+   "body_hex": "e3fc41da4cf0b5f0e53317f0c009090003f0f14cae34f22448f03c340606",
+   "terminator_hex": "00030001",
+   "continuation": false,
+   "text_segments": [
+    {
+     "offset": "0x16A627",
+     "length": 15,
+     "raw_hex": "e3fc41da4cf0b5f0e53317f0c00909",
+     "text": "誰も力を必要としない世界……"
+    },
+    {
+     "offset": "0x16A638",
+     "length": 13,
+     "raw_hex": "f0f14cae34f22448f03c340606",
+     "text": "平和を手に入れるために！！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A636",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "誰も力を必要としない世界……\n平和を手に入れるために！！"
+  },
+  {
+   "offset": "0x16A64C",
+   "body_offset": "0x16A654",
+   "end_offset": "0x16A667",
+   "next_offset": "0x16A66B",
+   "voiceset": 26,
+   "cid": 56,
+   "header_hex": "00051a0000063800",
+   "body_hex": "f02a02e3fc410003b94bf0432f1717f0c00909",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A654",
+     "length": 6,
+     "raw_hex": "f02a02e3fc41",
+     "text": "もう、誰も"
+    },
+    {
+     "offset": "0x16A65C",
+     "length": 11,
+     "raw_hex": "b94bf0432f1717f0c00909",
+     "text": "戦わなくていい世界……"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A65A",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "もう、誰も\n戦わなくていい世界……"
+  },
+  {
+   "offset": "0x16A66B",
+   "body_offset": "0x16A673",
+   "end_offset": "0x16A687",
+   "next_offset": "0x16A68B",
+   "voiceset": 5,
+   "cid": 10,
+   "header_hex": "0005050000060a00",
+   "body_hex": "f06a46f0a71802f0980600030909f005b9174c06",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A673",
+     "length": 10,
+     "raw_hex": "f06a46f0a71802f09806",
+     "text": "終わらせよう、キラ！"
+    },
+    {
+     "offset": "0x16A67F",
+     "length": 8,
+     "raw_hex": "0909f005b9174c06",
+     "text": "……この戦いを！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A67D",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "終わらせよう、キラ！\n……この戦いを！"
+  },
+  {
+   "offset": "0x16A68B",
+   "body_offset": "0x16A693",
+   "end_offset": "0x16A6B1",
+   "next_offset": "0x16A6B5",
+   "voiceset": 21,
+   "cid": 40,
+   "header_hex": "0005150000062800",
+   "body_hex": "e3fc41da4cf0b5f0e53317f0c009090003f0f14cae34f22448f03c340606",
+   "terminator_hex": "00030001",
+   "continuation": false,
+   "text_segments": [
+    {
+     "offset": "0x16A693",
+     "length": 15,
+     "raw_hex": "e3fc41da4cf0b5f0e53317f0c00909",
+     "text": "誰も力を必要としない世界……"
+    },
+    {
+     "offset": "0x16A6A4",
+     "length": 13,
+     "raw_hex": "f0f14cae34f22448f03c340606",
+     "text": "平和を手に入れるために！！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A6A2",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "誰も力を必要としない世界……\n平和を手に入れるために！！"
+  },
+  {
+   "offset": "0x16A724",
+   "body_offset": "0x16A72C",
+   "end_offset": "0x16A747",
+   "next_offset": "0x16A74B",
+   "voiceset": 7,
+   "cid": 14,
+   "header_hex": "0005070000060e00",
+   "body_hex": "e28838f65832f3ea25e05c1de525380003f0e0f05509099f1e2906",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A72C",
+     "length": 15,
+     "raw_hex": "e28838f65832f3ea25e05c1de52538",
+     "text": "志は違えど目指すべき物は"
+    },
+    {
+     "offset": "0x16A73D",
+     "length": 10,
+     "raw_hex": "f0e0f05509099f1e2906",
+     "text": "同じはず……行くぞ！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A73B",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "志は違えど目指すべき物は\n同じはず……行くぞ！"
+  },
+  {
+   "offset": "0x16A74B",
+   "body_offset": "0x16A753",
+   "end_offset": "0x16A76A",
+   "next_offset": "0x16A76E",
+   "voiceset": 32,
+   "cid": 72,
+   "header_hex": "0005200000064800",
+   "body_hex": "f056060143482902f0b006060003f1964cf0c9484d2b06",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A753",
+     "length": 12,
+     "raw_hex": "f056060143482902f0b00606",
+     "text": "ああ！{01}やるぞ、ガトー！！"
+    },
+    {
+     "offset": "0x16A761",
+     "length": 9,
+     "raw_hex": "f1964cf0c9484d2b06",
+     "text": "決着をつけるんだ！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A75F",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "ああ！ やるぞ、ガトー！！\n決着をつけるんだ！"
+  },
+  {
+   "offset": "0x16A76E",
+   "body_offset": "0x16A776",
+   "end_offset": "0x16A795",
+   "next_offset": "0x16A799",
+   "voiceset": 35,
+   "cid": 78,
+   "header_hex": "0005230000064e00",
+   "body_hex": "f009220601f02afcf438f7a32b45060003f8f2484d2b02f07b4637ae300606",
+   "terminator_hex": "00030001",
+   "continuation": false,
+   "text_segments": [
+    {
+     "offset": "0x16A776",
+     "length": 15,
+     "raw_hex": "f009220601f02afcf438f7a32b4506",
+     "text": "そうさ！{01}もう損得は抜きだよ！"
+    },
+    {
+     "offset": "0x16A787",
+     "length": 14,
+     "raw_hex": "f8f2484d2b02f07b4637ae300606",
+     "text": "勝ち取るんだ、アタシらの手で！！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A785",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "そうさ！ もう損得は抜きだよ！\n勝ち取るんだ、アタシらの手で！！"
+  },
+  {
+   "offset": "0x16A79C",
+   "body_offset": "0x16A7A4",
+   "end_offset": "0x16A7C1",
+   "next_offset": "0x16A7C5",
+   "voiceset": 45,
+   "cid": 106,
+   "header_hex": "00052d0000066a00",
+   "body_hex": "f0ee02b437fd8231ffab4c0003e181232ff0e62c42f0b6331709090606",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A7A4",
+     "length": 11,
+     "raw_hex": "f0ee02b437fd8231ffab4c",
+     "text": "これ以上、人の身勝手と独善を"
+    },
+    {
+     "offset": "0x16A7B1",
+     "length": 16,
+     "raw_hex": "e181232ff0e62c42f0b6331709090606",
+     "text": "許しておいちゃいけない……！！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A7AF",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "これ以上、人の身勝手と独善を\n許しておいちゃいけない……！！"
+  },
+  {
+   "offset": "0x16A7C5",
+   "body_offset": "0x16A7CD",
+   "end_offset": "0x16A7E9",
+   "next_offset": "0x16A7ED",
+   "voiceset": 22,
+   "cid": 46,
+   "header_hex": "0005160000062e00",
+   "body_hex": "e58438da334d2b311718f0024c0003f124f71f4627484d2b09090606",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A7CD",
+     "length": 13,
+     "raw_hex": "e58438da334d2b311718f0024c",
+     "text": "命は力なんだということを"
+    },
+    {
+     "offset": "0x16A7DC",
+     "length": 13,
+     "raw_hex": "f124f71f4627484d2b09090606",
+     "text": "みんなにわからせるんだ……！！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A7DA",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "命は力なんだということを\nみんなにわからせるんだ……！！"
+  },
+  {
+   "offset": "0x16A7ED",
+   "body_offset": "0x16A7F5",
+   "end_offset": "0x16A807",
+   "next_offset": "0x16A80B",
+   "voiceset": 10,
+   "cid": 19,
+   "header_hex": "00050a0000061300",
+   "body_hex": "f42f48f0552b0288f00637f041f048334606",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A7F5",
+     "length": 18,
+     "raw_hex": "f42f48f0552b0288f00637f041f048334606",
+     "text": "出来るはずだ、俺たちのガンダムなら！"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": false,
+   "text": "出来るはずだ、俺たちのガンダムなら！"
+  },
+  {
+   "offset": "0x16A80B",
+   "body_offset": "0x16A813",
+   "end_offset": "0x16A831",
+   "next_offset": "0x16A835",
+   "voiceset": 10,
+   "cid": 19,
+   "header_hex": "00050a0000061300",
+   "body_hex": "43482902f09002f0d7060003b437e33237e2114cf12434e2a2254d2b0606",
+   "terminator_hex": "00030001",
+   "continuation": false,
+   "text_segments": [
+    {
+     "offset": "0x16A813",
+     "length": 10,
+     "raw_hex": "43482902f09002f0d706",
+     "text": "やるぞ、カミーユ、ジュドー！"
+    },
+    {
+     "offset": "0x16A81F",
+     "length": 18,
+     "raw_hex": "b437e33237e2114cf12434e2a2254d2b0606",
+     "text": "人の心の光をみんなに示すんだ！！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A81D",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "やるぞ、カミーユ、ジュドー！\n人の心の光をみんなに示すんだ！！"
+  },
+  {
+   "offset": "0x16A838",
+   "body_offset": "0x16A840",
+   "end_offset": "0x16A856",
+   "next_offset": "0x16A85A",
+   "voiceset": 10,
+   "cid": 19,
+   "header_hex": "00050a0000061300",
+   "body_hex": "ae4ce3e82702f023060003a238f02137da1cf0b52b06",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A840",
+     "length": 9,
+     "raw_hex": "ae4ce3e82702f02306",
+     "text": "手を貸せ、シャア！"
+    },
+    {
+     "offset": "0x16A84B",
+     "length": 11,
+     "raw_hex": "a238f02137da1cf0b52b06",
+     "text": "今はお前の力が必要だ！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A849",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "手を貸せ、シャア！\n今はお前の力が必要だ！"
+  },
+  {
+   "offset": "0x16A85A",
+   "body_offset": "0x16A862",
+   "end_offset": "0x16A871",
+   "next_offset": "0x16A875",
+   "voiceset": 41,
+   "cid": 94,
+   "header_hex": "0005290000065e00",
+   "body_hex": "3a2d0217172b4a1800033346390909",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A862",
+     "length": 8,
+     "raw_hex": "3a2d0217172b4a18",
+     "text": "ふっ、いいだろう"
+    },
+    {
+     "offset": "0x16A86C",
+     "length": 5,
+     "raw_hex": "3346390909",
+     "text": "ならば……"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A86A",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "ふっ、いいだろう\nならば……"
+  },
+  {
+   "offset": "0x16A875",
+   "body_offset": "0x16A87D",
+   "end_offset": "0x16A899",
+   "next_offset": "0x16A89D",
+   "voiceset": 42,
+   "cid": 96,
+   "header_hex": "00052a0000066000",
+   "body_hex": "f07330f04302f1fff55ff028060003f01134f38cf0042902f0bc0606",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A87D",
+     "length": 13,
+     "raw_hex": "f07330f04302f1fff55ff02806",
+     "text": "クワトロでなく、キャスバルとして！"
+    },
+    {
+     "offset": "0x16A88C",
+     "length": 13,
+     "raw_hex": "f01134f38cf0042902f0bc0606",
+     "text": "貴様に助力するぞ、アムロ！！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A88A",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "クワトロでなく、キャスバルとして！\n貴様に助力するぞ、アムロ！！"
+  },
+  {
+   "offset": "0x16A89D",
+   "body_offset": "0x16A8A5",
+   "end_offset": "0x16A8B8",
+   "next_offset": "0x16A8BC",
+   "voiceset": 50,
+   "cid": 115,
+   "header_hex": "0005320000067300",
+   "body_hex": "f05a024347f0524418060003f3dc0601f0bc06",
+   "terminator_hex": "00030001",
+   "continuation": false,
+   "text_segments": [
+    {
+     "offset": "0x16A8A5",
+     "length": 10,
+     "raw_hex": "f05a024347f052441806",
+     "text": "ええ、やりましょう！"
+    },
+    {
+     "offset": "0x16A8B1",
+     "length": 7,
+     "raw_hex": "f3dc0601f0bc06",
+     "text": "兄さん！{01}アムロ！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A8AF",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "ええ、やりましょう！\n兄さん！ アムロ！"
+  },
+  {
+   "offset": "0x16A8BC",
+   "body_offset": "0x16A8C4",
+   "end_offset": "0x16A8D9",
+   "next_offset": "0x16A8DD",
+   "voiceset": 27,
+   "cid": 60,
+   "header_hex": "00051b0000063c00",
+   "body_hex": "f179f17c04f19ce272b206000309094348292d0606",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A8C4",
+     "length": 11,
+     "raw_hex": "f179f17c04f19ce272b206",
+     "text": "クロスボーン·バンガード参上！"
+    },
+    {
+     "offset": "0x16A8D1",
+     "length": 8,
+     "raw_hex": "09094348292d0606",
+     "text": "……やるぞっ！！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A8CF",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "クロスボーン·バンガード参上！\n……やるぞっ！！"
+  },
+  {
+   "offset": "0x16A8DD",
+   "body_offset": "0x16A8E5",
+   "end_offset": "0x16A8F0",
+   "next_offset": "0x16A8F4",
+   "voiceset": 34,
+   "cid": 143,
+   "header_hex": "0005220000068f00",
+   "body_hex": "f0162d0601f131f04b0606",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A8E5",
+     "length": 11,
+     "raw_hex": "f0162d0601f131f04b0606",
+     "text": "はいっ！{01}キンケドゥさん！！"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": false,
+   "text": "はいっ！ キンケドゥさん！！"
+  },
+  {
+   "offset": "0x16A8F4",
+   "body_offset": "0x16A8FC",
+   "end_offset": "0x16A900",
+   "next_offset": "0x16A904",
+   "voiceset": 34,
+   "cid": 75,
+   "header_hex": "0005220000064b00",
+   "body_hex": "3a2d0909",
+   "terminator_hex": "00030001",
+   "continuation": false,
+   "text_segments": [
+    {
+     "offset": "0x16A8FC",
+     "length": 4,
+     "raw_hex": "3a2d0909",
+     "text": "ふっ……"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": false,
+   "text": "ふっ……"
+  },
+  {
+   "offset": "0x16A904",
+   "body_offset": "0x16A90C",
+   "end_offset": "0x16A921",
+   "next_offset": "0x16A925",
+   "voiceset": 27,
+   "cid": 60,
+   "header_hex": "00051b0000063c00",
+   "body_hex": "f179f17c04f19ce272b206000309094348292d0606",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A90C",
+     "length": 11,
+     "raw_hex": "f179f17c04f19ce272b206",
+     "text": "クロスボーン·バンガード参上！"
+    },
+    {
+     "offset": "0x16A919",
+     "length": 8,
+     "raw_hex": "09094348292d0606",
+     "text": "……やるぞっ！！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A917",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "クロスボーン·バンガード参上！\n……やるぞっ！！"
+  },
+  {
+   "offset": "0x16A925",
+   "body_offset": "0x16A92D",
+   "end_offset": "0x16A938",
+   "next_offset": "0x16A93C",
+   "voiceset": 66,
+   "cid": 143,
+   "header_hex": "0005420000068f00",
+   "body_hex": "f0162d0601f131f04b0606",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A92D",
+     "length": 11,
+     "raw_hex": "f0162d0601f131f04b0606",
+     "text": "はいっ！{01}キンケドゥさん！！"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": false,
+   "text": "はいっ！ キンケドゥさん！！"
+  },
+  {
+   "offset": "0x16A93C",
+   "body_offset": "0x16A944",
+   "end_offset": "0x16A948",
+   "next_offset": "0x16A94C",
+   "voiceset": 34,
+   "cid": 75,
+   "header_hex": "0005220000064b00",
+   "body_hex": "3a2d0909",
+   "terminator_hex": "00030001",
+   "continuation": false,
+   "text_segments": [
+    {
+     "offset": "0x16A944",
+     "length": 4,
+     "raw_hex": "3a2d0909",
+     "text": "ふっ……"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": false,
+   "text": "ふっ……"
+  },
+  {
+   "offset": "0x16A94C",
+   "body_offset": "0x16A954",
+   "end_offset": "0x16A968",
+   "next_offset": "0x16A96C",
+   "voiceset": 48,
+   "cid": 112,
+   "header_hex": "0005300000067000",
+   "body_hex": "f17637f4f109090003f26204f2c102e272480606",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A954",
+     "length": 7,
+     "raw_hex": "f17637f4f10909",
+     "text": "ソロモンの白狼……"
+    },
+    {
+     "offset": "0x16A95D",
+     "length": 11,
+     "raw_hex": "f26204f2c102e272480606",
+     "text": "シン·マツナガ、参る！！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A95B",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "ソロモンの白狼……\nシン·マツナガ、参る！！"
+  },
+  {
+   "offset": "0x16A96C",
+   "body_offset": "0x16A974",
+   "end_offset": "0x16A98A",
+   "next_offset": "0x16A98E",
+   "voiceset": 46,
+   "cid": 107,
+   "header_hex": "00052e0000066b00",
+   "body_hex": "e22a17f37b02f33304f19f2b0600039f1ee0532d0606",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A974",
+     "length": 13,
+     "raw_hex": "e22a17f37b02f33304f19f2b06",
+     "text": "紅い稲妻、ジヨニー·ライデンだ！"
+    },
+    {
+     "offset": "0x16A983",
+     "length": 7,
+     "raw_hex": "9f1ee0532d0606",
+     "text": "行くぜっ！！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A981",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "紅い稲妻、ジヨニー·ライデンだ！\n行くぜっ！！"
+  },
+  {
+   "offset": "0x16A98E",
+   "body_offset": "0x16A996",
+   "end_offset": "0x16A9B3",
+   "next_offset": "0x16A9B7",
+   "voiceset": 7,
+   "cid": 14,
+   "header_hex": "0005070000060e00",
+   "body_hex": "f17637f41337e58302f274f1e84833060003f30504f0b002e34ce27206",
+   "terminator_hex": "00030001",
+   "continuation": false,
+   "text_segments": [
+    {
+     "offset": "0x16A996",
+     "length": 16,
+     "raw_hex": "f17637f41337e58302f274f1e8483306",
+     "text": "ソロモンの悪夢の名、決して忘れるな！"
+    },
+    {
+     "offset": "0x16A9A8",
+     "length": 11,
+     "raw_hex": "f30504f0b002e34ce27206",
+     "text": "アナベル·ガトー、推参！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A9A6",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "ソロモンの悪夢の名、決して忘れるな！\nアナベル·ガトー、推参！"
+  },
+  {
+   "offset": "0x16A9B8",
+   "body_offset": "0x16A9C0",
+   "end_offset": "0x16A9D8",
+   "next_offset": "0x16A9DC",
+   "voiceset": 68,
+   "cid": 148,
+   "header_hex": "0005440000069400",
+   "body_hex": "f005e24637e65b060003e19fe1f7f02bfca54939152d0606",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A9C0",
+     "length": 8,
+     "raw_hex": "f005e24637e65b06",
+     "text": "この魂の炎！"
+    },
+    {
+     "offset": "0x16A9CA",
+     "length": 14,
+     "raw_hex": "e19fe1f7f02bfca54939152d0606",
+     "text": "極限まで高めればぁっ！！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16A9C8",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "この魂の炎！\n極限まで高めればぁっ！！"
+  },
+  {
+   "offset": "0x16A9DC",
+   "body_offset": "0x16A9E4",
+   "end_offset": "0x16A9F5",
+   "next_offset": "0x16A9F9",
+   "voiceset": 24,
+   "cid": 51,
+   "header_hex": "0005180000063300",
+   "body_hex": "09e4732733f17f37f03902331515172d06",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16A9E4",
+     "length": 17,
+     "raw_hex": "09e4732733f17f37f03902331515172d06",
+     "text": "…倒せないものなど、なぁぁいっ！"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": false,
+   "text": "…倒せないものなど、なぁぁいっ！"
+  },
+  {
+   "offset": "0x16A9F9",
+   "body_offset": "0x16AA01",
+   "end_offset": "0x16AA04",
+   "next_offset": "0x16AA08",
+   "voiceset": 78,
+   "cid": 176,
+   "header_hex": "00054e000006b000",
+   "body_hex": "180909",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16AA01",
+     "length": 3,
+     "raw_hex": "180909",
+     "text": "う……"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": false,
+   "text": "う……"
+  },
+  {
+   "offset": "0x16AA08",
+   "body_offset": "0x16AA10",
+   "end_offset": "0x16AA21",
+   "next_offset": "0x16AA25",
+   "voiceset": 78,
+   "cid": 176,
+   "header_hex": "00054e000006b000",
+   "body_hex": "0ae06602f12c0909884ce48a172ff0150b",
+   "terminator_hex": "00030001",
+   "continuation": false,
+   "text_segments": [
+    {
+     "offset": "0x16AA10",
+     "length": 17,
+     "raw_hex": "0ae06602f12c0909884ce48a172ff0150b",
+     "text": "（ゼ、ゼロ……俺を導いてくれ）"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": false,
+   "text": "（ゼ、ゼロ……俺を導いてくれ）"
+  },
+  {
+   "offset": "0x16AA28",
+   "body_offset": "0x16AA30",
+   "end_offset": "0x16AA41",
+   "next_offset": "0x16AA45",
+   "voiceset": 11,
+   "cid": 22,
+   "header_hex": "00050b0000061600",
+   "body_hex": "1a082302434829060003f4df02f9490606",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16AA30",
+     "length": 8,
+     "raw_hex": "1a08230243482906",
+     "text": "おーし、やるぞ！"
+    },
+    {
+     "offset": "0x16AA3A",
+     "length": 7,
+     "raw_hex": "f4df02f9490606",
+     "text": "モンシア、アデル！！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16AA38",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "おーし、やるぞ！\nモンシア、アデル！！"
+  },
+  {
+   "offset": "0x16AA45",
+   "body_offset": "0x16AA4D",
+   "end_offset": "0x16AA56",
+   "next_offset": "0x16AA5A",
+   "voiceset": 58,
+   "cid": 131,
+   "header_hex": "00053a0000068300",
+   "body_hex": "f05a024347f0254506",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16AA4D",
+     "length": 9,
+     "raw_hex": "f05a024347f0254506",
+     "text": "ええ、やりますよ！"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": false,
+   "text": "ええ、やりますよ！"
+  },
+  {
+   "offset": "0x16AA5A",
+   "body_offset": "0x16AA62",
+   "end_offset": "0x16AA80",
+   "next_offset": "0x16AA84",
+   "voiceset": 89,
+   "cid": 193,
+   "header_hex": "000559000006c100",
+   "body_hex": "fd9637e3ede280f8a537f4a8060003f0968034f64846272f434a18e05306",
+   "terminator_hex": "00030001",
+   "continuation": false,
+   "text_segments": [
+    {
+     "offset": "0x16AA62",
+     "length": 13,
+     "raw_hex": "fd9637e3ede280f8a537f4a806",
+     "text": "不死身の第四小隊の実力！"
+    },
+    {
+     "offset": "0x16AA71",
+     "length": 15,
+     "raw_hex": "f0968034f64846272f434a18e05306",
+     "text": "ヤツラに思い知らせてやろうぜ！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16AA6F",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "不死身の第四小隊の実力！\nヤツラに思い知らせてやろうぜ！"
+  },
+  {
+   "offset": "0x16AA84",
+   "body_offset": "0x16AA8C",
+   "end_offset": "0x16AAA0",
+   "next_offset": "0x16AAA4",
+   "voiceset": 78,
+   "cid": 176,
+   "header_hex": "00054e000006b000",
+   "body_hex": "f0964ce4732509090003f10802ae4ce3e8270606",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16AA8C",
+     "length": 8,
+     "raw_hex": "f0964ce473250909",
+     "text": "ヤツを倒す……"
+    },
+    {
+     "offset": "0x16AA96",
+     "length": 10,
+     "raw_hex": "f10802ae4ce3e8270606",
+     "text": "ゼクス、手を貸せ！！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16AA94",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "ヤツを倒す……\nゼクス、手を貸せ！！"
+  },
+  {
+   "offset": "0x16AAA4",
+   "body_offset": "0x16AAAC",
+   "end_offset": "0x16AAC7",
+   "next_offset": "0x16AACB",
+   "voiceset": 52,
+   "cid": 119,
+   "header_hex": "0005340000067700",
+   "body_hex": "3a2d0217172b4a180909f1260003f03e30f0b41cfc134636390909",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16AAAC",
+     "length": 12,
+     "raw_hex": "3a2d0217172b4a180909f126",
+     "text": "ふっ、いいだろう……ヒイロ"
+    },
+    {
+     "offset": "0x16AABA",
+     "length": 13,
+     "raw_hex": "f03e30f0b41cfc134636390909",
+     "text": "ここで我らが立ち上がらねば……"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16AAB8",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "ふっ、いいだろう……ヒイロ\nここで我らが立ち上がらねば……"
+  },
+  {
+   "offset": "0x16AACB",
+   "body_offset": "0x16AAD3",
+   "end_offset": "0x16AAEE",
+   "next_offset": "0x16AAF2",
+   "voiceset": 107,
+   "cid": 217,
+   "header_hex": "00056b000006d900",
+   "body_hex": "0909e3fc41f0ab2ff100f00238f057170003f00930253602f10805",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16AAD3",
+     "length": 16,
+     "raw_hex": "0909e3fc41f0ab2ff100f00238f05717",
+     "text": "……誰もついてくることはしない"
+    },
+    {
+     "offset": "0x16AAE5",
+     "length": 9,
+     "raw_hex": "f00930253602f10805",
+     "text": "そうですね、ゼクス？"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16AAE3",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "……誰もついてくることはしない\nそうですね、ゼクス？"
+  },
+  {
+   "offset": "0x16AAF2",
+   "body_offset": "0x16AAFA",
+   "end_offset": "0x16AB10",
+   "next_offset": "0x16AB14",
+   "voiceset": 52,
+   "cid": 119,
+   "header_hex": "0005340000067700",
+   "body_hex": "f00df0f82b0600034348290601f34a02f12604f1cd06",
+   "terminator_hex": "00030001",
+   "continuation": false,
+   "text_segments": [
+    {
+     "offset": "0x16AAFA",
+     "length": 6,
+     "raw_hex": "f00df0f82b06",
+     "text": "その通りだ！"
+    },
+    {
+     "offset": "0x16AB02",
+     "length": 14,
+     "raw_hex": "4348290601f34a02f12604f1cd06",
+     "text": "やるぞ！{01}ノイン、ヒイロ·ユイ！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16AB00",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "その通りだ！\nやるぞ！ ノイン、ヒイロ·ユイ！"
+  },
+  {
+   "offset": "0x16AB14",
+   "body_offset": "0x16AB1C",
+   "end_offset": "0x16AB33",
+   "next_offset": "0x16AB37",
+   "voiceset": 113,
+   "cid": 225,
+   "header_hex": "000571000006e100",
+   "body_hex": "fed6f02df2033b060003f00ef02d02f01ff0b1f0122506",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16AB1C",
+     "length": 8,
+     "raw_hex": "fed6f02df2033b06",
+     "text": "ゴールドより各機へ！"
+    },
+    {
+     "offset": "0x16AB26",
+     "length": 13,
+     "raw_hex": "f00ef02d02f01ff0b1f0122506",
+     "text": "これより、攻撃開始します！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16AB24",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "ゴールドより各機へ！\nこれより、攻撃開始します！"
+  },
+  {
+   "offset": "0x16AB37",
+   "body_offset": "0x16AB3F",
+   "end_offset": "0x16AB4B",
+   "next_offset": "0x16AB4F",
+   "voiceset": 107,
+   "cid": 217,
+   "header_hex": "00056b000006d900",
+   "body_hex": "f07af3f2504e0601f0860606",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16AB3F",
+     "length": 12,
+     "raw_hex": "f07af3f2504e0601f0860606",
+     "text": "こちらファイア！{01}了解！！"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": false,
+   "text": "こちらファイア！ 了解！！"
+  },
+  {
+   "offset": "0x16AB4F",
+   "body_offset": "0x16AB57",
+   "end_offset": "0x16AB63",
+   "next_offset": "0x16AB67",
+   "voiceset": 52,
+   "cid": 119,
+   "header_hex": "0005340000067700",
+   "body_hex": "f07afdb8060003f23d232a06",
+   "terminator_hex": "00030001",
+   "continuation": false,
+   "text_segments": [
+    {
+     "offset": "0x16AB57",
+     "length": 5,
+     "raw_hex": "f07afdb806",
+     "text": "こちらウィンド！"
+    },
+    {
+     "offset": "0x16AB5E",
+     "length": 5,
+     "raw_hex": "f23d232a06",
+     "text": "承知した！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16AB5C",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "こちらウィンド！\n承知した！"
+  },
+  {
+   "offset": "0x16AB68",
+   "body_offset": "0x16AB70",
+   "end_offset": "0x16AB87",
+   "next_offset": "0x16AB8B",
+   "voiceset": 113,
+   "cid": 225,
+   "header_hex": "000571000006e100",
+   "body_hex": "fed6f02df2033b060003f00ef02d02f01ff0b1f0122506",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16AB70",
+     "length": 8,
+     "raw_hex": "fed6f02df2033b06",
+     "text": "ゴールドより各機へ！"
+    },
+    {
+     "offset": "0x16AB7A",
+     "length": 13,
+     "raw_hex": "f00ef02d02f01ff0b1f0122506",
+     "text": "これより、攻撃開始します！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16AB78",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "ゴールドより各機へ！\nこれより、攻撃開始します！"
+  },
+  {
+   "offset": "0x16AB8B",
+   "body_offset": "0x16AB93",
+   "end_offset": "0x16AB9F",
+   "next_offset": "0x16ABA3",
+   "voiceset": 107,
+   "cid": 217,
+   "header_hex": "00056b000006d900",
+   "body_hex": "f07af3f2504e0601f0860606",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16AB93",
+     "length": 12,
+     "raw_hex": "f07af3f2504e0601f0860606",
+     "text": "こちらファイア！{01}了解！！"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": false,
+   "text": "こちらファイア！ 了解！！"
+  },
+  {
+   "offset": "0x16ABA3",
+   "body_offset": "0x16ABAB",
+   "end_offset": "0x16ABB7",
+   "next_offset": "0x16ABBB",
+   "voiceset": 52,
+   "cid": 119,
+   "header_hex": "0005340000067700",
+   "body_hex": "f07afdb8060003f23d232a06",
+   "terminator_hex": "00030001",
+   "continuation": false,
+   "text_segments": [
+    {
+     "offset": "0x16ABAB",
+     "length": 5,
+     "raw_hex": "f07afdb806",
+     "text": "こちらウィンド！"
+    },
+    {
+     "offset": "0x16ABB2",
+     "length": 5,
+     "raw_hex": "f23d232a06",
+     "text": "承知した！"
+    }
+   ],
+   "page_controls": [
+    {
+     "offset": "0x16ABB0",
+     "hex": "0003"
+    }
+   ],
+   "ellipsis_only": false,
+   "text": "こちらウィンド！\n承知した！"
+  },
+  {
+   "offset": "0x16ABBC",
+   "body_offset": "0x16ABC4",
+   "end_offset": "0x16ABCA",
+   "next_offset": "0x16ABCE",
+   "voiceset": 302,
+   "cid": 231,
+   "header_hex": "00052e010006e700",
+   "body_hex": "090909090909",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16ABC4",
+     "length": 6,
+     "raw_hex": "090909090909",
+     "text": "………………"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": true,
+   "text": "………………"
+  },
+  {
+   "offset": "0x16ABCE",
+   "body_offset": "0x16ABD6",
+   "end_offset": "0x16ABDC",
+   "next_offset": "0x16ABE0",
+   "voiceset": 26,
+   "cid": 55,
+   "header_hex": "00051a0000063700",
+   "body_hex": "090909090909",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16ABD6",
+     "length": 6,
+     "raw_hex": "090909090909",
+     "text": "………………"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": true,
+   "text": "………………"
+  },
+  {
+   "offset": "0x16ABE0",
+   "body_offset": "0x16ABE8",
+   "end_offset": "0x16ABEE",
+   "next_offset": "0x16ABF2",
+   "voiceset": 5,
+   "cid": 10,
+   "header_hex": "0005050000060a00",
+   "body_hex": "090909090909",
+   "terminator_hex": "00030001",
+   "continuation": false,
+   "text_segments": [
+    {
+     "offset": "0x16ABE8",
+     "length": 6,
+     "raw_hex": "090909090909",
+     "text": "………………"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": true,
+   "text": "………………"
+  },
+  {
+   "offset": "0x16ABF4",
+   "body_offset": "0x16ABFC",
+   "end_offset": "0x16AC02",
+   "next_offset": "0x16AC06",
+   "voiceset": 302,
+   "cid": 231,
+   "header_hex": "00052e010006e700",
+   "body_hex": "090909090909",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16ABFC",
+     "length": 6,
+     "raw_hex": "090909090909",
+     "text": "………………"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": true,
+   "text": "………………"
+  },
+  {
+   "offset": "0x16AC06",
+   "body_offset": "0x16AC0E",
+   "end_offset": "0x16AC14",
+   "next_offset": "0x16AC18",
+   "voiceset": 26,
+   "cid": 55,
+   "header_hex": "00051a0000063700",
+   "body_hex": "090909090909",
+   "terminator_hex": "00030002",
+   "continuation": true,
+   "text_segments": [
+    {
+     "offset": "0x16AC0E",
+     "length": 6,
+     "raw_hex": "090909090909",
+     "text": "………………"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": true,
+   "text": "………………"
+  },
+  {
+   "offset": "0x16AC18",
+   "body_offset": "0x16AC20",
+   "end_offset": "0x16AC26",
+   "next_offset": "0x16AC2A",
+   "voiceset": 5,
+   "cid": 10,
+   "header_hex": "0005050000060a00",
+   "body_hex": "090909090909",
+   "terminator_hex": "00030001",
+   "continuation": false,
+   "text_segments": [
+    {
+     "offset": "0x16AC20",
+     "length": 6,
+     "raw_hex": "090909090909",
+     "text": "………………"
+    }
+   ],
+   "page_controls": [],
+   "ellipsis_only": true,
+   "text": "………………"
+  }
+ ]
+}

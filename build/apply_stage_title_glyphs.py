@@ -109,6 +109,14 @@ def _verify_preencoded_identity_usage(plan: dict) -> None:
             for entry in plan.get(section, [])
         )
 
+    script_banks = []
+    for rel in ("placements/briefing_blobs.json", "ev_extra_text.json"):
+        bank = json.loads((REPO / "data/zh" / rel).read_text())
+        lo = int(bank["ram_base"], 16)
+        size = (int(bank["size"], 16) if "size" in bank else
+                max(int(e["offset"], 16) + len(bytes.fromhex(e["payload_hex"]))
+                    for e in bank["entries"]))
+        script_banks.append((lo, lo + size))
     problems = []
     for path in sorted((REPO / "data/zh").rglob("*.json")):
         document = json.loads(path.read_text(encoding="utf-8"))
@@ -127,9 +135,10 @@ def _verify_preencoded_identity_usage(plan: dict) -> None:
                         if not isinstance(value.get(key), str):
                             continue
                         counts = {}
-                        for _offset, token, length in text_codec.iter_tokens(
-                            bytes.fromhex(value[key])
-                        ):
+                        raw = bytes.fromhex(value[key])
+                        if path.name == "event_text.json":
+                            raw = text_codec.mask_inline_bank_pointers(raw, script_banks)
+                        for _offset, token, length in text_codec.iter_tokens(raw):
                             slot = token - 0xE000 + text_codec.TWO_BYTE_SLOT_OFFSET
                             if length == 2 and slot in identities:
                                 counts[slot] = counts.get(slot, 0) + 1

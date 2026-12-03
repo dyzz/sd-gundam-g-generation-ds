@@ -39,9 +39,9 @@
   {
    "file_offset": "0x132E2",
    "old_hex": "051c0c1c",
-   "new_hex": "7cf1cdf8",
-   "what": "text-decoder briefing hook (entry)",
-   "why": "mission-briefing records carry inline pointers to full-length text in the briefing blob bank; the decoder entry is detoured to resolve those pointers (and lift the glyph cap) when the source lies in the briefing region."
+   "new_hex": "09f10dfd",
+   "what": "text-decoder entry hook (exact EV03 pointers, then original briefing entry)",
+   "why": "Four EV03 display-source/target pairs resolve resident translations; every other input tail-calls the existing briefing handler. Its source/target ranges and companion return hook remain unchanged."
   },
   {
    "file_offset": "0x1330E",
@@ -223,7 +223,7 @@
    "old_hex": "0a22",
    "new_hex": "0e22",
    "what": "IF-battle conversation speaker-name OBJ width 10->14 tiles",
-   "why": "the mid-battle IF conversation box (rival pilot exchanges from bark bank 1.bin, e.g. \u5361\u591a/\u6d66\u6728\u5b8f in _STG08A) is a structural sibling of the ADV dialogue module: its scene init creates the speaker-name widget at 0x652E8 with the JP 10-tile width, but the text is composed and committed by the SHARED renderer 0x2BC74, which the speaker-plate widen patched to a 14-tile surface (0x2BCC0/0x2BED2).  The create/render width mismatch is the LESSONS A13 interleave: commit chunking and OAM arrangement built for 10 tiles consume a stride-14 scratch, so glyph top and bottom half-rows land in different sprites -- the owner-reported torn/misplaced nameplates (issue #19).  14 matches the shared renderer; same create function, same width value and geometry (x=0x10 y=0x88) as the proven ADV widen at 0x2BED2."
+   "why": "the mid-battle IF conversation box (rival pilot exchanges from bark bank 1.bin, e.g. 卡多/浦木宏 in _STG08A) is a structural sibling of the ADV dialogue module: its scene init creates the speaker-name widget at 0x652E8 with the JP 10-tile width, but the text is composed and committed by the SHARED renderer 0x2BC74, which the speaker-plate widen patched to a 14-tile surface (0x2BCC0/0x2BED2).  The create/render width mismatch is the LESSONS A13 interleave: commit chunking and OAM arrangement built for 10 tiles consume a stride-14 scratch, so glyph top and bottom half-rows land in different sprites -- the owner-reported torn/misplaced nameplates (issue #19).  14 matches the shared renderer; same create function, same width value and geometry (x=0x10 y=0x88) as the proven ADV widen at 0x2BED2."
   },
   {
    "file_offset": "0x65308",
@@ -396,7 +396,7 @@
   {
    "file_offset": "0x18F480",
    "old_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-   "new_hex": "104b994217d3104b994214d20b784c78240223438c7824042343cc78240623430a4ca34207d30a4ca34204d2094c2160191c002202e0074c00232360051c0c1c70470000a485190230ce1a0200703e02fc083f027cf4180207490868002807d00278002a01d00130fae700220a6000e0201c70bc704700007cf41802",
+   "new_hex": "104b994217d3104b994214d20b784c78240223438c7824042343cc78240623430a4ca34207d30a4ca34204d2094c2160191c002202e0074c00232360051c0c1c70470000a485190230ce1a0200101202fca812027cf4180207490868002807d00278002a01d00130fae700220a6000e0201c70bc704700007cf41802",
    "what": "briefing decoder hook caves (entry + return)",
    "why": "cave bodies for the 0x132E2/0x1330E hooks: detect a briefing-region source, load the inline blob pointer, clear the glyph cap, and restore the record cursor on return (shared state word lives just below the cave)."
   },
@@ -497,6 +497,13 @@
    "new_hex": "ec7b002c01d1ac7bec730e1c171c7047",
    "what": "menu OBJ-text palette cave",
    "why": "if the text style's LUT[3] is transparent, copy LUT[2] into it, then replay the clobbered instructions (called from 0x13C06)."
+  },
+  {
+   "file_offset": "0x11CD00",
+   "old_hex": "545509a89a0a00a400009500409a00909200a4602528802a000000000900549509a8a92600092840550290a909a40926240924240924584a29a0820a009099545599a86aaa555525aaaa29000009505526a4aa2524002a240000585502a0aa0200000900400a00940200a999500a99a402aa580200a0090000960000",
+   "new_hex": "144b99420ad0144b994209d0134b994208d0134b994207d0124b1847124c05e0124c03e0124c01e0124cffe70b784d782d022b438d782d042b43cd782d062b43a342e9d10c4c2160191c0022051c0c1c7047c046a3d01a02b4d01a02ccd01a02f7d01a0281f4180201c6110207c6110216c611021cc611027cf41802",
+   "what": "Exact four-pair EV03 inline-pointer decoder entry cave",
+   "why": "Only 021AD0A3/B4/CC/F7 paired with 0211C601/607/616/61C resolve. Unaligned words are assembled bytewise. Matches share cursor state 0218F47C with the existing return handler; unmatched inputs tail-call 0218F480 unchanged. Located in the superseded in-image JP atlas."
   }
  ],
  "_paved_ref_allowlist": {

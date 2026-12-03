@@ -10985,7 +10985,13 @@
    "off": "0x1AB95F",
    "len": 48,
    "text": "お、{00}。！君{01}Mめザえ、{00}{01}！士{00}M{SLOT:2364}え、{00}{01}ぁ全く……ナチュラルは{00}敵なんじゃなかったのか？",
-   "reachable": false
+   "reachable": false,
+   "reason": "vm_pointer_operand"
+  },
+  {
+   "off": "0x1AB978",
+   "len": 23,
+   "text": "全く……ナチュラルは{00}敵なんじゃなかったのか？"
   },
   {
    "off": "0x1AB9AA",
@@ -11020,7 +11026,9 @@
   {
    "off": "0x1ABBA0",
    "len": 5,
-   "text": "お、"
+   "text": "お、",
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1ABBA5",
@@ -11030,7 +11038,9 @@
   {
    "off": "0x1ABBB4",
    "len": 5,
-   "text": "お、"
+   "text": "お、",
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1ABBB9",
@@ -11050,7 +11060,9 @@
   {
    "off": "0x1ABC84",
    "len": 5,
-   "text": "お、"
+   "text": "お、",
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1ABC89",
@@ -11060,7 +11072,9 @@
   {
    "off": "0x1ABC98",
    "len": 5,
-   "text": "お、"
+   "text": "お、",
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1ABC9D",
@@ -11085,7 +11099,9 @@
   {
    "off": "0x1ABDDB",
    "len": 5,
-   "text": "お、"
+   "text": "お、",
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1ABDE0",
@@ -11095,7 +11111,9 @@
   {
    "off": "0x1ABDEF",
    "len": 5,
-   "text": "お、"
+   "text": "お、",
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1ABDF4",
@@ -11150,7 +11168,9 @@
   {
    "off": "0x1AC156",
    "len": 5,
-   "text": "お、"
+   "text": "お、",
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1AC182",
@@ -11185,19 +11205,23 @@
   {
    "off": "0x1AC3D1",
    "len": 5,
-   "text": "お、"
+   "text": "お、",
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1AC405",
    "len": 12,
    "text": "お、{00}。M艦破お、",
-   "reachable": false
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1AC416",
    "len": 22,
    "text": "お、{00}{01}！そ{00}Mルィえ、{00}{01}M避シえ、",
-   "reachable": false
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1AC446",
@@ -11242,7 +11266,9 @@
   {
    "off": "0x1AC5DC",
    "len": 5,
-   "text": "お、"
+   "text": "お、",
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1AC5F5",
@@ -11282,7 +11308,9 @@
   {
    "off": "0x1AC766",
    "len": 5,
-   "text": "お、"
+   "text": "お、",
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1AC778",
@@ -11343,13 +11371,15 @@
    "off": "0x1AC905",
    "len": 12,
    "text": "お、{00}。Mで彼お、",
-   "reachable": false
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1AC916",
    "len": 22,
    "text": "お、{00}{01}！そ{00}Mルィえ、{00}{01}M避シえ、",
-   "reachable": false
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1AC946",
@@ -11410,13 +11440,15 @@
    "off": "0x1ACAAD",
    "len": 12,
    "text": "お、{00}。M用避お、",
-   "reachable": false
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1ACABE",
    "len": 22,
    "text": "お、{00}{01}！そ{00}Mルィえ、{00}{01}M避シえ、",
-   "reachable": false
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1ACAEE",
@@ -11476,7 +11508,9 @@
   {
    "off": "0x1ACC3C",
    "len": 5,
-   "text": "お、"
+   "text": "お、",
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1ACC56",
@@ -11505,7 +11539,15 @@
    "off": "0x1ACE30",
    "len": 12,
    "text": "お、{00}{01}M軍ぁお、",
-   "reachable": false
+   "reachable": false,
+   "reason": "vm_pointer_operand"
+  },
+  {
+   "off": "0x1ACE37",
+   "len": 5,
+   "text": "お、",
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1ACE6A",
@@ -11580,12 +11622,16 @@
   {
    "off": "0x1AD138",
    "len": 5,
-   "text": "お、"
+   "text": "お、",
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1AD2B2",
    "len": 5,
-   "text": "お、"
+   "text": "お、",
+   "reachable": false,
+   "reason": "vm_pointer_operand"
   },
   {
    "off": "0x1AD2DE",

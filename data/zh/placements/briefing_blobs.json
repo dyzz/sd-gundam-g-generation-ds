@@ -1,6 +1,6 @@
 {
- "_about": "Autoload string bank copied to RAM 0x023E7000 at boot (5th autoload payload; a verified always-zero RAM gap above the heap ceiling). Holds the mission-briefing line blobs referenced by inline pointers from the briefing records (arenas/event_text_blocks.json), followed by BackStage help strings referenced by ordinary ARM9 pointer words. Briefing blob start addresses avoid 0x00 bytes in their inline pointer encoding; 0x01 pad bytes fill those skipped gaps.",
- "ram_base": "0x23E7000",
+ "_about": "Resident briefing/help/chapter-title bank inside the retired original JP glyph atlas at RAM 0x02121000. The renderer uses the relocated atlas at 0x023027A0; no autoload or heap reservation is needed here. Payload bytes and relative offsets are preserved. Inline pointers avoid NUL bytes. Ownership is recorded in relocation_ledger.json. This local relocation avoids the nds-bootstrap ROM-in-RAM first preload window [0x023EC000,0x023FC000).",
+ "ram_base": "0x02121000",
  "size": "0xA3D8",
  "fragments": [
   "zh/placements/stage_titles.json"
@@ -6448,8 +6448,8 @@
   },
   {
    "offset": "0x7657",
-   "text": "……！希格不见了！？",
-   "payload_hex": "0909ef97e87be824e7b5e85ce7baef9705"
+   "text": "……！西格不见了！？",
+   "payload_hex": "0909ef97e7f8e824e7b5e85ce7baef9705"
   },
   {
    "offset": "0x7669",

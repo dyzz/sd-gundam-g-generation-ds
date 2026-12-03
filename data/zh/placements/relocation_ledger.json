@@ -7477,6 +7477,293 @@
    "reserved": 5,
    "vacated": [],
    "note": "Move the grown 5-byte UI label into a heap-safe UI-bank gap; the previous target 0x214BD91 is unit-thumbnail pixel data, not a reusable text span"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x1",
+   "ram": "0x211c601",
+   "bytes": 6,
+   "reserved": 6,
+   "vacated": [],
+   "source": "data/zh/ev_extra_text.json",
+   "file_offset": "0x11c601"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x7",
+   "ram": "0x211c607",
+   "bytes": 15,
+   "reserved": 15,
+   "vacated": [],
+   "source": "data/zh/ev_extra_text.json",
+   "file_offset": "0x11c607"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x16",
+   "ram": "0x211c616",
+   "bytes": 6,
+   "reserved": 6,
+   "vacated": [],
+   "source": "data/zh/ev_extra_text.json",
+   "file_offset": "0x11c616"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x1c",
+   "ram": "0x211c61c",
+   "bytes": 19,
+   "reserved": 19,
+   "vacated": [],
+   "source": "data/zh/ev_extra_text.json",
+   "file_offset": "0x11c61c"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x30",
+   "ram": "0x211c630",
+   "bytes": 136,
+   "reserved": 136,
+   "vacated": [],
+   "source_offsets": [
+    "0x16a5e0",
+    "0x16a5ff",
+    "0x16a61f"
+   ],
+   "combination": 0,
+   "file_offset": "0x11c630"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0xb8",
+   "ram": "0x211c6b8",
+   "bytes": 136,
+   "reserved": 136,
+   "vacated": [],
+   "source_offsets": [
+    "0x16a64c",
+    "0x16a66b",
+    "0x16a68b"
+   ],
+   "combination": 1,
+   "file_offset": "0x11c6b8"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x140",
+   "ram": "0x211c740",
+   "bytes": 134,
+   "reserved": 134,
+   "vacated": [],
+   "source_offsets": [
+    "0x16a724",
+    "0x16a74b",
+    "0x16a76e"
+   ],
+   "combination": 2,
+   "file_offset": "0x11c740"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x1c8",
+   "ram": "0x211c7c8",
+   "bytes": 170,
+   "reserved": 170,
+   "vacated": [],
+   "source_offsets": [
+    "0x16a79c",
+    "0x16a7c5",
+    "0x16a7ed",
+    "0x16a80b"
+   ],
+   "combination": 3,
+   "file_offset": "0x11c7c8"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x274",
+   "ram": "0x211c874",
+   "bytes": 171,
+   "reserved": 171,
+   "vacated": [],
+   "source_offsets": [
+    "0x16a838",
+    "0x16a85a",
+    "0x16a875",
+    "0x16a89d"
+   ],
+   "combination": 4,
+   "file_offset": "0x11c874"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x320",
+   "ram": "0x211c920",
+   "bytes": 75,
+   "reserved": 75,
+   "vacated": [],
+   "source_offsets": [
+    "0x16a8bc",
+    "0x16a8dd",
+    "0x16a8f4"
+   ],
+   "combination": 5,
+   "file_offset": "0x11c920"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x36c",
+   "ram": "0x211c96c",
+   "bytes": 75,
+   "reserved": 75,
+   "vacated": [],
+   "source_offsets": [
+    "0x16a904",
+    "0x16a925",
+    "0x16a93c"
+   ],
+   "combination": 6,
+   "file_offset": "0x11c96c"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x3b8",
+   "ram": "0x211c9b8",
+   "bytes": 141,
+   "reserved": 141,
+   "vacated": [],
+   "source_offsets": [
+    "0x16a94c",
+    "0x16a96c",
+    "0x16a98e"
+   ],
+   "combination": 7,
+   "file_offset": "0x11c9b8"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x448",
+   "ram": "0x211ca48",
+   "bytes": 129,
+   "reserved": 129,
+   "vacated": [],
+   "source_offsets": [
+    "0x16a9b8",
+    "0x16a9dc",
+    "0x16a9f9",
+    "0x16aa08"
+   ],
+   "combination": 8,
+   "file_offset": "0x11ca48"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x4cc",
+   "ram": "0x211cacc",
+   "bytes": 106,
+   "reserved": 106,
+   "vacated": [],
+   "source_offsets": [
+    "0x16aa28",
+    "0x16aa45",
+    "0x16aa5a"
+   ],
+   "combination": 9,
+   "file_offset": "0x11cacc"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x538",
+   "ram": "0x211cb38",
+   "bytes": 182,
+   "reserved": 182,
+   "vacated": [],
+   "source_offsets": [
+    "0x16aa84",
+    "0x16aaa4",
+    "0x16aacb",
+    "0x16aaf2"
+   ],
+   "combination": 10,
+   "file_offset": "0x11cb38"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x5f0",
+   "ram": "0x211cbf0",
+   "bytes": 114,
+   "reserved": 114,
+   "vacated": [],
+   "source_offsets": [
+    "0x16ab14",
+    "0x16ab37",
+    "0x16ab4f"
+   ],
+   "combination": 11,
+   "file_offset": "0x11cbf0"
+  },
+  {
+   "date": "2026-10-02",
+   "fix": "ev_team_v16_local",
+   "pool": "retired_atlas_ev_team",
+   "offset": "0x664",
+   "ram": "0x211cc64",
+   "bytes": 54,
+   "reserved": 54,
+   "vacated": [],
+   "source_offsets": [
+    "0x16abbc",
+    "0x16abce",
+    "0x16abe0"
+   ],
+   "combination": 13,
+   "file_offset": "0x11cc64"
+  },
+  {
+   "date": "2026-10-03",
+   "fix": "twilight_resident_brief_local",
+   "pool": "retired_atlas_briefing",
+   "source": "zh/placements/briefing_blobs.json",
+   "offset": "0x0",
+   "file_offset": "0x121000",
+   "ram": "0x02121000",
+   "bytes": 41944,
+   "reserved": 41944,
+   "vacated": [],
+   "retired_autoload_home": "0x023E7000",
+   "note": "Retired original atlas tail; font literal redirected to 0x023027A0. Former high RAM home is forbidden, not a reusable cave."
   }
  ]
 }

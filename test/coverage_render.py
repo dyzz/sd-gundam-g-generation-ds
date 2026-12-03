@@ -18,7 +18,8 @@
 Coverage: stage dialogue segments, barks, cut-ins, battle banks, library and
 hangar banks, arena banks (briefings, pools, caves, ui names), plus all six
 candidate-ROM gallery resources: 54 EV titles, 274 character names+series,
-and 239 unit names+series.  ~27k lines, runs in well under a minute — this
+239 unit names+series, and the actual 15 native special TEAM attack chains.
+~27k lines, runs in well under a minute — this
 replaces "hire people to play the game".
 
 Usage:
@@ -28,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import struct
 import sys
 from pathlib import Path
 
@@ -38,7 +40,9 @@ sys.path.insert(0, str(REPO / "test"))
 from render_oracle import Oracle, TRAMPOLINE_SPLIT  # noqa: E402
 from utils import text_codec as tc  # noqa: E402
 from utils.extract import walkers  # noqa: E402
+from utils.extract import layout as L  # noqa: E402
 from utils.extract.gamerom import GameROM  # noqa: E402
+from utils.extract.team import read_record_from_arm9  # noqa: E402
 
 RENDERB = json.loads((REPO / "data/renderb_charset.json").read_text())["slots"] \
     if (REPO / "data/renderb_charset.json").exists() else {}
@@ -58,6 +62,7 @@ def _has_cjk(s: str) -> bool:
 BANK_JSONS = [
     ("data/zh/placements/battle_name_pool.json", "bank"),
     ("data/zh/placements/briefing_blobs.json", "stage"),
+    ("data/zh/ev_extra_text.json", "stage"),
     ("data/zh/event_text.json", "stage"),
     ("data/zh/placements/idcmd_detail_pool.json", "stage"),
     ("data/zh/placements/resident_caves.json", "bank"),
@@ -148,12 +153,51 @@ def _iter_gallery_corpus(rom_path: Path):
                 )
 
 
+def _iter_special_team_corpus(rom_path: Path):
+    """Read displayed TEAM segments through the candidate's native table.
+
+    The immutable JP dump supplies stable source identities; actual bytes come
+    only from the candidate's 15 table roots, resolved through its boot-time
+    autoload map. Native bark headers, page commands and chain-end commands are
+    excluded from glyph analysis. Shared JP record identities are covered once;
+    separate JP records that share one translated chain retain their identities.
+    """
+    rom = GameROM(rom_path)
+    source = json.loads((REPO / "data/jp/team_attack.json").read_text())
+    combinations = source["combinations"]
+    if len(combinations) != L.SPECIAL_TEAM_COUNT:
+        raise ValueError("special TEAM coverage JP catalogue count changed")
+    seen: set[str] = set()
+    for combination in combinations:
+        site = L.SPECIAL_TEAM_TABLE + combination["index"] * L.SPECIAL_TEAM_TABLE_STRIDE
+        root = struct.unpack_from("<I", rom.arm9, site)[0]
+        offset = rom.file_off(root)
+        if offset is None:
+            raise ValueError(f"special TEAM coverage cannot resolve {root:#010x}")
+        for chain_index, source_offset in enumerate(combination["record_offsets"]):
+            record = read_record_from_arm9(rom.arm9, offset)
+            final = chain_index == len(combination["record_offsets"]) - 1
+            if record["continuation"] == final:
+                raise ValueError(f"special TEAM coverage chain end changed at {source_offset}")
+            if source_offset not in seen:
+                seen.add(source_offset)
+                for page, segment in enumerate(record["text_segments"]):
+                    payload = bytes.fromhex(segment["raw_hex"])
+                    yield (
+                        f"team/arm9@{source_offset}#page={page}",
+                        "stage",
+                        payload,
+                        tc.decode(payload),
+                    )
+            offset = int(record["next_offset"], 16)
+
+
 def iter_corpus(rom_path: Path):
     """Yield (source_id, surface, payload_bytes, doc_text).
 
     File-backed translation JSON remains the source for legacy surfaces;
-    gallery payloads come from ``rom_path`` because their six NitroFS files
-    are rebuilt string banks whose final offsets and bytes must be covered.
+    Gallery and native special TEAM payloads come from ``rom_path`` because
+    their final offsets and displayed bytes must be covered.
     """
     for rel, surface in BANK_JSONS:
         p = REPO / rel
@@ -193,6 +237,7 @@ def iter_corpus(rom_path: Path):
                 yield (f"stages/{p.name}@{r.get('jp_offset', r.get('offset'))}",
                        "stage", bytes.fromhex(r["zh_hex"]), r.get("zh", r.get("zh_text", "")))
     yield from _iter_gallery_corpus(rom_path)
+    yield from _iter_special_team_corpus(rom_path)
 
 
 def glyph_checks(oracle: Oracle, atlas_slots: int):

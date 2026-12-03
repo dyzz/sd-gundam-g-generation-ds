@@ -87,9 +87,9 @@ Everything not listed above (3,126 files incl. `sound_data.sdat`) is byte-identi
 ─ appended payloads (translated build only; contiguous in file AND in RAM) ─
 0x023027A0  glyph atlas       (autoload #3)  0x25F80 B = 4,320 slots × 36 B   file 0x1B6DA0
 0x02328720  relocated pool A  (autoload #4)  0x2028C B                        file 0x1DCD20
-0x023E7000  relocated pool B  (autoload #5)  0x0A3D8 B                        file 0x1FCFAC
-            new 5-entry autoload list @ file 0x207384 (RAM 0x02207384), 0x3C B;
-            arm9 image ends at file 0x2073C0
+0x02121000  resident pool B (retired JP atlas) 0x0A3D8 B                       file 0x121000
+            new 4-entry autoload list @ file 0x1FCFAC (RAM 0x021FCFAC), 0x30 B;
+            arm9 image ends at file 0x1FCFDC
 ─ fixed runtime regions (same in JP and translated) ─
 [0x021B6860, 0x023027A0)  crt0 BSS-clear range (StaticBssStart..StaticBssEnd)
  0x0232C800               stage (_STG) load buffer base, size 0x13800 → ends 0x02340000
@@ -97,7 +97,8 @@ Everything not listed above (3,126 files incl. `sound_data.sdat`) is byte-identi
 [0x02340000, 0x023489AC)  upper work buffer
  0x02348A00               arena-lo (heap base) in the translated build (JP: 0x023027A0)
  0x023C0000               arena-hi (heap top; unchanged)
-[0x023E7000, 0x023F13D8)  relocated pool B — ABOVE arena-hi ⇒ never heap-touched (always safe)
+[0x02121000, 0x0212B3D8)  resident pool B — inside retired atlas, before BSS
+[0x023EC000, 0x023FC000)  nds-bootstrap first ROM-in-RAM preload window (forbidden)
  0x027C0000               DTCM (renderer contexts/scratch live here — invisible to main-RAM dumps)
  0x01FF8000               ITCM
 0xFFFF0104 / 0xFFFF0108   BIOS unhandled data-abort spin (every hard "black screen" freeze
@@ -108,7 +109,7 @@ Key derived facts:
 
 * **File↔RAM delta for the appended block:** file `[0x1B6DA0, 0x1FCFAC)` maps to RAM
   `[0x023027A0, 0x023489AC)` with a single delta **`+0x0214BA00`** (atlas + pool A are
-  contiguous in both spaces). Pool B's delta is `+0x021EA054`.
+  contiguous in both spaces). Pool B is resident (RAM = file + `0x02000000`).
 * **Why the atlas sits at exactly `0x023027A0`:** that address is `StaticBssEnd` — the
   *exclusive* upper bound of the crt0 BSS clear — and was the original arena-lo. Anything
   appended *below* it is zero-filled at boot; anything at/above it and below the (bumped)
@@ -120,7 +121,7 @@ Key derived facts:
   gameplay. The rest of that band gets overwritten by the stage loader / growing combat heap
   — the source of a whole class of "renders garbage only deep into the game" bugs (see
   `LESSONS_LEARNED.md`, memory section). Strings that must survive every stage live either in
-  the resident image (< `0x021B6DB8`) or in pool B (`0x023E7000`, above arena-hi).
+  the resident image (< `0x021B6DB8`) including pool B (`0x02121000`, retired original atlas).
 * The **work-buffer growth is roster/progress-dependent**: nominal top `0x02337040`,
   observed overflow to `0x02337CC4` on early saves and past `0x0233F400` by mid-game saves.
   No fixed "safe dead band" exists inside `[0x0232C800, 0x02340000)`.
@@ -148,9 +149,8 @@ for each 12-byte list entry {ramAddr, size, bssSize}:
   `+0x10` StaticBssEnd (`0x023027A0`). Only the first two words are patched.
 * **JP list** (file `0x1B6DA0`): 2 entries — ITCM `{0x01FF8000, 0x520, 0}`,
   DTCM `{0x027C0000, 0x020, 0}`.
-* **Translated list** (file `0x207384`): 5 entries — ITCM, DTCM, then
-  `{0x023027A0, 0x25F80, 0}` (glyph atlas), `{0x02328720, 0x2028C, 0}` (pool A),
-  `{0x023E7000, 0xA3D8, 0}` (pool B). Adjacency must be exact: the payloads are inserted at
+* **Local translated list** (file `0x1FCFAC`): 4 entries — ITCM, DTCM, then
+  `{0x023027A0, 0x25F80, 0}` (glyph atlas), `{0x02328720, 0x2028C, 0}` (pool A). Adjacency must be exact: the payloads are inserted at
   file `0x1B6DA0` (displacing the old list), and
   `0x520 + 0x20 + ΣpayloadSizes == newListFileOff − 0x1B6860` or the source cursor lands in
   the wrong place. Payload sizes must be multiples of 4 (the copy loop is word-wise).
@@ -168,14 +168,14 @@ RAM = `0x02000000 + file` unless stated. JP→ZH columns show patched literals.
 | what | file | RAM / value |
 |---|---|---|
 | autoload copier routine | `0x9C4` | `0x020009C4` (called from crt0 `0x02000888`) |
-| ModuleParams | `0xB0C` | ListStart JP `0x021B6DA0` → ZH `0x02207384`; ListEnd JP `0x021B6DB8` → ZH `0x022073C0`; AutoloadStart/BssStart `0x021B6860`; BssEnd `0x023027A0` (all others unchanged) |
+| ModuleParams | `0xB0C` | ListStart JP `0x021B6DA0` → ZH `0x021FCFAC`; ListEnd JP `0x021B6DB8` → ZH `0x021FCFDC`; AutoloadStart/BssStart `0x021B6860`; BssEnd `0x023027A0` (all others unchanged) |
 | BSS clear range | — | `[0x021B6860, 0x023027A0)` — nothing translated may live here |
 | arena-lo literal | `0xA48F8` | JP `0x023027A0` → ZH **`0x02348A00`** (heap base, bumped above the payloads) |
 | arena-hi literal | `0xA496C` | `0x023C0000` (unchanged; do not touch) |
 | glyph-atlas autoload payload | `0x1B6DA0` | → RAM `0x023027A0`, `0x25F80` B (4,320 × 36) |
 | pool A autoload payload | `0x1DCD20` | → RAM `0x02328720`, `0x2028C` B |
-| pool B autoload payload | `0x1FCFAC` | → RAM `0x023E7000`, `0xA3D8` B; mission briefings, 18 BackStage help strings, and chapter titles |
-| new autoload list | `0x207384` | 5 × 12 B; arm9 image ends `0x2073C0` |
+| pool B resident payload | `0x121000` | → RAM `0x02121000`, `0xA3D8` B; mission briefings, 18 BackStage help strings, and chapter titles |
+| new autoload list | `0x1FCFAC` | 4 × 12 B; arm9 image ends `0x1FCFDC` |
 
 ### 4.2 Text decode / render engine
 
@@ -210,6 +210,22 @@ RAM = `0x02000000 + file` unless stated. JP→ZH columns show patched literals.
 | engine-B BG2 (info panels) | — | char base `0x06200000`, map base `0x0620F000`; BackStage list map base `0x06009800`; fixed ID-page cells `0x0620F1B0/B2` |
 | panel compose scratches | — | 1db → `0x027C37D4`; 1da → `0x027C36F4`; defense compose `0x027C37F0`; per-panel scratch `0x0227D5A0` (dispatch `0x0209EBAC`) |
 
+The local EV/TEAM extension reserves file `0x11C600..0x11CC9C` (RAM
+`0x0211C600..0x0211CC9C`) in the retired atlas, after the rendering caves.
+Its first 48 bytes contain four EV03 fragments; the remaining bytes contain
+13 deduplicated native TEAM chains, reached by the original 15 table entries.
+The builder rejects overlap with other head writers; the independent
+`special_team_dialogue` gate checks the actual resident bytes and original
+speaker/page/continuation topology. Allocations are recorded in the relocation
+ledger. The separate local TWiLight fix embeds pool B at `0x02121000..0x0212B3D8`
+and removes its former fifth autoload entry; the font/UI entries and heap
+bounds remain unchanged.
+
+Do not place this extension at the previous arena-lo `0x02348A00`: the game
+loads `c3a.bin` directly into `0x02340000..0x02349584` during boot. A raised SDK
+arena-lo cannot protect data from that fixed-address CARD read. The failed
+candidate's live write hook identified the CARD store at `0x020A0AD6`.
+
 ### 4.3 Name / label / command data tables
 
 | what | file | RAM / layout |
@@ -242,7 +258,7 @@ RAM = `0x02000000 + file` unless stated. JP→ZH columns show patched literals.
 | 1e0 (special-defense desc) | RAM base `0x023594EC` | offtab arm9 `0x02178134`; drawer `0x02055BD8` (3 lines @ tile rows 0xC/0xE/0x10, same box); number code-drawn by `0x020559D4`; JP topology 3 stops/record. Units with no defense take the static-label path (`0x02055CEE` → label `0x14AE47`), not the 1e0 drawer |
 | special-defense type-name pool | `0xB6E6A` | `0x020B6E6A` (Iフィールド etc.); name/quote arena `0x020B5xxx–0x020B7xxx` (primary-dict-encoded, strings shared) |
 | bark format processor | — | `0x02065750`; token-truncation fix: veneer @ `0x6588E` → cave @ `0x190014` |
-| briefing (作戦内容) table | `0x1985A4..0x1A626B` | record table; ZH text blobs live in pool B (`0x023E7000`); viewer decode_run tail hook @ `0x1330E`, return-fixup global @ `0x18F47C` |
+| briefing (作戦内容) table | `0x1985A4..0x1A626B` | record table; ZH text blobs live in pool B (`0x02121000`); viewer decode_run tail hook @ `0x1330E`, return-fixup global @ `0x18F47C` |
 | captain badge tiles | — | `388.bin` BG tiles (graphics); force-HUD `478.bin`; terrain `48a.bin` (see §1 table) |
 | compressed squad sub-menu | — | expander pc `0x020A0A86` → transient buffer `0x023B7000`; combat-UI decompressor target ~`0x023B0000` (wordcopy `0x0200D836`, map composer `0x020660DE`) — custom codec, never translated (owner won't-fix) |
 
@@ -315,3 +331,18 @@ fall into these classes (each must be reproducible by the build):
 5. **The appended tail** — atlas + pools + autoload list (§2/§3).
 
 Anything outside these classes in an arm9 diff is a bug.
+
+
+### Local TWiLight compatibility candidate (2026-10-03)
+
+The supplied v2.16.0 nds-bootstrap dump has ROM-in-RAM enabled and FNT/FAT
+cache disabled. Its first ROM preload maps into the main-RAM mirror backing
+`0x023EC000..0x023FC000`. The historical high pool B overwrote the FNT/FAT
+prefix in that window. This is distinct from the loader's optional `03700000`
+FNT/FAT cache. Moving pool B to `023D7000` also fails because the game writes
+there. The local builder instead reserves file `121000..12B3D8` in the retired
+JP atlas (`11A2A0..12D770`), preserves the bank bytes and offsets, retargets all
+consumers, and removes the high-RAM autoload. Donor ownership is in the ledger;
+the builder rejects other writers/allocations and the static gate requires zero
+preload-window overlap. Static checks and py-desmume are separate from actual
+TWiLight/DSi/3DS acceptance, which remains pending.

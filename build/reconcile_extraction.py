@@ -21,6 +21,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
+import struct
 import sys
 from pathlib import Path
 
@@ -30,6 +32,7 @@ sys.path.insert(0, str(REPO))
 from utils.extract import layout as L  # noqa: E402
 from utils.extract import walkers as W  # noqa: E402
 from utils.extract.gamerom import GameROM  # noqa: E402
+from utils.extract.team import special_team_attacks  # noqa: E402
 
 DATA = REPO / "data"
 
@@ -57,6 +60,106 @@ class Report:
 
 def _j(rel: str) -> dict:
     return json.loads((DATA / rel).read_text())
+
+
+def _independent_special_team_universe(arm9: bytes) -> dict[int, int]:
+    """Walk native table chains without using the canonical record parser.
+
+    This second grammar implementation is intentionally small and decoder-free:
+    each row supplies a start pointer, 00 03 separates displayed segments,
+    00 03 00 02 advances to another framed record, and 00 03 00 01 stops.
+    Token low bytes are skipped before looking for these controls.
+    """
+    found: dict[int, int] = {}
+    for index in range(L.SPECIAL_TEAM_COUNT):
+        table = L.SPECIAL_TEAM_TABLE + index * L.SPECIAL_TEAM_TABLE_STRIDE
+        off = struct.unpack_from("<I", arm9, table)[0] - L.RAM_BASE
+        while True:
+            if not L.SPECIAL_TEAM_TEXT_LO <= off < L.SPECIAL_TEAM_TEXT_HI:
+                raise ValueError(f"independent special TEAM pointer outside source band: {off:#x}")
+            if arm9[off:off + 2] != b"\x00\x05" or arm9[off + 4:off + 6] != b"\x00\x06":
+                raise ValueError(f"independent special TEAM header mismatch: {off:#x}")
+            pos = start = off + L.SPECIAL_TEAM_RECORD_HEADER_SIZE
+            segments = 0
+            while pos < L.SPECIAL_TEAM_TEXT_HI:
+                if arm9[pos] >= 0xE0:
+                    pos += 2
+                    continue
+                if arm9[pos:pos + 2] == b"\x00\x03":
+                    segments += pos > start
+                    if arm9[pos + 2:pos + 4] in (b"\x00\x01", b"\x00\x02"):
+                        continuation = arm9[pos + 3] == 2
+                        end = pos + 4
+                        break
+                    pos += 2
+                    start = pos
+                    continue
+                if arm9[pos] == 0:
+                    raise ValueError(f"independent special TEAM unknown body command: {pos:#x}")
+                pos += 1
+            else:
+                raise ValueError(f"independent special TEAM missing terminator: {off:#x}")
+            if off in found and found[off] != segments:
+                raise ValueError(f"independent special TEAM aliased framing mismatch: {off:#x}")
+            found[off] = segments
+            if not continuation:
+                break
+            off = end
+    return found
+
+
+def special_team_reconciliation_rows(rom: GameROM, mapping: dict) -> list[tuple]:
+    """Enforce both key ownership and complete special-TEAM body coverage."""
+    extracted = special_team_attacks(rom)
+    by_off = {int(r["offset"], 16): r for r in extracted["records"]}
+    entries = mapping.get("entries", [])
+    total = matched = 0
+    notes = []
+    translated = set()
+    seen = set()
+    for entry in entries:
+        total += 1
+        try:
+            off = int(entry["offset"], 16)
+        except (KeyError, TypeError, ValueError):
+            notes.append(f"special TEAM malformed offset: {entry.get('offset')!r}")
+            continue
+        if off in seen:
+            notes.append(f"special TEAM duplicate translation key {off:#x}")
+            continue
+        seen.add(off)
+        source = by_off.get(off)
+        if source is None:
+            notes.append(f"special TEAM {off:#x}: no reachable source record")
+            continue
+        if entry.get("passthrough") is True:
+            if not source["ellipsis_only"] or "lines" in entry:
+                notes.append(f"special TEAM {off:#x}: passthrough is only legal for ellipsis without lines")
+                continue
+        else:
+            lines = entry.get("lines")
+            if not isinstance(lines, list) or len(lines) != len(source["text_segments"]):
+                notes.append(f"special TEAM {off:#x}: expected {len(source['text_segments'])} translated segments")
+                continue
+            if any(not isinstance(line, str) or not line.strip() or "\x00" in line
+                   or re.search(r"[\u3040-\u30ff]", line) for line in lines):
+                notes.append(f"special TEAM {off:#x}: empty, control-containing or Japanese translation segment")
+                continue
+        matched += 1
+        translated.add(off)
+    rows = [("special TEAM translation keys", total, matched, notes)]
+    missing = sorted(set(by_off) - translated)
+    rows.append(("special TEAM body coverage", len(by_off), len(by_off) - len(missing),
+                 [f"special TEAM {off:#x}: no valid explicit translation/passthrough" for off in missing]))
+    independent = _independent_special_team_universe(rom.arm9)
+    missing = [off for off, count in independent.items()
+               if off not in by_off or len(by_off[off]["text_segments"]) != count]
+    extra = sorted(set(by_off) - set(independent))
+    rows.append(("gate-universe special TEAM", len(independent) + len(extra),
+                 len(independent) - len(missing),
+                 [f"special TEAM {off:#x}: independent record/segment missing from dump" for off in missing]
+                 + [f"special TEAM {off:#x}: dumped record absent from independent table scan" for off in extra]))
+    return rows
 
 
 def main() -> int:
@@ -460,6 +563,12 @@ def main() -> int:
         else:
             notes.append(f"event@{e['offset']}: no extracted block")
     rep.add("arenas/event_text_blocks", total, matched, notes)
+
+    # Resident special TEAM is a distinct ARM9 owner; ordinary 1de bark edits
+    # cannot cover it.  Every reachable record is explicit, including ellipsis
+    # passthrough, so a missing translation is a permanent reconciliation fail.
+    for row in special_team_reconciliation_rows(rom, _j("zh/team_attack.json")):
+        rep.add(*row)
 
     # ---- 10. direction 2: gate universe covered ------------------------------------
     # The static gates' independent stage-block scan (bytewise 0x15 heuristic)

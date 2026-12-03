@@ -5,8 +5,10 @@
 **SD Gundam G Generation DS**（任天堂 DS，日版）完整独立汉化构建系统<br>
 一条命令，把日版卡带镜像转换为完整汉化 ROM。
 
-**最新版本 · v1.6** — 界面汉化收尾（标题页 / BackStage / 设置 / 章节标题 / 图鉴）<br>
-<sub>汉化 ROM sha1 <code>d5f8f7544241769b192abed7cca3d503515cb740</code>（30,364,008 字节）</sub>
+**本地测试版 · v1.6 + EV / TEAM 补译 + TWiLight 常驻区修复候选（2026-10-03）**<br>
+补齐 9 处 EV 遗漏，以及特殊 TEAM 攻击 43 条有内容记录（34 组不同台词）；保留 6 条纯省略号记录，并统一两处正文人名。<br>
+简报／帮助／关卡标题库迁入退役字库常驻区，移除冲突的高地址自动加载；实际 TWiLight 硬件验收待完成。<br>
+<sub>汉化 ROM sha1 <code>7e3563e7e73d88617edb999280182751b618ae02</code>（30,322,024 字节）</sub>
 
 </div>
 
@@ -234,15 +236,15 @@ python3 -m venv .venv
 .venv/bin/python build/build.py "0098 - SD Gundam G Generation DS (Japan).nds" sd-gundam-g-generation-zh.nds
 ```
 
-预期输出：
+本地 EV／TEAM 补译及 TWiLight 内存冲突修复候选的预期输出（尚未实机验收）：
 
 ```
-[build] final ROM sha1 d5f8f7544241769b192abed7cca3d503515cb740  (MATCHES the shipped translation)
-[build] wrote sd-gundam-g-generation-zh.nds  (30,364,008 bytes)
+[build] final ROM sha1 7e3563e7e73d88617edb999280182751b618ae02  (MATCHES the shipped translation)
+[build] wrote sd-gundam-g-generation-zh.nds  (30,322,024 bytes)
 ```
 
 追加 `--pad32m 路径` 可同时输出补齐到 32 MiB 的镜像（部分烧录卡要求 2 的幂
-大小；sha1 `80cc3a81297e3c7c02b2e042c2cd4d371a5f33c9`）。
+大小；sha1 `16c14907e2c5d4fed878f99a774621453fadc122`）。
 
 输入必须是 sha1 为 `12443b91297a57bcd2ace8da989c26ae635a79fd`（33,554,432
 字节）的日版卡带镜像——构建会校验它以及 `data/manifest.json` 中记录的每个
@@ -295,8 +297,8 @@ python3 -m venv .venv
 1. **代码段（arm9）** —— 将汉化后的名称表（机体、武器、驾驶员、ID指令、
    能力、部件）、界面标签、文本宏字典、字符串池及剧情/作战简报文本写入
    日版镜像；应用约 36 处有文档记载的代码补丁（渲染路径修正与游戏性
-   调整）；将 12×12 中文字库图集和两个重定位字符串库作为开机自动加载
-   数据追加到镜像尾部。
+   调整）；将简报／帮助／关卡标题库写入退役的原日文字库常驻区；将 12×12
+   中文字库图集和界面名称库作为开机自动加载数据追加到镜像尾部。
 2. **关卡对话** —— 重建全部 101 个 `_STG*.bin` 关卡文件：植入汉化对话块
    （允许增长）、重定位所有绝对指针、保持文件头各表 4 字节对齐。
 3. **数据文件** —— 重建 20 个杂项文件：战斗喊话、必杀技名台词、效果/能力

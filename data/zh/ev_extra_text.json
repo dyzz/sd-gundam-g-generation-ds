@@ -1,0 +1,26 @@
+{
+ "_about": "RenderA-direct EV03 replay fragments in the retired original glyph-atlas tail at RAM 0x0211C600. The resident bank also holds native special TEAM chains. Each fragment includes its NUL and is reached by a length-locked inline event pointer; allocations are tracked in placements/relocation_ledger.json.",
+ "ram_base": "0x0211C600",
+ "entries": [
+  {
+   "offset": "0x1",
+   "text": "西格…",
+   "payload_hex": "e7f8e8240900"
+  },
+  {
+   "offset": "0x7",
+   "text": "没能…遵守约定…",
+   "payload_hex": "e7d8e7c609ec40e8a8e9ace8670900"
+  },
+  {
+   "offset": "0x16",
+   "text": "抱歉…",
+   "payload_hex": "e922e9270900"
+  },
+  {
+   "offset": "0x1C",
+   "text": "瑟拉啊啊啊啊——！！",
+   "payload_hex": "e8aae7c2e7c3e7c3e7c3e7c3ebafebaf060600"
+  }
+ ]
+}

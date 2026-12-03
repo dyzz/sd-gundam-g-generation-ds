@@ -53,7 +53,7 @@ class GameROM:
     # -- glyph banks ----------------------------------------------------------
     def _load_glyph_banks(self):
         if self.is_zh:
-            # Parse the 5-entry autoload list to find the appended atlas+pools.
+            # Parse the autoload list to find the appended atlas+pools.
             # The boot copier reads its SOURCE continuously from AutoloadStart
             # (0x1B6860): ITCM, DTCM (image head), then the appended payloads at
             # 0x1B6DA0 — the file cursor starts at 0x1B6860 (ROM_STRUCTURE §3).

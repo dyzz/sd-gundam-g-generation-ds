@@ -881,34 +881,17 @@ EVENT_LOOKUP_TABLE_SHA1 = "7be19f5b3793a692d748f2433321e6323c5aa3f0"
 JP_STRINGS_LO, JP_STRINGS_HI = 0x020B0000, 0x021B6DB8
 # Legitimate homes for a RELOCATED string pointer in a translated build:
 RESIDENT_POOL_LO, RESIDENT_POOL_HI = 0x02180000, 0x021A0000
-# The autoload banks accept relocated pointers ONLY in their always-live spans:
-# pool A's durable FRONT [0x02328720, 0x0232C800) (everything above is overlaid
-# by the stage/work buffers at runtime) and pool B above arena-hi.  The former
-# wide acceptance band [0x02300000, 0x02400000) would have passed a repoint into
-# the stage buffer / heap / BSS — bands where strings render live garbage or
-# freeze (LESSONS C1); narrowing it makes the repoint rule a real invariant.
+# Durable UI front and resident brief/help/title bank. Stage/work-buffer space
+# above the UI front remains forbidden for name relocations.
 RELOC_POOL_A_FRONT = (0x02328720, 0x0232C800)
-RELOC_POOL_B = (0x023E7000, 0x02400000)
-
-# The heap ceiling (arena-hi): pool B lives above it, which is why it needs no
-# heap change.  See utils/arm9_layout.py.
+RELOC_POOL_B = (0x02121000, 0x0212B3D8)
 ARENA_HI = 0x023C0000
 
-# nds-bootstrap's NitroFS FNT/FAT cache, main-RAM backing.  Moved down to
-# 0x03700000 by nds-bootstrap commit 15ef2364 (2024-12-16), shipped in v2.3.0 /
-# TWiLight Menu++ v27.12.3.  Anything of ours living here is destroyed by the
-# loader before the game ever runs (issue #26).
-NDS_BOOTSTRAP_FNT_FAT = (0x023EC1E8, 0x023F8F98)
-
-# RATCHET (issue #26, OPEN).  Pool B at 0x023E7000 + 0xA3D8 currently reaches
-# 20,976 bytes into that window, so TWiLight >= v27.12.3 corrupts the tail.
-# It cannot simply be moved down: [0x023C0000, 0x023E7000) is live game memory
-# (measured — see the gate docstring), and the largest free hole there is only
-# 0x749C bytes against a 0xA3D8 bank.  Until someone splits the bank or finds
-# another home, this number may only go DOWN.  It silently went UP once (PR #24
-# grew the bank from 0x98FC to 0xA3D8, +2,780 bytes of overlap) with every gate
-# green; that is what this ratchet exists to prevent.
-POOL_B_KNOWN_LOADER_OVERLAP = 20976
+# ROM-in-RAM first preload window, main-RAM mirror backing (issue #26).
+# nds-bootstrap ed9e3ca0 (2024-12-23, v2.3.0) changed ROM_LOCATION from
+# 0x0C400000 to 0x0C3EC000. The v2.16.0 dump has ROM-in-RAM enabled and
+# FNT/FAT-cache disabled. Keep clear of the whole window, not only the tables.
+NDS_BOOTSTRAP_ROM_PRELOAD = (0x023EC000, 0x023FC000)
 
 # Name-pointer reader band (deploy/nameplate freeze class): unit-name
 # (master 0xB94BC +0x00) and pilot/character-name (char-DB 0xDCF18 +0x04)
@@ -3578,8 +3561,12 @@ def gate_bank_onebyte_regression(rep, ctx, update=False):
         "data/zh/files/battle/special_defenses.json": ("edits", "zh_hex", "offset"),
     }
 
-    def one_bytes(hexs: str) -> list[int]:
+    def one_bytes(hexs: str, script=False) -> list[int]:
+        from utils import text_codec
         b = bytes.fromhex(hexs)
+        if script:
+            # Inline bank addresses are VM operands, not visible glyphs.
+            b = text_codec.mask_inline_bank_pointers(b, script_banks)
         vals, i = set(), 0
         while i < len(b):
             if b[i] >= 0xE0 and i + 1 < len(b):
@@ -3590,6 +3577,14 @@ def gate_bank_onebyte_regression(rep, ctx, update=False):
             i += 1
         return sorted(vals)
 
+    script_banks = []
+    for rel in ("placements/briefing_blobs.json", "ev_extra_text.json"):
+        bank = json.loads((repo / "data/zh" / rel).read_text())
+        lo = int(bank["ram_base"], 16)
+        size = (int(bank["size"], 16) if "size" in bank else
+                max(int(e["offset"], 16) + len(bytes.fromhex(e["payload_hex"]))
+                    for e in bank["entries"]))
+        script_banks.append((lo, lo + size))
     current: dict[str, dict[str, list[int]]] = {}
     for rel, (list_key, hex_key, id_key) in surfaces.items():
         doc = json.loads((repo / rel).read_text())
@@ -3597,7 +3592,7 @@ def gate_bank_onebyte_regression(rep, ctx, update=False):
         for r in doc.get(list_key, []):
             hx = r.get(hex_key)
             if hx:
-                recs[r[id_key]] = one_bytes(hx)
+                recs[r[id_key]] = one_bytes(hx, rel == "data/zh/event_text.json")
         current[rel] = recs
 
     base_path = GOLDEN / "bank_onebyte_baseline.json"
@@ -3886,6 +3881,28 @@ def gate_zh_reconciliation(rep, ctx):
         fails = [ln.strip() for ln in r.stdout.splitlines() if ln.lstrip().startswith("FAIL")]
         rep.add("zh_reconciliation", False,
                 fails[0] if fails else r.stderr[-160:])
+
+
+def gate_special_team_dialogue(rep, ctx):
+    """Independently prove every native special TEAM chain, translation and
+    its exact retired-atlas resident ownership from source and candidate ROM bytes."""
+    from special_team_check import check_special_team
+
+    try:
+        source = GameROM(ctx["jp_rom_path"])
+        candidate = GameROM(ctx["rom_path"])
+        result = check_special_team(
+            source, candidate,
+            json.loads((REPO / "data/zh/team_attack.json").read_text()),
+            json.loads((REPO / "data/zh/ev_extra_text.json").read_text()),
+        )
+    except (ValueError, KeyError, TypeError, OSError, struct.error) as error:
+        rep.add("special_team_dialogue", False, str(error))
+        return
+    rep.add("special_team_dialogue", True,
+            f"{result['combinations']} native combinations; {result['content']} translated + "
+            f"{result['ellipsis']} ellipsis; {result['segments']} lines <=20 cells; "
+            f"exact retired-atlas resident pool {result['bank_ram']} +{result['bank_size']:#x}")
 
 
 def gate_gallery_titles(rep, ctx):
@@ -4418,82 +4435,70 @@ def gate_bio_line_geometry(rep, ctx):
 # placement span safety — strings planted on live zero-valued tables
 # =============================================================================
 def gate_autoload_bank_loader_safety(rep, ctx):
-    """Our autoload banks must not collide with the LOADER's own scratch.
+    """Require zero loader overlap and the resident retired-atlas bank contract.
 
-    The banks are placed in main-RAM gaps that the GAME never touches, which is
-    necessary but not sufficient: on a flashcart the game is not alone in RAM.
-    nds-bootstrap (the loader behind TWiLight Menu++) keeps its NitroFS FNT/FAT
-    cache in main RAM, and since nds-bootstrap commit 15ef2364 (2024-12-16,
-    shipped in v2.3.0 / TWiLight v27.12.3) that cache is backed by
-
-        [0x023EC1E8, 0x023F8F98)
-
-    Issue #26: the briefing/help bank (pool B) was planted at 0x023E7000 and
-    grew into that window, so the loader's FNT/FAT writes shredded the tail of
-    the bank and the game's next NitroFS lookup read a corrupted entry ->
-    Data Abort (PC 0x020A37F8).  Nothing caught it: every game-side gate is
-    green because the GAME never writes there, and the pool-B acceptance band
-    RELOC_POOL_B ran all the way to 0x02400000.  The overlap even deepened
-    silently when PR #24 grew the bank from 0x98FC to 0xA3D8.
-
-    The obvious remedy — slide the bank down 0x10000 — was BUILT AND TESTED and
-    does NOT work: [0x023C0000, 0x023E7000) is live game memory, not a gap.  A
-    py-desmume run of the relocated build hangs at boot (PC 0x020A4FC8) and the
-    game overwrites 5,068 bytes of the bank within 20 frames, while the same
-    measurement at 0x023E7000 shows the bank byte-perfect forever.  The largest
-    free hole below 0x023E7000 is 0x749C bytes against a 0xA3D8 bank, so a real
-    fix has to split the bank or find another home.
-
-    So this is a RATCHET, not a clean invariant: the overlap may only shrink.
-    Enforced against the BUILT image's own autoload list (not a constant), so
-    any future growth or re-homing of a bank is re-checked:
-      * the overlap with the FNT/FAT window never grows;
-      * pool B stays above the heap ceiling (arena-hi) so it needs no heap
-        change, which is why it was put up there in the first place.
+    The historical dump proves game pool B overwrote ROM-in-RAM NitroFS
+    tables. Sliding it to 023D7000 also fails: the game overwrites that home.
+    Pool B therefore lives in the retired JP atlas; the font renderer points
+    at the complete replacement atlas, and the fifth autoload is removed.
+    This is a byte/layout check, not TWiLight hardware acceptance.
     """
     az = ctx["a9"]
-    # module params -> the relocated 5-entry autoload list
-    list_start = int.from_bytes(az[0xB0C:0xB10], "little") - 0x02000000
-    list_end = int.from_bytes(az[0xB10:0xB14], "little") - 0x02000000
-    if not (0 < list_start < list_end <= len(az)) or (list_end - list_start) % 12:
+    problems = []
+    list_start, list_end = struct.unpack_from("<II", az, 0xB0C)
+    list_start -= RAM_BASE
+    list_end -= RAM_BASE
+    if not (0 < list_start < list_end <= len(az)) or list_end - list_start != 48:
         rep.add("autoload_bank_loader_safety", False,
-                f"autoload list bounds look wrong: {list_start:#x}..{list_end:#x}")
+                "local resident build requires exactly four bounded autoload entries")
         return
-
     banks = []
+    source = 0x1B6860
+    entries = []
     for off in range(list_start, list_end, 12):
-        ram, size, _bss = struct.unpack_from("<3I", az, off)
-        if size and ram >= 0x02000000:          # main-RAM payloads only
-            banks.append((ram, ram + size))
-
-    clo, chi = NDS_BOOTSTRAP_FNT_FAT
+        ram, size, bss = struct.unpack_from("<3I", az, off)
+        entries.append((ram, size, bss))
+        if size % 4 or source + size > list_start:
+            problems.append("autoload payload cursor/alignment is invalid")
+        source += size
+        if 0x02000000 <= ram < 0x02400000:
+            banks.append((ram, ram + size + bss))
+    if source != list_start:
+        problems.append("autoload source cursor does not end at list")
+    if entries != [(0x01FF8000, 0x520, 0), (0x027C0000, 0x20, 0),
+                   (0x023027A0, 0x25F80, 0), (0x02328720, 0x2028C, 0)]:
+        problems.append("font/UI or original ITCM/DTCM autoload layout changed")
+    banks.extend([(RAM_BASE, RAM_BASE + 0x1B6860), RELOC_POOL_B])
+    clo, chi = NDS_BOOTSTRAP_ROM_PRELOAD
     overlap = sum(max(0, min(hi, chi) - max(lo, clo)) for lo, hi in banks)
-    if overlap > POOL_B_KNOWN_LOADER_OVERLAP:
-        rep.add("autoload_bank_loader_safety", False,
-                f"autoload banks now reach {overlap} bytes into the nds-bootstrap "
-                f"FNT/FAT cache [{clo:08X},{chi:08X}), up from the tracked "
-                f"{POOL_B_KNOWN_LOADER_OVERLAP} (issue #26) — a bank grew into the "
-                "loader's scratch, deepening the TWiLight >= v27.12.3 Data Abort")
-        return
-    if overlap < POOL_B_KNOWN_LOADER_OVERLAP:
-        rep.add("autoload_bank_loader_safety", False,
-                f"overlap with the FNT/FAT cache shrank to {overlap} bytes — good; "
-                f"lower POOL_B_KNOWN_LOADER_OVERLAP to {overlap} to lock it in "
-                "(0 once the bank is fully clear, which closes issue #26)")
-        return
-
-    above = [(lo, hi) for lo, hi in banks if lo >= ARENA_HI]
-    if not above:
-        rep.add("autoload_bank_loader_safety", False,
-                "no autoload bank sits above the heap ceiling — pool B lost its "
-                f"home above arena-hi {ARENA_HI:08X}")
-        return
-    lo, hi = min(above)
-    state = ("clear of the nds-bootstrap FNT/FAT window" if not overlap
-             else f"overlapping it by {overlap} B — TRACKED, issue #26 OPEN")
-    rep.add("autoload_bank_loader_safety", True,
-            f"{len(banks)} autoload banks, {state}; pool B [{lo:08X},{hi:08X}) "
-            f"sits {lo - ARENA_HI:#x} above arena-hi")
+    if overlap:
+        problems.append(f"{overlap} bytes collide with loader preload window")
+    if struct.unpack_from("<I", az, 0x1315C)[0] != 0x023027A0:
+        problems.append("renderer still addresses the retired original atlas")
+    if (struct.unpack_from("<I", az, 0xA48F8)[0] != 0x02348A00
+            or struct.unpack_from("<I", az, 0xA496C)[0] != ARENA_HI):
+        problems.append("existing heap bounds changed")
+    pool = json.loads((REPO / "data/zh/placements/briefing_blobs.json").read_text())
+    lo, hi = RELOC_POOL_B
+    if (int(pool["ram_base"], 16), int(pool["size"], 16)) != (lo, hi-lo):
+        problems.append("resident briefing allocation metadata differs")
+    expected = bytearray(hi-lo)
+    documents = [pool] + [json.loads((REPO / "data" / rel).read_text())
+                          for rel in pool.get("fragments", [])]
+    for doc in documents:
+        for entry in doc["entries"]:
+            pos = int(entry["offset"], 16)
+            raw = bytes.fromhex(entry["payload_hex"])
+            if pos < 0 or pos + len(raw) > len(expected):
+                problems.append("resident bank payload exceeds reservation")
+                continue
+            expected[pos:pos+len(raw)] = raw
+    if az[lo-RAM_BASE:hi-RAM_BASE] != expected:
+        problems.append("resident brief/help/title payload differs from mapping")
+    rep.add("autoload_bank_loader_safety", not problems,
+            "; ".join(problems) if problems else
+            f"four autoload entries; resident pool B [{lo:08X},{hi:08X}); "
+            f"zero overlap with ROM preload [{clo:08X},{chi:08X}); heap preserved")
 
 
 def gate_placement_span_safety(rep, ctx):
@@ -4933,6 +4938,7 @@ GATES = [
     gate_offline_coverage,
     gate_extraction_fresh,
     gate_zh_reconciliation,
+    gate_special_team_dialogue,
 ]
 RATCHET_GATES = {gate_translation_coverage, gate_unit_weapon_names, gate_id_command_names,
                  gate_bank_onebyte_regression}

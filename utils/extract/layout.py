@@ -25,6 +25,8 @@ RENDERB_OFF = 0x133F14           # 8x16 UI font (renderB); spans to the system
 GLYPH_CELL = 36                  # 12x12 2bpp atlas cell bytes
 RENDERB_CELL = 32                # 8x16 2bpp renderB cell bytes
 ZH_ATLAS_RAM = 0x023027A0        # appended atlas RAM base in the ZH build
+ZH_BRIEF_RAM = 0x02121000        # retired resident JP atlas, after EV/TEAM caves
+ZH_BRIEF_SIZE = 0xA3D8           # briefing/help + chapter-title fragment
 TRAMPOLINE_SPLIT = 2196          # slot >= this -> renderA atlas even on renderB path
 MP_LIST_START = 0xB0C            # ModuleParams autoload-list start word
 AUTOLOAD_SRC_OFF = 0x1B6860      # autoload source cursor origin (ITCM+DTCM head)
@@ -186,10 +188,12 @@ EVENT_TEXT_LO, EVENT_TEXT_HI = 0x198555, 0x1AD75E   # full inline story-text reg
                                  # 0x1AD75E is the exclusive end of the final
                                  # EV replay text block, immediately followed by
                                  # VM opcode 06 at 0x1AD75E)
-EVENT_TEXT_VM_OPERAND_AUDIT_LO = 0x1AD536
-                                 # former exclusive bound; the newly exposed
-                                 # tail is instruction-audited so 0x15 bytes in
-                                 # CALL/GOTO/CGOTO target operands stay non-live
+EVENT_TEXT_VM_OPERAND_AUDIT_LO = 0x1AB95D
+                                 # audited CALL boundary preceding EV17's
+                                 # 0x1AB978 display. A 0x15 target byte at
+                                 # 0x1AB95F previously swallowed that display.
+                                 # This frontier also covers the EV40/EV48
+                                 # tail, keeping pointer bytes non-live.
 
 # ---------------------------------------------------------------------------
 # stage event-VM (dialogue script files _STG*.bin; disassembly-audited)
@@ -214,3 +218,22 @@ JP_STRING_BANDS = (
     (0xF9048, 0xFC650),          # ID-command detail pool (offtab + strings)
     POST_DICT_LABEL_BAND,
 )
+
+# ---------------------------------------------------------------------------
+# native special three-member TEAM attack dialogue (ARM9 resident barks)
+# ---------------------------------------------------------------------------
+# Matcher 02064C4C walks these 15 rows (first complete match wins), while the
+# player 02064AA4 reads their sequence pointer.  This is a separate owner from
+# the ordinary TEAM quotes in 1de.bin.  The fields are predicates, not three
+# fixed speaker slots: each must match one of the current battle members.
+SPECIAL_TEAM_TABLE = 0x16AC64
+SPECIAL_TEAM_TABLE_STRIDE = 0x1C
+SPECIAL_TEAM_COUNT = 15
+SPECIAL_TEAM_CONDITION_COUNT = 3
+SPECIAL_TEAM_CONDITION_STRIDE = 8  # u16 profile, cid, family; u8 flag, unused
+SPECIAL_TEAM_TEXT_LO = 0x16A5E0
+SPECIAL_TEAM_TEXT_HI = SPECIAL_TEAM_TABLE
+SPECIAL_TEAM_RECORD_HEADER_SIZE = 8  # 00 05 voiceset(u16) 00 06 cid(u16)
+SPECIAL_TEAM_PAGE_CONTROL = bytes.fromhex("00 03")
+SPECIAL_TEAM_CONTINUE = bytes.fromhex("00 03 00 02")
+SPECIAL_TEAM_FINAL = bytes.fromhex("00 03 00 01")

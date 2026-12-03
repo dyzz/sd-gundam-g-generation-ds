@@ -673,10 +673,10 @@ def event_text_blocks(rom: GameROM) -> list[dict]:
         end lets the outer scan resume at the real instruction boundary rather
         than trusting a coincidental 00 00 inside/following the pointer.
         """
-        # Preserve the established v1.3 extraction below the former exclusive
-        # bound.  This audit was introduced specifically for the newly exposed
-        # EV40/EV48 tail; applying it retroactively would reclassify hundreds of
-        # legacy linear-scan candidates and belongs in a dedicated migration.
+        # Preserve legacy extraction below the audited frontier. Extending the
+        # frontier requires reviewing the generated JP-record migration: the
+        # EV17 migration recovers its swallowed display without dropping any
+        # existing translation key. The later EV40/EV48 tail is covered too.
         if off < L.EVENT_TEXT_VM_OPERAND_AUDIT_LO:
             return None
         for distance in range(1, 5):

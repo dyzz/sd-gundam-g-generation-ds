@@ -24,13 +24,12 @@ two moves:
 
 2. APPENDED BANKS  [0x1B6DA0 ..)
    The original image ends with a 2-entry boot-time autoload list (ITCM/DTCM).
-   The translated image replaces that list with three extra autoload payloads and
-   a 5-entry list, so the boot code itself copies our data into RAM:
+   The translated image replaces that list with two extra autoload payloads and
+   a 4-entry list, so the boot code itself copies our data into RAM:
 
        [12x12 glyph atlas]   -> RAM 0x023027A0   data/font/atlas12.bin
        [UI/name string bank] -> RAM 0x02328720   data/zh/placements/ui_names_bank.json
-       [briefing/help bank]  -> RAM 0x023E7000   data/zh/placements/briefing_blobs.json
-       [5-entry autoload list]
+       [4-entry autoload list]
 
    The autoload loader walks the list forward while its SOURCE pointer advances
    continuously, so payload file order must equal list order; the ITCM/DTCM
@@ -40,11 +39,16 @@ two moves:
        at the byte where clearing STOPS, the byte the original heap began at;
      * the heap floor literal (arena-lo) is bumped past the UI bank so the heap
        can never overwrite it;
-     * the briefing/help bank lives above the heap ceiling (arena-hi 0x023C0000)
-       in a RAM gap that is zero in every game state, so it needs no heap change.
+     * the briefing/help/title bank occupies the retired resident JP atlas
+       at RAM 0x02121000, so it needs no heap change or autoload entry.
+       This avoids the nds-bootstrap ROM-in-RAM window 0x023EC000..0x023FC000.
    Module-params words at 0xB0C/0xB10 must point at the relocated list, the
    renderer's atlas base literal at 0x1315C at the relocated atlas, and the
    arena-lo literal at 0xA48F8 at the first free byte above the UI bank.
+
+   EV/special TEAM records use the original, retired glyph-atlas tail at
+   RAM 0x0211C600. It is inside the resident image, after every rendering cave,
+   and needs neither a new autoload entry nor a heap reservation.
 
 The 12-byte "nitrocode" trailer that follows the image inside the ROM is owned
 by the container layer (utils/rom.py keeps it verbatim); it is NOT part of the
@@ -59,7 +63,7 @@ import json
 import struct
 from pathlib import Path
 
-from . import battle_system_graphics, font_atlas
+from . import battle_system_graphics, font_atlas, team_attack, text_codec
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
@@ -500,7 +504,7 @@ def _apply_battle_system_graphics(img: _Image, data_dir: Path):
 # ---------------------------------------------------------------------------
 
 def _bank_bytes(data_dir: Path, rel: str) -> tuple[int, bytes]:
-    """Rebuild an autoload string bank and its declared fragments."""
+    """Rebuild a string bank and its declared fragments."""
     d = _load(data_dir, rel)
     size = _i(d["size"])
     blob = bytearray(size)
@@ -595,10 +599,48 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     _apply_patches(img, data_dir, "patches/raw_regions.json")
     _apply_battle_system_graphics(img, data_dir)
 
-    # 2. appended autoload banks + relocation plumbing
+    team = team_attack.build_team_bank(
+        jp, _load(data_dir, "zh/team_attack.json"),
+        _load(data_dir, "zh/ev_extra_text.json"),
+        text_codec.Charmap(data_dir / "charmap.json"))
+    for edit in team["edits"]:
+        img.put_u32(edit["site"], edit["new"], "special TEAM root",
+                    expect_old=edit["old"])
+    team_file = team["ram"] - RAM_BASE
+    team_end = team_file + len(team["bytes"])
+    if img.buf[team_file:team_end] != img.jp[team_file:team_end]:
+        raise ValueError("EV/TEAM retired-atlas donor overlaps another head writer")
+    img.put(team_file, team["bytes"], "EV/special TEAM retired-atlas bank")
+
+    # 2. resident brief/help/title bank; the original atlas is retired.
     font = font_atlas.load_effective_atlas(data_dir)
     ui_ram, ui_bank = _bank_bytes(data_dir, "zh/placements/ui_names_bank.json")
     brief_ram, brief_bank = _bank_bytes(data_dir, "zh/placements/briefing_blobs.json")
+    brief_file = brief_ram - RAM_BASE
+    brief_end = brief_file + len(brief_bank)
+    if (brief_ram != L.ZH_BRIEF_RAM or len(brief_bank) != L.ZH_BRIEF_SIZE
+            or not 0x11CD80 <= brief_file < brief_end <= L.JP_ATLAS_OFF + L.JP_ATLAS_SLOTS * L.GLYPH_CELL):
+        raise ValueError("briefing bank leaves its retired-atlas allocation")
+    owned = False
+    ledger = _load(data_dir, "zh/placements/relocation_ledger.json")
+    for allocation in ledger["allocations"]:
+        if allocation.get("ram") is None:
+            continue
+        lo = _i(allocation["ram"])
+        hi = lo + _i(allocation.get("reserved", allocation.get("bytes", 0)))
+        if max(lo, brief_ram) >= min(hi, brief_ram + len(brief_bank)):
+            continue
+        if (allocation.get("pool") != "retired_atlas_briefing" or owned
+                or (lo, hi) != (brief_ram, brief_ram + len(brief_bank))):
+            raise ValueError("briefing bank overlaps another ledger allocation")
+        owned = True
+    if not owned:
+        raise ValueError("briefing retired-atlas allocation is absent from ledger")
+    if img.buf[brief_file:brief_end] != img.jp[brief_file:brief_end]:
+        raise ValueError("briefing retired-atlas donor overlaps another head writer")
+    img.put(brief_file, brief_bank, "resident briefing/help/title bank")
+
+    # 3. appended font/UI autoload banks + relocation plumbing
     for name, blob in (("font", font), ("UI bank", ui_bank),
                        ("briefing bank", brief_bank)):
         if len(blob) % 4:
@@ -610,18 +652,17 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
 
     entries = [ITCM_ENTRY, DTCM_ENTRY,
                (FONT_RAM, len(font), 0),
-               (ui_ram, len(ui_bank), 0),
-               (brief_ram, len(brief_bank), 0)]
+               (ui_ram, len(ui_bank), 0)]
     autoload_list = b"".join(struct.pack("<3I", *e) for e in entries)
 
-    list_start = RAM_BASE + LIST_OFF + len(font) + len(ui_bank) + len(brief_bank)
+    list_start = RAM_BASE + LIST_OFF + len(font) + len(ui_bank)
     heap_floor = (ui_ram + len(ui_bank) + ARENA_ALIGN - 1) & ~(ARENA_ALIGN - 1)
     img.put_u32(MP_LIST_START, list_start, "autoload list start")
     img.put_u32(MP_LIST_END, list_start + len(autoload_list), "autoload list end")
     img.put_u32(FONT_PTR_LITERAL, FONT_RAM, "renderer atlas base")
     img.put_u32(ARENA_LO_LITERAL, heap_floor, "heap floor")
 
-    out = bytes(img.buf) + font + ui_bank + brief_bank + autoload_list
+    out = bytes(img.buf) + font + ui_bank + autoload_list
 
     # source contiguity invariant: autoload payload bytes must exactly fill
     # [source block .. list), or the boot copy loop would drift.

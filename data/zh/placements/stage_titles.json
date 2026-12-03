@@ -1,5 +1,5 @@
 {
- "_about": "Reviewed chapter-title translations for both title streams in the 101-record ARM9 stage descriptor table: chapter-card renderA fields (+0x1C/+0x20) and shared save-list/battle-header trampoline fields (+0x0C/+0x10). All save-list chapter-code prefixes retain the stock renderB ASCII identities and use ZH-band glyphs only for localized suffixes, keeping SP/X/TR/TU/TL/FB codes inside the same fixed battle-header field as numeric codes. All strings are NUL-terminated and deduplicated in one high-bank fragment; every pointer write is source-asserted by the builder. The generic free-battle fallback used by the save/load list shares the same translated payload through three separately declared consumer pointers.",
+ "_about": "Reviewed chapter-title translations for both title streams in the 101-record ARM9 stage descriptor table: chapter-card renderA fields (+0x1C/+0x20) and shared save-list/battle-header trampoline fields (+0x0C/+0x10). All save-list chapter-code prefixes retain the stock renderB ASCII identities and use ZH-band glyphs only for localized suffixes, keeping SP/X/TR/TU/TL/FB codes inside the same fixed battle-header field as numeric codes. All strings are NUL-terminated and deduplicated in one resident-bank fragment; every pointer write is source-asserted by the builder. The generic free-battle fallback used by the save/load list shares the same translated payload through three separately declared consumer pointers.",
  "source": {
   "unique_tsv": "title_text_translations.tsv",
   "unique_tsv_sha256": "0434b28f6c52fe6548eace809991f3366b8cd1df90815888280ebc0d85b62ad7",
@@ -21,7 +21,7 @@
  },
  "bank": {
   "parent": "zh/placements/briefing_blobs.json",
-  "ram_base": "0x023E7000",
+  "ram_base": "0x02121000",
   "fragment_offset": "0x9AA0",
   "fragment_end": "0xA3D6",
   "required_parent_size": "0xA3D8"
@@ -75,7 +75,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9AA0",
-   "ptr": "0x023F0AA0",
+   "ptr": "0x0212AAA0",
    "payload_hex": "e998e99800"
   },
   {
@@ -96,7 +96,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9AA5",
-   "ptr": "0x023F0AA5",
+   "ptr": "0x0212AAA5",
    "payload_hex": "e9980e00"
   },
   {
@@ -117,7 +117,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9AA9",
-   "ptr": "0x023F0AA9",
+   "ptr": "0x0212AAA9",
    "payload_hex": "e9980f00"
   },
   {
@@ -138,7 +138,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9AAD",
-   "ptr": "0x023F0AAD",
+   "ptr": "0x0212AAAD",
    "payload_hex": "e99810ba00"
   },
   {
@@ -159,7 +159,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9AB2",
-   "ptr": "0x023F0AB2",
+   "ptr": "0x0212AAB2",
    "payload_hex": "e99810e7fe00"
   },
   {
@@ -180,7 +180,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9AB8",
-   "ptr": "0x023F0AB8",
+   "ptr": "0x0212AAB8",
    "payload_hex": "e998ec0300"
   },
   {
@@ -201,7 +201,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9ABD",
-   "ptr": "0x023F0ABD",
+   "ptr": "0x0212AABD",
    "payload_hex": "e998e9cd00"
   },
   {
@@ -222,7 +222,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9AC2",
-   "ptr": "0x023F0AC2",
+   "ptr": "0x0212AAC2",
    "payload_hex": "e998eca400"
   },
   {
@@ -243,7 +243,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9AC7",
-   "ptr": "0x023F0AC7",
+   "ptr": "0x0212AAC7",
    "payload_hex": "e998e99814eed400"
   },
   {
@@ -264,7 +264,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9ACF",
-   "ptr": "0x023F0ACF",
+   "ptr": "0x0212AACF",
    "payload_hex": "e998ea9bea9c00"
   },
   {
@@ -285,7 +285,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9AD6",
-   "ptr": "0x023F0AD6",
+   "ptr": "0x0212AAD6",
    "payload_hex": "e998ea9bef6100"
   },
   {
@@ -306,7 +306,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9ADD",
-   "ptr": "0x023F0ADD",
+   "ptr": "0x0212AADD",
    "payload_hex": "e998e9cd14eed400"
   },
   {
@@ -327,7 +327,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9AE5",
-   "ptr": "0x023F0AE5",
+   "ptr": "0x0212AAE5",
    "payload_hex": "e998eb79ea9c00"
   },
   {
@@ -348,7 +348,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9AEC",
-   "ptr": "0x023F0AEC",
+   "ptr": "0x0212AAEC",
    "payload_hex": "e998eb79ef6100"
   },
   {
@@ -369,7 +369,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9AF3",
-   "ptr": "0x023F0AF3",
+   "ptr": "0x0212AAF3",
    "payload_hex": "e998eb7914eed400"
   },
   {
@@ -390,7 +390,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9AFB",
-   "ptr": "0x023F0AFB",
+   "ptr": "0x0212AAFB",
    "payload_hex": "e998ec44ea9c00"
   },
   {
@@ -411,7 +411,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B02",
-   "ptr": "0x023F0B02",
+   "ptr": "0x0212AB02",
    "payload_hex": "e998ec44ef6100"
   },
   {
@@ -432,7 +432,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B09",
-   "ptr": "0x023F0B09",
+   "ptr": "0x0212AB09",
    "payload_hex": "e998ec4414eed400"
   },
   {
@@ -453,7 +453,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B11",
-   "ptr": "0x023F0B11",
+   "ptr": "0x0212AB11",
    "payload_hex": "e998eca414eed400"
   },
   {
@@ -474,7 +474,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B19",
-   "ptr": "0x023F0B19",
+   "ptr": "0x0212AB19",
    "payload_hex": "0ee998ea9c00"
   },
   {
@@ -495,7 +495,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B1F",
-   "ptr": "0x023F0B1F",
+   "ptr": "0x0212AB1F",
    "payload_hex": "0ee998ef6100"
   },
   {
@@ -516,7 +516,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B25",
-   "ptr": "0x023F0B25",
+   "ptr": "0x0212AB25",
    "payload_hex": "0ee99814eed400"
   },
   {
@@ -537,7 +537,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B2C",
-   "ptr": "0x023F0B2C",
+   "ptr": "0x0212AB2C",
    "payload_hex": "0e0eea9c00"
   },
   {
@@ -558,7 +558,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B31",
-   "ptr": "0x023F0B31",
+   "ptr": "0x0212AB31",
    "payload_hex": "0e0eef6100"
   },
   {
@@ -579,7 +579,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B36",
-   "ptr": "0x023F0B36",
+   "ptr": "0x0212AB36",
    "payload_hex": "0e0e14eed400"
   },
   {
@@ -600,7 +600,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B3C",
-   "ptr": "0x023F0B3C",
+   "ptr": "0x0212AB3C",
    "payload_hex": "0e0fea9c00"
   },
   {
@@ -621,7 +621,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B41",
-   "ptr": "0x023F0B41",
+   "ptr": "0x0212AB41",
    "payload_hex": "0e0fef6100"
   },
   {
@@ -642,7 +642,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B46",
-   "ptr": "0x023F0B46",
+   "ptr": "0x0212AB46",
    "payload_hex": "0e10ea9c00"
   },
   {
@@ -663,7 +663,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B4B",
-   "ptr": "0x023F0B4B",
+   "ptr": "0x0212AB4B",
    "payload_hex": "0e10ef6100"
   },
   {
@@ -684,7 +684,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B50",
-   "ptr": "0x023F0B50",
+   "ptr": "0x0212AB50",
    "payload_hex": "0eea9bea9c00"
   },
   {
@@ -707,7 +707,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B56",
-   "ptr": "0x023F0B56",
+   "ptr": "0x0212AB56",
    "payload_hex": "0eea9bef6100"
   },
   {
@@ -728,7 +728,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B5C",
-   "ptr": "0x023F0B5C",
+   "ptr": "0x0212AB5C",
    "payload_hex": "0eec03ea9c00"
   },
   {
@@ -749,7 +749,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B62",
-   "ptr": "0x023F0B62",
+   "ptr": "0x0212AB62",
    "payload_hex": "0eec03ea9ce7fe00"
   },
   {
@@ -770,7 +770,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B6A",
-   "ptr": "0x023F0B6A",
+   "ptr": "0x0212AB6A",
    "payload_hex": "0eec03ef6100"
   },
   {
@@ -791,7 +791,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B70",
-   "ptr": "0x023F0B70",
+   "ptr": "0x0212AB70",
    "payload_hex": "0ee9cdea9c00"
   },
   {
@@ -812,7 +812,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B76",
-   "ptr": "0x023F0B76",
+   "ptr": "0x0212AB76",
    "payload_hex": "0ee9cdef6100"
   },
   {
@@ -833,7 +833,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B7C",
-   "ptr": "0x023F0B7C",
+   "ptr": "0x0212AB7C",
    "payload_hex": "0eeb79ea9c00"
   },
   {
@@ -854,7 +854,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B82",
-   "ptr": "0x023F0B82",
+   "ptr": "0x0212AB82",
    "payload_hex": "0eeb79ef6100"
   },
   {
@@ -875,7 +875,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B88",
-   "ptr": "0x023F0B88",
+   "ptr": "0x0212AB88",
    "payload_hex": "0eec44ea9c00"
   },
   {
@@ -896,7 +896,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B8E",
-   "ptr": "0x023F0B8E",
+   "ptr": "0x0212AB8E",
    "payload_hex": "0eec44ef6100"
   },
   {
@@ -917,7 +917,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B94",
-   "ptr": "0x023F0B94",
+   "ptr": "0x0212AB94",
    "payload_hex": "0eeca4ea9c00"
   },
   {
@@ -938,7 +938,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9B9A",
-   "ptr": "0x023F0B9A",
+   "ptr": "0x0212AB9A",
    "payload_hex": "0eeca4ef61ba00"
   },
   {
@@ -959,7 +959,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BA1",
-   "ptr": "0x023F0BA1",
+   "ptr": "0x0212ABA1",
    "payload_hex": "0eeca4ef61e7fe00"
   },
   {
@@ -980,7 +980,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BA9",
-   "ptr": "0x023F0BA9",
+   "ptr": "0x0212ABA9",
    "payload_hex": "0fe998ea9c00"
   },
   {
@@ -1001,7 +1001,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BAF",
-   "ptr": "0x023F0BAF",
+   "ptr": "0x0212ABAF",
    "payload_hex": "0fe998ef6100"
   },
   {
@@ -1022,7 +1022,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BB5",
-   "ptr": "0x023F0BB5",
+   "ptr": "0x0212ABB5",
    "payload_hex": "0f0eea9c00"
   },
   {
@@ -1043,7 +1043,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BBA",
-   "ptr": "0x023F0BBA",
+   "ptr": "0x0212ABBA",
    "payload_hex": "0f0eef6100"
   },
   {
@@ -1064,7 +1064,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BBF",
-   "ptr": "0x023F0BBF",
+   "ptr": "0x0212ABBF",
    "payload_hex": "0f0fea9c00"
   },
   {
@@ -1085,7 +1085,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BC4",
-   "ptr": "0x023F0BC4",
+   "ptr": "0x0212ABC4",
    "payload_hex": "0f0fef6100"
   },
   {
@@ -1106,7 +1106,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BC9",
-   "ptr": "0x023F0BC9",
+   "ptr": "0x0212ABC9",
    "payload_hex": "0f10ea9c00"
   },
   {
@@ -1127,7 +1127,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BCE",
-   "ptr": "0x023F0BCE",
+   "ptr": "0x0212ABCE",
    "payload_hex": "0f10ef6100"
   },
   {
@@ -1148,7 +1148,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BD3",
-   "ptr": "0x023F0BD3",
+   "ptr": "0x0212ABD3",
    "payload_hex": "0fea9bea9c00"
   },
   {
@@ -1169,7 +1169,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BD9",
-   "ptr": "0x023F0BD9",
+   "ptr": "0x0212ABD9",
    "payload_hex": "0fea9bef6100"
   },
   {
@@ -1190,7 +1190,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BDF",
-   "ptr": "0x023F0BDF",
+   "ptr": "0x0212ABDF",
    "payload_hex": "eed90eba00"
   },
   {
@@ -1211,7 +1211,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BE4",
-   "ptr": "0x023F0BE4",
+   "ptr": "0x0212ABE4",
    "payload_hex": "eed90ee7fe00"
   },
   {
@@ -1232,7 +1232,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BEA",
-   "ptr": "0x023F0BEA",
+   "ptr": "0x0212ABEA",
    "payload_hex": "eed90f00"
   },
   {
@@ -1253,7 +1253,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BEE",
-   "ptr": "0x023F0BEE",
+   "ptr": "0x0212ABEE",
    "payload_hex": "eed910ea9c00"
   },
   {
@@ -1274,7 +1274,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BF4",
-   "ptr": "0x023F0BF4",
+   "ptr": "0x0212ABF4",
    "payload_hex": "eed910ef6100"
   },
   {
@@ -1295,7 +1295,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9BFA",
-   "ptr": "0x023F0BFA",
+   "ptr": "0x0212ABFA",
    "payload_hex": "eed9ea9bea9c00"
   },
   {
@@ -1316,7 +1316,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C01",
-   "ptr": "0x023F0C01",
+   "ptr": "0x0212AC01",
    "payload_hex": "eed9ea9bef6100"
   },
   {
@@ -1337,7 +1337,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C08",
-   "ptr": "0x023F0C08",
+   "ptr": "0x0212AC08",
    "payload_hex": "eed9ec03ea9c00"
   },
   {
@@ -1358,7 +1358,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C0F",
-   "ptr": "0x023F0C0F",
+   "ptr": "0x0212AC0F",
    "payload_hex": "eed9ec03ef6100"
   },
   {
@@ -1379,7 +1379,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C16",
-   "ptr": "0x023F0C16",
+   "ptr": "0x0212AC16",
    "payload_hex": "eed9e9cdea9c00"
   },
   {
@@ -1402,7 +1402,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C1D",
-   "ptr": "0x023F0C1D",
+   "ptr": "0x0212AC1D",
    "payload_hex": "eed9e9cdef6100"
   },
   {
@@ -1423,7 +1423,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C24",
-   "ptr": "0x023F0C24",
+   "ptr": "0x0212AC24",
    "payload_hex": "eed9eb7900"
   },
   {
@@ -1444,7 +1444,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C29",
-   "ptr": "0x023F0C29",
+   "ptr": "0x0212AC29",
    "payload_hex": "14eed40eea9c00"
   },
   {
@@ -1465,7 +1465,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C30",
-   "ptr": "0x023F0C30",
+   "ptr": "0x0212AC30",
    "payload_hex": "14eed40eef6100"
   },
   {
@@ -1486,7 +1486,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C37",
-   "ptr": "0x023F0C37",
+   "ptr": "0x0212AC37",
    "payload_hex": "14eed40fea9c00"
   },
   {
@@ -1507,7 +1507,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C3E",
-   "ptr": "0x023F0C3E",
+   "ptr": "0x0212AC3E",
    "payload_hex": "14eed40fef6100"
   },
   {
@@ -1528,7 +1528,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C45",
-   "ptr": "0x023F0C45",
+   "ptr": "0x0212AC45",
    "payload_hex": "14eed410ea9c00"
   },
   {
@@ -1549,7 +1549,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C4C",
-   "ptr": "0x023F0C4C",
+   "ptr": "0x0212AC4C",
    "payload_hex": "14eed410ef6100"
   },
   {
@@ -1574,7 +1574,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C53",
-   "ptr": "0x023F0C53",
+   "ptr": "0x0212AC53",
    "payload_hex": "14eed4ea9b00"
   },
   {
@@ -1599,7 +1599,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C59",
-   "ptr": "0x023F0C59",
+   "ptr": "0x0212AC59",
    "payload_hex": "14eed4ec0300"
   },
   {
@@ -1624,7 +1624,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C5F",
-   "ptr": "0x023F0C5F",
+   "ptr": "0x0212AC5F",
    "payload_hex": "14eed4e9cd00"
   },
   {
@@ -1649,7 +1649,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C65",
-   "ptr": "0x023F0C65",
+   "ptr": "0x0212AC65",
    "payload_hex": "14eed4eb7900"
   },
   {
@@ -1670,7 +1670,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C6B",
-   "ptr": "0x023F0C6B",
+   "ptr": "0x0212AC6B",
    "payload_hex": "14eed4ec44ea9c00"
   },
   {
@@ -1691,7 +1691,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C73",
-   "ptr": "0x023F0C73",
+   "ptr": "0x0212AC73",
    "payload_hex": "14eed4ec44ef6100"
   },
   {
@@ -1712,7 +1712,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C7B",
-   "ptr": "0x023F0C7B",
+   "ptr": "0x0212AC7B",
    "payload_hex": "14eed4ec441400"
   },
   {
@@ -1733,7 +1733,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C82",
-   "ptr": "0x023F0C82",
+   "ptr": "0x0212AC82",
    "payload_hex": "eed6eed50e00"
   },
   {
@@ -1754,7 +1754,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C88",
-   "ptr": "0x023F0C88",
+   "ptr": "0x0212AC88",
    "payload_hex": "eed6eed50f00"
   },
   {
@@ -1775,7 +1775,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C8E",
-   "ptr": "0x023F0C8E",
+   "ptr": "0x0212AC8E",
    "payload_hex": "eed6eed51000"
   },
   {
@@ -1796,7 +1796,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C94",
-   "ptr": "0x023F0C94",
+   "ptr": "0x0212AC94",
    "payload_hex": "eed6eed700"
   },
   {
@@ -1817,7 +1817,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C99",
-   "ptr": "0x023F0C99",
+   "ptr": "0x0212AC99",
    "payload_hex": "eed6e81a00"
   },
   {
@@ -1838,7 +1838,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C9E",
-   "ptr": "0x023F0C9E",
+   "ptr": "0x0212AC9E",
    "payload_hex": "eca5ef6100"
   },
   {
@@ -1859,7 +1859,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C9E",
-   "ptr": "0x023F0C9E",
+   "ptr": "0x0212AC9E",
    "payload_hex": "eca5ef6100"
   },
   {
@@ -1880,7 +1880,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C9E",
-   "ptr": "0x023F0C9E",
+   "ptr": "0x0212AC9E",
    "payload_hex": "eca5ef6100"
   },
   {
@@ -1901,7 +1901,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C9E",
-   "ptr": "0x023F0C9E",
+   "ptr": "0x0212AC9E",
    "payload_hex": "eca5ef6100"
   },
   {
@@ -1922,7 +1922,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C9E",
-   "ptr": "0x023F0C9E",
+   "ptr": "0x0212AC9E",
    "payload_hex": "eca5ef6100"
   },
   {
@@ -1943,7 +1943,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9C9E",
-   "ptr": "0x023F0C9E",
+   "ptr": "0x0212AC9E",
    "payload_hex": "eca5ef6100"
   },
   {
@@ -1964,7 +1964,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9CA3",
-   "ptr": "0x023F0CA3",
+   "ptr": "0x0212ACA3",
    "payload_hex": "cde915e7cde8d200"
   },
   {
@@ -1985,7 +1985,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9CAB",
-   "ptr": "0x023F0CAB",
+   "ptr": "0x0212ACAB",
    "payload_hex": "e7c2e7d5e8a3afe7cc00"
   },
   {
@@ -2006,7 +2006,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9CB5",
-   "ptr": "0x023F0CB5",
+   "ptr": "0x0212ACB5",
    "payload_hex": "ee04edf0e8bee8bf00"
   },
   {
@@ -2027,7 +2027,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9CBE",
-   "ptr": "0x023F0CBE",
+   "ptr": "0x0212ACBE",
    "payload_hex": "eabded04ef31e7b4ef28e85200"
   },
   {
@@ -2048,7 +2048,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9CBE",
-   "ptr": "0x023F0CBE",
+   "ptr": "0x0212ACBE",
    "payload_hex": "eabded04ef31e7b4ef28e85200"
   },
   {
@@ -2069,7 +2069,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9CCB",
-   "ptr": "0x023F0CCB",
+   "ptr": "0x0212ACCB",
    "payload_hex": "e7f1e893e93ead00"
   },
   {
@@ -2090,7 +2090,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9CD3",
-   "ptr": "0x023F0CD3",
+   "ptr": "0x0212ACD3",
    "payload_hex": "e8eee90be812ef2b00"
   },
   {
@@ -2111,7 +2111,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9CDC",
-   "ptr": "0x023F0CDC",
+   "ptr": "0x0212ACDC",
    "payload_hex": "e850eaa2ed2be847e7bae80200"
   },
   {
@@ -2132,7 +2132,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9CE9",
-   "ptr": "0x023F0CE9",
+   "ptr": "0x0212ACE9",
    "payload_hex": "e7dce8f2e7b4ed2ce7e1e85600"
   },
   {
@@ -2155,7 +2155,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0x9CF6",
-   "ptr": "0x023F0CF6",
+   "ptr": "0x0212ACF6",
    "payload_hex": "e7cfe7e5ea2feab60aea5ae968ad0b00"
   },
   {
@@ -2176,7 +2176,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D06",
-   "ptr": "0x023F0D06",
+   "ptr": "0x0212AD06",
    "payload_hex": "e7cfe7e5ea2feab60aed16e82c04e857e7e10b00"
   },
   {
@@ -2197,7 +2197,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D1A",
-   "ptr": "0x023F0D1A",
+   "ptr": "0x0212AD1A",
    "payload_hex": "e7cfe7e5ea2feab60ae812ef2bef2ea00b00"
   },
   {
@@ -2218,7 +2218,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D2C",
-   "ptr": "0x023F0D2C",
+   "ptr": "0x0212AD2C",
    "payload_hex": "abe8a6ef28e7ff00"
   },
   {
@@ -2239,7 +2239,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D2C",
-   "ptr": "0x023F0D2C",
+   "ptr": "0x0212AD2C",
    "payload_hex": "abe8a6ef28e7ff00"
   },
   {
@@ -2260,7 +2260,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D2C",
-   "ptr": "0x023F0D2C",
+   "ptr": "0x0212AD2C",
    "payload_hex": "abe8a6ef28e7ff00"
   },
   {
@@ -2281,7 +2281,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D2C",
-   "ptr": "0x023F0D2C",
+   "ptr": "0x0212AD2C",
    "payload_hex": "abe8a6ef28e7ff00"
   },
   {
@@ -2302,7 +2302,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D2C",
-   "ptr": "0x023F0D2C",
+   "ptr": "0x0212AD2C",
    "payload_hex": "abe8a6ef28e7ff00"
   },
   {
@@ -2323,7 +2323,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D2C",
-   "ptr": "0x023F0D2C",
+   "ptr": "0x0212AD2C",
    "payload_hex": "abe8a6ef28e7ff00"
   },
   {
@@ -2348,7 +2348,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D34",
-   "ptr": "0x023F0D34",
+   "ptr": "0x0212AD34",
    "payload_hex": "ea2be7d9e85be7e1eaeee8dde7cc00"
   },
   {
@@ -2369,7 +2369,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D43",
-   "ptr": "0x023F0D43",
+   "ptr": "0x0212AD43",
    "payload_hex": "87e909ef28e852e7b4ed3fea4000"
   },
   {
@@ -2390,7 +2390,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D51",
-   "ptr": "0x023F0D51",
+   "ptr": "0x0212AD51",
    "payload_hex": "ec11e853e7b4e8b1ea4300"
   },
   {
@@ -2411,7 +2411,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D5C",
-   "ptr": "0x023F0D5C",
+   "ptr": "0x0212AD5C",
    "payload_hex": "e8b1ed11ef29e8bee8bf00"
   },
   {
@@ -2432,7 +2432,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D67",
-   "ptr": "0x023F0D67",
+   "ptr": "0x0212AD67",
    "payload_hex": "e7fbe7ece90c9ee968ef28ef5cbaea15efbd00"
   },
   {
@@ -2453,7 +2453,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D7A",
-   "ptr": "0x023F0D7A",
+   "ptr": "0x0212AD7A",
    "payload_hex": "e7fbe7ece90c9ee968ef28ef5ce7feea15efbd00"
   },
   {
@@ -2474,7 +2474,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D8E",
-   "ptr": "0x023F0D8E",
+   "ptr": "0x0212AD8E",
    "payload_hex": "ea44eda6e7b4e8bee8bf00"
   },
   {
@@ -2495,7 +2495,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D99",
-   "ptr": "0x023F0D99",
+   "ptr": "0x0212AD99",
    "payload_hex": "e884ec2bea98e8680600"
   },
   {
@@ -2516,7 +2516,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9DA3",
-   "ptr": "0x023F0DA3",
+   "ptr": "0x0212ADA3",
    "payload_hex": "e8bee8bfef2ae950e7d204e85be99f04e9b300"
   },
   {
@@ -2537,7 +2537,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9DB6",
-   "ptr": "0x023F0DB6",
+   "ptr": "0x0212ADB6",
    "payload_hex": "e341ee37e7b4e8bee8bf00"
   },
   {
@@ -2560,7 +2560,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0x9DC1",
-   "ptr": "0x023F0DC1",
+   "ptr": "0x0212ADC1",
    "payload_hex": "e341ee37e7b4e8bee8bf01e99b87ecaa00"
   },
   {
@@ -2581,7 +2581,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9DD2",
-   "ptr": "0x023F0DD2",
+   "ptr": "0x0212ADD2",
    "payload_hex": "e9b9e8b6ef28eaa700"
   },
   {
@@ -2602,7 +2602,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9DDB",
-   "ptr": "0x023F0DDB",
+   "ptr": "0x0212ADDB",
    "payload_hex": "e7d2e7d5e7f8e7c8e7b4e97bea4000"
   },
   {
@@ -2623,7 +2623,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9DEA",
-   "ptr": "0x023F0DEA",
+   "ptr": "0x0212ADEA",
    "payload_hex": "e7faea3be7b4e90c00"
   },
   {
@@ -2644,7 +2644,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9DF3",
-   "ptr": "0x023F0DF3",
+   "ptr": "0x0212ADF3",
    "payload_hex": "e815ee04e89cef36e7b4eb75ea4f00"
   },
   {
@@ -2665,7 +2665,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E02",
-   "ptr": "0x023F0E02",
+   "ptr": "0x0212AE02",
    "payload_hex": "ef30ebcce7b4e83ce8f500"
   },
   {
@@ -2686,7 +2686,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E0D",
-   "ptr": "0x023F0E0D",
+   "ptr": "0x0212AE0D",
    "payload_hex": "ef3ee89fe812ef2b00"
   },
   {
@@ -2707,7 +2707,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E16",
-   "ptr": "0x023F0E16",
+   "ptr": "0x0212AE16",
    "payload_hex": "e901e7e500"
   },
   {
@@ -2728,7 +2728,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E1B",
-   "ptr": "0x023F0E1B",
+   "ptr": "0x0212AE1B",
    "payload_hex": "e85095e9e4e86200"
   },
   {
@@ -2749,7 +2749,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E23",
-   "ptr": "0x023F0E23",
+   "ptr": "0x0212AE23",
    "payload_hex": "ef3eea6ae7b4ed15ef3000"
   },
   {
@@ -2770,7 +2770,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E2E",
-   "ptr": "0x023F0E2E",
+   "ptr": "0x0212AE2E",
    "payload_hex": "e8e2ec22e7cde83d00"
   },
   {
@@ -2791,7 +2791,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E37",
-   "ptr": "0x023F0E37",
+   "ptr": "0x0212AE37",
    "payload_hex": "e7e8e874e7b4ed3eea1c00"
   },
   {
@@ -2812,7 +2812,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E42",
-   "ptr": "0x023F0E42",
+   "ptr": "0x0212AE42",
    "payload_hex": "e829e8d6e7e1e832ea11e7fce7ea00"
   },
   {
@@ -2833,7 +2833,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E51",
-   "ptr": "0x023F0E51",
+   "ptr": "0x0212AE51",
    "payload_hex": "c2e911e8b4d9e7b4e8d2e96f00"
   },
   {
@@ -2854,7 +2854,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E5E",
-   "ptr": "0x023F0E5E",
+   "ptr": "0x0212AE5E",
    "payload_hex": "eb93ec29e7b4bf9500"
   },
   {
@@ -2875,7 +2875,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E67",
-   "ptr": "0x023F0E67",
+   "ptr": "0x0212AE67",
    "payload_hex": "e7f3ef3be8cee7cde8ac00"
   },
   {
@@ -2896,7 +2896,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E42",
-   "ptr": "0x023F0E42",
+   "ptr": "0x0212AE42",
    "payload_hex": "e829e8d6e7e1e832ea11e7fce7ea00"
   },
   {
@@ -2917,7 +2917,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E72",
-   "ptr": "0x023F0E72",
+   "ptr": "0x0212AE72",
    "payload_hex": "e8abef3ce7b4e95ae8da00"
   },
   {
@@ -2938,7 +2938,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E7D",
-   "ptr": "0x023F0E7D",
+   "ptr": "0x0212AE7D",
    "payload_hex": "ea57ef36ebbbef1500"
   },
   {
@@ -2961,7 +2961,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E86",
-   "ptr": "0x023F0E86",
+   "ptr": "0x0212AE86",
    "payload_hex": "ee15eef7e884a100"
   },
   {
@@ -2982,7 +2982,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E8E",
-   "ptr": "0x023F0E8E",
+   "ptr": "0x0212AE8E",
    "payload_hex": "ef2be801e7e1e7b4ef0de8da00"
   },
   {
@@ -3003,7 +3003,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E8E",
-   "ptr": "0x023F0E8E",
+   "ptr": "0x0212AE8E",
    "payload_hex": "ef2be801e7e1e7b4ef0de8da00"
   },
   {
@@ -3024,7 +3024,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E9B",
-   "ptr": "0x023F0E9B",
+   "ptr": "0x0212AE9B",
    "payload_hex": "e850e83ce8f5e7cde90c00"
   },
   {
@@ -3045,7 +3045,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E9B",
-   "ptr": "0x023F0E9B",
+   "ptr": "0x0212AE9B",
    "payload_hex": "e850e83ce8f5e7cde90c00"
   },
   {
@@ -3066,7 +3066,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EA6",
-   "ptr": "0x023F0EA6",
+   "ptr": "0x0212AEA6",
    "payload_hex": "e95ee7cce7b4ef3ee8fbe92500"
   },
   {
@@ -3087,7 +3087,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EA6",
-   "ptr": "0x023F0EA6",
+   "ptr": "0x0212AEA6",
    "payload_hex": "e95ee7cce7b4ef3ee8fbe92500"
   },
   {
@@ -3108,7 +3108,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EB3",
-   "ptr": "0x023F0EB3",
+   "ptr": "0x0212AEB3",
    "payload_hex": "e8bee8bfe91be9f300"
   },
   {
@@ -3129,7 +3129,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EB3",
-   "ptr": "0x023F0EB3",
+   "ptr": "0x0212AEB3",
    "payload_hex": "e8bee8bfe91be9f300"
   },
   {
@@ -3150,7 +3150,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EBC",
-   "ptr": "0x023F0EBC",
+   "ptr": "0x0212AEBC",
    "payload_hex": "b0b4e7bbe7b4ef28e87600"
   },
   {
@@ -3171,7 +3171,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EC7",
-   "ptr": "0x023F0EC7",
+   "ptr": "0x0212AEC7",
    "payload_hex": "ef98ec1fe7b4e80fef5d00"
   },
   {
@@ -3192,7 +3192,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9DEA",
-   "ptr": "0x023F0DEA",
+   "ptr": "0x0212ADEA",
    "payload_hex": "e7faea3be7b4e90c00"
   },
   {
@@ -3213,7 +3213,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9ED2",
-   "ptr": "0x023F0ED2",
+   "ptr": "0x0212AED2",
    "payload_hex": "b6e853eee5eb7400"
   },
   {
@@ -3234,7 +3234,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EDA",
-   "ptr": "0x023F0EDA",
+   "ptr": "0x0212AEDA",
    "payload_hex": "ea41eaf7e7b4e8bee8bf00"
   },
   {
@@ -3255,7 +3255,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EE5",
-   "ptr": "0x023F0EE5",
+   "ptr": "0x0212AEE5",
    "payload_hex": "e8c5e7fee7b4e8dbe82ead00"
   },
   {
@@ -3276,7 +3276,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E2E",
-   "ptr": "0x023F0E2E",
+   "ptr": "0x0212AE2E",
    "payload_hex": "e8e2ec22e7cde83d00"
   },
   {
@@ -3297,7 +3297,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E2E",
-   "ptr": "0x023F0E2E",
+   "ptr": "0x0212AE2E",
    "payload_hex": "e8e2ec22e7cde83d00"
   },
   {
@@ -3318,7 +3318,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EF1",
-   "ptr": "0x023F0EF1",
+   "ptr": "0x0212AEF1",
    "payload_hex": "e9eeec8de7b4ebb2eaeb00"
   },
   {
@@ -3339,7 +3339,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EF1",
-   "ptr": "0x023F0EF1",
+   "ptr": "0x0212AEF1",
    "payload_hex": "e9eeec8de7b4ebb2eaeb00"
   },
   {
@@ -3360,7 +3360,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EFC",
-   "ptr": "0x023F0EFC",
+   "ptr": "0x0212AEFC",
    "payload_hex": "e8b4d9e7b4e8d2e96f00"
   },
   {
@@ -3381,7 +3381,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EFC",
-   "ptr": "0x023F0EFC",
+   "ptr": "0x0212AEFC",
    "payload_hex": "e8b4d9e7b4e8d2e96f00"
   },
   {
@@ -3402,7 +3402,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F06",
-   "ptr": "0x023F0F06",
+   "ptr": "0x0212AF06",
    "payload_hex": "e9e4ef43e7b4e8bee8bf00"
   },
   {
@@ -3423,7 +3423,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F11",
-   "ptr": "0x023F0F11",
+   "ptr": "0x0212AF11",
    "payload_hex": "e8bee8bfed09ed4b00"
   },
   {
@@ -3444,7 +3444,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F1A",
-   "ptr": "0x023F0F1A",
+   "ptr": "0x0212AF1A",
    "payload_hex": "eb53e92abf95e7b4e812ef2b00"
   },
   {
@@ -3465,7 +3465,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F27",
-   "ptr": "0x023F0F27",
+   "ptr": "0x0212AF27",
    "payload_hex": "e8cfe8ace8bad0e7b5e88f00"
   },
   {
@@ -3486,7 +3486,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F33",
-   "ptr": "0x023F0F33",
+   "ptr": "0x0212AF33",
    "payload_hex": "e7efe7fee9dfecb5e8e2e86800"
   },
   {
@@ -3509,7 +3509,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F40",
-   "ptr": "0x023F0F40",
+   "ptr": "0x0212AF40",
    "payload_hex": "ec11e853e7cdef2800"
   },
   {
@@ -3532,7 +3532,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0x9F49",
-   "ptr": "0x023F0F49",
+   "ptr": "0x0212AF49",
    "payload_hex": "e8eee90be812ef2b01ea9ce036e044e035eedf00"
   },
   {
@@ -3553,7 +3553,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F5D",
-   "ptr": "0x023F0F5D",
+   "ptr": "0x0212AF5D",
    "payload_hex": "eeb4e9aee7b4ef37e7d600"
   },
   {
@@ -3574,7 +3574,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F68",
-   "ptr": "0x023F0F68",
+   "ptr": "0x0212AF68",
    "payload_hex": "e9400e10e828b5ebc400"
   },
   {
@@ -3595,7 +3595,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F72",
-   "ptr": "0x023F0F72",
+   "ptr": "0x0212AF72",
    "payload_hex": "d9abeba0e825e94de7c8e7cdef4700"
   },
   {
@@ -3616,7 +3616,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F81",
-   "ptr": "0x023F0F81",
+   "ptr": "0x0212AF81",
    "payload_hex": "e832e7c4eb34e7b4e996eac687e85d00"
   },
   {
@@ -3637,7 +3637,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F91",
-   "ptr": "0x023F0F91",
+   "ptr": "0x0212AF91",
    "payload_hex": "e7dee8d8e812ef2be80bed1e00"
   },
   {
@@ -3664,7 +3664,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0x9F9E",
-   "ptr": "0x023F0F9E",
+   "ptr": "0x0212AF9E",
    "payload_hex": "e7b7ef3eea6ae7cde8ac02efdde7b6d4b500"
   },
   {
@@ -3691,7 +3691,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0x9FB0",
-   "ptr": "0x023F0FB0",
+   "ptr": "0x0212AFB0",
    "payload_hex": "e84be825eacfe7b4ef43e97600"
   },
   {
@@ -3716,7 +3716,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9FBD",
-   "ptr": "0x023F0FBD",
+   "ptr": "0x0212AFBD",
    "payload_hex": "eb93ec29e7b4e8bee8bf00"
   },
   {
@@ -3741,7 +3741,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9FC8",
-   "ptr": "0x023F0FC8",
+   "ptr": "0x0212AFC8",
    "payload_hex": "ef29b4e841e832e9d6ea75ade7cde8fc00"
   },
   {
@@ -3764,7 +3764,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0x9FD9",
-   "ptr": "0x023F0FD9",
+   "ptr": "0x0212AFD9",
    "payload_hex": "eaacea7d010e00"
   },
   {
@@ -3787,7 +3787,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0x9FE0",
-   "ptr": "0x023F0FE0",
+   "ptr": "0x0212AFE0",
    "payload_hex": "eaacea7d010f00"
   },
   {
@@ -3810,7 +3810,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0x9FE7",
-   "ptr": "0x023F0FE7",
+   "ptr": "0x0212AFE7",
    "payload_hex": "eaacea7d011000"
   },
   {
@@ -3833,7 +3833,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0x9FEE",
-   "ptr": "0x023F0FEE",
+   "ptr": "0x0212AFEE",
    "payload_hex": "e93ce7e301e8bee8bf00"
   },
   {
@@ -3856,7 +3856,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0x9FF8",
-   "ptr": "0x023F0FF8",
+   "ptr": "0x0212AFF8",
    "payload_hex": "e93ce7e301bfb200"
   },
   {
@@ -3883,7 +3883,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA000",
-   "ptr": "0x023F1000",
+   "ptr": "0x0212B000",
    "payload_hex": "e001e00100"
   },
   {
@@ -3906,7 +3906,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA005",
-   "ptr": "0x023F1005",
+   "ptr": "0x0212B005",
    "payload_hex": "e0010200"
   },
   {
@@ -3929,7 +3929,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA009",
-   "ptr": "0x023F1009",
+   "ptr": "0x0212B009",
    "payload_hex": "e0010300"
   },
   {
@@ -3952,7 +3952,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA00D",
-   "ptr": "0x023F100D",
+   "ptr": "0x0212B00D",
    "payload_hex": "e00104ef5100"
   },
   {
@@ -3975,7 +3975,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA013",
-   "ptr": "0x023F1013",
+   "ptr": "0x0212B013",
    "payload_hex": "e00104e7fe00"
   },
   {
@@ -3998,7 +3998,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA019",
-   "ptr": "0x023F1019",
+   "ptr": "0x0212B019",
    "payload_hex": "e001e00300"
   },
   {
@@ -4021,7 +4021,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA01E",
-   "ptr": "0x023F101E",
+   "ptr": "0x0212B01E",
    "payload_hex": "e001e00400"
   },
   {
@@ -4044,7 +4044,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA023",
-   "ptr": "0x023F1023",
+   "ptr": "0x0212B023",
    "payload_hex": "e001e00700"
   },
   {
@@ -4067,7 +4067,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA028",
-   "ptr": "0x023F1028",
+   "ptr": "0x0212B028",
    "payload_hex": "e001e00108e01400"
   },
   {
@@ -4090,7 +4090,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA030",
-   "ptr": "0x023F1030",
+   "ptr": "0x0212B030",
    "payload_hex": "e001e002e00800"
   },
   {
@@ -4113,7 +4113,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA037",
-   "ptr": "0x023F1037",
+   "ptr": "0x0212B037",
    "payload_hex": "e001e002e00900"
   },
   {
@@ -4136,7 +4136,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA03E",
-   "ptr": "0x023F103E",
+   "ptr": "0x0212B03E",
    "payload_hex": "e001e00408e01400"
   },
   {
@@ -4159,7 +4159,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA046",
-   "ptr": "0x023F1046",
+   "ptr": "0x0212B046",
    "payload_hex": "e001e005e00800"
   },
   {
@@ -4182,7 +4182,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA04D",
-   "ptr": "0x023F104D",
+   "ptr": "0x0212B04D",
    "payload_hex": "e001e005e00900"
   },
   {
@@ -4205,7 +4205,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA054",
-   "ptr": "0x023F1054",
+   "ptr": "0x0212B054",
    "payload_hex": "e001e00508e01400"
   },
   {
@@ -4228,7 +4228,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA05C",
-   "ptr": "0x023F105C",
+   "ptr": "0x0212B05C",
    "payload_hex": "e001e006e00800"
   },
   {
@@ -4251,7 +4251,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA063",
-   "ptr": "0x023F1063",
+   "ptr": "0x0212B063",
    "payload_hex": "e001e006e00900"
   },
   {
@@ -4274,7 +4274,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA06A",
-   "ptr": "0x023F106A",
+   "ptr": "0x0212B06A",
    "payload_hex": "e001e00608e01400"
   },
   {
@@ -4297,7 +4297,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA072",
-   "ptr": "0x023F1072",
+   "ptr": "0x0212B072",
    "payload_hex": "e001e00708e01400"
   },
   {
@@ -4320,7 +4320,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA07A",
-   "ptr": "0x023F107A",
+   "ptr": "0x0212B07A",
    "payload_hex": "02e001e00800"
   },
   {
@@ -4343,7 +4343,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA080",
-   "ptr": "0x023F1080",
+   "ptr": "0x0212B080",
    "payload_hex": "02e001e00900"
   },
   {
@@ -4366,7 +4366,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA086",
-   "ptr": "0x023F1086",
+   "ptr": "0x0212B086",
    "payload_hex": "02e00108e01400"
   },
   {
@@ -4389,7 +4389,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA08D",
-   "ptr": "0x023F108D",
+   "ptr": "0x0212B08D",
    "payload_hex": "0202e00800"
   },
   {
@@ -4412,7 +4412,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA092",
-   "ptr": "0x023F1092",
+   "ptr": "0x0212B092",
    "payload_hex": "0202e00900"
   },
   {
@@ -4435,7 +4435,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA097",
-   "ptr": "0x023F1097",
+   "ptr": "0x0212B097",
    "payload_hex": "020208e01400"
   },
   {
@@ -4458,7 +4458,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA09D",
-   "ptr": "0x023F109D",
+   "ptr": "0x0212B09D",
    "payload_hex": "0203e00800"
   },
   {
@@ -4481,7 +4481,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0A2",
-   "ptr": "0x023F10A2",
+   "ptr": "0x0212B0A2",
    "payload_hex": "0203e00900"
   },
   {
@@ -4504,7 +4504,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0A7",
-   "ptr": "0x023F10A7",
+   "ptr": "0x0212B0A7",
    "payload_hex": "0204e00800"
   },
   {
@@ -4527,7 +4527,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0AC",
-   "ptr": "0x023F10AC",
+   "ptr": "0x0212B0AC",
    "payload_hex": "0204e00900"
   },
   {
@@ -4550,7 +4550,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0B1",
-   "ptr": "0x023F10B1",
+   "ptr": "0x0212B0B1",
    "payload_hex": "02e002e00800"
   },
   {
@@ -4575,7 +4575,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0B7",
-   "ptr": "0x023F10B7",
+   "ptr": "0x0212B0B7",
    "payload_hex": "02e002e00900"
   },
   {
@@ -4598,7 +4598,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0BD",
-   "ptr": "0x023F10BD",
+   "ptr": "0x0212B0BD",
    "payload_hex": "02e003e00800"
   },
   {
@@ -4621,7 +4621,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0C3",
-   "ptr": "0x023F10C3",
+   "ptr": "0x0212B0C3",
    "payload_hex": "02e003e008e7fe00"
   },
   {
@@ -4644,7 +4644,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0CB",
-   "ptr": "0x023F10CB",
+   "ptr": "0x0212B0CB",
    "payload_hex": "02e003e00900"
   },
   {
@@ -4667,7 +4667,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0D1",
-   "ptr": "0x023F10D1",
+   "ptr": "0x0212B0D1",
    "payload_hex": "02e004e00800"
   },
   {
@@ -4690,7 +4690,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0D7",
-   "ptr": "0x023F10D7",
+   "ptr": "0x0212B0D7",
    "payload_hex": "02e004e00900"
   },
   {
@@ -4713,7 +4713,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0DD",
-   "ptr": "0x023F10DD",
+   "ptr": "0x0212B0DD",
    "payload_hex": "02e005e00800"
   },
   {
@@ -4736,7 +4736,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0E3",
-   "ptr": "0x023F10E3",
+   "ptr": "0x0212B0E3",
    "payload_hex": "02e005e00900"
   },
   {
@@ -4759,7 +4759,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0E9",
-   "ptr": "0x023F10E9",
+   "ptr": "0x0212B0E9",
    "payload_hex": "02e006e00800"
   },
   {
@@ -4782,7 +4782,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0EF",
-   "ptr": "0x023F10EF",
+   "ptr": "0x0212B0EF",
    "payload_hex": "02e006e00900"
   },
   {
@@ -4805,7 +4805,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0F5",
-   "ptr": "0x023F10F5",
+   "ptr": "0x0212B0F5",
    "payload_hex": "02e007e00800"
   },
   {
@@ -4828,7 +4828,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA0FB",
-   "ptr": "0x023F10FB",
+   "ptr": "0x0212B0FB",
    "payload_hex": "02e007e009ef5100"
   },
   {
@@ -4851,7 +4851,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA103",
-   "ptr": "0x023F1103",
+   "ptr": "0x0212B103",
    "payload_hex": "02e007e009e7fe00"
   },
   {
@@ -4874,7 +4874,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA10B",
-   "ptr": "0x023F110B",
+   "ptr": "0x0212B10B",
    "payload_hex": "03e001e00800"
   },
   {
@@ -4897,7 +4897,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA111",
-   "ptr": "0x023F1111",
+   "ptr": "0x0212B111",
    "payload_hex": "03e001e00900"
   },
   {
@@ -4920,7 +4920,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA117",
-   "ptr": "0x023F1117",
+   "ptr": "0x0212B117",
    "payload_hex": "0302e00800"
   },
   {
@@ -4943,7 +4943,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA11C",
-   "ptr": "0x023F111C",
+   "ptr": "0x0212B11C",
    "payload_hex": "0302e00900"
   },
   {
@@ -4966,7 +4966,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA121",
-   "ptr": "0x023F1121",
+   "ptr": "0x0212B121",
    "payload_hex": "0303e00800"
   },
   {
@@ -4989,7 +4989,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA126",
-   "ptr": "0x023F1126",
+   "ptr": "0x0212B126",
    "payload_hex": "0303e00900"
   },
   {
@@ -5012,7 +5012,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA12B",
-   "ptr": "0x023F112B",
+   "ptr": "0x0212B12B",
    "payload_hex": "0304e00800"
   },
   {
@@ -5035,7 +5035,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA130",
-   "ptr": "0x023F1130",
+   "ptr": "0x0212B130",
    "payload_hex": "0304e00900"
   },
   {
@@ -5058,7 +5058,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA135",
-   "ptr": "0x023F1135",
+   "ptr": "0x0212B135",
    "payload_hex": "03e002e00800"
   },
   {
@@ -5081,7 +5081,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA13B",
-   "ptr": "0x023F113B",
+   "ptr": "0x0212B13B",
    "payload_hex": "03e002e00900"
   },
   {
@@ -5104,7 +5104,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA141",
-   "ptr": "0x023F1141",
+   "ptr": "0x0212B141",
    "payload_hex": "e01b02ef5100"
   },
   {
@@ -5127,7 +5127,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA147",
-   "ptr": "0x023F1147",
+   "ptr": "0x0212B147",
    "payload_hex": "e01b02e7fe00"
   },
   {
@@ -5150,7 +5150,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA14D",
-   "ptr": "0x023F114D",
+   "ptr": "0x0212B14D",
    "payload_hex": "e01b0300"
   },
   {
@@ -5173,7 +5173,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA151",
-   "ptr": "0x023F1151",
+   "ptr": "0x0212B151",
    "payload_hex": "e01b04e00800"
   },
   {
@@ -5196,7 +5196,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA157",
-   "ptr": "0x023F1157",
+   "ptr": "0x0212B157",
    "payload_hex": "e01b04e00900"
   },
   {
@@ -5219,7 +5219,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA15D",
-   "ptr": "0x023F115D",
+   "ptr": "0x0212B15D",
    "payload_hex": "e01be002e00800"
   },
   {
@@ -5242,7 +5242,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA164",
-   "ptr": "0x023F1164",
+   "ptr": "0x0212B164",
    "payload_hex": "e01be002e00900"
   },
   {
@@ -5265,7 +5265,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA16B",
-   "ptr": "0x023F116B",
+   "ptr": "0x0212B16B",
    "payload_hex": "e01be003e00800"
   },
   {
@@ -5288,7 +5288,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA172",
-   "ptr": "0x023F1172",
+   "ptr": "0x0212B172",
    "payload_hex": "e01be003e00900"
   },
   {
@@ -5311,7 +5311,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA179",
-   "ptr": "0x023F1179",
+   "ptr": "0x0212B179",
    "payload_hex": "e01be004e00800"
   },
   {
@@ -5336,7 +5336,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA180",
-   "ptr": "0x023F1180",
+   "ptr": "0x0212B180",
    "payload_hex": "e01be004e00900"
   },
   {
@@ -5359,7 +5359,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA187",
-   "ptr": "0x023F1187",
+   "ptr": "0x0212B187",
    "payload_hex": "e01be00500"
   },
   {
@@ -5382,7 +5382,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA18C",
-   "ptr": "0x023F118C",
+   "ptr": "0x0212B18C",
    "payload_hex": "08e01402e00800"
   },
   {
@@ -5405,7 +5405,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA193",
-   "ptr": "0x023F1193",
+   "ptr": "0x0212B193",
    "payload_hex": "08e01402e00900"
   },
   {
@@ -5428,7 +5428,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA19A",
-   "ptr": "0x023F119A",
+   "ptr": "0x0212B19A",
    "payload_hex": "08e01403e00800"
   },
   {
@@ -5451,7 +5451,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1A1",
-   "ptr": "0x023F11A1",
+   "ptr": "0x0212B1A1",
    "payload_hex": "08e01403e00900"
   },
   {
@@ -5474,7 +5474,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1A8",
-   "ptr": "0x023F11A8",
+   "ptr": "0x0212B1A8",
    "payload_hex": "08e01404e00800"
   },
   {
@@ -5497,7 +5497,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1AF",
-   "ptr": "0x023F11AF",
+   "ptr": "0x0212B1AF",
    "payload_hex": "08e01404e00900"
   },
   {
@@ -5524,7 +5524,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1B6",
-   "ptr": "0x023F11B6",
+   "ptr": "0x0212B1B6",
    "payload_hex": "08e014e00200"
   },
   {
@@ -5551,7 +5551,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1BC",
-   "ptr": "0x023F11BC",
+   "ptr": "0x0212B1BC",
    "payload_hex": "08e014e00300"
   },
   {
@@ -5578,7 +5578,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1C2",
-   "ptr": "0x023F11C2",
+   "ptr": "0x0212B1C2",
    "payload_hex": "08e014e00400"
   },
   {
@@ -5605,7 +5605,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1C8",
-   "ptr": "0x023F11C8",
+   "ptr": "0x0212B1C8",
    "payload_hex": "08e014e00500"
   },
   {
@@ -5628,7 +5628,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1CE",
-   "ptr": "0x023F11CE",
+   "ptr": "0x0212B1CE",
    "payload_hex": "08e014e006e00800"
   },
   {
@@ -5651,7 +5651,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1D6",
-   "ptr": "0x023F11D6",
+   "ptr": "0x0212B1D6",
    "payload_hex": "08e014e006e00900"
   },
   {
@@ -5674,7 +5674,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1DE",
-   "ptr": "0x023F11DE",
+   "ptr": "0x0212B1DE",
    "payload_hex": "08e014e0060800"
   },
   {
@@ -5697,7 +5697,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1E5",
-   "ptr": "0x023F11E5",
+   "ptr": "0x0212B1E5",
    "payload_hex": "e017e0160200"
   },
   {
@@ -5720,7 +5720,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1EB",
-   "ptr": "0x023F11EB",
+   "ptr": "0x0212B1EB",
    "payload_hex": "e017e0160300"
   },
   {
@@ -5743,7 +5743,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1F1",
-   "ptr": "0x023F11F1",
+   "ptr": "0x0212B1F1",
    "payload_hex": "e017e0160400"
   },
   {
@@ -5766,7 +5766,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1F7",
-   "ptr": "0x023F11F7",
+   "ptr": "0x0212B1F7",
    "payload_hex": "e017e01800"
   },
   {
@@ -5789,7 +5789,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1FC",
-   "ptr": "0x023F11FC",
+   "ptr": "0x0212B1FC",
    "payload_hex": "e017e01100"
   },
   {
@@ -5812,7 +5812,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA201",
-   "ptr": "0x023F1201",
+   "ptr": "0x0212B201",
    "payload_hex": "e00ce00900"
   },
   {
@@ -5835,7 +5835,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA201",
-   "ptr": "0x023F1201",
+   "ptr": "0x0212B201",
    "payload_hex": "e00ce00900"
   },
   {
@@ -5858,7 +5858,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA201",
-   "ptr": "0x023F1201",
+   "ptr": "0x0212B201",
    "payload_hex": "e00ce00900"
   },
   {
@@ -5881,7 +5881,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA201",
-   "ptr": "0x023F1201",
+   "ptr": "0x0212B201",
    "payload_hex": "e00ce00900"
   },
   {
@@ -5904,7 +5904,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA201",
-   "ptr": "0x023F1201",
+   "ptr": "0x0212B201",
    "payload_hex": "e00ce00900"
   },
   {
@@ -5927,7 +5927,7 @@
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA201",
-   "ptr": "0x023F1201",
+   "ptr": "0x0212B201",
    "payload_hex": "e00ce00900"
   },
   {
@@ -5948,7 +5948,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA206",
-   "ptr": "0x023F1206",
+   "ptr": "0x0212B206",
    "payload_hex": "efaee915e7cde8d200"
   },
   {
@@ -5969,7 +5969,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA20F",
-   "ptr": "0x023F120F",
+   "ptr": "0x0212B20F",
    "payload_hex": "e7c2e7d5e8a3efbee7cc00"
   },
   {
@@ -5990,7 +5990,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9CB5",
-   "ptr": "0x023F0CB5",
+   "ptr": "0x0212ACB5",
    "payload_hex": "ee04edf0e8bee8bf00"
   },
   {
@@ -6011,7 +6011,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9CBE",
-   "ptr": "0x023F0CBE",
+   "ptr": "0x0212ACBE",
    "payload_hex": "eabded04ef31e7b4ef28e85200"
   },
   {
@@ -6032,7 +6032,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9CBE",
-   "ptr": "0x023F0CBE",
+   "ptr": "0x0212ACBE",
    "payload_hex": "eabded04ef31e7b4ef28e85200"
   },
   {
@@ -6053,7 +6053,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA21A",
-   "ptr": "0x023F121A",
+   "ptr": "0x0212B21A",
    "payload_hex": "e7f1e893e93eef6e00"
   },
   {
@@ -6074,7 +6074,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9CD3",
-   "ptr": "0x023F0CD3",
+   "ptr": "0x0212ACD3",
    "payload_hex": "e8eee90be812ef2b00"
   },
   {
@@ -6095,7 +6095,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9CDC",
-   "ptr": "0x023F0CDC",
+   "ptr": "0x0212ACDC",
    "payload_hex": "e850eaa2ed2be847e7bae80200"
   },
   {
@@ -6116,7 +6116,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9CE9",
-   "ptr": "0x023F0CE9",
+   "ptr": "0x0212ACE9",
    "payload_hex": "e7dce8f2e7b4ed2ce7e1e85600"
   },
   {
@@ -6139,7 +6139,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0xA223",
-   "ptr": "0x023F1223",
+   "ptr": "0x0212B223",
    "payload_hex": "e7cfe7e5ea2feab6ef8eea5ae968ef6eef8f00"
   },
   {
@@ -6162,7 +6162,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0xA236",
-   "ptr": "0x023F1236",
+   "ptr": "0x0212B236",
    "payload_hex": "e7cfe7e5ea2feab6ef8eed16e82ce857e7e1ef8f00"
   },
   {
@@ -6183,7 +6183,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA24B",
-   "ptr": "0x023F124B",
+   "ptr": "0x0212B24B",
    "payload_hex": "e7cfe7e5ea2feab6ef8ee812ef2bef2eefc0ef8f00"
   },
   {
@@ -6204,7 +6204,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA260",
-   "ptr": "0x023F1260",
+   "ptr": "0x0212B260",
    "payload_hex": "efb5e8a6ef28e7ff00"
   },
   {
@@ -6225,7 +6225,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA260",
-   "ptr": "0x023F1260",
+   "ptr": "0x0212B260",
    "payload_hex": "efb5e8a6ef28e7ff00"
   },
   {
@@ -6246,7 +6246,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA260",
-   "ptr": "0x023F1260",
+   "ptr": "0x0212B260",
    "payload_hex": "efb5e8a6ef28e7ff00"
   },
   {
@@ -6267,7 +6267,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA260",
-   "ptr": "0x023F1260",
+   "ptr": "0x0212B260",
    "payload_hex": "efb5e8a6ef28e7ff00"
   },
   {
@@ -6288,7 +6288,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA260",
-   "ptr": "0x023F1260",
+   "ptr": "0x0212B260",
    "payload_hex": "efb5e8a6ef28e7ff00"
   },
   {
@@ -6309,7 +6309,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA260",
-   "ptr": "0x023F1260",
+   "ptr": "0x0212B260",
    "payload_hex": "efb5e8a6ef28e7ff00"
   },
   {
@@ -6334,7 +6334,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D34",
-   "ptr": "0x023F0D34",
+   "ptr": "0x0212AD34",
    "payload_hex": "ea2be7d9e85be7e1eaeee8dde7cc00"
   },
   {
@@ -6355,7 +6355,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA269",
-   "ptr": "0x023F1269",
+   "ptr": "0x0212B269",
    "payload_hex": "efb6e909ef28e852e7b4ed3fea4000"
   },
   {
@@ -6376,7 +6376,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D51",
-   "ptr": "0x023F0D51",
+   "ptr": "0x0212AD51",
    "payload_hex": "ec11e853e7b4e8b1ea4300"
   },
   {
@@ -6397,7 +6397,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D5C",
-   "ptr": "0x023F0D5C",
+   "ptr": "0x0212AD5C",
    "payload_hex": "e8b1ed11ef29e8bee8bf00"
   },
   {
@@ -6418,7 +6418,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA278",
-   "ptr": "0x023F1278",
+   "ptr": "0x0212B278",
    "payload_hex": "e7fbe7ece90cef67e968ef28ef5cef51ea15efbd00"
   },
   {
@@ -6439,7 +6439,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA28D",
-   "ptr": "0x023F128D",
+   "ptr": "0x0212B28D",
    "payload_hex": "e7fbe7ece90cef67e968ef28ef5ce7feea15efbd00"
   },
   {
@@ -6460,7 +6460,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9D8E",
-   "ptr": "0x023F0D8E",
+   "ptr": "0x0212AD8E",
    "payload_hex": "ea44eda6e7b4e8bee8bf00"
   },
   {
@@ -6481,7 +6481,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA2A2",
-   "ptr": "0x023F12A2",
+   "ptr": "0x0212B2A2",
    "payload_hex": "e884ec2bea98e868ef9700"
   },
   {
@@ -6502,7 +6502,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA2AD",
-   "ptr": "0x023F12AD",
+   "ptr": "0x0212B2AD",
    "payload_hex": "e8bee8bfef2ae950e7d2ef4be85be99fef4be9b300"
   },
   {
@@ -6525,7 +6525,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0xA2C2",
-   "ptr": "0x023F12C2",
+   "ptr": "0x0212B2C2",
    "payload_hex": "ee37ef30e8bee8bf00"
   },
   {
@@ -6549,7 +6549,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0xA2CB",
-   "ptr": "0x023F12CB",
+   "ptr": "0x0212B2CB",
    "payload_hex": "ee37ef30e8bee8bf01e99befb6ecaa00"
   },
   {
@@ -6570,7 +6570,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9DD2",
-   "ptr": "0x023F0DD2",
+   "ptr": "0x0212ADD2",
    "payload_hex": "e9b9e8b6ef28eaa700"
   },
   {
@@ -6591,7 +6591,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9DDB",
-   "ptr": "0x023F0DDB",
+   "ptr": "0x0212ADDB",
    "payload_hex": "e7d2e7d5e7f8e7c8e7b4e97bea4000"
   },
   {
@@ -6612,7 +6612,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9DEA",
-   "ptr": "0x023F0DEA",
+   "ptr": "0x0212ADEA",
    "payload_hex": "e7faea3be7b4e90c00"
   },
   {
@@ -6633,7 +6633,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9DF3",
-   "ptr": "0x023F0DF3",
+   "ptr": "0x0212ADF3",
    "payload_hex": "e815ee04e89cef36e7b4eb75ea4f00"
   },
   {
@@ -6654,7 +6654,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E02",
-   "ptr": "0x023F0E02",
+   "ptr": "0x0212AE02",
    "payload_hex": "ef30ebcce7b4e83ce8f500"
   },
   {
@@ -6675,7 +6675,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E0D",
-   "ptr": "0x023F0E0D",
+   "ptr": "0x0212AE0D",
    "payload_hex": "ef3ee89fe812ef2b00"
   },
   {
@@ -6696,7 +6696,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E16",
-   "ptr": "0x023F0E16",
+   "ptr": "0x0212AE16",
    "payload_hex": "e901e7e500"
   },
   {
@@ -6717,7 +6717,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA2DB",
-   "ptr": "0x023F12DB",
+   "ptr": "0x0212B2DB",
    "payload_hex": "e850efd3e9e4e86200"
   },
   {
@@ -6738,7 +6738,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E23",
-   "ptr": "0x023F0E23",
+   "ptr": "0x0212AE23",
    "payload_hex": "ef3eea6ae7b4ed15ef3000"
   },
   {
@@ -6759,7 +6759,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E2E",
-   "ptr": "0x023F0E2E",
+   "ptr": "0x0212AE2E",
    "payload_hex": "e8e2ec22e7cde83d00"
   },
   {
@@ -6780,7 +6780,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E37",
-   "ptr": "0x023F0E37",
+   "ptr": "0x0212AE37",
    "payload_hex": "e7e8e874e7b4ed3eea1c00"
   },
   {
@@ -6801,7 +6801,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E42",
-   "ptr": "0x023F0E42",
+   "ptr": "0x0212AE42",
    "payload_hex": "e829e8d6e7e1e832ea11e7fce7ea00"
   },
   {
@@ -6822,7 +6822,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA2E4",
-   "ptr": "0x023F12E4",
+   "ptr": "0x0212B2E4",
    "payload_hex": "ef59e911e8b4efcfe7b4e8d2e96f00"
   },
   {
@@ -6843,7 +6843,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA2F3",
-   "ptr": "0x023F12F3",
+   "ptr": "0x0212B2F3",
    "payload_hex": "eb93ec29e7b4ef63efd300"
   },
   {
@@ -6864,7 +6864,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E67",
-   "ptr": "0x023F0E67",
+   "ptr": "0x0212AE67",
    "payload_hex": "e7f3ef3be8cee7cde8ac00"
   },
   {
@@ -6885,7 +6885,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E42",
-   "ptr": "0x023F0E42",
+   "ptr": "0x0212AE42",
    "payload_hex": "e829e8d6e7e1e832ea11e7fce7ea00"
   },
   {
@@ -6906,7 +6906,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E72",
-   "ptr": "0x023F0E72",
+   "ptr": "0x0212AE72",
    "payload_hex": "e8abef3ce7b4e95ae8da00"
   },
   {
@@ -6927,7 +6927,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E7D",
-   "ptr": "0x023F0E7D",
+   "ptr": "0x0212AE7D",
    "payload_hex": "ea57ef36ebbbef1500"
   },
   {
@@ -6950,7 +6950,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA2FE",
-   "ptr": "0x023F12FE",
+   "ptr": "0x0212B2FE",
    "payload_hex": "ee15eef7e884efc400"
   },
   {
@@ -6971,7 +6971,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E8E",
-   "ptr": "0x023F0E8E",
+   "ptr": "0x0212AE8E",
    "payload_hex": "ef2be801e7e1e7b4ef0de8da00"
   },
   {
@@ -6992,7 +6992,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E8E",
-   "ptr": "0x023F0E8E",
+   "ptr": "0x0212AE8E",
    "payload_hex": "ef2be801e7e1e7b4ef0de8da00"
   },
   {
@@ -7013,7 +7013,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E9B",
-   "ptr": "0x023F0E9B",
+   "ptr": "0x0212AE9B",
    "payload_hex": "e850e83ce8f5e7cde90c00"
   },
   {
@@ -7034,7 +7034,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E9B",
-   "ptr": "0x023F0E9B",
+   "ptr": "0x0212AE9B",
    "payload_hex": "e850e83ce8f5e7cde90c00"
   },
   {
@@ -7055,7 +7055,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EA6",
-   "ptr": "0x023F0EA6",
+   "ptr": "0x0212AEA6",
    "payload_hex": "e95ee7cce7b4ef3ee8fbe92500"
   },
   {
@@ -7076,7 +7076,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EA6",
-   "ptr": "0x023F0EA6",
+   "ptr": "0x0212AEA6",
    "payload_hex": "e95ee7cce7b4ef3ee8fbe92500"
   },
   {
@@ -7097,7 +7097,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EB3",
-   "ptr": "0x023F0EB3",
+   "ptr": "0x0212AEB3",
    "payload_hex": "e8bee8bfe91be9f300"
   },
   {
@@ -7118,7 +7118,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EB3",
-   "ptr": "0x023F0EB3",
+   "ptr": "0x0212AEB3",
    "payload_hex": "e8bee8bfe91be9f300"
   },
   {
@@ -7139,7 +7139,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA307",
-   "ptr": "0x023F1307",
+   "ptr": "0x0212B307",
    "payload_hex": "efadefb2e7bbe7b4ef28e87600"
   },
   {
@@ -7160,7 +7160,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EC7",
-   "ptr": "0x023F0EC7",
+   "ptr": "0x0212AEC7",
    "payload_hex": "ef98ec1fe7b4e80fef5d00"
   },
   {
@@ -7181,7 +7181,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9DEA",
-   "ptr": "0x023F0DEA",
+   "ptr": "0x0212ADEA",
    "payload_hex": "e7faea3be7b4e90c00"
   },
   {
@@ -7202,7 +7202,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA314",
-   "ptr": "0x023F1314",
+   "ptr": "0x0212B314",
    "payload_hex": "ef8de853eee5eb7400"
   },
   {
@@ -7223,7 +7223,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EDA",
-   "ptr": "0x023F0EDA",
+   "ptr": "0x0212AEDA",
    "payload_hex": "ea41eaf7e7b4e8bee8bf00"
   },
   {
@@ -7244,7 +7244,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA31D",
-   "ptr": "0x023F131D",
+   "ptr": "0x0212B31D",
    "payload_hex": "e8c5e7fee7b4e8dbe82eef6e00"
   },
   {
@@ -7265,7 +7265,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E2E",
-   "ptr": "0x023F0E2E",
+   "ptr": "0x0212AE2E",
    "payload_hex": "e8e2ec22e7cde83d00"
   },
   {
@@ -7286,7 +7286,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9E2E",
-   "ptr": "0x023F0E2E",
+   "ptr": "0x0212AE2E",
    "payload_hex": "e8e2ec22e7cde83d00"
   },
   {
@@ -7307,7 +7307,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EF1",
-   "ptr": "0x023F0EF1",
+   "ptr": "0x0212AEF1",
    "payload_hex": "e9eeec8de7b4ebb2eaeb00"
   },
   {
@@ -7328,7 +7328,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9EF1",
-   "ptr": "0x023F0EF1",
+   "ptr": "0x0212AEF1",
    "payload_hex": "e9eeec8de7b4ebb2eaeb00"
   },
   {
@@ -7349,7 +7349,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA32A",
-   "ptr": "0x023F132A",
+   "ptr": "0x0212B32A",
    "payload_hex": "e8b4efcfe7b4e8d2e96f00"
   },
   {
@@ -7370,7 +7370,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA32A",
-   "ptr": "0x023F132A",
+   "ptr": "0x0212B32A",
    "payload_hex": "e8b4efcfe7b4e8d2e96f00"
   },
   {
@@ -7391,7 +7391,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F06",
-   "ptr": "0x023F0F06",
+   "ptr": "0x0212AF06",
    "payload_hex": "e9e4ef43e7b4e8bee8bf00"
   },
   {
@@ -7412,7 +7412,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F11",
-   "ptr": "0x023F0F11",
+   "ptr": "0x0212AF11",
    "payload_hex": "e8bee8bfed09ed4b00"
   },
   {
@@ -7433,7 +7433,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA335",
-   "ptr": "0x023F1335",
+   "ptr": "0x0212B335",
    "payload_hex": "eb53e92aef63efd3e7b4e812ef2b00"
   },
   {
@@ -7454,7 +7454,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA344",
-   "ptr": "0x023F1344",
+   "ptr": "0x0212B344",
    "payload_hex": "e8cfe8ace8baefb1e7b5e88f00"
   },
   {
@@ -7475,7 +7475,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F33",
-   "ptr": "0x023F0F33",
+   "ptr": "0x0212AF33",
    "payload_hex": "e7efe7fee9dfecb5e8e2e86800"
   },
   {
@@ -7498,7 +7498,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F40",
-   "ptr": "0x023F0F40",
+   "ptr": "0x0212AF40",
    "payload_hex": "ec11e853e7cdef2800"
   },
   {
@@ -7522,7 +7522,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0xA351",
-   "ptr": "0x023F1351",
+   "ptr": "0x0212B351",
    "payload_hex": "e8eee90be812ef2b01e7feea1500"
   },
   {
@@ -7543,7 +7543,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F5D",
-   "ptr": "0x023F0F5D",
+   "ptr": "0x0212AF5D",
    "payload_hex": "eeb4e9aee7b4ef37e7d600"
   },
   {
@@ -7564,7 +7564,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA35F",
-   "ptr": "0x023F135F",
+   "ptr": "0x0212B35F",
    "payload_hex": "e940eff7ef60e828ef69ebc400"
   },
   {
@@ -7585,7 +7585,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA36C",
-   "ptr": "0x023F136C",
+   "ptr": "0x0212B36C",
    "payload_hex": "efcfefb5eba0e825e94de7c8e7cdef4700"
   },
   {
@@ -7606,7 +7606,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA37D",
-   "ptr": "0x023F137D",
+   "ptr": "0x0212B37D",
    "payload_hex": "e832e7c4eb34e7b4e996eac6efb6e85d00"
   },
   {
@@ -7627,7 +7627,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9F91",
-   "ptr": "0x023F0F91",
+   "ptr": "0x0212AF91",
    "payload_hex": "e7dee8d8e812ef2be80bed1e00"
   },
   {
@@ -7655,7 +7655,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0xA38E",
-   "ptr": "0x023F138E",
+   "ptr": "0x0212B38E",
    "payload_hex": "e7b7ef3eea6ae7cde8acefdde7b6efa9ef6900"
   },
   {
@@ -7682,7 +7682,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0x9FB0",
-   "ptr": "0x023F0FB0",
+   "ptr": "0x0212AFB0",
    "payload_hex": "e84be825eacfe7b4ef43e97600"
   },
   {
@@ -7707,7 +7707,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0x9FBD",
-   "ptr": "0x023F0FBD",
+   "ptr": "0x0212AFBD",
    "payload_hex": "eb93ec29e7b4e8bee8bf00"
   },
   {
@@ -7732,7 +7732,7 @@
    "adjustments": [],
    "encoding": "text_codec",
    "offset": "0xA3A1",
-   "ptr": "0x023F13A1",
+   "ptr": "0x0212B3A1",
    "payload_hex": "ef29efb2e841e832e9d6ea75ef6ee7cde8fc00"
   },
   {
@@ -7755,7 +7755,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0xA3B4",
-   "ptr": "0x023F13B4",
+   "ptr": "0x0212B3B4",
    "payload_hex": "eaacea7d01eff700"
   },
   {
@@ -7778,7 +7778,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0xA3BC",
-   "ptr": "0x023F13BC",
+   "ptr": "0x0212B3BC",
    "payload_hex": "eaacea7d01ef5f00"
   },
   {
@@ -7801,7 +7801,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0xA3C4",
-   "ptr": "0x023F13C4",
+   "ptr": "0x0212B3C4",
    "payload_hex": "eaacea7d01ef6000"
   },
   {
@@ -7824,7 +7824,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0x9FEE",
-   "ptr": "0x023F0FEE",
+   "ptr": "0x0212AFEE",
    "payload_hex": "e93ce7e301e8bee8bf00"
   },
   {
@@ -7847,7 +7847,7 @@
    ],
    "encoding": "text_codec",
    "offset": "0xA3CC",
-   "ptr": "0x023F13CC",
+   "ptr": "0x0212B3CC",
    "payload_hex": "e93ce7e301ef63ef4c00"
   }
  ],
@@ -7868,7 +7868,7 @@
    "zh": "自由战斗",
    "adjustments": [],
    "offset": "0xA260",
-   "ptr": "0x023F1260",
+   "ptr": "0x0212B260",
    "payload_hex": "efb5e8a6ef28e7ff00"
   }
  ]

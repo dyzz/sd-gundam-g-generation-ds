@@ -348,3 +348,23 @@ def rendered_width(data: bytes, advance: int, expander=None, _depth: int = 0) ->
         else:
             w += advance
     return w
+
+
+def mask_inline_bank_pointers(raw: bytes, banks: list[tuple[int, int]]) -> bytes:
+    """Script operands are addresses, not atlas tokens.
+
+    Replace complete inline bank references with padding before glyph scanning.
+    The referenced placement payloads are checked separately by the same walk.
+    """
+    import struct
+    out = bytearray(raw)
+    pos = 0
+    while pos < len(raw):
+        if pos + 4 <= len(raw) and any(
+            lo <= struct.unpack_from("<I", raw, pos)[0] < hi for lo, hi in banks
+        ):
+            out[pos:pos + 4] = b"\x01" * 4
+            pos += 4
+        else:
+            pos += 1
+    return bytes(out)
