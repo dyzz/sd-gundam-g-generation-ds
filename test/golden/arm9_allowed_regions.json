@@ -347,6 +347,16 @@
    "what": "ability-text bank offset-table words (relocated ability text blocks)"
   },
   {
+   "lo": "0x177E80",
+   "hi": "0x177EAC",
+   "what": "free-battle stage-name (44a.bin) offset-table words: ten string offsets + file size (rebuilt translated name list; count word unchanged)"
+  },
+  {
+   "lo": "0x177EE0",
+   "hi": "0x177F20",
+   "what": "development-tree system-name (b40.bin) offset-table words: fifteen string offsets + file size (rebuilt translated name list; count word unchanged)"
+  },
+  {
    "lo": "0x178278",
    "hi": "0x17827C",
    "what": "special-ability name-offset word (points one name into reclaimed dead space)"

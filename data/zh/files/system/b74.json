@@ -1,0 +1,508 @@
+{
+ "file": "b74.bin",
+ "format": "name_list",
+ "_about": "Sound-mode SE names (SeMode_DrawNamePage, font mode 0 trampoline, 5 codes in a 48 px column). Every entry is explicit: zh (encoded by utils/system_text.py) or hex (kept verbatim, equal to the JP source).",
+ "entries": [
+  {
+   "index": 0,
+   "jp": "{01}",
+   "hex": "01"
+  },
+  {
+   "index": 1,
+   "jp": "機銃1",
+   "jp_hex": "8ee27502",
+   "zh": "机枪1"
+  },
+  {
+   "index": 2,
+   "jp": "機銃2",
+   "jp_hex": "8ee27503",
+   "zh": "机枪2"
+  },
+  {
+   "index": 3,
+   "jp": "機銃3",
+   "jp_hex": "8ee27504",
+   "zh": "机枪3"
+  },
+  {
+   "index": 4,
+   "jp": "対空機銃",
+   "jp_hex": "e33de17e8ee275",
+   "zh": "对空枪"
+  },
+  {
+   "index": 5,
+   "jp": "バルカン",
+   "jp_hex": "65f27079",
+   "zh": "火神炮"
+  },
+  {
+   "index": 6,
+   "jp": "バズーカ",
+   "jp_hex": "f7d6",
+   "zh": "火箭炮"
+  },
+  {
+   "index": 7,
+   "jp": "ミサイル",
+   "jp_hex": "f26e",
+   "zh": "导弹"
+  },
+  {
+   "index": 8,
+   "jp": "キャノン",
+   "jp_hex": "f77f",
+   "zh": "加农炮"
+  },
+  {
+   "index": 9,
+   "jp": "ビーム小",
+   "jp_hex": "f320e293",
+   "zh": "光束小"
+  },
+  {
+   "index": 10,
+   "jp": "ビーム中",
+   "jp_hex": "f320bc",
+   "zh": "光束中"
+  },
+  {
+   "index": 11,
+   "jp": "ビーム大",
+   "jp_hex": "f320ba",
+   "zh": "光束大"
+  },
+  {
+   "index": 12,
+   "jp": "ハイメガ",
+   "jp_hex": "f578f456",
+   "zh": "高能炮"
+  },
+  {
+   "index": 13,
+   "jp": "レーザー",
+   "jp_hex": "f541",
+   "zh": "激光"
+  },
+  {
+   "index": 14,
+   "jp": "連ビーム",
+   "jp_hex": "d6f320",
+   "zh": "连光束"
+  },
+  {
+   "index": 15,
+   "jp": "有線兵器",
+   "jp_hex": "fd41f14e",
+   "zh": "有线式"
+  },
+  {
+   "index": 16,
+   "jp": "射出",
+   "jp_hex": "fbab",
+   "zh": "射出"
+  },
+  {
+   "index": 17,
+   "jp": "ビット",
+   "jp_hex": "67f924",
+   "zh": "比特"
+  },
+  {
+   "index": 18,
+   "jp": "ファンネル",
+   "jp_hex": "f338f832",
+   "zh": "浮游炮"
+  },
+  {
+   "index": 19,
+   "jp": "近接構え",
+   "jp_hex": "f021f603",
+   "zh": "近战架势"
+  },
+  {
+   "index": 20,
+   "jp": "BS構え小",
+   "jp_hex": "e00908f603e293",
+   "zh": "BS架小"
+  },
+  {
+   "index": 21,
+   "jp": "BS構え大",
+   "jp_hex": "e00908f603ba",
+   "zh": "BS架大"
+  },
+  {
+   "index": 22,
+   "jp": "射撃構え",
+   "jp_hex": "f01cf603",
+   "zh": "射击架势"
+  },
+  {
+   "index": 23,
+   "jp": "展開小",
+   "jp_hex": "f1d1e293",
+   "zh": "展开小"
+  },
+  {
+   "index": 24,
+   "jp": "展開大",
+   "jp_hex": "f1d1ba",
+   "zh": "展开大"
+  },
+  {
+   "index": 25,
+   "jp": "ヒート兵器",
+   "jp_hex": "e05adc5ff14e",
+   "zh": "热兵器"
+  },
+  {
+   "index": 26,
+   "jp": "クロー",
+   "jp_hex": "fb6cdc",
+   "zh": "铁爪"
+  },
+  {
+   "index": 27,
+   "jp": "格闘",
+   "jp_hex": "f89b",
+   "zh": "格斗"
+  },
+  {
+   "index": 28,
+   "jp": "電撃",
+   "jp_hex": "e39c95",
+   "zh": "电击"
+  },
+  {
+   "index": 29,
+   "jp": "BS小",
+   "jp_hex": "e00908e293",
+   "zh": "BS小"
+  },
+  {
+   "index": 30,
+   "jp": "BS大",
+   "jp_hex": "e00908ba",
+   "zh": "BS大"
+  },
+  {
+   "index": 31,
+   "jp": "月光蝶",
+   "jp_hex": "f12ce376",
+   "zh": "月光蝶"
+  },
+  {
+   "index": 32,
+   "jp": "エネルギー",
+   "jp_hex": "f49e",
+   "zh": "能量"
+  },
+  {
+   "index": 33,
+   "jp": "Mウェーブ",
+   "jp_hex": "07ff09dc69",
+   "zh": "M波"
+  },
+  {
+   "index": 34,
+   "jp": "機銃ヒット",
+   "jp_hex": "8ee275e05af924",
+   "zh": "机枪命中"
+  },
+  {
+   "index": 35,
+   "jp": "ダメージ中",
+   "jp_hex": "f00bbc",
+   "zh": "伤害中"
+  },
+  {
+   "index": 36,
+   "jp": "ダメージ大",
+   "jp_hex": "f00bba",
+   "zh": "伤害大"
+  },
+  {
+   "index": 37,
+   "jp": "爆発{B:1074}",
+   "jp_hex": "f559e352",
+   "zh": "爆炸短"
+  },
+  {
+   "index": 38,
+   "jp": "爆発小",
+   "jp_hex": "f559e293",
+   "zh": "爆炸小"
+  },
+  {
+   "index": 39,
+   "jp": "爆撃中",
+   "jp_hex": "e58395bc",
+   "zh": "爆击中"
+  },
+  {
+   "index": 40,
+   "jp": "爆発大",
+   "jp_hex": "f559ba",
+   "zh": "爆炸大"
+  },
+  {
+   "index": 41,
+   "jp": "連続爆発",
+   "jp_hex": "d6e332f559",
+   "zh": "连环爆"
+  },
+  {
+   "index": 42,
+   "jp": "バーニア小",
+   "jp_hex": "f1a1ff15e293",
+   "zh": "推进小"
+  },
+  {
+   "index": 43,
+   "jp": "バーニア大",
+   "jp_hex": "f1a1ff15ba",
+   "zh": "推进大"
+  },
+  {
+   "index": 44,
+   "jp": "戦艦移動",
+   "jp_hex": "f160f425",
+   "zh": "战舰移动"
+  },
+  {
+   "index": 45,
+   "jp": "変形",
+   "jp_hex": "f767",
+   "zh": "变形"
+  },
+  {
+   "index": 46,
+   "jp": "空振り",
+   "jp_hex": "e17ef507",
+   "zh": "挥空"
+  },
+  {
+   "index": 47,
+   "jp": "回避",
+   "jp_hex": "f032",
+   "zh": "回避"
+  },
+  {
+   "index": 48,
+   "jp": "バリア",
+   "jp_hex": "657541",
+   "zh": "屏障"
+  },
+  {
+   "index": 49,
+   "jp": "PS装甲",
+   "jp_hex": "fad7f3e8",
+   "zh": "PS装甲"
+  },
+  {
+   "index": 50,
+   "jp": "分身",
+   "jp_hex": "c8e2c4",
+   "zh": "分身"
+  },
+  {
+   "index": 51,
+   "jp": "{B:1686}る",
+   "jp_hex": "e5b63b",
+   "zh": "拳击"
+  },
+  {
+   "index": 52,
+   "jp": "警報",
+   "jp_hex": "e530e459",
+   "zh": "警报"
+  },
+  {
+   "index": 53,
+   "jp": "地鳴り",
+   "jp_hex": "bbe48a3a",
+   "zh": "地响"
+  },
+  {
+   "index": 54,
+   "jp": "銃構え",
+   "jp_hex": "e275f603",
+   "zh": "举枪"
+  },
+  {
+   "index": 55,
+   "jp": "銃声",
+   "jp_hex": "e275e2e3",
+   "zh": "枪声"
+  },
+  {
+   "index": 56,
+   "jp": "放電",
+   "jp_hex": "e45ee39c",
+   "zh": "放电"
+  },
+  {
+   "index": 57,
+   "jp": "NT音1",
+   "jp_hex": "f05ee0c002",
+   "zh": "NT音1"
+  },
+  {
+   "index": 58,
+   "jp": "NT音2",
+   "jp_hex": "f05ee0c003",
+   "zh": "NT音2"
+  },
+  {
+   "index": 59,
+   "jp": "NT音3",
+   "jp_hex": "f05ee0c004",
+   "zh": "NT音3"
+  },
+  {
+   "index": 60,
+   "jp": "共振",
+   "jp_hex": "f7ea",
+   "zh": "共振"
+  },
+  {
+   "index": 61,
+   "jp": "オーラ放射",
+   "jp_hex": "ff0b74e45ea8",
+   "zh": "灵光放射"
+  },
+  {
+   "index": 62,
+   "jp": "明鏡止水",
+   "jp_hex": "f6a9fba4",
+   "zh": "明镜止水"
+  },
+  {
+   "index": 63,
+   "jp": "シャッフル",
+   "jp_hex": "f16c5bfae4",
+   "zh": "洗牌"
+  },
+  {
+   "index": 64,
+   "jp": "SEED",
+   "hex": "f2c7"
+  },
+  {
+   "index": 65,
+   "jp": "モニター",
+   "jp_hex": "fd70dc",
+   "zh": "监视器"
+  },
+  {
+   "index": 66,
+   "jp": "MS歩行",
+   "jp_hex": "f02be4539b",
+   "zh": "MS步行"
+  },
+  {
+   "index": 67,
+   "jp": "足音",
+   "jp_hex": "e32ce0c0",
+   "zh": "脚步声"
+  },
+  {
+   "index": 68,
+   "jp": "ドア開閉",
+   "jp_hex": "fb6f89e447",
+   "zh": "开关门"
+  },
+  {
+   "index": 69,
+   "jp": "マシン起動",
+   "jp_hex": "f569f353",
+   "zh": "机器启动"
+  },
+  {
+   "index": 70,
+   "jp": "{B:398}",
+   "hex": "e0ae"
+  },
+  {
+   "index": 71,
+   "jp": "決定1",
+   "jp_hex": "f5a802",
+   "zh": "决定1"
+  },
+  {
+   "index": 72,
+   "jp": "決定2",
+   "jp_hex": "f5a803",
+   "zh": "决定2"
+  },
+  {
+   "index": 73,
+   "jp": "決定3",
+   "jp_hex": "f5a804",
+   "zh": "决定3"
+  },
+  {
+   "index": 74,
+   "jp": "解除",
+   "jp_hex": "f54c",
+   "zh": "解除"
+  },
+  {
+   "index": 75,
+   "jp": "カーソル1",
+   "jp_hex": "f188e0547602",
+   "zh": "光标1"
+  },
+  {
+   "index": 76,
+   "jp": "カーソル2",
+   "jp_hex": "f188e0547603",
+   "zh": "光标2"
+  },
+  {
+   "index": 77,
+   "jp": "スクロール",
+   "jp_hex": "55fb6cdc76",
+   "zh": "滚动"
+  },
+  {
+   "index": 78,
+   "jp": "ウィンドゥ",
+   "jp_hex": "fdc944",
+   "zh": "画面"
+  },
+  {
+   "index": 79,
+   "jp": "エラー1",
+   "jp_hex": "47f38002",
+   "zh": "错误1"
+  },
+  {
+   "index": 80,
+   "jp": "エラー2",
+   "jp_hex": "47f38003",
+   "zh": "错误2"
+  },
+  {
+   "index": 81,
+   "jp": "LVアップ",
+   "jp_hex": "e011e019415b6a",
+   "zh": "升级"
+  },
+  {
+   "index": 82,
+   "jp": "ID使用",
+   "jp_hex": "f003f292",
+   "zh": "ID使用"
+  },
+  {
+   "index": 83,
+   "jp": "先制攻撃",
+   "jp_hex": "f0af",
+   "zh": "先制攻击"
+  }
+ ]
+}

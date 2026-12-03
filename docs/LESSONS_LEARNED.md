@@ -456,7 +456,7 @@ Three related process failures during full-pipeline rebuilds:
    Japanese in every build until an owner screenshot.
 * **Truth/Guard:** an untranslated-text gate that walks every CFG-reachable display block
   and flags JP-only tokens (kana / JP-dict macro refs / JP-band kanji), with an audited
-  intentional-JP allowlist (credits, layout-locked tutorial headers, onomatopoeia). Its
+  intentional-JP allowlist (onomatopoeia, non-dialogue data; see D7). Its
   false-positive design point: the ~150 hanzi identical in JP+ZH ship as narrow single-byte
   codes 0x86..0xDB and are correct ZH — never flag them. Rebuild pipelines must re-encode
   from the corpus (semantic source), not from positional anchoring alone.
@@ -652,11 +652,17 @@ compaction after a capacity breakthrough; keep the natural translation in the da
 let the builder decide fit.
 
 ### D7. Intentional Japanese is a curated allowlist, not a shrug
-Credits (Japanese studio/staff proper nouns), tutorial section headers (layout-locked,
-dict-compressed byte budget), two scream onomatopoeia, a few UI micro-fragments, and the
-squad sub-menu (custom compressed tile codec) stay Japanese **by decision**, recorded in an
-allowlist the untranslated-text gate honors. Everything else must be ZH — "mostly done" is
-not a state the gates accept.
+Scream onomatopoeia, a few UI micro-fragments / CFG over-approximation data blocks, and
+the squad sub-menu (custom compressed tile codec) stay Japanese **by decision**, recorded
+in an allowlist the untranslated-text gate honors. Everything else must be ZH — "mostly
+done" is not a state the gates accept.
+* **2026-12-03 revision (D6 again):** the staff credits and the six leading-`0x01`
+  tutorial section headers used to be on this list too ("proper nouns", "layout-locked").
+  Both walls were false: the layout-independent stage builder grows leading-`0x01` blocks
+  CFG-clean, and the credits only needed their baked jump operands converted to aligned
+  dialogue edits. Credits now show translated roles (staff personal names dropped, as the
+  earlier role cards already did), studio names in Latin; headers are full ZH. Treat every
+  allowlist entry as a debt to re-check after each capacity breakthrough.
 
 ### D8. Empty-segment separators are load-bearing (the NT对应机/NT对应机 bleed)
 * **Believed:** when a re-encoded special-ability/defense record (`1df`/`1e0`) had fewer

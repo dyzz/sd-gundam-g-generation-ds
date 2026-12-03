@@ -99,10 +99,11 @@ For each of the 101 `_STG*.bin` files (data in `data/zh/stages/<name>.json`):
 
 ### Phase 3 — misc data files (`utils/data_files.py`)
 
-Twenty-eight files, eight data layouts (schemas in `DATA_FORMATS.md`): bark banks
+Thirty-two files, nine data layouts (schemas in `DATA_FORMATS.md`): bark banks
 (in-place re-encoded runs), the grown cut-in quote bank (whole-file rebuild; its offset
 table lives in arm9 and was already written in phase 1 — the two must agree), fixed-size
-name and biography tables, raw-tile graphics repaints (asserted against original bytes),
+name and biography tables, the four system-screen name lists (sound mode, free battle,
+development tree), raw-tile graphics repaints (asserted against original bytes),
 all five BackStage menu resources regenerated from committed 12x12 atlas cells, and the
 paired settings canvases, plus the compressed save/load screen (`c34.bin`).
 Shared-tile resources are copy-on-write

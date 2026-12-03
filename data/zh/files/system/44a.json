@@ -1,0 +1,66 @@
+{
+ "file": "44a.bin",
+ "format": "name_list",
+ "_about": "Free-battle stage names (FreeBattle_DrawStageNames, font mode 1, 13 codes); ARM9 offset table 0x02177E7C is rewritten for the rebuilt file. Every entry is explicit: zh (encoded by utils/system_text.py) or hex (kept verbatim, equal to the JP source).",
+ "entries": [
+  {
+   "index": 0,
+   "jp": "コンペイトウ周辺宙域",
+   "jp_hex": "f59ef903f54ff340",
+   "zh": "金平糖周边宙域"
+  },
+  {
+   "index": 1,
+   "jp": "グリーン·ノア",
+   "jp_hex": "f61a04f278",
+   "zh": "格林·诺亚"
+  },
+  {
+   "index": 2,
+   "jp": "フロンティア·サイド",
+   "jp_hex": "748485f80d04f182",
+   "zh": "边境殖民卫星"
+  },
+  {
+   "index": 3,
+   "jp": "L−3{01}X18999",
+   "jp_hex": "e024e00e1001f56be01afc23e01b",
+   "zh": "L-3 X18999"
+  },
+  {
+   "index": 4,
+   "jp": "茨の園",
+   "jp_hex": "e6f037e66a",
+   "zh": "茨之园"
+  },
+  {
+   "index": 5,
+   "jp": "オーブ沿岸",
+   "jp_hex": "f147e0c2e13b",
+   "zh": "奥布沿岸"
+  },
+  {
+   "index": 6,
+   "jp": "？？？？",
+   "hex": "05050505"
+  },
+  {
+   "index": 7,
+   "jp": "特別演習（プリベンター）",
+   "jp_hex": "e490e534f4720af2b7f2d10b",
+   "zh": "特别演习（预防者）"
+  },
+  {
+   "index": 8,
+   "jp": "特別演習（ロンド·ベル）",
+   "jp_hex": "e490e534f4720af17a04f0f40b",
+   "zh": "特别演习（隆德·贝尔）"
+  },
+  {
+   "index": 9,
+   "jp": "特別演習（ガンダム連合）",
+   "jp_hex": "e490e534f4720af041f048f3930b",
+   "zh": "特别演习（高达联合）"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "file": "b40.bin",
+ "format": "name_list",
+ "_about": "Development-tree system names (BstgTree_InitSelectList, font mode 0 trampoline, ~89 px column); ARM9 offset table 0x02177EDC is rewritten for the rebuilt file. Every entry is explicit: zh (encoded by utils/system_text.py) or hex (kept verbatim, equal to the JP source).",
+ "entries": [
+  {
+   "index": 0,
+   "jp": "ジオン軍{01}ザク系",
+   "jp_hex": "f00c9401f3aae192",
+   "zh": "吉翁军 扎古系"
+  },
+  {
+   "index": 1,
+   "jp": "ジオン軍{01}ドム系",
+   "jp_hex": "f00c9401f7e3e192",
+   "zh": "吉翁军 大魔系"
+  },
+  {
+   "index": 2,
+   "jp": "ジオン軍{01}ゲルググ系",
+   "jp_hex": "f00c9401f4a3f5d9e192",
+   "zh": "吉翁军 勇士系"
+  },
+  {
+   "index": 3,
+   "jp": "ジオン軍{01}サイコミュ系",
+   "jp_hex": "f00c9401f117f4b7e192",
+   "zh": "吉翁军 感应系"
+  },
+  {
+   "index": 4,
+   "jp": "ティターンズ系",
+   "jp_hex": "f034e192",
+   "zh": "泰坦斯系"
+  },
+  {
+   "index": 5,
+   "jp": "サイコガンダム系",
+   "jp_hex": "f117f653e192",
+   "zh": "精神感应高达系"
+  },
+  {
+   "index": 6,
+   "jp": "連邦軍{01}ジム系",
+   "jp_hex": "f01e9401f526e192",
+   "zh": "联邦军 吉姆系"
+  },
+  {
+   "index": 7,
+   "jp": "連邦軍{01}ガンダム系",
+   "jp_hex": "f01e9401f03ef042e192",
+   "zh": "联邦军 高达系"
+  },
+  {
+   "index": 8,
+   "jp": "AE還{01}GP系",
+   "jp_hex": "e008e00be24d01e00de014e192",
+   "zh": "AE社 GP系"
+  },
+  {
+   "index": 9,
+   "jp": "エゥーゴ系",
+   "jp_hex": "f046e192",
+   "zh": "奥古系"
+  },
+  {
+   "index": 10,
+   "jp": "ジオン軍{01}大型MA系",
+   "jp_hex": "f00c9401f42ef299e192",
+   "zh": "吉翁军大型MA系"
+  },
+  {
+   "index": 11,
+   "jp": "ネオ・ジオン軍{01}ガザ系",
+   "jp_hex": "f01fdbf00c9401f920e192",
+   "zh": "新吉翁 加撒系"
+  },
+  {
+   "index": 12,
+   "jp": "ジュピトリス系",
+   "jp_hex": "f6c4e05b5f7555e192",
+   "zh": "木星号系"
+  },
+  {
+   "index": 13,
+   "jp": "トーラス系",
+   "jp_hex": "5fff0055e192",
+   "zh": "金牛座系"
+  },
+  {
+   "index": 14,
+   "jp": "ザフト系",
+   "jp_hex": "f040e192",
+   "zh": "扎夫特系"
+  }
+ ]
+}

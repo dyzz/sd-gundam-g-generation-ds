@@ -141,7 +141,8 @@ A stage-file dialogue block is:
   creates a premature `00 00` terminator and collapses the block's segment count.
 * Choice blocks (`0x0C..0x0D` wrapped, ≥2 option segments — 8 in the game) and blocks that
   interleave with combat scripts must not be rewritten structurally (see `STAGE_FORMAT.md`).
-* Tutorial section headers are leading-`0x01` layout-locked blocks (kept JP by decision).
+* Tutorial section headers are leading-`0x01` blocks; the stage builder grows them (keep the
+  leading `0x01` run, which centers the banner). Translated since 2026-12-03.
 
 ## 5. Surface-specific grammars
 

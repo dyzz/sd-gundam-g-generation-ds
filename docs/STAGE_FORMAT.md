@@ -74,7 +74,9 @@ The script is a stream of opcodes; the ones that matter to translation:
   gets its own line — a hard-break in the encoder). Single-segment 『…』 text is just quoted
   dialogue and is growable (an early over-broad "protect everything quoted" rule silently
   kept ~130 lines stuck on stale compact text). Combat-script/control blocks (non-display
-  opcodes, `0x01`-headed layout-locked banners) are kept byte-identical or size-locked.
+  opcodes) are kept byte-identical or size-locked. `0x01`-headed banners (tutorial section
+  headers) are ordinary growable blocks for the layout-independent builder: keep the
+  leading `0x01` run that centers them.
 
 ## 4. Growth + pointer relocation
 

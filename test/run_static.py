@@ -2703,8 +2703,8 @@ def _decode_block_text(payload: bytes, cm: Charmap):
 def gate_untranslated_dialogue(rep, ctx):
     """Every REACHABLE stage dialogue block (CFG walk from the scene entries) must
     render Chinese: no kana, no JP dictionary macro, no JP-band kanji — except the
-    small audited intentional-JP allowlist (credits, layout-locked tutorial
-    headers, screams).  Catches whole stages silently shipping in Japanese."""
+    small audited intentional-JP allowlist (screams, non-dialogue data the
+    reachability walk over-approximates into).  Catches whole stages silently shipping in Japanese."""
     allow = ctx["dialogue_jp_allow"]
     cm = ctx["cm"]
     hits = []

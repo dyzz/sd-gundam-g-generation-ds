@@ -1,7 +1,7 @@
 {
  "file": "_STGSP7S.bin",
  "source_size": 51388,
- "built_size": 55628,
+ "built_size": 55506,
  "edits": [
   {
    "jp_offset": "0xb78",
@@ -2224,6 +2224,13 @@
    "zh_hex": "15e8deef2fefb20000"
   },
   {
+   "jp_offset": "0xb073",
+   "jp_len": 25,
+   "kind": "dialogue",
+   "zh_text": "助理制作人",
+   "zh_hex": "15ea23e872e8deef2fb40000"
+  },
+  {
    "jp_offset": "0xb0a7",
    "jp_len": 22,
    "kind": "dialogue",
@@ -2264,6 +2271,13 @@
    "kind": "dialogue",
    "zh_text": "程序",
    "zh_hex": "15ea7deb560000"
+  },
+  {
+   "jp_offset": "0xb213",
+   "jp_len": 26,
+   "kind": "dialogue",
+   "zh_text": "图形总监",
+   "zh_hex": "15eb2dec67e881ed8d0000"
   },
   {
    "jp_offset": "0xb247",
@@ -2315,18 +2329,32 @@
    "zh_hex": "15ea71ea8f02ea71ec040000"
   },
   {
+   "jp_offset": "0xb523",
+   "jp_len": 27,
+   "kind": "dialogue",
+   "zh_text": "原创机械设计",
+   "zh_hex": "15e8e4e893e7e4eb90eb43ea550000"
+  },
+  {
+   "jp_offset": "0xb55b",
+   "jp_len": 27,
+   "kind": "dialogue",
+   "zh_text": "原创角色设计",
+   "zh_hex": "15e8e4e893eb1ae89feb43ea550000"
+  },
+  {
    "jp_offset": "0xb593",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "调试·ドリームス",
-   "zh_hex": "15e95ce91def4b6c81087b610000"
+   "zh_text": "调试·DREAMS",
+   "zh_hex": "15e95ce91def4bef96eed5ef9fea9cefa7ef9e0000"
   },
   {
    "jp_offset": "0xb5bf",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "开发·ワァンガード",
-   "zh_hex": "15e7fae870ef4be075e0618557086c0000"
+   "zh_text": "开发·VANGUARD",
+   "zh_hex": "15e7fae870ef4beed8ea9ceed3eed1eed7ea9ceed5ef960000"
   },
   {
    "jp_offset": "0xb5eb",
@@ -2367,8 +2395,43 @@
    "jp_offset": "0xb7a3",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "制作协力·トムクリエイト",
-   "zh_hex": "15e8deef2fe8f6efb0ef4b6b7b5a8154506b0000"
+   "zh_text": "制作协力·TOM CREATE",
+   "zh_hex": "15e8deef2fe8f6efb0ef4beed6ed1cefa701eed0eed5ef9fea9ceed6ef9f0000"
+  },
+  {
+   "jp_offset": "0xb7d3",
+   "jp_len": 49,
+   "kind": "dialogue",
+   "zh_text": "制作协力",
+   "zh_hex": "15e8deef2fe8f6da0000"
+  },
+  {
+   "jp_offset": "0xb81f",
+   "jp_len": 20,
+   "kind": "dialogue",
+   "zh_text": "制作协力",
+   "zh_hex": "15e8deef2fe8f6da0000"
+  },
+  {
+   "jp_offset": "0xb84f",
+   "jp_len": 25,
+   "kind": "dialogue",
+   "zh_text": "首席制作人",
+   "zh_hex": "15ef40ed52e8deef2fb40000"
+  },
+  {
+   "jp_offset": "0xb883",
+   "jp_len": 27,
+   "kind": "dialogue",
+   "zh_text": "总制作人",
+   "zh_hex": "15e881e8deef2fb40000"
+  },
+  {
+   "jp_offset": "0xb8bb",
+   "jp_len": 29,
+   "kind": "dialogue",
+   "zh_text": "执行制作人",
+   "zh_hex": "15e9fc9fe8deef2fb40000"
   },
   {
    "jp_offset": "0xb8f3",

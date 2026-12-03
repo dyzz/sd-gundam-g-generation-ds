@@ -1,0 +1,298 @@
+{
+ "file": "1ea.bin",
+ "format": "name_list",
+ "_about": "Sound-mode BGM titles (BgmMode_DrawPage, font mode 0 trampoline, 24 codes). Romanized originals stay verbatim. Every entry is explicit: zh (encoded by utils/system_text.py) or hex (kept verbatim, equal to the JP source).",
+ "entries": [
+  {
+   "index": 0,
+   "jp": "{01}{01}{01}{01}",
+   "hex": "01010101"
+  },
+  {
+   "index": 1,
+   "jp": "{B:977}い{B:1504}星",
+   "jp_hex": "e2f10bf179",
+   "zh": "红色彗星"
+  },
+  {
+   "index": 2,
+   "jp": "戦いへの恐怖",
+   "jp_hex": "b50b2e2af89f",
+   "zh": "对战斗的恐惧"
+  },
+  {
+   "index": 3,
+   "jp": "{B:2054}熱",
+   "jp_hex": "e726e3da",
+   "zh": "酷热"
+  },
+  {
+   "index": 4,
+   "jp": "さっそうたるシャア",
+   "jp_hex": "1620f0091e3bf022",
+   "zh": "帅气的夏亚"
+  },
+  {
+   "index": 5,
+   "jp": "めぐりあい",
+   "jp_hex": "ff083a0a0b",
+   "zh": "邂逅"
+  },
+  {
+   "index": 6,
+   "jp": "めぐりあい{01}ショートVer{B:328}",
+   "jp_hex": "ff083a0a0b0153e062dc5fe019e022e02fe068",
+   "zh": "邂逅（短）"
+  },
+  {
+   "index": 7,
+   "jp": "ビギニング",
+   "jp_hex": "674cfebb",
+   "zh": "开端"
+  },
+  {
+   "index": 8,
+   "jp": "Me{B:267}{01}of{01}De{B:272}t{B:262}{B:267}{B:278}",
+   "hex": "07e022e02b01e02ce0230105e022e030e031e026e02be036"
+  },
+  {
+   "index": 9,
+   "jp": "激突",
+   "jp_hex": "fc95",
+   "zh": "激突"
+  },
+  {
+   "index": 10,
+   "jp": "艦隊戦1",
+   "jp_hex": "f069b502",
+   "zh": "舰队战1"
+  },
+  {
+   "index": 11,
+   "jp": "艦隊戦2",
+   "jp_hex": "f069b503",
+   "zh": "舰队战2"
+  },
+  {
+   "index": 12,
+   "jp": "{B:2075}色ドレス",
+   "jp_hex": "e73be2b160fc51",
+   "zh": "银色礼服"
+  },
+  {
+   "index": 13,
+   "jp": "ゼータ発動",
+   "jp_hex": "f4d8f5bb",
+   "zh": "Z发动"
+  },
+  {
+   "index": 14,
+   "jp": "サイレントヴォイス",
+   "jp_hex": "f11777795fe066e0504355",
+   "zh": "沉默之声"
+  },
+  {
+   "index": 15,
+   "jp": "BE{B:252}OND{01}THE{01}TIME",
+   "hex": "e009e00be01ce013e0120501e017e00ee00b01e0170607e00b"
+  },
+  {
+   "index": 16,
+   "jp": "W{B:262}{B:267}{B:267}er{B:2025}{B:272}{01}Fore{B:275}er",
+   "hex": "e01ae026e02be02be022e02fe709e03001e00ce02ce02fe022e033e022e02f"
+  },
+  {
+   "index": 17,
+   "jp": "我が心{01}明鏡止水{01}されどこの掌は{B:1482}火のごとく",
+   "jp_hex": "f115e2ba01f6a9fba401163cf10c2ae2972be4eae0cd2af1c812",
+   "zh": "吾心 明镜止水 然此掌如烈火"
+  },
+  {
+   "index": 18,
+   "jp": "Rh{B:278}thＭ{01}EＭot{B:262}o{B:267}",
+   "hex": "e016e025e036e031e025e02a01e00be02ae02ce031e026e02ce02b"
+  },
+  {
+   "index": 19,
+   "jp": "DreaＭ{B:272}",
+   "hex": "05e02fe022e01ee02ae030"
+  },
+  {
+   "index": 20,
+   "jp": "ターンAターン",
+   "jp_hex": "f06be008f06b",
+   "zh": "转∀转"
+  },
+  {
+   "index": 21,
+   "jp": "あんなに一緒だったのに",
+   "jp_hex": "f1f627f1731f201e2a27",
+   "zh": "明明曾那样在一起"
+  },
+  {
+   "index": 22,
+   "jp": "あんなに一緒だったのに{01}ショートVer{B:328}",
+   "jp_hex": "f1f627f1731f201e2a270153e062dc5fe019e022e02fe068",
+   "zh": "明明曾那样在一起（短）"
+  },
+  {
+   "index": 23,
+   "jp": "BEAT{01}TOGATHER",
+   "hex": "e009e00be008e01701e017e013e00de008e017e00ee00be016"
+  },
+  {
+   "index": 24,
+   "jp": "変転",
+   "jp_hex": "e44ce397",
+   "zh": "变转"
+  },
+  {
+   "index": 25,
+   "jp": "小粋な仲間",
+   "jp_hex": "e293e55926f214",
+   "zh": "帅气的伙伴"
+  },
+  {
+   "index": 26,
+   "jp": "暗{B:1804}",
+   "jp_hex": "e082e62c",
+   "zh": "暗云"
+  },
+  {
+   "index": 27,
+   "jp": "闇の腕",
+   "jp_hex": "e73c2ae4fc",
+   "zh": "黑暗之臂"
+  },
+  {
+   "index": 28,
+   "jp": "虚空に響く",
+   "jp_hex": "e154e17e27e16b12",
+   "zh": "回响于虚空"
+  },
+  {
+   "index": 29,
+   "jp": "悲しき二人",
+   "jp_hex": "f2c311f2b6",
+   "zh": "悲伤的两人"
+  },
+  {
+   "index": 30,
+   "jp": "{B:1655}、明ける時",
+   "jp_hex": "e5977ae487133ba6",
+   "zh": "破晓之时"
+  },
+  {
+   "index": 31,
+   "jp": "戦士の休息",
+   "jp_hex": "f5b22ae143e328",
+   "zh": "战士的休息"
+  },
+  {
+   "index": 32,
+   "jp": "オペレーションG",
+   "jp_hex": "fc2de00d",
+   "zh": "G作战"
+  },
+  {
+   "index": 33,
+   "jp": "インヴェイド",
+   "jp_hex": "f73de066464360",
+   "zh": "侵略"
+  },
+  {
+   "index": 34,
+   "jp": "ゴー・アヘッド",
+   "jp_hex": "50dcdb41e05c5b60",
+   "zh": "前进"
+  },
+  {
+   "index": 35,
+   "jp": "Mar{B:256}h{01}to{01}CoＭbat",
+   "hex": "07e01ee02fe020e02501e031e02c01e00ae02ce02ae01fe01ee031"
+  },
+  {
+   "index": 36,
+   "jp": "進軍",
+   "jp_hex": "f69d",
+   "zh": "进军"
+  },
+  {
+   "index": 37,
+   "jp": "さまよう武士魂",
+   "jp_hex": "f037f007e434a1e201",
+   "zh": "流浪的武士魂"
+  },
+  {
+   "index": 38,
+   "jp": "闘志",
+   "jp_hex": "c0e235",
+   "zh": "斗志"
+  },
+  {
+   "index": 39,
+   "jp": "ドッグファイト",
+   "jp_hex": "605b4ef4dd",
+   "zh": "缠斗"
+  },
+  {
+   "index": 40,
+   "jp": "インサニティ",
+   "jp_hex": "f73d5162f577",
+   "zh": "疯狂"
+  },
+  {
+   "index": 41,
+   "jp": "ゲームオーバー",
+   "jp_hex": "f772ff0bf1a1",
+   "zh": "游戏结束"
+  },
+  {
+   "index": 42,
+   "jp": "ステージクリア",
+   "jp_hex": "f435f771",
+   "zh": "关卡通关"
+  },
+  {
+   "index": 43,
+   "jp": "モノアイガンダムズ",
+   "jp_hex": "f7444143f03ef04256",
+   "zh": "单眼高达们"
+  },
+  {
+   "index": 44,
+   "jp": "戦いの時",
+   "jp_hex": "b50b2aa6",
+   "zh": "战斗之时"
+  },
+  {
+   "index": 45,
+   "jp": "Tr{B:262}{B:274}Ｍph",
+   "hex": "e017e02fe026e032e02ae02de025"
+  },
+  {
+   "index": 46,
+   "jp": "無数なる一",
+   "jp_hex": "fb2a263b83",
+   "zh": "无数之一"
+  },
+  {
+   "index": 47,
+   "jp": "破壊天使",
+   "jp_hex": "f124fd12",
+   "zh": "破坏天使"
+  },
+  {
+   "index": 48,
+   "jp": "見つけたもの",
+   "jp_hex": "f32a1ef019",
+   "zh": "寻得之物"
+  },
+  {
+   "index": 49,
+   "jp": "フィナーレ",
+   "jp_hex": "f39f61dc77",
+   "zh": "终曲"
+  }
+ ]
+}

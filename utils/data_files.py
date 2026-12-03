@@ -1,6 +1,6 @@
 """Builders for the miscellaneous translated NitroFS data files.
 
-Twenty-eight flat data files outside the stage-dialogue (_STG*) system carry
+Thirty-two flat data files outside the stage-dialogue (_STG*) system carry
 translated content: battle-voice barks, battle cut-in quotes, ID command /
 ability effect labels, special ability & defense descriptions, encyclopedia
 biographies, weapon and part names, and a handful of raw-tile UI graphics.
@@ -35,6 +35,10 @@ Their translation data lives under ``data/zh/files/`` in seven JSON layouts:
   * ``save_load_graphics`` — the compressed save/load BG tile set and all of
                         its shared layouts rebuilt atomically inside the
                         original fixed-size container.
+  * ``name_list``     — system-screen name lists (sound-mode BGM/SE titles,
+                        free-battle stages, dev-tree systems) rebuilt by
+                        utils.system_text from explicit per-entry zh / hex;
+                        44a/b40 offset tables live in the code binary.
 
 Text fields use the game text codec (utils.text_codec): plain characters plus
 byte-faithful escapes — ``{00}`` separators/padding, ``{03}``/``{04}`` control
@@ -60,6 +64,7 @@ from . import (
     save_load_graphics,
     settings_graphics,
     static_graphics,
+    system_text,
     text_codec,
 )
 
@@ -96,6 +101,10 @@ DATA_FILE_TABLES = {
     "48a.bin": "graphics/48a.json",
     "c31.bin": "graphics/c31.json",
     "c34.bin": "graphics/c34.json",
+    "1ea.bin": "system/1ea.json",
+    "b74.bin": "system/b74.json",
+    "44a.bin": "system/44a.json",
+    "b40.bin": "system/b40.json",
 }
 
 CUTIN_TERMINATOR = b"\x00\x03\x00\x01"
@@ -260,7 +269,13 @@ def _build_save_load_graphics(table: dict, jp: bytes) -> bytes:
     )
 
 
+def _build_name_list(table: dict, jp: bytes) -> bytes:
+    """System name list (sound mode, free battle, dev tree): utils.system_text."""
+    return system_text.build_name_file(table, jp)[0]
+
+
 _BUILDERS = {
+    "name_list": _build_name_list,
     "edits": _build_edits,
     "cutin_groups": _build_cutin_groups,
     "table": _build_table,

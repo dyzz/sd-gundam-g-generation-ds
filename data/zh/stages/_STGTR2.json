@@ -1,7 +1,7 @@
 {
  "file": "_STGTR2.bin",
  "source_size": 25340,
- "built_size": 25987,
+ "built_size": 25999,
  "edits": [
   {
    "jp_offset": "0x1152",
@@ -86,6 +86,13 @@
    "kind": "dialogue",
    "zh_text": "明白！米加粒子炮、发射！！",
    "zh_hex": "15ef39e809ef97e878e854ec84e886e95a02e870ef65ef97ef970000"
+  },
+  {
+   "jp_offset": "0x139c",
+   "jp_len": 16,
+   "kind": "dialogue",
+   "zh_text": "『间接攻击与散开』",
+   "zh_hex": "15010101010ce8fcb79ee7cce832a4e7fa0d0000"
   },
   {
    "jp_offset": "0x13ac",
@@ -268,6 +275,13 @@
    "kind": "dialogue",
    "zh_text": "先由我们来做个示范、你给我好好看着！",
    "zh_hex": "15ef8be8a6efcce7bbefcfe81ce828eab0ec8e02e7b8e839efcce7c7e7c7e7f6e86def970000"
+  },
+  {
+   "jp_offset": "0x17aa",
+   "jp_len": 14,
+   "kind": "dialogue",
+   "zh_text": "『捕获单位』",
+   "zh_hex": "150101010101010ccfe9d8e918e8340d0000"
   },
   {
    "jp_offset": "0x17b8",
@@ -478,6 +492,13 @@
    "kind": "dialogue",
    "zh_text": "直接拿来用也行、不过拿去『改造』、说{00}不定也不错",
    "zh_hex": "15e875efcee9a7efcfefb3e7c0efd602e7b5ef36e9a7e7eb0ce9f0e93e0d02e7ed00e7b5e867e7c0e7b5e8850000"
+  },
+  {
+   "jp_offset": "0x1c70",
+   "jp_len": 15,
+   "kind": "dialogue",
+   "zh_text": "『分解与改造』",
+   "zh_hex": "1501010101010ccde89de832e9f0e93e0d0000"
   },
   {
    "jp_offset": "0x1c7f",

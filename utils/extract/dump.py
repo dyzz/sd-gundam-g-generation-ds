@@ -24,6 +24,7 @@ from pathlib import Path
 from . import layout as L
 from . import walkers as W
 from .gamerom import GameROM
+from .system_text import system_text
 from .team import special_team_attacks
 
 REPO = Path(__file__).resolve().parent.parent.parent
@@ -176,6 +177,7 @@ def build_dump(rom: GameROM) -> dict[str, dict]:
         "blocks": events}
     out["cutins.json"] = {**header, **cutins}
     out["team_attack.json"] = {**header, **special_team_attacks(rom)}
+    out["system_text.json"] = {**header, **system_text(rom)}
     out["battle_effects.json"] = {
         **header,
         "ability_cards": W.ability_cards(rom),

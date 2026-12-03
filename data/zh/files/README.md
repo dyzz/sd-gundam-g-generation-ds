@@ -1,11 +1,12 @@
 # data/zh/files — translated miscellaneous NitroFS data files
 
-Twenty-eight flat data files outside the stage-dialogue (`_STG*`) system carry translated
+Thirty-two flat data files outside the stage-dialogue (`_STG*`) system carry translated
 content. Each JSON table here rebuilds exactly one of them; the builder is
 `utils/data_files.py` (`build_data_file(name, jp_bytes)`), which self-checks every
 result against `data/manifest.json`. All files are in-place, size-preserving edits of
 the Japanese original except `1dc.bin` (+4508 B, records grown) and `1da.bin` (+68 B,
-one record relocated to an appended copy).
+one record relocated to an appended copy) and the four `system/` name lists, which
+are repacked (`44a`/`b40` move string offsets; `name_list` below).
 
 ## Text fields
 
@@ -54,6 +55,12 @@ enforces it. A record that cannot round-trip through the codec carries a canonic
 * **`save_load_graphics`** — the shared save/load resource is decoded from its
   custom-LZSS tile set plus twenty layouts; all visible labels are repainted and
   every layout is repacked atomically within the original file size.
+* **`name_list`** — a NUL-terminated name list rebuilt whole (`utils/system_text.py`).
+  `entries` are dense by `index`; each carries exactly one of `zh` (encoded for the
+  file's font surface, with `jp_hex` = the JP source bytes, asserted at build) or `hex`
+  (kept verbatim: placeholders, English titles, symbols). `1ea`/`b74` keep their
+  in-file u32 offset table; `44a`/`b40` are indexed by ARM9 tables
+  `[count, offsets…, file size]` that the build rewrites (strings 4-aligned).
 
 ## The files
 
@@ -107,6 +114,21 @@ run (the in-combat decoder stops at the first 0x00 of a run).
 * `part_captions.json` (`b6f.bin`) — the part description captions. The inspect box
   renders a fixed 5-line window, so each caption keeps enough trailing blank lines
   that it never bleeds into the next part's box.
+
+### system/ — system-screen name lists
+
+* `1ea.json` (`1ea.bin`) — sound-mode BGM titles (font mode 0, 24 codes). English
+  song titles stay verbatim.
+* `b74.json` (`b74.bin`) — sound-mode SE names (font mode 0, 5 codes).
+* `44a.json` (`44a.bin`) — free-battle stage names (font mode 1, 13 codes); ARM9
+  offset table `0x177E7C`.
+* `b40.json` (`b40.bin`) — development-tree system names (font mode 0, 15 codes); ARM9
+  offset table `0x177EDC`.
+
+Mode-0 names use two-byte ZH-band glyphs only; the space `{01}` and renderB comma
+(written `、`, encoded `0x7A`) are allowed only where the JP entry had them. The
+win/lose conditions and terrain names, which live in ARM9, are in
+`data/zh/system_text.json` (see `docs/ROM_STRUCTURE.md`).
 
 ### graphics/ — static tile graphics (pixels, not runtime strings)
 

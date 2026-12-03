@@ -104,6 +104,7 @@ Everything not listed above (3,126 files incl. `sound_data.sdat`) is byte-identi
 [0x023D8D14, 0x023E0000)  rest of the ARM7 reserve (28.7 KB); no writes seen
 [0x023E0000, 0x023EC000)  unused by the game (48 KB); other nds-bootstrap modes may use it
 [0x02121000, 0x0212B3D8)  resident pool B — inside retired atlas, before BSS
+[0x0211CD80, 0x0211D5D8)  system text bank (win/lose conditions, terrain) — retired atlas
 [0x023EC000, 0x023FC000)  nds-bootstrap first ROM-in-RAM preload window (forbidden)
 [0x023FC000, 0x02400000)  nds-bootstrap card engine + system shared area (16 KB; header at mirror 0x027FC000)
  0x027C0000               DTCM (renderer contexts/scratch live here — invisible to main-RAM dumps)
@@ -154,7 +155,7 @@ autoload table and melonDS runner read-backs of the JP ROM and that build (frame
 * **`[0x023027A0, 0x0232C800)` (0x2A060 B) is the only main-RAM gap the original game never
   uses**, and the translated build fills it exactly: atlas `0x25F80` B + durable pool A head
   `0x40E0` B. **No free space is left there**; a larger font needs other space (the retired
-  JP atlas still holds ~33 KB of JP-identical bytes, estimated by byte comparison and not
+  JP atlas still holds ~31 KB of JP-identical bytes, estimated by byte comparison and not
   checked against the allocation ledger) or on-demand glyph loading.
 * **Retired JP atlas = `g_Font1Glyphs` `[0x0211A2A0, 0x0212D770)`**, 2,196 glyphs × 0x24.
   Its only reader is `Text_DrawGlyphFont1` (`0x02013108`) through the literal at `0x0201315C`,
@@ -190,7 +191,7 @@ autoload table and melonDS runner read-backs of the JP ROM and that build (frame
 | Range | Size | Owner |
 |---|---:|---|
 | `0x02000000–0x0211A2A0` | 1,128.7 KB | ARM9 program |
-| `0x0211A2A0–0x0212D770` | 77.2 KB | retired JP atlas: ZH pool B 41.0 KB, EV/TEAM bank 1.7 KB, caves; ~33 KB still JP bytes |
+| `0x0211A2A0–0x0212D770` | 77.2 KB | retired JP atlas: ZH pool B 41.0 KB, EV/TEAM bank 1.7 KB, system text bank 2.1 KB, caves; ~31 KB still JP bytes |
 | `0x0212D770–0x021B6860` | 548.2 KB | ARM9 program (rest) |
 | `0x021B6860–0x023027A0` | 1,327.8 KB | ARM9 BSS (cleared at boot) |
 | `0x023027A0–0x02328720` | 151.9 KB | ZH glyph atlas |
@@ -306,6 +307,23 @@ speaker/page/continuation topology. Allocations are recorded in the relocation
 ledger. The separate local TWiLight fix embeds pool B at `0x02121000..0x0212B3D8`
 and removes its former fifth autoload entry; the font/UI entries and heap
 bounds remain unchanged.
+
+The system text bank (2026-12-03) reserves file `0x11CD80..0x11D5D8` (RAM
+`0x0211CD80..0x0211D5D8`, 2,136 B, ledger pool `retired_atlas_system_text`)
+between the EV/TEAM bank and pool B. It holds the 113 win/lose condition texts
+(`g_CondTexts` `0x0216A418`, two NUL-terminated lines each, font mode 1, at most
+18 codes per line) and 59 of the 63 terrain names (`g_TerrainTable` `0x020E6D70`,
+name pointer at +0 of each 0x10-byte record, font mode 0, 12 codes; records 1,
+11, 48 and 55 stay with `data/zh/ui.json`). Until 2026-12-03 ui.json also
+re-aimed records 21 and 38 (misfiled as ability names, showing 全得 and 基地 for
+地面 and 衛星) and the battle name pool rewrote record 28's 廃墟 in place as 导弹;
+those three now belong to this bank. Each re-aimed
+table word is a pointer repoint with its JP value asserted
+(`utils/system_text.py`). The NitroFS name lists `1ea.bin` (BGM), `b74.bin` (SE),
+`44a.bin` (free-battle stages) and `b40.bin` (development-tree systems) are
+rebuilt from `data/zh/files/system/`; the last two are indexed by ARM9 offset
+tables `[count, offsets…, file size]` at `0x177E7C` (12 words) and `0x177EDC`
+(17 words), whose offset and size words the builder rewrites.
 
 Do not place this extension at the previous arena-lo `0x02348A00`: the game
 loads `c3a.bin` directly into `0x02340000..0x02349584` during boot. A raised SDK

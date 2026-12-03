@@ -32,6 +32,7 @@ sys.path.insert(0, str(REPO))
 from utils.extract import layout as L  # noqa: E402
 from utils.extract import walkers as W  # noqa: E402
 from utils.extract.gamerom import GameROM  # noqa: E402
+from utils.extract.system_text import COND_COUNT, COND_TABLE, system_text  # noqa: E402
 from utils.extract.team import special_team_attacks  # noqa: E402
 
 DATA = REPO / "data"
@@ -106,6 +107,71 @@ def _independent_special_team_universe(arm9: bytes) -> dict[int, int]:
                 break
             off = end
     return found
+
+
+_KANA = re.compile(r"[\u3040-\u30ff\uff65-\uff9f]")
+
+
+def system_text_reconciliation_rows(rom: GameROM) -> list[tuple]:
+    """System-screen text (utils/system_text.py): every key maps onto an
+    extracted record, every reachable condition and every name-list entry is
+    explicit, and verbatim/JP reference bytes equal the source."""
+    src = system_text(rom)
+    rows = []
+    mapping = _j("zh/system_text.json")
+
+    conds = {c["index"]: c for c in src["conditions"]}
+    total = matched = 0
+    notes, seen = [], set()
+    for e in mapping["conditions"]:
+        total += 1
+        k = e.get("index")
+        if k in seen or k not in conds:
+            notes.append(f"condition {k}: duplicate or no extracted record")
+            continue
+        seen.add(k)
+        lines = e.get("lines")
+        if (not isinstance(lines, list) or len(lines) != 2 or not lines[0]
+                or any(_KANA.search(x) for x in lines)):
+            notes.append(f"condition {k}: needs two lines, a non-empty first, no kana")
+            continue
+        matched += 1
+    rows.append(("system text: condition keys", total, matched, notes))
+    missing = sorted(set(conds) - seen)
+    rows.append(("system text: condition coverage", len(conds), len(conds) - len(missing),
+                 [f"condition {k}: untranslated" for k in missing]))
+    live = [k for k in range(COND_COUNT)
+            if struct.unpack_from("<I", rom.arm9, COND_TABLE + 4 * k)[0]]
+    rows.append(("gate-universe conditions", len(live), len(set(live) & set(conds)),
+                 [f"condition {k}: table word not in dump" for k in sorted(set(live) - set(conds))]))
+
+    terrain = {t["index"]: t for t in src["terrain"]}
+    total = matched = 0
+    notes = []
+    for e in mapping["terrain"]:
+        total += 1
+        if e.get("index") not in terrain or _KANA.search(e.get("zh", "")) or not e.get("zh"):
+            notes.append(f"terrain {e.get('index')}: no extracted record or bad zh")
+            continue
+        matched += 1
+    rows.append(("system text: terrain keys", total, matched, notes))
+
+    for name, info in src["files"].items():
+        table = _j(f"zh/files/system/{name[:-4]}.json")
+        ents = table["entries"]
+        total, matched, notes = len(info["entries"]), 0, []
+        if len(ents) != total:
+            notes.append(f"{name}: {len(ents)} entries, extracted {total}")
+        for e, x in zip(ents, info["entries"]):
+            ref = e.get("hex", e.get("jp_hex"))
+            if e.get("index") != x["index"] or ref != x["hex"]:
+                notes.append(f"{name}[{x['index']}]: key/JP bytes differ from the extraction")
+            elif "zh" in e and (not e["zh"] or _KANA.search(e["zh"])):
+                notes.append(f"{name}[{x['index']}]: empty or kana translation")
+            else:
+                matched += 1
+        rows.append((f"system text: {name}", total, matched, notes))
+    return rows
 
 
 def special_team_reconciliation_rows(rom: GameROM, mapping: dict) -> list[tuple]:
@@ -568,6 +634,10 @@ def main() -> int:
     # cannot cover it.  Every reachable record is explicit, including ellipsis
     # passthrough, so a missing translation is a permanent reconciliation fail.
     for row in special_team_reconciliation_rows(rom, _j("zh/team_attack.json")):
+        rep.add(*row)
+
+    # System-screen text owner (conditions, terrain, sound/free-battle/dev-tree lists).
+    for row in system_text_reconciliation_rows(rom):
         rep.add(*row)
 
     # ---- 10. direction 2: gate universe covered ------------------------------------

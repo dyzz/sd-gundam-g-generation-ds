@@ -1,7 +1,7 @@
 {
  "file": "_STGTR3.bin",
  "source_size": 19788,
- "built_size": 20344,
+ "built_size": 20365,
  "edits": [
   {
    "jp_offset": "0x109e",
@@ -23,6 +23,13 @@
    "kind": "dialogue",
    "zh_text": "全员、开战！！",
    "zh_hex": "15efb4e84902e7faef28ef97ef970000"
+  },
+  {
+   "jp_offset": "0x1110",
+   "jp_len": 17,
+   "kind": "dialogue",
+   "zh_text": "『胜利条件与败北条件』",
+   "zh_hex": "150101010ce8dbe82ee9d4e991e832e88febb7e9d4e9910d0000"
   },
   {
    "jp_offset": "0x1128",
@@ -60,6 +67,13 @@
    "zh_hex": "15eaccef3ce7e5e7f9e82ce7f4e94ae830e7b4ea2be7d9e85be7e1e7f1e7ccc702e81b00e7e3e7e0eaafe8e1e7d0000000"
   },
   {
+   "jp_offset": "0x11d0",
+   "jp_len": 17,
+   "kind": "dialogue",
+   "zh_text": "『关于补给与回复』",
+   "zh_hex": "15010101010ce8bbe879ea81e839e8328ce9ee0d0000"
+  },
+  {
    "jp_offset": "0x11e8",
    "jp_len": 22,
    "kind": "dialogue",
@@ -72,6 +86,13 @@
    "kind": "dialogue",
    "zh_text": "只要搭载进战舰、就能得到回复",
    "zh_hex": "15ef32ef2aeb09eb1de892ef28e7d402e7c5e7c6e80ae7d7ef52e9ee0000"
+  },
+  {
+   "jp_offset": "0x123b",
+   "jp_len": 14,
+   "kind": "dialogue",
+   "zh_text": "『指挥与指挥范围』",
+   "zh_hex": "1501010ce8c0e949e832e8c0e949ec8ee9de0d0000"
   },
   {
    "jp_offset": "0x1250",

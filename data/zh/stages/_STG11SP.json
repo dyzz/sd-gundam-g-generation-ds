@@ -1,7 +1,7 @@
 {
  "file": "_STG11SP.bin",
  "source_size": 57808,
- "built_size": 61577,
+ "built_size": 61494,
  "edits": [
   {
    "jp_offset": "0x1780",
@@ -2216,6 +2216,13 @@
    "zh_hex": "15e8deef2fefb2000000000000000000000000000000"
   },
   {
+   "jp_offset": "0xd143",
+   "jp_len": 25,
+   "kind": "dialogue",
+   "zh_text": "助理制作人",
+   "zh_hex": "15ea23e872e8deef2fb40000"
+  },
+  {
    "jp_offset": "0xd177",
    "jp_len": 22,
    "kind": "dialogue",
@@ -2256,6 +2263,13 @@
    "kind": "dialogue",
    "zh_text": "程序",
    "zh_hex": "15ea7deb560000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "jp_offset": "0xd2e3",
+   "jp_len": 26,
+   "kind": "dialogue",
+   "zh_text": "图形总监",
+   "zh_hex": "15eb2dec67e881ed8d0000"
   },
   {
    "jp_offset": "0xd317",
@@ -2305,6 +2319,20 @@
    "kind": "dialogue",
    "zh_text": "音效、音乐",
    "zh_hex": "15ea71ea8f02ea71ec040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "jp_offset": "0xd5f3",
+   "jp_len": 27,
+   "kind": "dialogue",
+   "zh_text": "原创机械设计",
+   "zh_hex": "15e8e4e893e7e4eb90eb43ea550000"
+  },
+  {
+   "jp_offset": "0xd62b",
+   "jp_len": 27,
+   "kind": "dialogue",
+   "zh_text": "原创角色设计",
+   "zh_hex": "15e8e4e893eb1ae89feb43ea550000"
   },
   {
    "jp_offset": "0xd663",
@@ -2377,11 +2405,25 @@
    "zh_hex": "15e8deef2fe8f6efb00000000000000000000000"
   },
   {
+   "jp_offset": "0xd91f",
+   "jp_len": 25,
+   "kind": "dialogue",
+   "zh_text": "首席制作人",
+   "zh_hex": "15ef40ed52e8deef2fb40000"
+  },
+  {
    "jp_offset": "0xd953",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "总制作人",
    "zh_hex": "15e881e8deef2fefb2000000000000000000000000000000000000"
+  },
+  {
+   "jp_offset": "0xd98b",
+   "jp_len": 29,
+   "kind": "dialogue",
+   "zh_text": "执行制作人",
+   "zh_hex": "15e9fc9fe8deef2fb40000"
   },
   {
    "jp_offset": "0xd9c3",

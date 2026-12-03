@@ -63,7 +63,7 @@ import json
 import struct
 from pathlib import Path
 
-from . import battle_system_graphics, font_atlas, team_attack, text_codec
+from . import battle_system_graphics, font_atlas, system_text, team_attack, text_codec
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
@@ -136,6 +136,24 @@ class _Image:
 
 def _load(data_dir: Path, rel: str) -> dict:
     return json.loads((data_dir / rel).read_text())
+
+
+def _ledger_owns(ledger: dict, pool: str, lo: int, hi: int):
+    """Exactly one ledger allocation of ``pool`` must own [lo, hi) and no other
+    allocation may intersect it."""
+    owned = False
+    for allocation in ledger["allocations"]:
+        if allocation.get("ram") is None:
+            continue
+        a_lo = _i(allocation["ram"])
+        a_hi = a_lo + _i(allocation.get("reserved", allocation.get("bytes", 0)))
+        if max(a_lo, lo) >= min(a_hi, hi):
+            continue
+        if allocation.get("pool") != pool or owned or (a_lo, a_hi) != (lo, hi):
+            raise ValueError(f"{pool} [{lo:#x},{hi:#x}) overlaps another ledger allocation")
+        owned = True
+    if not owned:
+        raise ValueError(f"{pool} [{lo:#x},{hi:#x}) is absent from the relocation ledger")
 
 
 # ---------------------------------------------------------------------------
@@ -612,6 +630,22 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
         raise ValueError("EV/TEAM retired-atlas donor overlaps another head writer")
     img.put(team_file, team["bytes"], "EV/special TEAM retired-atlas bank")
 
+    # system-screen text: win/lose conditions + terrain names in the retired
+    # atlas after the TEAM bank; 44a/b40 offset tables for the rebuilt files.
+    cm = text_codec.Charmap(data_dir / "charmap.json")
+    sysbank = system_text.build_bank(jp, _load(data_dir, "zh/system_text.json"), cm)
+    sys_lo, sys_hi = sysbank["ram"], sysbank["ram"] + len(sysbank["bytes"])
+    if team["ram"] + len(team["bytes"]) > sys_lo or sys_hi > L.ZH_BRIEF_RAM:
+        raise ValueError("system text bank overlaps the TEAM or briefing bank")
+    _ledger_owns(_load(data_dir, "zh/placements/relocation_ledger.json"),
+                 system_text.BANK_POOL, sys_lo, sys_hi)
+    sys_file = sys_lo - RAM_BASE
+    if img.buf[sys_file:sys_hi - RAM_BASE] != img.jp[sys_file:sys_hi - RAM_BASE]:
+        raise ValueError("system text retired-atlas donor overlaps another head writer")
+    img.put(sys_file, sysbank["bytes"], "system text retired-atlas bank")
+    for edit in sysbank["edits"] + system_text.name_table_edits(jp, data_dir, cm):
+        img.put_u32(edit["site"], edit["new"], edit["what"], expect_old=edit["old"])
+
     # 2. resident brief/help/title bank; the original atlas is retired.
     font = font_atlas.load_effective_atlas(data_dir)
     ui_ram, ui_bank = _bank_bytes(data_dir, "zh/placements/ui_names_bank.json")
@@ -621,21 +655,8 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     if (brief_ram != L.ZH_BRIEF_RAM or len(brief_bank) != L.ZH_BRIEF_SIZE
             or not 0x11CD80 <= brief_file < brief_end <= L.JP_ATLAS_OFF + L.JP_ATLAS_SLOTS * L.GLYPH_CELL):
         raise ValueError("briefing bank leaves its retired-atlas allocation")
-    owned = False
-    ledger = _load(data_dir, "zh/placements/relocation_ledger.json")
-    for allocation in ledger["allocations"]:
-        if allocation.get("ram") is None:
-            continue
-        lo = _i(allocation["ram"])
-        hi = lo + _i(allocation.get("reserved", allocation.get("bytes", 0)))
-        if max(lo, brief_ram) >= min(hi, brief_ram + len(brief_bank)):
-            continue
-        if (allocation.get("pool") != "retired_atlas_briefing" or owned
-                or (lo, hi) != (brief_ram, brief_ram + len(brief_bank))):
-            raise ValueError("briefing bank overlaps another ledger allocation")
-        owned = True
-    if not owned:
-        raise ValueError("briefing retired-atlas allocation is absent from ledger")
+    _ledger_owns(_load(data_dir, "zh/placements/relocation_ledger.json"),
+                 "retired_atlas_briefing", brief_ram, brief_ram + len(brief_bank))
     if img.buf[brief_file:brief_end] != img.jp[brief_file:brief_end]:
         raise ValueError("briefing retired-atlas donor overlaps another head writer")
     img.put(brief_file, brief_bank, "resident briefing/help/title bank")
