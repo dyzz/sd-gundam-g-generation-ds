@@ -100,10 +100,12 @@ Everything not listed above (3,126 files incl. `sound_data.sdat`) is byte-identi
 [0x0239F590, ~0x023C0000) battle effects / cut-ins, title & opening BGs (fixed addresses, §2.1)
  0x02348A00               SDK arena-lo in the translated build (JP: 0x023027A0) — bookkeeping only
  0x023C0000               SDK arena-hi (unchanged) — bookkeeping only; nothing allocates (§2.1)
-[0x023C0000, 0x023E0000)  not referenced by ARM9 code, but written at run time (not ours; §2.1)
+[0x023C0000, 0x023D8D14)  ARM7 resident code + data (99.3 KB), copied by ARM7 at boot (§2.1)
+[0x023D8D14, 0x023E0000)  rest of the ARM7 reserve (28.7 KB); no writes seen
+[0x023E0000, 0x023EC000)  unused by the game (48 KB); other nds-bootstrap modes may use it
 [0x02121000, 0x0212B3D8)  resident pool B — inside retired atlas, before BSS
 [0x023EC000, 0x023FC000)  nds-bootstrap first ROM-in-RAM preload window (forbidden)
-[0x023FC000, 0x02400000)  nds-bootstrap card engine (header seen at mirror 0x027FC000)
+[0x023FC000, 0x02400000)  nds-bootstrap card engine + system shared area (16 KB; header at mirror 0x027FC000)
  0x027C0000               DTCM (renderer contexts/scratch live here — invisible to main-RAM dumps)
  0x01FF8000               ITCM
 0xFFFF0104 / 0xFFFF0108   BIOS unhandled data-abort spin (every hard "black screen" freeze
@@ -135,8 +137,9 @@ Key derived facts:
 
 Checked against the full ARM9 decompilation (every game function decompiled; `relocs.txt`,
 symbol map) and a raw literal scan of the JP `arm9.bin` and of the TWiLight build
-(`sdgundam-v1.6-ev-team-twilight-local-20261003.nds`, sha1 `7e3563e7`). Static evidence only;
-no new hardware run.
+(`sdgundam-v1.6-ev-team-twilight-local-20261003.nds`, sha1 `7e3563e7`), plus the ARM7
+autoload table and melonDS runner read-backs of the JP ROM and that build (frames 5 / 120 /
+900). No new hardware run.
 
 * **There is no game heap.** The binary contains only `OS_SetArenaLo` / `OS_SetArenaHi`
   (called from `OS_Init` / `OS_InitArena`); no arena getter or allocator was linked in. The
@@ -170,10 +173,44 @@ no new hardware run.
 * **The only SDK function the build changes is the arena-lo literal** (`0x020A48F8`). No card or
   file-system code that nds-bootstrap locates by signature is touched; the changed
   `0x020B7xxx` "functions" are mislabelled data.
-* **`[0x023C0000, 0x023E0000)` is not ARM9 game code's.** ARM9 code names no address there, and
-  ARM7 code names only `0x023A7xxx`. Something still writes there after boot (py-desmume saw
-  `0x023D7418` change from frame 5), so the writer is likely the SDK / ARM7 runtime
-  (unconfirmed). This is why the `0x023D7000` placement was rejected.
+* **`[0x023C0000, 0x023D8D14)` is ARM7's resident code and data.** ARM7 module params at
+  `0x02380158` point to its autoload list `[0x023A7200, 0x023A7218)`: entry 1 copies 63.1 KB
+  (+ 13.7 KB BSS) to ARM7 WRAM `0x037F8000`; entry 2 copies file `0xFDE8`, `0x17418` B (93.0 KB)
+  + `0x18FC` B BSS (6.2 KB) to `0x027C0000`, the mirror of `0x023C0000`. The copy lands in boot
+  frames 2–5, and the runner reads back bytes identical to `arm7.bin` in both the JP and the
+  translated build. ARM9 arena-hi `0x023C0000` is the boundary that reserves this for ARM7.
+* **Why `0x023D7000` failed.** That candidate put pool B at `[0x023D7000, 0x023E13D8)`, which
+  overlaps the ARM7 resident block by `0x1D14` B (7.3 KB). In py-desmume ARM7 copied after the
+  ARM9 autoload and overwrote the text from `0x023D7418` (bank offset `0x418`, 5,068 bytes
+  differ; white screen). If the order were reversed the ARM7 program itself would be damaged,
+  so a hardware run that "works" does not make that placement safe.
+
+#### Main RAM by owner, with sizes
+
+| Range | Size | Owner |
+|---|---:|---|
+| `0x02000000–0x0211A2A0` | 1,128.7 KB | ARM9 program |
+| `0x0211A2A0–0x0212D770` | 77.2 KB | retired JP atlas: ZH pool B 41.0 KB, EV/TEAM bank 1.7 KB, caves; ~33 KB still JP bytes |
+| `0x0212D770–0x021B6860` | 548.2 KB | ARM9 program (rest) |
+| `0x021B6860–0x023027A0` | 1,327.8 KB | ARM9 BSS (cleared at boot) |
+| `0x023027A0–0x02328720` | 151.9 KB | ZH glyph atlas |
+| `0x02328720–0x0232C800` | 16.2 KB | ZH pool A, durable head |
+| `0x0232C800–0x023C0000` | 590.0 KB | game fixed buffers; pool A tail (112.4 KB) overlaps their start |
+| `0x023C0000–0x023D8D14` | 99.3 KB | ARM7 resident code + data |
+| `0x023D8D14–0x023E0000` | 28.7 KB | ARM7 reserve, no writes seen |
+| `0x023E0000–0x023EC000` | 48 KB | unused by the game |
+| `0x023EC000–0x023FC000` | 64 KB | nds-bootstrap ROM-in-RAM preload (v2.16.0 dump) |
+| `0x023FC000–0x02400000` | 16 KB | nds-bootstrap card engine + system shared area |
+
+#### Verdict for the TWiLight placement
+
+Safe at the memory level. Every byte the translation adds lies either in the retired JP atlas
+(read only through the retargeted literal, never written) or below `0x0232C800`; nothing lies
+in the ARM7 block or in any range nds-bootstrap used in the dump. The old high pool B
+overlapped the preload window by 20.5 KB (the Data Abort); the `0x023D7000` candidate overlapped
+ARM7 by 7.3 KB. Runner read-backs to frame 900 show pool B, the atlas and the pool A head intact
+and the ARM7 block unchanged. Still open: hardware runs (TWiLight / DSi / 3DS, other
+nds-bootstrap modes), and the pre-existing pool A tail overlap, which is unrelated to TWiLight.
 
 ---
 
@@ -388,8 +425,8 @@ The supplied v2.16.0 nds-bootstrap dump has ROM-in-RAM enabled and FNT/FAT
 cache disabled. Its first ROM preload maps into the main-RAM mirror backing
 `0x023EC000..0x023FC000`. The historical high pool B overwrote the FNT/FAT
 prefix in that window. This is distinct from the loader's optional `03700000`
-FNT/FAT cache. Moving pool B to `023D7000` also fails because that RAM is
-written at run time (not by ARM9 game code; see §2.1). The local builder instead reserves file `121000..12B3D8` in the retired
+FNT/FAT cache. Moving pool B to `023D7000` also fails because it overlaps
+ARM7's resident code and data at `0x023C0000..0x023D8D14` (§2.1). The local builder instead reserves file `121000..12B3D8` in the retired
 JP atlas (`11A2A0..12D770`), preserves the bank bytes and offsets, retargets all
 consumers, and removes the high-RAM autoload. Donor ownership is in the ledger;
 the builder rejects other writers/allocations and the static gate requires zero
