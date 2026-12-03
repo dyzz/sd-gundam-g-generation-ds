@@ -95,10 +95,15 @@ Everything not listed above (3,126 files incl. `sound_data.sdat`) is byte-identi
  0x0232C800               stage (_STG) load buffer base, size 0x13800 → ends 0x02340000
 [0x0232C800, ~0x0233F4xx) runtime work-buffer + its growth/overflow zone (stage-dependent!)
 [0x02340000, 0x023489AC)  upper work buffer
- 0x02348A00               arena-lo (heap base) in the translated build (JP: 0x023027A0)
- 0x023C0000               arena-hi (heap top; unchanged)
+[0x02340000, ~0x023546xx) battle-scene buffers (fixed addresses in code, §2.1)
+[0x02358000, ~0x023786xx) BackStage work area (fixed addresses in code, §2.1)
+[0x0239F590, ~0x023C0000) battle effects / cut-ins, title & opening BGs (fixed addresses, §2.1)
+ 0x02348A00               SDK arena-lo in the translated build (JP: 0x023027A0) — bookkeeping only
+ 0x023C0000               SDK arena-hi (unchanged) — bookkeeping only; nothing allocates (§2.1)
+[0x023C0000, 0x023E0000)  not referenced by ARM9 code, but written at run time (not ours; §2.1)
 [0x02121000, 0x0212B3D8)  resident pool B — inside retired atlas, before BSS
 [0x023EC000, 0x023FC000)  nds-bootstrap first ROM-in-RAM preload window (forbidden)
+[0x023FC000, 0x02400000)  nds-bootstrap card engine (header seen at mirror 0x027FC000)
  0x027C0000               DTCM (renderer contexts/scratch live here — invisible to main-RAM dumps)
  0x01FF8000               ITCM
 0xFFFF0104 / 0xFFFF0108   BIOS unhandled data-abort spin (every hard "black screen" freeze
@@ -125,6 +130,50 @@ Key derived facts:
 * The **work-buffer growth is roster/progress-dependent**: nominal top `0x02337040`,
   observed overflow to `0x02337CC4` on early saves and past `0x0233F400` by mid-game saves.
   No fixed "safe dead band" exists inside `[0x0232C800, 0x02340000)`.
+
+### 2.1 Decomp-verified memory facts (2026-12-03)
+
+Checked against the full ARM9 decompilation (every game function decompiled; `relocs.txt`,
+symbol map) and a raw literal scan of the JP `arm9.bin` and of the TWiLight build
+(`sdgundam-v1.6-ev-team-twilight-local-20261003.nds`, sha1 `7e3563e7`). Static evidence only;
+no new hardware run.
+
+* **There is no game heap.** The binary contains only `OS_SetArenaLo` / `OS_SetArenaHi`
+  (called from `OS_Init` / `OS_InitArena`); no arena getter or allocator was linked in. The
+  arena bounds are bookkeeping, so bumping arena-lo to `0x02348A00` changes nothing at run
+  time. Sound heaps are static BSS arrays (`Sound_Init` `0x0209E794`).
+* **The game uses fixed buffers written straight into its code.** Lowest is the stage file
+  at `0x0232C800` (`Stage_LoadScriptFile`). Then battle-scene buffers `0x02340000`–`0x023546xx`
+  (`BtlScene_*`, `BtlFx_*`, `MenuSoubi_*`), BackStage `0x02358000`–`0x023786xx` (`Bstg*`), and
+  battle effects / cut-ins / title and opening BGs `0x0239F590`–`0x023BFFA8`. The table lists
+  start addresses; it is backed by the existing runtime finding that `[0x02328720, 0x0232C800)`
+  survives all gameplay.
+* **`[0x023027A0, 0x0232C800)` (0x2A060 B) is the only main-RAM gap the original game never
+  uses**, and the translated build fills it exactly: atlas `0x25F80` B + durable pool A head
+  `0x40E0` B. **No free space is left there**; a larger font needs other space (the retired
+  JP atlas still holds ~33 KB of JP-identical bytes, estimated by byte comparison and not
+  checked against the allocation ledger) or on-demand glyph loading.
+* **Retired JP atlas = `g_Font1Glyphs` `[0x0211A2A0, 0x0212D770)`**, 2,196 glyphs × 0x24.
+  Its only reader is `Text_DrawGlyphFont1` (`0x02013108`) through the literal at `0x0201315C`,
+  which the build retargets to `0x023027A0`; nothing writes it. The other relocations into
+  the range are false positives (bytes inside `g_Mecha`, `g_MechaIcons`, `g_EfxDefs`, and Thumb
+  instruction halfwords). The block at `0x0212D770` is the font-1 macro table
+  (`g_TextMacroTables[1]`); its streams are table-relative and lie above pool B.
+* **Font-1 code space is 4,320 glyphs.** `Text_ParseString` / `Text_PushCode`: bytes
+  `0x00–0xDF` are codes; `0xE0xx–0xEFxx` map to `code − 0xDF20` (up to `0x10DF`); `0xF000+` are
+  macros. The 4,320-slot ZH atlas covers every reachable index, and going past it needs a
+  codec change (e.g. reclaiming the macro range after proving no ZH text uses it).
+* **Pool B consumers are complete.** The four code literals retargeted into pool B replace
+  every use of `g_StrFreeBattle` (`Stage_GetInfoStr14`, `SubMode6_Init`, `SaveMenu_DrawSlotCards`)
+  and `g_StrCannotSelect` (`0x0204358C` plus two `g_BstgHandlerCaptions` entries at `0x021B5064`
+  / `0x021B509C`).
+* **The only SDK function the build changes is the arena-lo literal** (`0x020A48F8`). No card or
+  file-system code that nds-bootstrap locates by signature is touched; the changed
+  `0x020B7xxx` "functions" are mislabelled data.
+* **`[0x023C0000, 0x023E0000)` is not ARM9 game code's.** ARM9 code names no address there, and
+  ARM7 code names only `0x023A7xxx`. Something still writes there after boot (py-desmume saw
+  `0x023D7418` change from frame 5), so the writer is likely the SDK / ARM7 runtime
+  (unconfirmed). This is why the `0x023D7000` placement was rejected.
 
 ---
 
@@ -170,7 +219,7 @@ RAM = `0x02000000 + file` unless stated. JP→ZH columns show patched literals.
 | autoload copier routine | `0x9C4` | `0x020009C4` (called from crt0 `0x02000888`) |
 | ModuleParams | `0xB0C` | ListStart JP `0x021B6DA0` → ZH `0x021FCFAC`; ListEnd JP `0x021B6DB8` → ZH `0x021FCFDC`; AutoloadStart/BssStart `0x021B6860`; BssEnd `0x023027A0` (all others unchanged) |
 | BSS clear range | — | `[0x021B6860, 0x023027A0)` — nothing translated may live here |
-| arena-lo literal | `0xA48F8` | JP `0x023027A0` → ZH **`0x02348A00`** (heap base, bumped above the payloads) |
+| arena-lo literal | `0xA48F8` | JP `0x023027A0` → ZH **`0x02348A00`** (SDK arena base, bumped above the payloads; nothing allocates from the arena, §2.1) |
 | arena-hi literal | `0xA496C` | `0x023C0000` (unchanged; do not touch) |
 | glyph-atlas autoload payload | `0x1B6DA0` | → RAM `0x023027A0`, `0x25F80` B (4,320 × 36) |
 | pool A autoload payload | `0x1DCD20` | → RAM `0x02328720`, `0x2028C` B |
@@ -339,8 +388,8 @@ The supplied v2.16.0 nds-bootstrap dump has ROM-in-RAM enabled and FNT/FAT
 cache disabled. Its first ROM preload maps into the main-RAM mirror backing
 `0x023EC000..0x023FC000`. The historical high pool B overwrote the FNT/FAT
 prefix in that window. This is distinct from the loader's optional `03700000`
-FNT/FAT cache. Moving pool B to `023D7000` also fails because the game writes
-there. The local builder instead reserves file `121000..12B3D8` in the retired
+FNT/FAT cache. Moving pool B to `023D7000` also fails because that RAM is
+written at run time (not by ARM9 game code; see §2.1). The local builder instead reserves file `121000..12B3D8` in the retired
 JP atlas (`11A2A0..12D770`), preserves the bank bytes and offsets, retargets all
 consumers, and removes the high-RAM autoload. Donor ownership is in the ledger;
 the builder rejects other writers/allocations and the static gate requires zero
