@@ -3769,7 +3769,9 @@ def gate_trampoline_latin(rep, ctx):
     if missing:
         fails.append(f"ZH-band Latin slot(s) missing from the table: {missing[:8]}")
     # (4) provenance: each Latin cell taken from the original dialogue font is
-    # that JP atlas cell's stroke, moved down onto the hanzi bottom
+    # that JP atlas cell's stroke, same rows and columns (dialogue mixes these
+    # with the unchanged one-byte JP cells 1 2 3 D I M S: a row move shows as a
+    # sunk 0 in +20%)
     layer = json.loads((REPO / "data/font/latin_glyphs.json").read_text())
     aj = ctx["jp_a9"]
     drift = []
@@ -3778,9 +3780,7 @@ def gate_trampoline_latin(rep, ctx):
             continue
         jp_rows = TL._rows(aj[0x11A2A0 + e["jp_slot"] * GLYPH_CELL:][:GLYPH_CELL])
         zh_rows = TL._rows(atlas[e["slot"] * GLYPH_CELL:(e["slot"] + 1) * GLYPH_CELL])
-        n = layer["row_shift"]
-        want_ink = [[False] * 12] * n + [[v == 1 for v in r] for r in jp_rows[:12 - n]]
-        if [[v == 1 for v in r] for r in zh_rows] != want_ink:
+        if [[v == 1 for v in r] for r in zh_rows] != [[v == 1 for v in r] for r in jp_rows]:
             drift.append(e["char"])
     if drift:
         fails.append(f"Latin cell(s) no longer the JP dialogue-font glyph: {''.join(drift)}")

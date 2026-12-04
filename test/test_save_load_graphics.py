@@ -162,7 +162,7 @@ class SaveLoadGraphicsTest(unittest.TestCase):
         )
         self.assertEqual(expected["used_tiles"], 183)
         self.assertEqual(
-            compressed_capacity - expected["compressed_size"], 185
+            compressed_capacity - expected["compressed_size"], 187
         )
         self.assertEqual(len(expected["file_sha256"]), 64)
 

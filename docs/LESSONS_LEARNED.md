@@ -271,6 +271,9 @@ Guard: a uniformity detector (no label mixes atlas-CJK and renderB-CJK) + vision
   won.  Rule: when a glyph class looks off, start from the JP game's glyph for
   that character (A11's "one Latin style"), and pin it with a provenance check
   (`jp_slot` in `latin_glyphs.json`, checked by gate `trampoline_latin`).
+  Copy the cells exactly: a first version moved them down a row to sit on the
+  hanzi bottom, and dialogue `+20%` showed the `0` below the `2` (the one-byte
+  `2` is still the unchanged JP cell); the original top-aligns Latin and kanji.
 
 ### A15. Separate sequential char-tile banks by worst-case reservation (the 配属 third-ID corruption)
 * **Looked like:** another issue-2 row-wrap defect: unit icons were correct, while
