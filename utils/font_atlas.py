@@ -156,11 +156,52 @@ def compose_title_glyphs(source: bytes, plan: dict) -> bytes:
 
 
 def load_effective_atlas(data_dir: Path | str) -> bytes:
-    """Load the base atlas and compose any checked-in chapter-title layer."""
+    """Load the base atlas and compose the checked-in layers: chapter-title
+    glyphs, then the Latin redraws (``data/font/latin_glyphs.json``)."""
     data_dir = Path(data_dir)
     source = (data_dir / ATLAS_REL).read_bytes()
+    atlas = source
     plan_path = data_dir / TITLE_PLAN_REL
-    if not plan_path.exists():
-        return source
-    plan = json.loads(plan_path.read_text(encoding="utf-8"))
-    return compose_title_glyphs(source, plan)
+    if plan_path.exists():
+        atlas = compose_title_glyphs(
+            atlas, json.loads(plan_path.read_text(encoding="utf-8")))
+    latin_path = data_dir / LATIN_PLAN_REL
+    if latin_path.exists():
+        atlas = compose_latin_glyphs(
+            atlas, json.loads(latin_path.read_text(encoding="utf-8")))
+    return atlas
+
+
+# ---------------------------------------------------------------------------
+# Latin redraw layer: hand-drawn replacements for malformed ZH-band Latin cells
+# ---------------------------------------------------------------------------
+
+LATIN_PLAN_REL = Path("font/latin_glyphs.json")
+
+
+def shadowed_cell(ink: list[str]) -> bytes:
+    """12 strings of 12 chars ('#' stroke) -> 36-byte 2bpp cell with the JP
+    drop shadow (stroke dilated right / down / down-right, value 2)."""
+    if len(ink) != 12 or any(len(r) != 12 or set(r) - {"#", "."} for r in ink):
+        raise ValueError("a Latin cell is 12 rows of 12 '#'/'.' characters")
+    px = [[1 if c == "#" else 0 for c in r] for r in ink]
+    for y in range(12):
+        for x in range(12):
+            if px[y][x] == 0 and any(
+                    0 <= y - dy and 0 <= x - dx and ink[y - dy][x - dx] == "#"
+                    for dy, dx in ((0, 1), (1, 0), (1, 1))):
+                px[y][x] = 2
+    raw = bytearray(CELL_BYTES)
+    for i in range(144):
+        raw[i // 4] |= px[i // 12][i % 12] << ((i % 4) * 2)
+    return bytes(raw)
+
+
+def compose_latin_glyphs(source: bytes, plan: dict) -> bytes:
+    """Return ``source`` with the Latin redraw layer applied (per-cell contracts)."""
+    target = bytearray(source)
+    for entry in plan["cells"]:
+        _replace_cell(target, slot=int(entry["slot"]), payload=shadowed_cell(entry["ink"]),
+                      old_sha256=entry["old_cell_sha256"],
+                      what=f"Latin redraw {entry['char']!r}")
+    return bytes(target)

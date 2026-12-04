@@ -109,8 +109,12 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   `build/generate_idname_glyphs.py`.
 * Never emit 2-byte tokens with low byte 0x00; 0x15-low only outside stage scripts.
 * Digits/`+`/`%` on trampoline surfaces: use the ZH-band atlas glyphs
-  (`+`=4158 `2`=4159 `0`=2680 `4`=2939 `%`=2969 …), NOT renderB digit bytes, or they
+  (`+`=4158 `2`=4159 `0`=2680 `4`=2939 `%`=3001 …), NOT renderB digit bytes, or they
   render baseline-sunk next to 12px glyphs (the "NT等级4 / +20 misalignment" class).
+  Every ZH-band Latin letter, digit and `% + - ( )` draws proportionally there
+  (left-bearing duplicate, advance ink width + 2) from `utils/trampoline_latin.py`;
+  a new Latin slot in the charmap joins the table automatically (capacity 64), and
+  every width model takes its advances from that module, never a local table.
 * Trampoline 12x12 glyphs are baseline-anchored at **penY+3** by the cave patch
   (`data/patches/code_patches.json` @0x11A2A0) so atlas ink-bottom == renderB
   ink-bottom (row 14 of the 16px line box); `test/render_oracle.py` mirrors this.
@@ -145,7 +149,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 
 `build/build.py` from a clean tree (strict manifest verify; refresh via
 `build/refresh_manifest.py` after intended data changes), then:
-1. `test/run_static.py <rom>` — ALL 59 gates, including the ratchets
+1. `test/run_static.py <rom>` — ALL 60 gates, including the ratchets
    (`translation_coverage`, `unit_weapon_names`, `id_command_names`,
    `bank_onebyte_regression`, `autoload_bank_loader_safety`),
    `pool_trampoline_tokens` (zero JP-band 2-byte

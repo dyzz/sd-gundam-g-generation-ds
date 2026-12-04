@@ -64,6 +64,7 @@ import struct
 from pathlib import Path
 
 from . import (battle_system_graphics, font_atlas, idcmd_names, system_text, team_attack,
+               trampoline_latin,
                text_codec)
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -651,8 +652,8 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     # a bank in the retired atlas after the system-text bank (utils/idcmd_names.py)
     idbank = idcmd_names.build_bank(jp, _load(data_dir, "zh/characters.json"), data_dir)
     id_lo, id_hi = idbank["ram"], idbank["ram"] + len(idbank["bytes"])
-    if sys_hi > id_lo or id_hi > L.ZH_BRIEF_RAM:
-        raise ValueError("ID name bank overlaps the system text or briefing bank")
+    if sys_hi > id_lo or id_hi > trampoline_latin.RAM:
+        raise ValueError("ID name bank overlaps the system text bank or the trampoline Latin table")
     _ledger_owns(_load(data_dir, "zh/placements/relocation_ledger.json"),
                  idcmd_names.BANK_POOL, id_lo, id_hi)
     id_file = id_lo - RAM_BASE
@@ -665,6 +666,18 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
         if img.buf[off:off + len(cell)] != img.jp[off:off + len(cell)]:
             raise ValueError(f"renderB cell {slot}: another head writer got there first")
         img.put(off, cell, f"ID name glyph renderB[{slot}]")
+
+    # trampoline Latin: proportional duplicates of the ZH-band Latin cells and the
+    # advance table the 0x11A362 cave routine reads (utils/trampoline_latin.py)
+    tl_lo, tl_hi = trampoline_latin.RAM, trampoline_latin.RAM + trampoline_latin.SIZE
+    if tl_hi > L.ZH_BRIEF_RAM:
+        raise ValueError("trampoline Latin table overlaps the briefing bank")
+    _ledger_owns(_load(data_dir, "zh/placements/relocation_ledger.json"),
+                 trampoline_latin.POOL, tl_lo, tl_hi)
+    tl_file = tl_lo - RAM_BASE
+    if img.buf[tl_file:tl_hi - RAM_BASE] != img.jp[tl_file:tl_hi - RAM_BASE]:
+        raise ValueError("trampoline Latin retired-atlas donor overlaps another head writer")
+    img.put(tl_file, trampoline_latin.build(data_dir), "trampoline Latin table + cells")
 
     # 2. resident brief/help/title bank; the original atlas is retired.
     font = font_atlas.load_effective_atlas(data_dir)

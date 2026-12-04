@@ -83,7 +83,8 @@ trampoline, not the stage encoder: translated glyphs must use safe high atlas sl
 or a native-direct byte already present as a standalone token in that same JP record.
 The source-byte inventory is token-aware, so a two-byte token's low byte never grants
 permission accidentally. Width gates model the actual advances
-(6px narrow parentheses, 8px S/E/D and native direct glyphs, 12px other high slots):
+(proportional ZH-band Latin/digits/parentheses per `utils/trampoline_latin.py`,
+8px native direct glyphs, 12px other high slots):
 104px EV, 104px series, 88px character name, 112px unit name.
 
 ## zh/stages/<_STGxx>.json (→ `utils/stage_text.py`)

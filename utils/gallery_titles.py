@@ -19,7 +19,7 @@ from collections.abc import Mapping
 from functools import lru_cache
 from pathlib import Path
 
-from . import text_codec
+from . import text_codec, trampoline_latin
 from .extract import layout as L
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -31,10 +31,8 @@ GALLERY_FILES = (
     L.UNIT_GALLERY_METADATA_FILE,
     L.UNIT_GALLERY_STRING_FILE,
 )
-TRAMPOLINE_SLOT_ADVANCE = {
-    4156: 6, 4253: 6,              # narrow atlas ( )
-    4222: 8, 4223: 8, 4214: 8,    # atlas S/E/D, matched to renderB pitch
-}
+# trampoline advances of the ZH-band Latin cells (utils/trampoline_latin.py)
+TRAMPOLINE_SLOT_ADVANCE = trampoline_latin.advances()
 
 
 def _u16(data: bytes, offset: int) -> int:

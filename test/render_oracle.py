@@ -9,10 +9,10 @@ emulator, so every line of translated text can be verified at scale:
   * trampoline surfaces ("bank"): slot >= 2196 from the atlas; slot < 2196
     from the renderB 8x16 UI font inside arm9 (RAM 0x02133F14), 8px advance —
     the dispatch installed by the translation (docs/TEXT_SYSTEM.md §3).
-    Atlas advance is slot-conditional (the cave's advance-select extension
-    @0x11A362): narrow parens 4156/4253 = 6px, Latin burst letters
-    4222/4223/4214 = 8px, everything else 12px (TRAMPOLINE_SLOT_ADVANCE —
-    must mirror data/patches/code_patches.json entry 0x11A2A0 exactly).
+    Atlas advance is slot-conditional (the cave's advance-select routine
+    @0x11A362): every ZH-band Latin letter, digit and % + - ( ) draws a
+    left-bearing duplicate cell and advances ink width + 2, everything else
+    12px (utils/trampoline_latin.py, read by the cave from the ROM table).
   * 0xF0xx dictionary macros expand via the arm9 dictionary at 0x1444B4.
 
 The oracle is validated against live-emulator captures by glyph-mask IoU
@@ -32,14 +32,15 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
-from utils import font_atlas, text_codec as tc  # noqa: E402
+from utils import font_atlas, text_codec as tc, trampoline_latin  # noqa: E402
 
 ATLAS_PATH = REPO / "data" / "font" / "atlas12.bin"
 RENDERB_RAM = 0x02133F14
 PRIMARY_DICT = 0x1444B4
 TRAMPOLINE_SPLIT = 2196
-# slot-conditional atlas advances on trampoline surfaces (cave ext @0x11A362)
-TRAMPOLINE_SLOT_ADVANCE = {4156: 6, 4253: 6, 4222: 8, 4223: 8, 4214: 8}
+# trampoline Latin: slot -> (cell shift, advance) (cave routine @0x11A362)
+TRAMPOLINE_LATIN = trampoline_latin.layout()
+TRAMPOLINE_SLOT_ADVANCE = {s: adv for s, (_, adv) in TRAMPOLINE_LATIN.items()}
 
 STROKE, SHADOW = 1, 2
 
@@ -140,6 +141,8 @@ class Oracle:
                 # blit stays 12px wide (ink sits left of the advance by design),
                 # so overlapping cell boxes composite ink-only.
                 rows, w = self.atlas_glyph(slot), self.glyph_advance(slot, font, surface)
+                if surface == "bank" and slot in TRAMPOLINE_LATIN:
+                    rows = trampoline_latin.shift_rows(rows, TRAMPOLINE_LATIN[slot][0])
                 # trampoline surfaces: the 0x11A2A0 cave draws atlas glyphs at
                 # penY+3 so 12x12 ink (rows 0..11) bottom-aligns with renderB
                 # ink (rows 2..14); stage keeps the plain anchor.

@@ -43,7 +43,7 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 REGISTRY_REL = "font/idname_glyphs.json"
 RAM_BASE = 0x02000000
 BANK_RAM = 0x0211D600
-BANK_LIMIT = 0x02121000
+BANK_LIMIT = 0x02120500        # utils/trampoline_latin.RAM
 BANK_POOL = "retired_atlas_idcmd_names"
 #: every name may use at least this many codes (the map ID menu shows 15);
 #: a JP name longer than that keeps its own length as the limit

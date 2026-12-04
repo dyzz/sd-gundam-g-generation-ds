@@ -34,7 +34,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
-from utils import text_codec  # noqa: E402
+from utils import text_codec, trampoline_latin  # noqa: E402
 from utils.extract import layout as L  # noqa: E402
 from utils.extract import walkers as W  # noqa: E402
 from utils.extract.gamerom import GameROM, u16, u32  # noqa: E402
@@ -114,11 +114,13 @@ def renderb_rows(rom: GameROM, slot: int):
     return rows
 
 
-# slot-conditional trampoline advances (the ZH build's 0x11A362 advance-select
-# cave: narrow parens 6px, Latin burst letters 8px).  JP renders (rom_kind
-# 'jp') keep the flat 12px — the JP ROM has no such cave.  Mirrors
-# test/render_oracle.py TRAMPOLINE_SLOT_ADVANCE and the JS ADV table below.
-TRAMPOLINE_SLOT_ADVANCE = {4156: 6, 4253: 6, 4222: 8, 4223: 8, 4214: 8}
+# trampoline Latin (the ZH build's 0x11A362 advance-select cave): every ZH-band
+# Latin letter, digit and % + - ( ) draws its cell moved by ``shift`` and
+# advances ink width + 2 (utils/trampoline_latin.py, also the source of
+# test/render_oracle.py and the JS TRAMP_LAT table below).  JP renders
+# (rom_kind 'jp') keep the flat 12px — the JP ROM has no such cave.
+TRAMPOLINE_LATIN = trampoline_latin.layout()
+TRAMPOLINE_SLOT_ADVANCE = {s: adv for s, (_, adv) in TRAMPOLINE_LATIN.items()}
 
 
 def _glyph_advance(slot: int, font: str, surface: str, rom_kind: str) -> int:
@@ -149,6 +151,8 @@ def render_line(jp: GameROM, zh: GameROM, data: bytes, surface: str, rom_kind: s
     for slot, font in glyphs:
         if font == "A":
             rows, w = atlas_rows(rom, slot), _glyph_advance(slot, font, surface, rom_kind)
+            if surface == "bank" and rom_kind == "zh" and slot in TRAMPOLINE_LATIN:
+                rows = trampoline_latin.shift_rows(rows, TRAMPOLINE_LATIN[slot][0])
             yoff = 3 if surface == "bank" else 1
         else:
             rows, w = renderb_rows(rom, slot), 8
@@ -1136,21 +1140,23 @@ function injectSpriteCSS(){
 }
 function b64u16(s){var bin=atob(s),a=new Uint16Array(bin.length>>1);for(var i=0;i<a.length;i++)a[i]=bin.charCodeAt(i*2)|(bin.charCodeAt(i*2+1)<<8);return a;}
 // surface: 0=stage(renderA-direct, baseline +1) 1=bank(trampoline, +3); rom: 0=jp 1=zh
-// Slot-conditional trampoline advances (the ZH 0x11A362 advance-select cave):
-// narrow parens 4156/4253 = 6px, Latin burst letters 4222/4223/4214 = 8px.
-// Must mirror test/render_oracle.py TRAMPOLINE_SLOT_ADVANCE — html == live.
-var TRAMP_ADV={4156:6,4253:6,4222:8,4223:8,4214:8};
+// Trampoline Latin (the ZH 0x11A362 advance-select cave): slot -> [shift, advance];
+// the cell is drawn moved left by shift (right when negative) and advances
+// ink width + 2.  Generated from utils/trampoline_latin.py — html == live.
+var TRAMP_LAT=__TRAMP_LAT__;
 function drawSeg(g,surface,rom,scale){   // g = one line's u16 glyphs (no BREAK)
   scale=scale||2;
   var seg=document.createElement('span');seg.className='gseg';seg.style.height=(16*scale)+'px';
   for(var i=0;i<g.length;i++){var v=g[i];
     var font=(v>=0x8000)?1:0,slot=v&0x7FFF,key=font?'rb':(rom?'zh':'jp'),sh=GG.sheets[key];
     var cw=sh.cw,ch=sh.ch,cols=sh.cols,sx=(slot%cols)*cw,sy=((slot/cols)|0)*ch,yoff=font?0:(surface?3:1);
-    var adv=(!font&&surface&&rom&&TRAMP_ADV[slot])?TRAMP_ADV[slot]:cw;
+    var tl=(!font&&surface&&rom)?TRAMP_LAT[slot]:null,cut=0,lead=0,adv=cw;
+    if(tl){cut=Math.max(tl[0],0);lead=Math.max(-tl[0],0);adv=tl[1];}
     var gi=document.createElement('i');gi.className='ggs '+(font?'gg-rb':(rom?'gg-zh':'gg-jp'));
-    gi.style.width=(cw*scale)+'px';gi.style.height=(ch*scale)+'px';gi.style.marginTop=(yoff*scale)+'px';
-    if(adv!==cw)gi.style.marginRight=((adv-cw)*scale)+'px'; // ink sits left of the advance; sheets are transparent so overlaps composite
-    gi.style.backgroundPosition='-'+(sx*scale)+'px -'+(sy*scale)+'px';
+    gi.style.width=((cw-cut)*scale)+'px';gi.style.height=(ch*scale)+'px';gi.style.marginTop=(yoff*scale)+'px';
+    if(lead)gi.style.marginLeft=(lead*scale)+'px';
+    if(adv!==lead+cw-cut)gi.style.marginRight=((adv-lead-cw+cut)*scale)+'px'; // sheets are transparent so overlaps composite
+    gi.style.backgroundPosition='-'+((sx+cut)*scale)+'px -'+(sy*scale)+'px';
     gi.style.backgroundSize=(cols*cw*scale)+'px auto';
     seg.appendChild(gi);
   }
@@ -1453,7 +1459,9 @@ def generate_html(gd: dict, html_in: Path, html_out: Path):
     payload = base64.b64encode(gz).decode()
     block = ("<!--GG:START-->\n" + GG_STYLE +
              '\n<script id="gg-data" type="application/octet-stream">' + payload + "</script>\n"
-             "<script>" + GG_JS + "</script>\n<!--GG:END-->\n")
+             "<script>" + GG_JS.replace("__TRAMP_LAT__", _json.dumps(
+                 {str(k): list(v) for k, v in TRAMPOLINE_LATIN.items()}, separators=(",", ":")))
+             + "</script>\n<!--GG:END-->\n")
     html = html.replace("</body>", block + "</body>")
     Path(html_out).write_text(html, encoding="utf-8")
     return len(html)

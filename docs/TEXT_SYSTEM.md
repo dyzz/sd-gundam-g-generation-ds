@@ -69,13 +69,24 @@ else:                    glyph = renderB_font + slot*32            ; original JP
 ```
 
 Atlas advance on the trampoline is **slot-conditional** (the cave's advance-select
-extension @0x11A362): narrow-paren cells 4156 `(` / 4253 `)` advance **6 px**, the
-Latin burst letters 4222 `S` / 4223 `E` / 4214 `D` advance **8 px**, every other
-atlas slot 12 px.  Their ink is painted left of the advance (`(` cols 2–4, `)`
-cols 0–2, S/E cols 0–6, D cols 0–7) so overlapping cell boxes never clip.
-renderA-direct surfaces ignore this (flat 12 px) — mirrored by
-`test/render_oracle.py TRAMPOLINE_SLOT_ADVANCE`, `test/run_static.py` and the
-攻略.html JS renderer, which must stay identical.
+routine @0x11A362, `utils/trampoline_latin.py`): every ZH-band Latin letter, digit and
+`% + - ( )` (44 slots: `V` 4024, `S` 4222, `2` 4159, `(` 4156 …) draws a
+**trampoline-only duplicate** of its cell whose ink starts in column 1 (the renderB
+left bearing) and advances **ink width + 2** px (bearing + ink + shadow column; the
+next glyph's bearing is the blank).  So `VSBR`, `V2`, `NT等级5`, `F91` read at renderB
+pitch instead of `V S B R`.  Every other atlas slot advances 12 px.  The routine looks
+the slot up in a sorted `(u16 slot, u8 advance, u8 0)` table at RAM `0x02120500`
+(ending `0xFFFF`); on a hit it passes `FAKE0 + index` as the slot, and
+`0x02013108`'s `atlas_base + slot*36` (32-bit multiply, FAKE0 negative) lands on
+the duplicate cells at `0x02120610`.  The shared atlas cells stay centred for
+renderA-direct surfaces (dialogue, flat 12 px).  The duplicates exist because the
+pixel writer `0x02012FE4` also writes empty pixels when ctx+0x64 bit 1 is clear, so
+drawing the shared cell further left could erase the previous glyph's ink.
+`trampoline_latin.layout()` (`slot -> (shift, advance)`) feeds
+`test/render_oracle.py`, `test/run_static.py`, `utils/gallery_titles.py` and the
+攻略.html JS renderer (`TRAMP_LAT`); gate `trampoline_latin` proves the ROM's cave
+literals, table and cells match it.  The malformed k/r/%/-/+ cells are redrawn by
+the atlas layer `data/font/latin_glyphs.json` (all surfaces).
 
 This one hook is why Chinese renders on every "renderB-path" screen. Three practical
 consequences:

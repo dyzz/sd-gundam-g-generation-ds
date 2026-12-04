@@ -96,6 +96,7 @@ STAGE_TITLE_GLYPH_PLAN_PATH = REPO / "data" / "font" / "stage_title_glyphs.json"
 sys.path.insert(0, str(REPO))
 from utils.extract import walkers as extract_walkers  # noqa: E402
 from utils.extract.gamerom import GameROM  # noqa: E402
+from utils import trampoline_latin  # noqa: E402
 
 RAM_BASE = 0x02000000
 
@@ -714,13 +715,13 @@ DEAD_BANK_RAM_LO = 0x02300000
 
 RENDER_A_ADVANCE, RENDER_B_ADVANCE = 12, 8       # fixed-cell advances (12x12 / 8x16)
 # Slot-conditional trampoline advances (the 0x11A2A0 cave's advance-select
-# extension @0x11A362): on every trampoline surface the narrow-paren cells
-# advance 6px and the Latin burst letters 8px; all other atlas slots keep 12px.
-# renderA-direct surfaces (stage text, the 0x2BCA6 speaker plate) always 12px.
-# Mirrored by test/render_oracle.py and the 攻略.html JS renderer — the four
-# models must agree or preview/gate/live disagree.
-TRAMPOLINE_SLOT_ADVANCE = {4156: 6, 4253: 6,          # ( )  narrow parens
-                           4222: 8, 4223: 8, 4214: 8}  # S E D burst letters
+# routine @0x11A362): on every trampoline surface each ZH-band Latin letter,
+# digit and % + - ( ) draws a left-bearing duplicate and advances ink width + 2;
+# all other atlas slots keep 12px.  renderA-direct surfaces (stage text, the
+# 0x2BCA6 speaker plate) always 12px.  One source, utils/trampoline_latin.py,
+# feeds this table, test/render_oracle.py, utils/gallery_titles.py and the
+# 攻略.html renderer; gate trampoline_latin proves the ROM table matches it.
+TRAMPOLINE_SLOT_ADVANCE = trampoline_latin.advances()
 FREF_MAX_DEPTH = 8
 
 # On-screen field pixel budgets (measured against the real engine):
@@ -742,8 +743,8 @@ SPEAKER_PLATE_CELLS = 9          # widened dialogue speaker nameplate (9 glyph c
 # 84px remains the default cross-surface ceiling (the 3px badge-touch of an
 # exactly-7-cell name on the battle plates is a recorded, accepted residual).
 # Widths are priced at the TRUE
-# trampoline advance incl. TRAMPOLINE_SLOT_ADVANCE (6px narrow parens, 8px
-# S/E/D burst letters — the 0x11A362 advance-select cave), which brings every
+# trampoline advance incl. TRAMPOLINE_SLOT_ADVANCE (proportional Latin and
+# parens — the 0x11A362 advance-select cave), which brings every
 # burst-variant name to <=84px: 阿斯兰(SEED)=80, 多蒙(明镜止水)=84, 基拉(SEED)=68.
 PILOT_NAME_BUDGET_PX = 84
 # The complete state names now fit the shared 84px ceiling; keep this empty.
@@ -3714,6 +3715,68 @@ def gate_cutin_offset_table(rep, ctx):
                 f"{len(starts)}/{count - 1} quote offsets + sentinel + size word all agree")
 
 
+def gate_trampoline_latin(rep, ctx):
+    """Trampoline Latin (utils/trampoline_latin.py): the 0x11A362 cave routine
+    reads an advance table and left-bearing duplicate cells from the retired
+    atlas.  Teeth: (1) the cave's two literals are the module's table address
+    and FAKE0 slot base; (2) the table + cells in the ROM are byte-exact the
+    module's build; (3) independently of the data layer, every duplicate is the
+    ROM atlas cell of its slot moved by its shift with no ink lost, ink starting
+    in column 1 (column 0 only for an 11px glyph) and the advance equal to its
+    ink end + 2, and every ZH-band Latin/digit/%+-() slot is in the table."""
+    TL = trampoline_latin
+    az = ctx["a9"]
+    fails = []
+    lit_table, lit_fake0 = struct.unpack_from("<Ii", az, 0x11A388)
+    if (lit_table, lit_fake0) != (TL.RAM, TL.FAKE0):
+        fails.append(f"cave literals {lit_table:#x}/{lit_fake0} != {TL.RAM:#x}/{TL.FAKE0}")
+    off = TL.RAM - RAM_BASE
+    blob = az[off:off + TL.SIZE]
+    if blob != TL.build():
+        fails.append("ROM table/cells differ from utils/trampoline_latin.build()")
+    atlas = _atlas_bytes(az)
+    want = set(TL.latin_slots(json.loads((REPO / "data/charmap.json").read_text())))
+    seen, bad = set(), []
+    if atlas is None:
+        fails.append("no relocated atlas found in arm9")
+    else:
+        prev = -1
+        for i in range(TL.CAPACITY + 1):
+            slot, adv, pad = struct.unpack_from("<HBB", blob, 4 * i)
+            if slot == 0xFFFF:
+                break
+            if slot <= prev or pad:
+                bad.append(f"record {i} out of order")
+            prev = slot
+            seen.add(slot)
+            cell = blob[TL.CELLS_RAM - TL.RAM + i * GLYPH_CELL:][:GLYPH_CELL]
+            dup, src = TL._rows(cell), TL._rows(atlas[slot * GLYPH_CELL:(slot + 1) * GLYPH_CELL])
+            xs = [x for r in dup for x, v in enumerate(r) if v == 1]
+            n_src = sum(v == 1 for r in src for v in r)
+            if not xs or len(xs) != n_src:
+                bad.append(f"slot {slot}: ink lost")
+                continue
+            x0, x1 = min(xs), max(xs)
+            shift = min(x for r in src for x, v in enumerate(r) if v == 1) - x0
+            if TL.shift_rows(src, shift) != dup:
+                bad.append(f"slot {slot}: duplicate is not the atlas cell moved {shift}px")
+            if x0 != 1 and not (x0 == 0 and x1 == 10):
+                bad.append(f"slot {slot}: ink starts in column {x0}")
+            if adv != x1 + 2:
+                bad.append(f"slot {slot}: advance {adv} != ink end {x1} + 2")
+    missing = sorted(want - seen)
+    if missing:
+        fails.append(f"ZH-band Latin slot(s) missing from the table: {missing[:8]}")
+    if bad:
+        fails.append(f"{len(bad)} bad record(s): " + "; ".join(bad[:4]))
+    if fails:
+        rep.add("trampoline_latin", False, "; ".join(fails))
+    else:
+        rep.add("trampoline_latin", True,
+                f"{len(seen)} Latin/digit/%+-() slots: cave literals, table and "
+                f"left-bearing cells match the module and the ROM atlas")
+
+
 def gate_idcmd_name_glyphs(rep, ctx):
     """ID-command names draw in the 8x12 renderB name face (utils/idcmd_names.py,
     data/font/idname_glyphs.json).  Teeth: (1) every registered cell is in the
@@ -4027,18 +4090,19 @@ def gate_gallery_titles(rep, ctx):
         token - 0xE000 + 224 for _, token, length in text_codec.iter_tokens(seed)
         if length == 2
     ]
+    seed_px = sum(gallery_titles.TRAMPOLINE_SLOT_ADVANCE.get(slot, 12) for slot in seed_slots)
     seed_ok = (
         seed_slots == [4222, 4223, 4223, 4214]
         and gallery_titles._mode0_decode(seed) == "SEED"
-        and sum(gallery_titles.TRAMPOLINE_SLOT_ADVANCE.get(slot, 12)
-                for slot in seed_slots) == 32
+        and gallery_titles.TRAMPOLINE_SLOT_ADVANCE == TRAMPOLINE_SLOT_ADVANCE
+        and seed_px < 48
     )
     ok = not mismatches and seed_ok and counts == {
         "ev_titles": 54, "series": 28, "records": 513,
     }
     detail = (
         f"54 EV + 28 series + 274 character + 239 unit; six-file byte readback; "
-        f"SEED slots={seed_slots}/32px"
+        f"SEED slots={seed_slots}/{seed_px}px"
     )
     if mismatches:
         detail += f"; mismatched files={mismatches}"
@@ -5020,6 +5084,7 @@ GATES = [
     gate_weapon_name_width,
     gate_id_command_names,
     gate_idcmd_name_glyphs,
+    gate_trampoline_latin,
     gate_name_pointer_band,
     gate_bank_onebyte_regression,
     gate_pool_trampoline_tokens,
@@ -5181,6 +5246,12 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
                 lambda c: mut_a9(c, RENDERB_CELLS_OFF + _ids * 32,
                                  c["jp_a9"][RENDERB_CELLS_OFF + _ids * 32:
                                             RENDERB_CELLS_OFF + _ids * 32 + 32]))
+    expect_fail("point the trampoline Latin cave at the old 12px cells (FAKE0 = 0)",
+                ["trampoline_latin"], lambda c: mut_a9(c, 0x11A38C, bytes(4)))
+    _tl = trampoline_latin.CELLS_RAM - RAM_BASE
+    expect_fail("re-centre the first trampoline Latin duplicate (shift its ink right)",
+                ["trampoline_latin"],
+                lambda c: mut_a9(c, _tl, bytes(1) + c["a9"][_tl:_tl + trampoline_latin.CELL - 1]))
     expect_fail("flip a byte of combat code (outside every allowed region)",
                 ["code_image_parity"],
                 lambda c: mut_a9(c, 0x40000, bytes([c["a9"][0x40000] ^ 0xFF])))

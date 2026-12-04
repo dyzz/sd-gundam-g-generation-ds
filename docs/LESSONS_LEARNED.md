@@ -243,9 +243,26 @@ Guard: a uniformity detector (no label mixes atlas-CJK and renderB-CJK) + vision
   same per-slot advances in the same commit — `run_static` gates, the render
   oracle, and the 攻略.html JS — or the preview, the gates and the live game
   disagree about what fits (the owner-reported html≠game class).
-* **Guard:** `TRAMPOLINE_SLOT_ADVANCE` exists in exactly three mirrored homes
+* **Guard:** (superseded by A14b: one module now feeds every width model)
+  `TRAMPOLINE_SLOT_ADVANCE` existed in three mirrored homes
   (oracle / run_static / build_guide JS) all documented against the cave entry;
   bank-surface oracle-vs-live stroke IoU 1.0 verified on the 阿斯兰(SEED) plate.
+
+### A14b. Proportional trampoline Latin = duplicate cells + table, not a longer if-chain (2026-12-04)
+* **Looked like:** only S/E/D and the parens needed narrow advances; `VSBR`, `V2`,
+  `NT等级5`, `F91` on weapon lists, unit names and the 配属 ability column read as
+  `V S B R` because every other Latin cell was centred in 12px.
+* **Truth:** the shared atlas cell must stay centred for dialogue (renderA-direct,
+  12px pitch), and the pixel writer 0x02012FE4 also writes empty pixels when
+  ctx+0x64 bit 1 is clear, so drawing a cell further left can erase its
+  neighbour.  The fix is a second, trampoline-only copy of each Latin cell with
+  its ink at the renderB bearing (column 1), and a table lookup in the cave
+  (advance = ink width + 2).  The duplicate is reached through the unchanged
+  blit by a negative "fake slot": base + slot*36 wraps onto the retired-atlas copy.
+* **Guard:** one source (`utils/trampoline_latin.py`) for the cave table, the
+  oracle, run_static, gallery_titles and the 攻略.html JS; gate `trampoline_latin`
+  checks the cave literals, the table and each cell against the ROM atlas.  Live
+  配属 oracle-vs-emulator recall stayed 1.000 on all 265 comparable rows.
 
 ### A15. Separate sequential char-tile banks by worst-case reservation (the 配属 third-ID corruption)
 * **Looked like:** another issue-2 row-wrap defect: unit icons were correct, while

@@ -7790,6 +7790,19 @@
    "reserved": 10376,
    "vacated": [],
    "note": "ID-command name bank (utils/idcmd_names.py) in the retired original atlas, after the system-text bank (ends 0x0211D5D8) and before the briefing bank (0x02121000). The previous short names in ui_names_bank are left as unreferenced retired data."
+  },
+  {
+   "date": "2026-12-04",
+   "fix": "trampoline_latin_local",
+   "pool": "retired_atlas_trampoline_latin",
+   "source": "font/latin_glyphs.json + font/atlas12.bin",
+   "offset": "0x0",
+   "file_offset": "0x120500",
+   "ram": "0x02120500",
+   "bytes": 2576,
+   "reserved": 2576,
+   "vacated": [],
+   "note": "Trampoline Latin advance table (64 records + terminator) and left-bearing duplicate cells (utils/trampoline_latin.py), read by the 0x11A362 cave routine. In the retired original atlas between the ID-command name bank (capped at 0x02120500) and the briefing bank (0x02121000)."
   }
  ]
 }
