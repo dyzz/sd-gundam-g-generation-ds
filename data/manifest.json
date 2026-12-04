@@ -1,13 +1,13 @@
 {
  "_about": "Self-check hashes: every built component and the final ROM must match. source_rom is the Japanese cartridge dump the build starts from.",
  "components": {
-  "0.bin": "b5a50b99a0d29cdf6c9f65737acd1c3b52e0b377",
-  "1.bin": "6b775f40580672a1251e8000ec594faefc31f628",
+  "0.bin": "5c5d3819e3a652f8d7f609528957010a7ef90980",
+  "1.bin": "c1729ab2eea18df43c67aa2db193e71998c61b8e",
   "1da.bin": "210aa5bc7ff833b36fccc445c754e51c0193b5eb",
   "1db.bin": "c568d56018343138546ac2f69860fc57eb2a8d4e",
   "1dc.bin": "a550c993b565f13866465820af675e7487524d97",
   "1dd.bin": "c03e6af711bb8bc351075831a067ecb6ff6c6e79",
-  "1de.bin": "852b0a6701ce614adb642bc3e096c9ff15a94164",
+  "1de.bin": "358a9811943659a64dce885fc6294a66b08cb7a1",
   "1df.bin": "108397d60fa3ca691c6e96d8f932565d3cf1e802",
   "1e0.bin": "d922b5034a13fc724a8bc452e018dd960297b924",
   "31e.bin": "954863d33ed5ba3594095e619c83639c8bf11c3b",
@@ -122,7 +122,7 @@
   "b6e.bin": "a9d52829b9f7bb20962b39982361b69e7541e18d",
   "b6f.bin": "370c0dc0b8db4aba2b74f9c49a199f17aa1ea14f",
   "c4b.bin": "30556a95c8685a505f3b0d51d092ddf211d4ef4f",
-  "c4f.bin": "62c96e462fff8708244339f82c52b530095b658e",
+  "c4f.bin": "e6e0c851853e18f9d4d68949de90c4b3b7a437e5",
   "c31.bin": "ff967a39ea0b8c115c66562d46fe4558dde3ec22",
   "3d4.bin": "a7f12f91e3860e3563eba147236f7ee39cca3e09",
   "3d6.bin": "ea6cf84171f0d56f53acd07fbbecb365aafba452",
@@ -143,11 +143,11 @@
   "b74.bin": "e816950b573f8c7a7fc94e048855604e8067b790"
  },
  "output_rom": {
-  "sha1": "fc38b2d930b746cd0bf62534cb0729a49de218e2",
+  "sha1": "23765e164b1bc551d64f568dbbd2f9ccd5fec1d7",
   "size": 30322024
  },
  "output_rom_padded": {
-  "sha1": "3d83ad7c57c54eea98c376ec80bf6eb3d12b64d2",
+  "sha1": "09cbcb50050a61e66e8f77622de1586d389a3acb",
   "size": 33554432
  },
  "source_rom": {

@@ -134,6 +134,60 @@ def _record_bytes(rec: dict, surface: str = "stage") -> bytes:
     return text_codec.encode(rec["zh"], allow_low15=True, surface=surface)
 
 
+# Battle line scripts: BtlLine_Next (0x02065750) walks these files token by token —
+# a nonzero byte is a glyph (two bytes from 0xE0), a 0x00 always takes the next byte
+# as its control op (00 03 line break, 00 01/02 end, 00 05/06 + u16, any other pair
+# a no-op) — and hands each line to MsgWin_DrawText, which draws every code 0x01-0xDF
+# as that 12x12 atlas cell.  Every in-place slot of these files is followed by the
+# JP line break 00 03.  An odd run of 0x00 padding pairs its last zero with that
+# 00, leaving 03 to be drawn as the glyph 。.  Zero pairs can not fix an odd
+# remainder (every invisible construct is 2 or 4 bytes; header/terminator positions
+# are pinned by gate battle_voice_structure), so the first padding byte becomes the
+# 0x01 blank cell (empty atlas cell, docs/TEXT_SYSTEM.md): invisible at the end of
+# the line, and the rest of the padding is even again.
+# (1dd.bin awakening talk is read by a different path and is not listed.)
+BTLLINE_FILES = {"0.bin", "1.bin", "1de.bin", "c4f.bin"}
+BLANK_CELL = 0x01
+
+
+def _btlline_tokens(data: bytes):
+    """(start, end) of each BtlLine_Next token of ``data``; ``end`` exceeds
+    len(data) when the last token runs past it."""
+    i = 0
+    while i < len(data):
+        if data[i] == 0:
+            op = data[i + 1] if i + 1 < len(data) else None
+            width = 4 if op in (5, 6) else 2
+        else:
+            width = 2 if data[i] >= 0xE0 else 1
+        yield i, i + width
+        i += width
+
+
+def _btlline_aligned(data: bytes) -> bool:
+    """True when BtlLine_Next's walk over ``data`` ends exactly at its end, so the
+    following 00 03 is read as the line break it is in the JP file."""
+    return all(end <= len(data) for _, end in _btlline_tokens(data))
+
+
+def _btlline_slot(payload: bytes, size: int, jp_slot: bytes, where: str) -> bytes:
+    """``payload`` zero-padded to ``size`` so that BtlLine_Next leaves the slot on a
+    token boundary, like the JP slot it replaces."""
+    if not _btlline_aligned(jp_slot):
+        raise ValueError(f"{where}: JP slot does not end on a BtlLine token boundary")
+    out = bytearray(payload + b"\x00" * (size - len(payload)))
+    if not _btlline_aligned(out):
+        # first token from which the slot holds only zeros: the padding run
+        tail = next((start for start, _ in _btlline_tokens(bytes(out))
+                     if not any(out[start:])), len(out))
+        if tail >= len(out):
+            raise ValueError(f"{where}: no padding byte to realign the closing 00 03")
+        out[tail] = BLANK_CELL
+        if not _btlline_aligned(out):
+            raise ValueError(f"{where}: padding still leaves the closing 00 03 misread")
+    return bytes(out)
+
+
 def _write_padded(buf: bytearray, offset: int, payload: bytes, size: int, where: str):
     if len(payload) > size:
         raise ValueError(f"{where}: encoded payload {len(payload)} B exceeds its {size}-byte slot")
@@ -150,8 +204,11 @@ def _build_edits(table: dict, jp: bytes) -> bytes:
             raise ValueError(
                 f"{table['file']} edit @{rec['offset']}: trampoline-surface record "
                 "must carry zh_hex (byte-preserving; see BANK_SURFACE_FILES note)")
-        _write_padded(buf, off, _record_bytes(rec), rec["size"],
-                      f"{table['file']} edit @{rec['offset']}")
+        where = f"{table['file']} edit @{rec['offset']}"
+        payload = _record_bytes(rec)
+        if table["file"] in BTLLINE_FILES and len(payload) <= rec["size"]:
+            payload = _btlline_slot(payload, rec["size"], jp[off:off + rec["size"]], where)
+        _write_padded(buf, off, payload, rec["size"], where)
     append = table.get("append")
     if append is not None:
         _write_padded_tail = _record_bytes(append)
