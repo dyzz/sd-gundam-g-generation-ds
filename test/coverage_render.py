@@ -72,6 +72,7 @@ BANK_JSONS = [
     ("data/zh/placements/resident_caves.json", "bank"),
     ("data/zh/placements/ui_names_bank.json", "bank"),
     ("data/zh/placements/post_dict_labels.json", "bank"),
+    ("data/zh/placements/retired_atlas_labels.json", "bank"),
 ]
 FILE_JSONS = [
     ("data/zh/files/barks/0.json", "stage"),

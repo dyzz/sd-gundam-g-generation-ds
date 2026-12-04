@@ -3607,6 +3607,7 @@ def gate_bank_onebyte_regression(rep, ctx, update=False):
         "data/zh/placements/idcmd_detail_pool.json": ("entries", "payload_hex", "offset"),
         "data/zh/placements/resident_caves.json": ("entries", "payload_hex", "offset"),
         "data/zh/placements/ui_names_bank.json": ("entries", "payload_hex", "offset"),
+        "data/zh/placements/retired_atlas_labels.json": ("entries", "payload_hex", "offset"),
         "data/zh/files/battle/ability_cards.json": ("edits", "zh_hex", "offset"),
         "data/zh/files/battle/command_effects.json": ("edits", "zh_hex", "offset"),
         "data/zh/files/battle/special_abilities.json": ("edits", "zh_hex", "offset"),
@@ -4708,7 +4709,8 @@ def gate_placement_span_safety(rep, ctx):
                       len(e["payload_hex"]) // 2, f"caves@{e['offset']}"))
     for rel, base_key in (("battle_name_pool", "file_offset"),
                           ("idcmd_detail_pool", "file_offset"),
-                          ("post_dict_labels", "file_offset")):
+                          ("post_dict_labels", "file_offset"),
+                          ("retired_atlas_labels", "file_offset")):
         doc = json.loads((REPO / "data" / "zh" / "placements" / f"{rel}.json").read_text())
         b = int(doc["file_offset"], 16)
         for e in doc["entries"]:

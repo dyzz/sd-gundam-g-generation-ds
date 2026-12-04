@@ -7803,6 +7803,19 @@
    "reserved": 2576,
    "vacated": [],
    "note": "Trampoline Latin advance table (64 records + terminator) and left-bearing duplicate cells (utils/trampoline_latin.py), read by the 0x11A362 cave routine. In the retired original atlas between the ID-command name bank (capped at 0x02120500) and the briefing bank (0x02121000)."
+  },
+  {
+   "date": "2026-12-04",
+   "fix": "retired_atlas_labels_local",
+   "pool": "retired_atlas_labels",
+   "source": "zh/placements/retired_atlas_labels.json",
+   "offset": "0x0",
+   "file_offset": "0x120f10",
+   "ram": "0x02120F10",
+   "bytes": 240,
+   "reserved": 240,
+   "vacated": [{"pool": "data/zh/placements/post_dict_labels.json", "offset": "0x202", "span": 10, "ram": "0x214AE36", "proof": "无ID能力 re-homed: ZH-band I/D need 11 bytes, the JP slot holds 10; all 5 literal sites re-aimed via data/zh/ui.json"}],
+   "note": "Trampoline UI labels that outgrew their in-place slot (data/zh/placements/retired_atlas_labels.json), after the trampoline Latin block and before the briefing bank."
   }
  ]
 }

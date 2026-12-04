@@ -107,6 +107,7 @@ Everything not listed above (3,126 files incl. `sound_data.sdat`) is byte-identi
 [0x0211CD80, 0x0211D5D8)  system text bank (win/lose conditions, terrain) — retired atlas
 [0x0211D600, 0x0211FE88)  ID-command name bank (8x12 renderB names) — retired atlas (capped at 0x02120500)
 [0x02120500, 0x02120F10)  trampoline Latin advance table + left-bearing cells — retired atlas
+[0x02120F10, 0x02121000)  re-homed trampoline UI labels (retired_atlas_labels.json) — retired atlas
 [0x023EC000, 0x023FC000)  nds-bootstrap first ROM-in-RAM preload window (forbidden)
 [0x023FC000, 0x02400000)  nds-bootstrap card engine + system shared area (16 KB; header at mirror 0x027FC000)
  0x027C0000               DTCM (renderer contexts/scratch live here — invisible to main-RAM dumps)
@@ -343,7 +344,12 @@ The trampoline Latin block (2026-12-04) reserves file `0x120500..0x120F10` (RAM
 a 64-record advance table and, at `0x02120610`, the left-bearing duplicates of the
 ZH-band Latin/digit cells (`utils/trampoline_latin.py`).  The trampoline cave's
 advance-select routine at `0x0211A362` holds its address and the FAKE0 slot base
-(−54852) as literals at `0x0211A388`/`0x0211A38C`.
+(−54852) as literals at `0x0211A388`/`0x0211A38C`.  The remaining 240 B up to the
+briefing bank (`0x02120F10..0x02121000`, ledger pool `retired_atlas_labels`) hold
+trampoline UI labels that outgrew their in-place JP slot
+(`data/zh/placements/retired_atlas_labels.json`); 无ID能力 lives there so its ID can
+use the ZH-band Latin glyphs, and its five literal sites are re-aimed by
+`data/zh/ui.json`.
 
 Do not place this extension at the previous arena-lo `0x02348A00`: the game
 loads `c3a.bin` directly into `0x02340000..0x02349584` during boot. A raised SDK

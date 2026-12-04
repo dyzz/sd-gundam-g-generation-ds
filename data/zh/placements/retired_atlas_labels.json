@@ -1,0 +1,12 @@
+{
+ "_about": "Trampoline UI labels that outgrew their in-place JP slot, re-homed in the retired original glyph atlas after the trampoline Latin block (file 0x120F10..0x121000, ledger pool retired_atlas_labels; the atlas has no reader once the font literal is retargeted). data/zh/ui.json labels re-aim every literal pointer site to these strings. Surface: trampoline (bank) — two-byte ZH-band tokens only.",
+ "file_offset": "0x120F10",
+ "end": "0x121000",
+ "entries": [
+  {
+   "offset": "0x0",
+   "text": "无ID能力",
+   "payload_hex": "e7dcef62ef96e7c6efb000"
+  }
+ ]
+}

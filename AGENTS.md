@@ -80,7 +80,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   effect banks (`1da/1db/1df/1e0` = `data/zh/files/battle/{ability_cards,
   command_effects,special_abilities,special_defenses}.json`, zh_hex REQUIRED,
   build-enforced) and `data/zh/placements/{resident_caves,ui_names_bank,
-  battle_name_pool,post_dict_labels}.json`.
+  battle_name_pool,post_dict_labels,retired_atlas_labels}.json`.
   **This includes EVERY name pool / label placement**: unit, weapon, pilot and
   ability nameplates, ID-command summaries — all strings reached
   through table `ptr`s live in those placements and render on the trampoline

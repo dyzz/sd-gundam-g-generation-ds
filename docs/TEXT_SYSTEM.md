@@ -86,7 +86,10 @@ drawing the shared cell further left could erase the previous glyph's ink.
 `test/render_oracle.py`, `test/run_static.py`, `utils/gallery_titles.py` and the
 攻略.html JS renderer (`TRAMP_LAT`); gate `trampoline_latin` proves the ROM's cave
 literals, table and cells match it.  The malformed k/r/%/-/+ cells are redrawn by
-the atlas layer `data/font/latin_glyphs.json` (all surfaces).
+the atlas layer `data/font/latin_glyphs.json` (all surfaces).  Latin in a
+trampoline label is written with these ZH-band glyphs, not the renderB-native ones
+a JP dictionary macro would draw (F003 = renderB `ID`, 12px tall and serifed next
+to 11px hanzi): 无ID能力 spells I/D out and was re-homed to make room.
 
 This one hook is why Chinese renders on every "renderB-path" screen. Three practical
 consequences:

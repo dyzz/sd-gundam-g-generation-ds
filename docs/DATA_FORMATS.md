@@ -160,6 +160,10 @@ offsets into arm9, or bank-relative for the autoload banks):
 
 * `battle_name_pool.json`, `idcmd_detail_pool.json`, `post_dict_labels.json`,
   `resident_caves.json` — in-place pools/caves inside the code image.
+* `retired_atlas_labels.json` — trampoline UI labels that outgrew their in-place
+  slot, in the retired atlas at file `0x120F10..0x121000` (ledger pool
+  `retired_atlas_labels`); a `data/zh/ui.json` label re-aims their literal sites.
+  First tenant: 无ID能力, which needs 11 bytes once its ID is ZH-band Latin.
 * `ui_names_bank.json` (→ RAM `0x02328720`) and `briefing_blobs.json`
   (→ RAM `0x023E7000`) — the two appended autoload banks. Note: only
   `[0x02328720, 0x0232C800)` of pool A is referenced at runtime; the remainder is

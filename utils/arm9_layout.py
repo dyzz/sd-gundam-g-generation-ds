@@ -298,10 +298,17 @@ _PLACEMENT_FILES = (
     "zh/placements/idcmd_detail_pool.json",
     "zh/placements/post_dict_labels.json",
     "zh/placements/resident_caves.json",
+    "zh/placements/retired_atlas_labels.json",
 )
+
+# retired-atlas label pool: after the trampoline Latin block, before the briefing bank
+RETIRED_LABELS_POOL = "retired_atlas_labels"
+RETIRED_LABELS_BAND = (trampoline_latin.RAM + trampoline_latin.SIZE - 0x02000000,
+                       L.ZH_BRIEF_RAM - 0x02000000)
 
 _CANONICAL_PLACEMENT_BANDS = {
     "zh/placements/post_dict_labels.json": L.POST_DICT_LABEL_BAND,
+    "zh/placements/retired_atlas_labels.json": RETIRED_LABELS_BAND,
 }
 
 
@@ -678,6 +685,8 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     if img.buf[tl_file:tl_hi - RAM_BASE] != img.jp[tl_file:tl_hi - RAM_BASE]:
         raise ValueError("trampoline Latin retired-atlas donor overlaps another head writer")
     img.put(tl_file, trampoline_latin.build(data_dir), "trampoline Latin table + cells")
+    _ledger_owns(_load(data_dir, "zh/placements/relocation_ledger.json"), RETIRED_LABELS_POOL,
+                 RETIRED_LABELS_BAND[0] + RAM_BASE, RETIRED_LABELS_BAND[1] + RAM_BASE)
 
     # 2. resident brief/help/title bank; the original atlas is retired.
     font = font_atlas.load_effective_atlas(data_dir)
