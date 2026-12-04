@@ -31,7 +31,8 @@ DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
 class Ident:
     atlas_jp: dict[int, str]     # slot -> char as the JAPANESE ROM draws it
     atlas_zh: dict[int, str]     # slot -> char as the TRANSLATED ROM draws it
-    renderb: dict[int, str]      # renderB slot -> char
+    renderb: dict[int, str]      # renderB slot -> char as the JAPANESE ROM draws it
+    renderb_zh: dict[int, str]   # renderB slot -> char as the TRANSLATED ROM draws it
 
 
 @lru_cache(maxsize=None)
@@ -55,7 +56,13 @@ def load_identities() -> Ident:
     for s, info in rc.items():
         if info.get("char"):
             rb[int(s)] = info["char"]
-    return Ident(jpv, zhv, rb)
+    # the translated ROM redraws the ID-name glyph slots (data/font/idname_glyphs.json)
+    rbz = dict(rb)
+    reg = DATA_DIR / "font" / "idname_glyphs.json"
+    if reg.exists():
+        for s, info in json.loads(reg.read_text())["slots"].items():
+            rbz[int(s)] = info["char"]
+    return Ident(jpv, zhv, rb, rbz)
 
 
 def glyph_stream(rom: GameROM, data: bytes, surface: str, expander=None,
@@ -104,6 +111,7 @@ def decode_text(rom: GameROM, data: bytes, surface: str, expander=None,
     ident = load_identities()
     expand = expander or rom.expand
     amap = ident.atlas_zh if rom.is_zh else ident.atlas_jp
+    bmap = ident.renderb_zh if rom.is_zh else ident.renderb
     out: list[str] = []
     i = 1 if (dialogue and data[:1] == b"\x15") else 0
     n = len(data)
@@ -132,7 +140,7 @@ def decode_text(rom: GameROM, data: bytes, surface: str, expander=None,
                 out.append("{01}")
                 continue
             font = "B" if (surface == "bank" and slot < L.TRAMPOLINE_SPLIT) else "A"
-        ch = (ident.renderb.get(slot) if font == "B" else amap.get(slot))
+        ch = (bmap.get(slot) if font == "B" else amap.get(slot))
         if ch is None:
             ch = ("{B:%d}" if font == "B" else "{SLOT:%d}") % slot
         out.append(ch)

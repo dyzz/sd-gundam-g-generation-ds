@@ -7777,6 +7777,19 @@
    "reserved": 2136,
    "vacated": [],
    "note": "Win/lose condition and terrain-name bank (utils/system_text.py) in the retired original atlas, between the EV/TEAM bank (ends 0x0211CC9A) and the briefing bank (0x02121000)."
+  },
+  {
+   "date": "2026-12-04",
+   "fix": "idcmd_names_local",
+   "pool": "retired_atlas_idcmd_names",
+   "source": "zh/characters.json",
+   "offset": "0x0",
+   "file_offset": "0x11d600",
+   "ram": "0x0211D600",
+   "bytes": 10376,
+   "reserved": 10376,
+   "vacated": [],
+   "note": "ID-command name bank (utils/idcmd_names.py) in the retired original atlas, after the system-text bank (ends 0x0211D5D8) and before the briefing bank (0x02121000). The previous short names in ui_names_bank are left as unreferenced retired data."
   }
  ]
 }

@@ -106,9 +106,16 @@ push an otherwise complete state name over budget, they may be dropped as in
 nine 12px cells.
 
 **ID skills & 名台词 (binding style):** a cut-in quote is ALWAYS the full famous
-line in mainland-community wording (websearch 萌娘百科/biligame/百度百科); the skill
-NAME may be condensed but only into a natural phrase sharing the quote's key terms,
-≤64px (5 CJK cells; ！…・？ count 8px); stub names (光说！/珍贵/灭) are defects.
+line in mainland-community wording (websearch 萌娘百科/biligame/百度百科).  The skill
+NAME (`characters.json` `ids[].name.zh`) is the FULL JP ID-command line, not a
+condensed phrase: names draw in the 8×12 renderB name face where every character,
+punctuation mark and letter is one 8px code, and each screen truncates on its own
+(map ID menu 15 codes, 配属/detail/BackStage/pilot page 9 → 8 + ～, pre-battle 8;
+docs/TEXT_SYSTEM.md §5).  Rules: at most max(15, JP codes) codes; when the JP name is
+a span of a famous cut-in line, take that span from the cut-in Chinese so the two
+read the same; pauses `、`, ellipsis `……`, `——` for ーー, `·` in names; no `，`
+`～` or spaces.  A name that adds a character not yet drawn needs
+`build/generate_idname_glyphs.py` (the build refuses it otherwise).
 Effect/detail text is never truncated. G-Gundam techniques use community canon
 (石破天惊拳, 爆热神指 for God Gundam's ゴッドフィンガー, 黑暗手指, 十二王方牌大车轮).
 Weapon-name canon follows biligame unit pages (光束薙刀, 榴弹发射器, 超级火箭炮,

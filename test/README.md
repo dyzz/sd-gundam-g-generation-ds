@@ -57,11 +57,12 @@ Exit 0 iff every gate passes.  One line on what each gate protects against:
 | `translation_coverage` | silent translation regression — kana-displacement ratchet vs the baseline floor |
 | `glyph_width` | the too-wide-line blank/freeze class — re-encoded UI strings must fit the field the JP fit |
 | `glyph_row_clip` | the scoped row-wrap guard plus the exact pre-battle current-weapon 96px / current-ID 64px call paths |
-| `field_width_budgets` | any of all 1,408 ID-command titles exceeding the binding 64px pre-battle current-ID row, or display pointers landing in runtime-heap windows (render live garbage) |
+| `field_width_budgets` | any translated ID-command title with a 12px (atlas/macro) code or more than max(15, JP) codes — the game truncates titles by code count, so all-8px titles fit every row incl. the 64px pre-battle current-ID row — or display pointers landing in runtime-heap windows (render live garbage) |
 | `label_render_consistency` | mixed-store / mixed-size "floating" glyphs inside one label list |
 | `unit_weapon_names` | unit/weapon name garbage (out-of-atlas tokens) or translated-count regression |
 | `weapon_name_width` | any real-unit weapon name exceeding the exact 96px pre-battle current-weapon row |
 | `id_command_names` | ID-command name/summary/detail garbage, squad records reverting to Japanese, coverage regression |
+| `idcmd_name_glyphs` | 8×12 ID-name glyphs missing from renderB, a reused slot whose identity differs, other text drawing an allocated name slot, or a built name differing from `characters.json` |
 
 `--self-test` mutates a copy of the ROM under test in targeted ways
 (garble NOP, dictionary flip, unit-thumbnail write, combat-code flip, VM

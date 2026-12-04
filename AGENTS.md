@@ -82,7 +82,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   build-enforced) and `data/zh/placements/{resident_caves,ui_names_bank,
   battle_name_pool,post_dict_labels}.json`.
   **This includes EVERY name pool / label placement**: unit, weapon, pilot and
-  ability nameplates, ID-command names and summaries — all strings reached
+  ability nameplates, ID-command summaries — all strings reached
   through table `ptr`s live in those placements and render on the trampoline
   (proven the hard way: one-byte `0x11 'D'` rendered き on a nameplate; a
   JP-band-minted 佛 rendered 恩 in 多佛炮).  On these, plain text must encode as
@@ -99,6 +99,14 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   `text_codec.encode()` takes `surface=` + `allowed_one_bytes=`; `slot_of(surface=
   "bank")` refuses JP-band registrations; the `bank_onebyte_regression`,
   `pool_trampoline_tokens` and `offline_coverage` gates enforce all of this.
+* **ID-command NAMES are the one all-renderB surface** (docs/TEXT_SYSTEM.md §5):
+  `utils/idcmd_names.py` builds them from `characters.json` `ids[].name.zh` into
+  the retired-atlas name bank, every Chinese character drawn from a renderB slot
+  registered in `data/font/idname_glyphs.json` (8×12 MuzaiPixel cells, 8px
+  advance, full JP-length lines truncated by the game).  Those JP-band slots
+  belong to the names: no other text may draw an allocated one (gate
+  `idcmd_name_glyphs`), and a name edit that adds a character reruns
+  `build/generate_idname_glyphs.py`.
 * Never emit 2-byte tokens with low byte 0x00; 0x15-low only outside stage scripts.
 * Digits/`+`/`%` on trampoline surfaces: use the ZH-band atlas glyphs
   (`+`=4158 `2`=4159 `0`=2680 `4`=2939 `%`=2969 …), NOT renderB digit bytes, or they
@@ -122,6 +130,9 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   (3) paint the cell surgically (WQY 12px raster + drop-shadow grammar per
   docs/TEXT_SYSTEM.md) and verify the crop.  If WQY renders a glyph badly at 12px
   (e.g. β descender), copy a proven bitmap cell byte-exact instead.
+* ID-name glyphs are not atlas cells: they live in renderB slots owned by
+  `data/font/idname_glyphs.json` (identity reuse or token-scan-proven unused);
+  never hand out one of those slots to other text.
 * Growing a pooled string: ui bank heap-safe gaps, resident-cave zero runs, then
   ledger-vacated spans (`data/zh/placements/relocation_ledger.json` is the
   anti-double-allocation record; NEVER hand out pool bytes without going through it).
@@ -134,7 +145,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 
 `build/build.py` from a clean tree (strict manifest verify; refresh via
 `build/refresh_manifest.py` after intended data changes), then:
-1. `test/run_static.py <rom>` — ALL 57 gates, including the ratchets
+1. `test/run_static.py <rom>` — ALL 59 gates, including the ratchets
    (`translation_coverage`, `unit_weapon_names`, `id_command_names`,
    `bank_onebyte_regression`, `autoload_bank_loader_safety`),
    `pool_trampoline_tokens` (zero JP-band 2-byte

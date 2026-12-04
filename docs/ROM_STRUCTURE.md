@@ -105,6 +105,7 @@ Everything not listed above (3,126 files incl. `sound_data.sdat`) is byte-identi
 [0x023E0000, 0x023EC000)  unused by the game (48 KB); other nds-bootstrap modes may use it
 [0x02121000, 0x0212B3D8)  resident pool B — inside retired atlas, before BSS
 [0x0211CD80, 0x0211D5D8)  system text bank (win/lose conditions, terrain) — retired atlas
+[0x0211D600, 0x0211FE88)  ID-command name bank (8x12 renderB names) — retired atlas
 [0x023EC000, 0x023FC000)  nds-bootstrap first ROM-in-RAM preload window (forbidden)
 [0x023FC000, 0x02400000)  nds-bootstrap card engine + system shared area (16 KB; header at mirror 0x027FC000)
  0x027C0000               DTCM (renderer contexts/scratch live here — invisible to main-RAM dumps)
@@ -191,7 +192,7 @@ autoload table and melonDS runner read-backs of the JP ROM and that build (frame
 | Range | Size | Owner |
 |---|---:|---|
 | `0x02000000–0x0211A2A0` | 1,128.7 KB | ARM9 program |
-| `0x0211A2A0–0x0212D770` | 77.2 KB | retired JP atlas: ZH pool B 41.0 KB, EV/TEAM bank 1.7 KB, system text bank 2.1 KB, caves; ~31 KB still JP bytes |
+| `0x0211A2A0–0x0212D770` | 77.2 KB | retired JP atlas: ZH pool B 41.0 KB, EV/TEAM bank 1.7 KB, system text bank 2.1 KB, ID-command name bank 10.1 KB, caves; ~21 KB still JP bytes |
 | `0x0212D770–0x021B6860` | 548.2 KB | ARM9 program (rest) |
 | `0x021B6860–0x023027A0` | 1,327.8 KB | ARM9 BSS (cleared at boot) |
 | `0x023027A0–0x02328720` | 151.9 KB | ZH glyph atlas |
@@ -324,6 +325,16 @@ table word is a pointer repoint with its JP value asserted
 rebuilt from `data/zh/files/system/`; the last two are indexed by ARM9 offset
 tables `[count, offsets…, file size]` at `0x177E7C` (12 words) and `0x177EDC`
 (17 words), whose offset and size words the builder rewrites.
+
+The ID-command name bank (2026-12-04) reserves file `0x11D600..0x11FE88` (RAM
+`0x0211D600..0x0211FE88`, 10,376 B, ledger pool `retired_atlas_idcmd_names`)
+between the system text bank and pool B. It holds the deduplicated full ID-command
+names compiled from `data/zh/characters.json` (`utils/idcmd_names.py`); each of the
+1,410 `IDCmdTable` name words (`0x020EC994` + idn×0x24) is a pointer repoint with
+its JP value asserted. The names draw from renderB slots whose cells
+(`0x02133F14` + slot×32) the build overwrites with the 8×12 name glyphs of
+`data/font/idname_glyphs.json`; the previous short names in pool A
+(`ui_names_bank`) are left as unreferenced retired data.
 
 Do not place this extension at the previous arena-lo `0x02348A00`: the game
 loads `c3a.bin` directly into `0x02340000..0x02349584` during boot. A raised SDK

@@ -504,6 +504,13 @@
    "new_hex": "144b99420ad0144b994209d0134b994208d0134b994207d0124b1847124c05e0124c03e0124c01e0124cffe70b784d782d022b438d782d042b43cd782d062b43a342e9d10c4c2160191c0022051c0c1c7047c046a3d01a02b4d01a02ccd01a02f7d01a0281f4180201c6110207c6110216c611021cc611027cf41802",
    "what": "Exact four-pair EV03 inline-pointer decoder entry cave",
    "why": "Only 021AD0A3/B4/CC/F7 paired with 0211C601/607/616/61C resolve. Unaligned words are assembled bytewise. Matches share cursor state 0218F47C with the existing return handler; unmatched inputs tail-call 0218F480 unchanged. Located in the superseded in-image JP atlas."
+  },
+  {
+   "file_offset": "0x54DBC",
+   "old_hex": "002801d1002008e00022815c002903d0511c09060a0ef8e7101c",
+   "new_hex": "00280ad0002201780130002904d00132e029f8d30130f6e7101c",
+   "what": "Pilot_GetIDCmdNameLen (0x02054DB4) counts glyph codes instead of bytes",
+   "why": "every ID-name surface truncates by code count, but this length helper counted bytes, so a Chinese name of 5+ two-byte codes got a spurious ～ on 配属 / unit detail / backstage / pilot page. The body now skips the second byte of a token >= 0xE0 (same rule as Pilot_GetSkillNameSize)."
   }
  ],
  "_paved_ref_allowlist": {

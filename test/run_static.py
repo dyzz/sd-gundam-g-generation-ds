@@ -54,6 +54,7 @@ in-game failure the gate protects against.
   unit_weapon_names           unit/weapon name garbage or coverage regression
   weapon_name_width           pre-battle current-weapon 96px row overrun / black-screen freeze
   id_command_names            ID-command name/summary/detail garbage or coverage loss
+  idcmd_name_glyphs           8x12 ID-name glyphs missing / their renderB slots garbling other text
   name_pointer_band           the 出击/deploy HARD-FREEZE from a unit/pilot name ptr >= 0x02190000
   effect_line_stops           special-box record bleed (duplicate/phantom ability lines)
   bio_line_geometry           half-empty library bio boxes (JP-inherited premature breaks)
@@ -204,6 +205,7 @@ def _is_ideograph(c) -> bool:
 
 
 ZH_SLOT_MIN = 2196          # atlas slots >= this are the injected Chinese glyph band
+RENDERB_CELLS_OFF = 0x133F14   # renderB 8x16 UI font cells (32 B each), arm9 file offset
 SLOT_DEBIAS = 0xDF20        # 2-byte token 0xE0xx..0xEFxx -> slot = token - 0xDF20
 
 
@@ -722,7 +724,7 @@ TRAMPOLINE_SLOT_ADVANCE = {4156: 6, 4253: 6,          # ( )  narrow parens
 FREF_MAX_DEPTH = 8
 
 # On-screen field pixel budgets (measured against the real engine):
-ID_TITLE_BUDGET_PX = 64          # narrowest binding surface: battle-current ID stride8=8
+ID_TITLE_BUDGET_PX = 64          # narrowest ID-title row: battle-current ID, 8 codes x 8px
 ID_EFFECT_BUDGET_PX = 76         # ID-command effect summary line in the box body
 ID_DETAIL_LINE_CELLS = 20        # full-width renderA cells in the in-battle detail panel
 ID_DETAIL_MAX_LINES = 3          # condition/target + two effect rows
@@ -3116,9 +3118,29 @@ def gate_field_width_budgets(rep, ctx):
     a9 = ctx["a9"]
     exp = _fref_off_expander(a9, PRIMARY_DICT_OFF)
     viol, checked = [], 0
-    # (1) ID-command titles — exhaustive over every distinct record.  The
-    # narrowest binding consumer is the battle-confirmation current-ID row
-    # (stride8=8, hence exactly 64px); wider ID panels do not relax this cap.
+    # (1) ID-command titles — exhaustive over every record.  Every ID-name
+    # surface truncates at RUNTIME by glyph-code count (map ID menu 15, 配属 /
+    # detail / backstage / pilot page 9, unit list 8+～, pre-battle 8 — the
+    # narrowest box, battle-current ID stride8=8, is 8 codes x 8px = 64px), so
+    # the field fits exactly when every code draws an 8px renderB glyph.  The
+    # tooth: no 12px atlas glyph or macro in a title, and no title longer than
+    # max(15, its JP original) codes (utils/idcmd_names.py builds them).
+    aj = ctx["jp_a9"]
+
+    def _title_codes(buf, off):
+        n, wide = 0, 0
+        while off < len(buf) and buf[off]:
+            b = buf[off]
+            if b >= 0xE0:
+                tok = (b << 8) | buf[off + 1]
+                if tok >= 0xF000 or tok - 0xE000 + 224 >= ZH_SLOT_MIN:
+                    wide += 1
+                off += 2
+            else:
+                off += 1
+            n += 1
+        return n, wide
+
     seen = set()
     over = total = 0
     for idx in range(1408):
@@ -3126,20 +3148,33 @@ def gate_field_width_budgets(rep, ctx):
         if ro + ID_CMD_REC > len(a9):
             break
         p = struct.unpack_from("<I", a9, ro + ID_CMD_NAME_OFF)[0]
-        if p in seen:
-            continue
-        seen.add(p)
         if ID_TITLE_DANGER[0] <= p < ID_TITLE_DANGER[1]:
-            checked += 1
-            viol.append((f"ID-command title rec#{idx} POINTER-IN-HEAP-WINDOW ({p:#x})", 0, 0))
+            if p not in seen:
+                checked += 1
+                viol.append((f"ID-command title rec#{idx} POINTER-IN-HEAP-WINDOW ({p:#x})", 0, 0))
+            seen.add(p)
             continue
-        r = _read_field(a9, p, exp)
-        if r:
+        f = _ram_to_file(a9, p)
+        pj = struct.unpack_from("<I", aj, ro + ID_CMD_NAME_OFF)[0]
+        fj = _ram_to_file(aj, pj)
+        if f is None or fj is None:
+            continue
+        if p == pj:
+            end = aj.index(0, fj)
+            if a9[f:f + end - fj + 1] == aj[fj:end + 1]:
+                continue                   # untouched JP record (reserve slots)
+        n, wide = _title_codes(a9, f)
+        limit = max(15, _title_codes(aj, fj)[0])
+        if p not in seen:
             total += 1
             checked += 1
-            if r[0] > ID_TITLE_BUDGET_PX:
-                over += 1
-                viol.append((f"ID-command title rec#{idx}", r[0], ID_TITLE_BUDGET_PX))
+        seen.add(p)
+        if wide:
+            over += 1
+            viol.append((f"ID-command title rec#{idx}: {wide} 12px atlas glyph/macro code(s)", 0, 0))
+        elif n > limit:
+            over += 1
+            viol.append((f"ID-command title rec#{idx}: {n} codes > {limit}", 0, 0))
     # (2) ID-ability name cells + heap-window pointer tooth
     ab_seen = set()
     for w in range(ABILITY_TABLE_LO, min(ABILITY_TABLE_HI, len(a9) - 4), 4):
@@ -3182,8 +3217,9 @@ def gate_field_width_budgets(rep, ctx):
     else:
         rep.add("field_width_budgets", True,
                 f"{checked} registered field strings within budget "
-                f"(battle-current ID titles {total} distinct <= "
-                f"{ID_TITLE_BUDGET_PX}px; 0 heap-window pointers)")
+                f"(ID titles {total} distinct, all 8px renderB codes within "
+                f"max(15, JP) codes = {ID_TITLE_BUDGET_PX}px in the 8-code pre-battle row; "
+                f"0 heap-window pointers)")
 
 
 def gate_label_render_consistency(rep, ctx):
@@ -3435,16 +3471,25 @@ def gate_id_command_names(rep, ctx, update=False):
     # verified renderB punctuation bytes (data/renderb_charset.json): a name
     # consisting ONLY of these is a deliberate silent/punct name (…………, ……？)
     # — translated content, not residual Japanese
-    RB_PUNCT = {0x7C, 0xD9, 0xDB, 0xD8, 0x7A}
+    RB_PUNCT = {0x7C, 0xD9, 0xDB, 0xD8, 0x7A, 0xDD, 0xDE}   # … ！ ・ ？ 、 『 』
+    # renderB slots redrawn as Chinese ID-name glyphs (data/font/idname_glyphs.json):
+    # inside an ID name they are translated content like ZH-band atlas slots —
+    # but only where THIS ROM's renderB cell really is the registered glyph
+    idname_slots = {int(k) for k, e in json.loads(
+        (REPO / "data/font/idname_glyphs.json").read_text())["slots"].items()
+        if az[RENDERB_CELLS_OFF + int(k) * 32:RENDERB_CELLS_OFF + int(k) * 32 + 32]
+        == bytes.fromhex(e["cell"])}
 
-    def scan2(foff, depth=0):
+    def scan2(foff, depth=0, name_field=False):
         issues, has_zh = [], False
         all_punct = az[foff] != 0
         i, n = foff, len(az)
         while i < n and az[i] != 0:
             c = az[i]
             if c < 0xE0:
-                if c not in RB_PUNCT:
+                if name_field and c in idname_slots:
+                    has_zh = True
+                elif c not in RB_PUNCT:
                     all_punct = False
                 i += 1
             elif c < 0xF0:
@@ -3453,7 +3498,9 @@ def gate_id_command_names(rep, ctx, update=False):
                     break
                 slot = ((c << 8) | az[i + 1]) - SLOT_DEBIAS
                 all_punct = False
-                if slot >= ZH_SLOT_MIN:
+                if slot in idname_slots and name_field:
+                    has_zh = True
+                elif slot >= ZH_SLOT_MIN:
                     has_zh = True
                     if slot >= atlas_n:
                         issues.append(("oob_atlas", i, slot))
@@ -3485,10 +3532,14 @@ def gate_id_command_names(rep, ctx, update=False):
         if f is None and p != 0:
             break
         if f is not None and az[f] != 0:
-            distinct.setdefault(p, idx)
+            # a distinct COMMAND = distinct (name, summary, detail) triple: the
+            # name bank shares one string between records with the same line
+            key = (p, struct.unpack_from("<I", az, ro + ID_CMD_SUMMARY_OFF)[0],
+                   az[ro + ID_CMD_DETAIL_IDX_OFF])
+            distinct.setdefault(key, idx)
     cov = {k: [0, 0] for k in ("name", "summary", "detail")}
     garbage, per = [], {}
-    for p, idx in distinct.items():
+    for (p, _s, _d), idx in distinct.items():
         ro = ID_CMD_TABLE_OFF + idx * ID_CMD_REC
         rec = {}
         for fieldname, foff in (
@@ -3498,7 +3549,7 @@ def gate_id_command_names(rep, ctx, update=False):
             if foff is None or az[foff] == 0:
                 rec[fieldname] = (False, 0)
                 continue
-            issues, zh = scan2(foff)
+            issues, zh = scan2(foff, name_field=fieldname == "name")
             rec[fieldname] = (zh, len(issues))
             cov[fieldname][1] += 1
             if zh:
@@ -3661,6 +3712,52 @@ def gate_cutin_offset_table(rep, ctx):
     else:
         rep.add("cutin_offset_table", True,
                 f"{len(starts)}/{count - 1} quote offsets + sentinel + size word all agree")
+
+
+def gate_idcmd_name_glyphs(rep, ctx):
+    """ID-command names draw in the 8x12 renderB name face (utils/idcmd_names.py,
+    data/font/idname_glyphs.json).  Teeth: (1) every registered cell is in the
+    ROM's renderB font and every identity-reuse slot really is that character;
+    (2) no OTHER text draws an allocated (non-identity) slot — its old renderB
+    glyph is gone, so that text would garble; (3) every translated name in
+    data/zh/characters.json is exactly what its IDCmdTable pointer reaches."""
+    from utils import idcmd_names as IN
+    from utils.extract import layout as XL
+    az = ctx["a9"]
+    reg = IN.load_registry()["slots"]
+    rc = json.loads((REPO / "data/renderb_charset.json").read_text())["slots"]
+    fails = []
+    bad = [int(k) for k, e in reg.items()
+           if az[XL.RENDERB_OFF + int(k) * XL.RENDERB_CELL:
+                 XL.RENDERB_OFF + (int(k) + 1) * XL.RENDERB_CELL] != bytes.fromhex(e["cell"])]
+    if bad:
+        fails.append(f"{len(bad)} registered cell(s) missing from renderB, e.g. slot {bad[0]}")
+    lie = [int(k) for k, e in reg.items()
+           if e["reuse"] and (rc.get(k) or {}).get("char") != e["char"]]
+    if lie:
+        fails.append(f"identity-reuse slot(s) whose renderB identity differs: {lie[:5]}")
+    live = IN.live_slots(az)
+    clash = sorted(int(k) for k, e in reg.items() if not e["reuse"] and int(k) in live)
+    if clash:
+        fails.append(f"{len(clash)} allocated name slot(s) also drawn by other text: "
+                     + ", ".join(f"{k}={reg[str(k)]['char']}" for k in clash[:8]))
+    names = IN.names(json.loads((REPO / "data/zh/characters.json").read_text()))
+    wrong = []
+    for idn, text in sorted(names.items()):
+        p = struct.unpack_from("<I", az, ID_CMD_TABLE_OFF + idn * ID_CMD_REC + ID_CMD_NAME_OFF)[0]
+        f = _ram_to_file(az, p)
+        raw = IN.encode(text) + b"\0"
+        if f is None or az[f:f + len(raw)] != raw:
+            wrong.append(idn)
+    if wrong:
+        fails.append(f"{len(wrong)} ID name(s) differ from data/zh/characters.json, e.g. idn {wrong[0]}")
+    if fails:
+        rep.add("idcmd_name_glyphs", False, "; ".join(fails))
+    else:
+        n_reuse = sum(e["reuse"] for e in reg.values())
+        rep.add("idcmd_name_glyphs", True,
+                f"{len(names)} ID names byte-exact; {len(reg)} name glyphs in renderB "
+                f"({n_reuse} identity reuse, {len(reg) - n_reuse} allocated, 0 drawn by other text)")
 
 
 def gate_idcmd_detail_integrity(rep, ctx):
@@ -4922,6 +5019,7 @@ GATES = [
     gate_unit_weapon_names,
     gate_weapon_name_width,
     gate_id_command_names,
+    gate_idcmd_name_glyphs,
     gate_name_pointer_band,
     gate_bank_onebyte_regression,
     gate_pool_trampoline_tokens,
@@ -5076,6 +5174,13 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
                 ["dialogue_dict_frozen"],
                 lambda c: mut_a9(c, PRIMARY_DICT_OFF + 0x40,
                                  bytes([c["a9"][PRIMARY_DICT_OFF + 0x40] ^ 0xFF])))
+    _idg = json.loads((REPO / "data/font/idname_glyphs.json").read_text())["slots"]
+    _ids = int(next(k for k, e in _idg.items() if not e["reuse"]))
+    expect_fail("restore the JP renderB cell under an allocated ID-name glyph",
+                ["idcmd_name_glyphs"],
+                lambda c: mut_a9(c, RENDERB_CELLS_OFF + _ids * 32,
+                                 c["jp_a9"][RENDERB_CELLS_OFF + _ids * 32:
+                                            RENDERB_CELLS_OFF + _ids * 32 + 32]))
     expect_fail("flip a byte of combat code (outside every allowed region)",
                 ["code_image_parity"],
                 lambda c: mut_a9(c, 0x40000, bytes([c["a9"][0x40000] ^ 0xFF])))

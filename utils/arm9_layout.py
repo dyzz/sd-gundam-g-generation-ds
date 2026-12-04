@@ -63,7 +63,8 @@ import json
 import struct
 from pathlib import Path
 
-from . import battle_system_graphics, font_atlas, system_text, team_attack, text_codec
+from . import (battle_system_graphics, font_atlas, idcmd_names, system_text, team_attack,
+               text_codec)
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
@@ -645,6 +646,25 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     img.put(sys_file, sysbank["bytes"], "system text retired-atlas bank")
     for edit in sysbank["edits"] + system_text.name_table_edits(jp, data_dir, cm):
         img.put_u32(edit["site"], edit["new"], edit["what"], expect_old=edit["old"])
+
+    # ID-command names: full lines in the 8x12 renderB name face, compiled into
+    # a bank in the retired atlas after the system-text bank (utils/idcmd_names.py)
+    idbank = idcmd_names.build_bank(jp, _load(data_dir, "zh/characters.json"), data_dir)
+    id_lo, id_hi = idbank["ram"], idbank["ram"] + len(idbank["bytes"])
+    if sys_hi > id_lo or id_hi > L.ZH_BRIEF_RAM:
+        raise ValueError("ID name bank overlaps the system text or briefing bank")
+    _ledger_owns(_load(data_dir, "zh/placements/relocation_ledger.json"),
+                 idcmd_names.BANK_POOL, id_lo, id_hi)
+    id_file = id_lo - RAM_BASE
+    if img.buf[id_file:id_hi - RAM_BASE] != img.jp[id_file:id_hi - RAM_BASE]:
+        raise ValueError("ID name retired-atlas donor overlaps another head writer")
+    img.put(id_file, idbank["bytes"], "ID-command name retired-atlas bank")
+    for edit in idbank["edits"]:
+        img.put_u32(edit["site"], edit["new"], edit["what"], expect_old=edit["old"])
+    for off, cell, slot in idbank["cells"]:
+        if img.buf[off:off + len(cell)] != img.jp[off:off + len(cell)]:
+            raise ValueError(f"renderB cell {slot}: another head writer got there first")
+        img.put(off, cell, f"ID name glyph renderB[{slot}]")
 
     # 2. resident brief/help/title bank; the original atlas is retired.
     font = font_atlas.load_effective_atlas(data_dir)

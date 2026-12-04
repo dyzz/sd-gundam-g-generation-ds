@@ -54,6 +54,7 @@ def decode_text(rom: GameROM, data: bytes, surface: str, exp=None,
     ident = load_identities()
     exp = exp or rom.expand
     amap = ident.atlas_zh if rom.is_zh else ident.atlas_jp
+    bmap = ident.renderb_zh if rom.is_zh else ident.renderb
     out: list[str] = []
     i = 1 if (dialogue and data[:1] == b"\x15") else 0
     n = len(data)
@@ -79,7 +80,7 @@ def decode_text(rom: GameROM, data: bytes, surface: str, exp=None,
             if slot == 0x01:
                 continue
             font = "B" if (surface == "bank" and slot < TRAMPOLINE_SPLIT) else "A"
-        ch = (ident.renderb.get(slot) if font == "B" else amap.get(slot))
+        ch = (bmap.get(slot) if font == "B" else amap.get(slot))
         out.append(ch if ch is not None else "\u25a1")   # □ = unidentified glyph
     return "".join(out).strip("▼")
 

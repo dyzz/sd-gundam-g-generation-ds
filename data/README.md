@@ -14,6 +14,8 @@ zh/            HUMAN-owned translation mapping, grouped like jp/ and keyed by th
 charmap.json   glyph-slot registries (encode + decode) for the 12x12 atlas.
 renderb_charset.json   identities of the 8x16 renderB UI font.
 font/atlas12.bin       the rebuilt 12x12 atlas autoload payload.
+font/idname_glyphs.json  ID-command name glyphs: renderB slot -> char + 8x16 cell
+               (MuzaiPixel 8x12, SIL OFL 1.1: font/OFL-MuzaiPixel.txt).
 patches/       code patches + annotated raw regions (old_hex asserted).
 manifest.json  expected sha1 of every built component and the final ROM.
 ```
@@ -33,7 +35,7 @@ Table geometry (bases, strides, field offsets) lives ONCE in
 |---|---|---|
 | `gallery.json` | `event_no`, raw-keyed extracted `series_id` | 54 EV labels and 28 unique series labels for the six coupled gallery resources; character/unit names are joined from the canonical rosters, not duplicated; extracted JP strings are best-effort annotations, never identity keys |
 | `units.json` | `utid` (+ weapon `slot`) | name/weapon pointer words re-aimed at relocated strings (`ptr`; absent = in-place pool rewrite); `carrier_capacity` gameplay override; optional `gallery_zh` is the width-bounded gallery display alias |
-| `characters.json` | `cid`, `idn` = cid×3+slot, `didx` | pilot/ID-command name+summary pointer words; effect-detail offset-table slots; optional `gallery_zh` is the width-bounded gallery display alias |
+| `characters.json` | `cid`, `idn` = cid×3+slot, `didx` | pilot name + ID-command summary pointer words; ID-command names: `ids[].name.zh` is the source, encoded at build time into the retired-atlas name bank (`utils/idcmd_names.py`); effect-detail offset-table slots; optional `gallery_zh` is the width-bounded gallery display alias |
 | `ui.json` | pointer sites / dict index | label+ability literal `sites` (JP word asserted via `old_ptr`), dictionary offset slots + in-place entry rewrites (`payload_hex`), resource offset words |
 | `stages/<_STGxx>.json` | `jp_offset` (JP-file coords) | dialogue/script byte-range replacements (`zh_hex` canonical, `jp_len` span, `built_size` asserted) — `utils/stage_text.py` |
 | `event_text.json` | arm9 `offset` | byte-length-locked story/briefing block payloads |

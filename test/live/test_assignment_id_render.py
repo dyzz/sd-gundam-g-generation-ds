@@ -97,8 +97,27 @@ def stroke_present(pixel: tuple[int, ...]) -> bool:
     return len(pixel) >= 3 and min(pixel[:3]) >= 240 and max(pixel[:3]) - min(pixel[:3]) <= 8
 
 
+#: ID-title rows: the caller passes a 9-code limit and, when the name is
+#: longer, pastes a ～ tile over the 9th cell (0x02056A24 / 0x02056A36)
+ID_TITLE_CODES = 9
+
+
+def drawn_prefix(raw: bytes, limit: int | None) -> bytes:
+    """The part of ``raw`` the game actually draws: the helper's own code
+    limit (its first stack argument), minus the ～-covered cell on an
+    overflowing ID title."""
+    if not limit:
+        return raw
+    toks = [(off, ln) for off, _tok, ln in iter_tokens(raw)]
+    keep = limit - 1 if (limit == ID_TITLE_CODES and len(toks) > limit) else limit
+    if len(toks) <= keep:
+        return raw
+    off, ln = toks[keep - 1]
+    return raw[:off + ln]
+
+
 def compare_call(oracle: Oracle, frame: Any, call: dict[str, Any]) -> dict[str, Any]:
-    raw = bytes.fromhex(call["raw"])
+    raw = drawn_prefix(bytes.fromhex(call["raw"]), call.get("limit"))
     expected = oracle.render_line(raw, "bank").convert("RGB")
     x0, y0 = call["x"], BOTTOM_Y + call["y"]
     expected_stroke = present_stroke = 0
@@ -181,7 +200,10 @@ def main() -> int:
                 return
             raw = read_c_string(emu, ptr)
             if raw:
-                draws.append({"x": x, "y": y, "ptr": ptr, "raw": raw.hex()})
+                # first stack argument = the helper's glyph-code limit
+                limit = emu.memory.unsigned.read_long(int(regs.sp))
+                draws.append({"x": x, "y": y, "ptr": ptr, "raw": raw.hex(),
+                              "limit": limit})
 
         emu.memory.register_exec(DRAW_HELPER, on_draw)
 

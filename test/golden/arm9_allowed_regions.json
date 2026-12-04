@@ -217,6 +217,11 @@
    "what": "编成 detail-plate name widget create width immediate 10->11 tiles (88px window)"
   },
   {
+   "lo": "0x054DBC",
+   "hi": "0x054DD6",
+   "what": "Pilot_GetIDCmdNameLen body: count glyph codes (a byte >= 0xE0 opens a two-byte token) instead of bytes"
+  },
+  {
    "lo": "0x05693C",
    "hi": "0x056940",
    "what": "配属 right-ability BG char-tile base 0x29F->0x2AB (partition from three left ID-title rows)"

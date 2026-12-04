@@ -46,6 +46,10 @@ from utils.extract.team import read_record_from_arm9  # noqa: E402
 
 RENDERB = json.loads((REPO / "data/renderb_charset.json").read_text())["slots"] \
     if (REPO / "data/renderb_charset.json").exists() else {}
+# the translated ROM redraws the ID-command name glyph slots (utils/idcmd_names.py)
+if (REPO / "data/font/idname_glyphs.json").exists():
+    for _s, _e in json.loads((REPO / "data/font/idname_glyphs.json").read_text())["slots"].items():
+        RENDERB[_s] = {"char": _e["char"], "kind": "idname"}
 
 
 def _has_cjk(s: str) -> bool:

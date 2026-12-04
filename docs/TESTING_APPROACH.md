@@ -78,7 +78,9 @@ The 配属 ID/ability partition regression is additionally covered by
 `test/live/test_assignment_id_render.py`, a terminal-driven py-desmume test that
 imports the matching cartridge save, follows the normal menu flow without a
 savestate or RAM mutation, traverses all 24 slots, and compares each native
-framebuffer text draw against the offline pixel oracle.
+framebuffer text draw against the offline pixel oracle.  The oracle draws only
+what the game draws: the helper's own code limit (its first stack argument) and,
+on an ID title longer than 9 codes, the 8 codes left beside the ～ tile.
 
 The in-battle 情報 copy-width scope law (LESSONS A16: SPECIAL descriptions at
 dest column 3 widen to 208px, the ID COMMAND full-strip copies at column 1 must
