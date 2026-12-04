@@ -263,6 +263,14 @@ Guard: a uniformity detector (no label mixes atlas-CJK and renderB-CJK) + vision
   oracle, run_static, gallery_titles and the 攻略.html JS; gate `trampoline_latin`
   checks the cave literals, the table and each cell against the ROM atlas.  Live
   配属 oracle-vs-emulator recall stayed 1.000 on all 265 comparable rows.
+* **Follow-up (same day):** with the spacing fixed, the glyphs themselves looked
+  wrong: the inherited cells mixed 1px and 2px strokes and digits 6px wide next
+  to 7px caps.  Candidate faces (WQY at 15px, 目哉像素, k8x12+, renderB, a 1px
+  thinning) were compared on one sheet; the original game's own renderA Latin
+  (10px caps, 1px strokes, the same size as the original next to 11px kanji)
+  won.  Rule: when a glyph class looks off, start from the JP game's glyph for
+  that character (A11's "one Latin style"), and pin it with a provenance check
+  (`jp_slot` in `latin_glyphs.json`, checked by gate `trampoline_latin`).
 
 ### A15. Separate sequential char-tile banks by worst-case reservation (the 配属 third-ID corruption)
 * **Looked like:** another issue-2 row-wrap defect: unit icons were correct, while

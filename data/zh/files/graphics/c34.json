@@ -115,7 +115,7 @@
       "id": "special",
       "layout": 7,
       "text": "SP",
-      "advance": 6,
+      "advance": "proportional",
    "box": {"x": 2, "y": 2, "width": 44, "height": 12},
    "background": 3,
    "palette_indices": {"stroke": 8, "shadow": 3}
@@ -130,10 +130,10 @@
   }
  ],
   "expected": {
-    "used_tiles": 185,
-    "compressed_size": 1998,
-    "graphics_sha256": "8614cfa413d5a0964875136448e5c5398ef0f0b9c2557c7f44a471fa4f06257e",
-    "layouts_sha256": "a605d7901327955e338c1e6af3be1560c81ae31a0e39bad5b6f99806fb607cbc",
-    "file_sha256": "0c3e58511d43c77c7845c6bae2649201ed969eb9e15ff6cb5d1ce6a39f593b03"
+    "used_tiles": 183,
+    "compressed_size": 1991,
+    "graphics_sha256": "2d5146b3609d484b4d985d3d724cc12cca6ed8c22cc75fa0729f7e6a372c49e0",
+    "layouts_sha256": "d7c444673b1bbfc9bbc3ee52e016b9fb5924742ec59fc4b8125f8abb4aec8a5d",
+    "file_sha256": "8b148159c4a07d3cc42622e4114b20d6f160bdd8db47f0e0a6f80bf553632e1c"
   }
 }

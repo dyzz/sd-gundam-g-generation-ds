@@ -145,7 +145,8 @@ class SaveLoadGraphicsTest(unittest.TestCase):
         self.assertEqual(len(labels["session"]["boxes"]), 3)
         self.assertEqual(len(labels["turn"]["boxes"]), 3)
         self.assertEqual(len(labels["play_time"]["boxes"]), 3)
-        self.assertEqual(labels["special"]["advance"], 6)
+        # SP is ZH-band Latin: drawn with the trampoline layout (bearing + ink + 2)
+        self.assertEqual(labels["special"]["advance"], "proportional")
 
     def test_expected_output_fits_all_fixed_capacities(self):
         spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
@@ -156,11 +157,12 @@ class SaveLoadGraphicsTest(unittest.TestCase):
             - int(source["graphics_offset"], 0)
             - 4
         )
-        self.assertEqual(
+        self.assertLessEqual(
             expected["used_tiles"], source["tile_capacity"]
         )
+        self.assertEqual(expected["used_tiles"], 183)
         self.assertEqual(
-            compressed_capacity - expected["compressed_size"], 178
+            compressed_capacity - expected["compressed_size"], 185
         )
         self.assertEqual(len(expected["file_sha256"]), 64)
 

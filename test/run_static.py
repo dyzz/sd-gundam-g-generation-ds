@@ -3768,6 +3768,22 @@ def gate_trampoline_latin(rep, ctx):
     missing = sorted(want - seen)
     if missing:
         fails.append(f"ZH-band Latin slot(s) missing from the table: {missing[:8]}")
+    # (4) provenance: each Latin cell taken from the original dialogue font is
+    # that JP atlas cell's stroke, moved down onto the hanzi bottom
+    layer = json.loads((REPO / "data/font/latin_glyphs.json").read_text())
+    aj = ctx["jp_a9"]
+    drift = []
+    for e in layer["cells"]:
+        if "jp_slot" not in e or atlas is None:
+            continue
+        jp_rows = TL._rows(aj[0x11A2A0 + e["jp_slot"] * GLYPH_CELL:][:GLYPH_CELL])
+        zh_rows = TL._rows(atlas[e["slot"] * GLYPH_CELL:(e["slot"] + 1) * GLYPH_CELL])
+        n = layer["row_shift"]
+        want_ink = [[False] * 12] * n + [[v == 1 for v in r] for r in jp_rows[:12 - n]]
+        if [[v == 1 for v in r] for r in zh_rows] != want_ink:
+            drift.append(e["char"])
+    if drift:
+        fails.append(f"Latin cell(s) no longer the JP dialogue-font glyph: {''.join(drift)}")
     if bad:
         fails.append(f"{len(bad)} bad record(s): " + "; ".join(bad[:4]))
     if fails:
@@ -5251,6 +5267,11 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
     expect_fail("point the trampoline Latin cave at the old 12px cells (FAKE0 = 0)",
                 ["trampoline_latin"], lambda c: mut_a9(c, 0x11A38C, bytes(4)))
     _tl = trampoline_latin.CELLS_RAM - RAM_BASE
+    _lat = json.loads((REPO / "data/font/latin_glyphs.json").read_text())["cells"][0]
+    expect_fail("swap a Latin atlas cell for another glyph (JP provenance)",
+                ["trampoline_latin"],
+                lambda c: mut_a9(c, _atlas_span(c["a9"])[0] + _lat["slot"] * GLYPH_CELL,
+                                 c["a9"][_atlas_span(c["a9"])[0] + 4215 * GLYPH_CELL:][:GLYPH_CELL]))
     expect_fail("re-centre the first trampoline Latin duplicate (shift its ink right)",
                 ["trampoline_latin"],
                 lambda c: mut_a9(c, _tl, bytes(1) + c["a9"][_tl:_tl + trampoline_latin.CELL - 1]))

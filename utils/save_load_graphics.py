@@ -20,7 +20,7 @@ import struct
 from dataclasses import dataclass
 from typing import Any
 
-from . import battle_system_graphics, static_graphics
+from . import battle_system_graphics, static_graphics, trampoline_latin
 
 
 TILE_BYTES = 32
@@ -361,32 +361,43 @@ def _draw_label(
         canvas[y][x0:x1] = [background] * (x1 - x0)
 
     text = label["text"]
-    advance = _int(
-        label.get("advance", static_graphics.ATLAS_CELL),
-        where=f"{where}.advance",
-    )
-    if not 1 <= advance <= static_graphics.ATLAS_CELL:
-        raise ValueError(
-            f"{where}: advance {advance} must be in "
-            f"1..{static_graphics.ATLAS_CELL}"
+    try:
+        slots = [int(char_slots[char]) for char in text]
+    except KeyError as exc:
+        raise ValueError(f"{where}: no committed atlas slot for {exc.args[0]!r}") from exc
+    if label.get("advance") == "proportional":
+        # Latin laid out like the trampoline (utils/trampoline_latin.py): each
+        # Latin cell moved to its 1px bearing and advanced ink width + 2;
+        # other glyphs keep the 12px cell.
+        layout = trampoline_latin.layout()
+        shifts = [layout.get(slot, (0, static_graphics.ATLAS_CELL))[0] for slot in slots]
+        advances = [layout.get(slot, (0, static_graphics.ATLAS_CELL))[1] for slot in slots]
+        text_width = sum(advances)
+    else:
+        advance = _int(
+            label.get("advance", static_graphics.ATLAS_CELL),
+            where=f"{where}.advance",
         )
-    text_width = (
-        static_graphics.ATLAS_CELL
-        + max(0, len(text) - 1) * advance
-    )
+        if not 1 <= advance <= static_graphics.ATLAS_CELL:
+            raise ValueError(
+                f"{where}: advance {advance} must be in "
+                f"1..{static_graphics.ATLAS_CELL} or \"proportional\""
+            )
+        shifts = [0] * len(slots)
+        advances = [advance] * len(slots)
+        text_width = (
+            static_graphics.ATLAS_CELL
+            + max(0, len(text) - 1) * advance
+        )
     text_height = static_graphics.ATLAS_CELL
     if text_width > x1 - x0 or text_height > y1 - y0:
         raise ValueError(f"{where}: {text!r} does not fit its box")
     target_x = x0 + (x1 - x0 - text_width) // 2
     target_y = y0 + (y1 - y0 - text_height) // 2
-    for char in text:
-        try:
-            slot = int(char_slots[char])
-        except KeyError as exc:
-            raise ValueError(
-                f"{where}: no committed atlas slot for {char!r}"
-            ) from exc
+    for slot, shift, advance in zip(slots, shifts, advances):
         glyph = static_graphics.atlas_cell(atlas, slot)
+        if shift:
+            glyph = trampoline_latin.shift_rows([list(row) for row in glyph], shift)
         for glyph_y, row in enumerate(glyph):
             for glyph_x, value in enumerate(row):
                 if value == 1:
