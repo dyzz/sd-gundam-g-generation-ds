@@ -130,20 +130,19 @@ reproduction + shipped-byte analysis; enforced by `bank_onebyte_regression` and
 | battle effect banks (`1da/1db/1df/1e0`) | **trampoline** | forbidden unless in the record's JP span (zh_hex required by the build) |
 | resident caves / ui names / battle name pool / post dict labels | **trampoline** | forbidden unless in the record's HEAD payload |
 | **ID-command names** (`characters.json` `ids[].name.zh`, compiled by `utils/idcmd_names.py`) | trampoline, **renderB only** (8px advance, 8×12 name glyphs) | renderB-native punctuation/digits/Latin only (、。…！？『』（）・ー 1 2 3 D I M S); every Chinese character is a registered renderB slot (`data/font/idname_glyphs.json`), never a ZH-band atlas token (§5 ID-command names) |
-| **char-DB pilot names** (any store) | trampoline **and** renderA-direct (the `0x2BCA6` speaker-plate patch) | forbidden entirely: translated pilot names must be pure ZH-band (≥2196, no one-bytes/F-refs/JP-band) or the plate draws different glyphs than the roster (LESSONS A12; gate `pool_trampoline_tokens`) |
+| **pilot / unit / weapon names** (char-DB, master table, weapon sub-records; `utils/renderb_names.py`) | trampoline, **renderB only** — every reader is mode0, the speaker plate included (JP `MsgWin_DrawText` inits the plate in mode0) | same as ID-command names: registered 8×12 renderB slots + renderB-native Latin/digits/punctuation (ASCII `( ) +` draw as （ ）＋, `-` as the JP dash 338); payloads re-encoded in place by `build/encode_renderb_names.py`, byte-checked by gate `idcmd_name_glyphs`. Entries another pointer also reaches (ui.json ability labels sharing 月光蝶 / 光之翼 / DG细胞) stay ZH-band |
 
 The renderB 8×16 charset (all 224 one-byte slots, kana ordering, the +4/+5 敵-skip
 alignment law, punctuation tail) is catalogued in `data/renderb_charset.json` — decode
 trampoline bytes with THAT table, never with the renderA charmap (the JSON `text`
 fields of trampoline banks are renderA NOTATION, not what the player sees).
 
-The speaker plate is a renderA-direct exception with its own Y anchor: its height
-at `0x2BCA6` remains two tiles, descriptor flags at `0x2BCAC` change `0x80→0x81`
-to select the 12×12 path, and `0x2BCE8` (`movs r2,#3`) supplies the plate-only
-penY=3 so the 12px ink-bottom lands on the JP 8×16 ink row (rows 2..14 of the
-plate's 16px line box). All three values are required together; dialogue-body
-positioning uses different call sites and is unaffected (gate
-`nameplate_render_path` pins the set on both images).
+The speaker plate draws the char-DB name in mode0 exactly like JP (height
+`0x2BCA6` two tiles, flags `0x2BCAC` = 0x80, penY `0x2BCE8` = +0): pilot names
+are renderB text, so the former 12×12 plate patches (flag 0x81 + penY+3) are
+gone and the plate shows the same 8px face as every roster and panel.  Gate
+`nameplate_render_path` pins the JP values on both images; a returning 12×12
+flag would draw every renderB name token as an unrelated atlas glyph.
 
 ## 4. Block/segment grammar (stage dialogue)
 
@@ -199,6 +198,12 @@ Record grammar: `00 05<id> 00 [line1] 00 03 [line2] 00 03 00 01`.
 * The cut-in banner box is the standard 2-line dialogue geometry.
 
 ### ID-command names (8×12 renderB face) — `utils/idcmd_names.py`
+
+The same registry (`data/font/idname_glyphs.json`) also carries the pilot, unit
+and weapon names (`utils/renderb_names.py`, §3): the JP original draws every
+name in renderB, so the translation does too, and one glyph per character serves
+both.  `build/generate_idname_glyphs.py` collects the characters of both sources;
+`build/encode_renderb_names.py` then rewrites the name payloads.
 
 The JP game draws every ID-command name (the 名台词 title) through the trampoline
 with renderB: 8px advance, kanji ink in a 7×12 box (columns 1..7, rows 2..13, shadow
@@ -273,7 +278,7 @@ Measured field budgets (px unless noted):
 | ID-command titles, all surfaces | **code count, 8 px each** — the game truncates every ID-title surface by glyph codes (15 / 14 / 9 / 8, table in §5 ID-command names), so a title fits when every code is an 8px renderB glyph; the binding box is the pre-battle current-ID row (`stride8=8`, 8 codes = 64 px). On 配属 the three 2-tile-high rows share a worst-case 72-char-tile reservation `0x263..0x2AA` (max 12 tiles/row including the engine's padding/advance), and the right ability bank begins at the non-overlap boundary `0x2AB` (LESSONS §A15). Gate: `field_width_budgets`. |
 | chapter title (`stage descriptor +0x10`, shared by load list and battle terrain page) | **10 fullwidth glyphs shared cap.** The load list draws at x=48 before the status frame at x=200: 12 glyphs (144 px) fit and a 13th is overpainted; its decoder cap is 26. The battle terrain page draws at x=96 before `回` at x=216 and passes a hard decoder cap of 10: a 10-glyph probe reaches x=216 exactly, while the 11th is not drawn. Normal-flow py-desmume probes used cartridge saves on both surfaces; `stage_titles.json.display_limits` pins the measured geometry. |
 | speaker nameplate | **9 glyphs hard** (14×2 tiles = 112 px surface; 108 px text at fixed 12 px advance). The 14-tile surface is composed/committed by the SHARED renderer `0x2BC74`; TWO modules create the matching OBJ widgets and both must stay at width 14 / body base +0x1C: the ADV dialogue module (`0x2BED2`/`0x2BEF6`) and the IF-battle conversation module (`0x652E4`/`0x65308` — rival-pair barks on the combat scene; a create/render mismatch tears the plate, LESSONS §A13 recurrence). Gate: `dialogue_nameplate_geometry`. |
-| **pilot names (char-DB), all surfaces** | **≤84 px (7 cells) cross-surface cap; `PILOT_WIDTH_ALLOW` is empty.** Widths are priced at the true trampoline advance (6 px parens / 8 px S·E·D letters, §3): 阿斯兰(SEED)=80, 多蒙(明镜止水)=84, 基拉(SEED)=68, 希罗(零式系统)=84, 米利亚尔特零式=84. The binding non-dialogue fields remain the battle focus/formation plates (name pen x=51, fixed LV badge x=132 → ~81 px; an exactly-84 px name touches the badge by 3 px — accepted residual), the 编成 detail-plate window (88 px, see below), and the roster list (name x=8, LV badge x=96 → 88 px). The widened speaker plate is no longer the limiting field. Gate: `glyph_width`. Pilot-name parens = the minted ZH-band narrow-paren cells (never one-byte 0x7D/0x7E — A12); an over-budget form may drop the parentheses only when the state label remains unambiguous, as in 米利亚尔特零式. |
+| **pilot / unit / weapon names, all surfaces** | **code count, 8 px each** (renderB, §3): every reader truncates by codes (pilot 10, unit 13, weapon 12, JP limits), so a name fits when its code count fits; no pixel cap remains. The older 12 px budgets (pilot ≤84 px, weapon 96 px, 编成 plate 88 px, BackStage weapon 104 px) still pass and are now slack. Gates: `glyph_width`, `weapon_name_width` (unchanged, trivially met). |
 | 编成 detail-plate name window | **88 px REAL** (11 tiles): the name row is OBJ text (widget tile 0x83, x=64 y=8, sprites 32+32+16+8 px per half-row into OBJ tiles 0x83..0x98); widened from the JP-design 80 px — the JP max name was exactly 80 px — by the two width immediates @0x54BE0 (widget create) + @0x5487E (redraw render), which MUST stay equal (LESSONS §A13) |
 | BackStage weapon-name field | 104 px (was 80 px; widened by a 1-byte field patch, scoped to names ≥14 cells natural width) |
 | Pre-battle current-weapon name | **96 px (8 renderA cells)**. The `0x0207EEFE → 0x02012F58` path renders through DTCM context `0x027C3308` (`stride8=12`, `height=2`, destination `0x0620E800`). Every real unit weapon name must stay ≤96 px; the row-stride clip is a crash guard, not permission to ship a visibly truncated ninth glyph. Gate: `weapon_name_width`; engine guard: `glyph_row_clip`. |

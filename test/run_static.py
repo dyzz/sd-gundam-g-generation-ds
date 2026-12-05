@@ -512,10 +512,10 @@ NAMEPLATE_HEIGHT_OFF = 0x2BCA6
 NAMEPLATE_HEIGHT_ORIG = NAMEPLATE_HEIGHT_FIX = bytes.fromhex("0222")
 NAMEPLATE_FLAGS_OFF = 0x2BCAC
 NAMEPLATE_FLAGS_ORIG = bytes.fromhex("8020")
-NAMEPLATE_FLAGS_FIX = bytes.fromhex("8120")
+NAMEPLATE_FLAGS_FIX = NAMEPLATE_FLAGS_ORIG     # mode0: names are renderB (utils/renderb_names.py)
 NAMEPLATE_Y_OFF = 0x2BCE8
 NAMEPLATE_Y_ORIG = bytes.fromhex("0a1c")          # adds r2,r1,#0 (r1 was cleared)
-NAMEPLATE_Y_FIX = bytes.fromhex("0322")           # movs r2,#3
+NAMEPLATE_Y_FIX = NAMEPLATE_Y_ORIG
 NAMEPLATE_GEOMETRY_BYTES = {
     0x2BA38: (bytes.fromhex("90030000"), bytes.fromhex("94030000")),
     0x2BB00: (bytes.fromhex("90030000"), bytes.fromhex("94030000")),
@@ -976,13 +976,13 @@ def gate_ui_text_dispatch(rep, ctx):
 
 
 def gate_nameplate_render_path(rep, ctx):
-    """The dialogue speaker plate is renderA-direct with its OWN penY (the
-    trampoline cave's +3 anchor never sees it).  The JP image must carry
-    a two-tile surface with flags 0x80 at penY+0; the translated build keeps
-    the two-tile height, sets flag bit 0 separately (0x80->0x81) to select the
-    readable 12x12 path, and compensates the plate's top anchor by +3px
-    (0x2BCE8 movs r2,#3).  Checking all three values on both images prevents a
-    future width edit from reverting the readable path or visibly-high names."""
+    """The dialogue speaker plate draws the speaker's char-DB name in mode0
+    (renderB 8x16), exactly as JP: pilot names are encoded in the 8x12
+    renderB name face (utils/renderb_names.py), so the plate needs neither
+    the 12x12 flag (0x2BCAC 0x80->0x81) nor its penY+3 anchor (0x2BCE8) any
+    more.  Both images must carry the JP two-tile height, flags 0x80 and
+    penY+0; a returning 12x12 flag would draw every renderB name token as an
+    unrelated atlas glyph on the plate (LESSONS A12)."""
     aj, az = ctx["jp_a9"], ctx["a9"]
     jp_height = aj[NAMEPLATE_HEIGHT_OFF:NAMEPLATE_HEIGHT_OFF + 2]
     zh_height = az[NAMEPLATE_HEIGHT_OFF:NAMEPLATE_HEIGHT_OFF + 2]
@@ -996,7 +996,7 @@ def gate_nameplate_render_path(rep, ctx):
     rep.add("nameplate_render_path", ok,
             f"JP height={jp_height.hex()},flags={jp_flags.hex()},penY={jp_y.hex()}; "
             f"ZH height={zh_height.hex()},flags={zh_flags.hex()},penY={zh_y.hex()} "
-            f"(want 2 tiles, 12x12 flag, penY={NAMEPLATE_Y_FIX.hex()}=+3px)")
+            f"(want the JP plate: 2 tiles, mode0 flags 0x80, penY+0)")
 
 
 def gate_dialogue_nameplate_geometry(rep, ctx):
@@ -3638,11 +3638,18 @@ def gate_bank_onebyte_regression(rep, ctx, update=False):
                 max(int(e["offset"], 16) + len(bytes.fromhex(e["payload_hex"]))
                     for e in bank["entries"]))
         script_banks.append((lo, lo + size))
+    # renderB name entries (utils/renderb_names.py) are renderB text by
+    # design: idcmd_name_glyphs proves them byte-exact instead
+    from utils import renderb_names as RN
+    rb_names = RN.skip_entries()
     current: dict[str, dict[str, list[int]]] = {}
     for rel, (list_key, hex_key, id_key) in surfaces.items():
         doc = json.loads((repo / rel).read_text())
         recs = {}
-        for r in doc.get(list_key, []):
+        stem = Path(rel).stem
+        for n, r in enumerate(doc.get(list_key, [])):
+            if (stem, n) in rb_names:
+                continue
             hx = r.get(hex_key)
             if hx:
                 recs[r[id_key]] = one_bytes(hx, rel == "data/zh/event_text.json")
@@ -3831,12 +3838,24 @@ def gate_idcmd_name_glyphs(rep, ctx):
             wrong.append(idn)
     if wrong:
         fails.append(f"{len(wrong)} ID name(s) differ from data/zh/characters.json, e.g. idn {wrong[0]}")
+    from utils import renderb_names as RN
+    tg = RN.targets()
+    stale = []
+    for t in tg:
+        f = _ram_to_file(az, t["ram"])
+        raw = IN.encode(t["text"]) + b"\0"
+        if f is None or az[f:f + len(raw)] != raw:
+            stale.append(t)
+    if stale:
+        fails.append(f"{len(stale)} renderB pilot/unit/weapon name(s) differ from their zh "
+                     f"text (run build/encode_renderb_names.py), e.g. {stale[0]['text']!r}")
     if fails:
         rep.add("idcmd_name_glyphs", False, "; ".join(fails))
     else:
         n_reuse = sum(e["reuse"] for e in reg.values())
         rep.add("idcmd_name_glyphs", True,
-                f"{len(names)} ID names byte-exact; {len(reg)} name glyphs in renderB "
+                f"{len(names)} ID names + {len(tg)} pilot/unit/weapon names byte-exact; "
+                f"{len(reg)} name glyphs in renderB "
                 f"({n_reuse} identity reuse, {len(reg) - n_reuse} allocated, 0 drawn by other text)")
 
 
@@ -4191,13 +4210,9 @@ def gate_pool_trampoline_tokens(rep, ctx):
     JP-band 2-byte tokens are allowed in any referenced pool string.
     (One-byte bytes are covered by bank_onebyte_regression.)
 
-    Translated PILOT names (char-DB top-level ptrs) carry a second, STRICTER
-    tooth: the dialogue speaker plate renders the SAME string renderA-DIRECT
-    (code patch @0x2BCA6 routes plates through the 12x12 path), and the two
-    fonts share no slot identity, so a pilot name must be pure ZH-band
-    (>= 2196) — any one-byte glyph code, JP-band token or F-ref draws a
-    different glyph on the plate than on the roster (LESSONS A12;
-    阿斯兰（SEED） rendered 阿斯兰モー「「？ャ on the plate)."""
+    Pilot / unit / weapon names are renderB text (utils/renderb_names.py,
+    the speaker plate draws mode0 like JP): their JP-band tokens are the
+    registered 8x12 name glyphs, proven byte-exact by idcmd_name_glyphs."""
     cm = ctx["cm"]
     refs = []
     pilot_ptrs = set()
@@ -4221,12 +4236,14 @@ def gate_pool_trampoline_tokens(rep, ctx):
             elif isinstance(x, list):
                 stack.extend(x)
     az = ctx["a9"]
+    from utils import renderb_names as RN
+    rb_names = RN.skip_ram()
     bad = []
     plate_bad = []
     n_plate = 0
     for rel, ptr in refs:
         f = _ram_to_file(az, ptr)
-        if f is None:
+        if f is None or ptr in rb_names:
             continue
         # plate rule applies to TRANSLATED pilot names (a ptr override exists);
         # untranslated names are byte-identical JP and never re-encoded here.
@@ -4236,13 +4253,9 @@ def gate_pool_trampoline_tokens(rep, ctx):
         while i < n - 1 and az[i] != 0:
             c = az[i]
             if c < 0xE0:
-                if is_pilot and c >= 0x02:
-                    plate_bad.append((f"0x{ptr:X}", f"one-byte 0x{c:02X}"))
                 i += 1
                 continue
             if c >= 0xF0:
-                if is_pilot:
-                    plate_bad.append((f"0x{ptr:X}", f"F-ref 0x{c:02X}{az[i+1]:02X}"))
                 i += 2
                 continue
             slot = ((c << 8) | az[i + 1]) - SLOT_DEBIAS
@@ -4255,8 +4268,6 @@ def gate_pool_trampoline_tokens(rep, ctx):
                 if slot in cm.zh_minted_slots:
                     ch = cm.zh_rev.get(slot) or "?"
                     bad.append((rel, f"0x{ptr:X}", slot, ch))
-                elif is_pilot:
-                    plate_bad.append((f"0x{ptr:X}", f"JP-band slot {slot}"))
             i += 2
     if bad or plate_bad:
         msg = []
@@ -4271,8 +4282,8 @@ def gate_pool_trampoline_tokens(rep, ctx):
         rep.add("pool_trampoline_tokens", False, "; ".join(msg))
     else:
         rep.add("pool_trampoline_tokens", True,
-                f"{len(refs)} referenced name-pool strings: 0 JP-band 2-byte tokens; "
-                f"{n_plate} translated pilot names pure ZH-band (plate-safe)")
+                f"{len(refs)} referenced name-pool strings: 0 minted-ZH tokens on the "
+                f"trampoline ({n_plate} translated pilot names)")
 
 
 def gate_name_pointer_band(rep, ctx):

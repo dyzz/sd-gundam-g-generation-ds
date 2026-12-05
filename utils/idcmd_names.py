@@ -48,8 +48,12 @@ BANK_POOL = "retired_atlas_idcmd_names"
 #: every name may use at least this many codes (the map ID menu shows 15);
 #: a JP name longer than that keeps its own length as the limit
 NAME_CODES_MIN = 15
-#: characters drawn with another renderB glyph of the same look
-ALIASES = {"·": "・", "—": "ー"}
+#: characters drawn with another renderB glyph of the same look (ASCII parens
+#: and plus are the JP names' fullwidth （ ） ＋)
+ALIASES = {"·": "・", "—": "ー", "(": "（", ")": "）", "+": "＋"}
+#: characters pinned to one renderB slot: the JP names write the hyphen of
+#: Ex-S / ファッツ-00 with the dash at 338, not the kana ー at 220
+NATIVE_PINS = {"-": 338}
 CELL_BYTES = L.RENDERB_CELL
 RENDERB_SLOTS = 2093
 
@@ -59,8 +63,11 @@ def _i(value) -> int:
 
 
 def is_cjk(ch: str) -> bool:
-    """Characters that get a registry glyph (everything else must be native)."""
-    return ord(ch) >= 0x3400 and ch not in "、。…！？『』（）・ー＜＞"
+    """Characters that get a registry glyph: the CJK ideographs.  Everything
+    else (kana, Latin, digits, Greek, fullwidth punctuation and symbols such
+    as ／ ＋ ∀) must be a renderB-native glyph, as in the JP names."""
+    o = ord(ch)
+    return 0x3400 <= o <= 0x9FFF or 0xF900 <= o <= 0xFAFF or o >= 0x20000
 
 
 def token(slot: int) -> bytes:
@@ -87,6 +94,7 @@ def native_slots(data_dir: Path = DATA_DIR) -> dict[str, int]:
         ch = rc[s].get("char")
         if ch and len(ch) == 1 and not is_cjk(ch) and token_safe(int(s)):
             out.setdefault(ch, int(s))
+    out.update(NATIVE_PINS)
     return out
 
 
@@ -220,12 +228,17 @@ def _walk(obj, fn):
 
 
 def live_slots(arm9: bytes, data_dir: Path = DATA_DIR) -> set[int]:
-    """Every glyph slot drawn by text OTHER than the ID-command names: all
-    ``*hex`` payloads in data/zh, every string a data/jp pointer site reaches
-    in ``arm9`` (the ROM being built or checked), every data/zh ``ptr``
-    string, with 0xF0 macros expanded.  ID-name pointer sites are skipped.
+    """Every glyph slot drawn by text OTHER than the registry text (the
+    ID-command names and the renderB pilot/unit/weapon names of
+    utils/renderb_names.py): all ``*hex`` payloads in data/zh, every string a
+    data/jp pointer site reaches in ``arm9`` (the ROM being built or checked),
+    every data/zh ``ptr`` string, with 0xF0 macros expanded.  ID-name pointer
+    sites, renderB name entries and their string starts are skipped.
     Conservative: a slot counts whatever surface draws it."""
+    from . import renderb_names as RN
     from . import text_codec as tc
+    skip_ram = RN.skip_ram(data_dir)
+    skip_ent = RN.skip_entries(data_dir)
     expanders = [tc.make_macro_expander(arm9, L.DICT_SYS),
                  tc.make_macro_expander(arm9, L.DICT_TEXT)]
     name_sites = {L.IDCMD_TABLE + n * L.IDCMD_STRIDE + L.IDCMD_NAME
@@ -233,6 +246,8 @@ def live_slots(arm9: bytes, data_dir: Path = DATA_DIR) -> set[int]:
     acc: set[int] = set()
 
     def cstr_at_ram(ptr: int) -> bytes | None:
+        if ptr in skip_ram:
+            return None
         off = ptr - RAM_BASE
         if not 0 <= off < len(arm9):
             return None
@@ -268,6 +283,10 @@ def live_slots(arm9: bytes, data_dir: Path = DATA_DIR) -> set[int]:
 
     for f in sorted((data_dir / "zh").rglob("*.json")):
         d = json.loads(f.read_text())
+        if f.parent.name == "placements" and f.stem in RN.POOLS:
+            d = dict(d)
+            d["entries"] = [e for n, e in enumerate(d["entries"])
+                            if (f.stem, n) not in skip_ent]
         _walk(d, hexes)
         _walk(d, zh_ptrs)
     for f in sorted((data_dir / "jp").rglob("*.json")):

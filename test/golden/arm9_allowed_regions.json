@@ -107,19 +107,9 @@
    "what": "dialogue speaker-nameplate enlarged stack allocation"
   },
   {
-   "lo": "0x02BCAC",
-   "hi": "0x02BCAE",
-   "what": "dialogue speaker-nameplate 12x12 renderer flag"
-  },
-  {
    "lo": "0x02BCC0",
    "hi": "0x02BCC2",
    "what": "dialogue speaker-name bitmap width 10->14 tiles"
-  },
-  {
-   "lo": "0x02BCE8",
-   "hi": "0x02BCEA",
-   "what": "dialogue speaker-nameplate baseline anchor (penY 0 -> 3px; renderA-direct plate, not covered by the trampoline cave)"
   },
   {
    "lo": "0x02BCEE",

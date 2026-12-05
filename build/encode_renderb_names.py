@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Re-encode the pilot / unit / weapon name payloads in the renderB name face.
+
+utils/renderb_names.py lists the placement entries; each payload becomes
+prefix + the renderB encoding of the name (data/font/idname_glyphs.json,
+regenerate it first with build/generate_idname_glyphs.py) + NUL padding to
+the old length, and the entry's ``text`` becomes the name.  Idempotent; run
+build/refresh_manifest.py afterwards.
+
+    python build/encode_renderb_names.py [--check]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+
+from utils import renderb_names as RN  # noqa: E402
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--check", action="store_true", help="report stale entries, write nothing")
+    args = ap.parse_args()
+    data = REPO / "data"
+    by_pool: dict[str, list[dict]] = {}
+    for t in RN.targets(data):
+        by_pool.setdefault(t["pool"], []).append(t)
+    stale = 0
+    for pool, recs in sorted(by_pool.items()):
+        path = data / f"zh/placements/{pool}.json"
+        doc = json.loads(path.read_text())
+        changed = 0
+        for r in recs:
+            e = doc["entries"][r["index"]]
+            new = RN.payload(e["payload_hex"], r, data)
+            if new != e["payload_hex"] or e["text"] != r["text"]:
+                changed += 1
+                e["payload_hex"] = new
+                e["text"] = r["text"]
+        stale += changed
+        print(f"{pool}: {len(recs)} renderB names, {changed} re-encoded")
+        if changed and not args.check:
+            path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+    return 1 if (args.check and stale) else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

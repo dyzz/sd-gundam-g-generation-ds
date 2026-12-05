@@ -173,6 +173,11 @@ Guard: a uniformity detector (no label mixes atlas-CJK and renderB-CJK) + vision
   the two fonts (computed), so "shared-safe" is the empty set: translated pilot names
   must be **pure ZH-band**.  All 49 re-encoded in place; gate `pool_trampoline_tokens`
   now enforces pilot names contain no one-byte/F-ref/JP-band glyphs at all.
+* **Superseded 2026-12-05:** the JP plate is mode0 like every other name reader;
+  the conflict only existed because the plate had been patched to 12×12.  Names
+  are now renderB text (utils/renderb_names.py) and the plate is back on the JP
+  path, so both readers draw the same 8×12 glyphs.  Lesson kept: never let one
+  string be read by two fonts — fix the reader to the original's font instead.
 
 ### A13. A "width cap" patched on the wrong row family is dead arithmetic (the 编成 plate 80px clip)
 * **Believed:** the 编成 detail-plate name clip at 80px was governed by the BG

@@ -121,13 +121,6 @@
    "why": "reserve enough scratch space for a 14x2-tile speaker-name surface and the unchanged dialogue-body surface."
   },
   {
-   "file_offset": "0x2BCAC",
-   "old_hex": "8020",
-   "new_hex": "8120",
-   "what": "dialogue nameplate 12x12-renderer flag preservation",
-   "why": "the stock height immediate remains two tiles for the expanded surface; setting the descriptor flag bit separately keeps the established 12x12 CJK render path."
-  },
-  {
    "file_offset": "0x2BCC0",
    "old_hex": "0a20",
    "new_hex": "0e20",
@@ -231,13 +224,6 @@
    "new_hex": "1c30",
    "what": "IF-battle conversation body OBJ tile base +0x14 -> +0x1C",
    "why": "companion of 0x652E4, mirror of 0x2BEF6: the shared renderer writes dialogue-body tiles at name base +0x1C (28 name tiles) since the speaker-plate widen (0x2BD2E), while this module's body widget still mapped base +0x14 -- every IF-conversation body line rendered shifted 8 tiles (64px) right, wrapping its tail to the next line band (visible in the issue #19 screenshots).  +0x1C realigns the widget with the renderer's commit position."
-  },
-  {
-   "file_offset": "0x2BCE8",
-   "old_hex": "0a1c",
-   "new_hex": "0322",
-   "what": "dialogue nameplate penY 0->3",
-   "why": "the speaker plate is renderA-direct (its 0x2013C00 call is not detoured through the penY+3 trampoline cave), so the 0x2BCA6 style fix left the plate's own penY=0 and 12px ink sat rows 0..11 where the JP 8x16 ink sat rows 2..14, touching the plate's top border; movs r2,#3 drops only this plate's baseline 3px (11+3=14 < 16, cannot clip) to the JP ink rows. Dialogue-body text uses different call sites and is untouched."
   },
   {
    "file_offset": "0xF744",
