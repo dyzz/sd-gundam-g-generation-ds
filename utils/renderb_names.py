@@ -1,4 +1,5 @@
-"""Names, ID summaries and skill names in the 8px renderB face (the JP mode0 rule).
+"""Names, summaries, skills, labels and description banks in the 8px renderB face
+(the JP mode0 rule).
 
 The JP game draws every name with the renderB 8x16 UI font: the roster and
 map panels, 配属, the hangar, pre-battle, the battle lower screen, the
@@ -24,6 +25,11 @@ the build writes; this module derives them from the ``zh`` text of
 and pointer; the new encoding is never longer (a ZH-band hanzi and a renderB
 hanzi are both two-byte tokens, renderB punctuation and most Latin are one
 byte) and the tail is NUL-padded to the old length.
+
+Also mode0: the special-defence names (``SpDef_GetName``, table 0xE71B0, and
+``g_SpDefNames`` which the battle scene memcmps over 4 bytes), the labels of
+``MODE0_LABELS`` and the four description banks (``BANK_FILES``), whose
+ZH-band hanzi the build compiles with ``transcode``.
 
 Not migrated: entries some other pointer also reaches (a ui.json ability
 label sharing a weapon name's bytes, an MS-ability or label site): their other
@@ -61,15 +67,42 @@ def _pool_base(doc: dict) -> int:
 SKILL_TABLE = 0xFC648              # pilot skill records, 0x20 apart, name at +0
 SKILL_STRIDE = 0x20
 SKILL_END = 0x108E48               # the MS ability table follows (not mode0-proven)
-SLOT_RE = re.compile(r"\{SLOT:(\d+)\}")
+SPDEF_TABLE = 0xE71B0              # special-defence records by mecha id, name at +0
+SPDEF_STRIDE = 0x1C
+SPDEF_END = L.IDCMD_TABLE
+SPDEF_CMP = 0x1B60DC               # g_SpDefNames[18]: memcmp'd against SpDef_GetName (bsc_D)
+SPDEF_CMP_N = 18
+#: JP label strings every reader draws in mode0 (decomp: their TextWorks are
+#: TextWork_InitMode0*): a pointer site that held one of them is a label site
+MODE0_LABELS = {
+    0x0214AE2C: "g_StrLearnLevel",     # レベル  で習得 (ID ability page, 配属, level-up)
+    0x0214AE36: "g_StrNoIdAbility",    # IDアビリティなし
+    0x0214AE40: "g_StrNoIdCommand",    # IDコマンドなし
+    0x0214AE47: "g_StrNoSpDef",        # 特殊防御なし (unit info SPECIAL block)
+    0x0214AE92: "g_StrTeamAttack",     # チーム攻撃 (battle lower screen)
+}
+#: description banks drawn line by line in mode0 (SkillDesc_Draw, StatusScr_*,
+#: BstgList_DrawIDCmdText, BstgS_UnitInfo_Draw*): their ZH-band hanzi are
+#: compiled to the renderB face at build time (``transcode``)
+BANK_FILES = {"1da.bin": "ability_cards", "1db.bin": "command_effects",
+              "1df.bin": "special_abilities", "1e0.bin": "special_defenses"}
+ESC_RE = re.compile(r"\{(?:SLOT:(\d+)|F0:(\d+)|([0-9A-Fa-f]{2}))\}")
+SLOT_RE = ESC_RE
 #: families an in-place entry with no zh source may be migrated for: its
 #: placement ``text`` is the source (pilot/unit/weapon names without a zh
 #: string are untranslated placeholders and keep their JP bytes)
-INPLACE_FAMILIES = ("summary", "skill")
+INPLACE_FAMILIES = ("summary", "skill", "label")
 
 
-def _family(site: int) -> str | None:
-    """The mode0 family of the pointer word at arm9 offset ``site``, or None."""
+def _family(site: int, jp_ptr: int | None = None) -> str | None:
+    """The mode0 family of the pointer word at arm9 offset ``site`` (``jp_ptr``:
+    the string it holds in the JP image), or None."""
+    if jp_ptr in MODE0_LABELS:
+        return "label"
+    if SPDEF_CMP <= site < SPDEF_CMP + 4 * SPDEF_CMP_N:
+        return "spdef_cmp" if (site - SPDEF_CMP) % 4 == 0 else None
+    if SPDEF_TABLE <= site < SPDEF_END:
+        return "spdef" if (site - SPDEF_TABLE) % SPDEF_STRIDE == 0 else None
     if L.CHARDB <= site < L.CHARDB + L.CHARDB_COUNT * L.CHARDB_STRIDE:
         return "pilot" if (site - L.CHARDB) % L.CHARDB_STRIDE == L.PILOT_NAME_FIELD else None
     if L.MASTER_TABLE <= site < L.CHARDB:
@@ -111,10 +144,21 @@ def _sources(data_dir: Path) -> list[tuple[str, str, int, list[int]]]:
                 out.append(("weapon", w["zh"], _i(w["ptr"]),
                             [rec + L.WEAPON_BLOCK + w["slot"] * L.WEAPON_STRIDE]))
     ui = json.loads((data_dir / "zh/ui.json").read_text())
-    for e in ui["abilities"]:
+    for e in ui["abilities"] + ui["labels"]:
         sites = [_i(s) for s in e["sites"]]
-        if e.get("zh") and {_family(s) for s in sites} == {"skill"}:
-            out.append(("skill", e["zh"], _i(e["ptr"]), sites))
+        fams = {_family(s, _i(e["old_ptr"])) for s in sites}
+        if e.get("zh") and None not in fams:
+            fam = "label" if "label" in fams else min(fams)
+            out.append((fam, e["zh"], _i(e["ptr"]), sites))
+    return out
+
+
+def _jp_sites(data_dir: Path) -> dict[int, int]:
+    """arm9 pointer site -> the string pointer it holds in the JP image."""
+    out = {}
+    for p in json.loads((data_dir / "jp/ui.json").read_text())["pointer_strings"]:
+        for s in p["sites"]:
+            out[_i(s)] = _i(p["ptr"])
     return out
 
 
@@ -182,10 +226,11 @@ def targets(data_dir: Path = DATA_DIR) -> tuple[dict, ...]:
         return None
 
     reach: dict[tuple, list[tuple[int, str | None]]] = {}
+    jp = _jp_sites(data_dir)
     for site, ptr in _effective_sites(data_dir).items():
         e = find(ptr)
         if e:
-            reach.setdefault(e, []).append((ptr, _family(site)))
+            reach.setdefault(e, []).append((ptr, _family(site, jp.get(site))))
     texts: dict[tuple, str] = {}
     for _fam, zh, ptr, _sites in _sources(data_dir):
         e = find(ptr)
@@ -194,7 +239,7 @@ def targets(data_dir: Path = DATA_DIR) -> tuple[dict, ...]:
     recs = []
     for e, refs in sorted(reach.items()):
         fams = {f for _p, f in refs}
-        if None in fams:
+        if None in fams or fams <= {"spdef_cmp"}:
             continue                      # another reader draws it too
         ptrs = {p for p, _f in refs}
         if len(ptrs) != 1:
@@ -211,8 +256,8 @@ def targets(data_dir: Path = DATA_DIR) -> tuple[dict, ...]:
 
 
 def plain(text: str) -> str:
-    """``text`` without its ``{SLOT:n}`` native-glyph tokens."""
-    return SLOT_RE.sub("", text)
+    """``text`` without its escapes (``{SLOT:n}``, ``{F0:n}``, ``{NN}``)."""
+    return ESC_RE.sub("", text)
 
 
 def texts(data_dir: Path = DATA_DIR) -> list[str]:
@@ -220,19 +265,108 @@ def texts(data_dir: Path = DATA_DIR) -> list[str]:
 
 
 def encode(text: str, data_dir: Path = DATA_DIR) -> bytes:
-    """renderB bytes of ``text``; ``{SLOT:n}`` is native renderB glyph n (the
-    JP-band Latin and the ↑ / % the summaries keep verbatim)."""
+    """renderB bytes of ``text``.  Escapes: ``{SLOT:n}`` native renderB glyph n
+    (the JP-band Latin and the ↑ / % the summaries keep verbatim), ``{F0:n}``
+    UI-dictionary macro n, ``{NN}`` raw byte NN (the 0x01 blank cells of
+    レベル  で習得)."""
     out, pos = bytearray(), 0
-    for m in SLOT_RE.finditer(text):
+    for m in ESC_RE.finditer(text):
         out += IN.encode(text[pos:m.start()], data_dir)
-        n = int(m.group(1))
-        if not IN.token_safe(n):
-            raise ValueError(f"{text!r}: {{SLOT:{n}}} is not a renderB glyph")
-        out += IN.token(n)
+        slot, mac, raw = m.groups()
+        if slot is not None:
+            if not IN.token_safe(int(slot)):
+                raise ValueError(f"{text!r}: {{SLOT:{slot}}} is not a renderB glyph")
+            out += IN.token(int(slot))
+        elif mac is not None:
+            out += (0xF000 + int(mac)).to_bytes(2, "big")
+        else:
+            if int(raw, 16) in (0, 0x03) or int(raw, 16) >= 0xE0:
+                raise ValueError(f"{text!r}: {{{raw}}} is not a plain byte")
+            out.append(int(raw, 16))
         pos = m.end()
     if "{" in text[pos:]:
         raise ValueError(f"{text!r}: unsupported control token")
     return bytes(out + IN.encode(text[pos:], data_dir))
+
+
+# ---------------------------------------------------------------------------
+# description banks (1da / 1db / 1df / 1e0): build-time transcode
+# ---------------------------------------------------------------------------
+
+ZH_BAND = 2196                     # atlas slots >= this are the ZH band
+
+
+@lru_cache(maxsize=None)
+def _zh_band(data_dir: Path) -> dict[int, str]:
+    cm = json.loads((data_dir / "charmap.json").read_text())
+    return {int(s): ch for ch, s in cm["two_byte_zh"].items() if int(s) >= ZH_BAND}
+
+
+
+def _tokens(raw: bytes):
+    i = 0
+    while i < len(raw):
+        n = 2 if raw[i] >= 0xE0 and i + 1 < len(raw) else 1
+        yield raw[i:i + n]
+        i += n
+
+
+def bank_records(data_dir: Path = DATA_DIR):
+    """(file, record) of every description-bank record with zh_hex."""
+    for name, stem in sorted(BANK_FILES.items()):
+        d = json.loads((data_dir / f"zh/files/battle/{stem}.json").read_text())
+        for rec in d["edits"] + ([d["append"]] if "append" in d else []):
+            if "zh_hex" in rec:
+                yield name, rec
+
+
+def bank_texts(data_dir: Path = DATA_DIR) -> list[str]:
+    """The ZH-band characters of the description banks, one string per record."""
+    zb = _zh_band(data_dir)
+    out = []
+    for _name, rec in bank_records(data_dir):
+        chars = []
+        for t in _tokens(bytes.fromhex(rec["zh_hex"])):
+            if len(t) == 2 and t[0] < 0xF0:
+                slot = int.from_bytes(t, "big") - 0xE000 + 224
+                if slot >= ZH_BAND and slot in zb:
+                    chars.append(zb[slot])
+        out.append("".join(chars))
+    return out
+
+
+def transcode(raw: bytes, data_dir: Path = DATA_DIR) -> bytes:
+    """``raw`` with every ZH-band (12x12 atlas) glyph token replaced by the
+    renderB token of the same character: a registry hanzi, or the native
+    glyph of a Latin letter / digit / sign.  Everything else (renderB
+    one-byte glyphs, JP-band tokens, dictionary macros, the 00 03 line
+    breaks) is kept.  Same length: a token that shrinks (a one-byte renderB
+    glyph) leaves its NUL padding at the end of its line, before the line's
+    own 00, so every line break keeps its offset."""
+    zb = _zh_band(data_dir)
+    reg, nat = IN.registry_slots(data_dir), IN.native_slots(data_dir)
+    out, debt = bytearray(), 0
+    for t in _tokens(raw):
+        if t == b"\0":
+            out += bytes(debt)
+            debt = 0
+        elif len(t) == 2 and t[0] < 0xF0:
+            slot = int.from_bytes(t, "big") - 0xE000 + 224
+            ch = zb.get(slot) if slot >= ZH_BAND else None
+            if ch is not None:
+                ch = IN.ALIASES.get(ch, ch)
+                new = (IN.token(reg[ch]) if ch in reg else
+                       IN.token(nat[ch]) if not IN.is_cjk(ch) and ch in nat else None)
+                if new is None:
+                    raise ValueError(f"{ch!r} has no renderB glyph "
+                                     "(run build/generate_idname_glyphs.py)")
+                debt += len(t) - len(new)
+                t = new
+        out += t
+    out += bytes(debt)
+    if len(out) != len(raw):
+        raise AssertionError("transcode changed the length")
+    return bytes(out)
 
 
 def payload(old_hex: str, rec: dict, data_dir: Path = DATA_DIR) -> str:

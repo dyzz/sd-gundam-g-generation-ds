@@ -672,7 +672,7 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     for off, cell, slot in idbank["cells"]:
         if img.buf[off:off + len(cell)] != img.jp[off:off + len(cell)]:
             raise ValueError(f"renderB cell {slot}: another head writer got there first")
-        img.put(off, cell, f"ID name glyph renderB[{slot}]")
+        img.put(off, cell, f"renderB name / refit glyph [{slot}]")
 
     # trampoline Latin: proportional duplicates of the ZH-band Latin cells and the
     # advance table the 0x11A362 cave routine reads (utils/trampoline_latin.py)

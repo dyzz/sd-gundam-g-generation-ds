@@ -3827,12 +3827,55 @@ def gate_idcmd_name_glyphs(rep, ctx):
     if stale:
         fails.append(f"{len(stale)} renderB string(s) differ from their zh "
                      f"text (run build/encode_renderb_names.py), e.g. {stale[0]['text']!r}")
+    # (4) the native Latin / symbol cells refit to the hanzi rows 3..13
+    refit = IN.refit_cells()
+    off_refit = [k for k, cell in refit.items()
+                 if az[XL.RENDERB_OFF + k * XL.RENDERB_CELL:][:XL.RENDERB_CELL] != cell]
+    if off_refit:
+        fails.append(f"{len(off_refit)} refit cell(s) missing from renderB, e.g. slot {off_refit[0]}")
+    # (5) the mode0 description banks carry no 12x12 atlas glyph
+    for name in sorted(RN.BANK_FILES):
+        raw = ctx["cand_file"](name)
+        i, left = 0, 0
+        while i < len(raw):
+            if raw[i] >= 0xE0 and i + 1 < len(raw):
+                t = (raw[i] << 8) | raw[i + 1]
+                if t < 0xF000 and t - SLOT_DEBIAS >= ZH_SLOT_MIN:
+                    left += 1
+                i += 2
+            else:
+                i += 1
+        if left:
+            fails.append(f"{name}: {left} ZH-band (12x12) glyph token(s) left in a mode0 bank")
+    # (6) BtlScene_SpDefLabelIndex memcmps the first 4 bytes of a mecha's
+    # special-defence name against g_SpDefNames[18]: every mecha must find the
+    # label it finds in the JP game
+    def spdef_labels(a9):
+        def head(p):
+            f = _ram_to_file(a9, p)
+            return bytes(a9[f:f + 4]) if f is not None else None
+        names = [head(struct.unpack_from("<I", a9, RN.SPDEF_CMP + 4 * i)[0])
+                 for i in range(RN.SPDEF_CMP_N)]
+        out = {}
+        for m in range((RN.SPDEF_END - RN.SPDEF_TABLE) // RN.SPDEF_STRIDE):
+            p = struct.unpack_from("<I", a9, RN.SPDEF_TABLE + m * RN.SPDEF_STRIDE)[0]
+            h = head(p) if p else None
+            if h is not None:
+                out[m] = next((i for i, n in enumerate(names) if n == h), None)
+        return out
+    lj, lz = spdef_labels(ctx["jp_a9"]), spdef_labels(az)
+    drift = [m for m in lj if lz.get(m) != lj[m]]
+    if drift:
+        fails.append(f"{len(drift)} mecha(s) find another special-defence label than in JP, "
+                     f"e.g. mecha {drift[0]}: {lz.get(drift[0])} vs JP {lj[drift[0]]}")
     if fails:
         rep.add("idcmd_name_glyphs", False, "; ".join(fails))
     else:
         n_reuse = sum(e["reuse"] for e in reg.values())
         rep.add("idcmd_name_glyphs", True,
-                f"{len(names)} ID names + {len(tg)} renderB names/summaries/skills byte-exact; "
+                f"{len(names)} ID names + {len(tg)} renderB names/summaries/skills/labels byte-exact; "
+                f"{len(refit)} refit cells; 4 description banks all 8px; "
+                f"special-defence label lookup = JP for {len(lj)} mechas; "
                 f"{len(reg)} name glyphs in renderB "
                 f"({n_reuse} identity reuse, {len(reg) - n_reuse} allocated, 0 drawn by other text)")
 

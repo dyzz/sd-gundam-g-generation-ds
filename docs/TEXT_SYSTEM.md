@@ -127,10 +127,10 @@ reproduction + shipped-byte analysis; enforced by `bank_onebyte_regression` and
 | briefing blobs (`data/zh/placements/briefing_blobs.json`) | renderA-direct | safe (0x09 '…' padding is canonical) |
 | idcmd detail pool (`data/zh/placements/idcmd_detail_pool.json`) | renderA-direct | safe |
 | event text blocks | script/pointer records | n/a (text fields are annotations) |
-| battle effect banks (`1da/1db/1df/1e0`) | **trampoline** | forbidden unless in the record's JP span (zh_hex required by the build) |
+| battle effect banks (`1da/1db/1df/1e0`) | **trampoline**, mode0 only (`SkillDesc_Draw`, `StatusScr_Draw*`, `BstgList_DrawIDCmdText`, `BstgS_UnitInfo_Draw*`) | forbidden unless in the record's JP span (zh_hex required by the build). The build compiles every ZH-band hanzi of the zh_hex into the renderB name face (`utils/renderb_names.transcode`: same length, a shorter token's NUL padding goes before its line's own 00); gate `idcmd_name_glyphs` checks no ZH-band glyph is left. Dictionary macros 375 觉悟 and 1000 气度 still expand to ZH-band |
 | resident caves / ui names / battle name pool / post dict labels | **trampoline** | forbidden unless in the record's HEAD payload |
 | **ID-command names** (`characters.json` `ids[].name.zh`, compiled by `utils/idcmd_names.py`) | trampoline, **renderB only** (8px advance, 8×12 name glyphs) | renderB-native punctuation/digits/Latin only (、。…！？『』（）・ー 1 2 3 D I M S); every Chinese character is a registered renderB slot (`data/font/idname_glyphs.json`), never a ZH-band atlas token (§5 ID-command names) |
-| **pilot / unit / weapon names, ID-command summaries, pilot-skill names** (char-DB +4, master table +0 and weapon sub-records, IDCmdTable +8, skill table `0xFC648` +0; `utils/renderb_names.py`) | trampoline, **renderB only** — every reader is mode0: the speaker plate (JP `MsgWin_DrawText` inits it in mode0), `Pilot_GetIDCmdText` (ID list, 8 codes), `Pilot_GetSkillNameIfLearned` / `Pilot_GetLearnedSkillName` (配属 ID-ability column, level-up window) | same as ID-command names: registered 8×12 renderB slots + renderB-native Latin/digits/punctuation (ASCII `( ) +` draw as （ ）＋, `-` as the JP dash 338; a summary's `{SLOT:n}` stays native glyph n, e.g. ↑ 2034, % 2022); payloads re-encoded in place by `build/encode_renderb_names.py`, byte-checked by gate `idcmd_name_glyphs`. An entry qualifies only when every pointer site aiming into it is one of these fields; entries another reader also reaches (ui.json ability labels sharing 月光蝶 / 光之翼 / DG细胞, MS-ability and label sites) stay ZH-band |
+| **pilot / unit / weapon names, ID-command summaries, pilot-skill names, special-defence names, mode0 labels** (char-DB +4, master table +0 and weapon sub-records, IDCmdTable +8, skill table `0xFC648` +0, special-defence table `0xE71B0` +0 and its `g_SpDefNames` memcmp table `0x1B60DC`, the labels of `MODE0_LABELS`; `utils/renderb_names.py`) | trampoline, **renderB only** — every reader is mode0: the speaker plate (JP `MsgWin_DrawText` inits it in mode0), `Pilot_GetIDCmdText` (ID list, 8 codes), `Pilot_GetSkillNameIfLearned` / `Pilot_GetLearnedSkillName` (配属 ID-ability column, level-up window) | same as ID-command names: registered 8×12 renderB slots + renderB-native Latin/digits/punctuation (ASCII `( ) +` draw as （ ）＋, `-` as the JP dash 338; a summary's `{SLOT:n}` stays native glyph n, e.g. ↑ 2034, % 2022); payloads re-encoded in place by `build/encode_renderb_names.py`, byte-checked by gate `idcmd_name_glyphs`. An entry qualifies only when every pointer site aiming into it is one of these fields; entries another reader also reaches (ui.json ability labels sharing 月光蝶 / 光之翼 / DG细胞, MS-ability and label sites) stay ZH-band |
 
 The renderB 8×16 charset (all 224 one-byte slots, kana ordering, the +4/+5 敵-skip
 alignment law, punctuation tail) is catalogued in `data/renderb_charset.json` — decode
@@ -208,7 +208,10 @@ the translation does too, and one glyph per character serves every source.
 
 The JP game draws every ID-command name (the 名台词 title) through the trampoline
 with renderB: 8px advance, kanji ink in a 7×12 box (columns 1..7, rows 2..13, shadow
-one row straight below).  Every surface truncates **at runtime by glyph-code count**,
+one row straight below).  The MuzaiPixel hanzi are 11 rows tall and sit on rows 3..13,
+the rows of the renderB digits; the JP Latin capitals and the symbols set with them
+(12 rows, 2..13) are refit to rows 3..13 (`refit` map of the registry, cells derived
+from the JP ROM), so a line's hanzi, letters and digits share one height.  Every surface truncates **at runtime by glyph-code count**,
 so the full line is stored and each screen shows its own prefix:
 
 | surface | call site | codes shown |
@@ -237,7 +240,7 @@ The translation keeps that design:
   string and every `data/zh` ptr string, macros expanded).  Cells are the MuzaiPixel
   8×12 bitmap font (SIL OFL 1.1, `data/font/OFL-MuzaiPixel.txt`) rendered at 12px into
   the renderB grammar.  Regenerate with
-  `build/generate_idname_glyphs.py --font MZPXorig.ttf --rom <built ROM>` after a name
+  `build/generate_idname_glyphs.py --font MZPXorig.ttf --rom <built ROM> --jp <JP ROM>` after a name
   edit adds a character (it keeps existing slots).
 * **Encoding** — registered characters encode as their slot; punctuation, digits and
   Latin letters as the renderB-native glyph; `·` draws with renderB `・` and `—` with

@@ -188,6 +188,14 @@ def _btlline_slot(payload: bytes, size: int, jp_slot: bytes, where: str) -> byte
     return bytes(out)
 
 
+def _renderb_bank(payload: bytes) -> bytes:
+    """Description banks draw in mode0 (renderB): their ZH-band hanzi are
+    compiled to the renderB name face (utils/renderb_names.transcode); the
+    zh_hex in data/zh/files/battle stays the ZH-band source."""
+    from . import renderb_names
+    return renderb_names.transcode(payload)
+
+
 def _write_padded(buf: bytearray, offset: int, payload: bytes, size: int, where: str):
     if len(payload) > size:
         raise ValueError(f"{where}: encoded payload {len(payload)} B exceeds its {size}-byte slot")
@@ -206,12 +214,16 @@ def _build_edits(table: dict, jp: bytes) -> bytes:
                 "must carry zh_hex (byte-preserving; see BANK_SURFACE_FILES note)")
         where = f"{table['file']} edit @{rec['offset']}"
         payload = _record_bytes(rec)
+        if is_bank:
+            payload = _renderb_bank(payload)
         if table["file"] in BTLLINE_FILES and len(payload) <= rec["size"]:
             payload = _btlline_slot(payload, rec["size"], jp[off:off + rec["size"]], where)
         _write_padded(buf, off, payload, rec["size"], where)
     append = table.get("append")
     if append is not None:
         _write_padded_tail = _record_bytes(append)
+        if is_bank:
+            _write_padded_tail = _renderb_bank(_write_padded_tail)
         size = append["size"]
         if len(_write_padded_tail) > size:
             raise ValueError(f"{table['file']} append: payload exceeds {size} B")

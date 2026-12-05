@@ -16,7 +16,9 @@ and uses the same 8px glyph box:
   with a token scan; gate ``idcmd_name_glyphs`` re-proves it on every ROM).
   Cells are 7x12 bitmaps derived from MuzaiPixel (SIL OFL 1.1, see
   ``data/font/OFL-MuzaiPixel.txt``) drawn in the renderB grammar: ink columns
-  1..7, rows 2..13, shadow one row straight below.
+  1..7, the 11-row hanzi on rows 3..13 (the renderB digit rows), shadow one
+  row straight below; the registry's ``refit`` cells redraw the 12-row native
+  Latin letters and symbols to the same rows.
 * Encoding — surface ``idname``: registered characters encode as their slot;
   punctuation, digits and Latin letters encode as the renderB-native glyph
   (one byte where renderB has one: 、。…！？『』（）・ 1 2 3 D I M S).  ``·``
@@ -111,6 +113,12 @@ def registry_cells(data_dir: Path = DATA_DIR) -> dict[int, bytes]:
     return {int(s): bytes.fromhex(e["cell"]) for s, e in load_registry(data_dir)["slots"].items()}
 
 
+def refit_cells(data_dir: Path = DATA_DIR) -> dict[int, bytes]:
+    """Native Latin / symbol cells redrawn to the hanzi rows 3..13."""
+    return {int(s): bytes.fromhex(e["cell"])
+            for s, e in load_registry(data_dir).get("refit", {}).items()}
+
+
 def encode(text: str, data_dir: Path = DATA_DIR) -> bytes:
     reg, nat = registry_slots(data_dir), native_slots(data_dir)
     out = bytearray()
@@ -189,7 +197,7 @@ def build_bank(jp_arm9: bytes, characters: dict, data_dir: Path = DATA_DIR) -> d
     if BANK_RAM + len(bank) > BANK_LIMIT:
         raise ValueError(f"ID name bank {len(bank)} B overruns {BANK_LIMIT:#x}")
     cells = [(L.RENDERB_OFF + slot * CELL_BYTES, cell, slot)
-             for slot, cell in sorted(registry_cells(data_dir).items())]
+             for slot, cell in sorted({**refit_cells(data_dir), **registry_cells(data_dir)}.items())]
     return {"ram": BANK_RAM, "bytes": bytes(bank), "edits": edits, "cells": cells}
 
 

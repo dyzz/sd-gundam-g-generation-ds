@@ -142,7 +142,10 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   cells: they live in renderB slots owned by `data/font/idname_glyphs.json`
   (identity reuse or token-scan-proven unused); never hand out one of those
   slots to other text.  After editing a name's `zh`, run
-  `build/generate_idname_glyphs.py` then `build/encode_renderb_names.py`.
+  `build/generate_idname_glyphs.py --font MZPXorig.ttf --rom <built> --jp <JP ROM>`
+  then `build/encode_renderb_names.py`.  The four description banks
+  (1da/1db/1df/1e0) keep ZH-band hanzi in zh_hex; the build compiles them to the
+  renderB face, so edit them as before and regenerate the glyphs.
 * Growing a pooled string: ui bank heap-safe gaps, resident-cave zero runs, then
   ledger-vacated spans (`data/zh/placements/relocation_ledger.json` is the
   anti-double-allocation record; NEVER hand out pool bytes without going through it).

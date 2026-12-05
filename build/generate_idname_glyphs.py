@@ -18,9 +18,19 @@ For every Chinese character those names use:
      charmap registration uses, and whose token is safe.
 
 Cells are drawn the renderB way: the font at 12px, monochrome, ink columns
-1..7 and rows 2..13 of the 8x16 cell, then a shadow one row straight below.
+1..7 of the 8x16 cell with the 11-row MuzaiPixel hanzi on rows 3..13 (the
+rows of the renderB digits), then a shadow one row straight below.
 
-    python build/generate_idname_glyphs.py --font MZPXorig.ttf --rom built.nds
+Height refit: the JP renderB Latin capitals and the symbols drawn with them
+are 12 rows tall (rows 2..13), one row taller than the hanzi and the digits.
+Every such native glyph (a non-kana, non-CJK slot whose ink starts on row 2)
+is redrawn 11 rows tall: a glyph reaching row 13 loses its most redundant
+row (the rows above it move down one), a shorter one moves down one row.
+The cells come from the JP ROM (``--jp``) and go to the registry's
+``refit`` map; the build writes them over the native slots, so every renderB
+Latin letter, the ↑ % ／ （ ） ！ ？ symbols and the hanzi share rows 3..13.
+
+    python build/generate_idname_glyphs.py --font MZPXorig.ttf --rom built.nds --jp jp.nds
 """
 from __future__ import annotations
 
@@ -38,7 +48,8 @@ from utils import idcmd_names as IN  # noqa: E402
 OUT = REPO / "data" / IN.REGISTRY_REL
 FONT_PX = 12
 INK_W, INK_H = 7, 12          # face box inside the 8x16 cell
-INK_X, INK_Y = 1, 2           # renderB kanji ink origin
+INK_X, INK_Y = 1, 3           # hanzi ink origin: rows 3..13, the renderB digit rows
+REFIT_TOP, REFIT_BOTTOM = 2, 13  # native glyphs starting on row 2 are refit to rows 3..13
 
 
 def glyph_mask(font, ch: str) -> list[list[bool]] | None:
@@ -60,6 +71,48 @@ def glyph_mask(font, ch: str) -> list[list[bool]] | None:
             if px[y][x] and (x >= INK_W or y >= INK_H):
                 raise ValueError(f"{ch!r}: ink at ({x},{y}) outside the {INK_W}x{INK_H} box")
     return [r[:INK_W] for r in px[:INK_H]]
+
+
+def _is_kana(ch: str) -> bool:
+    return 0x3040 <= ord(ch) <= 0x30FF or ch == "々"
+
+
+def _cell_px(raw: bytes) -> list[list[int]]:
+    return [[(raw[(y * 8 + x) // 4] >> (((y * 8 + x) % 4) * 2)) & 3 for x in range(8)]
+            for y in range(16)]
+
+
+def _px_cell(ink: list[list[int]]) -> bytes:
+    """2bpp cell of an ink map (1 = ink), with the renderB shadow (2) one row below."""
+    px = [[1 if v == 1 else 0 for v in r] for r in ink]
+    for y in range(15, 0, -1):
+        for x in range(8):
+            if px[y - 1][x] == 1 and px[y][x] == 0:
+                px[y][x] = 2
+    raw = bytearray(IN.CELL_BYTES)
+    for y in range(16):
+        for x in range(8):
+            b = y * 8 + x
+            raw[b // 4] |= px[y][x] << ((b % 4) * 2)
+    return bytes(raw)
+
+
+def refit_cell(raw: bytes) -> bytes | None:
+    """The native cell redrawn on rows 3..13, or None when it needs no refit."""
+    ink = [[1 if v == 1 else 0 for v in r] for r in _cell_px(raw)]
+    rows = [y for y in range(16) if any(ink[y])]
+    if not rows or rows[0] != REFIT_TOP:
+        return None
+    bottom = rows[-1]
+    if bottom < REFIT_BOTTOM:                     # shorter: move down one row
+        drop = 15
+    else:                                         # 12 rows: drop the most redundant row
+        drop = min(range(REFIT_TOP + 1, bottom + 1),
+                   key=lambda y: (sum(a != b for a, b in zip(ink[y], ink[y - 1])),
+                                  abs(y - (REFIT_TOP + bottom) / 2), y))
+    out = ink[:drop] + ink[drop + 1:]
+    out = [[0] * 8] + out                         # rows above `drop` move down one
+    return _px_cell(out)
 
 
 def renderb_cell(mask: list[list[bool]]) -> bytes:
@@ -84,6 +137,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--font", required=True, type=Path, help="MuzaiPixel MZPXorig.ttf")
     ap.add_argument("--rom", required=True, type=Path, help="a built ZH ROM of the current data")
+    ap.add_argument("--jp", required=True, type=Path, help="the JP ROM (native cells to refit)")
     args = ap.parse_args()
 
     import ndspy.rom
@@ -96,11 +150,17 @@ def main() -> int:
     old = json.loads(OUT.read_text())["slots"] if OUT.exists() else {}
 
     from utils import renderb_names as RN
-    sources = list(IN.names(chars).values()) + RN.texts(data)
+    sources = list(IN.names(chars).values()) + RN.texts(data) + RN.bank_texts(data)
     need = sorted({IN.ALIASES.get(c, c) for t in sources for c in t})
     native = IN.native_slots(data)
-    cjk = [c for c in need if IN.is_cjk(c)]
-    missing = [c for c in need if not IN.is_cjk(c) and c not in native]
+    # a fullwidth Latin letter whose halfwidth form is native gets its own slot
+    # with the halfwidth glyph: a twin that draws the same but encodes apart
+    # (TP装甲 / ＴP装甲／G装甲 must differ in their first four bytes for the
+    # battle scene's special-defence label lookup, BtlScene_SpDefLabelIndex)
+    twins = {c: chr(ord(c) - 0xFEE0) for c in need
+             if 0xFF21 <= ord(c) <= 0xFF5A and c not in native and chr(ord(c) - 0xFEE0) in native}
+    cjk = [c for c in need if IN.is_cjk(c)] + sorted(twins)
+    missing = [c for c in need if not IN.is_cjk(c) and c not in native and c not in twins]
     if missing:
         raise SystemExit(f"non-CJK characters without a renderB glyph: {''.join(missing)}")
 
@@ -143,28 +203,53 @@ def main() -> int:
     for c, s in zip(todo, pool):
         slots[s] = (c, False)
 
+    from utils.extract import layout as L
+    jp9 = bytes(ndspy.rom.NintendoDSRom.fromFile(str(args.jp)).arm9)
+    refit = {}
+    for s in sorted(rc, key=int):
+        ch = rc[s].get("char")
+        if (not ch or IN.is_cjk(ch) or _is_kana(ch) or rc[s].get("kind") in ("kana", "hanzi")
+                or not 0 <= int(s) < IN.RENDERB_SLOTS):
+            continue
+        off = L.RENDERB_OFF + int(s) * IN.CELL_BYTES
+        cell = refit_cell(jp9[off:off + IN.CELL_BYTES])
+        if cell is not None:
+            refit[s] = {"char": ch, "cell": cell.hex()}
+    clash = sorted(set(map(int, refit)) & set(slots))
+    if clash:
+        raise SystemExit(f"refit slots also allocated to name glyphs: {clash}")
+
     font = ImageFont.truetype(str(args.font), FONT_PX)
     out = {}
     for s in sorted(slots):
         c, reuse = slots[s]
+        if c in twins:
+            src = str(native[twins[c]])
+            cell = (refit[src]["cell"] if src in refit else
+                    jp9[L.RENDERB_OFF + int(src) * IN.CELL_BYTES:][:IN.CELL_BYTES].hex())
+            out[str(s)] = {"char": c, "reuse": False, "cell": cell, "twin_of": twins[c]}
+            continue
         m = glyph_mask(font, c)
         if m is None:
             raise SystemExit(f"{c!r} is not in {args.font.name}")
         out[str(s)] = {"char": c, "reuse": reuse, "cell": renderb_cell(m).hex()}
     doc = {
         "_about": ("renderB name glyphs for the ID-command names (utils/idcmd_names.py) and "
-                   "the pilot / unit / weapon names (utils/renderb_names.py): renderB slot -> "
+                   "the renderB names, summaries, labels and description banks "
+                   "(utils/renderb_names.py): renderB slot -> "
                    "character + 32-byte 2bpp 8x16 cell written over the renderB UI font "
                    "(arm9 0x133F14 + slot*32). reuse=true: the slot's renderB identity is "
-                   "already this character. Generated by build/generate_idname_glyphs.py; "
+                   "already this character. refit: native Latin/symbol cells redrawn 11 rows "
+                   "tall to the hanzi rows 3..13. Generated by build/generate_idname_glyphs.py; "
                    "do not hand-edit."),
         "font": {"name": "MuzaiPixel", "file": args.font.name,
                  "sha256": hashlib.sha256(args.font.read_bytes()).hexdigest(),
                  "px": FONT_PX, "license": "SIL OFL 1.1 (data/font/OFL-MuzaiPixel.txt)"},
         "counts": {"chars": len(out), "reuse": sum(v["reuse"] for v in out.values()),
                    "allocated": sum(not v["reuse"] for v in out.values()),
-                   "free_after": len(pool) - len(todo)},
+                   "free_after": len(pool) - len(todo), "refit": len(refit)},
         "slots": out,
+        "refit": refit,
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
     print(f"{OUT.relative_to(REPO)}: {doc['counts']}")
