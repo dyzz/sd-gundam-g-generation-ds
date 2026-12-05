@@ -137,7 +137,8 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   (3) paint the cell surgically (WQY 12px raster + drop-shadow grammar per
   docs/TEXT_SYSTEM.md) and verify the crop.  If WQY renders a glyph badly at 12px
   (e.g. β descender), copy a proven bitmap cell byte-exact instead.
-* Name glyphs (ID-command names and pilot / unit / weapon names) are not atlas
+* Name glyphs (ID-command names, pilot / unit / weapon names, ID summaries and
+  pilot-skill names) are not atlas
   cells: they live in renderB slots owned by `data/font/idname_glyphs.json`
   (identity reuse or token-scan-proven unused); never hand out one of those
   slots to other text.  After editing a name's `zh`, run
@@ -148,8 +149,10 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 * The `zh` fields of `data/zh/units.json` / `characters.json` are ANNOTATIONS
   mirroring placement bytes: regenerate them with the per-surface decoder
   (trampoline: renderB for one-byte, ZH-band for 2-byte) — a stage-decoder sync
-  writes false 来/メ pollution.  Exception: the pilot / unit / weapon names of
-  `utils/renderb_names.py` are encoded FROM `zh` (renderB name face).
+  writes false 来/メ pollution.  Exception: the strings of
+  `utils/renderb_names.py` (pilot / unit / weapon names, ID summaries, skill
+  names) are encoded FROM `zh` (renderB name face); an in-place summary / skill
+  entry with no zh source is encoded from its placement `text`.
 
 ## Verification (what "done" means)
 

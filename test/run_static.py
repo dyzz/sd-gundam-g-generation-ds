@@ -50,7 +50,7 @@ in-game failure the gate protects against.
   glyph_width                 the too-wide-line blank/freeze class (ZH must fit JP field)
   field_width_budgets         box-title overflow / heap-garbage titles on the ID screens
   assignment_unit_name_budget 配属 unit names wider than its exact 120px reservation
-  label_render_consistency    mixed-size "floating" glyphs in one label list
+  label_render_consistency    pilot-skill labels all 8px renderB (no floats)
   unit_weapon_names           unit/weapon name garbage or coverage regression
   weapon_name_width           pre-battle current-weapon 96px row overrun / black-screen freeze
   id_command_names            ID-command name/summary/detail garbage or coverage loss
@@ -3224,68 +3224,46 @@ def gate_field_width_budgets(rep, ctx):
 
 
 def gate_label_render_consistency(rep, ctx):
-    """The ID-ability labels stack as one vertical list and must render uniformly:
-    (a) all group members from ONE store class (all relocated-bank or all
-    resident — a mixed group renders one label at a different size/baseline);
-    (b) no label may mix atlas-band CJK (12px) with UI-band CJK (8px) in one field
-    (the 'floating glyph' defect)."""
+    """The pilot-skill labels (ID-ability panel, skill table 0xFC648 +0) stack as
+    one list and must render in ONE face.  Under the JP mode0 rule they are
+    renderB names (utils/renderb_names.py, byte-exact per idcmd_name_glyphs), so
+    no referenced skill label may carry a ZH-band atlas token (slot >= 2196):
+    one would draw 12px next to its 8px neighbours (the 'floating glyph'
+    defect), and every translated label must be a renderB target."""
+    from utils import renderb_names as RN
     a9 = ctx["a9"]
-    cm = ctx["cm"]
-    exp = _fref_off_expander(a9, PRIMARY_DICT_OFF)
-    rev = {}
-    for ch, s in cm.zh_slots.items():
-        rev.setdefault(int(s), ch)
-    for s, ch in cm.jp_slots.items():
-        rev.setdefault(int(s), ch)
-
-    def atlas_cjk(slots):
-        """Known atlas-band CJK content (glyphs past the charmap decode as nothing —
-        matching is therefore by known-prefix, not exact equality)."""
-        return "".join(rev.get(s, "") for s, at in slots
-                       if at and rev.get(s) and _is_ideograph(rev[s]))
-
-    def find_member(key):
-        for w in range(ABILITY_TABLE_LO, min(ABILITY_TABLE_HI, len(a9) - 4), 4):
-            p = struct.unpack_from("<I", a9, w)[0]
-            f = _ram_to_file(a9, p)
-            if f is None or f < 0x1000 or a9[f] == 0:
-                continue
-            slots = _decode_render_slots(a9, f, exp)
-            if len(slots) > 10:
-                continue
-            if atlas_cjk(slots).startswith(key):
-                return p, ("relocated-bank" if p >= DEAD_BANK_RAM_LO else "resident"), slots
-        return None
-
-    group = [("领导(力)", "领导"), ("NT等级N", "等级"), ("移动力UP", "移动")]
-    members = []
-    for label, key in group:
-        m = find_member(key)
-        if m:
-            members.append((label, *m))
-    if len(members) < 2:
-        rep.skip("label_render_consistency", "ID-ability display group not located in this build")
-        return
-    regions = {lab: reg for lab, _p, reg, _s in members}
-    floats = []
-    for lab, _p, _reg, slots in members:
-        a_cjk = [s for s, at in slots if at and rev.get(s) and _is_ideograph(rev[s])]
-        b_cjk = [s for s, at in slots if not at and rev.get(s) and _is_ideograph(rev[s])]
-        if a_cjk and b_cjk:
-            floats.append(lab)
-    mixed = len(set(regions.values())) > 1
-    if mixed or floats:
+    rb = RN.skip_ram()
+    seen, atlas, foreign = set(), [], []
+    for w in range(RN.SKILL_TABLE, RN.SKILL_END, RN.SKILL_STRIDE):
+        p = struct.unpack_from("<I", a9, w)[0]
+        f = _ram_to_file(a9, p)
+        if f is None or f < 0x1000 or a9[f] == 0 or p in seen:
+            continue                      # empty record (pointer 0 / null)
+        seen.add(p)
+        i = f
+        while a9[i]:
+            if a9[i] >= 0xE0:
+                tok = (a9[i] << 8) | a9[i + 1]
+                if tok < 0xF000 and tok - SLOT_DEBIAS >= ZH_SLOT_MIN:
+                    atlas.append(p)
+                    break
+                i += 2
+            else:
+                i += 1
+        if p >= 0x02180000 and p not in rb:
+            foreign.append(p)
+    if atlas or foreign:
         msg = []
-        if mixed:
-            msg.append("group renders from MIXED stores: " +
-                       ", ".join(f"{lab}={reg}@{p:#x}" for lab, p, reg, _ in members))
-        if floats:
-            msg.append(f"atlas/UI-band float inside: {floats}")
+        if atlas:
+            msg.append(f"{len(atlas)} skill label(s) carry 12px atlas tokens, e.g. {atlas[0]:#x}")
+        if foreign:
+            msg.append(f"{len(foreign)} relocated skill label(s) are not renderB targets, "
+                       f"e.g. {foreign[0]:#x}")
         rep.add("label_render_consistency", False, "; ".join(msg))
     else:
         rep.add("label_render_consistency", True,
-                f"ID-ability label group store-uniform ({next(iter(regions.values()))}), no floats "
-                f"[{', '.join(lab for lab, *_ in members)}]")
+                f"{len(seen)} referenced pilot-skill labels: all in the 8px renderB face, "
+                "0 atlas tokens")
 
 
 def _scan_name_string(a9, foff, atlas_n, depth=0):
@@ -3550,7 +3528,7 @@ def gate_id_command_names(rep, ctx, update=False):
             if foff is None or az[foff] == 0:
                 rec[fieldname] = (False, 0)
                 continue
-            issues, zh = scan2(foff, name_field=fieldname == "name")
+            issues, zh = scan2(foff, name_field=fieldname in ("name", "summary"))
             rec[fieldname] = (zh, len(issues))
             cov[fieldname][1] += 1
             if zh:
@@ -3843,18 +3821,18 @@ def gate_idcmd_name_glyphs(rep, ctx):
     stale = []
     for t in tg:
         f = _ram_to_file(az, t["ram"])
-        raw = IN.encode(t["text"]) + b"\0"
+        raw = RN.encode(t["text"]) + b"\0"
         if f is None or az[f:f + len(raw)] != raw:
             stale.append(t)
     if stale:
-        fails.append(f"{len(stale)} renderB pilot/unit/weapon name(s) differ from their zh "
+        fails.append(f"{len(stale)} renderB string(s) differ from their zh "
                      f"text (run build/encode_renderb_names.py), e.g. {stale[0]['text']!r}")
     if fails:
         rep.add("idcmd_name_glyphs", False, "; ".join(fails))
     else:
         n_reuse = sum(e["reuse"] for e in reg.values())
         rep.add("idcmd_name_glyphs", True,
-                f"{len(names)} ID names + {len(tg)} pilot/unit/weapon names byte-exact; "
+                f"{len(names)} ID names + {len(tg)} renderB names/summaries/skills byte-exact; "
                 f"{len(reg)} name glyphs in renderB "
                 f"({n_reuse} identity reuse, {len(reg) - n_reuse} allocated, 0 drawn by other text)")
 

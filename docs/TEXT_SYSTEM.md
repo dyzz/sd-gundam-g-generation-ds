@@ -130,7 +130,7 @@ reproduction + shipped-byte analysis; enforced by `bank_onebyte_regression` and
 | battle effect banks (`1da/1db/1df/1e0`) | **trampoline** | forbidden unless in the record's JP span (zh_hex required by the build) |
 | resident caves / ui names / battle name pool / post dict labels | **trampoline** | forbidden unless in the record's HEAD payload |
 | **ID-command names** (`characters.json` `ids[].name.zh`, compiled by `utils/idcmd_names.py`) | trampoline, **renderB only** (8px advance, 8×12 name glyphs) | renderB-native punctuation/digits/Latin only (、。…！？『』（）・ー 1 2 3 D I M S); every Chinese character is a registered renderB slot (`data/font/idname_glyphs.json`), never a ZH-band atlas token (§5 ID-command names) |
-| **pilot / unit / weapon names** (char-DB, master table, weapon sub-records; `utils/renderb_names.py`) | trampoline, **renderB only** — every reader is mode0, the speaker plate included (JP `MsgWin_DrawText` inits the plate in mode0) | same as ID-command names: registered 8×12 renderB slots + renderB-native Latin/digits/punctuation (ASCII `( ) +` draw as （ ）＋, `-` as the JP dash 338); payloads re-encoded in place by `build/encode_renderb_names.py`, byte-checked by gate `idcmd_name_glyphs`. Entries another pointer also reaches (ui.json ability labels sharing 月光蝶 / 光之翼 / DG细胞) stay ZH-band |
+| **pilot / unit / weapon names, ID-command summaries, pilot-skill names** (char-DB +4, master table +0 and weapon sub-records, IDCmdTable +8, skill table `0xFC648` +0; `utils/renderb_names.py`) | trampoline, **renderB only** — every reader is mode0: the speaker plate (JP `MsgWin_DrawText` inits it in mode0), `Pilot_GetIDCmdText` (ID list, 8 codes), `Pilot_GetSkillNameIfLearned` / `Pilot_GetLearnedSkillName` (配属 ID-ability column, level-up window) | same as ID-command names: registered 8×12 renderB slots + renderB-native Latin/digits/punctuation (ASCII `( ) +` draw as （ ）＋, `-` as the JP dash 338; a summary's `{SLOT:n}` stays native glyph n, e.g. ↑ 2034, % 2022); payloads re-encoded in place by `build/encode_renderb_names.py`, byte-checked by gate `idcmd_name_glyphs`. An entry qualifies only when every pointer site aiming into it is one of these fields; entries another reader also reaches (ui.json ability labels sharing 月光蝶 / 光之翼 / DG细胞, MS-ability and label sites) stay ZH-band |
 
 The renderB 8×16 charset (all 224 one-byte slots, kana ordering, the +4/+5 敵-skip
 alignment law, punctuation tail) is catalogued in `data/renderb_charset.json` — decode
@@ -200,10 +200,11 @@ Record grammar: `00 05<id> 00 [line1] 00 03 [line2] 00 03 00 01`.
 ### ID-command names (8×12 renderB face) — `utils/idcmd_names.py`
 
 The same registry (`data/font/idname_glyphs.json`) also carries the pilot, unit
-and weapon names (`utils/renderb_names.py`, §3): the JP original draws every
-name in renderB, so the translation does too, and one glyph per character serves
-both.  `build/generate_idname_glyphs.py` collects the characters of both sources;
-`build/encode_renderb_names.py` then rewrites the name payloads.
+and weapon names, the ID-command summaries and the pilot-skill names
+(`utils/renderb_names.py`, §3): the JP original draws all of them in renderB, so
+the translation does too, and one glyph per character serves every source.
+`build/generate_idname_glyphs.py` collects the characters of all sources;
+`build/encode_renderb_names.py` then rewrites the payloads.
 
 The JP game draws every ID-command name (the 名台词 title) through the trampoline
 with renderB: 8px advance, kanji ink in a 7×12 box (columns 1..7, rows 2..13, shadow

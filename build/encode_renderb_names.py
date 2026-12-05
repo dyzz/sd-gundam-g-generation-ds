@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Re-encode the pilot / unit / weapon name payloads in the renderB name face.
+"""Re-encode the renderB name payloads (names, ID summaries, skill names).
 
 utils/renderb_names.py lists the placement entries; each payload becomes
 prefix + the renderB encoding of the name (data/font/idname_glyphs.json,
