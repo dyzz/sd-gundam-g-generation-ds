@@ -240,6 +240,9 @@ Guard: a uniformity detector (no label mixes atlas-CJK and renderB-CJK) + vision
   removed in ONE change, back to the JP layout (name 780..799, body 800..907,
   cursor 912..915).  The same lesson applies in reverse: undo every coupled
   site together; gate `dialogue_nameplate_geometry` now pins all of them JP.
+  The 编成 detail-plate 88px widen (0x54BE0 + 0x5487E, 10→11) was retired the
+  same day for the same reason; both immediates are back at JP 10 and pinned by
+  the same gate.
 
 ### A14. Narrow glyph advance = advance patch + ink-left-of-advance repaint, in ALL width models
 * **Believed:** minting narrow-paren glyphs (half-cell ink) was enough to make

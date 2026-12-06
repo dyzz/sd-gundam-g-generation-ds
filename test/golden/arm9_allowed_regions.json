@@ -112,16 +112,6 @@
    "what": "roster list controller trampoline (portrait/cursor sync fix)"
   },
   {
-   "lo": "0x05487E",
-   "hi": "0x054880",
-   "what": "编成 detail-plate name render width immediate 10->11 tiles (88px window)"
-  },
-  {
-   "lo": "0x054BE0",
-   "hi": "0x054BE2",
-   "what": "编成 detail-plate name widget create width immediate 10->11 tiles (88px window)"
-  },
-  {
    "lo": "0x054DBC",
    "hi": "0x054DD6",
    "what": "Pilot_GetIDCmdNameLen body: count glyph codes (a byte >= 0xE0 opens a two-byte token) instead of bytes"

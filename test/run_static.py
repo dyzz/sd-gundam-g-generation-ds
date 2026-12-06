@@ -542,6 +542,13 @@ NAMEPLATE_GEOMETRY_BYTES = {
     0x652E4: (bytes.fromhex("0a22"), bytes.fromhex("0e22")),
     0x65308: (bytes.fromhex("1430"), bytes.fromhex("1c30")),
 }
+# The 编成 detail-plate name row (OBJ text, LESSONS §A13) is JP 10 tiles
+# again (2026-12-06): widget create 0x54BE0 and redraw render 0x5487E must stay
+# EQUAL; the retired 88px widen set both to 11.  JP value -> retired value.
+FORMATION_PLATE_WIDTH_BYTES = {
+    0x54BE0: (bytes.fromhex("0a22"), bytes.fromhex("0b22")),
+    0x5487E: (bytes.fromhex("0a21"), bytes.fromhex("0b21")),
+}
 NAMEPLATE_HELPERS_OFF = 0x12D680
 NAMEPLATE_HELPERS_ORIG = bytes.fromhex(
     "249099655995a5999926599524999924"
@@ -722,7 +729,7 @@ WEAPON_NAME_BUDGET_PX = 96   # pre-battle current-weapon ctx 0x027C3308: stride8
 # 8px renderB codes (utils/renderb_names.py); the tightest surface is the JP
 # dialogue speaker plate, a 10-tile (80px) name surface, so the cap is 80px =
 # 10 codes (the battle focus/formation plates fit ~81px before the LV badge,
-# the 编成 detail plate 88px, the roster list 88px).  The longest names are 9
+# the 编成 detail plate is the JP 80px, the roster list 88px).  The longest names are 9
 # codes (阿斯兰（SEED）, 米利亚尔特（零式）) = 72px.
 PILOT_NAME_BUDGET_PX = 80
 # The complete state names fit the shared 80px ceiling; keep this empty.
@@ -986,7 +993,9 @@ def gate_dialogue_nameplate_geometry(rep, ctx):
     retired: names are 8px renderB and the longest (9 codes, 72px) fits the JP
     10-tile surface.  Every one of those sites must hold its JP value; a
     partial re-widen tears the plate, overlaps the body with the cursor tiles
-    (912) or corrupts the caller stack."""
+    (912) or corrupts the caller stack.  The 编成 detail-plate name row is
+    pinned here too: its two width immediates (create 0x54BE0, render 0x5487E)
+    are JP 10 tiles; the retired 88px widen set both to 11."""
     aj, az = ctx["jp_a9"], ctx["a9"]
     problems = []
     for off, (old, _widen) in NAMEPLATE_GEOMETRY_BYTES.items():
@@ -995,6 +1004,12 @@ def gate_dialogue_nameplate_geometry(rep, ctx):
             problems.append(f"JP @{off:#x}={got_j.hex()} != {old.hex()}")
         if got_z != old:
             problems.append(f"ZH @{off:#x}={got_z.hex()} != JP {old.hex()}")
+    for off, (old, _widen) in FORMATION_PLATE_WIDTH_BYTES.items():
+        got_j, got_z = aj[off:off + len(old)], az[off:off + len(old)]
+        if got_j != old:
+            problems.append(f"JP 编成 plate @{off:#x}={got_j.hex()} != {old.hex()}")
+        if got_z != old:
+            problems.append(f"ZH 编成 plate @{off:#x}={got_z.hex()} != JP {old.hex()}")
     n = len(NAMEPLATE_HELPERS_ORIG)
     if aj[NAMEPLATE_HELPERS_OFF:NAMEPLATE_HELPERS_OFF + n] != NAMEPLATE_HELPERS_ORIG:
         problems.append("JP helper-cave anchor differs from the recorded atlas bytes")
@@ -1014,7 +1029,7 @@ def gate_dialogue_nameplate_geometry(rep, ctx):
         rep.add("dialogue_nameplate_geometry", True,
                 f"{len(NAMEPLATE_GEOMETRY_BYTES)} plate/body/cursor/IF sites, helper area "
                 "0x12D680 and c31.bin all JP: 10-tile name surface 780..799, body "
-                "800..907, cursor 912..915")
+                "800..907, cursor 912..915; 编成 plate name row 10 tiles")
 
 
 def gate_engine_a_clamp_scope(rep, ctx):
@@ -5166,6 +5181,9 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
     expect_fail("move only the normal-dialogue cursor tile base to 916",
                 ["dialogue_nameplate_geometry"],
                 lambda c: mut_a9(c, 0x2BB00, bytes.fromhex("94030000")))
+    expect_fail("re-widen only the 编成 detail-plate name render to eleven tiles",
+                ["dialogue_nameplate_geometry"],
+                lambda c: mut_a9(c, 0x5487E, bytes.fromhex("0b21")))
     expect_fail("corrupt a map literal of the scoped row-stride clip cave",
                 ["glyph_row_clip"],
                 lambda c: mut_a9(c, GLYPH_ROW_CLIP_CAVE_OFF + len(GLYPH_ROW_CLIP_CAVE) - 4,

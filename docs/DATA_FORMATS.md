@@ -191,7 +191,7 @@ offsets into arm9, or bank-relative for the autoload banks):
 | `cutin_groups` | `1dc` | whole-file rebuild: per record `header` + encoded `zh` + terminator `00 03 00 01` + 4-byte alignment padding; the arm9 offset table is derived from this file at build time |
 | `table` | `b6e` | fixed-total-size name table rebuilt from entries at explicit offsets; `name_offset_words` patches the mirroring arm9 table |
 | `bio_bank` | `324`, `c4b` | fixed-total-size encyclopedia banks rebuilt from encoded biographies at explicit record offsets |
-| `graphics` | `42d`, `388`, `478`, `48a`, `c31` | raw-tile repaints `{offset, jp_hex, zh_hex}` with original-byte asserts (tiles, not text) |
+| `graphics` | `42d`, `388`, `478`, `48a` | raw-tile repaints `{offset, jp_hex, zh_hex}` with original-byte asserts (tiles, not text) |
 | `atlas_graphics` | `3d3`–`3d7` | static BG labels rebuilt from committed 12x12 atlas cells; clear boxes and clean donor rows are explicit, and shared-tile resources are copy-on-write repacked/deduplicated within their original capacity |
 | `settings_graphics` | `3e3`, `3e4` | paired settings canvases rebuilt from semantic descriptions and focused/unfocused button styles, with fixed-capacity copy-on-write repacking |
 | `name_list` | `1ea`, `b74`, `44a`, `b40` | NUL-terminated name lists rebuilt whole; `44a`/`b40` ARM9 offset tables rewritten by the build |

@@ -177,20 +177,6 @@
    "why": "companion detour that refreshes the portrait/detail state when the roster cursor moves, so the auto-populated panel tracks navigation."
   },
   {
-   "file_offset": "0x5487E",
-   "old_hex": "0a21",
-   "new_hex": "0b21",
-   "what": "编成 detail-plate name render width 10 -> 11 tiles",
-   "why": "the pilot-name row of the 编成/一览 detail plate is OBJ text: the redraw callback renders the char-DB name via 0x2014470(mode 1, width r1 in 8px tiles, tile base 0x83, pal 15).  The JP design width is 10 tiles = 80px (the JP max name is exactly 80px), which mid-glyph-clips 7-cell (84px) translated names (艾帕·西纳普斯 lost 斯's right half).  11 tiles = 88px fits every <=84px name.  Must match the widget create width at 0x54BE0 (same value feeds the scratch stride and the commit chunker; a mismatch interleaves the tile columns)."
-  },
-  {
-   "file_offset": "0x54BE0",
-   "old_hex": "0a22",
-   "new_hex": "0b22",
-   "what": "编成 detail-plate name widget width 10 -> 11 tiles",
-   "why": "companion of 0x5487E: the page-open widget create (0x2014358: width r2, tile 0x83, x=64 y=8) allocates the OBJ sprite arrangement and tile block for the plate name row.  Width 11 makes the arranger emit 32+32+16+8px sprites per half-row (x=64..152) and the commit chunker copy 4+4+2+1 tiles into OBJ tiles 0x83..0x98 — 0x97/0x98 verified free on every OAM state of this page (the next allocation starts at 0x0C8-band and the portrait stops at 0x52).  Proven live: 艾帕·西纳普斯 renders complete, frame diff vs the 80px build is exactly the 斯-completion pixels."
-  },
-  {
    "file_offset": "0x5693C",
    "old_hex": "9f020000",
    "new_hex": "ab020000",
