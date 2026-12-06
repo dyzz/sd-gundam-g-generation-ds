@@ -1,5 +1,5 @@
 {
- "_about": "Reviewed chapter-title translations for both title streams in the 101-record ARM9 stage descriptor table: chapter-card renderA fields (+0x1C/+0x20) and shared save-list/battle-header trampoline fields (+0x0C/+0x10). All save-list chapter-code prefixes retain the stock renderB ASCII identities and use ZH-band glyphs only for localized suffixes, keeping SP/X/TR/TU/TL/FB codes inside the same fixed battle-header field as numeric codes. All strings are NUL-terminated and deduplicated in one resident-bank fragment; every pointer write is source-asserted by the builder. The generic free-battle fallback used by the save/load list shares the same translated payload through three separately declared consumer pointers.",
+ "_about": "Reviewed chapter-title translations for both title streams in the 101-record ARM9 stage descriptor table: chapter-card renderA fields (+0x1C/+0x20) and shared save-list/battle-header trampoline fields (+0x0C/+0x10). All save-list chapter-code prefixes retain the stock renderB ASCII identities and use ZH-band glyphs only for localized suffixes, keeping SP/X/TR/FB codes inside the same fixed battle-header field as numeric codes; the two tutorial stages keep the JP chapter code −− (renderB dash 338 here, the JP renderA dash on the chapter card). All strings are NUL-terminated and deduplicated in one resident-bank fragment; every pointer write is source-asserted by the builder. The generic free-battle fallback used by the save/load list shares the same translated payload through three separately declared consumer pointers.",
  "source": {
   "unique_tsv": "title_text_translations.tsv",
   "unique_tsv_sha256": "0434b28f6c52fe6548eace809991f3366b8cd1df90815888280ebc0d85b62ad7",
@@ -1792,12 +1792,14 @@
    ],
    "jp": "□□",
    "source_zh": "TU",
-   "zh": "TU",
-   "adjustments": [],
+   "zh": "−−",
+   "adjustments": [
+    "JP chapter code: TU -> −− (no chapter number)"
+   ],
    "encoding": "text_codec",
    "offset": "0x9C94",
    "ptr": "0x0212AC94",
-   "payload_hex": "eed6eed700"
+   "payload_hex": "e00ee00e00"
   },
   {
    "id": "UTXT01958",
@@ -1813,12 +1815,14 @@
    ],
    "jp": "□□",
    "source_zh": "TL",
-   "zh": "TL",
-   "adjustments": [],
+   "zh": "−−",
+   "adjustments": [
+    "JP chapter code: TL -> −− (no chapter number)"
+   ],
    "encoding": "text_codec",
    "offset": "0x9C99",
    "ptr": "0x0212AC99",
-   "payload_hex": "eed6e81a00"
+   "payload_hex": "e00ee00e00"
   },
   {
    "id": "UTXT01959",
@@ -5760,14 +5764,15 @@
    ],
    "jp": "□□",
    "source_zh": "TU",
-   "zh": "TU",
+   "zh": "−−",
    "adjustments": [
+    "JP chapter code: TU -> −− (no chapter number)",
     "save-list chapter code uses native renderB identities"
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1F7",
    "ptr": "0x0212B1F7",
-   "payload_hex": "e017e01800"
+   "payload_hex": "e072e07200"
   },
   {
    "id": "SLOT_UTXT01958",
@@ -5783,14 +5788,15 @@
    ],
    "jp": "□□",
    "source_zh": "TL",
-   "zh": "TL",
+   "zh": "−−",
    "adjustments": [
+    "JP chapter code: TL -> −− (no chapter number)",
     "save-list chapter code uses native renderB identities"
    ],
    "encoding": "renderb_identity+zh",
    "offset": "0xA1FC",
    "ptr": "0x0212B1FC",
-   "payload_hex": "e017e01100"
+   "payload_hex": "e072e07200"
   },
   {
    "id": "SLOT_UTXT01959",

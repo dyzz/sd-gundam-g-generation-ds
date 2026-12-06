@@ -81,7 +81,13 @@ REF_ADJUSTMENTS = {
     "UTXT02036": ("那黑暗之名、乃是木星", "ref punctuation: ， -> 、"),
     "UTXT02037": ("扎比涅的叛乱", "ref terminology: 萨比尼 -> 扎比涅"),
     "UTXT02040": ("特别演习（预防者）", "ref terminology: 守护者 -> 预防者"),
+    # the tutorial stages have no chapter number: JP draws two dashes in the
+    # chapter-code field (card and save list alike); TU / TL were invented
+    "UTXT01957": ("−−", "JP chapter code: TU -> −− (no chapter number)"),
+    "UTXT01958": ("−−", "JP chapter code: TL -> −− (no chapter number)"),
 }
+#: the JP chapter-code dash of the save-list / battle-header field (renderB 338)
+SAVE_PREFIX_DASH = {"−": 338}
 
 # The save/load list is narrower and uses the trampoline path. Two compact,
 # semantically equivalent labels avoid otherwise unshareable renderB/atlas
@@ -176,7 +182,9 @@ def _encode_save_prefix(text: str) -> bytes:
     identities = _renderb_identity_slots()
     output = bytearray()
     for char in text:
-        if char.isascii() and char.isalnum():
+        if char in SAVE_PREFIX_DASH:
+            output += text_codec.encode_slot(SAVE_PREFIX_DASH[char])
+        elif char.isascii() and char.isalnum():
             try:
                 slot = identities[char]
             except KeyError as exc:
@@ -459,8 +467,10 @@ def build_document(
             "(+0x0C/+0x10). "
             "All save-list chapter-code prefixes retain the stock renderB "
             "ASCII identities and use ZH-band glyphs only for localized "
-            "suffixes, keeping SP/X/TR/TU/TL/FB codes inside the same fixed "
-            "battle-header field as numeric codes. "
+            "suffixes, keeping SP/X/TR/FB codes inside the same fixed "
+            "battle-header field as numeric codes; the two tutorial stages keep "
+            "the JP chapter code −− (renderB dash 338 here, the JP renderA dash "
+            "on the chapter card). "
             "All strings are NUL-terminated and deduplicated in one high-bank "
             "fragment; every pointer write is source-asserted by the builder. "
             "The generic free-battle fallback used by the save/load list shares "

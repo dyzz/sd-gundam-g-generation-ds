@@ -42,6 +42,8 @@ def decode_renderb_prefix(payload: bytes) -> str:
             output.append(
                 text_codec.decode(payload[offset:offset + length])
             )
+        elif slot == 338:
+            output.append("−")             # the JP chapter-code dash
         else:
             output.append(slots[str(slot)]["char"])
     return "".join(output)
@@ -121,7 +123,7 @@ class StageTitleTest(unittest.TestCase):
                             self.assertTrue(
                                 decode_renderb_prefix(
                                     payload[offset:offset + length]
-                                ).isascii(),
+                                ).isascii() or token == 0xE072,
                                 f"{entry['id']} uses a non-identity renderB token",
                             )
                     else:
@@ -237,8 +239,7 @@ class StageTitleTest(unittest.TestCase):
             "X3A",
             "X7",
             "TR1",
-            "TU",
-            "TL",
+            "−−",
             "FB",
         ):
             entry = prefixes[text]
