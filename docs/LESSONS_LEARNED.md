@@ -233,6 +233,14 @@ Guard: a uniformity detector (no label mixes atlas-CJK and renderB-CJK) + vision
   fixed-VRAM class.  Verify on a save that reaches an IF conversation before
   extending.
 
+* **Retired 2026-12-06:** with names in the 8px renderB face (longest 9 codes =
+  72px) the whole speaker-plate widen — ADV + IF create sites, shared renderer
+  frame/stack, body base 808, the dependent cursor move 912→916 (399d8f2), the
+  0x12D680 frame wrapper, WIN1 x=133 and the c31.bin edge recolour — was
+  removed in ONE change, back to the JP layout (name 780..799, body 800..907,
+  cursor 912..915).  The same lesson applies in reverse: undo every coupled
+  site together; gate `dialogue_nameplate_geometry` now pins all of them JP.
+
 ### A14. Narrow glyph advance = advance patch + ink-left-of-advance repaint, in ALL width models
 * **Believed:** minting narrow-paren glyphs (half-cell ink) was enough to make
   （SEED）-style names look right; and later, that changing only the trampoline

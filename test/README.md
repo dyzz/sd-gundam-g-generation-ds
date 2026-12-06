@@ -33,8 +33,8 @@ Exit 0 iff every gate passes.  One line on what each gate protects against:
 |---|---|
 | `audio_header` | broken music/SFX — the sound-data streaming header word must stay retail |
 | `ui_text_dispatch` | the unit-info/ID screen garble — a NOP at the UI decoder branch renders every UI string as raw glyphs |
-| `nameplate_render_path` | illegible or vertically misaligned speaker names — the two-tile descriptor must retain the 12x12 path and +3px baseline |
-| `dialogue_nameplate_geometry` | clipped 8th/9th speaker-name glyphs, portrait/name or body/cursor/choice tile overlap, wrong-green frame extensions, or an unbalanced enlarged stack frame |
+| `nameplate_render_path` | illegible or vertically misaligned speaker names — the two-tile descriptor keeps the JP mode0 flag (0x80) and penY +0: names are renderB |
+| `dialogue_nameplate_geometry` | a partial (re-)widen of the speaker plate: every plate/body/cursor/IF-module site, the 0x12D680 area and `c31.bin` must stay JP (name 780..799, body 800..907, cursor 912..915) |
 | `ui_font_atlas_dispatch` | 8px-mush Chinese on the UI-font path — the ZH→atlas trampoline must be intact (or absent) |
 | `post_clear_pilot_cids` | original-ROM post-clear weakening — pins Kamille's narrow earned-CID 44 guard and Jerid's SP7S baseline 84 / earned 85 row |
 | `settings_graphics` | settings description/focus corruption or accidental loss of the New-Game+ animation row |

@@ -95,9 +95,10 @@ budget); 格拉克斯德卡契 has no dot.
 surface (name pointers, speaker plate, profile gallery; docs/TEXT_SYSTEM.md §3), where
 （ ） and ASCII ( ) are the same JP renderB paren cells — the shape and width the JP
 names use — so the old narrow-paren atlas cells and the 12px "long ()" problem no
-longer apply. Write names with fullwidth （ ） in the data. Every code is 8px, so the
-84px cross-surface budget (`PILOT_NAME_BUDGET_PX`) is 10 codes; 米利亚尔特（零式）
-(9 codes) got its parentheses back. `gate_glyph_width`'s `PILOT_WIDTH_ALLOW` remains
+longer apply. Write names with fullwidth （ ） in the data. Every code is 8px; the
+tightest surface is the JP dialogue speaker plate (10 tiles, 80px — the old 9-cell
+widen is retired), so the cross-surface budget `PILOT_NAME_BUDGET_PX` is 80px =
+10 codes; 米利亚尔特（零式） (9 codes) got its parentheses back. `gate_glyph_width`'s `PILOT_WIDTH_ALLOW` remains
 empty.
 
 **Name format (pilot / unit / weapon):** follow the JP name's Latin spelling and case

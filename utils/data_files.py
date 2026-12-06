@@ -99,7 +99,6 @@ DATA_FILE_TABLES = {
     "3e4.bin": "graphics/3e4.json",
     "478.bin": "graphics/478.json",
     "48a.bin": "graphics/48a.json",
-    "c31.bin": "graphics/c31.json",
     "c34.bin": "graphics/c34.json",
     "1ea.bin": "system/1ea.json",
     "b74.bin": "system/b74.json",

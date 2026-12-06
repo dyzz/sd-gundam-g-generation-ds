@@ -77,91 +77,6 @@
    "what": "label-helper ink-value patch (pen LUT: ink value 3 visible; ZH glyphs ink at 3)"
   },
   {
-   "lo": "0x02BA38",
-   "hi": "0x02BA3C",
-   "what": "dialogue continue/choice cursor tile base 912->916 (choice path)"
-  },
-  {
-   "lo": "0x02BB00",
-   "hi": "0x02BB04",
-   "what": "dialogue continue cursor tile base 912->916 (normal path)"
-  },
-  {
-   "lo": "0x02BB58",
-   "hi": "0x02BB5A",
-   "what": "dialogue speaker-nameplate blend-window right edge"
-  },
-  {
-   "lo": "0x02BB7C",
-   "hi": "0x02BB80",
-   "what": "dialogue speaker-nameplate frame wrapper call A"
-  },
-  {
-   "lo": "0x02BC74",
-   "hi": "0x02BC76",
-   "what": "dialogue speaker-nameplate enlarged-frame register save"
-  },
-  {
-   "lo": "0x02BC86",
-   "hi": "0x02BC88",
-   "what": "dialogue speaker-nameplate enlarged stack allocation"
-  },
-  {
-   "lo": "0x02BCC0",
-   "hi": "0x02BCC2",
-   "what": "dialogue speaker-name bitmap width 10->14 tiles"
-  },
-  {
-   "lo": "0x02BCEE",
-   "hi": "0x02BCF2",
-   "what": "dialogue body scratch-pointer helper call A"
-  },
-  {
-   "lo": "0x02BD10",
-   "hi": "0x02BD14",
-   "what": "dialogue body scratch-pointer helper call B"
-  },
-  {
-   "lo": "0x02BD2E",
-   "hi": "0x02BD30",
-   "what": "dialogue body OBJ tile base after 28 name tiles"
-  },
-  {
-   "lo": "0x02BDE8",
-   "hi": "0x02BDEC",
-   "what": "dialogue renderer enlarged-frame release and register restore"
-  },
-  {
-   "lo": "0x02BDF0",
-   "hi": "0x02BDF4",
-   "what": "dialogue speaker-name bitmap clear size"
-  },
-  {
-   "lo": "0x02BDF8",
-   "hi": "0x02BDFC",
-   "what": "dialogue renderer caller-stack reference"
-  },
-  {
-   "lo": "0x02BED2",
-   "hi": "0x02BED4",
-   "what": "dialogue speaker-name OBJ width 10->14 tiles"
-  },
-  {
-   "lo": "0x02BEF6",
-   "hi": "0x02BEF8",
-   "what": "dialogue body creation tile base after 28 name tiles"
-  },
-  {
-   "lo": "0x02C034",
-   "hi": "0x02C038",
-   "what": "dialogue speaker-nameplate frame wrapper call B"
-  },
-  {
-   "lo": "0x02C42C",
-   "hi": "0x02C42E",
-   "what": "dialogue speaker-nameplate initialized blend-window right edge"
-  },
-  {
    "lo": "0x0326A2",
    "hi": "0x0326F6",
    "what": "backstage stage-progression threshold immediates (owner gameplay tweak)"
@@ -215,16 +130,6 @@
    "lo": "0x05693C",
    "hi": "0x056940",
    "what": "配属 right-ability BG char-tile base 0x29F->0x2AB (partition from three left ID-title rows)"
-  },
-  {
-   "lo": "0x0652E4",
-   "hi": "0x0652E6",
-   "what": "IF-battle conversation speaker-name OBJ width 10->14 tiles (mirror of 0x2BED2; create/render mismatch with the shared 14-tile renderer tore the plates)"
-  },
-  {
-   "lo": "0x065308",
-   "hi": "0x06530A",
-   "what": "IF-battle conversation body OBJ tile base +0x14->+0x1C (mirror of 0x2BEF6; realigns the body widget with the shared renderer's commit position)"
   },
   {
    "lo": "0x06588E",

@@ -17,7 +17,7 @@ in-game failure the gate protects against.
   audio_header                broken music/SFX (SDAT ROMCTRL header word)
   ui_text_dispatch            the unit-info/ID screen 乱码 (garble) regression
   nameplate_render_path       illegible or vertically misaligned speaker names
-  dialogue_nameplate_geometry clipped long names / wrong-green frame extension
+  dialogue_nameplate_geometry a partial (re-)widen of the JP speaker plate / cursor overlap
   glyph_row_clip              scoped row-wrap guard incl. battle-current weapon 96px / ID 64px
   engine_a_clamp_scope        战场情报 ID-panel paving / SPECIAL-description re-truncation (A16)
   assignment_id_tile_partition  配属 third-ID-title corruption from an overlapping ability tile bank
@@ -516,6 +516,10 @@ NAMEPLATE_FLAGS_FIX = NAMEPLATE_FLAGS_ORIG     # mode0: names are renderB (utils
 NAMEPLATE_Y_OFF = 0x2BCE8
 NAMEPLATE_Y_ORIG = bytes.fromhex("0a1c")          # adds r2,r1,#0 (r1 was cleared)
 NAMEPLATE_Y_FIX = NAMEPLATE_Y_ORIG
+# The dialogue speaker plate is the JP layout (2026-12-06): the 9-cell widen
+# (14-tile name surface, body base 808, cursor 916, frame wrapper, WIN1 133,
+# IF-module mirrors) is retired because names are 8px renderB and fit the JP
+# 10-tile (80px) surface.  JP value -> the retired widen value, for the gate.
 NAMEPLATE_GEOMETRY_BYTES = {
     0x2BA38: (bytes.fromhex("90030000"), bytes.fromhex("94030000")),
     0x2BB00: (bytes.fromhex("90030000"), bytes.fromhex("94030000")),
@@ -535,11 +539,6 @@ NAMEPLATE_GEOMETRY_BYTES = {
     0x2BEF6: (bytes.fromhex("1430"), bytes.fromhex("1c30")),
     0x2C034: (bytes.fromhex("eaf7a6fc"), bytes.fromhex("01f124fb")),
     0x2C42C: (bytes.fromhex("6523"), bytes.fromhex("8523")),
-    # IF-battle conversation module (rival-pair barks on the battle scene):
-    # it creates the SAME speaker/body widget pair but the text is composed by
-    # the shared renderer 0x2BC74 above — the create-side width and body tile
-    # base MUST track the renderer's 14-tile surface or the plate tears
-    # (LESSONS A13 interleave; owner issue #19).
     0x652E4: (bytes.fromhex("0a22"), bytes.fromhex("0e22")),
     0x65308: (bytes.fromhex("1430"), bytes.fromhex("1c30")),
 }
@@ -551,13 +550,6 @@ NAMEPLATE_HELPERS_ORIG = bytes.fromhex(
     "a5a526265a2964a596a82aa800240055"
     "5595a6aaa6545525a8aa2a555595"
 )
-NAMEPLATE_HELPERS_FIX = bytes.fromhex(
-    "10b583b0059c0094069c0194079c0294"
-    "094ca0470948c18a028b018341838183"
-    "c18302844030c18a028b018341838183"
-    "c183028403b010bd8569010240e40106"
-    "68464621090140181e9000217047"
-)
 NAMEPLATE_FRAME_FILE = "c31.bin"
 NAMEPLATE_FRAME_OFF = 0x4
 NAMEPLATE_FRAME_ORIG = bytes.fromhex(
@@ -566,13 +558,6 @@ NAMEPLATE_FRAME_ORIG = bytes.fromhex(
     "7c070c8d0f9c0b00e06c00af0fbd07ce0ffce00fe9f2cccc"
     "00c0bb2318fa02f701e90ecccc5c0112010e01fce60ff00ab"
     "b00cbbb23b001c40011081f120900"
-)
-NAMEPLATE_FRAME_FIX = bytes.fromhex(
-    "6b000080ffc0ccccccc0bbbbbb4fc0bbeeeef6f0f9fecc0e00"
-    "00f3f003001600190e000a2d0f150e160f0f00d0dddd6e067"
-    "30f8c0c8c0f0300e06c00af06b00fce03ce0fce0f3fcccc0"
-    "0c0bb23fa01f60180ce0d0e01160112010e00051beb0fbb3f"
-    "00cbbb23b0c40010ce0c000e0d00"
 )
 ENGINE_A_CLAMP_HOOK_OFFS = (0x1359A, 0x134AE)     # both BL into the 0x1B3F0C chain
 ENGINE_A_CLAMP_HOOK_ORIG = bytes.fromhex("688ac01d")  # ldrh r0,[r5,#0x12]; adds r0,#7
@@ -733,21 +718,14 @@ ABILITY_NAME_BUDGET_PX = 76      # ID-ability name cell
 UNIT_NAME_BUDGET_PX = 144        # widest unit-name context (status/database field)
 ASSIGN_UNIT_NAME_BUDGET_PX = 120  # 配属 exact 15-tile row reservation
 WEAPON_NAME_BUDGET_PX = 96   # pre-battle current-weapon ctx 0x027C3308: stride8=12
-SPEAKER_PLATE_CELLS = 9          # widened dialogue speaker nameplate (9 glyph cells)
-# Pilot-name pixel cap across EVERY surface a char-DB name reaches: the battle
-# focus/formation plates fit ~81px before the fixed LV badge (pen x=51, badge
-# x=132), the 编成 detail-plate name window is 88px (REALLY widened from the JP
-# 80px: the two width-immediate patches @0x54BE0/0x5487E grow the OBJ-text name
-# widget from 10 to 11 tiles), the roster list fits 88px (name x=8, LV badge
-# x=96), while the dialogue speaker plate is now 9 cells (108px).  7 cells =
-# 84px remains the default cross-surface ceiling (the 3px badge-touch of an
-# exactly-7-cell name on the battle plates is a recorded, accepted residual).
-# Widths are priced at the TRUE
-# trampoline advance incl. TRAMPOLINE_SLOT_ADVANCE (proportional Latin and
-# parens — the 0x11A362 advance-select cave), which brings every
-# burst-variant name to <=84px: 阿斯兰(SEED)=80, 多蒙(明镜止水)=84, 基拉(SEED)=68.
-PILOT_NAME_BUDGET_PX = 84
-# The complete state names now fit the shared 84px ceiling; keep this empty.
+# Pilot-name pixel cap across EVERY surface a char-DB name reaches.  Names are
+# 8px renderB codes (utils/renderb_names.py); the tightest surface is the JP
+# dialogue speaker plate, a 10-tile (80px) name surface, so the cap is 80px =
+# 10 codes (the battle focus/formation plates fit ~81px before the LV badge,
+# the 编成 detail plate 88px, the roster list 88px).  The longest names are 9
+# codes (阿斯兰（SEED）, 米利亚尔特（零式）) = 72px.
+PILOT_NAME_BUDGET_PX = 80
+# The complete state names fit the shared 80px ceiling; keep this empty.
 # Add an entry only after explicit review in dialogue, roster, assignment and
 # battle-plate views.  Each entry would be a WIDTH RATCHET and may never grow.
 PILOT_WIDTH_ALLOW = {}
@@ -1000,87 +978,43 @@ def gate_nameplate_render_path(rep, ctx):
 
 
 def gate_dialogue_nameplate_geometry(rep, ctx):
-    """Pin the complete nine-cell speaker-nameplate expansion.
+    """The dialogue speaker plate keeps the JP geometry as one unit.
 
-    The scratch bitmap, OBJ geometry, tile bases, stack frame, frame tilemap,
-    blend window and compressed frame-edge colours must move as one unit.  A
-    partial edit either clips the ninth glyph, overwrites dialogue-body tiles,
-    exposes a bright-green strip, or corrupts the caller stack."""
+    The 9-cell widen (14-tile name surface, body tile base 808, continue /
+    choice cursor 916, stack frame, frame-row wrapper at 0x12D680, WIN1 x=133,
+    the IF-battle module mirrors and the recoloured c31.bin frame edge) is
+    retired: names are 8px renderB and the longest (9 codes, 72px) fits the JP
+    10-tile surface.  Every one of those sites must hold its JP value; a
+    partial re-widen tears the plate, overlaps the body with the cursor tiles
+    (912) or corrupts the caller stack."""
     aj, az = ctx["jp_a9"], ctx["a9"]
     problems = []
-    for off, (old, new) in NAMEPLATE_GEOMETRY_BYTES.items():
-        got_j = aj[off:off + len(old)]
-        got_z = az[off:off + len(new)]
+    for off, (old, _widen) in NAMEPLATE_GEOMETRY_BYTES.items():
+        got_j, got_z = aj[off:off + len(old)], az[off:off + len(old)]
         if got_j != old:
             problems.append(f"JP @{off:#x}={got_j.hex()} != {old.hex()}")
-        if got_z != new:
-            problems.append(f"ZH @{off:#x}={got_z.hex()} != {new.hex()}")
-    portrait_slots = ((300, 459), (460, 619), (620, 779))
-    cursor_bases = [struct.unpack_from("<I", az, off)[0] for off in (0x2BA38, 0x2BB00)]
-    cursor_end = cursor_bases[0] + 3
-    name_base = struct.unpack_from("<I", az, 0x806CC)[0]
-    name_end = name_base + 14 * 2 - 1
-    body_bases = (
-        name_base + az[0x2BD2E],
-        name_base + az[0x2BEF6],
-        name_base + az[0x65308],
-    )
-    body_end = body_bases[0] + 27 * 4 - 1
-    choice_right_base = struct.unpack_from("<I", az, 0x2BA40)[0]
-    if portrait_slots[-1][1] >= name_base:
-        problems.append(
-            f"portrait tiles end at {portrait_slots[-1][1]}, overlapping name base {name_base}"
-        )
-    if name_end >= body_bases[0]:
-        problems.append(
-            f"name tiles {name_base}..{name_end} overlap body base {body_bases[0]}"
-        )
-    if len(set(body_bases)) != 1:
-        problems.append(
-            "dialogue body tile bases disagree: "
-            f"redraw={body_bases[0]}, create={body_bases[1]}, IF-create={body_bases[2]}"
-        )
-    if cursor_bases[0] != cursor_bases[1]:
-        problems.append(
-            f"dialogue cursor tile bases disagree: choice={cursor_bases[0]}, "
-            f"normal={cursor_bases[1]}"
-        )
-    if cursor_bases[0] != body_end + 1:
-        problems.append(
-            f"cursor base {cursor_bases[0]} is not immediately after body end {body_end}"
-        )
-    if choice_right_base != 920:
-        problems.append(f"right-choice tile base is {choice_right_base}, expected 920")
-    if cursor_end >= choice_right_base:
-        problems.append(
-            f"cursor tiles {cursor_bases[0]}..{cursor_end} overlap right-choice "
-            f"tiles {choice_right_base}..{choice_right_base + 3}"
-        )
-    got_j = aj[NAMEPLATE_HELPERS_OFF:NAMEPLATE_HELPERS_OFF + len(NAMEPLATE_HELPERS_ORIG)]
-    got_z = az[NAMEPLATE_HELPERS_OFF:NAMEPLATE_HELPERS_OFF + len(NAMEPLATE_HELPERS_FIX)]
-    if got_j != NAMEPLATE_HELPERS_ORIG:
+        if got_z != old:
+            problems.append(f"ZH @{off:#x}={got_z.hex()} != JP {old.hex()}")
+    n = len(NAMEPLATE_HELPERS_ORIG)
+    if aj[NAMEPLATE_HELPERS_OFF:NAMEPLATE_HELPERS_OFF + n] != NAMEPLATE_HELPERS_ORIG:
         problems.append("JP helper-cave anchor differs from the recorded atlas bytes")
-    if got_z != NAMEPLATE_HELPERS_FIX:
-        problems.append("frame/body helper cave is missing or corrupt")
+    if az[NAMEPLATE_HELPERS_OFF:NAMEPLATE_HELPERS_OFF + n] != NAMEPLATE_HELPERS_ORIG:
+        problems.append("retired frame/body helper cave 0x12D680 is still written")
     jf = ctx["jp_file"](NAMEPLATE_FRAME_FILE)
     zf = ctx["cand_file"](NAMEPLATE_FRAME_FILE)
     if jf is None or zf is None:
         problems.append(f"{NAMEPLATE_FRAME_FILE} missing from one ROM")
-    else:
-        jedge = jf[NAMEPLATE_FRAME_OFF:NAMEPLATE_FRAME_OFF + len(NAMEPLATE_FRAME_ORIG)]
-        zedge = zf[NAMEPLATE_FRAME_OFF:NAMEPLATE_FRAME_OFF + len(NAMEPLATE_FRAME_FIX)]
-        if jedge != NAMEPLATE_FRAME_ORIG:
-            problems.append("JP dialogue-frame edge anchor differs")
-        if zedge != NAMEPLATE_FRAME_FIX:
-            problems.append("dialogue-frame edge does not use the main background green")
+    elif jf != zf:
+        problems.append(f"{NAMEPLATE_FRAME_FILE} differs from JP (retired frame-edge recolour)")
+    elif jf[NAMEPLATE_FRAME_OFF:NAMEPLATE_FRAME_OFF + len(NAMEPLATE_FRAME_ORIG)] != NAMEPLATE_FRAME_ORIG:
+        problems.append("JP dialogue-frame edge anchor differs")
     if problems:
         rep.add("dialogue_nameplate_geometry", False, "; ".join(problems[:5]))
     else:
         rep.add("dialogue_nameplate_geometry", True,
-                "three portrait slots 300..779, name surface 780..807 "
-                "(112px/9 cells), ADV/IF body 808..915, cursor/left-choice "
-                "resource 916..919 and right-choice resource 920..923, "
-                "frame x=1..16, WIN1 right=133 and main-green edge all pinned")
+                f"{len(NAMEPLATE_GEOMETRY_BYTES)} plate/body/cursor/IF sites, helper area "
+                "0x12D680 and c31.bin all JP: 10-tile name surface 780..799, body "
+                "800..907, cursor 912..915")
 
 
 def gate_engine_a_clamp_scope(rep, ctx):
@@ -5226,12 +5160,12 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
     expect_fail("restore the dialogue speaker plate to penY+0 (names ride the border)",
                 ["nameplate_render_path"],
                 lambda c: mut_a9(c, NAMEPLATE_Y_OFF, NAMEPLATE_Y_ORIG))
-    expect_fail("restore the dialogue speaker surface to ten tiles",
+    expect_fail("re-widen the dialogue speaker surface to fourteen tiles",
                 ["dialogue_nameplate_geometry"],
-                lambda c: mut_a9(c, 0x2BCC0, bytes.fromhex("0a20")))
-    expect_fail("restore the overlapping normal-dialogue cursor tile base 912",
+                lambda c: mut_a9(c, 0x2BCC0, bytes.fromhex("0e20")))
+    expect_fail("move only the normal-dialogue cursor tile base to 916",
                 ["dialogue_nameplate_geometry"],
-                lambda c: mut_a9(c, 0x2BB00, bytes.fromhex("90030000")))
+                lambda c: mut_a9(c, 0x2BB00, bytes.fromhex("94030000")))
     expect_fail("corrupt a map literal of the scoped row-stride clip cave",
                 ["glyph_row_clip"],
                 lambda c: mut_a9(c, GLYPH_ROW_CLIP_CAVE_OFF + len(GLYPH_ROW_CLIP_CAVE) - 4,
