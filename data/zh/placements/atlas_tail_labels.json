@@ -82,6 +82,166 @@
    "offset": "0xAC",
    "text": "索敌·地上",
    "payload_hex": "e93ce7e3ef4bef63ef4c00"
+  },
+  {
+   "offset": "0xB7",
+   "text": "命中",
+   "payload_hex": "e853ef4e00"
+  },
+  {
+   "offset": "0xBC",
+   "text": "回避",
+   "payload_hex": "88c5000000"
+  },
+  {
+   "offset": "0xC1",
+   "text": "待机",
+   "payload_hex": "e340e38f00"
+  },
+  {
+   "offset": "0xC6",
+   "text": "反应＋20",
+   "payload_hex": "e3fee23be07103e0010000"
+  },
+  {
+   "offset": "0xD1",
+   "text": "反应＋30",
+   "payload_hex": "e3fee23be07104e0010000"
+  },
+  {
+   "offset": "0xDC",
+   "text": "装甲＋2",
+   "payload_hex": "e31ee1e8e071030000"
+  },
+  {
+   "offset": "0xE5",
+   "text": "ID封印",
+   "payload_hex": "0605e436e095000000"
+  },
+  {
+   "offset": "0xEE",
+   "text": "先制UP",
+   "payload_hex": "b4e2d8e018e0140000"
+  },
+  {
+   "offset": "0xF7",
+   "text": "捕获UP",
+   "payload_hex": "cae554e018e0140000"
+  },
+  {
+   "offset": "0x100",
+   "text": "启动UP",
+   "payload_hex": "e1b6e180e018e01400"
+  },
+  {
+   "offset": "0x109",
+   "text": "移动＋1",
+   "payload_hex": "e08de180e071020000"
+  },
+  {
+   "offset": "0x112",
+   "text": "移动封印",
+   "payload_hex": "e08de180e436e09500"
+  },
+  {
+   "offset": "0x11B",
+   "text": "对象",
+   "payload_hex": "e271e55500"
+  },
+  {
+   "offset": "0x120",
+   "text": "ID能力",
+   "payload_hex": "0605e3ded500000000"
+  },
+  {
+   "offset": "0x129",
+   "text": "万能",
+   "payload_hex": "e596e3de00"
+  },
+  {
+   "offset": "0x12E",
+   "text": "通用",
+   "payload_hex": "bed3000000"
+  },
+  {
+   "offset": "0x133",
+   "text": "宇宙",
+   "payload_hex": "e09de36a00"
+  },
+  {
+   "offset": "0x138",
+   "text": "飞行",
+   "payload_hex": "e6169b0000"
+  },
+  {
+   "offset": "0x13D",
+   "text": "地上",
+   "payload_hex": "bbae000000"
+  },
+  {
+   "offset": "0x142",
+   "text": "水陆",
+   "payload_hex": "e2cfe1c800"
+  },
+  {
+   "offset": "0x147",
+   "text": "无法更换装备",
+   "payload_hex": "e37ee45fe1e3e670e31ee19000"
+  },
+  {
+   "offset": "0x154",
+   "text": "男性／成人",
+   "payload_hex": "e35ae2dae06be2dbb00000"
+  },
+  {
+   "offset": "0x15F",
+   "text": "女性／成人",
+   "payload_hex": "ace2dae06be2dbb0000000"
+  },
+  {
+   "offset": "0x16A",
+   "text": "男性",
+   "payload_hex": "e35ae2da00"
+  },
+  {
+   "offset": "0x16F",
+   "text": "女性",
+   "payload_hex": "ace2da0000"
+  },
+  {
+   "offset": "0x174",
+   "text": "成人",
+   "payload_hex": "e2dbb00000"
+  },
+  {
+   "offset": "0x179",
+   "text": "儿童",
+   "payload_hex": "e133e08e00"
+  },
+  {
+   "offset": "0x17E",
+   "text": "已习得！",
+   "payload_hex": "e290e0b1e3c2d90000"
+  },
+  {
+   "offset": "0x187",
+   "text": "已强化！",
+   "payload_hex": "e290e2b3e0c1d90000"
+  },
+  {
+   "offset": "0x190",
+   "text": "散开",
+   "payload_hex": "a0e2a60000"
+  },
+  {
+   "offset": "0x195",
+   "text": "维持",
+   "payload_hex": "e526e24200"
+  },
+  {
+   "offset": "0x19A",
+   "text": "没有可选项目",
+   "payload_hex": "e3d8e4aae0c5e0fee40fd00000"
   }
  ]
 }

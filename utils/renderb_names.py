@@ -80,6 +80,39 @@ MODE0_LABELS = {
     0x0214AE40: "g_StrNoIdCommand",    # IDコマンドなし
     0x0214AE47: "g_StrNoSpDef",        # 特殊防御なし (unit info SPECIAL block)
     0x0214AE92: "g_StrTeamAttack",     # チーム攻撃 (battle lower screen)
+    0x0214ACAA: "g_StrActEvade",       # 回避 (battle action in a weapon slot)
+    0x0214ACAD: "g_StrActStandby",     # 待機
+    0x0214AD09: "g_StrEffReact20",     # 反応＋20 (map unit detail effects)
+    0x0214AD10: "g_StrEffReact30",     # 反応＋30
+    0x0214AD17: "g_StrEffArmor2",      # 装甲＋2
+    0x0214AD1D: "g_StrEffIdSeal",      # ID封印
+    0x0214AD22: "g_StrEffInitiativeUp", # 先制UP
+    0x0214AD2A: "g_StrEffCaptureUp",   # 捕獲UP
+    0x0214AD31: "g_StrEffStartupUp",   # 起動UP
+    0x0214AD38: "g_StrEffMovePlus1",   # 移動＋1 (also 装備 preview)
+    0x0214AD3E: "g_StrEffMoveSeal",    # 移動封印
+    0x0214AD4D: "g_StrBtlTarget",      # 対象 (long-range attack prompt)
+    0x0214AD9E: "g_StrIdAbility",      # IDアビリティ (level-up)
+    0x0214ADF3: "g_MoveTypeNames",     # 万能 (move types, 装備 preview)
+    0x0214ADF8: "g_MoveTypeNames",     # 汎用
+    0x0214ADFB: "g_MoveTypeNames",     # 宇宙
+    0x0214ADFE: "g_MoveTypeNames",     # 飛行
+    0x0214AE01: "g_MoveTypeNames",     # 地上
+    0x0214AE04: "g_MoveTypeNames",     # 水陸
+    0x0214AE4E: "g_StrCannotChangeEquip", # 装備を変更できません
+    0x0214AEBF: "g_AffinityCondNames", # 男性／大人 (pilot affinity conditions)
+    0x0214AED1: "g_AffinityCondNames", # 女性／大人
+    0x0214AEDF: "g_AffinityCondNames", # 男性
+    0x0214AEE4: "g_AffinityCondNames", # 女性
+    0x0214AEE7: "g_AffinityCondNames", # 大人
+    0x0214AEEA: "g_AffinityCondNames", # 子供
+    0x0214AEED: "g_StrLearned",        # を覚えた！ (level-up)
+    0x0214AEF3: "g_StrEnhanced",       # にパワーアップした！
+    0x0214B016: "g_StrFormSpread",     # 散開 (battle setup formation)
+    0x0214B019: "g_StrFormKeep",       # 維持
+    0x0214B58C: "g_StrNoItems",        # 選択リストなし (empty list page)
+    0x0214AEC8: "g_AffinityCondNames", # 男性／子供
+    0x0214AED8: "g_AffinityCondNames", # 女性／子供
 }
 #: description banks drawn line by line in mode0 (SkillDesc_Draw, StatusScr_*,
 #: BstgList_DrawIDCmdText, BstgS_UnitInfo_Draw*): their ZH-band hanzi are
