@@ -67,13 +67,14 @@ six coupled gallery resources:
 | `478.bin` | 3,312 | in-combat force-HUD faction table (战舰/自军/友军/敌军) — raw 4bpp BG tiles (file id 949; tile block @ 0x610) |
 | `48a.bin` | 3,312 | terrain/movement badge OBJ tiles (回避/万/泛/宇/空/地/水) — raw tiles, `offset = tile*32 + 784` |
 | icon sheets `37c` `385` `380` `421` `496` `474` `49f` | small | 8px outlined weapon-row / ID icons (实/B 弹种, 命/弹/射/全/近/单, 间/回/待, 攻/防/他) and the 16px 间/待/避/万 badges; `380` also holds the PILOT/MF/舰长/战斗/地图 badges — `graphics` tables from `build/generate_icon_glyphs.py`, tiles rewritten in place (screen maps unchanged) |
+| `486.bin` / `215.bin` | 8,020 / 6,120 | packed BG resources (table → [0] LZSS chars, [1] palette, [2..] BG map parts): launch/split-move select 发进·移动 buttons; pre-battle weapon/ID select 待机·决定 buttons and the 实/单/间 icons — `graphics` tables from `build/generate_pack_labels.py` (`data/zh/pack_menu_labels.json`), chars recompressed into their original block, parts unchanged |
 | `b6e.bin` | 416 | parts **names** (40 entries: 30 real + 10 予備 spares; arm9 offset table, see map) |
 | `b6f.bin` | 1,936 | parts **captions/descriptions** (own arm9 offset table) |
 | `43f.bin` / `440.bin` | 428 → **633** / 440 | EV-viewer title string bank + 54-record offset catalogue |
 | `322.bin` / `323.bin` | 5,500 / 2,192 → **3,184** | character gallery metadata (274 records) + shared name/series string bank |
 | `b38.bin` / `b39.bin` | 4,800 / 2,160 → **2,838** | unit gallery metadata (239 records) + shared name/series string bank |
 
-Everything not listed above (3,081 of 3,254 NitroFS files incl. `sound_data.sdat`) is byte-identical to JP.
+Everything not listed above (3,079 of 3,254 NitroFS files incl. `sound_data.sdat`) is byte-identical to JP.
 
 ---
 
@@ -289,6 +290,7 @@ RAM = `0x02000000 + file` unless stated. JP→ZH columns show patched literals.
 | dictionary selector | `0x16B868` | `[0x0216B868]=0x021444B4` (primary), `[+4]=0x0212D770` (alt) |
 | renderB/direct label arena | `0x14AC34..0x14BD84` | stat/UI label strings; includes the source-asserted `万/泛/宇/空/地/水` abbreviations, two-leading-blank `章节` chrome, and `进入下一章节` help text; bounded immediately before the unit-icon bank |
 | unit-icon graphics bank | `0x14BD84..0x15D6C4` | 250 × 24×24 4bpp thumbnails; immutable vs JP (`unit_icon_bank_frozen`) |
+| map command-menu graphics | `0x16702C..0x167AFC` | `g_MenuGfx[0]` (pointer table `0x168468`; parts 2–75 at `0x167B80..0x168468`, MapCmdMenu_DrawList / _DrawSub): LZSS block, descriptor `0x80000ACC`, 167 tiles. `utils/map_command_menu.py` repaints 移动/攻击/间接/捕获/队列/发进/装备/情报/确定, 个别 and 通常攻击/小队攻击 in the existing tiles (no part or pointer changes) and recompresses into the 2,764-byte block (2,641 B used); ID/交信/全体 keep their art. Gate `map_command_menu_graphics` |
 | battle START-menu graphics | `0x168598..0x168F52` | existing LZSS block: descriptor `0x800009B6` reserves 2,486 compressed bytes and expands to 5,824 B / 182 tiles. The Chinese rebuild uses 2,211 B and 141 tiles; the remaining bytes/tiles stay capacity slack, not appended data |
 | battle START-menu layouts | `0x168FB8..0x169338` | layouts 2–22 are atomically rebuilt in the existing 804-byte arena (792 B used); pointer entries 2–22 at `0x1692E4..0x169338` are repointed inside that arena. Proven translated surfaces are `回合结束/保存/读取/设置`, `结束回合？`, and `是/否`; unobserved layout labels remain JP |
 | OBJ-text path (engine A) | — | `0x0202BC74 → 0x02013C00 → 0x02013220 → 0x02013704` → OBJ VRAM `0x06400000` |

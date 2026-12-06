@@ -187,6 +187,11 @@
    "what": "post-dictionary resident label arena; ends before the unit-thumbnail graphics bank"
   },
   {
+   "lo": "0x16702C",
+   "hi": "0x167AFC",
+   "what": "map unit command menu compressed 167-tile label graphics block (g_MenuGfx[0]: descriptor plus original 0xACC payload capacity; utils/map_command_menu.py)"
+  },
+  {
    "lo": "0x168598",
    "hi": "0x168F52",
    "what": "in-battle START-menu compressed 182-tile graphics block (descriptor plus original fixed payload capacity)"

@@ -238,7 +238,8 @@ def _walk(obj, fn):
 def live_slots(arm9: bytes, data_dir: Path = DATA_DIR) -> set[int]:
     """Every glyph slot drawn by text OTHER than the registry text (the
     ID-command names and the renderB pilot/unit/weapon names of
-    utils/renderb_names.py): all ``*hex`` payloads in data/zh, every string a
+    utils/renderb_names.py): all ``*hex`` payloads in data/zh (except the
+    raw-tile ``graphics`` tables), every string a
     data/jp pointer site reaches in ``arm9`` (the ROM being built or checked),
     every data/zh ``ptr`` string, with 0xF0 macros expanded.  ID-name pointer
     sites, renderB name entries and their string starts are skipped.
@@ -291,6 +292,8 @@ def live_slots(arm9: bytes, data_dir: Path = DATA_DIR) -> set[int]:
 
     for f in sorted((data_dir / "zh").rglob("*.json")):
         d = json.loads(f.read_text())
+        if isinstance(d, dict) and d.get("format") == "graphics":
+            continue  # raw tile bytes (jp_hex / zh_hex), never drawn as text
         if f.parent.name == "placements" and f.stem in RN.POOLS:
             d = dict(d)
             d["entries"] = [e for n, e in enumerate(d["entries"])

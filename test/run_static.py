@@ -28,6 +28,7 @@ in-game failure the gate protects against.
   settings_graphics           settings descriptions/focus sprites or NG+ row drift
   save_load_graphics          shared save/load label tiles or compressed-layout overflow
   battle_system_menu_graphics shared START-menu tile damage / compressed or layout overflow
+  map_command_menu_graphics  map command-menu label tiles differ from the JP-source rebuild
   code_image_parity           ANY unexplained arm9 byte change vs the JP source (combat!)
   unit_icon_bank_frozen       Turn A / unit thumbnails corrupted by misplaced text bytes
   dialogue_dict_frozen        the battle-entry freeze from a clobbered dialogue dictionary
@@ -1443,6 +1444,47 @@ def gate_battle_system_menu_graphics(rep, ctx):
             f"{facts['layout_capacity']} layout bytes; layouts 2-22 "
             "pixel-round-trip",
         )
+
+
+def gate_map_command_menu_graphics(rep, ctx):
+    """The map unit command menu labels are BG art in ARM9 (g_MenuGfx).
+
+    Repaint them from the Japanese oracle and data/zh/map_command_menu.json
+    and require the candidate's compressed tile block to match byte-for-byte.
+    The writer validates the source hashes, that every changed tile belongs to
+    one label's variants, the in-place pixel round trip, and the capacity."""
+    try:
+        if str(REPO) not in sys.path:
+            sys.path.insert(0, str(REPO))
+        from utils import font_atlas, map_command_menu
+
+        spec = json.loads((REPO / "data" / "zh" / "map_command_menu.json").read_text())
+        charmap = json.loads(CHARMAP_PATH.read_text())
+        slots = {char: int(slot) for slot, char in charmap["jp_slot_chars"].items()}
+        slots.update({char: int(slot) for char, slot in charmap["one_byte"].items()})
+        slots.update({char: int(slot) for char, slot in charmap["two_byte_zh"].items()})
+        expected = bytearray(ctx["jp_a9"][:APPEND_TAIL_OFF])
+        facts = map_command_menu.patch_arm9(
+            ctx["jp_a9"], expected, spec,
+            atlas=font_atlas.load_effective_atlas(REPO / "data"), char_slots=slots)
+        source = spec["source"]
+        start = int(source["graphics_offset"], 0)
+        end = start + 4 + (int(source["graphics_descriptor"], 0) & 0xFFFF)
+        layouts = slice(int(source["layout_start"], 0), int(source["layout_end"], 0))
+        pointers = slice(int(source["pointer_table_offset"], 0),
+                         int(source["pointer_table_offset"], 0) + 4 * (int(source["last_part"]) + 1))
+        bad = [name for name, a, b in (
+            ("tiles", ctx["a9"][start:end], expected[start:end]),
+            ("parts", ctx["a9"][layouts], ctx["jp_a9"][layouts]),
+            ("pointers", ctx["a9"][pointers], ctx["jp_a9"][pointers])) if a != b]
+    except Exception as exc:
+        rep.add("map_command_menu_graphics", False, f"{type(exc).__name__}: {exc}")
+        return
+    rep.add("map_command_menu_graphics", not bad,
+            f"candidate differs from the JP-source rebuild in: {', '.join(bad)}" if bad else
+            f"{len(spec['labels'])} labels repainted in place; "
+            f"{facts['compressed_size']}/{facts['compressed_size'] + facts['compressed_slack']} "
+            "compressed bytes; parts and pointers byte-exact JP")
 
 
 def gate_settings_graphics(rep, ctx):
@@ -5057,6 +5099,7 @@ GATES = [
     gate_settings_graphics,
     gate_save_load_graphics,
     gate_battle_system_menu_graphics,
+    gate_map_command_menu_graphics,
     gate_code_image_parity,
     gate_unit_icon_bank_frozen,
     gate_dialogue_dict_frozen,

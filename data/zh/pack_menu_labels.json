@@ -1,0 +1,52 @@
+{
+ "format": "pack_menu_labels",
+ "what": "BG-art button labels and small icons inside packed NitroFS resources (u32 table offset, then [0] LZSS chars, [1] palette, [2..] BG map parts). build/generate_pack_labels.py repaints them in the existing tiles (utils/map_command_menu.py: atlas or hand-drawn drop-shadow glyphs on the reconstructed button face; the 8px icon masks of build/generate_icon_glyphs.py), recompresses the chars into their original block and writes data/zh/files/graphics/<file>.json.",
+ "files": {
+  "486.bin": {
+   "what": "Launch / split-move unit selection (MoveSel, mui_A.c 0x486): the 発進 and 移動 buttons, four palette states each (parts 29-32, 33-36). 発進 is 发进 as in the map command menu.",
+   "first_part": 2,
+   "last_part": 51,
+   "palette_indices": {"stroke": 15, "shadow": 2},
+   "background_parts": {"5x3": [29, 33]},
+   "labels": [
+    {"part": 29, "jp": "発進", "zh": "发进", "background": "5x3", "clear": [8, 5, 32, 18],
+     "draw": [["发", 8, 6], ["进", 20, 6]]},
+    {"part": 33, "jp": "移動", "zh": "移动", "background": "5x3", "clear": [20, 5, 32, 18],
+     "draw": [["动", 20, 6]]}
+   ],
+   "icons": {}
+  },
+  "215.bin": {
+   "what": "Pre-battle weapon / ID select (top screen): the 待機 and 決定 buttons in their small 9px face (hand-drawn 机 / 决), and the weapon-type icon set (実 / 単 / 間 redrawn as in the BackStage icon sheets). ID and 回避 keep their art.",
+   "first_part": 2,
+   "last_part": 59,
+   "palette_indices": {"stroke": 15, "shadow": 2},
+   "background_parts": {"7x3": [17, 21], "7x2": [15, 25]},
+   "labels": [
+    {"part": 21, "jp": "待機", "zh": "待机", "background": "7x3", "clear": [31, 6, 43, 18],
+     "draw": [{"x": 32, "y": 7, "mask": [
+      "..#..###.",
+      "..#..#.#.",
+      "####.#.#.",
+      "..#..#.#.",
+      ".###.#.#.",
+      ".##..#.#.",
+      "#.#..#.#.",
+      "..#.#..#.",
+      "..##...##"]}]},
+    {"part": 25, "jp": "決定", "zh": "决定", "background": "7x2", "clear": [13, 3, 16, 14],
+     "draw": [{"x": 13, "y": 4, "mask": [
+      "..",
+      "#.",
+      ".#",
+      "..",
+      "..",
+      "..",
+      ".#",
+      ".#",
+      "#."]}]}
+   ],
+   "icons": {"実→实": 1, "単→单": 3, "間→间 (16px)": 2}
+  }
+ }
+}

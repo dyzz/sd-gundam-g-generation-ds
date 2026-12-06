@@ -63,7 +63,7 @@ import json
 import struct
 from pathlib import Path
 
-from . import (battle_system_graphics, font_atlas, idcmd_names, system_text, team_attack,
+from . import (battle_system_graphics, font_atlas, idcmd_names, map_command_menu, system_text, team_attack,
                trampoline_latin,
                text_codec)
 
@@ -509,7 +509,8 @@ def _apply_patches(img: _Image, data_dir: Path, rel: str):
 
 
 def _apply_battle_system_graphics(img: _Image, data_dir: Path):
-    """Rebuild the shared in-battle START-menu graphics and layouts."""
+    """Rebuild the shared in-battle START-menu graphics and layouts, and
+    repaint the map unit command menu labels (both are BG art in ARM9)."""
     table = _load(data_dir, "zh/battle_system_menu.json")
     charmap = _load(data_dir, "charmap.json")
     char_slots = {
@@ -527,6 +528,13 @@ def _apply_battle_system_graphics(img: _Image, data_dir: Path):
         img.jp,
         img.buf,
         table,
+        atlas=atlas,
+        char_slots=char_slots,
+    )
+    map_command_menu.patch_arm9(
+        img.jp,
+        img.buf,
+        _load(data_dir, "zh/map_command_menu.json"),
         atlas=atlas,
         char_slots=char_slots,
     )

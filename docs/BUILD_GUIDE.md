@@ -74,6 +74,10 @@ Starting from the Japanese arm9 image (1,797,560 B):
    the proven START-menu labels (`回合结束/保存/读取/设置`), turn-end prompt, and
    `是/否` states; recompress the existing 182-tile bank and repack layouts 2–22
    inside their original ARM9 arenas, then repoint only those existing layout entries.
+   Then repaint the map unit command menu labels (`data/zh/map_command_menu.json`,
+   `utils/map_command_menu.py`): simplified glyphs from the 12×12 atlas replace the JP
+   ones in the existing tiles of the 167-tile `g_MenuGfx` bank (no layout change), and
+   the bank is recompressed into its original `0xACC`-byte block.
 6. **Append the autoload tail**: 12×12 glyph atlas (`data/font/atlas12.bin`, `0x25F80` B)
    + pool A (`0x2028C` B) + pool B (`0xA3D8` B) + the new 5-entry autoload list; patch
    ModuleParams (`0xB0C/0xB10`), the renderer atlas pointer (`0x1315C` → `0x023027A0`)

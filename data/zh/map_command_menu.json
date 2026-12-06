@@ -1,0 +1,393 @@
+{
+ "format": "arm9_map_command_menu",
+ "what": "Map unit command menu labels (BG art in ARM9, g_MenuGfx 0x02168468; MapCmdMenu_DrawList / _DrawSub, decomp cmd_C.c). Simplified glyphs from the effective 12x12 atlas replace the JP ones at the same origins; ID, 交信 and 全体 keep their art. 発進 is 发进 (the dialogue's word; 出击 is the BackStage sortie screen). Written by utils/map_command_menu.py.",
+ "source": {
+  "arm9_base": "0x02000000",
+  "arm9_size": 1797560,
+  "graphics_offset": "0x16702c",
+  "graphics_descriptor": "0x80000acc",
+  "graphics_block_sha256": "b715c75d675a130ede91e86d7f93a20018713a550fb995adef9db53c9deb08da",
+  "decoded_size": 5344,
+  "decoded_sha256": "bf293a2817bcd98908c7a0c18347a9518b16ef3d0e055ee17e129a4b6de941dc",
+  "pointer_table_offset": "0x168468",
+  "first_part": 2,
+  "last_part": 75,
+  "pointer_table_sha256": "a75ba455360957c627f8230f68cf3ba3db9c081b2dfa352ef4502b375bdd948a",
+  "layout_start": "0x167b80",
+  "layout_end": "0x168468",
+  "layout_region_sha256": "44d16bcf7ef76140acbf7a14300698a4476131d0421dd3d5fe15524cef07a8b5"
+ },
+ "palette_indices": {
+  "stroke": 15,
+  "shadow": 2
+ },
+ "background_parts": {
+  "9x2": [
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   60,
+   61
+  ],
+  "12x2": [
+   68,
+   69
+  ]
+ },
+ "labels": [
+  {
+   "part": 12,
+   "jp": "移動",
+   "zh": "移动",
+   "background": "9x2",
+   "clear": [
+    32,
+    1,
+    47,
+    15
+   ],
+   "draw": [
+    [
+     "动",
+     33,
+     2
+    ]
+   ],
+   "variants": [
+    12,
+    23,
+    34,
+    36,
+    47,
+    58
+   ]
+  },
+  {
+   "part": 14,
+   "jp": "攻撃",
+   "zh": "攻击",
+   "background": "9x2",
+   "clear": [
+    32,
+    1,
+    47,
+    15
+   ],
+   "draw": [
+    [
+     "击",
+     33,
+     2
+    ]
+   ],
+   "variants": [
+    14,
+    25,
+    38,
+    49
+   ]
+  },
+  {
+   "part": 15,
+   "jp": "間接",
+   "zh": "间接",
+   "background": "9x2",
+   "clear": [
+    17,
+    1,
+    32,
+    15
+   ],
+   "draw": [
+    [
+     "间",
+     18,
+     2
+    ]
+   ],
+   "variants": [
+    15,
+    26,
+    39,
+    50
+   ]
+  },
+  {
+   "part": 16,
+   "jp": "捕獲",
+   "zh": "捕获",
+   "background": "9x2",
+   "clear": [
+    32,
+    1,
+    47,
+    15
+   ],
+   "draw": [
+    [
+     "获",
+     33,
+     2
+    ]
+   ],
+   "variants": [
+    16,
+    27,
+    40,
+    51
+   ]
+  },
+  {
+   "part": 17,
+   "jp": "隊列",
+   "zh": "队列",
+   "background": "9x2",
+   "clear": [
+    17,
+    1,
+    32,
+    15
+   ],
+   "draw": [
+    [
+     "队",
+     18,
+     2
+    ]
+   ],
+   "variants": [
+    17,
+    28,
+    41,
+    52
+   ]
+  },
+  {
+   "part": 19,
+   "jp": "発進",
+   "zh": "发进",
+   "background": "9x2",
+   "clear": [
+    17,
+    1,
+    47,
+    15
+   ],
+   "draw": [
+    [
+     "发",
+     18,
+     2
+    ],
+    [
+     "进",
+     33,
+     2
+    ]
+   ],
+   "variants": [
+    19,
+    30,
+    43,
+    54
+   ]
+  },
+  {
+   "part": 20,
+   "jp": "装備",
+   "zh": "装备",
+   "background": "9x2",
+   "clear": [
+    32,
+    1,
+    47,
+    15
+   ],
+   "draw": [
+    [
+     "备",
+     33,
+     2
+    ]
+   ],
+   "variants": [
+    20,
+    31,
+    44,
+    55
+   ]
+  },
+  {
+   "part": 21,
+   "jp": "情報",
+   "zh": "情报",
+   "background": "9x2",
+   "clear": [
+    32,
+    1,
+    47,
+    15
+   ],
+   "draw": [
+    [
+     "报",
+     33,
+     2
+    ]
+   ],
+   "variants": [
+    21,
+    32,
+    45,
+    56
+   ]
+  },
+  {
+   "part": 22,
+   "jp": "確定",
+   "zh": "确定",
+   "background": "9x2",
+   "clear": [
+    17,
+    1,
+    32,
+    15
+   ],
+   "draw": [
+    [
+     "确",
+     18,
+     2
+    ]
+   ],
+   "variants": [
+    22,
+    33,
+    46,
+    57
+   ]
+  },
+  {
+   "part": 61,
+   "jp": "個別",
+   "zh": "个别",
+   "background": "9x2",
+   "clear": [
+    17,
+    1,
+    40,
+    15
+   ],
+   "clip": true,
+   "draw": [
+    [
+     "个",
+     18,
+     2
+    ],
+    [
+     "别",
+     33,
+     2
+    ]
+   ],
+   "variants": [
+    61,
+    63,
+    65,
+    67
+   ]
+  },
+  {
+   "part": 68,
+   "jp": "通常攻撃",
+   "zh": "通常攻击",
+   "background": "12x2",
+   "clear": [
+    16,
+    1,
+    80,
+    15
+   ],
+   "draw": [
+    [
+     "通",
+     25,
+     2
+    ],
+    [
+     "常",
+     37,
+     2
+    ],
+    [
+     "攻",
+     49,
+     2
+    ],
+    [
+     "击",
+     61,
+     2
+    ]
+   ],
+   "variants": [
+    68,
+    70,
+    72,
+    74
+   ]
+  },
+  {
+   "part": 69,
+   "jp": "チーム攻撃",
+   "zh": "小队攻击",
+   "background": "12x2",
+   "clear": [
+    16,
+    1,
+    80,
+    15
+   ],
+   "draw": [
+    [
+     "小",
+     25,
+     2
+    ],
+    [
+     "队",
+     37,
+     2
+    ],
+    [
+     "攻",
+     49,
+     2
+    ],
+    [
+     "击",
+     61,
+     2
+    ]
+   ],
+   "variants": [
+    69,
+    71,
+    73,
+    75
+   ]
+  }
+ ],
+ "expected": {
+  "decoded_sha256": "4bd502a6692695576515f108442c8b17c760a6654757ca8dcd6e1cd124d4f893"
+ }
+}
