@@ -151,8 +151,9 @@ def main() -> int:
 
     from utils import gallery_titles as GT
     from utils import renderb_names as RN
+    from utils import system_text as ST
     sources = (list(IN.names(chars).values()) + RN.texts(data) + RN.bank_texts(data)
-               + [RN.plain(t) for t in GT.renderb_texts()])
+               + [RN.plain(t) for t in GT.renderb_texts()] + ST.renderb_texts(data))
     need = sorted({IN.ALIASES.get(c, c) for t in sources for c in t})
     native = IN.native_slots(data)
     # a fullwidth Latin letter whose halfwidth form is native gets its own slot

@@ -92,9 +92,9 @@ budget); 格拉克斯德卡契 has no dot.
 2026-12-06):** keep the full JP-faithful forms — 阿斯兰（SEED）, 基拉（SEED）,
 卡嘉莉（SEED）, 拉克丝（SEED）, 真（SEED）, 希罗（零式系统）, 米利亚尔特（零式）,
 多蒙（明镜止水）, 特里埃尔（强化）. Names draw in the 8×12 renderB name face on every
-surface (name pointers, speaker plate, unit profile gallery; docs/TEXT_SYSTEM.md §3) —
-except the character profile-page header, which the owner moved to the 12×12 font
-(2026-12-06; brackets become the narrow `( )` cells, `gallery_zh` = 米利亚尔特零式
+surface (name pointers, speaker plate; docs/TEXT_SYSTEM.md §3) —
+except the character and unit profile-page headers, which the owner moved to the 12×12
+font (2026-12-06; brackets become the narrow `( )` cells, `gallery_zh` = 米利亚尔特零式
 because 米利亚尔特(零式) exceeds its 88px) — where
 （ ） and ASCII ( ) are the same JP renderB paren cells — the shape and width the JP
 names use — so the old narrow-paren atlas cells and the 12px "long ()" problem no
@@ -115,6 +115,11 @@ renderB cells, redrawn 11 rows tall to sit on the hanzi rows (docs/TEXT_SYSTEM.m
 and the SP badge, the header's 回, and the EV-gallery titles stay ZH-band 12×12 even
 though JP draws them in renderB. Do not migrate them to the 8×12 name face. The
 tutorial stages' chapter code is the JP −−, not TU / TL.
+
+**Sound mode (OWNER RULING 2026-12-06):** BGM-mode song titles are not translated —
+`data/zh/files/system/1ea.json` keeps every entry's JP bytes. SE-mode names are
+translated but draw in the 8×12 renderB name face (5 codes in a 48px column), so
+JP-faithful forms such as 对空机枪 / BS架势小 / 推进器大 fit.
 
 **ID skills & 名台词 (binding style):** a cut-in quote is ALWAYS the full famous
 line in mainland-community wording (websearch 萌娘百科/biligame/百度百科).  The skill

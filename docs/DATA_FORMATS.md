@@ -84,11 +84,11 @@ Fixed bank prefix/tail padding is extractor-recorded, asserted, and preserved ve
 
 `zh/gallery.json` deliberately contains only 54 EV translations and the 28 unique
 series translations. The 274 character names and 239 unit names are joined by
-`char_id`/`utid` from the canonical rosters. The 239 unit names and the 28 series
-labels draw in the 8×12 renderB name face, byte-for-byte the encoding of the arm9 name
-pointers (`utils/renderb_names.encode`, 8px per code). The character names are drawn
-only in the profile-page header (the 人物资料 list uses the arm9 name pointers), and by
-owner ruling 2026-12-06 they use the 12×12 atlas face there: ZH-band slots, fullwidth
+`char_id`/`utid` from the canonical rosters. The 28 series labels draw in the 8×12
+renderB name face, byte-for-byte the encoding of the arm9 name pointers
+(`utils/renderb_names.encode`, 8px per code). The character and unit names are drawn
+only in the profile-page header (the 人物资料 / 机体资料 lists use the arm9 name
+pointers), and by owner ruling 2026-12-06 they use the 12×12 atlas face there: ZH-band slots, fullwidth
 （）narrowed to the proportional `( )` cells, and a roster `gallery_zh` where the full
 name overflows (米利亚尔特零式). The gallery renderer uses the mode0/renderB
 trampoline, not the stage encoder: EV titles must use safe high atlas slots
@@ -96,7 +96,7 @@ or a native-direct byte already present as a standalone token in that same JP re
 The source-byte inventory is token-aware, so a two-byte token's low byte never grants
 permission accidentally. Width gates model the actual advances
 (proportional ZH-band Latin/digits/parentheses per `utils/trampoline_latin.py`,
-8px native direct glyphs, 12px other high slots; unit names and series 8px per code):
+8px native direct glyphs, 12px other high slots; series 8px per code):
 104px EV, 104px series, 88px character name, 112px unit name.
 
 ## zh/stages/<_STGxx>.json (→ `utils/stage_text.py`)

@@ -1,7 +1,7 @@
 {
  "file": "b74.bin",
  "format": "name_list",
- "_about": "Sound-mode SE names (SeMode_DrawNamePage, font mode 0 trampoline, 5 codes in a 48 px column). Every entry is explicit: zh (encoded by utils/system_text.py) or hex (kept verbatim, equal to the JP source).",
+ "_about": "Sound-mode SE names (SeMode_DrawNamePage, font mode 0, 5 codes in a 48 px column), drawn in the 8px renderB name face like the JP original (utils/system_text.RENDERB_FILES -> utils/renderb_names.encode). Every entry is explicit: zh or hex (kept verbatim, equal to the JP source).",
  "entries": [
   {
    "index": 0,
@@ -30,7 +30,7 @@
    "index": 4,
    "jp": "対空機銃",
    "jp_hex": "e33de17e8ee275",
-   "zh": "对空枪"
+   "zh": "对空机枪"
   },
   {
    "index": 5,
@@ -96,7 +96,7 @@
    "index": 15,
    "jp": "有線兵器",
    "jp_hex": "fd41f14e",
-   "zh": "有线式"
+   "zh": "有线兵器"
   },
   {
    "index": 16,
@@ -126,13 +126,13 @@
    "index": 20,
    "jp": "BS構え小",
    "jp_hex": "e00908f603e293",
-   "zh": "BS架小"
+   "zh": "BS架势小"
   },
   {
    "index": 21,
    "jp": "BS構え大",
    "jp_hex": "e00908f603ba",
-   "zh": "BS架大"
+   "zh": "BS架势大"
   },
   {
    "index": 22,
@@ -252,19 +252,19 @@
    "index": 41,
    "jp": "連続爆発",
    "jp_hex": "d6e332f559",
-   "zh": "连环爆"
+   "zh": "连续爆炸"
   },
   {
    "index": 42,
    "jp": "バーニア小",
    "jp_hex": "f1a1ff15e293",
-   "zh": "推进小"
+   "zh": "推进器小"
   },
   {
    "index": 43,
    "jp": "バーニア大",
    "jp_hex": "f1a1ff15ba",
-   "zh": "推进大"
+   "zh": "推进器大"
   },
   {
    "index": 44,

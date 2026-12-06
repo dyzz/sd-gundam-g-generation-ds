@@ -626,7 +626,7 @@ GLYPH_ROW_CLIP_EV_ORIG = bytes.fromhex(
     "0990000990000990000990000990000990000960550a80aa"
 )
 GLYPH_ROW_CLIP_EV = bytes.fromhex(
-    "182cb5d14468002cb2d14489022cafd1047c032cacd1a2e7"
+    "182cb5d14489022cb2d1047c032cafd1448a64180334a4e7"
 )
 ASSIGN_ID_TITLE_TILE_BASE_OFF = 0x56B70
 ASSIGN_ID_ABILITY_TILE_BASE_OFF = 0x5693C
@@ -1101,7 +1101,8 @@ def gate_glyph_row_clip(rep, ctx):
     0x0600E000/0x0600F800 only with the exact Profile signature (origin 0,
     stride8 13, height 2, style 3), plus 0x0600F800 with the exact EV-gallery
     signature (origin 0, stride8 24, height 2, style 3) through the 0x11C51C
-    guard.  The full body is pinned — a relaxed map/signature
+    guard, which clips on a chunk's last pixel (penX+localX+3) so proportional
+    titles of width not divisible by 4 cannot spill 1..3 px of padding.  The full body is pinned — a relaxed map/signature
     check risks clipping unrelated surfaces; a lost literal brings the
     first-glyph loss back (re-homed from PR #3, whose cave address sat on
     the LIVE unit resource-id table).  The JP side must carry the stock
