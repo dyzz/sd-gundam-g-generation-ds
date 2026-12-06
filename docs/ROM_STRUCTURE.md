@@ -68,13 +68,15 @@ six coupled gallery resources:
 | `48a.bin` | 3,312 | terrain/movement badge OBJ tiles (回避/万/泛/宇/空/地/水) — raw tiles, `offset = tile*32 + 784` |
 | icon sheets `37c` `385` `380` `421` `496` `474` `49f` | small | 8px outlined weapon-row / ID icons (实/B 弹种, 命/弹/射/全/近/单, 间/回/待, 攻/防/他) and the 16px 间/待/避/万 badges; `380` also holds the PILOT/MF/舰长/战斗/地图 badges — `graphics` tables from `build/generate_icon_glyphs.py`, tiles rewritten in place (screen maps unchanged) |
 | `486.bin` / `215.bin` | 8,020 / 6,120 | packed BG resources (table → [0] LZSS chars, [1] palette, [2..] BG map parts): launch/split-move select 发进·移动 buttons; pre-battle weapon/ID select 待机·决定 buttons and the 实/单/间 icons — `graphics` tables from `build/generate_pack_labels.py` (`data/zh/pack_menu_labels.json`), chars recompressed into their original block, parts unchanged |
+| `437` `444` `439` `43a` `442` `c35` `c2f` | small | bold italic gradient titles: extras pages BGM模式 / SE模式 / EV回顾 / 人物资料 (50音 tabs kept) / 机体资料, session-clear 关卡通关 + 通关EXP / 奖励EXP / 补给点 / 通关时间 / 捕获机体数 / 获得道具, level-up 升级！ — `graphics` tables from `build/generate_italic_titles.py` (`data/zh/italic_titles.json`), repacked inside each resource's tile budget |
+| `42f` `3bc` `43c` `443` | small | map overview hint ×键：全图 and colony terrain badge 殖民地 (`atlas_graphics`); the 登場作品 caption's 場→场 on the character/unit profile pages (`graphics`, `build/generate_icon_glyphs.py`) |
 | `b6e.bin` | 416 | parts **names** (40 entries: 30 real + 10 予備 spares; arm9 offset table, see map) |
 | `b6f.bin` | 1,936 | parts **captions/descriptions** (own arm9 offset table) |
 | `43f.bin` / `440.bin` | 428 → **633** / 440 | EV-viewer title string bank + 54-record offset catalogue |
 | `322.bin` / `323.bin` | 5,500 / 2,192 → **3,184** | character gallery metadata (274 records) + shared name/series string bank |
 | `b38.bin` / `b39.bin` | 4,800 / 2,160 → **2,838** | unit gallery metadata (239 records) + shared name/series string bank |
 
-Everything not listed above (3,079 of 3,254 NitroFS files incl. `sound_data.sdat`) is byte-identical to JP.
+Everything not listed above (3,068 of 3,254 NitroFS files incl. `sound_data.sdat`) is byte-identical to JP.
 
 ---
 

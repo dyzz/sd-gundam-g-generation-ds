@@ -1,0 +1,28 @@
+{
+ "file": "42f.bin",
+ "what": "Map overview hint pill ×ボタン:全体図 (BG tiles) → ×键：全图. The pill face is a left-to-right gradient, so erased ink takes its column's face value.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 15,
+  "shadow": 1
+ },
+ "labels": [
+  {
+   "text": "×键：全图",
+   "x": 174,
+   "y": 2,
+   "clear_indices": [
+    1
+   ],
+   "clear": {
+    "x": 158,
+    "y": 1,
+    "width": 93,
+    "height": 15,
+    "sample_x": 158,
+    "fill": "column"
+   }
+  }
+ ]
+}

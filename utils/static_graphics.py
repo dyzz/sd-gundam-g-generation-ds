@@ -352,7 +352,9 @@ def repaint_atlas_text(
     atlas shadow pixels are then not drawn.  ``clear_indices`` lists extra
     palette indices of the old lettering to erase inside the clear rectangle.
     ``clear.fill = "diagonal"`` rebuilds erased pixels along the face's '/'
-    streaks instead of copying the sample column.
+    streaks instead of copying the sample column; ``clear.fill = "column"``
+    takes the most common non-ink value of the pixel's own column inside the
+    clear rows (faces with a left-to-right gradient).
     """
     canvas, tile_map = decode_index_canvas(source)
     original_canvas = [row[:] for row in canvas]
@@ -409,6 +411,7 @@ def repaint_atlas_text(
             raise ValueError(f"{where}: atlas text does not fit its clear rectangle")
 
         diagonal = clear.get("fill") == "diagonal"
+        column = clear.get("fill") == "column"
         for target_y in range(clear_y, clear_y + clear_height):
             background_y = sample_y + target_y - clear_y
             background = canvas[background_y][sample_x]
@@ -418,6 +421,16 @@ def repaint_atlas_text(
                     f"uses text index {background}"
                 )
             for target_x in range(clear_x, clear_x + clear_width):
+                if column and canvas[target_y][target_x] in erase:
+                    kept = [original_canvas[yy][target_x]
+                            for yy in range(clear_y, clear_y + clear_height)
+                            if original_canvas[yy][target_x] not in erase]
+                    if not kept:
+                        raise ValueError(
+                            f"{where}: column {target_x} has no background pixel")
+                    background = max(set(kept), key=lambda v: (kept.count(v), -v))
+                elif column:
+                    continue
                 if diagonal and canvas[target_y][target_x] in erase:
                     fill = _diagonal_fill(
                         original_canvas, erase, target_x, target_y,

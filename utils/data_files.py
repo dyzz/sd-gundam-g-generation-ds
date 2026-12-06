@@ -137,6 +137,17 @@ DATA_FILE_TABLES = {
     "49f.bin": "graphics/49f.json",
     "486.bin": "graphics/486.json",
     "215.bin": "graphics/215.json",
+    "42f.bin": "graphics/42f.json",
+    "3bc.bin": "graphics/3bc.json",
+    "43c.bin": "graphics/43c.json",
+    "443.bin": "graphics/443.json",
+    "437.bin": "graphics/437.json",
+    "444.bin": "graphics/444.json",
+    "439.bin": "graphics/439.json",
+    "43a.bin": "graphics/43a.json",
+    "442.bin": "graphics/442.json",
+    "c35.bin": "graphics/c35.json",
+    "c2f.bin": "graphics/c2f.json",
     "1ea.bin": "system/1ea.json",
     "b74.bin": "system/b74.json",
     "44a.bin": "system/44a.json",
@@ -339,14 +350,18 @@ def _build_graphics(table: dict, jp: bytes) -> bytes:
 
 
 def _build_atlas_graphics(table: dict, jp: bytes) -> bytes:
-    """Static BG labels rebuilt from the committed 12x12 atlas."""
+    """Static BG labels rebuilt from the committed 12x12 atlas (ZH-band
+    cells; symbols such as × and ： that only exist as retained JP cells fall
+    back to those)."""
     charmap = json.loads((DATA_DIR / "charmap.json").read_text(encoding="utf-8"))
     atlas = font_atlas.load_effective_atlas(DATA_DIR)
+    slots = {char: int(slot) for slot, char in charmap["jp_slot_chars"].items()}
+    slots.update({char: int(slot) for char, slot in charmap["two_byte_zh"].items()})
     return static_graphics.repaint_atlas_text(
         jp,
         table,
         atlas=atlas,
-        char_slots=charmap["two_byte_zh"],
+        char_slots=slots,
     )
 
 

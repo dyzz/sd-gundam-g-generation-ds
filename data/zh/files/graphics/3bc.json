@@ -1,0 +1,25 @@
+{
+ "file": "3bc.bin",
+ "what": "Map overview terrain legend (BG tiles): コロニー → 殖民地; 宇宙 / 地上 / 要塞 are the same hanzi.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 15,
+  "shadow": 1
+ },
+ "labels": [
+  {
+   "text": "殖民地",
+   "x": 7,
+   "y": 34,
+   "clear_indices": [1],
+   "clear": {
+    "x": 5,
+    "y": 34,
+    "width": 41,
+    "height": 12,
+    "sample_x": 2
+   }
+  }
+ ]
+}

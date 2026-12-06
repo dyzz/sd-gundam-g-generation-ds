@@ -1,0 +1,69 @@
+{
+ "format": "italic_titles",
+ "what": "Bold italic BG-art titles with a per-row vertical gradient (extras menu pages, session-clear and level-up screens). build/generate_italic_titles.py clears each box to its background index, keeps the listed JP Latin pieces (BGM / SE / EXP / ！) as they are, renders the Chinese part in Noto Sans CJK SC (oversampled, emboldened, sheared), maps coverage onto the row's own gradient index sampled from the JP title (anti-aliased toward the background), centres the result on the JP title's centre and repacks the tiles inside the resource's own tile budget.",
+ "font": {
+  "name": "Noto Sans CJK SC Regular 2.004",
+  "spdx": "OFL-1.1",
+  "source": "https://github.com/notofonts/noto-cjk/blob/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
+  "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+  "oversample": 8,
+  "embolden": 3,
+  "shear": 0.25,
+  "min_coverage": 0.15
+ },
+ "files": {
+  "437.bin": {
+   "what": "Extras › sound › BGM page title.",
+   "titles": [
+    {"jp": "BGMモード", "zh": "BGM模式", "box": [70, 0, 190, 17], "bg": 1,
+     "keep": {"side": "prefix", "split": 128}, "render": "模式"}
+   ]
+  },
+  "444.bin": {
+   "what": "Extras › sound › SE page title.",
+   "titles": [
+    {"jp": "SEモード", "zh": "SE模式", "box": [90, 0, 175, 17], "bg": 1,
+     "keep": {"side": "prefix", "split": 120}, "render": "模式"}
+   ]
+  },
+  "439.bin": {
+   "what": "Extras › event viewer page title (menu entry EV回顾).",
+   "titles": [
+    {"jp": "イベント鑑賞", "zh": "EV回顾", "box": [70, 0, 186, 17], "bg": 1, "render": "EV回顾"}
+   ]
+  },
+  "43a.bin": {
+   "what": "Extras › data › character profile page title (the 50音 index tabs keep their art).",
+   "titles": [
+    {"jp": "キャラクタープロフィール", "zh": "人物资料", "box": [40, 0, 216, 16], "bg": 1, "render": "人物资料"}
+   ]
+  },
+  "442.bin": {
+   "what": "Extras › data › unit profile page title.",
+   "titles": [
+    {"jp": "ユニットプロフィール", "zh": "机体资料", "box": [56, 0, 200, 16], "bg": 1, "render": "机体资料"}
+   ]
+  },
+  "c35.bin": {
+   "what": "Session-clear result screen: the title and the six row captions (their values are drawn by code to the right).",
+   "titles": [
+    {"jp": "セッションクリア", "zh": "关卡通关", "box": [62, 8, 196, 23], "bg": 1, "render": "关卡通关"},
+    {"jp": "クリアEXP", "zh": "通关EXP", "box": [8, 32, 124, 48], "bg": 0, "aa_min": 2,
+     "keep": {"side": "suffix", "split": 81, "box": [8, 56, 124, 72]}, "render": "通关"},
+    {"jp": "ボーナスEXP", "zh": "奖励EXP", "box": [8, 56, 124, 72], "bg": 0, "aa_min": 2,
+     "keep": {"side": "suffix", "split": 81}, "render": "奖励"},
+    {"jp": "補給ポイント", "zh": "补给点", "box": [8, 80, 124, 96], "bg": 0, "aa_min": 2, "render": "补给点"},
+    {"jp": "クリア時間", "zh": "通关时间", "box": [8, 104, 124, 120], "bg": 0, "aa_min": 2, "render": "通关时间"},
+    {"jp": "捕獲ユニット数", "zh": "捕获机体数", "box": [8, 128, 124, 144], "bg": 0, "aa_min": 2, "render": "捕获机体数"},
+    {"jp": "入手アイテム", "zh": "获得道具", "box": [8, 152, 124, 168], "bg": 0, "aa_min": 2, "render": "获得道具"}
+   ]
+  },
+  "c2f.bin": {
+   "what": "Level-up banner (top screen).",
+   "titles": [
+    {"jp": "レベルアップ！", "zh": "升级！", "box": [140, 8, 232, 23], "bg": 0, "aa_min": 2,
+     "keep": {"side": "suffix", "split": 216}, "render": "升级"}
+   ]
+  }
+ }
+}

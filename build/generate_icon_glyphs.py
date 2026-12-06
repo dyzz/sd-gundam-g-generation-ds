@@ -3,7 +3,8 @@
 
 The weapon-row and ID-badge icons of the BackStage screens are 8px outlined
 glyphs (stroke 0xE, outline 0xA) baked into tile resources, not text.  The
-JP forms 実 / 単 / 間 are redrawn here in Simplified Chinese (实 / 单 / 间);
+JP forms 実 / 単 / 間 are redrawn here in Simplified Chinese (实 / 单 / 间),
+and the 場 of the profile pages' 登場作品 caption (a drop-shadow face) as 场;
 命 弾 射 全 近 回 待 攻 防 他 万 避 keep their pixels (弾 and 弹 are the same
 pixels at this size: a three-pixel 単 body under two dots).
 
@@ -152,7 +153,44 @@ GLYPHS = {
         #.........#
         #........##
     """)),
+    # 登場作品 caption of the profile pages: a 9px face, stroke 8 with a
+    # drop shadow (index 2), not the outlined icon style.  土 is kept.
+    "場→场 (caption)": (_mask("""
+        .#..#####.
+        .#..#...#.
+        .#..#####.
+        ###.#...#.
+        .#.#######
+        .#...#....
+        .#..######
+        .#.#.#.#.#
+        #...#..#.#
+        ...#..#..#
+        .....#..#.
+    """), _mask("""
+        .#.######.
+        .#.....#..
+        .#....#...
+        ###..#....
+        .#.#######
+        .#...#.#.#
+        .#..#..#.#
+        .#....#..#
+        #....#...#
+        ...##....#
+        .......##.
+    """)),
 }
+
+# Glyph styles: which pixels are strokes and how the edge is recomputed.
+# "outline": stroke 0xE, outline 0xA = 8-neighbour dilation (0xD is a
+# non-stroke inner shade).  "drop": stroke 8, shadow 2 right / below /
+# below-right of a stroke.
+STYLES = {
+    "outline": {"stroke": STROKE, "off": STROKE_OFF},
+    "drop": {"stroke": 0x8, "shadow": 0x2},
+}
+GLYPH_STYLE = {"場→场 (caption)": "drop"}
 
 # resource -> (description, {glyph key: expected match count})
 TARGETS = {
@@ -175,6 +213,10 @@ TARGETS = {
             {"単→单": 2, "間→间 (16px)": 1}),
     "49f": ("Weapon-type pairs 射単/射全/近単/近全 (BG tiles): 単 redrawn 单.",
             {"単→单": 2}),
+    "43c": ("Character-profile page (BG tiles): the 登場作品 caption's 場 redrawn 场.",
+            {"場→场 (caption)": 1}),
+    "443": ("Unit-profile page (BG tiles): the 登場作品 caption's 場 redrawn 场.",
+            {"場→场 (caption)": 1}),
 }
 
 # 380 badge blocks (x, y, w, h) and the translated resource that holds the
@@ -183,11 +225,13 @@ BADGES = (("380", (64, 32, 32, 16), "388"),
           ("380", (96, 32, 64, 16), "38d"))
 
 
-def _is_stroke(v: int) -> bool:
-    return v not in STROKE_OFF
+def _is_stroke(v: int, style: str = "outline") -> bool:
+    if style == "outline":
+        return v not in STROKE_OFF
+    return v == STYLES[style]["stroke"]
 
 
-def _find(canvas, mask):
+def _find(canvas, mask, style: str = "outline"):
     h, w = len(mask), len(mask[0])
     H, W = len(canvas), len(canvas[0])
     hits = []
@@ -198,7 +242,7 @@ def _find(canvas, mask):
                 for dx in range(-1, w + 1):
                     yy, xx = y + dy, x + dx
                     inside = 0 <= dy < h and 0 <= dx < w
-                    s = 0 <= yy < H and 0 <= xx < W and _is_stroke(canvas[yy][xx])
+                    s = 0 <= yy < H and 0 <= xx < W and _is_stroke(canvas[yy][xx], style)
                     if s != (mask[dy][dx] if inside else False):
                         ok = False
                         break
@@ -209,21 +253,29 @@ def _find(canvas, mask):
     return hits
 
 
-def _replace(canvas, x, y, mask):
+def _replace(canvas, x, y, mask, style: str = "outline"):
     h, w = len(mask), len(mask[0])
     H, W = len(canvas), len(canvas[0])
+    stroke = STYLES[style]["stroke"]
     for dy in range(h):
         for dx in range(w):
-            canvas[y + dy][x + dx] = STROKE if mask[dy][dx] else 0
+            canvas[y + dy][x + dx] = stroke if mask[dy][dx] else 0
+    if style == "outline":
+        edge, around = OUTLINE, [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1)]
+    else:
+        edge, around = STYLES[style]["shadow"], [(0, -1), (-1, 0), (-1, -1)]
     for yy in range(max(0, y - 1), min(H, y + h + 1)):
         for xx in range(max(0, x - 1), min(W, x + w + 1)):
-            if _is_stroke(canvas[yy][xx]):
+            if _is_stroke(canvas[yy][xx], style):
                 continue
             near = any(
-                0 <= yy + a < H and 0 <= xx + b < W and _is_stroke(canvas[yy + a][xx + b])
-                for a in (-1, 0, 1) for b in (-1, 0, 1)
+                0 <= yy + a < H and 0 <= xx + b < W
+                and _is_stroke(canvas[yy + a][xx + b], style)
+                for a, b in around
             )
-            canvas[yy][xx] = OUTLINE if near else 0
+            if style == "drop" and not near and canvas[yy][xx] != edge:
+                continue  # leave other art in the ring alone
+            canvas[yy][xx] = edge if near else 0
 
 
 def _write_back(data: bytes, canvas) -> bytes:
@@ -282,11 +334,12 @@ def main() -> int:
         canvas = [row[:] for row in SG.decode_index_canvas(jp)[0]]
         for key, count in expect.items():
             old, new = GLYPHS[key]
-            hits = _find(canvas, old)
+            style = GLYPH_STYLE.get(key, "outline")
+            hits = _find(canvas, old, style)
             if len(hits) != count:
                 raise SystemExit(f"{name}: {key} found {len(hits)}x, expected {count}: {hits}")
             for x, y in hits:
-                _replace(canvas, x, y, new)
+                _replace(canvas, x, y, new, style)
         for target, (bx, by, bw, bh), source in BADGES:
             if target != name:
                 continue
