@@ -106,6 +106,12 @@ Greek and ∀ stay as in JP (ν α β ∀). JP Roman numerals become Arabic digi
 text (扎古2, 高达Mk2, 吉姆3 — OWNER RULING 2026-12-06; do not restore Ⅱ). All Latin letters, digits and symbols are the JP
 renderB cells, redrawn 11 rows tall to sit on the hanzi rows (docs/TEXT_SYSTEM.md §5, ID-command names).
 
+**Kept in the 12px font (OWNER RULING 2026-12-06):** terrain names, stage titles
+(save card, map-overview header, chapter card), the save-card labels 章节 / 游戏时间
+and the SP badge, the header's 回, and the EV-gallery titles stay ZH-band 12×12 even
+though JP draws them in renderB. Do not migrate them to the 8×12 name face. The
+tutorial stages' chapter code is the JP −−, not TU / TL.
+
 **ID skills & 名台词 (binding style):** a cut-in quote is ALWAYS the full famous
 line in mainland-community wording (websearch 萌娘百科/biligame/百度百科).  The skill
 NAME (`characters.json` `ids[].name.zh`) is the FULL JP ID-command line, not a
