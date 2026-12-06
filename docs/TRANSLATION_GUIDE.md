@@ -102,7 +102,8 @@ empty.
 
 **Name format (pilot / unit / weapon):** follow the JP name's Latin spelling and case
 (Ex-S, Mk, Jr); `·` (U+00B7) between name parts, drawn as the JP ・ cell;
-Greek and ∀ stay as in JP (ν α β ∀). All Latin letters, digits and symbols are the JP
+Greek and ∀ stay as in JP (ν α β ∀). JP Roman numerals become Arabic digits in every
+text (扎古2, 高达Mk2, 吉姆3 — OWNER RULING 2026-12-06; do not restore Ⅱ). All Latin letters, digits and symbols are the JP
 renderB cells, redrawn 11 rows tall to sit on the hanzi rows (docs/TEXT_SYSTEM.md §5, ID-command names).
 
 **ID skills & 名台词 (binding style):** a cut-in quote is ALWAYS the full famous
