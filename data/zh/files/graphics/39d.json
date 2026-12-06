@@ -1,0 +1,25 @@
+{
+ "file": "39d.bin",
+ "what": "Assign-page tab 角色.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 15,
+  "shadow": 2
+ },
+ "labels": [
+  {
+   "text": "角色",
+   "x": 28,
+   "y": 2,
+   "clear": {
+    "x": 10,
+    "y": 2,
+    "width": 61,
+    "height": 12,
+    "sample_x": 30,
+    "fill": "diagonal"
+   }
+  }
+ ]
+}

@@ -201,5 +201,34 @@ class StaticGraphicsTest(unittest.TestCase):
         self.assertEqual(actual_shadow, set())
 
 
+    def test_label_palette_override_and_shadowless_badge(self):
+        source = resource((0, 1, 2, 3))
+        # one ink pixel (value 1) at (0,0) and one shadow pixel (value 2) at (1,0)
+        atlas = bytes([0b1001]) + bytes(static_graphics.ATLAS_CELL_BYTES - 1)
+        spec = table([0, 1, 2, 3])
+        spec["labels"][0]["palette_indices"] = {"stroke": 8, "shadow": None}
+        output = static_graphics.repaint_atlas_text(
+            source, spec, atlas=atlas, char_slots={"A": 0}
+        )
+        canvas, _tile_map = static_graphics.decode_index_canvas(output)
+        self.assertEqual(canvas[0][0], 8)
+        self.assertEqual(canvas[0][1], 6)  # shadow dropped, background kept
+
+    def test_diagonal_fill_continues_face_streaks(self):
+        canvas = [
+            [6, 6, 6, 7],
+            [6, 6, 15, 6],
+            [6, 7, 6, 6],
+        ]
+        # the erased old-ink pixel (2, 1) sits on the '/' streak 7 that runs
+        # through (3, 0) and (1, 2); a sample column would have given 6
+        self.assertEqual(
+            static_graphics._diagonal_fill(canvas, {15}, 2, 1, 0, 2), 7
+        )
+        # rows outside the label band are never consulted
+        self.assertIsNone(
+            static_graphics._diagonal_fill([[15]], {15}, 0, 0, 0, 0)
+        )
+
 if __name__ == "__main__":
     unittest.main()

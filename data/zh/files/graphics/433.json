@@ -1,0 +1,56 @@
+{
+ "file": "433.bin",
+ "what": "BackStage breadcrumb MS开发 › 开发系统图 › 系统选择.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 9,
+  "shadow": 3
+ },
+ "labels": [
+  {
+   "text": "开发",
+   "x": 36,
+   "y": 2,
+   "clear": {
+    "x": 36,
+    "y": 2,
+    "width": 24,
+    "height": 12,
+    "sample_x": 60
+   },
+   "palette_indices": {
+    "stroke": 7,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "开发系统图",
+   "x": 73,
+   "y": 2,
+   "clear": {
+    "x": 73,
+    "y": 2,
+    "width": 60,
+    "height": 12,
+    "sample_x": 72
+   },
+   "palette_indices": {
+    "stroke": 7,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "系统选择",
+   "x": 147,
+   "y": 2,
+   "clear": {
+    "x": 147,
+    "y": 2,
+    "width": 48,
+    "height": 12,
+    "sample_x": 146
+   }
+  }
+ ]
+}

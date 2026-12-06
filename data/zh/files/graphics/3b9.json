@@ -1,0 +1,36 @@
+{
+ "file": "3b9.bin",
+ "what": "BackStage breadcrumb 编成 › 别动队.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 9,
+  "shadow": 3
+ },
+ "labels": [
+  {
+   "text": "编成",
+   "x": 18,
+   "y": 2,
+   "clear": {
+    "x": 17,
+    "y": 2,
+    "width": 26,
+    "height": 12,
+    "sample_x": 29
+   }
+  },
+  {
+   "text": "别动队",
+   "x": 58,
+   "y": 2,
+   "clear": {
+    "x": 58,
+    "y": 2,
+    "width": 36,
+    "height": 12,
+    "sample_x": 64
+   }
+  }
+ ]
+}

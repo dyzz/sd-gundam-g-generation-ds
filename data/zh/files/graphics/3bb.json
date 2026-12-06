@@ -1,0 +1,40 @@
+{
+ "file": "3bb.bin",
+ "what": "BackStage breadcrumb 作战 › 索敌地图选择.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 9,
+  "shadow": 3
+ },
+ "labels": [
+  {
+   "text": "作战",
+   "x": 18,
+   "y": 2,
+   "clear": {
+    "x": 17,
+    "y": 2,
+    "width": 26,
+    "height": 12,
+    "sample_x": 29
+   },
+   "palette_indices": {
+    "stroke": 7,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "索敌地图选择",
+   "x": 59,
+   "y": 2,
+   "clear": {
+    "x": 56,
+    "y": 2,
+    "width": 78,
+    "height": 12,
+    "sample_x": 98
+   }
+  }
+ ]
+}

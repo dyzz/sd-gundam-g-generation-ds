@@ -1,0 +1,280 @@
+{
+ "file": "3eb.bin",
+ "what": "Sort-order screen (更改排序): header, column titles and the static button faces.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 9,
+  "shadow": 3
+ },
+ "labels": [
+  {
+   "text": "更改排序",
+   "x": 27,
+   "y": 2,
+   "clear": {
+    "x": 20,
+    "y": 2,
+    "width": 62,
+    "height": 12,
+    "sample_x": 31
+   }
+  },
+  {
+   "text": "角色",
+   "x": 36,
+   "y": 33,
+   "clear": {
+    "x": 18,
+    "y": 33,
+    "width": 60,
+    "height": 12,
+    "sample_x": 29
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": null
+   }
+  },
+  {
+   "text": "机体",
+   "x": 116,
+   "y": 33,
+   "clear": {
+    "x": 105,
+    "y": 33,
+    "width": 45,
+    "height": 12,
+    "sample_x": 116
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": null
+   }
+  },
+  {
+   "text": "部件",
+   "x": 196,
+   "y": 33,
+   "clear": {
+    "x": 191,
+    "y": 33,
+    "width": 34,
+    "height": 12,
+    "sample_x": 194
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": null
+   }
+  },
+  {
+   "text": "名称",
+   "x": 37,
+   "y": 58,
+   "clear": {
+    "x": 35,
+    "y": 58,
+    "width": 28,
+    "height": 12,
+    "sample_x": 47
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "等级",
+   "x": 38,
+   "y": 74,
+   "clear": {
+    "x": 33,
+    "y": 74,
+    "width": 35,
+    "height": 12,
+    "sample_x": 42
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "配属中",
+   "x": 31,
+   "y": 90,
+   "clear": {
+    "x": 31,
+    "y": 90,
+    "width": 36,
+    "height": 12,
+    "sample_x": 30
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "升序",
+   "x": 37,
+   "y": 114,
+   "clear": {
+    "x": 35,
+    "y": 114,
+    "width": 28,
+    "height": 12,
+    "sample_x": 47
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "降序",
+   "x": 37,
+   "y": 130,
+   "clear": {
+    "x": 35,
+    "y": 130,
+    "width": 28,
+    "height": 12,
+    "sample_x": 47
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "名称",
+   "x": 117,
+   "y": 58,
+   "clear": {
+    "x": 115,
+    "y": 58,
+    "width": 28,
+    "height": 12,
+    "sample_x": 127
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "配属中",
+   "x": 111,
+   "y": 90,
+   "clear": {
+    "x": 111,
+    "y": 90,
+    "width": 36,
+    "height": 12,
+    "sample_x": 110
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "升序",
+   "x": 117,
+   "y": 114,
+   "clear": {
+    "x": 115,
+    "y": 114,
+    "width": 28,
+    "height": 12,
+    "sample_x": 127
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "降序",
+   "x": 117,
+   "y": 130,
+   "clear": {
+    "x": 115,
+    "y": 130,
+    "width": 28,
+    "height": 12,
+    "sample_x": 127
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "标准",
+   "x": 196,
+   "y": 58,
+   "clear": {
+    "x": 193,
+    "y": 58,
+    "width": 30,
+    "height": 12,
+    "sample_x": 205
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "持有数",
+   "x": 191,
+   "y": 74,
+   "clear": {
+    "x": 191,
+    "y": 74,
+    "width": 36,
+    "height": 12,
+    "sample_x": 190
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "升序",
+   "x": 197,
+   "y": 114,
+   "clear": {
+    "x": 195,
+    "y": 114,
+    "width": 28,
+    "height": 12,
+    "sample_x": 207
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "降序",
+   "x": 197,
+   "y": 130,
+   "clear": {
+    "x": 195,
+    "y": 130,
+    "width": 28,
+    "height": 12,
+    "sample_x": 207
+   },
+   "palette_indices": {
+    "stroke": 8,
+    "shadow": 2
+   }
+  }
+ ]
+}

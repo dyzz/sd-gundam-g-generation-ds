@@ -1,0 +1,24 @@
+{
+ "file": "39b.bin",
+ "what": "Sortie status badge 出击中 (flat two-colour).",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 8,
+  "shadow": null
+ },
+ "labels": [
+  {
+   "text": "出击中",
+   "x": 10,
+   "y": 4,
+   "clear": {
+    "x": 10,
+    "y": 4,
+    "width": 36,
+    "height": 12,
+    "sample_x": 21
+   }
+  }
+ ]
+}

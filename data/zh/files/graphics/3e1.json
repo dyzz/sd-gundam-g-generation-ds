@@ -1,0 +1,25 @@
+{
+ "file": "3e1.bin",
+ "what": "Assign-page tab 部件.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 15,
+  "shadow": 2
+ },
+ "labels": [
+  {
+   "text": "部件",
+   "x": 28,
+   "y": 2,
+   "clear": {
+    "x": 24,
+    "y": 2,
+    "width": 33,
+    "height": 12,
+    "sample_x": 28,
+    "fill": "diagonal"
+   }
+  }
+ ]
+}

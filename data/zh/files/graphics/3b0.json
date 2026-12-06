@@ -1,0 +1,25 @@
+{
+ "file": "3b0.bin",
+ "what": "Confirm button 决定.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 15,
+  "shadow": 2
+ },
+ "labels": [
+  {
+   "text": "决定",
+   "x": 16,
+   "y": 10,
+   "clear": {
+    "x": 15,
+    "y": 10,
+    "width": 26,
+    "height": 12,
+    "sample_x": 27,
+    "fill": "diagonal"
+   }
+  }
+ ]
+}

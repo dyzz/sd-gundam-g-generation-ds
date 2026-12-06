@@ -1,0 +1,124 @@
+{
+ "file": "3ed.bin",
+ "what": "Sort-order button faces 标准/持有数 (unselected / selected).",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 8,
+  "shadow": 2
+ },
+ "labels": [
+  {
+   "text": "标准",
+   "x": 12,
+   "y": 2,
+   "clear": {
+    "x": 9,
+    "y": 2,
+    "width": 30,
+    "height": 12,
+    "sample_x": 21
+   }
+  },
+  {
+   "text": "持有数",
+   "x": 7,
+   "y": 18,
+   "clear": {
+    "x": 7,
+    "y": 18,
+    "width": 36,
+    "height": 12,
+    "sample_x": 6
+   }
+  },
+  {
+   "text": "标准",
+   "x": 12,
+   "y": 34,
+   "clear": {
+    "x": 9,
+    "y": 34,
+    "width": 30,
+    "height": 12,
+    "sample_x": 21
+   }
+  },
+  {
+   "text": "持有数",
+   "x": 7,
+   "y": 50,
+   "clear": {
+    "x": 7,
+    "y": 50,
+    "width": 36,
+    "height": 12,
+    "sample_x": 6
+   }
+  },
+  {
+   "text": "标准",
+   "x": 60,
+   "y": 2,
+   "clear": {
+    "x": 57,
+    "y": 2,
+    "width": 30,
+    "height": 12,
+    "sample_x": 69
+   },
+   "palette_indices": {
+    "stroke": 5,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "持有数",
+   "x": 55,
+   "y": 18,
+   "clear": {
+    "x": 55,
+    "y": 18,
+    "width": 36,
+    "height": 12,
+    "sample_x": 54
+   },
+   "palette_indices": {
+    "stroke": 5,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "标准",
+   "x": 60,
+   "y": 34,
+   "clear": {
+    "x": 57,
+    "y": 34,
+    "width": 30,
+    "height": 12,
+    "sample_x": 69
+   },
+   "palette_indices": {
+    "stroke": 5,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "持有数",
+   "x": 55,
+   "y": 50,
+   "clear": {
+    "x": 55,
+    "y": 50,
+    "width": 36,
+    "height": 12,
+    "sample_x": 54
+   },
+   "palette_indices": {
+    "stroke": 5,
+    "shadow": 2
+   }
+  }
+ ]
+}

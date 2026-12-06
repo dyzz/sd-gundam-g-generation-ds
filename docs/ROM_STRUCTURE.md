@@ -61,6 +61,7 @@ six coupled gallery resources:
 | `388.bin` | 832 | captain-badge BG tiles (format id 0x000A, 4bpp raw tiles — graphics, not text) |
 | `42d.bin` | 20,332 | Title and bonus-menu OBJ tiles (按START键！/开始/继续/附加; 普通模式/特殊模式/返回; 资料/角色/机体; EV回顾; 声音/BGM/SE) — original `START`/`EV`/`SE` rasters retained; Chinese labels use outlined, softened paint |
 | `3d3.bin`–`3d7.bin` | 3,068 / 2,088 / 1,588 / 1,244 / 1,556 | BackStage root + all submenus (作战/编成/MS开发/系统; 作战内容/地图/索敌/进击; 配属/列表/别动队; 格纳库/系统图; 保存/读取/设置) — BG tiles regenerated and fixed-capacity repacked from committed 12x12 atlas cells; `MS` gets one pixel of added tracking |
+| BackStage page chrome (28 files, `3bd`…`48f`) | small | breadcrumbs (编成›配属/列表/别动队, 作战›索敌/进击/索敌地图选择, MS开发›格纳库/开发系统图/系统选择), tabs 角色/机体/部件, buttons 决定/搭载/解除/移动/补给…分解/是/否, sort menu 更改排序, badges 已配属/出击中/战斗/地图 — `atlas_graphics` tables, fixed-capacity repacked |
 | `3e3.bin` / `3e4.bin` | 9,744 / 5,616 | settings descriptions and normal/focused values (including the New Game+ animation row); both BG canvases are regenerated and repacked within their original tile capacities |
 | `c34.bin` | 7,120 | save/load screen header, three `章节/回合/游戏时间` rows, and status badges (`开始前/普通/SP/通关`); 185 shared tiles and layouts 2–21 are rebuilt atomically inside the original custom-LZSS container |
 | `478.bin` | 3,312 | in-combat force-HUD faction table (战舰/自军/友军/敌军) — raw 4bpp BG tiles (file id 949; tile block @ 0x610) |

@@ -1,0 +1,292 @@
+{
+ "file": "3ec.bin",
+ "what": "Sort-order button faces (unselected / selected variants).",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 8,
+  "shadow": 2
+ },
+ "labels": [
+  {
+   "text": "名称",
+   "x": 13,
+   "y": 2,
+   "clear": {
+    "x": 11,
+    "y": 2,
+    "width": 28,
+    "height": 12,
+    "sample_x": 23
+   }
+  },
+  {
+   "text": "等级",
+   "x": 14,
+   "y": 18,
+   "clear": {
+    "x": 9,
+    "y": 18,
+    "width": 35,
+    "height": 12,
+    "sample_x": 18
+   }
+  },
+  {
+   "text": "配属中",
+   "x": 7,
+   "y": 34,
+   "clear": {
+    "x": 7,
+    "y": 34,
+    "width": 36,
+    "height": 12,
+    "sample_x": 6
+   }
+  },
+  {
+   "text": "升序",
+   "x": 13,
+   "y": 50,
+   "clear": {
+    "x": 11,
+    "y": 50,
+    "width": 28,
+    "height": 12,
+    "sample_x": 23
+   }
+  },
+  {
+   "text": "降序",
+   "x": 13,
+   "y": 66,
+   "clear": {
+    "x": 11,
+    "y": 66,
+    "width": 28,
+    "height": 12,
+    "sample_x": 23
+   }
+  },
+  {
+   "text": "名称",
+   "x": 61,
+   "y": 2,
+   "clear": {
+    "x": 59,
+    "y": 2,
+    "width": 28,
+    "height": 12,
+    "sample_x": 71
+   },
+   "palette_indices": {
+    "stroke": 5,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "等级",
+   "x": 62,
+   "y": 18,
+   "clear": {
+    "x": 57,
+    "y": 18,
+    "width": 35,
+    "height": 12,
+    "sample_x": 66
+   },
+   "palette_indices": {
+    "stroke": 5,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "配属中",
+   "x": 55,
+   "y": 34,
+   "clear": {
+    "x": 55,
+    "y": 34,
+    "width": 36,
+    "height": 12,
+    "sample_x": 54
+   },
+   "palette_indices": {
+    "stroke": 5,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "升序",
+   "x": 61,
+   "y": 50,
+   "clear": {
+    "x": 59,
+    "y": 50,
+    "width": 28,
+    "height": 12,
+    "sample_x": 71
+   },
+   "palette_indices": {
+    "stroke": 5,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "降序",
+   "x": 61,
+   "y": 66,
+   "clear": {
+    "x": 59,
+    "y": 66,
+    "width": 28,
+    "height": 12,
+    "sample_x": 71
+   },
+   "palette_indices": {
+    "stroke": 5,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "名称",
+   "x": 109,
+   "y": 2,
+   "clear": {
+    "x": 107,
+    "y": 2,
+    "width": 28,
+    "height": 12,
+    "sample_x": 119
+   }
+  },
+  {
+   "text": "等级",
+   "x": 110,
+   "y": 18,
+   "clear": {
+    "x": 105,
+    "y": 18,
+    "width": 35,
+    "height": 12,
+    "sample_x": 114
+   }
+  },
+  {
+   "text": "配属中",
+   "x": 103,
+   "y": 34,
+   "clear": {
+    "x": 103,
+    "y": 34,
+    "width": 36,
+    "height": 12,
+    "sample_x": 102
+   }
+  },
+  {
+   "text": "升序",
+   "x": 109,
+   "y": 50,
+   "clear": {
+    "x": 107,
+    "y": 50,
+    "width": 28,
+    "height": 12,
+    "sample_x": 119
+   }
+  },
+  {
+   "text": "降序",
+   "x": 109,
+   "y": 66,
+   "clear": {
+    "x": 107,
+    "y": 66,
+    "width": 28,
+    "height": 12,
+    "sample_x": 119
+   }
+  },
+  {
+   "text": "名称",
+   "x": 157,
+   "y": 2,
+   "clear": {
+    "x": 155,
+    "y": 2,
+    "width": 28,
+    "height": 12,
+    "sample_x": 167
+   },
+   "palette_indices": {
+    "stroke": 5,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "等级",
+   "x": 158,
+   "y": 18,
+   "clear": {
+    "x": 153,
+    "y": 18,
+    "width": 35,
+    "height": 12,
+    "sample_x": 162
+   },
+   "palette_indices": {
+    "stroke": 5,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "配属中",
+   "x": 151,
+   "y": 34,
+   "clear": {
+    "x": 151,
+    "y": 34,
+    "width": 36,
+    "height": 12,
+    "sample_x": 150
+   },
+   "palette_indices": {
+    "stroke": 5,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "升序",
+   "x": 157,
+   "y": 50,
+   "clear": {
+    "x": 155,
+    "y": 50,
+    "width": 28,
+    "height": 12,
+    "sample_x": 167
+   },
+   "palette_indices": {
+    "stroke": 5,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "降序",
+   "x": 157,
+   "y": 66,
+   "clear": {
+    "x": 155,
+    "y": 66,
+    "width": 28,
+    "height": 12,
+    "sample_x": 167
+   },
+   "palette_indices": {
+    "stroke": 5,
+    "shadow": 2
+   }
+  }
+ ]
+}

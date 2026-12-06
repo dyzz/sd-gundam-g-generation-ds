@@ -1,0 +1,25 @@
+{
+ "file": "3f0.bin",
+ "what": "Assign-page tab 机体.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 15,
+  "shadow": 2
+ },
+ "labels": [
+  {
+   "text": "机体",
+   "x": 28,
+   "y": 2,
+   "clear": {
+    "x": 21,
+    "y": 2,
+    "width": 38,
+    "height": 12,
+    "sample_x": 51,
+    "fill": "diagonal"
+   }
+  }
+ ]
+}

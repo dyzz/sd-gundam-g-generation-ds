@@ -310,6 +310,27 @@ def _apply_pixel_moves(
                     canvas[target_y][target_x] = value
 
 
+def _diagonal_fill(
+    canvas: list[list[int]], erase: set[int], x: int, y: int, top: int, bottom: int
+) -> int | None:
+    """Background under an erased glyph pixel, continued along the '/' diagonal.
+
+    Button and tab faces carry diagonal light streaks; filling from one sample
+    column breaks them under the old lettering.  The nearest original pixel on
+    the same up-right diagonal (within the label's rows) that is not old ink
+    restores the streak; up-right wins a tie.
+    """
+    width = len(canvas[0])
+    for k in range(1, width):
+        for dx, dy in ((k, -k), (-k, k)):
+            tx, ty = x + dx, y + dy
+            if top <= ty <= bottom and 0 <= tx < width and canvas[ty][tx] not in erase:
+                return canvas[ty][tx]
+        if y - k < top and y + k > bottom:
+            break
+    return None
+
+
 def repaint_atlas_text(
     source: bytes,
     table: dict,
@@ -324,16 +345,30 @@ def repaint_atlas_text(
     together they restore the button background before new glyphs are drawn.
     ``clip_shadow`` may discard only value-2 edge shadow pixels that cross into
     a shared tile; stroke pixels are never clipped.
+
+    A label may override the table's ``palette_indices`` (one resource can
+    carry differently coloured labels, e.g. the dimmed parent crumb of a
+    breadcrumb).  ``shadow`` may be null for flat two-colour badges: the
+    atlas shadow pixels are then not drawn.  ``clear_indices`` lists extra
+    palette indices of the old lettering to erase inside the clear rectangle.
+    ``clear.fill = "diagonal"`` rebuilds erased pixels along the face's '/'
+    streaks instead of copying the sample column.
     """
     canvas, tile_map = decode_index_canvas(source)
     original_canvas = [row[:] for row in canvas]
-    palette = table["palette_indices"]
-    stroke_index = int(palette["stroke"])
-    shadow_index = int(palette["shadow"])
-    if not (0 <= stroke_index <= 15 and 0 <= shadow_index <= 15):
-        raise ValueError("4bpp stroke/shadow indices must be in 0..15")
+    def _palette(spec: dict) -> tuple[int, int | None]:
+        stroke = int(spec["stroke"])
+        shadow = None if spec.get("shadow") is None else int(spec["shadow"])
+        if not 0 <= stroke <= 15 or (shadow is not None and not 0 <= shadow <= 15):
+            raise ValueError("4bpp stroke/shadow indices must be in 0..15")
+        return stroke, shadow
 
     for label_index, label in enumerate(table["labels"]):
+        stroke_index, shadow_index = _palette(
+            label.get("palette_indices", table["palette_indices"]))
+        erase = {stroke_index, *(int(v) for v in label.get("clear_indices", ()))}
+        if shadow_index is not None:
+            erase.add(shadow_index)
         text = label["text"]
         x = int(label["x"])
         y = int(label["y"])
@@ -373,15 +408,30 @@ def repaint_atlas_text(
         ):
             raise ValueError(f"{where}: atlas text does not fit its clear rectangle")
 
+        diagonal = clear.get("fill") == "diagonal"
         for target_y in range(clear_y, clear_y + clear_height):
             background_y = sample_y + target_y - clear_y
             background = canvas[background_y][sample_x]
-            if background in (stroke_index, shadow_index):
+            if background in erase:
                 raise ValueError(
                     f"{where}: background sample ({sample_x}, {background_y}) "
                     f"uses text index {background}"
                 )
             for target_x in range(clear_x, clear_x + clear_width):
+                if diagonal and canvas[target_y][target_x] in erase:
+                    fill = _diagonal_fill(
+                        original_canvas, erase, target_x, target_y,
+                        clear_y, clear_y + clear_height - 1)
+                    if fill is not None:
+                        cell_index = (
+                            (target_y // 8) * tile_map.width_tiles + target_x // 8
+                        )
+                        if (
+                            safe_tiles is None
+                            or (tile_map.entries[cell_index] & 0x3FF) in safe_tiles
+                        ):
+                            canvas[target_y][target_x] = fill
+                        continue
                 cell_index = (
                     (target_y // 8) * tile_map.width_tiles + target_x // 8
                 )
@@ -390,7 +440,7 @@ def repaint_atlas_text(
                     and (tile_map.entries[cell_index] & 0x3FF) not in safe_tiles
                 ):
                     continue
-                if canvas[target_y][target_x] in (stroke_index, shadow_index):
+                if canvas[target_y][target_x] in erase:
                     canvas[target_y][target_x] = background
 
         for char_index, char in enumerate(text):
@@ -408,6 +458,8 @@ def repaint_atlas_text(
                         (target_y // 8) * tile_map.width_tiles + target_x // 8
                     )
                     tile_index = tile_map.entries[cell_index] & 0x3FF
+                    if value == 2 and shadow_index is None:
+                        continue
                     if (
                         value
                         and safe_tiles is not None

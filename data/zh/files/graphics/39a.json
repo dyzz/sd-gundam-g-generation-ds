@@ -1,0 +1,24 @@
+{
+ "file": "39a.bin",
+ "what": "配属 status badge 已配属 (flat two-colour, no shadow).",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 8,
+  "shadow": null
+ },
+ "labels": [
+  {
+   "text": "已配属",
+   "x": 18,
+   "y": 4,
+   "clear": {
+    "x": 18,
+    "y": 4,
+    "width": 36,
+    "height": 12,
+    "sample_x": 23
+   }
+  }
+ ]
+}

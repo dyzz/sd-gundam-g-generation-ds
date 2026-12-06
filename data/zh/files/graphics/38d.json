@@ -1,0 +1,36 @@
+{
+ "file": "38d.bin",
+ "what": "ID-command type badges 战斗/地图 (flat two-colour).",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 8,
+  "shadow": null
+ },
+ "labels": [
+  {
+   "text": "战斗",
+   "x": 4,
+   "y": 2,
+   "clear": {
+    "x": 3,
+    "y": 2,
+    "width": 26,
+    "height": 12,
+    "sample_x": 8
+   }
+  },
+  {
+   "text": "地图",
+   "x": 36,
+   "y": 2,
+   "clear": {
+    "x": 34,
+    "y": 2,
+    "width": 28,
+    "height": 12,
+    "sample_x": 51
+   }
+  }
+ ]
+}

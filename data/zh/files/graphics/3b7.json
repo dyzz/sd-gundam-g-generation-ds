@@ -1,0 +1,38 @@
+{
+ "file": "3b7.bin",
+ "what": "Yes/No dialog buttons 是/否.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 15,
+  "shadow": 2
+ },
+ "labels": [
+  {
+   "text": "是",
+   "x": 74,
+   "y": 66,
+   "clear": {
+    "x": 67,
+    "y": 66,
+    "width": 27,
+    "height": 12,
+    "sample_x": 79,
+    "fill": "diagonal"
+   }
+  },
+  {
+   "text": "否",
+   "x": 155,
+   "y": 66,
+   "clear": {
+    "x": 141,
+    "y": 66,
+    "width": 40,
+    "height": 12,
+    "sample_x": 160,
+    "fill": "diagonal"
+   }
+  }
+ ]
+}

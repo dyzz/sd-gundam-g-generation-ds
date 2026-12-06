@@ -1,0 +1,40 @@
+{
+ "file": "3a8.bin",
+ "what": "BackStage breadcrumb MS开发 › 格纳库; the Latin MS keeps its original pixels.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 9,
+  "shadow": 3
+ },
+ "labels": [
+  {
+   "text": "开发",
+   "x": 36,
+   "y": 2,
+   "clear": {
+    "x": 36,
+    "y": 2,
+    "width": 24,
+    "height": 12,
+    "sample_x": 60
+   },
+   "palette_indices": {
+    "stroke": 7,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "格纳库",
+   "x": 72,
+   "y": 2,
+   "clear": {
+    "x": 72,
+    "y": 2,
+    "width": 36,
+    "height": 12,
+    "sample_x": 71
+   }
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "file": "3c4.bin",
+ "what": "编成 › 列表 page: breadcrumb, the 角色/机体/部件 tabs.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 9,
+  "shadow": 3
+ },
+ "labels": [
+  {
+   "text": "编成",
+   "x": 18,
+   "y": 2,
+   "clear": {
+    "x": 17,
+    "y": 2,
+    "width": 26,
+    "height": 12,
+    "sample_x": 29
+   }
+  },
+  {
+   "text": "列表",
+   "x": 58,
+   "y": 2,
+   "clear": {
+    "x": 57,
+    "y": 1,
+    "width": 25,
+    "height": 13,
+    "sample_x": 68
+   }
+  },
+  {
+   "text": "角色",
+   "x": 36,
+   "y": 18,
+   "clear": {
+    "x": 18,
+    "y": 18,
+    "width": 61,
+    "height": 12,
+    "sample_x": 38,
+    "fill": "diagonal"
+   },
+   "palette_indices": {
+    "stroke": 15,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "机体",
+   "x": 116,
+   "y": 18,
+   "clear": {
+    "x": 109,
+    "y": 18,
+    "width": 38,
+    "height": 12,
+    "sample_x": 139,
+    "fill": "diagonal"
+   },
+   "palette_indices": {
+    "stroke": 15,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "部件",
+   "x": 196,
+   "y": 18,
+   "clear": {
+    "x": 192,
+    "y": 18,
+    "width": 33,
+    "height": 12,
+    "sample_x": 196,
+    "fill": "diagonal"
+   },
+   "palette_indices": {
+    "stroke": 15,
+    "shadow": 2
+   }
+  }
+ ]
+}

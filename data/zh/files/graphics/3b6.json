@@ -1,0 +1,84 @@
+{
+ "file": "3b6.bin",
+ "what": "Hangar tabs 补给/处分/补修/改造/强化/分解.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 15,
+  "shadow": 2
+ },
+ "labels": [
+  {
+   "text": "补给",
+   "x": 8,
+   "y": 2,
+   "clear": {
+    "x": 8,
+    "y": 2,
+    "width": 25,
+    "height": 12,
+    "sample_x": 20
+   }
+  },
+  {
+   "text": "处分",
+   "x": 48,
+   "y": 2,
+   "clear": {
+    "x": 48,
+    "y": 2,
+    "width": 25,
+    "height": 12,
+    "sample_x": 60
+   }
+  },
+  {
+   "text": "补修",
+   "x": 88,
+   "y": 2,
+   "clear": {
+    "x": 88,
+    "y": 2,
+    "width": 25,
+    "height": 12,
+    "sample_x": 100
+   }
+  },
+  {
+   "text": "改造",
+   "x": 128,
+   "y": 2,
+   "clear": {
+    "x": 128,
+    "y": 2,
+    "width": 25,
+    "height": 12,
+    "sample_x": 140
+   }
+  },
+  {
+   "text": "强化",
+   "x": 168,
+   "y": 2,
+   "clear": {
+    "x": 168,
+    "y": 2,
+    "width": 25,
+    "height": 12,
+    "sample_x": 185
+   }
+  },
+  {
+   "text": "分解",
+   "x": 208,
+   "y": 2,
+   "clear": {
+    "x": 208,
+    "y": 2,
+    "width": 25,
+    "height": 12,
+    "sample_x": 220
+   }
+  }
+ ]
+}

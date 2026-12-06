@@ -1,0 +1,84 @@
+{
+ "file": "38f.bin",
+ "what": "Assign-slot buttons 搭载/解除/移动; each glyph keeps its original wide-spaced cell.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 15,
+  "shadow": 2
+ },
+ "labels": [
+  {
+   "text": "搭",
+   "x": 13,
+   "y": 2,
+   "clear": {
+    "x": 13,
+    "y": 2,
+    "width": 13,
+    "height": 12,
+    "sample_x": 13
+   }
+  },
+  {
+   "text": "载",
+   "x": 31,
+   "y": 2,
+   "clear": {
+    "x": 31,
+    "y": 2,
+    "width": 13,
+    "height": 12,
+    "sample_x": 31
+   }
+  },
+  {
+   "text": "解",
+   "x": 69,
+   "y": 2,
+   "clear": {
+    "x": 69,
+    "y": 2,
+    "width": 13,
+    "height": 12,
+    "sample_x": 69
+   }
+  },
+  {
+   "text": "除",
+   "x": 87,
+   "y": 2,
+   "clear": {
+    "x": 87,
+    "y": 2,
+    "width": 13,
+    "height": 12,
+    "sample_x": 87
+   }
+  },
+  {
+   "text": "移",
+   "x": 125,
+   "y": 2,
+   "clear": {
+    "x": 125,
+    "y": 2,
+    "width": 13,
+    "height": 12,
+    "sample_x": 125
+   }
+  },
+  {
+   "text": "动",
+   "x": 143,
+   "y": 2,
+   "clear": {
+    "x": 143,
+    "y": 2,
+    "width": 13,
+    "height": 12,
+    "sample_x": 143
+   }
+  }
+ ]
+}
