@@ -92,7 +92,10 @@ budget); 格拉克斯德卡契 has no dot.
 2026-12-06):** keep the full JP-faithful forms — 阿斯兰（SEED）, 基拉（SEED）,
 卡嘉莉（SEED）, 拉克丝（SEED）, 真（SEED）, 希罗（零式系统）, 米利亚尔特（零式）,
 多蒙（明镜止水）, 特里埃尔（强化）. Names draw in the 8×12 renderB name face on every
-surface (name pointers, speaker plate, profile gallery; docs/TEXT_SYSTEM.md §3), where
+surface (name pointers, speaker plate, unit profile gallery; docs/TEXT_SYSTEM.md §3) —
+except the character profile-page header, which the owner moved to the 12×12 font
+(2026-12-06; brackets become the narrow `( )` cells, `gallery_zh` = 米利亚尔特零式
+because 米利亚尔特(零式) exceeds its 88px) — where
 （ ） and ASCII ( ) are the same JP renderB paren cells — the shape and width the JP
 names use — so the old narrow-paren atlas cells and the 12px "long ()" problem no
 longer apply. Write names with fullwidth （ ） in the data. Every code is 8px; the
