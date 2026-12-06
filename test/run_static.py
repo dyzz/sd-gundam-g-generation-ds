@@ -93,6 +93,7 @@ GOLDEN = TEST_DIR / "golden"
 DEFAULT_JP = REPO / "0098 - SD Gundam G Generation DS (Japan).nds"
 CHARMAP_PATH = REPO / "data" / "charmap.json"
 STAGE_TITLE_GLYPH_PLAN_PATH = REPO / "data" / "font" / "stage_title_glyphs.json"
+BIO_GLYPH_PLAN_PATH = REPO / "data" / "font" / "bio_glyphs.json"
 
 sys.path.insert(0, str(REPO))
 from utils.extract import walkers as extract_walkers  # noqa: E402
@@ -1888,6 +1889,10 @@ def gate_glyph_identity_consistency(rep, ctx):
             STAGE_TITLE_GLYPH_PLAN_PATH.read_text(encoding="utf-8")
         )
         identities = _stage_title_glyph_identities(plan)
+        if BIO_GLYPH_PLAN_PATH.exists():
+            bio_plan = json.loads(BIO_GLYPH_PLAN_PATH.read_text(encoding="utf-8"))
+            identities += _stage_title_glyph_identities(
+                {"mints": bio_plan["mints"]})
         expected_atlas = font_atlas.load_effective_atlas(REPO / "data")
     except (KeyError, OSError, TypeError, ValueError,
             json.JSONDecodeError) as exc:

@@ -50,14 +50,25 @@ Two fixed-cell fonts; **rendered width = glyph count × advance** (no proportion
 Japanese glyphs (the JP in-image atlas had exactly 2,196); slots **2196–4319** are the added
 Chinese glyphs. The charmap (char ↔ slot, in the build data) is the single source of truth
 for encoding; slot bitmaps in the ROM are the single source of truth for decoding (see
-`LESSONS_LEARNED.md` D1). Added glyphs are rasterized from **WenQuanYi Bitmap Song 12px**
-(`/usr/share/fonts/X11/misc/wenquanyi_9pt.pcf`, monochrome, 11x11 design box at the cell
-origin) and carry the original Japanese raster grammar: stroke pixels = value 1, plus a
-bottom-right L-shadow (value 2) equal to the stroke dilated one pixel right/down/down-right
-(rule verified on 2194/2194 original glyphs). The atlas regeneration procedure (WQY raster + shadow grammar; historically `audit/tools/regen_atlas_v6.py`) regenerates
-the atlas deterministically; the `glyph_style_uniformity` static gate enforces the grammar
-on every slot. Keep that recipe for any new glyph or the weight/baseline mismatch is
-visible on screen.
+`LESSONS_LEARNED.md` D1). Every hanzi that Chinese text encodes (all `two_byte_zh`
+ideographs, JP-band shared cells included) is drawn from **GameHanFont 12px**
+(kiler398/GameHanFont @ `8704b7a`, `glyphs/12px/fullwidth.txt`, SIL OFL 1.1,
+`data/font/OFL-GameHanFont.txt`; its hanzi are Fusion Pixel 12px, `data/font/OFL-FusionPixel.txt`).
+A hanzi outside its GB2312-1 set (Japanese forms such as 機 議, rare characters such as
+邂 逅) is rasterized from the Fusion Pixel 12px zh_hans TTF, which gives the identical bitmap
+for every character the two share. The glyph is lifted one row into the 11x11 design box
+at the cell origin and carries the original Japanese raster grammar: stroke pixels =
+value 1, plus a bottom-right L-shadow (value 2) equal to the stroke dilated one pixel
+right/down/down-right (rule verified on 2194/2194 original glyphs). Kana, Latin, digits and
+punctuation keep their original-game cells. `build/regenerate_gamehanfont_atlas.py --ghf
+fullwidth.txt --fusion fusion-pixel-12px-proportional-zh_hans.ttf` rewrites the base atlas
+and the payloads of both glyph layers (`stage_title_glyphs.json`, `bio_glyphs.json`) and
+records hashes and the Fusion-fallback list in `data/font/gamehanfont_cells.json`
+(`--check-atlas` re-verifies them without the fonts); the `glyph_style_uniformity` static
+gate enforces the grammar on every slot. Use that generator for any new glyph or the
+weight/baseline mismatch is visible on screen. Encyclopedia-only hanzi live in the bio
+layer: JP-band cells whose tokens no text uses, confined to the bio banks
+(`test/test_bio_glyphs.py`).
 
 **Render dispatch**: the drawer (`0x02013220`) picks renderA or renderB per string context
 (ctx+0x64 bit0). The renderB glyph fetch routes through the **trampoline** at `0x0211A2A0`

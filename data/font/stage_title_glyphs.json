@@ -1,7 +1,7 @@
 {
- "_about": "Composable glyph relocation/mint plan for the reviewed chapter titles. Nine characters used only by renderA encyclopedia biographies move into candidate-ROM-token-free JP-band cells; one title character reuses a same-character native atlas cell. Their freed ZH cells, one unused ZH cell, and one zero-demand redundant two-byte ellipsis cell receive every title glyph required by both the stage-card renderA path and the save/load-slot trampoline path. The committed atlas stays at the shared baseline; normal builds apply this layer in memory. New cells are byte-exact reviewed WenQuanYi or same-character native atlas rasters.",
- "source_atlas_sha256": "bb41342f15ac89da9beabeca4e5358f51bd4195e04000c178cd4407ffa12e501",
- "target_atlas_sha256": "14a77a2c7b86919e2f6124b541846ace1e74e3c2fb4ad48b73282e4d829ba34a",
+ "_about": "Composable glyph relocation/mint plan for the reviewed chapter titles. Nine characters used only by renderA encyclopedia biographies move into candidate-ROM-token-free JP-band cells; one title character reuses its registered ZH cell. Their freed ZH cells, three further reclaimed cells, one unused ZH cell, and one zero-demand redundant two-byte ellipsis cell receive every title glyph required by both the stage-card renderA path and the save/load-slot trampoline path. The committed atlas is the layer's source; normal builds apply this layer in memory. Every payload is a GameHanFont 12px cell written by build/regenerate_gamehanfont_atlas.py (the three former promotions of native JP-band cells are mints of the same face).",
+ "source_atlas_sha256": "36df8a03adb7ee697eeca5a52d46df1aaa99a78b362fab66fd6beb6418889d0c",
+ "target_atlas_sha256": "4c9aa87167e20bf84f7d3fa07146a31853063bdd83379fd2bfcd82b0cb76b194",
  "candidate_rom": {
   "path_hint": "/private/tmp/sdgundam-pr24-baseline.nds",
   "sha1": "06c86732ebf14e6c7f4d660157a01a742ae6c683",
@@ -15,9 +15,9 @@
    "allowed_text_sources": [
     "data/zh/files/library/character_bios.json"
    ],
-   "source_cell_sha256": "3a0c1f4d3f37af3e8dc11d69e0f0d2afe98cd5d90d41e233d9a9dcf86bdd768d",
+   "source_cell_sha256": "0b492c51b3aa106d72c479ba12a7aea731760e87628b8c3b95a63f2bfdbccfe9",
    "target_old_cell_sha256": "7ff0189cd852c16b4c56bb5b3df78a1c4346c639f550650d22710ab3840b0bd6",
-   "cell_hex": "0009000009005595959999999999999999999999999599999999996a9a959096aaa0a800"
+   "cell_hex": "000900950995599599999999999999999999999999999999959999aa999940969580aaaa"
   },
   {
    "char": "啡",
@@ -26,9 +26,9 @@
    "allowed_text_sources": [
     "data/zh/files/library/character_bios.json"
    ],
-   "source_cell_sha256": "dbe8169d154ddcab1a68bd445d8565b68500ec775d3316af1b7b870205632479",
+   "source_cell_sha256": "a64b4c07a0ebb72c57f6f9b55324aa7b489aa9a21804cd4a69fe80a050ce99bf",
    "target_old_cell_sha256": "247ae5d9fcdeac4925b0e594561103c6b3380fce1f8462f8b71cbc24b560a601",
-   "cell_hex": "009009559209699595499aa9499209499595499aa9559209a995950a9aa900900900a00a"
+   "cell_hex": "009009959009999595999aa9999009999595999aa9999009959595aa9aa900900900a00a"
   },
   {
    "char": "膝",
@@ -37,9 +37,9 @@
    "allowed_text_sources": [
     "data/zh/files/library/unit_bios.json"
    ],
-   "source_cell_sha256": "31461a689f89510c092f7b022e2519a3b3563c330f58e7cdb78726ce1b0aab12",
+   "source_cell_sha256": "5500cdd33d88e3a22e3bc22d21720d3d1c0634a0abb7f642d59df6c4c8ac847b",
    "target_old_cell_sha256": "cf510ec1eb8dcec5cac3fadf56fae7162476c23f985c6a54e8db8b5352ef20d6",
-   "cell_hex": "5442026455956466a654699a645aa9646626546596645aa964662669699a595aa2aaa202"
+   "cell_hex": "9540029955959966a695699a999aa999a59695699a9966a699582999642699599aaaaaa2"
   },
   {
    "char": "弑",
@@ -48,9 +48,9 @@
    "allowed_text_sources": [
     "data/zh/files/library/character_bios.json"
    ],
-   "source_cell_sha256": "fcbc3de3366c38e4664c6c9e333812e9ee69b00d8baf0c76676014f4bb7b905c",
+   "source_cell_sha256": "0bad20665382c617867ff2954c74500bf30074ba28c0b894f1b325cb6e4f83f3",
    "target_old_cell_sha256": "770617972379c878b891adae979c6fcee827d5ee51a8825f8fffd3a87dc29fbf",
-   "cell_hex": "090925660a9998569564aaa99955095599099a9a095492269959269aa59a942a90a800a0"
+   "cell_hex": "49029966029998559564aaa9a902099a5509559a269a922459922499529996a59aa82aa0"
   },
   {
    "char": "峰",
@@ -59,9 +59,9 @@
    "allowed_text_sources": [
     "data/zh/files/library/character_bios.json"
    ],
-   "source_cell_sha256": "e05745efbcf5a983712b8089ee8e0eaa6087bf9d36539a3b3e8dbed7ce8918c1",
+   "source_cell_sha256": "dce808f540d5d6f7938587cbf35af647832f3fa52e27aef6cdf2236f769238a8",
    "target_old_cell_sha256": "bbc11b5cbcaf5216a71532c086141fe9d3764819910a65de78527b3c609dda5d",
-   "cell_hex": "9090009050959995a69969299999269955959969aa595525a56a2a2a5595006aaa008002"
+   "cell_hex": "90400290409599999a9969a59995999959a599a92999599555a9a9aa569500a8a900000a"
   },
   {
    "char": "罕",
@@ -70,9 +70,9 @@
    "allowed_text_sources": [
     "data/zh/files/library/unit_bios.json"
    ],
-   "source_cell_sha256": "3a8a5bc0854b7e25126560b5671ae6ad569237b3b9e62337a12c4b57ba9818ca",
+   "source_cell_sha256": "c06dcf8fb690975e42dea30b6db9a98a28f272445904419c248fef6cd7d2c7b8",
    "target_old_cell_sha256": "4c7eda53ee3c772eff31526c243f3dbb0c634d125627832d0c2b1bd6edddfdcc",
-   "cell_hex": "555595696a9a5a82a9a40226585529a0a60a002400555595aaa6aa002400002400002800"
+   "cell_hex": "555595a9aa9a4a42a2908209a500965655a5a8a62a002400555595aaa6aa002400002800"
   },
   {
    "char": "黎",
@@ -81,9 +81,9 @@
    "allowed_text_sources": [
     "data/zh/files/library/character_bios.json"
    ],
-   "source_cell_sha256": "a438e6fe674b8972bb48897e2d3c9a0fe2d862b01482772961934d90579d1970",
+   "source_cell_sha256": "b83f0ffb22b04995337b3a551a5d26d4a356ca1e2ad394707c7fdd9108e5665a",
    "target_old_cell_sha256": "0005865bd2a0489ea037d3f3720b17917abb2d6b810587c9234fd0cb17312cc4",
-   "cell_hex": "5592009a529555a599562a9999659a9a99a560662a556695aa95aa546625a8a52a002a00"
+   "cell_hex": "5599009a5a9555999956a69999699a9aa6966059aa95a6959a24a960660a94a525a82a2a"
   },
   {
    "char": "诀",
@@ -92,9 +92,9 @@
    "allowed_text_sources": [
     "data/zh/files/library/character_bios.json"
    ],
-   "source_cell_sha256": "710e552f9269df993acbb97b55d63d233996fed4bb53432b2223a5e84bf720f5",
+   "source_cell_sha256": "fec8f8c8ec50af49b5ee1bb177f7ef9859730aee2deee807f27e9a5856227eb1",
    "target_old_cell_sha256": "06a9638008549e0f02e83f24e36f48887b9437662ec4baf9a4456ddb004b4f05",
-   "cell_hex": "244002984002a054250068269540269a5595906aaa904902509a0990a626a02998000aa0"
+   "cell_hex": "099000269000285525009a26259024269024645595a49aaa24640294a909640a96a802a8"
   },
   {
    "char": "描",
@@ -103,9 +103,9 @@
    "allowed_text_sources": [
     "data/zh/files/library/character_bios.json"
    ],
-   "source_cell_sha256": "558577142b163c8ccbd508b463caf33731dc14768f92bd44e8b233969d740c06",
+   "source_cell_sha256": "49dfc7299e55f66982f080f4c9081c7570597d2e05d7aee58ae0dc747159482f",
    "target_old_cell_sha256": "c05b6fe363b383cc104c1414712fcda3402885e7f0a690c38439eeb70cbd1e54",
-   "cell_hex": "909009905595559aa99aa20a90549550669a9466929954959a649a90549595a49aaa28a0"
+   "cell_hex": "24242424559595a6a6a6282824559594699aa5499226559524699a2449922555952aaaaa"
   }
  ],
  "remaps": [],
@@ -114,101 +114,96 @@
    "char": "歧",
    "slot": 2549,
    "old_char": "咖",
-   "old_cell_sha256": "3a0c1f4d3f37af3e8dc11d69e0f0d2afe98cd5d90d41e233d9a9dcf86bdd768d",
-   "new_cell_sha256": "32a86bdd7b6c75b97db718987bdbb1a2f928d1ca239ca47843aa6760a0ffdff7",
-   "cell_hex": "404202404202405695646aaa645925649a2664922964620954490aa59a092aa596002aa8"
+   "old_cell_sha256": "0b492c51b3aa106d72c479ba12a7aea731760e87628b8c3b95a63f2bfdbccfe9",
+   "new_cell_sha256": "46b9b399ebea46eff4ab5c6aa04b44dd45d502293bc99b4db1f4214cc45931cc",
+   "cell_hex": "90000990000990559599aaa959020999569599a49a992490599aa4a562292a959600aaa8"
   },
   {
    "char": "篇",
    "slot": 2805,
    "old_char": "啡",
-   "old_cell_sha256": "dbe8169d154ddcab1a68bd445d8565b68500ec775d3316af1b7b870205632479",
-   "new_cell_sha256": "a2e987a976d8e74e1e55861b417d2c5e58e84b97a3d863c11cacc62d92dbf9fb",
-   "cell_hex": "24900054599569a6a95a552590aa2650552590aa2a50559550669a6455956966968aaaaa"
+   "old_cell_sha256": "a64b4c07a0ebb72c57f6f9b55324aa7b489aa9a21804cd4a69fe80a050ce99bf",
+   "new_cell_sha256": "8cf7df0eeddc9f2a5726d510bc99c6ce848bfc2461f401cc4be6d4e295b5061a",
+   "cell_hex": "24900054599569a6a9565595a4aa9a545595a4aaaa64559564a69964559569a6998a2aaa"
   },
   {
    "char": "胎",
    "slot": 3573,
    "old_char": "膝",
-   "old_cell_sha256": "31461a689f89510c092f7b022e2519a3b3563c330f58e7cdb78726ce1b0aab12",
-   "new_cell_sha256": "8033cbe06e944876879e306eb5a5675cdd25124704f50d151de75e619aa5fb54",
-   "cell_hex": "544902a44902249926545595a4a99a2459a5549926a499242499242959254999268aaa28"
+   "old_cell_sha256": "5500cdd33d88e3a22e3bc22d21720d3d1c0634a0abb7f642d59df6c4c8ac847b",
+   "new_cell_sha256": "1da4b822a1d4e3be4f12c163644ac4119e0b2a30b16776e98b97a7ad8e594c6c",
+   "cell_hex": "54420264420264922654a62464559964aaaa54569564a69a642690642690595695aaaaaa"
   },
   {
    "char": "盐",
    "slot": 3227,
    "old_char": "弑",
-   "old_cell_sha256": "fcbc3de3366c38e4664c6c9e333812e9ee69b00d8baf0c76676014f4bb7b905c",
-   "new_cell_sha256": "5124b5e7fa5cc32f133f96e9a30f732671ba5acbec45b7b5ab2bc37560b8e9cb",
-   "cell_hex": "404202404202546509686a9640659a546aa2a88202505525906926904926545595a8aaaa"
+   "old_cell_sha256": "0bad20665382c617867ff2954c74500bf30074ba28c0b894f1b325cb6e4f83f3",
+   "new_cell_sha256": "8e6d5c491ac5be914f5a786a78d652e99d382f5b51b475da8358c5c7e21b34e1",
+   "cell_hex": "404202546502686a0940422640659a956aa2aa8002545525a49926249924555595aaaaaa"
   },
   {
    "char": "玻",
    "slot": 3829,
    "old_char": "峰",
-   "old_cell_sha256": "e05745efbcf5a983712b8089ee8e0eaa6087bf9d36539a3b3e8dbed7ce8918c1",
-   "new_cell_sha256": "7e846a0d017008fd127a996226212ab8a709ce9ca6a51cfe6a5fb7d93d447f13",
-   "cell_hex": "0000095556959aa6999024a9545625989626906426506626a5a6292a692640969a80aaa0"
+   "old_cell_sha256": "dce808f540d5d6f7938587cbf35af647832f3fa52e27aef6cdf2236f769238a8",
+   "new_cell_sha256": "9e54d6c249a7ac391f662e89757102bc8b650890027f2d1cf11623345c8c580c",
+   "cell_hex": "004002955595a6699a2449a224559595a59aa699902469a6948929a549266a969a80aaa0"
   },
   {
    "char": "璃",
    "slot": 4055,
    "old_char": null,
    "old_cell_sha256": "b95cb34d3af9a7efa554237525e1df8601413e8450f0f63d2bae293594b311d5",
-   "new_cell_sha256": "022b8678ef944bb73f967a319c7332514c5e72faa8a83784359dadb7c62b9468",
-   "cell_hex": "0040025556959a9aa990699a549999985595906aaa505595a599992a599900a996000aa8"
+   "new_cell_sha256": "be7dc24d10cafddec9568afbdbadc07de62d0957daf8edf2cc292635f3be1024",
+   "cell_hex": "004002955595a69aa924699a249999955595a66aaa245595949999a555962aa99a000aa0"
   },
   {
    "char": "邂",
    "slot": 2287,
    "old_char": "罕",
-   "old_cell_sha256": "3a8a5bc0854b7e25126560b5671ae6ad569237b3b9e62337a12c4b57ba9818ca",
-   "new_cell_sha256": "ced42102ab317f202c7cea30e3f7e79f1f5094557f691c310cc36bfb78bd9123",
-   "cell_hex": "0955952699996455996866a66555266666956455a66466956466a6595a26a955950aaaaa"
+   "old_cell_sha256": "c06dcf8fb690975e42dea30b6db9a98a28f272445904419c248fef6cd7d2c7b8",
+   "new_cell_sha256": "420c5083b5a4613f1c450fa75383a0e579efe0c66a116fa3e4053a034a68fefd",
+   "cell_hex": "099595669a996855964066a66555956666a66455956466a664662699aa2a6955958aaaaa"
   },
   {
    "char": "逅",
    "slot": 4157,
    "old_char": "…",
    "old_cell_sha256": "9aba42b011b4f597a042813d7977fb68b0adcdbdedb687a5a86c387391839530",
-   "new_cell_sha256": "5090917d76184c09d589535a4e5b34992dcca32849ce9426d59c94a9ddcf4194",
-   "cell_hex": "24002598552a90a902a0559595a9aa9a592590992690992490592564aa2aa955950aaaaa"
-  }
- ],
- "promotions": [
+   "new_cell_sha256": "744c1e6b0246a3040a3a218cb5158f646be6eee432a5576afd46e437ef0fccf4",
+   "cell_hex": "09402566952a68aa0040559565aaaa66562564a62664262464562599aa2a6955958aaaaa"
+  },
   {
    "char": "疾",
-   "from_slot": 908,
    "slot": 2293,
    "old_char": "黎",
-   "source_cell_sha256": "b1ca99b1a8af7cd6beeafa0c3a38de8623255be7c8593faa09425e55b2afe2a6",
-   "old_cell_sha256": "a438e6fe674b8972bb48897e2d3c9a0fe2d862b01482772961934d90579d1970",
-   "cell_hex": "009000545595a4aaaa250900265525649a2aa59200665595a466aa29a909590a96aa02a8"
+   "old_cell_sha256": "b83f0ffb22b04995337b3a551a5d26d4a356ca1e2ad394707c7fdd9108e5665a",
+   "new_cell_sha256": "7408d7a7b7d782e54ad5a78680159df6995510ab9833e3ab51d3764f53331f75",
+   "cell_hex": "009000545595a4aaaa250900265525649a2aa59200665595a466aa24a909590a96aa02a8"
   },
   {
    "char": "凋",
-   "from_slot": 1786,
    "slot": 4037,
    "old_char": "诀",
-   "source_cell_sha256": "1787b1e694312e668d785ed617b10a51b74ab10613bc8eb2a4d8a49200f3f57e",
-   "old_cell_sha256": "710e552f9269df993acbb97b55d63d233996fed4bb53432b2223a5e84bf720f5",
-   "cell_hex": "09559526699a24559528699a90559590a99aa5599926999924599964aa9a980295a000aa"
+   "old_cell_sha256": "fec8f8c8ec50af49b5ee1bb177f7ef9859730aee2deee807f27e9a5856227eb1",
+   "new_cell_sha256": "d423db92c9ff87e3b9aac97a17206e2b12289709a31d3ddc5c9f9e223a065d0e",
+   "cell_hex": "09559526699a24599928699a00599900a99a24599924999924599929a99a490a948a02a8"
   },
   {
    "char": "湖",
-   "from_slot": 1944,
    "slot": 4085,
    "old_char": "描",
-   "source_cell_sha256": "1041b9673475ab02d112ea5a0d2e8df0338d07408e442dba86fe509532a80f67",
-   "old_cell_sha256": "558577142b163c8ccbd508b463caf33731dc14768f92bd44e8b233969d740c06",
-   "cell_hex": "24249598249960559949a695662699989599909995a59999269599246a9a24909628a0a8"
+   "old_cell_sha256": "49dfc7299e55f66982f080f4c9081c7570597d2e05d7aee58ae0dc747159482f",
+   "new_cell_sha256": "104386c104421eb9dd458ec1308090cf296040fcd5277d73dcd564fc17cdb781",
+   "cell_hex": "09499526499a585592a9699526499a28499240659564669a6466926966924995968aaaa8"
   }
  ],
  "native_reuses": [
   {
    "char": "方",
    "slot": 4241,
-   "cell_sha256": "d16f4733eea5193fae6aa943a64e8c7923a0de35f7440b06951df41b5ef1befa"
+   "cell_sha256": "8a93a8f0b9f2b0014433b7a851d2507fe8db66e4df206a46765904a394d5bd10"
   }
  ],
  "restores": [
@@ -219,5 +214,6 @@
    "new_cell_sha256": "b41d9536dc8ac8a0e29381668bc2f6def6610695336449592b4c4b163064855e",
    "cell_hex": "09499526499a585592a9699526499a28499240659564669a6466926466926995968aaaa8"
   }
- ]
+ ],
+ "promotions": []
 }

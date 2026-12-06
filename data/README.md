@@ -14,6 +14,9 @@ zh/            HUMAN-owned translation mapping, grouped like jp/ and keyed by th
 charmap.json   glyph-slot registries (encode + decode) for the 12x12 atlas.
 renderb_charset.json   identities of the 8x16 renderB UI font.
 font/atlas12.bin       the rebuilt 12x12 atlas autoload payload.
+font/gamehanfont_cells.json  provenance/hashes of the GameHanFont 12px hanzi cells
+               (SIL OFL 1.1: font/OFL-GameHanFont.txt, font/OFL-FusionPixel.txt).
+font/bio_glyphs.json   encyclopedia-only glyph layer (JP-band token-free mints).
 font/idname_glyphs.json  ID-command name glyphs: renderB slot -> char + 8x16 cell
                (MuzaiPixel 8x12, SIL OFL 1.1: font/OFL-MuzaiPixel.txt).
 patches/       code patches + annotated raw regions (old_hex asserted).

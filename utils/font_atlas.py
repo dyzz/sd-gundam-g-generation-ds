@@ -16,6 +16,7 @@ CELL_BYTES = 36
 ATLAS_SLOTS = 4320
 ATLAS_REL = Path("font/atlas12.bin")
 TITLE_PLAN_REL = Path("font/stage_title_glyphs.json")
+BIO_PLAN_REL = Path("font/bio_glyphs.json")
 
 
 def sha256(data: bytes) -> str:
@@ -157,7 +158,8 @@ def compose_title_glyphs(source: bytes, plan: dict) -> bytes:
 
 def load_effective_atlas(data_dir: Path | str) -> bytes:
     """Load the base atlas and compose the checked-in layers: chapter-title
-    glyphs, then the Latin redraws (``data/font/latin_glyphs.json``)."""
+    glyphs, encyclopedia-bio glyphs (``data/font/bio_glyphs.json``), then the
+    Latin redraws (``data/font/latin_glyphs.json``)."""
     data_dir = Path(data_dir)
     source = (data_dir / ATLAS_REL).read_bytes()
     atlas = source
@@ -165,11 +167,32 @@ def load_effective_atlas(data_dir: Path | str) -> bytes:
     if plan_path.exists():
         atlas = compose_title_glyphs(
             atlas, json.loads(plan_path.read_text(encoding="utf-8")))
+    bio_path = data_dir / BIO_PLAN_REL
+    if bio_path.exists():
+        atlas = compose_bio_glyphs(
+            atlas, json.loads(bio_path.read_text(encoding="utf-8")))
     latin_path = data_dir / LATIN_PLAN_REL
     if latin_path.exists():
         atlas = compose_latin_glyphs(
             atlas, json.loads(latin_path.read_text(encoding="utf-8")))
     return atlas
+
+
+def compose_bio_glyphs(source: bytes, plan: dict) -> bytes:
+    """Return ``source`` with the encyclopedia-bio glyph layer applied.
+
+    Each mint paints a GameHanFont cell into a JP-band cell whose token no
+    text uses; the character is confined to the renderA-direct bio banks
+    (``allowed_text_sources``, enforced by test/test_bio_glyphs.py)."""
+    target = bytearray(source)
+    for mint in plan["mints"]:
+        char = mint["char"]
+        payload = _payload(mint, f"bio mint {char!r}")
+        if sha256(payload) != mint["new_cell_sha256"]:
+            raise ValueError(f"bio mint payload hash drifted for {char!r}")
+        _replace_cell(target, slot=int(mint["slot"]), payload=payload,
+                      old_sha256=mint["old_cell_sha256"], what=f"bio mint {char!r}")
+    return bytes(target)
 
 
 # ---------------------------------------------------------------------------

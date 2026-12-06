@@ -134,9 +134,11 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   fields + the built ROM's text surfaces — procedure in docs/LESSONS_LEARNED.md §G);
   (2) JP-band cells only for chars that will NEVER appear on a trampoline surface
   (dialogue/bark-only), and their JP tokens must be candidate-ROM token-free;
-  (3) paint the cell surgically (WQY 12px raster + drop-shadow grammar per
-  docs/TEXT_SYSTEM.md) and verify the crop.  If WQY renders a glyph badly at 12px
-  (e.g. β descender), copy a proven bitmap cell byte-exact instead.
+  (3) register it and run `build/regenerate_gamehanfont_atlas.py` (GameHanFont
+  12px, Fusion Pixel fallback, drop-shadow grammar per docs/TEXT_SYSTEM.md), then
+  verify the crop.  Bio-only characters go in `data/font/bio_glyphs.json` (JP-band,
+  token-free, scope-tested).  Non-hanzi cells (e.g. β) are copied from a proven
+  bitmap cell byte-exact.
 * Name glyphs (ID-command names, pilot / unit / weapon names, ID summaries and
   pilot-skill names) are not atlas
   cells: they live in renderB slots owned by `data/font/idname_glyphs.json`

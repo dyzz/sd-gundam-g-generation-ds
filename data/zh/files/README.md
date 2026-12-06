@@ -147,7 +147,7 @@ win/lose conditions and terrain names, which live in ARM9, are in
 * `3d5.json` — 编成 submenu: 配属/一覧/別働隊 → 配属/列表/别动队.
 * `3d6.json` — MS开发 submenu: ハンガー/系統図 → 格纳库/系统图.
 * `3d7.json` — 系统 submenu: セーブ/ロード/オプション → 保存/读取/设置.
-  All five resources are rebuilt from the committed WQY-backed 12x12 atlas and
+  All five resources are rebuilt from the committed GameHanFont 12x12 atlas and
   repacked within their original tile capacities. Every submenu label is centered
   on the common button-content axis at x=34 (2/3/4 glyph starts: x=22/16/10).
 * `3e3.json` / `3e4.json` — settings header, functional descriptions, normal

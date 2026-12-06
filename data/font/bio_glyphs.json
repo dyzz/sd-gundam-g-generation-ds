@@ -1,0 +1,193 @@
+{
+ "_about": "Encyclopedia-bio glyph layer: GameHanFont cells for hanzi used only by the renderA-direct library bio banks. Each mint takes a cell whose 2-byte token no text uses: a JP-band cell whose original identity no built text draws (old_identity; never on a trampoline surface, which would draw renderB there) or a retired ZH cell. allowed_text_sources confines each character to the bio banks (test/test_bio_glyphs.py). Payloads and old-cell contracts are written by build/regenerate_gamehanfont_atlas.py.",
+ "mints": [
+  {
+   "char": "叉",
+   "slot": 3976,
+   "old_identity": "赝",
+   "allowed_text_sources": [
+    "data/zh/files/library/unit_bios.json"
+   ],
+   "old_cell_sha256": "fe550843e5fc4d8e57e9ef85b9a8e829cc5b406143b5779740b8a27d01d80176",
+   "new_cell_sha256": "9d96086de80621ee5d79f19700f9652a20e58997c713f6797e59d618c5684d6b",
+   "cell_hex": "545525a4aa2624092498262990280960420a80990200a600009900506a09a582962a00a8"
+  },
+  {
+   "char": "拷",
+   "slot": 367,
+   "old_identity": "囲",
+   "allowed_text_sources": [
+    "data/zh/files/library/character_bios.json"
+   ],
+   "old_cell_sha256": "b2a123b7b57d404c4ad4998d3fcdb11af818a8a8007f9eadcda342a621c2c630",
+   "new_cell_sha256": "e790aeb454788039701ba8bd63c83f1d39c58476113afe9468b72fe8c10ffc8a",
+   "cell_hex": "2490902455a6959a29665595a49aaa94542565a52aa6562524a8262400242540292a800a"
+  },
+  {
+   "char": "渔",
+   "slot": 378,
+   "old_identity": "遺",
+   "allowed_text_sources": [
+    "data/zh/files/library/character_bios.json"
+   ],
+   "old_cell_sha256": "2d78e0713aac9063e6e28aa3971be911ac0db18db281c74f96c5aebd76853be1",
+   "new_cell_sha256": "fe02af5d53ebba25afb891291a0fbda0bbe1d6bfec8f30719541c83b8da8d9b0",
+   "cell_hex": "242400985425a0a926495595a6699a28559500699a24499224559529aaaa4955958aaaaa"
+  },
+  {
+   "char": "版",
+   "slot": 404,
+   "old_identity": "映",
+   "allowed_text_sources": [
+    "data/zh/files/library/character_bios.json"
+   ],
+   "old_cell_sha256": "ab8e7e2dcdf816f68e0306885f16eb4fa88b1ac031011efaa3d5eeacedd2e41c",
+   "new_cell_sha256": "919b2a37a1facd94ba6e3f330ae8f1e097a29036e4a32571823e724b2cecf5b9",
+   "cell_hex": "6402946456a964a60a542500a4569524a49a5496906466a664a62964662669999a8aaaa0"
+  },
+  {
+   "char": "笔",
+   "slot": 494,
+   "old_identity": "較",
+   "allowed_text_sources": [
+    "data/zh/files/library/character_bios.json"
+   ],
+   "old_cell_sha256": "fb51f3866746a714d1e060c3541c8079a5744cd873055c46bb8a9745f7913bdc",
+   "new_cell_sha256": "7e5d58c1d0a9eaea66608ea20045c57f4e97110bc94152e4a797d89383b94317",
+   "cell_hex": "24900054599569a6a98a562554a92aa8552554a92aa8559555a9aaaa099000569500a8aa"
+  },
+  {
+   "char": "绊",
+   "slot": 516,
+   "old_identity": "幹",
+   "allowed_text_sources": [
+    "data/zh/files/library/character_bios.json"
+   ],
+   "old_cell_sha256": "73eae62c453d1308cb3a11c44cf7e85bf6f40dccea040dc1e7b79a501314f5d5",
+   "new_cell_sha256": "f9c84fc47460df0fd0bebb0837c161df6cbf303c7a67160725da1ff8644d77d6",
+   "cell_hex": "904002904992a466a6696a2a9555959a6aaaa44002955595aa6aaa504202a542022a8002"
+  },
+  {
+   "char": "羁",
+   "slot": 521,
+   "old_identity": "換",
+   "allowed_text_sources": [
+    "data/zh/files/library/character_bios.json"
+   ],
+   "old_cell_sha256": "a1d2fe9b62f06bee4344128441b20e8abed9d9408ce55e41773512e56aa253ba",
+   "new_cell_sha256": "c2d4d90ce645c1f9924abdcd877d368d92880ea5704ac9b8e7ec9243563c93c3",
+   "cell_hex": "555595696a9a555595669aa6559924669a2498529555a99a99599955a59a9a2a95a000aa"
+  },
+  {
+   "char": "肤",
+   "slot": 524,
+   "old_identity": "漢",
+   "allowed_text_sources": [
+    "data/zh/files/library/character_bios.json"
+   ],
+   "old_cell_sha256": "96e8488440152e55e6b4da9cf6da55e354a814bd4977061bbd6ad94595600480",
+   "new_cell_sha256": "56435fcf984f694cf11251af5d165932f27c6b50ffbd03176ee4b86c45738031",
+   "cell_hex": "95400299400299542595682a994002995595956aaa99900999900999a426992998aa0aa0"
+  },
+  {
+   "char": "蛛",
+   "slot": 537,
+   "old_identity": "丸",
+   "allowed_text_sources": [
+    "data/zh/files/library/character_bios.json"
+   ],
+   "old_cell_sha256": "9c31d36c23d12ac38cf70d6c25defc80f38608b9e89ad6fd30a1e019979693c8",
+   "new_cell_sha256": "f6a97cb9237b27100153dc4537664f3ea8b70bbadcd3614d9eb898300c3119d7",
+   "cell_hex": "90640290640255552599692a9949029955955569aa9a5a0990652650699aa549a22a8a02"
+  },
+  {
+   "char": "蜘",
+   "slot": 542,
+   "old_identity": "顔",
+   "allowed_text_sources": [
+    "data/zh/files/library/character_bios.json"
+   ],
+   "old_cell_sha256": "3ea46c8ab30c2d34fb336e551684467da22fb4e2c98e37d3c9159462c41cb8cb",
+   "new_cell_sha256": "0641c09219fdd410028490292edd5603615af4d6cfffc087833c37d886c738c3",
+   "cell_hex": "9024009024955555999999999999999955995599999a9a9990649950a695a529aa2a0a00"
+  },
+  {
+   "char": "裙",
+   "slot": 561,
+   "old_identity": "帰",
+   "allowed_text_sources": [
+    "data/zh/files/library/unit_bios.json"
+   ],
+   "old_cell_sha256": "cc8e506db84ad98df47b01c2d618f96dfa740cef42a23d4e6790204063242727",
+   "new_cell_sha256": "8271c3bdb35bc01e686ce632b7e3973fefd7246ac30862119618f91efb878486",
+   "cell_hex": "095525269a269555959a9aa6a45525649a2a95a600665525a4a92624092424552528aa2a"
+  },
+  {
+   "char": "讽",
+   "slot": 563,
+   "old_identity": "紀",
+   "allowed_text_sources": [
+    "data/zh/files/library/character_bios.json",
+    "data/zh/files/library/unit_bios.json"
+   ],
+   "old_cell_sha256": "cf0a77c14ce416c2b66c002f4725f7c0bcf360c337dccfafa4e696e4209f90f1",
+   "new_cell_sha256": "ba262577fcb823415a45f1ff2f3bfe51ffde8f78432632cb90564d13fd10a267",
+   "cell_hex": "09552526a92628252500992525692626492624992524992524a526942994640a98a802a0"
+  },
+  {
+   "char": "邮",
+   "slot": 572,
+   "old_identity": "偽",
+   "allowed_text_sources": [
+    "data/zh/files/library/character_bios.json"
+   ],
+   "old_cell_sha256": "d02c5533102918389f8076442061e29c20ddeac85f7fb3d442fce056c510d76b",
+   "new_cell_sha256": "24fa12588d932f229ff94a585de4521027dc9b2a9a957cdcee978e2f1f15e1f8",
+   "cell_hex": "400295400299559599699a994992a5499299559599699a994992954992a9559509aaaa0a"
+  },
+  {
+   "char": "馆",
+   "slot": 576,
+   "old_identity": "擬",
+   "allowed_text_sources": [
+    "data/zh/files/library/character_bios.json"
+   ],
+   "old_cell_sha256": "1cfbff3da27b3ae26b03d922bd7515bd322d32e01346b05a03755ca8bf8599b8",
+   "new_cell_sha256": "bd6116b00a7fb2bd30032faec99ba6a87bde29480faaef568d920f5fb70b6615",
+   "cell_hex": "24400294559599a99aaa56a524a42624542524a42a24549564a69a942690a4549528a8aa"
+  },
+  {
+   "char": "魄",
+   "slot": 583,
+   "old_identity": "詰",
+   "allowed_text_sources": [
+    "data/zh/files/library/character_bios.json"
+   ],
+   "old_cell_sha256": "2d31333840beeb3a5f1c9ae9d2e125ae71cdfb537cda06e298a15b1ecb3ef2dc",
+   "new_cell_sha256": "6640f0abe7311b0e6237443b824d246bb7b70ef081a4aa69236d2f29d97cd7d8",
+   "cell_hex": "242400295525959926995525999926955525999a2999642699642595699a6a4a958082aa"
+  },
+  {
+   "char": "鸣",
+   "slot": 586,
+   "old_identity": "虐",
+   "allowed_text_sources": [
+    "data/zh/files/library/character_bios.json"
+   ],
+   "old_cell_sha256": "c9e582a94780bd6d9d7468dc780609565716d3f7d5dd6e8cbf15177c1aaac07c",
+   "new_cell_sha256": "ef88b3b87e6cce49febf1fe1a3a42f62e3c255d024a99fed180585912da7fa98",
+   "cell_hex": "00400255562569a62649662649a62549262a49569549aa9a555699aaaa9a0040a500802a"
+  },
+  {
+   "char": "龟",
+   "slot": 629,
+   "old_identity": "脅",
+   "allowed_text_sources": [
+    "data/zh/files/library/unit_bios.json"
+   ],
+   "old_cell_sha256": "fab2cc3b41431d3e40b65ea53da4a7158a816c3ba5b3e92c4a8ccf9d58728bac",
+   "new_cell_sha256": "8493ca0290dae9b67ef2d5d6ada6c2bdfbb2a1e79a62f378fca139dfbf7d27e1",
+   "cell_hex": "900000505502a46a02555525a6a626545525a4a626242424545525a8a69a00589500a0aa"
+  }
+ ]
+}

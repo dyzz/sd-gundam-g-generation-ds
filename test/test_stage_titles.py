@@ -326,8 +326,8 @@ class StageTitleTest(unittest.TestCase):
         )
         self.assertEqual(len(plan["moves"]), 9)
         self.assertEqual(len(plan["remaps"]), 0)
-        self.assertEqual(len(plan["mints"]), 8)
-        self.assertEqual(len(plan["promotions"]), 3)
+        self.assertEqual(len(plan["mints"]), 11)
+        self.assertEqual(len(plan["promotions"]), 0)
         self.assertEqual(len(plan["native_reuses"]), 1)
 
     def test_glyph_plan_accepts_disjoint_layers_but_rejects_cell_collisions(self):

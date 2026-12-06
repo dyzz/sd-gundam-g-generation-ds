@@ -84,11 +84,11 @@ class BattleSystemGraphicsTest(unittest.TestCase):
         layout_capacity = (
             int(source["layout_end"], 0) - int(source["layout_start"], 0)
         )
-        self.assertEqual(tile_capacity - expected["used_tiles"], 41)
+        self.assertEqual(tile_capacity - expected["used_tiles"], 39)
         self.assertEqual(
-            compressed_capacity - expected["compressed_size"], 275
+            compressed_capacity - expected["compressed_size"], 302
         )
-        self.assertEqual(layout_capacity - expected["layout_size"], 12)
+        self.assertEqual(layout_capacity - expected["layout_size"], 32)
 
 
 if __name__ == "__main__":

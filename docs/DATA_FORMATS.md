@@ -62,7 +62,14 @@ never affect gate behavior (kana-leak detection keys on `kind == "kana"`).
 
 The 12×12 glyph atlas autoload payload, verbatim: 4,320 slots × 36 bytes (2 bpp,
 12 rows × 3 bytes). Slots 0–2195 = original glyphs, 2196+ = added Chinese glyphs.
-Copied to RAM `0x023027A0` at boot. Slot semantics in `charmap.json`.
+Copied to RAM `0x023027A0` at boot. Slot semantics in `charmap.json`. Every hanzi cell
+Chinese text uses is a GameHanFont 12px raster written by
+`build/regenerate_gamehanfont_atlas.py` (`font/gamehanfont_cells.json` = provenance and
+hashes). Builds compose three layers over it (`utils/font_atlas.load_effective_atlas`):
+`font/stage_title_glyphs.json` (chapter-title moves/mints), `font/bio_glyphs.json`
+(encyclopedia-only mints: `{char, slot, old_identity, allowed_text_sources,
+old_cell_sha256, new_cell_sha256, cell_hex}`) and `font/latin_glyphs.json`; each cell
+carries its own old/new hash contract.
 
 ## jp/gallery.json + zh/gallery.json (→ `utils/gallery_titles.py`)
 
