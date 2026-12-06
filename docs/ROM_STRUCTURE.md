@@ -317,9 +317,10 @@ The system text bank (2026-12-03) reserves file `0x11CD80..0x11D5D8` (RAM
 `0x0211CD80..0x0211D5D8`, 2,136 B, ledger pool `retired_atlas_system_text`)
 between the EV/TEAM bank and pool B. It holds the 113 win/lose condition texts
 (`g_CondTexts` `0x0216A418`, two NUL-terminated lines each, font mode 1, at most
-18 codes per line) and 59 of the 63 terrain names (`g_TerrainTable` `0x020E6D70`,
-name pointer at +0 of each 0x10-byte record, font mode 0, 12 codes; records 1,
-11, 48 and 55 stay with `data/zh/ui.json`). Until 2026-12-03 ui.json also
+18 codes per line) and 62 of the 67 terrain names (`g_TerrainTable` `0x020E6D70`,
+68 records, name pointer at +0 of each 0x10-byte record, font mode 0, 12 codes;
+records 1, 11, 48, 55 and 65 stay with `data/zh/ui.json`; records 64, 66 and 67
+were missed until 2026-12-06 because the extractor stopped at record 63). Until 2026-12-03 ui.json also
 re-aimed records 21 and 38 (misfiled as ability names, showing 全得 and 基地 for
 地面 and 衛星) and the battle name pool rewrote record 28's 廃墟 in place as 导弹;
 those three now belong to this bank. Each re-aimed

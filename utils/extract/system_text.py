@@ -6,7 +6,7 @@ Every source here is read exactly the way the game code reads it
 * win/lose conditions — ``g_CondTexts`` 0x0216A418, 114 string pointers; each
   string is two NUL-terminated lines drawn in font mode 1 by OpInfo_DrawText
   (mui_E.c), at most 18 codes per line.  Entry 0 is the null pointer.
-* terrain names — ``g_TerrainTable`` 0x020E6D70, 0x10-byte records, name pointer
+* terrain names — ``g_TerrainTable`` 0x020E6D70, 68 0x10-byte records, name pointer
   at +0, drawn in font mode 0 by SubMode6_DrawTerrainBar (12 codes).
 * sound-mode names — 1ea.bin (BGM, BgmMode_DrawPage, mode 0, 24 codes) and
   b74.bin (SE, SeMode_DrawNamePage, mode 0, 5 codes): u32 offset table at the
@@ -32,7 +32,7 @@ COND_LINE_CODES = 18
 
 TERRAIN_TABLE = 0xE6D70
 TERRAIN_STRIDE = 0x10
-TERRAIN_MAX = 64
+TERRAIN_MAX = 68  # JP records 0..67; 0x020E71B0 onward is zero padding
 TERRAIN_CODES = 12
 
 #: file -> (layout, ARM9 table file offset or None, table words, font surface, code limit)
