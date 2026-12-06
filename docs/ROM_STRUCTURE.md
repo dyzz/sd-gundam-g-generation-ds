@@ -66,13 +66,14 @@ six coupled gallery resources:
 | `c34.bin` | 7,120 | save/load screen header, three `章节/回合/游戏时间` rows, and status badges (`开始前/普通/SP/通关`); 185 shared tiles and layouts 2–21 are rebuilt atomically inside the original custom-LZSS container |
 | `478.bin` | 3,312 | in-combat force-HUD faction table (战舰/自军/友军/敌军) — raw 4bpp BG tiles (file id 949; tile block @ 0x610) |
 | `48a.bin` | 3,312 | terrain/movement badge OBJ tiles (回避/万/泛/宇/空/地/水) — raw tiles, `offset = tile*32 + 784` |
+| icon sheets `37c` `385` `380` `421` `496` `474` `49f` | small | 8px outlined weapon-row / ID icons (实/B 弹种, 命/弹/射/全/近/单, 间/回/待, 攻/防/他) and the 16px 间/待/避/万 badges; `380` also holds the PILOT/MF/舰长/战斗/地图 badges — `graphics` tables from `build/generate_icon_glyphs.py`, tiles rewritten in place (screen maps unchanged) |
 | `b6e.bin` | 416 | parts **names** (40 entries: 30 real + 10 予備 spares; arm9 offset table, see map) |
 | `b6f.bin` | 1,936 | parts **captions/descriptions** (own arm9 offset table) |
 | `43f.bin` / `440.bin` | 428 → **633** / 440 | EV-viewer title string bank + 54-record offset catalogue |
 | `322.bin` / `323.bin` | 5,500 / 2,192 → **3,184** | character gallery metadata (274 records) + shared name/series string bank |
 | `b38.bin` / `b39.bin` | 4,800 / 2,160 → **2,838** | unit gallery metadata (239 records) + shared name/series string bank |
 
-Everything not listed above (3,126 files incl. `sound_data.sdat`) is byte-identical to JP.
+Everything not listed above (3,081 of 3,254 NitroFS files incl. `sound_data.sdat`) is byte-identical to JP.
 
 ---
 
