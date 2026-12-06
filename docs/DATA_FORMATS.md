@@ -77,14 +77,16 @@ Fixed bank prefix/tail padding is extractor-recorded, asserted, and preserved ve
 
 `zh/gallery.json` deliberately contains only 54 EV translations and the 28 unique
 series translations. The 274 character names and 239 unit names are joined by
-`char_id`/`utid` from the canonical rosters; an optional roster `gallery_zh` overrides
-only the constrained display spelling. The gallery renderer uses the mode0/renderB
-trampoline, not the stage encoder: translated glyphs must use safe high atlas slots
+`char_id`/`utid` from the canonical rosters and drawn in the 8×12 renderB name face,
+byte-for-byte the encoding of the arm9 name pointers (`utils/renderb_names.encode`,
+8px per code), so a name reads the same in the gallery as everywhere else; the 28
+series labels under it use the same face. The gallery renderer uses the mode0/renderB
+trampoline, not the stage encoder: EV titles must use safe high atlas slots
 or a native-direct byte already present as a standalone token in that same JP record.
 The source-byte inventory is token-aware, so a two-byte token's low byte never grants
 permission accidentally. Width gates model the actual advances
 (proportional ZH-band Latin/digits/parentheses per `utils/trampoline_latin.py`,
-8px native direct glyphs, 12px other high slots):
+8px native direct glyphs, 12px other high slots; roster names and series 8px per code):
 104px EV, 104px series, 88px character name, 112px unit name.
 
 ## zh/stages/<_STGxx>.json (→ `utils/stage_text.py`)

@@ -7,8 +7,11 @@ in one pass.  Source identities come from generated ``data/jp/gallery.json``;
 translations contain only the 54 EV labels and 28 unique series labels.  The
 513 roster names are joined at build time by ``char_id``/``utid`` from the
 canonical character/unit mappings.  These strings run through the renderB
-trampoline: translated glyphs must be high atlas slots (plus a tiny audited
-direct-control set), and width uses the real 6/8/12px advance policy.
+trampoline.  The roster names and series labels of the profile pages draw in
+the 8x12 renderB name face like every other pilot / unit name
+(utils/renderb_names.encode, 8px per code); the EV titles use high atlas slots
+(plus a tiny audited direct-control set), and their width uses the real
+6/8/12px advance policy.
 """
 from __future__ import annotations
 
@@ -161,6 +164,35 @@ def _mode0_decode(payload: bytes) -> str:
             raise ValueError(f"mode0 readback has unidentified slot {slot}")
         out.append(char)
     return "".join(out)
+
+
+def _name_display(text: str, *, budget_px: int, label: str) -> bytes:
+    """A roster name or series label in the renderB name face: the bytes the
+    arm9 name pointers hold (utils/renderb_names.encode), 8px per glyph code."""
+    from . import idcmd_names as IN
+    from . import renderb_names as RN
+    if not text:
+        raise ValueError(f"{label}: empty display text")
+    payload = RN.encode(text)
+    width = 8 * IN.codes(payload)
+    if width > budget_px:
+        raise ValueError(f"{label}: rendered width {width}px exceeds {budget_px}px")
+    return payload
+
+
+def _series_text(row: dict) -> str:
+    return row.get("display_zh") or row.get("zh", "")
+
+
+def renderb_texts() -> list[str]:
+    """Every profile-page name and series label (the generator draws their glyphs)."""
+    out = [_series_text(r) for r in _zh().get("series", [])]
+    for kind, section, key in (("character", "characters", "char_id"),
+                               ("unit", "units", "utid")):
+        roster = _roster(kind)
+        out += [roster[r[key]]["zh"] for r in _jp()[section]["records"]
+                if roster.get(r[key], {}).get("zh")]
+    return out
 
 
 def _encoded_display(
@@ -371,21 +403,18 @@ def _build_library(
         seen_ids.add(roster_id)
         if roster_id not in roster or not roster[roster_id].get("zh"):
             raise ValueError(f"{metadata_name}: no canonical name for {id_key} {roster_id}")
-        name_text = roster[roster_id].get("gallery_zh") or roster[roster_id]["zh"]
-        name_payload = _encoded_display(
-            name_text, budget_px=name_budget,
+        name_payload = _name_display(
+            roster[roster_id]["zh"], budget_px=name_budget,
             label=f"{kind} gallery {id_key} {roster_id} name",
-            source_raw=name_raw,
         )
         series_id = identity["series_id"]
         series_row = series_translations.get(series_id)
         if series_row is None:
             raise ValueError(f"{metadata_name}: no series translation for {series_id}")
-        series_payload = _encoded_display(
-            series_row.get("display_zh") or series_row.get("zh", ""),
+        series_payload = _name_display(
+            _series_text(series_row),
             budget_px=L.LIBRARY_GALLERY_SERIES_BUDGET_PX,
             label=f"{kind} gallery {series_id}",
-            source_raw=series_raw,
         )
         old = name_text_by_offset.setdefault(name_off, name_payload)
         if old != name_payload:
@@ -529,22 +558,20 @@ def validate_gallery_data() -> dict[str, int]:
             row = roster.get(identity[key])
             if not row or not row.get("zh"):
                 raise ValueError(f"{kind} gallery lacks runtime name {identity[key]}")
-            _encoded_display(
-                row.get("gallery_zh") or row["zh"],
+            _name_display(
+                row["zh"],
                 budget_px=(
                     L.CHAR_GALLERY_NAME_BUDGET_PX
                     if kind == "character"
                     else L.UNIT_GALLERY_NAME_BUDGET_PX
                 ),
                 label=f"{kind} gallery {identity[key]} name",
-                source_raw=bytes.fromhex(identity["name_raw_hex"]),
             )
             series_id = identity["series_id"]
             series_row = series[series_id]
-            _encoded_display(
-                series_row.get("display_zh") or series_row.get("zh", ""),
+            _name_display(
+                _series_text(series_row),
                 budget_px=L.LIBRARY_GALLERY_SERIES_BUDGET_PX,
                 label=f"{kind} gallery {series_id}",
-                source_raw=bytes.fromhex(identity["series_raw_hex"]),
             )
     return {"ev_titles": len(ev), "series": len(series), "records": 274 + 239}

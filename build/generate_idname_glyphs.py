@@ -149,8 +149,10 @@ def main() -> int:
     cm = json.loads((data / "charmap.json").read_text())
     old = json.loads(OUT.read_text())["slots"] if OUT.exists() else {}
 
+    from utils import gallery_titles as GT
     from utils import renderb_names as RN
-    sources = list(IN.names(chars).values()) + RN.texts(data) + RN.bank_texts(data)
+    sources = (list(IN.names(chars).values()) + RN.texts(data) + RN.bank_texts(data)
+               + [RN.plain(t) for t in GT.renderb_texts()])
     need = sorted({IN.ALIASES.get(c, c) for t in sources for c in t})
     native = IN.native_slots(data)
     # a fullwidth Latin letter whose halfwidth form is native gets its own slot

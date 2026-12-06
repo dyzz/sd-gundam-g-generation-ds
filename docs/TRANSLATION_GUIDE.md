@@ -88,22 +88,22 @@ the short mainland form; 希罗·尤尔 (moegirl page title — the 尤伊 forms
 annotation-only); 零式系统 not MD零式系统 (pool budget); 高达Mk20号机 stays (104px
 budget); 格拉克斯德卡契 has no dot.
 
-**Burst-variant pilot names (OWNER RULING 2026-07-18):** keep the full JP-faithful
-forms — 阿斯兰（SEED）, 基拉（SEED）, 卡嘉莉（SEED）, 拉克丝（SEED）, 真（SEED）,
-希罗(零式系统), 米利亚尔特零式, 多蒙(明镜止水), 特里埃尔(强化) — and fix
-the "long ()" look at the GLYPH level: pilot-name parens use the minted ZH-band
-narrow-paren cells (the JP renderB thin-paren shape painted into 12×12 atlas
-cells), NOT the fullwidth （） cells and NEVER the renderB one-byte parens
-(A12: the speaker plate renders the same bytes renderA-direct — one-byte 0x7D
-there draws モ; v1.1 shipped that bug). State labels themselves are not shortened;
-only parentheses may be omitted when they alone would break the shared budget.
-Residual, accepted by the owner: 12px cell
-advance means the longest names can still reach the battle-plate badge/digit area
-(thin strokes make it minor). Every name must fit the 84px cross-surface budget;
-`gate_glyph_width`'s `PILOT_WIDTH_ALLOW` remains empty. When parentheses alone would
-push an otherwise complete state name over budget, they may be dropped as in
-米利亚尔特零式; names that fit keep parentheses. The dialogue plate itself accepts
-nine 12px cells.
+**Burst-variant pilot names (OWNER RULING 2026-07-18; glyph part superseded
+2026-12-06):** keep the full JP-faithful forms — 阿斯兰（SEED）, 基拉（SEED）,
+卡嘉莉（SEED）, 拉克丝（SEED）, 真（SEED）, 希罗（零式系统）, 米利亚尔特（零式）,
+多蒙（明镜止水）, 特里埃尔（强化）. Names draw in the 8×12 renderB name face on every
+surface (name pointers, speaker plate, profile gallery; docs/TEXT_SYSTEM.md §3), where
+（ ） and ASCII ( ) are the same JP renderB paren cells — the shape and width the JP
+names use — so the old narrow-paren atlas cells and the 12px "long ()" problem no
+longer apply. Write names with fullwidth （ ） in the data. Every code is 8px, so the
+84px cross-surface budget (`PILOT_NAME_BUDGET_PX`) is 10 codes; 米利亚尔特（零式）
+(9 codes) got its parentheses back. `gate_glyph_width`'s `PILOT_WIDTH_ALLOW` remains
+empty.
+
+**Name format (pilot / unit / weapon):** follow the JP name's Latin spelling and case
+(Ex-S, Mk, Jr); `·` (U+00B7) between name parts, drawn as the JP ・ cell;
+Greek and ∀ stay as in JP (ν α β ∀). All Latin letters, digits and symbols are the JP
+renderB cells, redrawn 11 rows tall to sit on the hanzi rows (docs/TEXT_SYSTEM.md §5, ID-command names).
 
 **ID skills & 名台词 (binding style):** a cut-in quote is ALWAYS the full famous
 line in mainland-community wording (websearch 萌娘百科/biligame/百度百科).  The skill
