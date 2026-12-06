@@ -109,6 +109,7 @@ Everything not listed above (3,081 of 3,254 NitroFS files incl. `sound_data.sdat
 [0x0211D600, 0x0211FE88)  ID-command name bank (8x12 renderB names) — retired atlas (capped at 0x02120500)
 [0x02120500, 0x02120F10)  trampoline Latin advance table + left-bearing cells — retired atlas
 [0x02120F10, 0x02121000)  re-homed trampoline UI labels (retired_atlas_labels.json) — retired atlas
+[0x0212B3D8, 0x0212D770)  re-homed UI labels (atlas_tail_labels.json) — retired atlas tail after pool B
 [0x023EC000, 0x023FC000)  nds-bootstrap first ROM-in-RAM preload window (forbidden)
 [0x023FC000, 0x02400000)  nds-bootstrap card engine + system shared area (16 KB; header at mirror 0x027FC000)
  0x027C0000               DTCM (renderer contexts/scratch live here — invisible to main-RAM dumps)

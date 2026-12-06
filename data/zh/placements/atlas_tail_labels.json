@@ -1,0 +1,87 @@
+{
+ "_about": "UI labels re-homed in the tail of the retired original glyph atlas, after resident pool B (file 0x12B3D8..0x12D770, ledger pool retired_atlas_tail_labels; the JP atlas has no reader once the font literal is retargeted, and the dialogue/name macro store begins at 0x12D770). data/zh/ui.json labels re-aim every literal pointer site to these strings. Surface: bank — two-byte ZH-band tokens only.",
+ "file_offset": "0x12B3D8",
+ "end": "0x12D770",
+ "entries": [
+  {
+   "offset": "0x0",
+   "text": "机体数量超过{01}{01}{01}台{01}{01}{01}{01}{01}{01}{01}{01}不进行处分便无法出击",
+   "payload_hex": "e7e4ef4fe914e851eaf6ef36010101ea160101010101010101e7b5e892efd6e903efaee8fae7dce84eefbee7cc00"
+  },
+  {
+   "offset": "0x2E",
+   "text": "格斗",
+   "payload_hex": "e824e7ff00"
+  },
+  {
+   "offset": "0x33",
+   "text": "初始SP",
+   "payload_hex": "eb4fe908ef9eeed400"
+  },
+  {
+   "offset": "0x3C",
+   "text": "持有",
+   "payload_hex": "e9efe7cb00"
+  },
+  {
+   "offset": "0x41",
+   "text": "破损",
+   "payload_hex": "ef6dea2800"
+  },
+  {
+   "offset": "0x46",
+   "text": "强化费用",
+   "payload_hex": "e8ade9a5e95defb300"
+  },
+  {
+   "offset": "0x4F",
+   "text": "尚未搭载任何机体{01}{01}{01}{01}{01}{01}要直接出击吗",
+   "payload_hex": "eccee8b4eb09eb1de89aefbce7e4ef4f010101010101ef2ae875efceefbee7cce80200"
+  },
+  {
+   "offset": "0x72",
+   "text": "{01}{01}侦察周边区域",
+   "payload_hex": "0101eeeaea8bea5ce899ef35eaa700"
+  },
+  {
+   "offset": "0x81",
+   "text": "攻击",
+   "payload_hex": "ef67e7cc00"
+  },
+  {
+   "offset": "0x86",
+   "text": "对象",
+   "payload_hex": "e7beebf200"
+  },
+  {
+   "offset": "0x8B",
+   "text": "击破",
+   "payload_hex": "e7ccef6d00"
+  },
+  {
+   "offset": "0x90",
+   "text": "战舰",
+   "payload_hex": "ef28e7d400"
+  },
+  {
+   "offset": "0x95",
+   "text": "达成率",
+   "payload_hex": "ef2be837e9e100"
+  },
+  {
+   "offset": "0x9C",
+   "text": "合计",
+   "payload_hex": "efc0ea5500"
+  },
+  {
+   "offset": "0xA1",
+   "text": "索敌·宇宙",
+   "payload_hex": "e93ce7e3ef4be8bee8bf00"
+  },
+  {
+   "offset": "0xAC",
+   "text": "索敌·地上",
+   "payload_hex": "e93ce7e3ef4bef63ef4c00"
+  }
+ ]
+}

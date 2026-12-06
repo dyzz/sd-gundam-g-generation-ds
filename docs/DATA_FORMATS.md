@@ -166,6 +166,11 @@ offsets into arm9, or bank-relative for the autoload banks):
   slot, in the retired atlas at file `0x120F10..0x121000` (ledger pool
   `retired_atlas_labels`); a `data/zh/ui.json` label re-aims their literal sites.
   First tenant: 无ID能力, which needs 11 bytes once its ID is ZH-band Latin.
+* `atlas_tail_labels.json` — UI labels with no in-place room, in the tail of the
+  retired atlas after resident pool B, file `0x12B3D8..0x12D770` (ledger pool
+  `retired_atlas_tail_labels`, 9,112 B; canonical band ends where the 0x12D770
+  macro store begins). Same contract as `retired_atlas_labels.json`: ZH-band
+  (bank) payloads, sites re-aimed by `data/zh/ui.json` labels.
 * `ui_names_bank.json` (→ RAM `0x02328720`) and `briefing_blobs.json`
   (→ RAM `0x023E7000`) — the two appended autoload banks. Note: only
   `[0x02328720, 0x0232C800)` of pool A is referenced at runtime; the remainder is

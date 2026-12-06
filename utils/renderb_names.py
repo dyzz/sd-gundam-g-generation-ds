@@ -53,7 +53,7 @@ from .extract import layout as L
 DATA_DIR = IN.DATA_DIR
 RAM_BASE = 0x02000000
 POOLS = ("resident_caves", "battle_name_pool", "post_dict_labels",
-         "retired_atlas_labels", "ui_names_bank")
+         "retired_atlas_labels", "atlas_tail_labels", "ui_names_bank")
 
 
 def _i(v) -> int:

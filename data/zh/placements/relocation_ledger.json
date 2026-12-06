@@ -7816,6 +7816,19 @@
    "reserved": 240,
    "vacated": [{"pool": "data/zh/placements/post_dict_labels.json", "offset": "0x202", "span": 10, "ram": "0x214AE36", "proof": "无ID能力 re-homed: ZH-band I/D need 11 bytes, the JP slot holds 10; all 5 literal sites re-aimed via data/zh/ui.json"}],
    "note": "Trampoline UI labels that outgrew their in-place slot (data/zh/placements/retired_atlas_labels.json), after the trampoline Latin block and before the briefing bank."
+  },
+  {
+   "date": "2026-12-06",
+   "fix": "atlas_tail_labels_local",
+   "pool": "retired_atlas_tail_labels",
+   "source": "zh/placements/atlas_tail_labels.json",
+   "offset": "0x0",
+   "file_offset": "0x12b3d8",
+   "ram": "0x0212B3D8",
+   "bytes": 9112,
+   "reserved": 9112,
+   "vacated": [],
+   "note": "UI labels with no in-place room (data/zh/placements/atlas_tail_labels.json), in the tail of the retired original atlas after resident pool B and before the dialogue/name macro store (0x0212D770). The JP bytes there are dead glyph cells: no pointer word in the image targets the band and the build left it byte-identical to JP before this pool."
   }
  ]
 }
