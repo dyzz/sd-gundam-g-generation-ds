@@ -63,6 +63,7 @@ Exit 0 iff every gate passes.  One line on what each gate protects against:
 | `weapon_name_width` | any real-unit weapon name exceeding the exact 96px pre-battle current-weapon row |
 | `id_command_names` | ID-command name/summary/detail garbage, squad records reverting to Japanese, coverage regression |
 | `idcmd_name_glyphs` | 8×12 ID-name glyphs missing from renderB, a reused slot whose identity differs, other text drawing an allocated name slot, or a built name differing from `characters.json` |
+| `capacity_headroom` | free renderB cells (mode0), free ZH-band / JP-band atlas cells (mode1) or a gated text pool's byte tail below `utils/capacity.py` `HEADROOM` / `POOL_HEADROOM` |
 | `trampoline_latin` | the cave's advance-select literals, the Latin advance table or a left-bearing duplicate cell differing from `utils/trampoline_latin.py` / the ROM atlas (ink lost, ink not at column 1, advance ≠ ink end + 2), a ZH-band Latin/digit/%+-() slot missing from the table, or a Latin atlas cell that is no longer the JP dialogue-font glyph its `latin_glyphs.json` `jp_slot` names |
 
 `--self-test` mutates a copy of the ROM under test in targeted ways

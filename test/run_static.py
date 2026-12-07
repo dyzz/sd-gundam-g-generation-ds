@@ -5090,6 +5090,21 @@ def gate_hp_format_liveness(rep, ctx):
                 "0x1B3E90 (every battle HP readout renders)")
 
 
+def gate_capacity_headroom(rep, ctx):
+    """Glyph and text-pool headroom (utils/capacity.py): free renderB cells
+    (mode0), free ZH-band and JP-band atlas cells (mode1), and the byte tail of
+    every gated text pool stay at or above ``capacity.HEADROOM`` /
+    ``POOL_HEADROOM``.  The thresholds only go up as the capacity plan lands."""
+    from utils import capacity as CAP
+    r = CAP.report(ctx["a9"], ctx["jp_a9"])
+    bad = CAP.shortfalls(r)
+    g = r["glyphs"]
+    msg = (f"renderB free {g['renderb']['free']}, ZH band free {g['zh_band']['free']}, "
+           f"JP band free {g['jp_band']['free']}; "
+           + ", ".join(f"{k} {r['pools'][k][1]} B" for k in CAP.POOL_HEADROOM))
+    rep.add("capacity_headroom", not bad, ("; ".join(bad) + " — " if bad else "") + msg)
+
+
 GATES = [
     gate_audio_header,
     gate_ui_text_dispatch,
@@ -5134,6 +5149,7 @@ GATES = [
     gate_weapon_name_width,
     gate_id_command_names,
     gate_idcmd_name_glyphs,
+    gate_capacity_headroom,
     gate_trampoline_latin,
     gate_name_pointer_band,
     gate_bank_onebyte_regression,

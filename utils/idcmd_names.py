@@ -236,70 +236,11 @@ def _walk(obj, fn):
 
 
 def live_slots(arm9: bytes, data_dir: Path = DATA_DIR) -> set[int]:
-    """Every glyph slot drawn by text OTHER than the registry text (the
-    ID-command names and the renderB pilot/unit/weapon names of
-    utils/renderb_names.py): all ``*hex`` payloads in data/zh (except the
-    raw-tile ``graphics`` tables), every string a
-    data/jp pointer site reaches in ``arm9`` (the ROM being built or checked),
-    every data/zh ``ptr`` string, with 0xF0 macros expanded.  ID-name pointer
-    sites, renderB name entries and their string starts are skipped.
-    Conservative: a slot counts whatever surface draws it."""
-    from . import renderb_names as RN
-    from . import text_codec as tc
-    skip_ram = RN.skip_ram(data_dir)
-    skip_ent = RN.skip_entries(data_dir)
-    expanders = [tc.make_macro_expander(arm9, L.DICT_SYS),
-                 tc.make_macro_expander(arm9, L.DICT_TEXT)]
-    name_sites = {L.IDCMD_TABLE + n * L.IDCMD_STRIDE + L.IDCMD_NAME
-                  for n in range(L.IDCMD_COUNT)}
-    acc: set[int] = set()
-
-    def cstr_at_ram(ptr: int) -> bytes | None:
-        if ptr in skip_ram:
-            return None
-        off = ptr - RAM_BASE
-        if not 0 <= off < len(arm9):
-            return None
-        try:
-            return _cstr(arm9, off)
-        except IndexError:
-            return None
-
-    def hexes(o):
-        for k, v in o.items():
-            if (isinstance(v, str) and k.endswith("hex") and len(v) % 2 == 0
-                    and all(c in "0123456789abcdefABCDEF" for c in v)):
-                _scan(bytes.fromhex(v), acc, expanders)
-
-    def word_sites(o):
-        sites = []
-        if isinstance(o.get("ptr_site"), str):
-            sites.append(_i(o["ptr_site"]))
-        if isinstance(o.get("sites"), list):
-            sites += [_i(s) for s in o["sites"] if isinstance(s, str)]
-        for w in sites:
-            if w in name_sites or not 0 <= w <= len(arm9) - 4:
-                continue
-            s = cstr_at_ram(struct.unpack_from("<I", arm9, w)[0])
-            if s:
-                _scan(s, acc, expanders)
-
-    def zh_ptrs(o):
-        if isinstance(o.get("ptr"), str):
-            s = cstr_at_ram(_i(o["ptr"]))
-            if s:
-                _scan(s, acc, expanders)
-
-    for f in sorted((data_dir / "zh").rglob("*.json")):
-        d = json.loads(f.read_text())
-        if isinstance(d, dict) and d.get("format") == "graphics":
-            continue  # raw tile bytes (jp_hex / zh_hex), never drawn as text
-        if f.parent.name == "placements" and f.stem in RN.POOLS:
-            d = dict(d)
-            d["entries"] = [e for n, e in enumerate(d["entries"])
-                            if (f.stem, n) not in skip_ent]
-        _walk(d, hexes)
-        _walk(d, zh_ptrs)
-    for f in sorted((data_dir / "jp").rglob("*.json")):
-        _walk(json.loads(f.read_text()), word_sites)
-    return acc
+    """Every renderB slot drawn by mode0 text OTHER than the registry text
+    (the ID-command names and the renderB names of utils/renderb_names.py),
+    per draw path: a source only a mode1 (12x12 atlas) reader draws does not
+    take a renderB cell.  See utils/capacity.py for the classification;
+    unproven sources and every string a pointer site of ``arm9`` reaches
+    count, with 0xF0 macros expanded."""
+    from . import capacity
+    return capacity.renderb_live(arm9, data_dir)

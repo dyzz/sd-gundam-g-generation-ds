@@ -246,9 +246,14 @@ The translation keeps that design:
   most max(15, its JP code count) codes.
 * **Glyphs** — `data/font/idname_glyphs.json` maps each Chinese character a name uses
   to ONE renderB slot and its 32-byte cell.  A slot whose renderB identity is already
-  that character is reused (`reuse: true`); every other character takes a slot that no
-  other text draws (token scan of all `data/zh` payloads, every `data/jp` pointer-site
-  string and every `data/zh` ptr string, macros expanded).  Cells are the MuzaiPixel
+  that character is reused (`reuse: true`); every other character takes a slot whose
+  renderB cell no other mode0 text draws (`utils/capacity.py`: token scan of the
+  `data/zh` payloads by draw path, every `data/jp` pointer-site string and every
+  `data/zh` ptr string, macros expanded).  A source only mode1 readers draw (stage and
+  EV dialogue, briefings, ID details, cut-ins, barks, bios, 44a) reads the 12×12 atlas
+  cell of the same slot number, never the renderB cell, so it does not hold a renderB
+  slot; neither do the dead pool A strings past offset `0x40E0` nor `jp_hex` reference
+  bytes.  Cells are the MuzaiPixel
   8×12 bitmap font (SIL OFL 1.1, `data/font/OFL-MuzaiPixel.txt`) rendered at 12px into
   the renderB grammar.  Regenerate with
   `build/generate_idname_glyphs.py --font MZPXorig.ttf --rom <built ROM> --jp <JP ROM>` after a name
@@ -265,6 +270,10 @@ The translation keeps that design:
 * Gates: `idcmd_name_glyphs` (cells present, identity reuse truthful, no other text on
   an allocated slot, every name byte-exact), `field_width_budgets` (no 12px code in a
   title, length ≤ max(15, JP)), `id_command_names` (garbage / coverage ratchet).
+* **Headroom** — `python -m utils.capacity <built ROM> --jp <JP ROM>` counts the free
+  renderB cells (mode0), the free ZH-band and JP-band atlas cells (mode1) and the byte
+  tail of each text pool; gate `capacity_headroom` holds them at or above
+  `capacity.HEADROOM` / `POOL_HEADROOM`, which only go up.
 
 ### Names & labels (arm9 pools)
 Strings are NUL-terminated, pointer-referenced from tables (char-DB, master table,
