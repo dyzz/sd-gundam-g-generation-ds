@@ -1,5 +1,5 @@
 {
- "_about": "Machine-readable form of the global terminology sweeps (docs/TRANSLATION_GUIDE.md §2b) plus the Roman-numeral ruling (§2b name format). Each rule's `old` must not occur in any translated text: data/zh text fields and the decoded text of every encoded payload (gate `term_sweeps`). `build/sweep_terms.py` applies them: text fields, stage dialogue `zh_hex` (length may change), other payloads only where the length stays the same. Name variants follow the pilot table (characters.json) and unit table (units.json). Order matters (longer forms first). Context-dependent terms are NOT here: 吉恩 is also ZAFT's GINN (ジン), ドゥガチ (§2b says 杜加奇, bios still 德卡契) awaits owner confirmation; 肯加纳姆 is ゲンガナム (the city), not ギンガナム.",
+ "_about": "Machine-readable form of the global terminology sweeps (docs/TRANSLATION_GUIDE.md §2b) plus the Roman-numeral ruling (§2b name format). Each rule's `old` must not occur in any translated text: data/zh text fields and the decoded text of every encoded payload (gate `term_sweeps`). `build/sweep_terms.py` applies them: text fields, stage dialogue `zh_hex` (length may change), other payloads only where the length stays the same. Name variants follow the pilot table (characters.json) and unit table (units.json). Order matters (longer forms first). Context-dependent terms are NOT here: 吉恩 is also ZAFT's GINN (ジン); 肯加纳姆 is ゲンガナム (the city), not ギンガナム.",
  "exempt_files": ["placements/relocation_ledger.json"],
  "exempt_keys": ["source_zh", "adjustments", "vacated"],
  "rules": [
@@ -38,6 +38,8 @@
   {"old": "迪·特里埃尔", "new": "D·特里埃尔"},
   {"old": "玫红强袭", "new": "嫣红强袭"},
   {"old": "杜宾狼", "new": "飙狼"},
+  {"old": "德卡契", "new": "杜加奇"},
+  {"old": "杜卡奇", "new": "杜加奇"},
   {"old": "古恩", "new": "格温"},
   {"old": "亨肯", "new": "汉肯"},
   {"old": "米莎", "new": "米沙"},

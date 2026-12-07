@@ -87,8 +87,7 @@ the pilot table (`characters.json`) and unit table (`units.json`): 古恩→格�
 精神力高达→精神感应高达 · 太阳能系统→太阳系统 · 斯埃森→苏埃森 · 辛纳普斯→西纳普斯 ·
 (汉格尔格·)埃文→艾宾 · 福·村雨→凤·村雨 · 卡拉·苏恩/猫眼卡拉→凯拉·辛/猫眼凯拉 ·
 Mk-Ⅱ/Ⅱ/Ⅲ→Mk2/2/3. Kept out of the file: 吉恩 (also ZAFT's GINN ジン), 肯加纳姆
-(ゲンガナム the city), and ドゥガチ: the ruling above is 杜加奇, but the library bios
-still say 德卡契 (11×) — not swept until the owner confirms.
+(ゲンガナム the city).  ドゥガチ = 杜加奇 everywhere (owner confirmed 2026-12-07; the bios' 德卡契 swept).
 
 **Not sweeps (context-dependent):** 特殊演習 and 特別演習 are TWO DIFFERENT JP menu
 items (hidden vs-Archangel exercise vs free-battle special exercise) — each line
