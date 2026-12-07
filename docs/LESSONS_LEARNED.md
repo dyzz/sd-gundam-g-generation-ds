@@ -1177,3 +1177,42 @@ and `move_mode1_glyphs.py` both use it).  Check pointers against what they point
 at, not only that they stay in range: gate `briefing_pointer_targets` requires
 each built pointer to land on a string start (or after its 0x01 pads), and the
 self-test moves one pointer by a byte and expects that gate to go red.
+
+### G16. A translated record must keep its JP control codes and fit the reader's buffer (round-2 review, 2026-12-07)
+
+The decomp-based review found four defects that every earlier gate missed,
+because each gate checked the translation as text and never as the data its
+reader expects:
+
+* **Bios over the VRAM window.** Bios load to `0x0641C000 + 0x3E50` (unit) /
+  `+ 0x3DBC` (char); bank B ends at `0x06420000`, so a record over 432 / 580 B
+  writes into unmapped VRAM and loses its tail. 8 records were over.
+  Gate `bio_load_buffer`; `build/reflow_bios.py` prices the layout in bytes.
+* **Bark weapon inserts dropped.** `00 04` in a BtlLine bark is "insert the
+  current weapon name". 161 translations had written the name out or left it
+  out. Gate `bark_lines` requires the JP `00 04` count, and allows 4 cells of
+  slack for the row that holds it (ZH weapon names are at most 14 codes).
+* **Cut-in face headers lost.** A cut-in record starts with `00 05 <face u16>`;
+  27 rewrites had replaced the face with another one, and docs/TEXT_SYSTEM.md
+  wrongly described a "0x01 sentinel". Gate `cutin_lines` pins the JP header.
+* **Rows over 18 codes.** `MsgWin_DrawText` (0x0202BC74) clamps each of its
+  two rows to 18 codes after macro expansion, and it serves dialogue, barks and
+  cut-ins. Gate `dialogue_row_codes` (and the bark and cut-in gates) count
+  codes, not cells, with the macro table at 0x0212D770 expanded.
+
+Rule: for each text surface, write down what its reader parses (control
+codes, header, end marker) and where it copies the text to (buffer, VRAM
+window, row clamp), and gate the built bytes against both. A text-only gate
+passes these defects.
+
+Original-game bugs found in the same review are now fixed in the ROM; the
+user's decision on 2026-12-07 overrode the older "ROM: only A1/A2" rule.
+The fixes are: _STG20A `0xFF0D` (push-imm 0 -> push-local 4, so the carrier
+reinforcement no longer stacks on a mixed-army cell), 処分 skipping
+別動隊 units, the search-enemy level clamp done signed, 特別演習 guests reset
+at special-stage end, and 分解 refused at part stock 99.
+Each fix has a `code_patches.json` / `gameplay` entry whose `why` names the
+decomp function, and a function-level emulator test calls the patched code
+with JP code as the control. Gate `stage_script_integrity` accepts a
+documented `gameplay` opcode swap only when the operand size stays the same
+(`stage_gameplay_swaps`).

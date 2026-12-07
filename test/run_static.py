@@ -377,11 +377,15 @@ def reach_desyncs(d: bytes, base: int = STG_BASE):
     return sorted(set(flags))
 
 
-def cfg_iso_divergences(dj: bytes, dz: bytes):
+def cfg_iso_divergences(dj: bytes, dz: bytes, swaps: dict | None = None):
     """NOP/skip-tolerant lockstep walk of the JP and candidate control-flow graphs
     from the shared scene-entry pointers.  A correctly rebuilt stage file is
     STRUCTURALLY ISOMORPHIC to the JP original (same event opcodes, jumps rebased,
-    only display payloads / jump operand values differ).  Returns (ndiv, first)."""
+    only display payloads / jump operand values differ).  ``swaps`` maps a JP pc
+    to the one (jp op, candidate op) substitution a documented gameplay fix makes
+    there (``stage_gameplay_swaps``); both ops must be plain, equal-size ops.
+    Returns (ndiv, first)."""
+    swaps = swaps or {}
     nj, nz = len(dj), len(dz)
     hj, hz = header_entries(dj), header_entries(dz)
     if len(hj) != len(hz):
@@ -412,7 +416,9 @@ def cfg_iso_divergences(dj: bytes, dz: bytes):
             visited.add(pcj)
             kj, kz = kind(dj, pcj), kind(dz, pcz)
             oj, oz = dj[pcj], dz[pcz]
-            if kj != kz or (kj in ("op", "jump") and oj != oz):
+            swapped = (kj == kz == "op" and swaps.get(pcj) == (oj, oz)
+                       and OPSZ.get(oj) == OPSZ.get(oz))
+            if not swapped and (kj != kz or (kj in ("op", "jump") and oj != oz)):
                 divs += 1
                 if first is None:
                     first = (pcj, pcz, f"{kj}/0x{oj:02x}", f"{kz}/0x{oz:02x}")
@@ -450,6 +456,26 @@ def cfg_iso_divergences(dj: bytes, dz: bytes):
             pcj += 1 + OPSZ.get(oj, 0)
             pcz += 1 + OPSZ.get(oz, 0)
     return divs, first
+
+
+def stage_gameplay_swaps(fn: str, dj: bytes) -> dict:
+    """{JP pc: (jp op, zh op)} for the documented ``kind: "gameplay"`` script edits
+    of stage file ``fn`` (data/zh/stages/<stem>.json) that keep the JP length and
+    swap only the opcode byte (e.g. _STG20A 0xFF0D push-imm 0 -> push-local 4, the
+    carrier-freeze fix).  Anything else a gameplay edit changes still has to pass
+    the lockstep walk."""
+    path = REPO / "data" / "zh" / "stages" / (Path(fn).stem + ".json")
+    if not path.exists():
+        return {}
+    out = {}
+    for e in json.loads(path.read_text(encoding="utf-8")).get("edits", []):
+        if e.get("kind") != "gameplay":
+            continue
+        off, n = int(e["jp_offset"], 16), int(e["jp_len"])
+        new = bytes.fromhex(e["zh_hex"])
+        if len(new) == n and n >= 1 and off + n <= len(dj):
+            out[off] = (dj[off], new[0])
+    return out
 
 
 def audit_opcode_model(a9: bytes):
@@ -591,7 +617,7 @@ GLYPH_ROW_CLIP_FIX = bytes.fromhex("09f12ffa")    # bl -> scoped row-stride clip
 GLYPH_ROW_CLIP_CAVE_OFF = 0x11C448
 GLYPH_ROW_CLIP_CAVE = bytes.fromhex(
     "c46d124dac4214d0114dac4211d0114dac4202d0104dac4220d14468002c"
-    "11d104890d2c56d14489022c0bd1047c032c08d1448a6418e4080589ac42"
+    "11d104890d2c56d14489022c0bd1047c032c08d157e06418e4080589ac42"   # +0x32: b 0x11C52C (EV guard tail)
     "02d3f0bc08bc184787b0041c7047c046"
     "0098000600f0200600e0000600f80006"
     "014dac42e7d075e700e00106"                # +0x601E000 tier-1 (weapon-select); no-match b -> tier-3 @0x11C398
@@ -688,7 +714,7 @@ APPEND_TAIL_OFF = 0x1B6DA0                       # relocated payloads append fro
 GLYPH_CELL = 36
 RELOC_MAIN_RAM_LO, RELOC_MAIN_RAM_HI = 0x023027A0, 0x02380000
 
-UI_DICT_OFF = 0x12D770                           # UI dictionary (renderB path)
+UI_DICT_OFF = 0x12D770                           # UI dictionary; also the message-window table (dialogue/barks/cut-ins)
 PRIMARY_DICT_OFF = 0x1444B4                      # dialogue dictionary (renderA path)
 PRIMARY_DICT_BAND = (0x1444B4, 0x14AC34)         # overlaps the UI font glyph array!
 UNIT_ICON_BANK_LO = 0x14BD84                     # 250 unit thumbnails, 24x24 4bpp
@@ -2159,7 +2185,7 @@ def gate_stage_script_integrity(rep, ctx):
                 unterm.append((fn, bs))
         for f in reach_desyncs(dz):
             reaches.append((fn,) + f)
-        ndiv, first = cfg_iso_divergences(dj, dz)
+        ndiv, first = cfg_iso_divergences(dj, dz, stage_gameplay_swaps(fn, dj))
         if ndiv:
             isos.append((fn, ndiv, first))
     if gaps or reaches or isos or unterm:
@@ -2525,12 +2551,12 @@ def gate_caption_line_budget(rep, ctx):
     cut-in frame (the _STG08A post-battle 居住在PLANT freeze; same montage in _STG06SP
     / _STG08B / _STG98).  The buffer size was pinned live by a savestate-splice byte
     sweep (36 bytes runs, 37 bytes freezes).  It is a BYTE limit, not a slot limit:
-    JP reaches 21 rendered slots here yet stays ~19 bytes (kana + 0xF0 macros), while
-    ZH glyphs are all 2-byte.  Real captions are identified by the `04 00 15` framing
+    JP stays ~19 bytes (kana + 0xF0 macros, expanded through the 0x0212D770 table the
+    message window uses), while ZH glyphs are all 2-byte.  Real captions are identified by the `04 00 15` framing
     (operand 0x00); the あいうえお warmup/template blocks carry a non-zero operand
     (0x14) and are not pushed through this buffer, so they are excluded — but every
     real caption, INCLUDING 1-byte-lead 『…』 openers, is checked."""
-    expand = _make_dict_expander(ctx["a9"], PRIMARY_DICT_OFF)
+    expand = _make_dict_expander(ctx["a9"], UI_DICT_OFF)
     stages_dir = REPO / "data" / "zh" / "stages"
     bad, checked = [], 0
     for spec_path in sorted(stages_dir.glob("*.json")):
@@ -2586,6 +2612,56 @@ def gate_caption_line_budget(rep, ctx):
         rep.add("caption_line_budget", True,
                 f"{checked} cinematic narration captions: every segment <= "
                 f"{CAPTION_LINE_BYTES} bytes (buffer-safe)")
+
+
+def gate_dialogue_row_codes(rep, ctx):
+    """MsgWin_DrawText (0x0202BC74) draws a 0x15 dialogue block as two rows and
+    clamps each row to 18 codes (n > 18 -> 18; macros expanded through the 0x0212D770
+    table, Latin letters 1 code each), so a longer row silently loses its tail
+    (「…连PLANT的那位歌姬都」 lost 「姬都」).  JP's maximum is exactly 18."""
+    expand = text_codec.make_macro_expander(ctx["a9"], UI_DICT_OFF)
+
+    def ncodes(raw, depth=0):
+        n = 0
+        for _o, tok, ln in text_codec.iter_tokens(raw):
+            if ln == 2 and tok >= 0xF000 and depth < 6:
+                sub = expand(tok - 0xF000)
+                n += ncodes(sub, depth + 1) if sub is not None else 1
+            else:
+                n += 1
+        return n
+
+    bad, checked = [], 0
+    for spec_path in sorted((REPO / "data" / "zh" / "stages").glob("*.json")):
+        spec = json.loads(spec_path.read_text(encoding="utf-8"))
+        for e in spec.get("edits", []):
+            if e.get("kind") != "dialogue":
+                continue
+            raw = bytes.fromhex(e["zh_hex"])
+            if not raw or raw[0] != 0x15 or e.get("zh_text", "").startswith("あいうえ"):
+                continue          # あいうえお… blocks are glyph-warmup templates, never shown
+            rows, cur = [], bytearray()
+            for o, _tok, ln in text_codec.iter_tokens(raw[1:]):
+                piece = raw[1 + o:1 + o + ln]
+                if piece == b"\x00":
+                    rows.append(bytes(cur))
+                    cur = bytearray()
+                    if len(rows) == 2:
+                        break
+                else:
+                    cur += piece
+            checked += 1
+            for k, row in enumerate(rows[:2]):
+                n = ncodes(row)
+                if n > BARK_ROW_CODES:
+                    bad.append(f"{spec['file']}@{e['jp_offset']} row{k + 1} {n} codes")
+    if bad:
+        rep.add("dialogue_row_codes", False,
+                f"{len(bad)} dialogue row(s) over the 18-code MsgWin clamp: "
+                + "; ".join(bad[:6]))
+    else:
+        rep.add("dialogue_row_codes", True,
+                f"{checked} dialogue blocks: both rows within the 18-code MsgWin clamp")
 
 
 def _bv_headers_terms(oj: bytes):
@@ -2659,6 +2735,89 @@ def gate_bark_framing(rep, ctx):
                 f"— garbles the following bark line in combat")
     else:
         rep.add("bark_framing", True, "all bark inter-sub-line gaps still zero (no garble strays)")
+
+
+# BtlLine_Next (0x02065750) walks a bark sub-line token by token: 00 03 row break,
+# 00 04 insert the current weapon's name (31e.bin via g_BtlWeaponNameIdx), 00 01/02
+# end; each row then goes to MsgWin_DrawText (0x0202BC74), which clamps a row to
+# BARK_ROW_CODES codes (n > 18 -> 18) after expanding macros through the 0x0212D770
+# table.  The JP maximum is exactly 18.
+BARK_ROW_CODES = 18
+BARK_WEAPON_ROW_SLACK = 4      # other codes beside a 14-code ZH weapon name
+
+
+def _bark_rows(data: bytes, start: int, expand):
+    """Rows of the sub-line starting at ``start`` (just after a 7-byte sub-header):
+    list of [codes, weapon inserts]; stops at 00 01 / 00 02."""
+    def ncodes(raw, depth=0):
+        n = 0
+        for _o, tok, ln in text_codec.iter_tokens(raw):
+            if ln == 2 and tok >= 0xF000 and depth < 6:
+                sub = expand(tok - 0xF000)
+                n += ncodes(sub, depth + 1) if sub is not None else 1
+            else:
+                n += 1
+        return n
+    rows, cur, i, n = [], bytearray(), start, len(data)
+    weapons = [0]
+    while i < n:
+        b = data[i]
+        if b == 0:
+            op = data[i + 1] if i + 1 < n else 1
+            if op in (1, 2):
+                break
+            if op == 3:
+                rows.append([ncodes(bytes(cur).rstrip(b"\x01")), weapons[-1]])
+                cur, weapons = bytearray(), weapons + [0]
+            elif op == 4:
+                weapons[-1] += 1
+            i += 4 if op in (5, 6) else 2
+            continue
+        w = 2 if b >= 0xE0 else 1
+        cur += data[i:i + w]
+        i += w
+    # a trailing 0x01 blank cell (bark slot padding) is invisible: the clamp may drop it
+    rows.append([ncodes(bytes(cur).rstrip(b"\x01")), weapons[-1]])
+    while rows and rows[-1] == [0, 0]:
+        rows.pop()
+    return rows
+
+
+def gate_bark_lines(rep, ctx):
+    """Every bark sub-line keeps the JP weapon-name inserts (00 04: a translation
+    that drops it shows a bare 「！上啊！！」), and no row exceeds the 18-code
+    MsgWin clamp (a row with a weapon insert leaves room for the name: at most
+    max(4, JP) other codes)."""
+    expand_z = text_codec.make_macro_expander(ctx["a9"], UI_DICT_OFF)
+    expand_j = text_codec.make_macro_expander(ctx["jp_a9"], UI_DICT_OFF)
+    lost, wide, nsub = [], [], 0
+    for fn in BATTLE_VOICE_FILES:
+        oj, oz = ctx["jp_file"](fn), ctx["cand_file"](fn)
+        if oj is None or oz is None or len(oj) != len(oz):
+            continue
+        hdrs, _ = _bv_headers_terms(oj)
+        for h in hdrs:
+            if h == 0 or oj[h - 1] != 0:
+                continue
+            nsub += 1
+            rj, rz = _bark_rows(oj, h + 7, expand_j), _bark_rows(oz, h + 7, expand_z)
+            if sum(w for _, w in rz) != sum(w for _, w in rj):
+                lost.append(f"{fn}@0x{h + 7:X}")
+            jw = max([c for c, w in rj if w] or [0])
+            for c, w in rz:
+                lim = max(BARK_WEAPON_ROW_SLACK, jw) if w else BARK_ROW_CODES
+                if c > lim:
+                    wide.append(f"{fn}@0x{h + 7:X} ({c}{'+W' if w else ''} > {lim})")
+    if lost or wide:
+        rep.add("bark_lines", False,
+                (f"{len(lost)} sub-line(s) lost a JP weapon insert 00 04 (e.g. "
+                 + ", ".join(lost[:4]) + "); " if lost else "")
+                + (f"{len(wide)} row(s) over the 18-code clamp (e.g. "
+                   + ", ".join(wide[:4]) + ")" if wide else ""))
+    else:
+        rep.add("bark_lines", True,
+                f"{nsub} bark sub-lines: every JP weapon insert kept, every row within "
+                f"the 18-code MsgWin clamp")
 
 
 def _decode_block_text(payload: bytes, cm: Charmap):
@@ -3669,6 +3828,75 @@ def gate_cutin_offset_table(rep, ctx):
                 f"{len(starts)}/{count - 1} quote offsets + sentinel + size word all agree")
 
 
+def _cutin_pages(rec: bytes, expand):
+    """(face header or None, pages) of one 1dc record as IDCmdTalk (rules_B.c
+    0x0205xxxx) walks it: 00 05 lo hi face, 00 03 row break, 00 02 next page,
+    00 01 end; each page is a list of row code counts (macros expanded)."""
+    def ncodes(raw, depth=0):
+        n = 0
+        for _o, tok, ln in text_codec.iter_tokens(raw):
+            if ln == 2 and tok >= 0xF000 and depth < 6:
+                sub = expand(tok - 0xF000)
+                n += ncodes(sub, depth + 1) if sub is not None else 1
+            else:
+                n += 1
+        return n
+    face = rec[:4] if rec[:2] == b"\x00\x05" else None
+    pages, rows, cur, i = [], [], bytearray(), 0
+    while i < len(rec):
+        b = rec[i]
+        if b == 0:
+            op = rec[i + 1] if i + 1 < len(rec) else 1
+            if op in (1, 2, 3):
+                rows.append(ncodes(bytes(cur).rstrip(b"\x01")))
+                cur = bytearray()
+                if op in (1, 2):
+                    while rows and rows[-1] == 0:
+                        rows.pop()
+                    pages.append(rows)
+                    rows = []
+                    if op == 1:
+                        break
+            i += 4 if op == 5 else 2
+            continue
+        w = 2 if b >= 0xE0 else 1
+        cur += rec[i:i + w]
+        i += w
+    return face, pages
+
+
+def gate_cutin_lines(rep, ctx):
+    """Every cut-in record keeps its JP face override (00 05 <face>: dropping it
+    shows the pilot's default portrait instead of the special 301-314 faces), and
+    every page fits MsgWin_DrawText: at most 2 rows of at most 18 codes
+    (BtlTalk_ShowMessage -> MsgWin_DrawText, 0x0202BC74)."""
+    base, count = 0x16EEA8, 943
+    tz = [struct.unpack_from("<I", ctx["a9"], base + 4 * k)[0] for k in range(count)]
+    tj = [struct.unpack_from("<I", ctx["jp_a9"], base + 4 * k)[0] for k in range(count)]
+    bz, bj = ctx["cand_file"]("1dc.bin"), ctx["jp_file"]("1dc.bin")
+    ez = text_codec.make_macro_expander(ctx["a9"], UI_DICT_OFF)
+    ej = text_codec.make_macro_expander(ctx["jp_a9"], UI_DICT_OFF)
+    faces, wide = [], []
+    for k in range(count - 1):
+        fz, pz = _cutin_pages(bz[tz[k]:tz[k + 1]], ez)
+        fj, _pj = _cutin_pages(bj[tj[k]:tj[k + 1]], ej)
+        if fz != fj:
+            faces.append(f"#{k}")
+        for pi, rows in enumerate(pz):
+            if len(rows) > 2 or any(n > BARK_ROW_CODES for n in rows):
+                wide.append(f"#{k} page{pi} rows {rows}")
+    if faces or wide:
+        rep.add("cutin_lines", False,
+                (f"{len(faces)} record(s) lost/changed the JP face header 00 05 "
+                 f"(e.g. {', '.join(faces[:6])}); " if faces else "")
+                + (f"{len(wide)} page(s) over 2 rows x 18 codes (e.g. "
+                   + "; ".join(wide[:4]) + ")" if wide else ""))
+    else:
+        rep.add("cutin_lines", True,
+                f"{count - 1} cut-in records: JP face headers kept, every page "
+                f"<= 2 rows x 18 codes")
+
+
 def gate_trampoline_latin(rep, ctx):
     """Trampoline Latin (utils/trampoline_latin.py): the 0x11A362 cave routine
     reads an advance table and left-bearing duplicate cells from the retired
@@ -4626,6 +4854,36 @@ def gate_bio_line_geometry(rep, ctx):
                 f"lines/page, every page greedily filled")
 
 
+# Omake_LoadUnitBio / Omake_LoadCharBio (0x0209B0F4 / 0x0209B158) copy one whole
+# record (offtab[k+1]-offtab[k] bytes) to g_AuxWorkBuf + 0x3E50 / + 0x3DBC.
+# g_AuxWorkBuf is 0x0641C000 — OBJ VRAM bank B, which ends at 0x06420000; past it
+# the bus is unmapped (writes dropped, reads 0: melonDS-verified), so a longer
+# record loses its tail and its {00}{01} terminator.  JP maxima are 428 / 576.
+BIO_LOAD_LIMIT = {BIO_UNIT_FILE: 0x4000 - 0x3E50, BIO_CHAR_FILE: 0x4000 - 0x3DBC}
+
+
+def gate_bio_load_buffer(rep, ctx):
+    """Every bio record must fit the VRAM load window (432 B unit / 580 B char)."""
+    az = ctx["a9"]
+    problems, worst = [], {}
+    for fname, offtab, cnt in ((BIO_CHAR_FILE, BIO_CHAR_OFFTAB, BIO_CHAR_N),
+                               (BIO_UNIT_FILE, BIO_UNIT_OFFTAB, BIO_UNIT_N)):
+        lim = BIO_LOAD_LIMIT[fname]
+        offs = [struct.unpack_from("<I", az, offtab + 4 * k)[0] for k in range(cnt + 1)]
+        sizes = [offs[k + 1] - offs[k] for k in range(cnt)]
+        worst[fname] = max(sizes)
+        problems += [f"{fname} rec#{k}: {n} B > {lim} B" for k, n in enumerate(sizes)
+                     if n > lim]
+    if problems:
+        rep.add("bio_load_buffer", False,
+                f"{len(problems)} bio record(s) overrun the VRAM load window: "
+                + "; ".join(problems[:8]))
+    else:
+        rep.add("bio_load_buffer", True,
+                "all bios fit the VRAM load window (max "
+                + ", ".join(f"{f} {worst[f]}/{BIO_LOAD_LIMIT[f]} B" for f in worst) + ")")
+
+
 # =============================================================================
 # placement span safety — strings planted on live zero-valued tables
 # =============================================================================
@@ -5111,6 +5369,25 @@ def gate_term_sweeps(rep, ctx):
             f"{n} sweep rules hold over every text field and decoded payload")
 
 
+# The briefing/EV03 decoder cave keeps its line state in ONE global word
+# (0x0218F47C): a 0xF0xx macro in a target makes Text_PushCode re-enter the
+# decoder, the inner call clears that state and the outer one returns a wrong
+# line end, so the VM would run text as script.  No target may hold a macro.
+EV03_FRAGMENTS = (0x11C600, 0x11C630)
+
+
+def _has_macro(az: bytes, t: int) -> bool:
+    i = t
+    while i < len(az) and az[i] != 0:
+        if az[i] >= 0xE0:
+            if az[i] >= 0xF0:
+                return True
+            i += 2
+        else:
+            i += 1
+    return False
+
+
 def gate_briefing_pointer_targets(rep, ctx):
     """Every pointer line of the event/briefing table (data/zh/event_text.json)
     must aim where the briefing hook can draw it: inside the hook's pointer
@@ -5138,6 +5415,12 @@ def gate_briefing_pointer_targets(rep, ctx):
             t = ptr - RAM_BASE
             if az[t] == 0 or az[t - 1] not in (0x00, 0x01):
                 problems.append(f"@{e['offset']} -> {ptr:#010x} is not a string start")
+            elif _has_macro(az, t):
+                problems.append(f"@{e['offset']} -> {ptr:#010x} holds a 0xF0xx macro")
+    # The four EV03 fragments (0x0211C600, 48 B) are drawn by the same decoder.
+    for o in range(EV03_FRAGMENTS[0], EV03_FRAGMENTS[1]):
+        if (o == EV03_FRAGMENTS[0] or az[o - 1] == 0) and az[o] and _has_macro(az, o):
+            problems.append(f"EV03 fragment @{o + RAM_BASE:#010x} holds a 0xF0xx macro")
     rep.add("briefing_pointer_targets", not problems,
             f"{len(problems)} bad pointer line(s): " + "; ".join(problems[:5]) if problems else
             f"{n} pointer lines aim at pool-B string starts inside the hook window")
@@ -5175,8 +5458,10 @@ GATES = [
     gate_event_script_pointers,
     gate_stage_operand_relocation,
     gate_caption_line_budget,
+    gate_dialogue_row_codes,
     gate_battle_voice_structure,
     gate_bark_framing,
+    gate_bark_lines,
     gate_untranslated_dialogue,
     gate_translation_coverage,
     gate_glyph_width,
@@ -5194,9 +5479,11 @@ GATES = [
     gate_bank_onebyte_regression,
     gate_pool_trampoline_tokens,
     gate_cutin_offset_table,
+    gate_cutin_lines,
     gate_idcmd_detail_integrity,
     gate_effect_line_stops,
     gate_bio_line_geometry,
+    gate_bio_load_buffer,
     gate_placement_span_safety,
     gate_briefing_pointer_targets,
     gate_autoload_bank_loader_safety,
@@ -5293,6 +5580,28 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
                 struct.pack_into("<I", a, off + s, p + 1)
                 break
         ctx["a9"] = bytes(a)
+    def mut_bio_grow(ctx):
+        # move the end of unit bio #0 forward: record 0 grows past the 432 B window
+        a = bytearray(ctx["a9"])
+        o0 = struct.unpack_from("<I", a, BIO_UNIT_OFFTAB)[0]
+        struct.pack_into("<I", a, BIO_UNIT_OFFTAB + 4, o0 + BIO_LOAD_LIMIT[BIO_UNIT_FILE] + 4)
+        ctx["a9"] = bytes(a)
+    expect_fail("grow unit bio #0 past its VRAM load window",
+                ["bio_load_buffer"], mut_bio_grow)
+    def mut_briefing_macro(ctx):
+        from utils import text_codec as TC
+        ev = json.loads((REPO / "data/zh/event_text.json").read_text())
+        a = bytearray(ctx["a9"])
+        for e in ev["entries"]:
+            off = int(e["offset"], 16)
+            raw = bytes(a[off:off + e["length"]])
+            ptrs = [p for _s, _e, p in TC.iter_event_lines(raw) if p is not None]
+            if ptrs and a[ptrs[0] - RAM_BASE] >= 0xE0:
+                a[ptrs[0] - RAM_BASE:ptrs[0] - RAM_BASE + 2] = b"\xf0\x01"
+                break
+        ctx["a9"] = bytes(a)
+    expect_fail("plant a 0xF0xx macro in a briefing pointer target (decoder re-entry)",
+                ["briefing_pointer_targets"], mut_briefing_macro)
     expect_fail("aim a briefing pointer one byte into its string",
                 ["briefing_pointer_targets"], mut_briefing_pointer)
     expect_fail("set the dialogue speaker plate's 12x12 flag (0x80->0x81: renderB names draw as atlas glyphs)",

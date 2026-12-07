@@ -8,10 +8,8 @@ Their translation data lives under ``data/zh/files/`` in seven JSON layouts:
 
   * ``edits``         — in-place rewrites of a fixed-layout text bank: each edit
                         re-encodes ``zh`` (utils.text_codec) at ``offset`` and
-                        0x00-pads it to the original run's ``size``. An optional
-                        ``append`` record adds a relocated record copy at the end
-                        of the file (the record-offset table inside the code
-                        binary points at it).
+                        0x00-pads it to the original run's ``size``; the file
+                        keeps its JP length.
   * ``cutin_groups``  — full rebuild of the battle cut-in quote bank: the file is
                         the concatenation of all records, each ``header`` +
                         encoded ``zh`` + terminator ``00 03 00 01`` + zero padding
@@ -250,7 +248,7 @@ def _write_padded(buf: bytearray, offset: int, payload: bytes, size: int, where:
 
 
 def _build_edits(table: dict, jp: bytes) -> bytes:
-    """In-place text-bank rewrite (+ optional appended relocated record)."""
+    """In-place text-bank rewrite."""
     buf = bytearray(jp)
     is_bank = table["file"] in BANK_SURFACE_FILES
     for rec in table["edits"]:
@@ -266,15 +264,10 @@ def _build_edits(table: dict, jp: bytes) -> bytes:
         if table["file"] in BTLLINE_FILES and len(payload) <= rec["size"]:
             payload = _btlline_slot(payload, rec["size"], jp[off:off + rec["size"]], where)
         _write_padded(buf, off, payload, rec["size"], where)
-    append = table.get("append")
-    if append is not None:
-        _write_padded_tail = _record_bytes(append)
-        if is_bank:
-            _write_padded_tail = _renderb_bank(_write_padded_tail)
-        size = append["size"]
-        if len(_write_padded_tail) > size:
-            raise ValueError(f"{table['file']} append: payload exceeds {size} B")
-        buf += _write_padded_tail + b"\x00" * (size - len(_write_padded_tail))
+    if "append" in table:
+        # bytes past a bank's JP end land in whatever the loader's buffer holds
+        # next (1da's copy sat in the status screen's g_FileBuf+0x4524 scratch)
+        raise ValueError(f"{table['file']}: appending past the JP file end is not supported")
     return bytes(buf)
 
 

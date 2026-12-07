@@ -50,9 +50,9 @@ six coupled gallery resources:
 | `1dd.bin` | 804 | battle-voice barks |
 | `1de.bin` | 33,984 | battle-voice barks |
 | `c4f.bin` | 1,448 | battle-voice barks |
-| `1da.bin` | 4,044 → **4,112** | ID-**ability** effect cards (grown +68 B) |
+| `1da.bin` | 4,044 | ID-**ability** effect cards (in place; offset table in arm9) |
 | `1db.bin` | 9,220 | ID-**command** effect labels (in-place; offset table in arm9) |
-| `1dc.bin` | 23,944 → **28,452** | combat **cut-in famous lines** (名台詞; grown +4,508 B, arm9 offset table rewritten) |
+| `1dc.bin` | 23,944 → **27,852** | combat **cut-in famous lines** (名台詞; grown +3,908 B; each record keeps its JP `00 05 <face>` header, arm9 offset table rewritten) |
 | `1df.bin` | 3,344 | special-**ability** name records (RAM-resident from boot @ `0x0235992C`) |
 | `1e0.bin` | 1,088 | special-**defense** descriptions (RAM base `0x023594EC`) |
 | `31e.bin` | 2,432 | weapon-name encyclopedia copy (⚠ NOT read in battle — battle reads arm9 pools) |
@@ -407,7 +407,7 @@ candidate's live write hook identified the CARD store at `0x020A0AD6`.
 | dead SJIS dev strings | `0x1B3E22..0x1B6DA0` | debug text up to the payload boundary — the classic code-cave donor (`0x1B3E7C`, `0x1B3FC4`, `0x1B3E40`…). **⚠ NOT uniformly dead** (LESSONS C6): the OBJ-text **number-format strings** `"D4"` @`0x1B3E90` and `"/D4"` @`0x1B3E94` are LIVE — referenced from literal pools `0x23640/0x23648/0x240A8/0x240B0` and passed to the OBJ-text drawer `0x02013BE0` by the battle focus-plate composers (`0x02023544/0x02023582/0x02024022/0x02024056`, HP cur @x=176 / `/max` @x=208); paving them blanks every focus-plate HP readout. Other strings' printf-pool refs (`0x22EA0..0x24470`) feed only the compiled-out debug printf `0x020A3ECC` (dead; recorded in `code_patches.json` `_paved_ref_allowlist`). Gate `patch_literal_safety` audits every cave placement — from `code_patches.json` AND `raw_regions.json` — against the whole-image reference scan; gate `hp_format_liveness` additionally pins the built image directly: the four consumer literals byte-exact JP and `"D4\0\0/D4\0"` live at `0x1B3E90` (invariant form of PR #11's regression test; the strings sit inside a parity-allowed cave window and the literals are legal repoint targets, so no other gate sees a re-pave) |
 | parts NAME offset table | `0x16B474` | count `0x2A` @ `0x16B470`; offtab[0..39] `0x16B474..0x16B510`; sentinel [40]=`0x1A0` @ `0x16B514`; accessor `0x0200F90C` = `base[(idx+1)]`; `b6e.bin` loads at RAM `0x02377C38`, `ptr = 0x02377C38 + offtab[idx]` |
 | parts CAPTION offset table | `0x16B518` | same `[count][offsets]` shape; accessor `0x0200F900` (b6f descriptions) |
-| cut-in (1dc) offset table | `0x16EEA8` | 943 × u32 record offsets; sentinel @ `0x16FD60`; 1dc byte-size ref @ `0x16C444` (= `0x6F24` in the shipped ROM). Growing 1dc REQUIRES rewriting all three |
+| cut-in (1dc) offset table | `0x16EEA8` | 943 × u32 record offsets; sentinel @ `0x16FD60`; 1dc byte-size ref @ `0x16C444` (= `0x6CCC` in the shipped ROM). Growing 1dc REQUIRES rewriting all three |
 | 1db (ID-command labels) offset table | RAM `0x0217716C` | 257 × u32 (`table[16]=0x190` → 持続 record) |
 | 1da (ID-ability labels) offset table | RAM `0x021775C8` | 129 × u32 |
 | 1df offset tables | RAM `0x02176DB8` / `0x021781A4` | special-ability records; 1df RAM-resident base `0x0235992C`; drawer `0x02055AB4` (2 lines @ tile rows 0x14/0x16, tile_x 3, map `0x0620F000`); one arm9 list ref `0x178278`. Line fetch = byte-wise scan to the k-th `00 03` stop with NO record-end bound (LESSONS D8: JP topology 2 stops/record is load-bearing); per line ≤26 glyphs / 208 px (draw via `0x02012EFC`) |

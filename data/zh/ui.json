@@ -3530,13 +3530,5 @@
    }
   ]
  },
- "resource_offsets": [
-  {
-   "file_offset": "0x1775CC",
-   "value": "0xFCC",
-   "old_value": "0x0",
-   "what": "battle-text bank (file 1da) 129-entry u32 offset table, entry 1",
-   "why": "the bank grew: entry 1 re-aimed at the appended grown block (offset = the original bank size)"
-  }
- ]
+ "resource_offsets": []
 }

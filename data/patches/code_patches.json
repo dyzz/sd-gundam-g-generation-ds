@@ -284,9 +284,9 @@
   {
    "file_offset": "0x11C448",
    "old_hex": "80990200a600009900406a02908209a4002628002800000094000969420a499202969200a8a400002900404a09409226909224a4602928800a000000555595555595555595555595555595555595555595555595555595555595555595aaaaaa0000002424249824",
-   "new_hex": "c46d124dac4214d0114dac4211d0114dac4202d0104dac4220d14468002c11d104890d2c56d14489022c0bd1047c032c08d1448a6418e4080589ac4202d3f0bc08bc184787b0041c7047c0460098000600f0200600e0000600f80006014dac42e7d075e700e00106",
+   "new_hex": "c46d124dac4214d0114dac4211d0114dac4202d0104dac4220d14468002c11d104890d2c56d14489022c0bd1047c032c08d157e06418e4080589ac4202d3f0bc08bc184787b0041c7047c0460098000600f0200600e0000600f80006014dac42e7d075e700e00106",
    "what": "scoped glyph row-stride clip cave (re-homed from PR #3 — its 0x1B3B54 home sits on the LIVE unit resource-id table)",
-   "why": "one cave now owns the whole clip policy: map 0x06009800 (management/BackStage list) and map 0x0620F000 (info panels) keep the v1.1 whole-map clip; maps 0x0600E000 (MS development system tree) and 0x0600F800 (character/unit Profile lists) are admitted only with the exact context signature origin=(0,0), stride8=13, height=2, style=3 (PR #3's scoping). Matching draws early-return only when (penX+localX)>>3 reaches the row stride; everything else replays the original prologue. 2026-07-20: also admit map 0x0601E000 (in-battle WEAPON-SELECT list) as a whole-map clip — its 12px CJK stat glyphs overran the row stride and wrote past the field into the loaded battle-sprite VRAM (0x06880000), which the scene then reloaded every frame -> infinite load/decompress loop -> hard freeze on units with a wide-enough weapon list (e.g. 精神感应高达Mk2). Appended one ldr/cmp/beq tier-1 check + the 0x0601E000 literal in the same dead-atlas band (0x11C4A4..0x11C4B0); the 4 prior maps and the clamp/no-clamp bodies are byte-identical. 2026-07-22 (issue #18): the tier-1 no-match branch at 0x211C4AA was routed to a tier-2 whole-map admission of map 0x0600F000 (编成 别働队 detachment nameplate) parked at 0x11C3E4. 2026-07-26: route that same miss first through the tier-3 exact raster-context admission of 0x0620E800 at 0x11C398, then preserve the tier-2 chain; this protects both battle-confirmation current-label fields (weapon stride8=12/96px and ID stride8=8/64px) without broadening any other context or changing the clip/replay bodies. The caves live in the dead in-image atlas (base literal 0x1315C repointed; zero JP word references into each occupied span). 2026-07-23 (PR #25): a stride!=13 branch at 0x211C46C now reaches the exact EV-gallery 24x2/origin0/style3 guard at 0x11C51C; this clips only the stock 24-slot blank padding that otherwise wraps into the next row and erases its first glyph."
+   "why": "one cave now owns the whole clip policy: map 0x06009800 (management/BackStage list) and map 0x0620F000 (info panels) keep the v1.1 whole-map clip; maps 0x0600E000 (MS development system tree) and 0x0600F800 (character/unit Profile lists) are admitted only with the exact context signature origin=(0,0), stride8=13, height=2, style=3 (PR #3's scoping). Matching draws early-return only when (penX+localX)>>3 reaches the row stride; everything else replays the original prologue. 2026-07-20: also admit map 0x0601E000 (in-battle WEAPON-SELECT list) as a whole-map clip — its 12px CJK stat glyphs overran the row stride and wrote past the field into the loaded battle-sprite VRAM (0x06880000), which the scene then reloaded every frame -> infinite load/decompress loop -> hard freeze on units with a wide-enough weapon list (e.g. 精神感应高达Mk2). Appended one ldr/cmp/beq tier-1 check + the 0x0601E000 literal in the same dead-atlas band (0x11C4A4..0x11C4B0); the 4 prior maps and the clamp/no-clamp bodies are byte-identical. 2026-07-22 (issue #18): the tier-1 no-match branch at 0x211C4AA was routed to a tier-2 whole-map admission of map 0x0600F000 (编成 别働队 detachment nameplate) parked at 0x11C3E4. 2026-07-26: route that same miss first through the tier-3 exact raster-context admission of 0x0620E800 at 0x11C398, then preserve the tier-2 chain; this protects both battle-confirmation current-label fields (weapon stride8=12/96px and ID stride8=8/64px) without broadening any other context or changing the clip/replay bodies. The caves live in the dead in-image atlas (base literal 0x1315C repointed; zero JP word references into each occupied span). 2026-07-23 (PR #25): a stride!=13 branch at 0x211C46C now reaches the exact EV-gallery 24x2/origin0/style3 guard at 0x11C51C; this clips only the stock 24-slot blank padding that otherwise wraps into the next row and erases its first glyph. 2026-12-07: the shared clip body tested only a 4-pixel chunk's START column ((penX+localX)>>3), so a chunk starting inside the row and ending past it still wrote 1..3 pixels beyond the stride (on the last row: past the buffer). Its first instruction (0x11C47A) is now B 0x11C52C, the EV guard's tail that computes r4=penX+localX+3 and rejoins the body at 0x11C47E, so every admitted context clips on the chunk's LAST pixel; a chunk that starts on a multiple of 4 gives the same column either way, so aligned draws are unchanged. 0x11C47C (adds r4,r4,r1) is now unreachable."
   },
   {
    "file_offset": "0x11C4B0",
@@ -343,6 +343,48 @@
    "new_hex": "00280ad0002201780130002904d00132e029f8d30130f6e7101c",
    "what": "Pilot_GetIDCmdNameLen (0x02054DB4) counts glyph codes instead of bytes",
    "why": "every ID-name surface truncates by code count, but this length helper counted bytes, so a Chinese name of 5+ two-byte codes got a spurious ～ on 配属 / unit detail / backstage / pilot page. The body now skips the second byte of a token >= 0xE0 (same rule as Pilot_GetSkillNameSize)."
+  },
+  {
+   "file_offset": "0x416F2",
+   "old_hex": "022807d02e1c2088cef797fa002801d1208807e0",
+   "new_hex": "0238012806d92e1c2088cef796fa002800d104e0",
+   "what": "処分 (disposal) never takes a 別動隊 (detachment) unit",
+   "why": "gameplay fix (original-game bug): Roster_FindDisposable (0x020416D0) picks the owned slot to dispose of for an undamaged 処分 group, but skipped only state 2 (damaged); BstgHangar_BuildTypeList counts a group from every slot whose state is neither 2 nor 3, so with a same-type unit away in the detachment (state 3, set by 42 stage result tables) the sale could take that one: the points were paid, the listed unit stayed and the detachment's unit vanished, leaving its pilot without a mecha on return. The state test now skips exactly states 2 and 3, as the type list does (subs r0,#2; cmp r0,#1; bls next). The 2 bytes come from the pilotless early exit, whose `ldrh r0,[r4]; b ret` is replaced by `b 0x02041710` — the after-loop load of g_OwnedList[r6], and r6 was just set to this index. Same 20-byte span 0x020416F2..0x02041706, every branch target inside or at its ends."
+  },
+  {
+   "file_offset": "0x2A9CE",
+   "old_hex": "28180006050e012d01d2012502e0322d00d93225",
+   "new_hex": "2d18012d01da012504e0322d02dd3225c046c046",
+   "what": "enemy level = level + character offset, clamped as a signed value",
+   "why": "gameplay fix (original-game bug): Unit_CreateEnemyFromTemplate (0x0202A9B0) adds the character's s8 level offset (+0x30, read with ldrsb) to the template level and clamped the sum to 1..50 AFTER truncating it to u8, so a level 1 or 2 template plus offset -3 wrapped to 254/255 and was clamped to 50. c49 templates 27/28 use character 454 (offset -3) and are enabled once STG00 is cleared: the first 索敵 battles could field up to 8 level-50 enemies. The sum is now kept in r5 as a signed word and clamped with bge/ble (same 20-byte span 0x0202A9CE..0x0202A9E2, two trailing nops)."
+  },
+  {
+   "file_offset": "0x180E8",
+   "old_hex": "12f0fafc",
+   "new_hex": "77f10afa",
+   "what": "特别演习重玩：关卡结束时清理特殊关卡的客串驾驶员（钩子）",
+   "why": "gameplay fix (original-game bug, SX-1): Stage_EndProc (0x02017FB4) skips Stage_ApplyResultToRoster on a special stage (g_CurStage >= 100), and only its pass 3 returns flag-0x80 stage guests to state 0. After a 特別演習 (STGXXA/B/S) run the enemy pilots therefore stay at raw state 0x81 with their base character (Stage_RevertAwakenings already ran), so on replay Stage_SetupRecordUnit (0x0202E890, re-inits only state 0/5) keeps the frozen first-run level and the un-awakened character (Domon never Hyper again, Judau's FA-ZZ re-awakening drops the armour). This BL replaces the Stage_IsSpecialStage call at 0x020180E8 with the cave at 0x0218F500, which returns the same value."
+  },
+  {
+   "file_offset": "0x18F500",
+   "old_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "new_hex": "00b59bf6edfa00280ad0064964220b78802b01d300230b703431013af7d1012000bdc046c49f2802",
+   "what": "特别演习重玩修正 cave：特殊关卡结束时把 flag 0x80 驾驶员 1..100 复位为状态 0",
+   "why": "body for the 0x180E8 hook: calls Stage_IsSpecialStage (0x0202AAE0); when true, every pilot 1..100 whose raw state byte (g_Pilots 0x02289F90 + p*0x34) has bit 0x80 is set to 0 — exactly what pass 3 of Stage_ApplyResultToRoster does after a story stage — and r0 = 1 is returned, so the caller still skips the result. Pilots that were never guests (no bit 0x80, e.g. the roster) are untouched; no STGXX script queries pilot state (native 14:26), and both 0 and the SP7 tables' 5 make Stage_SetupRecordUnit rebuild the pilot. Uses r0-r3 only. 40 bytes in the zero gap after the briefing decoder caves (bark id-map rows 516/517, not deployable; gate bark_map_row_liveness)."
+  },
+  {
+   "file_offset": "0x4C414",
+   "old_hex": "fff700fc",
+   "new_hex": "43f188f8",
+   "what": "分解：零件库存已满 99 时拒绝（钩子）",
+   "why": "gameplay fix (original-game bug, SB-2): BstgHangar_CheckBunkai (0x0204BC18) refuses only a damaged unit or an empty list, while Part_Inc (0x0200F934) stops at 99 — dismantling with that part already at 99 destroyed the unit for nothing, silently. The sole call site (tab 6 of the hangar command switch) now calls the cave at 0x0218F528, which keeps the original verdict and adds the stock test; a refusal behaves like the damaged-unit one (no dialog)."
+  },
+  {
+   "file_offset": "0x18F528",
+   "old_hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "new_hex": "10b5041cbcf674fb00280dd160880006000ebff609f9013805d480f601fa632801d3012010bd002010bdc046",
+   "what": "分解库存检查 cave",
+   "why": "body for the 0x4C414 hook: r4 = w; r0 = BstgHangar_CheckBunkai(w); if 0, part = BstgHangar_GetBunkaiPart((u8)w->unit) (0x0204E750, as BstgHangar_ExecBunkai calls it) and refuse (1) when part != 0 and Part_GetCount(part - 1) (0x0200F948) >= 99. A unit with no part (0) keeps the original behaviour. 44 bytes right after the SX-1 cave."
   }
  ],
  "_paved_ref_allowlist": {

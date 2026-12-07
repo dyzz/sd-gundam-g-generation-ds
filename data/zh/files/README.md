@@ -4,8 +4,7 @@ Thirty-two flat data files outside the stage-dialogue (`_STG*`) system carry tra
 content. Each JSON table here rebuilds exactly one of them; the builder is
 `utils/data_files.py` (`build_data_file(name, jp_bytes)`), which self-checks every
 result against `data/manifest.json`. All files are in-place, size-preserving edits of
-the Japanese original except `1dc.bin` (+4508 B, records grown) and `1da.bin` (+68 B,
-one record relocated to an appended copy) and the four `system/` name lists, which
+the Japanese original except `1dc.bin` (records grown) and the four `system/` name lists, which
 are repacked (`44a`/`b40` move string offsets; `name_list` below).
 
 ## Text fields
@@ -31,8 +30,8 @@ enforces it. A record that cannot round-trip through the codec carries a canonic
 
 * **`edits`** — in-place rewrite table for a fixed-layout text bank. Each edit:
   `{offset, size, zh}`. The build re-encodes `zh` at `offset` and 0x00-pads to
-  `size` (the original run's byte budget). An optional top-level `append` record adds
-  bytes at the end of the file (used only by `1da.bin`).
+  `size` (the original run's byte budget). Nothing may be appended past the JP end
+  of file (those bytes land in the loader's next buffer).
 * **`cutin_groups`** — full rebuild of the cut-in quote bank: the file is the ordered
   concatenation of all records, each `header` (hex) + encoded `zh` + terminator
   `00 03 00 01` + zero padding to a 4-byte boundary.
@@ -78,8 +77,9 @@ run (the in-combat decoder stops at the first 0x00 of a run).
 
 * `ability_cards.json` (`1da.bin`) — ID-ABILITY effect-card labels (scope lines
   团队内/自身以外, stat lines 命中率↑ …). 129 records addressed by a count+offsets
-  table in the code binary; record 0 outgrew its slot and lives as an appended copy
-  at the end of the file (+68 B), where that offset table points.
+  table in the code binary; every record, record 0 included (68 B), is rewritten in
+  its JP slot. (An appended copy of record 0 used to sit past the JP end of file, in
+  the status screen's g_FileBuf+0x4524 scratch area; removed 2026-12-07.)
 * `command_effects.json` (`1db.bin`) — ID-COMMAND effect labels (对象/持续/效果
   lines). Fixed layout, strictly size-preserving.
 * `special_abilities.json` (`1df.bin`) — SPECIAL-ability names/descriptions

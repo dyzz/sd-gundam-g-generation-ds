@@ -1,7 +1,7 @@
 {
  "file": "_STG20A.bin",
  "source_size": 72052,
- "built_size": 76626,
+ "built_size": 76621,
  "edits": [
   {
    "jp_offset": "0x1780",
@@ -14,8 +14,8 @@
    "jp_offset": "0x1835",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "战力劣势的联邦军、岂能办到那种事……！",
-   "zh_hex": "15ef28dae102e8fde7b4ef2ed1e7e002eac3e7c6e8eae7d7e7b7e7d1a90909060000000000000000"
+   "zh_text": "战力劣势的联邦军、{00}岂能办到那种事……！",
+   "zh_hex": "15ef28dae102e8fde7b4ef2ed1e7e00200eac3e7c6e8eae7d7e7b7e7d1a90909060000000000000000"
   },
   {
    "jp_offset": "0x186b",
@@ -77,8 +77,8 @@
    "jp_offset": "0x199e",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "曾经不可侵犯的PLANT宙域、竟脆得一碰{00}就碎",
-   "zh_hex": "15ea2ae8b7e7b5e7c4e057eb0ee7b4eed4e81aea9ceed3eed6e8bfeaa702ef2ce26ae80a87e0c900e7c5ebe00000"
+   "zh_text": "曾经不可侵犯的PLANT宙域、{00}竟脆得一碰就碎",
+   "zh_hex": "15ea2ae8b7e7b5e7c4e057eb0ee7b4eed4e81aea9ceed3eed6e8bfeaa70200ef2ce26ae80a87e0c9e7c5ebe00000"
   },
   {
    "jp_offset": "0x19d8",
@@ -1932,8 +1932,8 @@
    "jp_offset": "0x45dd",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "对我而言、你是绝难饶恕的！拉克丝·克{00}莱茵！！",
-   "zh_hex": "15e7beefcce89cefd702e7b8e7b6e91ce866eab5eb04e7b4ef97e7c2e7d5e8a3ef4be7d500e846e971ef97ef970000000000000000"
+   "zh_text": "对我而言、你是绝难饶恕的！拉克丝·{00}克莱因！！",
+   "zh_hex": "15e7be8be89c9b02e7b8e7b6e91ce866eab5eb04e7b406e7c2e7d5e8a30400e7d5e846ef3306060000000000000000"
   },
   {
    "jp_offset": "0x461d",
@@ -3250,6 +3250,14 @@
    "kind": "dialogue",
    "zh_text": "……谢谢你们、普露、普露兹……",
    "zh_hex": "150909e8b2e8b2e7b8e7bb02e838e85802e838e858e8560909000000"
+  },
+  {
+   "jp_offset": "0xff0d",
+   "jp_len": 3,
+   "kind": "gameplay",
+   "what": "卡特琪娜/亚赞转阵营时按层检查整格（修收舰后冻结）",
+   "why": "原版 bug：脚本函数 0xFEB4 本应逐层检查同格堆叠（局部变量 4 = 格内单位数、每轮减 1），把要转换阵营的人分出来，但取单位的 14:47 调用（弹出 x、y、层）在 0xFF0D 压入的层号是常量 0（06 00 00），所以每轮都只看队长。第 4 小队成员当队长、同格还有卡特琪娜或亚赞时就没人被移走，只有队长转阵营，形成敌我混编的格子；这种格子能登上我方战舰（Cell_CanJoin 只看队长），之后敌方 AI 会对舱内单位无限循环而冻结（5ch #794/#795/#879 的报告，含「让她当队长就没事」）。改为 05 04 00（压入局部变量 4 = 当前层），长度与跳转目标不变。",
+   "zh_hex": "050400"
   },
   {
    "jp_offset": "0x100fe",

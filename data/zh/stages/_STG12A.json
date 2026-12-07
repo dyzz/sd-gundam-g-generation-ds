@@ -1,7 +1,7 @@
 {
  "file": "_STG12A.bin",
  "source_size": 64204,
- "built_size": 69709,
+ "built_size": 69710,
  "edits": [
   {
    "jp_offset": "0x15ea",
@@ -1834,8 +1834,8 @@
    "jp_offset": "0x45d7",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "啊啊！？不要、好怕……好怕啊、捷多！！",
-   "zh_hex": "15e7c3e7c30605e7b5ef2a02e7c7e9580909e7c7e958e7c302e7bce7e90606000000000000000000"
+   "zh_text": "啊啊！？不要、好怕……{00}好怕啊、捷多！！",
+   "zh_hex": "15e7c3e7c30605e7b5ef2a02e7c7e958090900e7c7e958e7c302e7bce7e90606000000000000000000"
   },
   {
    "jp_offset": "0x461e",

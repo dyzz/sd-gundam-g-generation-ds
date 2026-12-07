@@ -32,6 +32,10 @@ sys.path.insert(0, str(REPO))
 from utils import text_codec  # noqa: E402
 
 LINE, QUOTE_LINE, PAGE_LINES = 18, 17, 6
+# Omake_LoadUnitBio/LoadCharBio copy a record to g_AuxWorkBuf (0x0641C000, OBJ VRAM
+# bank B, which ends at 0x06420000) + 0x3E50 / + 0x3DBC: bytes past these limits
+# land in unmapped VRAM and read back as 0 (melonDS-verified), so the terminator is lost.
+BYTE_LIMIT = {"unit": 0x4000 - 0x3E50, "char": 0x4000 - 0x3DBC}   # 432 / 580
 NO_START = set("、。！？…）』」·")
 NO_END = set("「『（")
 SENTENCE_END = set("。！？")
@@ -166,7 +170,7 @@ def parse(zh: str) -> tuple[str | None, list[str]]:
     return quote, [p for p in pages if p] or [""]
 
 
-def problems(rec: dict) -> list[str]:
+def problems(rec: dict, kind: str | None = None) -> list[str]:
     out = []
     text = (rec.get("quote") or "") + "".join(rec["pages"])
     # "." is the JP one-byte dot: allowed only inside numbers and initialisms (39.2m, S.U.M.O.)
@@ -187,6 +191,11 @@ def problems(rec: dict) -> list[str]:
             for ln, _ in pg:
                 if ln and ln[0] in NO_START:
                     out.append(f"line starts with {ln[0]}: {ln}")
+        if kind in BYTE_LIMIT:
+            size = -(-len(text_codec.encode(layout(rec.get("quote"), rec["pages"]),
+                                            allow_low15=True)) // 4) * 4
+            if size > BYTE_LIMIT[kind]:
+                out.append(f"{size} B > {BYTE_LIMIT[kind]} B load buffer")
     except ValueError as e:
         out.append(str(e))
     return out
@@ -203,12 +212,14 @@ def main() -> int:
         if kind not in BANKS:
             continue
         for rec in recs:
-            errs = problems(rec)
+            errs = problems(rec, kind)
             if errs:
                 bad += 1
                 print(f"{kind} {rec['index']}: " + "; ".join(errs))
             elif args.mode == "show":
-                print(f"--- {kind} {rec['index']}")
+                size = len(text_codec.encode(layout(rec.get("quote"), rec["pages"]),
+                                             allow_low15=True))
+                print(f"--- {kind} {rec['index']}  {size} B / {BYTE_LIMIT[kind]} B")
                 for pg in page_lines(rec.get("quote"), rec["pages"]):
                     for ln, ind in pg:
                         print(("  " if ind else "") + ln)

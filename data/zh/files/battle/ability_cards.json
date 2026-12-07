@@ -1,6 +1,6 @@
 {
  "file": "1da.bin",
- "what": "ID-ABILITY effect-card label bank (the compact effect box on the in-battle info screen: scope lines like 团队内/自身以外 plus stat lines like 命中率/暴击 ↑). 129 records addressed by a count+offsets u32 table inside the code binary. Record 0 outgrew its slot and was relocated: a full re-encoded copy is appended at the old end of file (the code binary's offset table points there), which is the only reason this file grew.",
+ "what": "ID-ABILITY effect-card label bank (the compact effect box on the in-battle info screen: scope lines like 团队内/自身以外 plus stat lines like 命中率/暴击 ↑). 129 records addressed by a count+offsets u32 table inside the code binary. Record 0 is rewritten in place (68 B, its JP slot); the file keeps its JP size.",
  "format": "edits",
  "note": "jp reference strings in this bank are approximate: it mixes bank-local single-byte token conventions with dictionary macros the generic decoder cannot fully resolve. zh strings are byte-exact.",
  "edits": [
@@ -514,11 +514,5 @@
    "zh": "。",
    "zh_hex": "03"
   }
- ],
- "append": {
-  "size": 68,
-  "why": "record 0 (the effect-scope label record) re-encoded at full length; appended because it no longer fits its original slot — the code binary's record-offset table entry 0 points at this copy",
-  "zh": "团队内{00}。自身以外{00}。命中率ャ〜{SLOT:2022}{00}。回避率ャ〜{SLOT:2022}{00}。攻击ャ〜{SLOT:2022}{00}。减伤〜{SLOT:2022}{00}。",
-  "zh_hex": "ea5ee7c9e99a0003efb5e88de7f3e8f70003e853ef4ee9e1e071e003e7060003ef52efd9e9e1e071e003e7060003ef67e7cce071e003e7060003ed24e8f9e003e7060003"
- }
+ ]
 }

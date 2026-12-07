@@ -7,6 +7,11 @@
    "what": "module-params: autoload list start/end words + compressed-static-end marker"
   },
   {
+   "lo": "0x0F744",
+   "hi": "0x0F750",
+   "what": "pilot-CID setter trampoline: preserve earned Kamille CID 44 against the post-clear default-CID 43 replay"
+  },
+  {
    "lo": "0x012C4A",
    "hi": "0x012C50",
    "what": "background copy-helper trampoline (char-tile over-advance clamp; ghost-glyph fix)"
@@ -77,6 +82,16 @@
    "what": "label-helper ink-value patch (pen LUT: ink value 3 visible; ZH glyphs ink at 3)"
   },
   {
+   "lo": "0x0180E8",
+   "hi": "0x0180EC",
+   "what": "Stage_EndProc special-stage BL -> SX-1 guest-reset cave 0x0218F500 (特别演习 replay fix)"
+  },
+  {
+   "lo": "0x02A9CE",
+   "hi": "0x02A9E2",
+   "what": "Unit_CreateEnemyFromTemplate level clamp: signed compare (LV-1 search-enemy level wrap fix)"
+  },
+  {
    "lo": "0x0326A2",
    "hi": "0x0326F6",
    "what": "backstage stage-progression threshold immediates (owner gameplay tweak)"
@@ -85,6 +100,11 @@
    "lo": "0x03AEB0",
    "hi": "0x03AEB2",
    "what": "battle terrain-page 章节 label x-coordinate 16->32 (joins the unchanged chapter number at x=56)"
+  },
+  {
+   "lo": "0x0416F2",
+   "hi": "0x041706",
+   "what": "Roster_FindDisposable state test skips 2 and 3 (処分 detachment fix)"
   },
   {
    "lo": "0x0422B8",
@@ -110,6 +130,11 @@
    "lo": "0x04A66A",
    "hi": "0x04A66E",
    "what": "roster list controller trampoline (portrait/cursor sync fix)"
+  },
+  {
+   "lo": "0x04C414",
+   "hi": "0x04C418",
+   "what": "hangar 分解 BL -> SB-2 part-stock cave 0x0218F528"
   },
   {
    "lo": "0x054DBC",
@@ -150,11 +175,6 @@
    "lo": "0x0DAFF1",
    "hi": "0x0DAFF3",
    "what": "unit master table stat: the Eternal's carrier-capacity u16 (2 -> 6, standard warship capacity; owner-requested gameplay data edit, data/names/units.json carrier_capacity)"
-  },
-  {
-   "lo": "0x0F744",
-   "hi": "0x0F750",
-   "what": "pilot-CID setter trampoline: preserve earned Kamille CID 44 against the post-clear default-CID 43 replay"
   },
   {
    "lo": "0x0F9048",

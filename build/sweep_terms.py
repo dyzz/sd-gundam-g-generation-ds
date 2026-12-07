@@ -35,6 +35,11 @@ SKIP_KEYS = {"what", "why", "_about", "note", "notes", "jp", "jp_text", "jp_hex"
              "old_ptr", "reason"}
 PAYLOAD_KEYS = {"zh_hex", "payload_hex"}
 HEXRE = re.compile(r"[0-9a-fA-F]*")
+# A term broken across a display row is still the old term on screen: the check
+# also reads the text with row breaks removed ({00}, {00}· / {00}々 / {00}·{01} in
+# bios, {00}。 in barks; a lone NUL between two glyphs in a decoded payload).
+TEXT_BREAK = re.compile(r"\{00\}(?:·\{01\}|·|々|。)?")
+PAYLOAD_BREAK = re.compile(r"(?<=[^\0])\0[·々。]?(?=[^\0])")
 
 
 def load_rules() -> dict:
@@ -117,6 +122,10 @@ def run(apply: bool, extra_rules: list[dict] | None = None) -> list[str]:
                         changed[0] = True
                     else:
                         left.append(f"{rel}{where}: text {r['old']}")
+            joined = TEXT_BREAK.sub("", s)
+            for r in rules:
+                if r["old"] not in s and r["old"] in joined:
+                    left.append(f"{rel}{where}: text {r['old']} split by a line break (manual)")
             return s
 
         def walk(v, where, kind=None):
@@ -136,6 +145,12 @@ def run(apply: bool, extra_rules: list[dict] | None = None) -> list[str]:
                         else:
                             text, swept = payload_text(raw, cm), None
                         hit = [r["old"] for r in rules if r["old"] in text]
+                        joined = PAYLOAD_BREAK.sub("", text)
+                        split = [r["old"] for r in rules
+                                 if r["old"] not in text and r["old"] in joined]
+                        if split:
+                            left.append(f"{rel}{w}: payload {','.join(split)} split by a "
+                                        "line break (manual)")
                         if not hit:
                             continue
                         new = (swept if swept is not None else

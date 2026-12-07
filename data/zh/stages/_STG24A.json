@@ -1,7 +1,7 @@
 {
  "file": "_STG24A.bin",
  "source_size": 50712,
- "built_size": 52471,
+ "built_size": 52472,
  "edits": [
   {
    "jp_offset": "0x1765",
@@ -1029,8 +1029,8 @@
    "jp_offset": "0x94b0",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "不够的部分……！就用大小姐的声援补上！",
-   "zh_hex": "15e7b5e920e7b4cccd090906e7c5d8bee83ee921e7b4ea8ae863ea81b2060000000000000000000000"
+   "zh_text": "不够的部分……！{00}就用大小姐的声援补上！",
+   "zh_hex": "15e7b5e920e7b4cccd09090600e7c5d8bee83ee921e7b4ea8ae863ea81b2060000000000000000000000"
   },
   {
    "jp_offset": "0x9503",

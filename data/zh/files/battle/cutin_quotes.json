@@ -2,7 +2,7 @@
  "file": "1dc.bin",
  "what": "Battle cut-in famous-quote (名台詞) bank: the banner text shown when a pilot uses an ID command in combat. 942 records, each addressed by a 943-entry u32 offset table inside the code binary (so records may grow; this bank grew when the quotes were re-encoded at full length).",
  "format": "cutin_groups",
- "framing": "record = header + body + terminator 00 03 00 01 + zero padding to a 4-byte boundary. header = 00 05 <quote-set id u16le> (a few records were re-authored in the headerless 00 04 continuation form; their original JP header is kept as jp_header). body = text lines separated by {00}; a line's leading {03} commits the previous line and advances the banner one page, {04} continues without a page commit; the same byte values mid-line are the punctuation 。 and ·. The cut-in renderer draws the whole record (it does not stop at {00}), and the cartridge streaming codec expands {F0:n} dictionary macros — record framing must therefore be preserved exactly.",
+ "framing": "record = header + body + terminator 00 03 00 01 + zero padding to a 4-byte boundary. header = 00 05 <quote-set id u16le>. body = text lines separated by {00}; a line's leading {03} commits the previous line and advances the banner one page, {04} continues without a page commit; the same byte values mid-line are the punctuation 。 and ·. The cut-in renderer draws the whole record (it does not stop at {00}), and the cartridge streaming codec expands {F0:n} dictionary macros — record framing must therefore be preserved exactly.",
  "groups": [
   {
    "group": 1,
@@ -168,24 +168,21 @@
   },
   {
    "group": 28,
-   "header": "0004",
-   "jp_header": "00053901",
+   "header": "00053901",
    "zh": "这家伙……能拿下吗！？",
    "zh_hex": "e7b9e7dfe7fd0909e7c6e9a789e8020605"
   },
   {
    "group": 29,
-   "header": "0004",
-   "jp_header": "00053901",
+   "header": "00053901",
    "zh": "在这种地方……我绝不能输！",
    "zh_hex": "ef29e7b9e7d1bfd009098be91ce7b5e7c6e8b906"
   },
   {
    "group": 30,
-   "header": "0005e7dc",
-   "jp_header": "00053901",
-   "zh": "",
-   "zh_hex": ""
+   "header": "00053901",
+   "zh": "无",
+   "zh_hex": "e7dc"
   },
   {
    "group": 31,
@@ -585,22 +582,19 @@
   },
   {
    "group": 97,
-   "header": "0004",
-   "jp_header": "00053801",
+   "header": "00053801",
    "zh": "不能再增添更多的悲伤了！",
    "zh_hex": "e7b5e7c6e80bea3debd5e952e7e9e7b4e9dfe8f9e7ba06"
   },
   {
    "group": 98,
-   "header": "0004",
-   "jp_header": "00053801",
+   "header": "00053801",
    "zh": "你是产生战斗意志的根源！{00}。不能让你活下去！！",
    "zh_hex": "e7b8e7b6ec05b6ef28e7ffef3cea18e7b4e9b8ebd6060003e7b5e7c6e7f9e7b8e8d489e7eb0606"
   },
   {
    "group": 99,
-   "header": "0005ef8d",
-   "jp_header": "00053801",
+   "header": "00053801",
    "zh": "生命就是力量……{00}。是支撑这个宇宙的东西！！",
    "zh_hex": "b6e853e7c5e7b6dae85109090003e7b6e883ea29e7b9e828e8bee8bfe7b4e8bae7f80606"
   },
@@ -612,8 +606,7 @@
   },
   {
    "group": 101,
-   "header": "0004",
-   "jp_header": "00053801",
+   "header": "00053801",
    "zh": "给我从这里消失！",
    "zh_hex": "e8398be88ae7b9ef31e928e8a506"
   },
@@ -2695,22 +2688,19 @@
   },
   {
    "group": 448,
-   "header": "0004",
-   "jp_header": "00053401",
+   "header": "00053401",
    "zh": "我是普露兹……普露兹！！",
    "zh_hex": "8be7b6e838e858e8560909e838e858e8560606"
   },
   {
    "group": 449,
-   "header": "0004",
-   "jp_header": "00053401",
+   "header": "00053401",
    "zh": "我……好像不再是孤单一人了……",
    "zh_hex": "8b0909e7c7e8e9e7b5e80be7b6eac2e91887b4e7ba0909"
   },
   {
    "group": 450,
-   "header": "0004",
-   "jp_header": "00053401",
+   "header": "00053401",
    "zh": "和捷多在一起、感觉好舒服！",
    "zh_hex": "e7d3e7bce7e9ef2987e84702e87de8aee7c7ebeae05006"
   },
@@ -3220,24 +3210,21 @@
   },
   {
    "group": 535,
-   "header": "0004",
-   "jp_header": "00053a01",
+   "header": "00053a01",
    "zh": "可恶！看我把你击落！！",
    "zh_hex": "e7c4e7de06e7f68be81be7b8e7cce92a0606"
   },
   {
    "group": 536,
-   "header": "0004",
-   "jp_header": "00053a01",
+   "header": "00053a01",
    "zh": "别以为光靠性能就能赢！",
    "zh_hex": "e7e5e7f3e7c1e83de8c7e951e7c6e7c5e7c6e9cb06"
   },
   {
    "group": 537,
-   "header": "0005e7dc",
-   "jp_header": "00053a01",
-   "zh": "",
-   "zh_hex": ""
+   "header": "00053a01",
+   "zh": "无",
+   "zh_hex": "e7dc"
   },
   {
    "group": 538,
@@ -3295,22 +3282,19 @@
   },
   {
    "group": 547,
-   "header": "0004",
-   "jp_header": "00052d01",
+   "header": "00052d01",
    "zh": "果然、说漂亮话是你们家的拿手好戏！",
    "zh_hex": "e871e7ef02e7edead0eaa2e81fe7b6e7b8e7bbe7dfe7b4e9a7aee7c7ea3e06"
   },
   {
    "group": 548,
-   "header": "0004",
-   "jp_header": "00052d01",
+   "header": "00052d01",
    "zh": "战斗……我要守护这一切！！",
    "zh_hex": "ef28e7ff09098bef2ae8a8e8e0e7b987ef3f0606"
   },
   {
    "group": 549,
-   "header": "0004",
-   "jp_header": "00052d01",
+   "header": "00052d01",
    "zh": "还想再打仗吗！？你们这些家伙！",
    "zh_hex": "e7f7e7e6e80be7f5ea37e8020605e7b8e7bbe7b9e8a4e7dfe7fd06"
   },
@@ -3322,78 +3306,67 @@
   },
   {
    "group": 551,
-   "header": "0004",
-   "jp_header": "00052e01",
+   "header": "00052e01",
    "zh": "我绝不会让你们为所欲为！！",
    "zh_hex": "8be91ce7b5e7e2e7f9e7b8e7bbe7c1e7fbeacbe7c10606"
   },
   {
    "group": 552,
-   "header": "0004",
-   "jp_header": "00052e01",
+   "header": "00052e01",
    "zh": "还想再打仗吗！？你们这些家伙！",
    "zh_hex": "e7f7e7e6e80be7f5ea37e8020605e7b8e7bbe7b9e8a4e7dfe7fd06"
   },
   {
    "group": 553,
-   "header": "0004",
-   "jp_header": "00052f01",
+   "header": "00052f01",
    "zh": "那你就死在这里吧！",
    "zh_hex": "e7b7e7b8e7c5a7ef29e7b9ef31e7d006"
   },
   {
    "group": 554,
-   "header": "0004",
-   "jp_header": "00052f01",
+   "header": "00052f01",
    "zh": "也太逊了吧！？你那种做法！",
    "zh_hex": "e7c0e86aedbde7bae7d00605e7b8e7b7e7d1e81ce84e06"
   },
   {
    "group": 555,
-   "header": "0004",
-   "jp_header": "00052f01",
+   "header": "00052f01",
    "zh": "我先跟你说一声！……再见了！",
    "zh_hex": "8bb8e973e7b8e7ed87ea8a060909e80be85ce7ba06"
   },
   {
    "group": 556,
-   "header": "0004",
-   "jp_header": "00053001",
+   "header": "00053001",
    "zh": "得意忘形的蠢货在演戏……不是吗？",
    "zh_hex": "e80aef3cea4dec67e7b4e94beaf5ef29ea2fea3e0909e7b5e7b6e80205"
   },
   {
    "group": 557,
-   "header": "0004",
-   "jp_header": "00053001",
+   "header": "00053001",
    "zh": "这次一定要取下他的首级！",
    "zh_hex": "e7b9e86487e867ef2ae98789e80ce7b4ef40eaee06"
   },
   {
    "group": 558,
-   "header": "0004",
-   "jp_header": "00053001",
+   "header": "00053001",
    "zh": "幻痛绝不许失败……",
    "zh_hex": "e205ea0be91ce7b5e8a7e8a5e88f0909"
   },
   {
    "group": 559,
-   "header": "0004",
-   "jp_header": "00053101",
+   "header": "00053101",
    "zh": "这家伙……！",
    "zh_hex": "e7b9e7dfe7fd090906"
   },
   {
    "group": 560,
-   "header": "0004",
-   "jp_header": "00053101",
+   "header": "00053101",
    "zh": "没死……我、没事的没事的、{00}。对吧、史黛拉……",
    "zh_hex": "e7d8a709098b02e7d8a9e7b4e7d8a9e7b4020003e7bee7d002e925ea9ae7c20909"
   },
   {
    "group": 561,
-   "header": "0004",
-   "jp_header": "00053101",
+   "header": "00053101",
    "zh": "哇啊啊啊啊！",
    "zh_hex": "ea88e7c3e7c3e7c3e7c306"
   },

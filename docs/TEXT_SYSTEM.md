@@ -21,8 +21,7 @@ Notes:
   or `0x15` would otherwise be misread as a separator / block start. The shipped encoder
   simply **refuses** to emit any token with low byte `0x00`/`0x15` (pick different wording).
 * The JP text is heavily F-ref-compressed. The translation is (by final policy) **direct
-  atlas-coded** — no ZH text uses F-refs — which simplifies safety but changes expansion
-  accounting for the one consumer that cares (the cut-in codec, §5).
+  atlas-coded** — no ZH text uses F-refs.
 
 ## 2. Dictionaries (compression macros, not fonts)
 
@@ -31,8 +30,8 @@ the table at `0x0216B868` (`[+0]` primary, `[+4]` alt):
 
 | dict | RAM | role |
 |---|---|---|
-| **primary** | `0x021444B4` | dialogue/system compression macros. ⚠ combat-critical: clobbering it freezes; treat as read-only |
-| **alt** | `0x0212D770` | the canonical *name* store — pilot/unit/faction name macros (e.g. one entry = アムロ). Entries are referenced from data files and code; safe to re-encode entry payloads in place (byte-budgeted) |
+| **primary** | `0x021444B4` | system compression macros (pilot-name F-refs among them). ⚠ combat-critical: clobbering it freezes; treat as read-only |
+| **alt** | `0x0212D770` | the canonical *name* store — pilot/unit/faction name macros (e.g. one entry = アムロ) — **and the table the message window expands through**: stage dialogue, barks and cut-ins all reach `MsgWin_DrawText` (`0x0202BC74`), whose body `Text_ParseString` resolves F-refs here. Measure those lines with this table (the older "JP reaches 21 cells" figure came from measuring them with the primary table; with this one the JP maximum is exactly 18). Entries are referenced from data files and code; safe to re-encode entry payloads in place (byte-budgeted) |
 
 A macro expands to a glyph sequence (possibly nested). Width and expansion computations must
 expand F-refs recursively or JP lines get mis-measured (see §6).
@@ -203,19 +202,29 @@ not skip stray bytes there: a single non-zero gap byte makes it fold the next he
 Edits are size-locked in place; decode/verify per sub-line (header → its `00 03 00 0X`),
 because a record's byte budget can span several sub-lines.
 
+Inside a sub-line `BtlLine_Next` reads `00 03` as a row break and `00 04` as **insert the
+current weapon's name** (31e.bin via `g_BtlWeaponNameIdx`): `[W]！/やっちゃえ！！` is
+`00 04 06 00 03 …`. A translation must keep every JP `00 04` (161 lines once lost it and
+showed a bare 「！上啊！！」; gate `bark_lines`) and the row breaks that keep each row
+within 18 codes. In the zh text the insert is `{00}·` and the break `{00}。`.
+
 ### Cut-ins (combat famous-line banners) — file `1dc.bin`
-Record grammar: `00 05<id> 00 [line1] 00 03 [line2] 00 03 00 01`.
-* `0x03` in *control position* (first byte of a content segment) = commit line & advance
-  page; mid-segment `0x03/0x04/0x05` are the punctuation 。·？ — position matters.
-* Head byte `0x01` at a record start is read as a "no quote" sentinel → blank banner; use
-  `0x04` as the head filler.
+Record grammar: `00 05 <face u16le> [row1] 00 03 [row2] (00 02 [next page] …) 00 03 00 01`,
+walked by `IDCmdTalk` (rules_B.c ~L490 / ~L600) exactly like a bark: a `00` takes the next
+byte as an op — `01` end, `02` next page, `03` row break, `05 lo hi` face override; any
+other byte is a glyph (two bytes from `0xE0`).
+* The leading `00 05 <face>` selects the portrait drawn with the banner; without it the
+  pilot's default face (`Chara_GetFaceId`) is used. Records 27–29, 96–100, 447–449,
+  534–536, 546–560 carry the special faces 301–314 (`0x012D..0x013A`). The high byte
+  `0x01` of those ids is **not** a "no quote" sentinel (an earlier note here said so, and
+  27 records lost their face as a result; fixed 2026-12-07, gate `cutin_lines`).
+* Each page goes through `BtlTalk_ShowMessage` → `MsgWin_DrawText`: at most 2 rows of at
+  most 18 codes (gate `cutin_lines`), and the page buffer is `0x40` bytes.
 * Records are addressed via the arm9 offset table (943 × u32 @ `0x16EEA8`); growing the file
-  requires rewriting that table + the sentinel @ `0x16FD60` + the byte-size ref @ `0x16C444`.
-* **Expansion accounting**: the cut-in consumer expands the whole file through the macro
-  layer and keeps consuming input until it reaches the expected expanded size. Because ZH is
-  literal-coded (no F-refs), naive replacement *shrinks* the expanded size and the codec
-  over-reads past the file → wild memcpy → freeze. Keep expanded(ZH) ≥ expanded(JP)
-  (a negative "deficit"); the shipped bank grew +4,508 B and satisfies this by construction.
+  requires rewriting that table + the sentinel @ `0x16FD60` + the byte-size ref @ `0x16C444`
+  (derived at build time, gate `cutin_offset_table`). `IDCmdTalk_LoadText` copies one record
+  by its table span and expands nothing at load time, so record growth needs no other
+  accounting.
 * The cut-in banner box is the standard 2-line dialogue geometry.
 
 ### ID-command names (8×12 renderB face) — `utils/idcmd_names.py`
@@ -309,7 +318,7 @@ Measured field budgets (px unless noted):
 
 | surface | budget |
 |---|---|
-| dialogue / cut-in box | 18 cells × 2 lines (12 px cells) |
+| dialogue / bark / cut-in box | **18 codes × 2 rows** — `MsgWin_DrawText` clamps each row (`n > 18 → 18`) after macro expansion through `0x0212D770`; every code counts 1 (a Latin letter too: PLANT = 5). A bark `00 04` row also holds the weapon name (≤ 14 codes in ZH), so its other codes stay ≤ max(4, JP). Gates `dialogue_row_codes`, `bark_lines`, `cutin_lines` |
 | ID-command LIST summary | **64 px** (column x176, clipped by the selection bracket at x240) — 8 renderB codes (8 px each); summaries are written out in full within that (2026-12-07: 手下留情, 全队命中↑, 指挥范围战斗力↑ …, no 1-hanzi abbreviations), in pool A |
 | ID-command detail box | ~76 px (≈6 hanzi + margin) |
 | ID-command titles, all surfaces | **code count, 8 px each** — the game truncates every ID-title surface by glyph codes (15 / 14 / 9 / 8, table in §5 ID-command names), so a title fits when every code is an 8px renderB glyph; the binding box is the pre-battle current-ID row (`stride8=8`, 8 codes = 64 px). On 配属 the three 2-tile-high rows share a worst-case 72-char-tile reservation `0x263..0x2AA` (max 12 tiles/row including the engine's padding/advance), and the right ability bank begins at the non-overlap boundary `0x2AB` (LESSONS §A15). Gate: `field_width_budgets`. |
@@ -322,7 +331,7 @@ Measured field budgets (px unless noted):
 | Pre-battle current-ID name | **64 px (`stride8=8`)** = 8 renderB codes. The same battle-confirmation builder calls the ID accessor at `0x0207F170` and the renderer at `0x0207F184` (`Text_SetStringA`, limit 8), sharing raster destination `0x0620E800` with the current-weapon field. An injected 108px source visibly corrupted the lower glyph strip, while the scoped row clip contained it without a freeze; with all-renderB titles the 8-code limit keeps the row at 64 px. Gates: `field_width_budgets` (all ID records) and `glyph_row_clip` (the 8-tile call path plus shared runtime guard). |
 | unit-list carried-name field | 6 glyphs (longer names clamp; trailing cells blanked) |
 | special ability/defense box (1df/1e0) | lines pre-broken by `00 03` stops (2 lines/record in 1df, 3 in 1e0 — trailing stops are the drawer's empty lines, NEVER pad them away, see LESSONS D8); ≤26 glyphs / 208 px per line (drawer buffer + JP max) |
-| library bio box (324/c4b) | **18 cells/line** (17 on `{00}·{01}` indented quote continuations) × **6 lines/page**; explicit break grammar (`00 04` continuation, `00 04 01` indent, `00 07` page, `00 01` end); fill-then-wrap, no no-start punct at a line head, no line ending on an opener. Author bios as plain quote + pages and lay them out with `build/reflow_bios.py` (greedy line count, breaks chosen at sentence ends / 、 by DP; `check` also rejects unencodable glyphs and forbidden punctuation). Gate: `bio_line_geometry` |
+| library bio box (324/c4b) | **18 cells/line** (17 on `{00}·{01}` indented quote continuations) × **6 lines/page**; explicit break grammar (`00 04` continuation, `00 04 01` indent, `00 07` page, `00 01` end); fill-then-wrap, no no-start punct at a line head, no line ending on an opener. **Byte cap per record: 432 B unit / 580 B character** — `Omake_LoadUnitBio/LoadCharBio` copy the record to `0x0641C000` (OBJ VRAM bank B) + `0x3E50` / `+0x3DBC`, and the bus past `0x06420000` is unmapped, so a longer record loses its tail and terminator (JP maxima 428 / 576; gate `bio_load_buffer`, `reflow_bios.py check`). Author bios as plain quote + pages and lay them out with `build/reflow_bios.py` (greedy line count, breaks chosen at sentence ends / 、 by DP; `check` also rejects unencodable glyphs and forbidden punctuation). Gate: `bio_line_geometry` |
 | parts/caption viewer | fixed 5-line window; ≥3 trailing blank lines needed or the next record bleeds in |
 | barks | byte-length-locked in place + sub-line framing (§5) |
 
