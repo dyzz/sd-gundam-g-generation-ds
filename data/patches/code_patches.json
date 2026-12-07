@@ -385,6 +385,27 @@
    "new_hex": "10b5041cbcf674fb00280dd160880006000ebff609f9013805d480f601fa632801d3012010bd002010bdc046",
    "what": "分解库存检查 cave",
    "why": "body for the 0x4C414 hook: r4 = w; r0 = BstgHangar_CheckBunkai(w); if 0, part = BstgHangar_GetBunkaiPart((u8)w->unit) (0x0204E750, as BstgHangar_ExecBunkai calls it) and refuse (1) when part != 0 and Part_GetCount(part - 1) (0x0200F948) >= 99. A unit with no part (0) keeps the original behaviour. 44 bytes right after the SX-1 cave."
+  },
+  {
+   "file_offset": "0x4CD56",
+   "old_hex": "0170",
+   "new_hex": "c046",
+   "what": "補修：数量框不能再加到付不起的数量（补给点数不再扣成负数）",
+   "why": "gameplay fix (original-game bug A2, community J1#697/#863, J2#162): in the 補修 (repair) branch of BstgHangar_QuantityDialog_Update (0x0204CB80) the 'points < price*(count+1) -> canMore = 0' result is overwritten right after by 'owned > count -> canMore = 1', so the count can go past what the points pay for, and BstgHangar_ExecHoshu (0x0204BD6C) subtracts without a floor: the points go negative (shown as red 999999, clamped to +999999 after the next stage). NOP the canMore = 1 store: every caller enters with canMore = 1 (dialog open; the up key only acts while canMore; the down key sets it to 1), so canMore becomes affordable(count+1) AND owned > count. Restores the 2026-12-03 fix that was verified then but never committed."
+  },
+  {
+   "file_offset": "0x50772",
+   "old_hex": "03d0",
+   "new_hex": "c046",
+   "what": "設定：一周目也显示「自軍の戦闘表示」（我方战斗动画开关）",
+   "why": "QoL (A1, the most requested change: community S2 11+ posts, E1, J1#226, J3): BstgConfig_Main (0x020506D8) uses 8 rows only when global flag 0x53 (game cleared) is set, otherwise 7 rows and the cursor skips row 6. NOP the beq after Flag_GetGlobal(0x53) so w.rows = 8 always; BstgConfig_DrawValues, BstgConfig_InitBg and the cursor wrap all key off w.rows. Restores the 2026-12-03 change that was verified then but never committed."
+  },
+  {
+   "file_offset": "0x85964",
+   "old_hex": "02d1",
+   "new_hex": "02e0",
+   "what": "读档：一周目保留玩家设定的我方战斗动画开关",
+   "why": "companion of 0x50772: Save_LoadSlot (0x02085900) writes config +6 (自軍の戦闘表示, 0x0227CCE2) back to 1 (ON) after every load while flag 0x53 is clear. bne -> b always skips that store, so the value the player chose is kept."
   }
  ],
  "_paved_ref_allowlist": {

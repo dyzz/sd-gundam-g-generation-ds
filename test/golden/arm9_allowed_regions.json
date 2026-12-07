@@ -137,6 +137,16 @@
    "what": "hangar 分解 BL -> SB-2 part-stock cave 0x0218F528"
   },
   {
+   "lo": "0x04CD56",
+   "hi": "0x04CD58",
+   "what": "補修 quantity dialog: canMore=1 store NOP (A2 negative-supply fix)"
+  },
+  {
+   "lo": "0x050772",
+   "hi": "0x050774",
+   "what": "設定 rows always 8: 自軍の戦闘表示 on the first playthrough (A1)"
+  },
+  {
    "lo": "0x054DBC",
    "hi": "0x054DD6",
    "what": "Pilot_GetIDCmdNameLen body: count glyph codes (a byte >= 0xE0 opens a two-byte token) instead of bytes"
@@ -150,6 +160,11 @@
    "lo": "0x06588E",
    "hi": "0x065892",
    "what": "bark format-processor veneer (2-byte-token un-consume fix)"
+  },
+  {
+   "lo": "0x085964",
+   "hi": "0x085966",
+   "what": "Save_LoadSlot keeps the own-battle-animation setting before game clear (A1)"
   },
   {
    "lo": "0x098DC8",
