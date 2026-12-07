@@ -35,6 +35,7 @@ AUTOLOAD_SRC_OFF = 0x1B6860      # autoload source cursor origin (ITCM+DTCM head
 # text-macro dictionaries (0xF0xx expansion stores)
 # ---------------------------------------------------------------------------
 DICT_TEXT = 0x12D770             # dialogue + name macro store (4080 entries)
+QOL_CAVE = (0x12C3D8, DICT_TEXT)  # cheat-page code cave (data/patches/qol), end of the retired atlas tail
 DICT_SYS = 0x1444B4              # system/combat macro store
 
 # ---------------------------------------------------------------------------

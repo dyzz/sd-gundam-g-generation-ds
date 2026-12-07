@@ -8,7 +8,7 @@
 **本地测试版 · v1.6 + EV / TEAM 补译 + TWiLight 常驻区修复候选（2026-10-03）**<br>
 补齐 9 处 EV 遗漏，以及特殊 TEAM 攻击 43 条有内容记录（34 组不同台词）；保留 6 条纯省略号记录，并统一两处正文人名。<br>
 简报／帮助／关卡标题库迁入退役字库常驻区，移除冲突的高地址自动加载；实际 TWiLight 硬件验收待完成。<br>
-<sub>汉化 ROM sha1 <code>1e2f73f0a2d256b8570c154e0639cbf2607efc54</code>（30,181,224 字节）</sub>
+<sub>汉化 ROM sha1 <code>a28fb624bb6a4944543aadef3456eac8f771f1dd</code>（30,180,200 字节）</sub>
 
 </div>
 
@@ -239,12 +239,12 @@ python3 -m venv .venv
 本地 EV／TEAM 补译及 TWiLight 内存冲突修复候选的预期输出（尚未实机验收）：
 
 ```
-[build] final ROM sha1 1e2f73f0a2d256b8570c154e0639cbf2607efc54  (MATCHES the shipped translation)
+[build] final ROM sha1 a28fb624bb6a4944543aadef3456eac8f771f1dd  (MATCHES the shipped translation)
 [build] wrote sd-gundam-g-generation-zh.nds  (30,181,224 bytes)
 ```
 
 追加 `--pad32m 路径` 可同时输出补齐到 32 MiB 的镜像（部分烧录卡要求 2 的幂
-大小；sha1 `459b74b29f089a068d3de942d3ea920af8e145f5`）。
+大小；sha1 `d97cb1a706d13a5b801c36cf22e5f50b6f8f870c`）。
 
 输入必须是 sha1 为 `12443b91297a57bcd2ace8da989c26ae635a79fd`（33,554,432
 字节）的日版卡带镜像——构建会校验它以及 `data/manifest.json` 中记录的每个
@@ -252,7 +252,7 @@ python3 -m venv .venv
 
 ## 与原版游戏的差异（除汉化外）
 
-在完整汉化之外，本版本相比日版原作有 **三处游戏性改动**：
+在完整汉化之外，本版本相比日版原作有以下 **游戏性改动**（第 4 项为原版 bug 修正，第 5、6 项为 QoL，金手指默认全部关闭）：
 
 1. **SP 关卡解锁条件放宽** —— 通关 24 关（24a/24b）之后进入 SP 系列关卡
    （以及后续各 SP 分支）的条件，由原版的 3～4 次索敌（自由战斗）降低为
@@ -267,18 +267,45 @@ python3 -m venv .venv
    获得「倒X」。原版额外要求该驾驶员 **等级 30 以上**，本版本移除此门槛——
    **任意等级** 击坠即可获得（8 人共用同一段获取判定，改动一处即对全部
    8 人生效）。
+4. **原版 bug 修正** ——
+   - 补修（修理）数量不能再加到付不起，补给点数不再变成负数；
+   - 处分不再卖掉别动队里的机体；
+   - 索敌敌人等级不再回绕成 50 级；
+   - 特别演习重打后，客串驾驶员正常复位；
+   - 部件库存已满 99 时拒绝分解；
+   - 20A 关阵营转换不再形成敌我混编格（原版会导致收舰时冻结）。
+5. **一周目即可关闭我军战斗动画** —— 原版「设置」的「显示我军战斗动画」要
+   通关后才出现，且读档时会被强制改回「开」。本版本始终显示该行，读档也保留
+   玩家的选择。
+6. **金手指**（「设置」画面按 **SELECT** 打开第二页，基地与地图 START 菜单的
+   「设置」都可以；画面左下角有提示。上下选择，左右键／A 改值，B 或 SELECT
+   返回）：
+   - 补给点保持最大（999999）；全部部件 99 件；
+   - 我方 SP 不减（地图上我方驾驶员 SP 保持 99）；我方无限行动（行动后不变为
+     已行动，回合需从 START 菜单结束）；
+   - 经验值倍率、补给点收入倍率（1／2／3／5 倍；经验只乘我方，含过关基础经验，
+     事件经验不乘；收入指过关补给点）；
+   - 捕获必定成功（捕获率为 0 的情况仍失败）。
+
+   金手指设置存放在系统存档记录的空闲区，**存档时一并保存**。注意：全部部件
+   99 件会让开发树全部可开发，开发完成记录会被系统存档继承到之后的新游戏（与
+   正常全开发相同，不可撤销）。
 
 <div align="center">
   <img src="figs/eternal-6units.png" width="360" alt="编成 / 配属界面：战舰满载 6 机"><br>
   <sub><b>编成 · 配属界面</b> —— 每艘战舰可搭载 <b>6 机</b>（永恒号搭载数已由 2 提升至标准的 6）</sub>
 </div>
 
-三处改动均以数据形式收录并有文档记载：索敌次数见
+前三处改动均以数据形式收录并有文档记载：索敌次数见
 `data/patches/code_patches.json`，永恒号搭载数见 `data/zh/units.json`
 （`carrier_capacity` 字段），倒X等级门槛见
 `data/zh/stages/_STG10SP.json`（`kind: "gameplay"` 的字节改动，
 偏移 `0xcecd`：`PUSH #30`→`PUSH #0`）；详情见 `docs/GAME_NOTES.md` 与
-`docs/ROM_STRUCTURE.md`。
+`docs/ROM_STRUCTURE.md`。第 4～6 项为 `data/patches/code_patches.json` 中的代码补丁
+（20A 一项是关卡脚本 `data/zh/stages/_STG20A.json` 的 `gameplay` 字节改动）；金手指的
+代码洞（退役字库尾部 `0x0212C3D8` 起）由 `data/patches/qol/cheat.c` 编译生成
+（`data/patches/qol/build_cave.py`，不在构建路径上），页面文字在
+`data/zh/placements/atlas_tail_labels.json`。
 
 ## 校验构建结果
 

@@ -7833,10 +7833,10 @@
    "offset": "0x0",
    "file_offset": "0x12b3d8",
    "ram": "0x0212B3D8",
-   "bytes": 9112,
-   "reserved": 9112,
+   "bytes": 4096,
+   "reserved": 4096,
    "vacated": [],
-   "note": "UI labels with no in-place room (data/zh/placements/atlas_tail_labels.json), in the tail of the retired original atlas after resident pool B and before the dialogue/name macro store (0x0212D770). The JP bytes there are dead glyph cells: no pointer word in the image targets the band and the build left it byte-identical to JP before this pool."
+   "note": "UI labels with no in-place room (data/zh/placements/atlas_tail_labels.json), in the tail of the retired original atlas after resident pool B and before the cheat-page code cave (0x0212C3D8; the cave runs to the dialogue/name macro store 0x0212D770, 2026-12-07). The JP bytes there are dead glyph cells: no pointer word in the image targets the band and the build left it byte-identical to JP before this pool."
   },
   {
    "date": "2026-12-07",

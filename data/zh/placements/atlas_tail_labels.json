@@ -1,7 +1,7 @@
 {
- "_about": "UI labels re-homed in the tail of the retired original glyph atlas, after resident pool B (file 0x12B3D8..0x12D770, ledger pool retired_atlas_tail_labels; the JP atlas has no reader once the font literal is retargeted, and the dialogue/name macro store begins at 0x12D770). data/zh/ui.json labels re-aim every literal pointer site to these strings. Surface: bank — two-byte ZH-band tokens only.",
+ "_about": "UI labels re-homed in the tail of the retired original glyph atlas, after resident pool B (file 0x12B3D8..0x12C3D8, ledger pool retired_atlas_tail_labels; 0x12C3D8..0x12D770 is the cheat-page code cave (data/patches/qol); the JP atlas has no reader once the font literal is retargeted, and the dialogue/name macro store begins at 0x12D770). data/zh/ui.json labels re-aim every literal pointer site to these strings. Surface: bank — two-byte ZH-band tokens only.",
  "file_offset": "0x12B3D8",
- "end": "0x12D770",
+ "end": "0x12C3D8",
  "entries": [
   {
    "offset": "0x0",
@@ -247,6 +247,108 @@
    "offset": "0x1A7",
    "text": "莱汀与夏亚",
    "payload_hex": "e550e675e4b2e22fe0bb00"
+  },
+  {
+   "offset": "0x1B2",
+   "text": "金手指",
+   "payload_hex": "e902ef66e8c000",
+   "cheat_page": "TITLE"
+  },
+  {
+   "offset": "0x1B9",
+   "text": "SELECT键打开金手指",
+   "payload_hex": "ef9eef9fe81aef9feed0eed6eb71e7f5e7fae902ef66e8c000",
+   "cheat_page": "HINT"
+  },
+  {
+   "offset": "0x1D2",
+   "text": "补给点保持最大",
+   "payload_hex": "ea81e839e822ea47e9efe8c5efa500",
+   "cheat_page": "L0"
+  },
+  {
+   "offset": "0x1E1",
+   "text": "全部部件99件",
+   "payload_hex": "efb4ef70ef70e991eca4eca4e99100",
+   "cheat_page": "L1"
+  },
+  {
+   "offset": "0x1F0",
+   "text": "我方SP不减",
+   "payload_hex": "efccefb1ef9eeed4e7b5ed2400",
+   "cheat_page": "L2"
+  },
+  {
+   "offset": "0x1FD",
+   "text": "我方无限行动",
+   "payload_hex": "efccefb1e7dceb23efd6ef3000",
+   "cheat_page": "L3"
+  },
+  {
+   "offset": "0x20A",
+   "text": "经验值倍率",
+   "payload_hex": "e8b7ea99ec48ed20e9e100",
+   "cheat_page": "L4"
+  },
+  {
+   "offset": "0x215",
+   "text": "补给点收入倍率",
+   "payload_hex": "ea81e839e822e926e891ed20e9e100",
+   "cheat_page": "L5"
+  },
+  {
+   "offset": "0x224",
+   "text": "捕获必定成功",
+   "payload_hex": "efcde9d8e860e867e837e9b100",
+   "cheat_page": "L6"
+  },
+  {
+   "offset": "0x231",
+   "text": "开",
+   "payload_hex": "e7fa00",
+   "cheat_page": "ON"
+  },
+  {
+   "offset": "0x234",
+   "text": "关",
+   "payload_hex": "e8bb00",
+   "cheat_page": "OFF"
+  },
+  {
+   "offset": "0x237",
+   "text": "1倍",
+   "payload_hex": "eff7ed2000",
+   "cheat_page": "M1"
+  },
+  {
+   "offset": "0x23C",
+   "text": "2倍",
+   "payload_hex": "ef5fed2000",
+   "cheat_page": "M2"
+  },
+  {
+   "offset": "0x241",
+   "text": "3倍",
+   "payload_hex": "ef60ed2000",
+   "cheat_page": "M3"
+  },
+  {
+   "offset": "0x246",
+   "text": "5倍",
+   "payload_hex": "ec03ed2000",
+   "cheat_page": "M5"
+  },
+  {
+   "offset": "0x24B",
+   "text": "B键返回",
+   "payload_hex": "ef61eb71eba8ef5200",
+   "cheat_page": "FOOT"
+  },
+  {
+   "offset": "0x254",
+   "text": "存档时保存",
+   "payload_hex": "e993ed78ef2dea47e99300",
+   "cheat_page": "FOOT2"
   }
  ]
 }

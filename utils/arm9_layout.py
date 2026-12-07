@@ -313,9 +313,10 @@ RETIRED_LABELS_POOL = "retired_atlas_labels"
 RETIRED_LABELS_BAND = (trampoline_latin.RAM + trampoline_latin.SIZE - 0x02000000,
                        L.ZH_BRIEF_RAM - 0x02000000)
 
-# retired-atlas tail label pool: after resident pool B, up to the dialogue/name macro store
+# retired-atlas tail label pool: after resident pool B, up to the cheat-page code cave (which ends at the
+# dialogue/name macro store)
 ATLAS_TAIL_LABELS_POOL = "retired_atlas_tail_labels"
-ATLAS_TAIL_LABELS_BAND = (L.ZH_BRIEF_RAM + L.ZH_BRIEF_SIZE - 0x02000000, L.DICT_TEXT)
+ATLAS_TAIL_LABELS_BAND = (L.ZH_BRIEF_RAM + L.ZH_BRIEF_SIZE - 0x02000000, L.QOL_CAVE[0])
 
 _CANONICAL_PLACEMENT_BANDS = {
     "zh/placements/post_dict_labels.json": L.POST_DICT_LABEL_BAND,

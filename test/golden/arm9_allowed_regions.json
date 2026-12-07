@@ -82,9 +82,34 @@
    "what": "label-helper ink-value patch (pen LUT: ink value 3 visible; ZH glyphs ink at 3)"
   },
   {
+   "lo": "0x016DEC",
+   "hi": "0x016DF0",
+   "what": "金手指: Sys_WaitVBlank's NNS_SndMain call -> Qol_Frame (sound, then the per-frame cheat effects)"
+  },
+  {
    "lo": "0x0180E8",
    "hi": "0x0180EC",
    "what": "Stage_EndProc special-stage BL -> SX-1 guest-reset cave 0x0218F500 (特别演习 replay fix)"
+  },
+  {
+   "lo": "0x0187D2",
+   "hi": "0x0187D6",
+   "what": "金手指 经验值倍率 (stage clear): Stage_GiveClearRewards' Pilot_GetClass call -> cave"
+  },
+  {
+   "lo": "0x01885C",
+   "hi": "0x018860",
+   "what": "金手指 补给点收入倍率: Stage_GiveClearRewards' `ldr r1,[r7,#8]; adds r0,r0,r1` -> cave"
+  },
+  {
+   "lo": "0x019088",
+   "hi": "0x01908C",
+   "what": "金手指 我方无限行动: Unit_TeamEndAction's Unit_GetMapStat call -> cave"
+  },
+  {
+   "lo": "0x0198C4",
+   "hi": "0x0198C8",
+   "what": "金手指 捕获必定成功: MapS_CaptureExecute's Rand_Range(100) call -> cave"
   },
   {
    "lo": "0x02A9CE",
@@ -147,6 +172,16 @@
    "what": "設定 rows always 8: 自軍の戦闘表示 on the first playthrough (A1)"
   },
   {
+   "lo": "0x050910",
+   "hi": "0x050914",
+   "what": "設定: loop-end Cursor_PalFlashMain call -> Qol_ConfigFrame: hint on BG3, SELECT opens the 金手指 page"
+  },
+  {
+   "lo": "0x05091C",
+   "hi": "0x050920",
+   "what": "設定: exit Fade_OutType(2) call -> Qol_ConfigExit (clears the hint layer)"
+  },
+  {
    "lo": "0x054DBC",
    "hi": "0x054DD6",
    "what": "Pilot_GetIDCmdNameLen body: count glyph codes (a byte >= 0xE0 opens a two-byte token) instead of bytes"
@@ -155,6 +190,11 @@
    "lo": "0x05693C",
    "hi": "0x056940",
    "what": "配属 right-ability BG char-tile base 0x29F->0x2AB (partition from three left ID-title rows)"
+  },
+  {
+   "lo": "0x05E428",
+   "hi": "0x05E42C",
+   "what": "金手指 经验值倍率 (battle): BtlSim_DistributeExp's Pilot_GetClass call -> cave"
   },
   {
    "lo": "0x06588E",

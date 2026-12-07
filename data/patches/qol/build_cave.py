@@ -1,0 +1,217 @@
+"""Compile the cheat-page cave (cheat.c) and write it, with its labels and trampolines, into the data.
+
+Not part of the ROM build: build/build.py reads only the JSON this writes. Run it after editing cheat.c or a
+label below, then build/refresh_manifest.py (needs LLVM clang / ld.lld / llvm-objcopy / llvm-nm; paths
+overridable with $LLVM_BIN / $LLD):
+
+    python data/patches/qol/build_cave.py /path/to/jp-rom.nds
+
+Writes:
+  * data/zh/placements/atlas_tail_labels.json: the page labels, one entry each with key "cheat_page"
+    (surface bank, so every text tool -- term sweeps, glyph moves, coverage -- sees them);
+  * data/patches/code_patches.json: the cave body at QOL_CAVE and one entry per trampoline;
+  * test/golden/arm9_allowed_regions.json: the trampoline sites.
+The cave entry carries "string_refs" {name: RAM address}; gate cheat_page checks them against the labels.
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT))
+
+from utils import text_codec as tc  # noqa: E402
+from utils.extract import layout as L  # noqa: E402
+
+LLVM = Path(os.environ.get('LLVM_BIN', '/opt/homebrew/opt/llvm/bin'))
+LLD = os.environ.get('LLD', '/opt/homebrew/bin/ld.lld')
+CAVE_LO, CAVE_HI = L.QOL_CAVE
+CAVE = 0x02000000 + CAVE_LO
+
+LABELS = {
+    'TITLE': '金手指',
+    'HINT': 'SELECT键打开金手指',
+    'L0': '补给点保持最大', 'L1': '全部部件99件', 'L2': '我方SP不减', 'L3': '我方无限行动',
+    'L4': '经验值倍率', 'L5': '补给点收入倍率', 'L6': '捕获必定成功',      # L0..L6: consecutive (rows)
+    'OFF': '关', 'ON': '开',                                              # OFF, ON: indexed by the toggle
+    'M1': '1倍', 'M2': '2倍', 'M3': '3倍', 'M5': '5倍',                   # indexed by the multiplier choice
+    'FOOT': 'B键返回', 'FOOT2': '存档时保存',
+}
+
+CHEAT_WHY = ('QoL cheat (金手指 page row, off by default; the cave reads its toggle byte at 0x0227E2C8+n on every '
+             'call, so with the toggle off the original behaviour is unchanged). ')
+
+# (file offset, cave symbol, what, why): each replaces one 4-byte Thumb `bl` (or two 16-bit instructions)
+TRAMPOLINES = [
+    (0x16DEC, 'Qol_Frame',
+     "金手指: Sys_WaitVBlank's NNS_SndMain call -> Qol_Frame (sound, then the per-frame cheat effects)",
+     CHEAT_WHY + "Sys_WaitVBlank (0x02016DE0) runs once per frame on the main thread. Qol_Frame makes the replaced "
+     "NNS_SndMain call, then: 补给点保持最大 writes 999999 to 0x0227CCBC; 全部部件99件 writes 99 to the 40 part "
+     "counters at 0x0227CDDC; 我方SP不减 (map only, g_InBackstage == 0) sets tension 99 for the pilot of every "
+     "placed army-0 map unit."),
+    (0x50910, 'Qol_ConfigFrame',
+     "設定: loop-end Cursor_PalFlashMain call -> Qol_ConfigFrame: hint on BG3, SELECT opens the 金手指 page",
+     "QoL cheat page (user request 2026-12-07 「做第二页」: a second settings page). BstgConfig_Main (0x020506D8) "
+     "serves the base and the map START menu; its BG3 (screen base 0x1E) stays empty. The detour makes the "
+     "replaced Cursor_PalFlashMain(r0) call, draws the hint 「SELECT键打开金手指」 on BG3 when its first cell is "
+     "empty, and on a SELECT press runs its own page loop (BG3 text, chars from tile 0x200; BG2 option rows 3-23 "
+     "saved, blanked and restored; cursor OBJ hidden), then returns to the 設定 loop. Settings are bytes in the "
+     "system save record padding (0x0227E2C8 = g_SaveSystem+0xB0): the loader reads the record raw and "
+     "Save_BuildSystemRecord rebuilds it in place, so they persist with the next save."),
+    (0x5091C, 'Qol_ConfigExit',
+     "設定: exit Fade_OutType(2) call -> Qol_ConfigExit (clears the hint layer)",
+     "The 設定 hint lives on BG3 map 0x0600F000; the next screen may not rewrite that block, so the exit detour "
+     "makes the replaced Fade_OutType(2) call and then clears the 2 KB map."),
+    (0x19088, 'Cheat_EndActionMapStat',
+     "金手指 我方无限行动: Unit_TeamEndAction's Unit_GetMapStat call -> cave",
+     CHEAT_WHY + "Unit_TeamEndAction (0x02019074) is the only writer of MapUnit.flags bit1 (acted); it sets the bit "
+     "only when Unit_GetMapStat(uid) == 1. The cave returns 0 for army-0 units, so they stay ready; icon refresh, "
+     "trigger 3 and the awakening check run as before. The phase never auto-ends (START menu only)."),
+    (0x198C4, 'Cheat_CaptureRoll',
+     "金手指 捕获必定成功: MapS_CaptureExecute's Rand_Range(100) call -> cave",
+     CHEAT_WHY + "MapS_CaptureExecute (0x02019890) fails when rate == 0 or roll >= rate. The cave still draws the "
+     "random number, then returns 0, so every capture with rate >= 1 succeeds; rate 0 (flag 0x40, 40 captures) "
+     "still fails and Unit_CanBeCaptured's eligibility rules are untouched."),
+    (0x5E428, 'Cheat_ExpBattleHook',
+     "金手指 经验值倍率 (battle): BtlSim_DistributeExp's Pilot_GetClass call -> cave",
+     CHEAT_WHY + "At 0x0205E428 r4 holds this pilot's battle EXP (after the /10 and long-range 7/10 steps) and r0 = "
+     "r6 = pilot; the commander x2 and the 1..9999 clamp follow. The cave multiplies r4 by 1/2/3/5 for army-0 "
+     "pilots, then makes the replaced Pilot_GetClass call."),
+    (0x187D2, 'Cheat_ExpClearHook',
+     "金手指 经验值倍率 (stage clear): Stage_GiveClearRewards' Pilot_GetClass call -> cave",
+     CHEAT_WHY + "At 0x020187D2 r6 holds the stage's base clear EXP (StageInfo +4) before the commander x2 and the "
+     "event-EXP pool are added, r0 = pilot. The cave multiplies r6 (event EXP stays x1), then makes the replaced "
+     "call; the 9999 clamp follows."),
+    (0x1885C, 'Cheat_IncomeHook',
+     "金手指 补给点收入倍率: Stage_GiveClearRewards' `ldr r1,[r7,#8]; adds r0,r0,r1` -> cave",
+     CHEAT_WHY + "Stage-clear supply income (StageInfo +8) is the only battle-side income (no code pays per kill). "
+     "The cave returns points + income x 1/2/3/5 in r0; r1 is reloaded by the next instruction and the original "
+     "999999 clamp follows. Script 14:4B and 処分 sales are not multiplied."),
+]
+
+
+def bl(src: int, dst: int) -> str:
+    off = dst - (src + 4)
+    assert -(1 << 22) <= off < (1 << 22) and off % 2 == 0
+    off >>= 1
+    hi = 0xF000 | ((off >> 11) & 0x7FF)
+    lo = 0xF800 | (off & 0x7FF)
+    return hi.to_bytes(2, 'little').hex() + lo.to_bytes(2, 'little').hex()
+
+
+def jp_arm9(rom: str) -> bytes:
+    import ndspy.codeCompression
+    import ndspy.rom
+    return ndspy.codeCompression.decompress(ndspy.rom.NintendoDSRom.fromFile(rom).arm9)
+
+
+def _dump(path: Path, doc: dict, raw: str):
+    indent = 1 if raw.startswith('{\n "') else 2
+    path.write_text(json.dumps(doc, ensure_ascii=False, indent=indent) + '\n', encoding='utf-8')
+
+
+def place_labels() -> dict[str, int]:
+    """Put LABELS into atlas_tail_labels.json (re-encoding changed ones, appending new ones); return RAM addrs."""
+    p = ROOT / 'data/zh/placements/atlas_tail_labels.json'
+    raw = p.read_text(encoding='utf-8')
+    doc = json.loads(raw)
+    base, end = int(doc['file_offset'], 16), int(doc['end'], 16)
+    cm = tc.load_charmap()
+    mine = {e['cheat_page']: e for e in doc['entries'] if 'cheat_page' in e}
+    for name in list(mine):
+        if name not in LABELS:
+            doc['entries'].remove(mine.pop(name))
+    for name, text in LABELS.items():
+        payload = tc.encode(text, cm, surface='bank') + b'\0'
+        e = mine.get(name)
+        if e is not None and e['text'] == text and bytes.fromhex(e['payload_hex']) == payload:
+            continue
+        if e is not None:
+            doc['entries'].remove(e)
+        used = max((int(x['offset'], 16) + len(x['payload_hex']) // 2 for x in doc['entries']), default=0)
+        e = {'offset': f'0x{used:X}', 'text': text, 'payload_hex': payload.hex(), 'cheat_page': name}
+        assert base + used + len(payload) <= end, 'atlas_tail_labels full'
+        doc['entries'].append(e)
+        mine[name] = e
+    _dump(p, doc, raw)
+    return {name: 0x02000000 + base + int(e['offset'], 16) for name, e in mine.items()}
+
+
+def compile_cave(tmp: Path, addrs: dict[str, int]) -> tuple[bytes, dict[str, int]]:
+    (HERE / 'strings.h').write_text(
+        '/* generated by build_cave.py: label addresses in data/zh/placements/atlas_tail_labels.json */\n'
+        + ''.join(f'#define I_{k} {i} /* {LABELS[k]} */\n' for i, k in enumerate(LABELS))
+        + 'static const u8* const volatile s_str[] = {\n'
+        + ''.join(f'    (const u8*)0x{addrs[k]:08X},\n' for k in LABELS) + '};\n',
+        encoding='utf-8')
+    obj, elf, binf = tmp / 'cheat.o', tmp / 'cheat.elf', tmp / 'cheat.bin'
+    subprocess.run([str(LLVM / 'clang'), '--target=thumbv5te-none-eabi', '-mcpu=arm946e-s', '-mthumb', '-Os',
+                    '-ffreestanding', '-fno-builtin', '-nostdlib', '-ffunction-sections', '-fdata-sections',
+                    '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-mno-unaligned-access', '-Wall',
+                    '-Werror', '-c', str(HERE / 'cheat.c'), '-o', str(obj)], check=True)
+    subprocess.run([LLD, '-T', str(HERE / 'qol.ld'), '--gc-sections', str(obj), '-o', str(elf)], check=True)
+    subprocess.run([str(LLVM / 'llvm-objcopy'), '-O', 'binary', '-j', '.text', str(elf), str(binf)], check=True)
+    syms = {}
+    for line in subprocess.check_output([str(LLVM / 'llvm-nm'), '-n', str(elf)], text=True).splitlines():
+        p = line.split()
+        if len(p) == 3 and p[1] in 'TtDdBbRr':
+            syms[p[2]] = int(p[0], 16)
+    return binf.read_bytes(), syms
+
+
+def main() -> None:
+    jp = jp_arm9(sys.argv[1])
+    addrs = place_labels()
+    with tempfile.TemporaryDirectory() as t:
+        body, syms = compile_cave(Path(t), addrs)
+    assert syms['Qol_Frame'] == CAVE and CAVE_LO + len(body) <= CAVE_HI, (hex(len(body)), syms.get('Qol_Frame'))
+    for name, a in addrs.items():
+        assert a.to_bytes(4, 'little') in body, f'label {name} not referenced by the cave'
+    pj = ROOT / 'data/patches/code_patches.json'
+    raw = pj.read_text(encoding='utf-8')
+    d = json.loads(raw)
+    entries = d['entries']
+    by_off = {int(e['file_offset'], 16): e for e in entries}
+    rg = ROOT / 'test/golden/arm9_allowed_regions.json'
+    rraw = rg.read_text(encoding='utf-8')
+    regions = json.loads(rraw)
+    known = {int(r['lo'], 16) for r in regions['regions']}
+    for off, sym, what, why in TRAMPOLINES:
+        e = by_off.get(off)
+        if e is None:
+            e = {'file_offset': f'0x{off:X}', 'old_hex': jp[off:off + 4].hex(), 'new_hex': '', 'what': '',
+                 'why': why}
+            entries.append(e)
+        assert e['old_hex'] == jp[off:off + 4].hex(), hex(off)
+        e['new_hex'] = bl(0x02000000 + off, syms[sym])
+        e['what'] = f'{what} 0x{syms[sym]:08X}'
+        e['why'] = why
+        if off not in known:
+            regions['regions'].append({'lo': f'0x{off:06X}', 'hi': f'0x{off + 4:06X}', 'what': what})
+    cave = by_off.get(CAVE_LO)
+    if cave is None:
+        cave = {'file_offset': f'0x{CAVE_LO:X}'}
+        entries.append(cave)
+    cave['old_hex'] = jp[CAVE_LO:CAVE_LO + len(body)].hex()
+    cave['new_hex'] = body.hex()
+    public = [k for k in syms if k[0].isupper() and syms[k] >= CAVE and k != 'S']
+    cave['what'] = '金手指 cave: ' + ', '.join(f'{k} (0x{syms[k]:08X})' for k in public)
+    cave['why'] = ('body of the 金手指 (cheat page) detours, compiled from C (data/patches/qol/cheat.c via '
+                   'build_cave.py; clang thumbv5te -Os): per-frame cheat effects, the 設定 hint and page, and the '
+                   'cheat call-site detours. Lives at the end of the retired JP atlas tail (QOL_CAVE '
+                   f'0x{CAVE_LO:X}..0x{CAVE_HI:X}, carved off the atlas_tail_labels pool; the JP bytes are dead '
+                   'glyph cells with no reader). Includes the page\'s BG2 row save buffer (zero-initialised).')
+    cave['string_refs'] = {k: f'0x{a:08X}' for k, a in sorted(addrs.items())}
+    regions['regions'].sort(key=lambda r: int(r['lo'], 16))
+    _dump(pj, d, raw)
+    _dump(rg, regions, rraw)
+    print(f'cave {len(body):#x} bytes of {CAVE_HI - CAVE_LO:#x};',
+          ', '.join(f'{k}={syms[k]:#x}' for k in public))
+
+
+if __name__ == '__main__':
+    main()

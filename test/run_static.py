@@ -5037,6 +5037,66 @@ def gate_placement_span_safety(rep, ctx):
 
 
 # =============================================================================
+# 金手指 cheat page — cave labels and call sites (data/patches/qol/build_cave.py)
+# =============================================================================
+QOL_SITES = (0x16DEC, 0x50910, 0x5091C, 0x19088, 0x198C4, 0x5E428, 0x187D2, 0x1885C)
+
+
+def gate_cheat_page(rep, ctx):
+    """The cheat-page cave reads its labels from atlas_tail_labels.json by absolute
+    address (strings.h, generated).  A label that moves, shrinks or re-encodes
+    without a cave rebuild draws garbage, so: every string_refs address of the cave
+    entry must be the start of the matching "cheat_page" placement in the image,
+    the cave in the image must still hold that address word, and every call site
+    must still be a Thumb bl into the cave."""
+    from utils.extract.layout import QOL_CAVE
+    a9 = ctx["a9"]
+    lo, hi = QOL_CAVE
+    cave = next((e for e in ctx["patches_spec"]["entries"]
+                 if int(e["file_offset"], 16) == lo), None)
+    if cave is None:
+        rep.add("cheat_page", False, f"no code patch at the cheat cave 0x{lo:X}")
+        return
+    body = a9[lo:lo + len(cave["new_hex"]) // 2]
+    doc = json.loads((REPO / "data/zh/placements/atlas_tail_labels.json").read_text())
+    base = int(doc["file_offset"], 16)
+    labels = {e["cheat_page"]: e for e in doc["entries"] if "cheat_page" in e}
+    problems = []
+    if set(labels) != set(cave.get("string_refs", {})):
+        problems.append(f"label set {sorted(labels)} != cave refs {sorted(cave.get('string_refs', {}))}")
+    for name, addr in cave.get("string_refs", {}).items():
+        a = int(addr, 16)
+        e = labels.get(name)
+        if e is None:
+            continue
+        at = base + int(e["offset"], 16)
+        payload = bytes.fromhex(e["payload_hex"])
+        if a - RAM_BASE != at:
+            problems.append(f"{name}: cave aims at {addr}, label sits at 0x{RAM_BASE + at:08X}")
+        elif a9[at:at + len(payload)] != payload:
+            problems.append(f"{name}: image bytes at {addr} are not the label payload")
+        if struct.pack("<I", a) not in body:
+            problems.append(f"{name}: cave in the image no longer holds {addr}")
+    for off in QOL_SITES:
+        hw1, hw2 = struct.unpack_from("<HH", a9, off)
+        if hw1 >> 11 != 0x1E or hw2 >> 11 != 0x1F:
+            problems.append(f"site 0x{off:X} is not a Thumb bl")
+            continue
+        d = ((hw1 & 0x7FF) << 12) | ((hw2 & 0x7FF) << 1)
+        if d & 0x400000:
+            d -= 0x800000
+        tgt = RAM_BASE + off + 4 + d
+        if not RAM_BASE + lo <= tgt < RAM_BASE + hi:
+            problems.append(f"site 0x{off:X} calls 0x{tgt:08X}, outside the cave")
+    if problems:
+        rep.add("cheat_page", False, "; ".join(problems[:6]))
+    else:
+        rep.add("cheat_page", True,
+                f"{len(labels)} labels at their placement addresses, {len(QOL_SITES)} call sites into "
+                f"the cave 0x{lo:X}..0x{hi:X} ({len(body)} B)")
+
+
+# =============================================================================
 # bark-map row liveness — every byte of the structured resident band, image-level
 # =============================================================================
 def _deployable_cids(ctx) -> set:
@@ -5485,6 +5545,7 @@ GATES = [
     gate_bio_line_geometry,
     gate_bio_load_buffer,
     gate_placement_span_safety,
+    gate_cheat_page,
     gate_briefing_pointer_targets,
     gate_autoload_bank_loader_safety,
     gate_bark_map_row_liveness,
@@ -5873,6 +5934,19 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
         ctx["term_rules_extra"] = [{"old": "布莱特", "new": "布莱德"}]
     expect_fail("ban a name the translation uses (an unswept old form)",
                 ["term_sweeps"], mut_term_rule)
+
+    def mut_cheat_label(ctx):
+        # a label grows by one byte without a cave rebuild: the next label shifts
+        from utils.extract.layout import QOL_CAVE
+        a = bytearray(ctx["a9"])
+        cave = next(e for e in ctx["patches_spec"]["entries"]
+                    if int(e["file_offset"], 16) == QOL_CAVE[0])
+        ref = int(cave["string_refs"]["L0"], 16)
+        o = a.find(struct.pack("<I", ref), QOL_CAVE[0], QOL_CAVE[1])
+        struct.pack_into("<I", a, o, ref + 1)
+        ctx["a9"] = bytes(a)
+    expect_fail("cheat-page cave aims one byte into a label",
+                ["cheat_page"], mut_cheat_label)
 
     expect_fail("two writers claim the same head byte (vacated-span reuse class)",
                 ["placement_span_safety"], mut_placement_overlap)
