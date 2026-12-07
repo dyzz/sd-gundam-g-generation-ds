@@ -1,7 +1,7 @@
 {
  "file": "_STGSP7S.bin",
  "source_size": 51388,
- "built_size": 55506,
+ "built_size": 55480,
  "edits": [
   {
    "jp_offset": "0xb78",
@@ -127,8 +127,8 @@
    "jp_offset": "0x19b2",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "格拉克斯·杜加奇……！",
-   "zh_hex": "15e824e7c2e7d5e7c804e8cbe854e9040909060000000000"
+   "zh_text": "克拉克斯·杜加奇……！",
+   "zh_hex": "15e7d5e7c2e7d5e7c804e8cbe854e9040909060000000000"
   },
   {
    "jp_offset": "0x19de",
@@ -477,15 +477,15 @@
    "jp_offset": "0x72b2",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "什、什么攻击！？到底是从哪儿打来的…{00}…！？",
-   "zh_hex": "15e7dd02e7dde7bdef67e7ccef9705e7d7e9b4e7b6e88ae8ffeb7ce7f5efcfe7b4090009ef97050000000000000000"
+   "zh_text": "什、什么攻击！？{00}到底是从哪儿打来的……！？",
+   "zh_hex": "15e7dd02e7dde7bd9ee7cc060500e7d7e9b4e7b6e88ae8ffeb7ce7f5d9e7b4090906050000000000000000"
   },
   {
    "jp_offset": "0x72ea",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "是、是木星军！木星军突然发动了攻击…{00}…",
-   "zh_hex": "15e7b602e7b6efa9ef69e7e0ef97efa9ef69e7e0e8b6e7efe870ef30e7baef67e7cc090009000000000000000000"
+   "zh_text": "是、是木星军！{00}木星军突然发动了攻击……",
+   "zh_hex": "15e7b602e7b6d4b5e7e00600d4b5e7e0e8b6e7efe870ef30e7ba9ee7cc0909000000000000000000"
   },
   {
    "jp_offset": "0x739f",
@@ -624,8 +624,8 @@
    "jp_offset": "0x7640",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "『……一切都是徒劳！！』",
-   "zh_hex": "150c0909efb6ef3fe840e7b6eb02ec4aef97ef970d00000000"
+   "zh_text": "『……一无所有！！』",
+   "zh_hex": "150c090987e7dce7fbe7cb06060d00000000"
   },
   {
    "jp_offset": "0x764d",
@@ -862,8 +862,8 @@
    "jp_offset": "0x7c26",
    "jp_len": 10,
    "kind": "dialogue",
-   "zh_text": "格拉克斯·杜加奇！！",
-   "zh_hex": "15e824e7c2e7d5e7c804e8cbe854e9040606000000000000"
+   "zh_text": "克拉克斯·杜加奇！！",
+   "zh_hex": "15e7d5e7c2e7d5e7c804e8cbe854e9040606000000000000"
   },
   {
    "jp_offset": "0x7c51",
@@ -890,8 +890,8 @@
    "jp_offset": "0x7cbe",
    "jp_len": 10,
    "kind": "dialogue",
-   "zh_text": "格拉克斯·杜加奇……",
-   "zh_hex": "15e824e7c2e7d5e7c804e8cbe854e904090900000000"
+   "zh_text": "克拉克斯·杜加奇……",
+   "zh_hex": "15e7d5e7c2e7d5e7c804e8cbe854e904090900000000"
   },
   {
    "jp_offset": "0x7cc8",
@@ -974,8 +974,8 @@
    "jp_offset": "0x7e97",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "为什么、偏要去帮那腐朽透顶的联邦军…{00}…！",
-   "zh_hex": "15e7c1e7dde7bd02eb4def2ae7ebe910e7b7e0aee10aed10eca1e7b4ef2eefaae7e0090009ef970000000000000000"
+   "zh_text": "为什么、{00}偏要去帮那腐朽透顶的联邦军……！",
+   "zh_hex": "15e7c1e7dde7bd0200eb4def2ae7ebe910e7b7e0aee10aed10eca1e7b4ef2ed1e7e00909060000000000000000"
   },
   {
    "jp_offset": "0x7ecd",
@@ -1002,8 +1002,8 @@
    "jp_offset": "0x7f78",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "你的野心、也到头了！格拉克斯·杜加奇{00}！",
-   "zh_hex": "15e7b8e7b4eb21e82d02e7c0e7d7e92ee7ba06e824e7c2e7d5e7c804e8cbe854e90400060000000000000000"
+   "zh_text": "你的野心、也到头了！克拉克斯·杜加奇{00}！",
+   "zh_hex": "15e7b8e7b4eb21e82d02e7c0e7d7e92ee7ba06e7d5e7c2e7d5e7c804e8cbe854e90400060000000000000000"
   },
   {
    "jp_offset": "0x7fa8",
@@ -1149,8 +1149,8 @@
    "jp_offset": "0x8240",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "格拉克斯·杜加奇……！",
-   "zh_hex": "15e824e7c2e7d5e7c804e8cbe854e9040909060000000000"
+   "zh_text": "克拉克斯·杜加奇……！",
+   "zh_hex": "15e7d5e7c2e7d5e7c804e8cbe854e9040909060000000000"
   },
   {
    "jp_offset": "0x8272",
@@ -1205,8 +1205,8 @@
    "jp_offset": "0x836c",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "一切终归、都是我们人类亲手造出来的…{00}…",
-   "zh_hex": "15efb6ef3fe8e2e94702e840e7b6efcce7bbefb2e841e894ef66e93eefbeefcfe7b4090009000000000000000000"
+   "zh_text": "一切终归、{00}都是我们人类亲手造出来的……",
+   "zh_hex": "1587ef3fe8e2e9470200e840e7b68be7bbb4e841e894aee93eafd9e7b40909000000000000000000"
   },
   {
    "jp_offset": "0x8388",
@@ -1268,8 +1268,8 @@
    "jp_offset": "0x84b2",
    "jp_len": 10,
    "kind": "dialogue",
-   "zh_text": "……格拉克斯·杜加奇",
-   "zh_hex": "150909e824e7c2e7d5e7c804e8cbe854e90400000000"
+   "zh_text": "……克拉克斯·杜加奇",
+   "zh_hex": "150909e7d5e7c2e7d5e7c804e8cbe854e90400000000"
   },
   {
    "jp_offset": "0x84c6",
@@ -1450,8 +1450,8 @@
    "jp_offset": "0x88b3",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "不不……要说格拉克斯·杜加奇、这边才{00}是",
-   "zh_hex": "15e7b5e7b50909ef2ae7ede824e7c2e7d5e7c804e8cbe854e90402e7b9e899e83600e7b60000000000"
+   "zh_text": "不不……要说克拉克斯·杜加奇、这边才{00}是",
+   "zh_hex": "15e7b5e7b50909ef2ae7ede7d5e7c2e7d5e7c804e8cbe854e90402e7b9e899e83600e7b60000000000"
   },
   {
    "jp_offset": "0x88db",
@@ -1478,8 +1478,8 @@
    "jp_offset": "0x893a",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "也就是说、这每一架迪比尼达多、都是德{00}卡契总统本人！",
-   "zh_hex": "15e7c0e7c5e7b6e7ed02e7b9ec2587e99dea11e825e896ef2be7e902e840e7b6e82c00e801eee2e881e929d2b4060000000000000000"
+   "zh_text": "也就是说、这每一架迪比尼达多{00}都是克拉克斯·杜加奇总统！",
+   "zh_hex": "15e7c0e7c5e7b6e7ed02e7b9ec2587e99dea11e825e896ef2be7e900e840e7b6e7d5e7c2e7d5e7c804e8cbe854e904e881e929060000000000000000"
   },
   {
    "jp_offset": "0x8952",
@@ -1527,8 +1527,8 @@
    "jp_offset": "0x9096",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "因为十字先锋的战斗、已经、结束了……",
-   "zh_hex": "15ef33e7c1ea4ae980ef8be967e7b4ef28e7ff02ef3ae8b702e868e895e7ba090900000000000000"
+   "zh_text": "因为死亡先锋的战斗、已经、结束了……",
+   "zh_hex": "15ef33e7c1a7ebb2b8e967e7b4ef28e7ff02ef3ae8b702e868e895e7ba090900000000000000"
   },
   {
    "jp_offset": "0x910a",
@@ -1555,8 +1555,8 @@
    "jp_offset": "0x91d4",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "被改造成太阳射线的那具空壳、就是废弃{00}殖民地吗",
-   "zh_hex": "15e7f1e9f0e93ee837e86aeb72ef65e916e7b4e7b7ea14e93fe1fc02e7c5e7b6eae5e93800e8a9ef38ef63e80200000000"
+   "zh_text": "被改造成太阳射线、{00}最后落得个废弃殖民地的下场吗",
+   "zh_hex": "15e7f1e9f0e93ee837e86aeb72ace9160200e8c5e7fee92ae80ae828eae5e938e8a9ef38bfe7b489e876e80200000000"
   },
   {
    "jp_offset": "0x91f7",
@@ -2584,8 +2584,8 @@
    "jp_offset": "0xbf89",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "愿我们、再也不要失去这些宝贵的岁月…{00}…",
-   "zh_hex": "15e961efcce7bb02e80be7c0e7b5ef2ae8a5e7ebe7b9e8a4ec61e930e7b4ed50e850090009000000000000"
+   "zh_text": "愿我们、{00}再也不要失去这些宝贵的岁月……",
+   "zh_hex": "15e9618be7bb0200e80be7c0e7b5ef2ae8a5e7ebe7b9e8a4ec61e930e7b4ed50e8500909000000000000"
   },
   {
    "jp_offset": "0xbfaf",
@@ -2759,8 +2759,8 @@
    "jp_offset": "0xc48e",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "要是改变了主意、随时都可以回来、我…{00}…",
-   "zh_hex": "15ef2ae7b6e9f0e955e7bae954ef3c02e9a1ef2de840e7c4e7f3ef52efcf02efcc0900090000000000000000000000"
+   "zh_text": "要是改变了主意、随时都可以回来、{00}我……",
+   "zh_hex": "15ef2ae7b6e9f0e955e7bae954ef3c02e9a1ef2de840e7c4e7f38cd902008b09090000000000000000000000"
   },
   {
    "jp_offset": "0xc4b2",

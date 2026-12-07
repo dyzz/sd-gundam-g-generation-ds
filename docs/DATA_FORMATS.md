@@ -164,8 +164,15 @@ The cut-in quote offset table is NOT data: it is derived at build time from
 ## zh/event_text.json (→ `utils/arm9_layout.py`)
 
 The story/briefing `0x15…00 00` blocks embedded in arm9: `{offset, length, zh,
-payload_hex}`, byte-length-locked (briefing records point into pool B). Keys
-pair with `data/jp/event_text.json`.
+payload_hex}`, byte-length-locked. Keys pair with `data/jp/event_text.json`.
+After the `0x15` each line is either inline text ending in `00`, or a pointer
+line `[u32 address][0x01 pads]00` whose address (RAM `0x02121000..0x0212A8FC`,
+resident pool B = `placements/briefing_blobs.json`) holds the text; the briefing
+hook (cave `0x18F480`, literals at arm9 `0x18F4C4`) recognises a pointer line by
+its first u32 falling in that range. `utils.text_codec.iter_event_lines` splits
+a payload into these lines; only inline lines are text (gate
+`briefing_pointer_targets`). A pointer never contains a `00` byte, so a blob
+starting at an address ending in `00` is reached through a leading `0x01` pad.
 
 ## zh/placements/ (→ `utils/arm9_layout.py`)
 

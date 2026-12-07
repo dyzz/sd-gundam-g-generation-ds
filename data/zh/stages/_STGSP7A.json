@@ -1,7 +1,7 @@
 {
  "file": "_STGSP7A.bin",
  "source_size": 57224,
- "built_size": 59560,
+ "built_size": 59552,
  "edits": [
   {
    "jp_offset": "0x1790",
@@ -290,8 +290,8 @@
    "jp_offset": "0x1bf3",
    "jp_len": 35,
    "kind": "dialogue",
-   "zh_text": "只要打倒格拉克斯·杜加奇、木星军失去{00}主心骨就会瓦解！！",
-   "zh_hex": "15ef32ef2ae7f5e848e824e7c2e7d5e7c804e8cbe854e90402d4b5e7e0e8a5e7eb00e954e82deb76e7c5e7e2e99fe89d060600000000000000"
+   "zh_text": "只要打倒克拉克斯·杜加奇、木星军失去{00}主心骨就会瓦解！！",
+   "zh_hex": "15ef32ef2ae7f5e848e7d5e7c2e7d5e7c804e8cbe854e90402d4b5e7e0e8a5e7eb00e954e82deb76e7c5e7e2e99fe89d060600000000000000"
   },
   {
    "jp_offset": "0x1c16",
@@ -1183,7 +1183,7 @@
    "jp_offset": "0x7ee1",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "153302000115e824e7c2e7d5e7c8ef4be8cbe854e904ef97ef970000"
+   "zh_hex": "153302000115e7d5e7c2e7d5e7c8ef4be8cbe854e904ef97ef970000"
   },
   {
    "jp_offset": "0x7efe",
@@ -1226,7 +1226,7 @@
    "jp_offset": "0x7f79",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "153302000115e824e7c2e7d5e7c8ef4be8cbe854e90409090000"
+   "zh_hex": "153302000115e7d5e7c2e7d5e7c8ef4be8cbe854e90409090000"
   },
   {
    "jp_offset": "0x7f88",
@@ -1378,7 +1378,7 @@
    "jp_offset": "0x8233",
    "jp_len": 26,
    "kind": "script",
-   "zh_hex": "153302000115e7b8e7b4eb21e82d02e7c0e7d7e92ee7baef97e824e7c2e7d5e7c8ef4be8cbe854e90400ef970000"
+   "zh_hex": "153302000115e7b8e7b4eb21e82d02e7c0e7d7e92ee7baef97e7d5e7c2e7d5e7c8ef4be8cbe854e90400ef970000"
   },
   {
    "jp_offset": "0x8262",
@@ -1604,8 +1604,8 @@
    "jp_offset": "0x85a7",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "我向神渴求不已的、只有一样东西！！",
-   "zh_hex": "158b9de9aae24de93ae7b5ef3ae7b402ef32e7cb87e7dae8bae7f8060600000000000000"
+   "zh_text": "老夫真心渴求不已的、{00}只有一样！！",
+   "zh_hex": "15e9cae830e820e82de24de93ae7b5ef3ae7b40200ef32e7cb87e7da060600000000000000"
   },
   {
    "jp_offset": "0x85e0",
@@ -1704,7 +1704,7 @@
    "jp_offset": "0x876d",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "1533020001150909e824e7c2e7d5e7c8ef4be8cbe854e9040000"
+   "zh_hex": "1533020001150909e7d5e7c2e7d5e7c8ef4be8cbe854e9040000"
   },
   {
    "jp_offset": "0x8786",
@@ -1797,7 +1797,7 @@
    "jp_offset": "0x89e1",
    "jp_len": 18,
    "kind": "script",
-   "zh_hex": "153302000115ea4ae980ef8be967e80209090000"
+   "zh_hex": "153302000115a7ebb2b8e967e80209090000"
   },
   {
    "jp_offset": "0x8a1f",
@@ -2357,8 +2357,8 @@
    "jp_offset": "0x960c",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "明明战斗都结束这么久了、可胡索却还…{00}…",
-   "zh_hex": "15ef39ef39ef28e7ffe840e868e895e7b9e7bde9dbe7ba02e7c4ec8be93ceadfe7f70900090000"
+   "zh_text": "明明战斗都结束这么久了、{00}可胡索却还……",
+   "zh_hex": "15ef39ef39ef28e7ffe840e868e895e7b9e7bde9dbe7ba0200e7c4ec8be93ceadfe7f709090000"
   },
   {
    "jp_offset": "0x968e",
@@ -2995,8 +2995,8 @@
    "jp_offset": "0xc42d",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "话虽如此、心怀不满的人、还有一大批…{00}…",
-   "zh_hex": "15e81fe8b8e7f0e7ca02e82deb03e7b5eb61e7b4efb202e7f7e7cbefb6efa5e21e0900090000"
+   "zh_text": "话虽如此、心怀不满的人、{00}还有一大批……",
+   "zh_hex": "15e81fe8b8e7f0e7ca02e82deb03e7b5eb61e7b4b40200e7f7e7cb87bee21e09090000"
   },
   {
    "jp_offset": "0xc453",
@@ -3873,8 +3873,8 @@
    "jp_offset": "0xd673",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "要是某人肯好好把心意说出口的话、我…{00}…",
-   "zh_hex": "15ef2ae7b6e07defb2e93de7c7e7c7e81be82def3ce7edefbeeabde7b4e81f02efcc0900090000"
+   "zh_text": "要是某人肯好好把心意说出口的话、{00}我……",
+   "zh_hex": "15ef2ae7b6e07db4e93de7c7e7c7e81be82def3ce7edafeabde7b4e81f02008b09090000"
   },
   {
    "jp_offset": "0xd69c",
@@ -4208,8 +4208,8 @@
    "jp_offset": "0xdd01",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "在特别编的第5关、似乎会发生些什么…{00}…？",
-   "zh_hex": "15ef29e7cfe7e5ec89e7b4e940ec03e8bb02e045e041e7e2e870ef8de8a4e7dde7bd090009050000"
+   "zh_text": "在特别编的第5关、{00}似乎会发生些什么……？",
+   "zh_hex": "15ef29e7cfe7e5ec89e7b4e940ec03e8bb0200e045e041e7e2e870b6e8a4e7dde7bd0909050000"
   },
   {
    "jp_offset": "0xdd63",

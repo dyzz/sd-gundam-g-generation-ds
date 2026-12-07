@@ -1,7 +1,7 @@
 {
  "file": "_STG06SP.bin",
  "source_size": 52056,
- "built_size": 55846,
+ "built_size": 55835,
  "edits": [
   {
    "jp_offset": "0x13cd",
@@ -336,8 +336,8 @@
    "jp_offset": "0x1b75",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "此刻、你竟亲手……葬送了人类的未来…{00}…",
-   "zh_hex": "15e7cae91f02e7b8ef2ce894ef660909ee96e9bae7baefb2e841e7b4e8b4efcf0900090000000000000000"
+   "zh_text": "此刻、{00}你竟亲手……葬送了人类的未来……",
+   "zh_hex": "15e7cae91f0200e7b8ef2ce894ae0909ee96e9bae7bab4e841e7b4e8b4d909090000000000000000"
   },
   {
    "jp_offset": "0x1bbf",
@@ -504,8 +504,8 @@
    "jp_offset": "0x1f39",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "竟未能护卫基连总帅……直到最后一刻…{00}…",
-   "zh_hex": "15ef2ce8b4e7c6e8e0e9b2e829e86ee881e9a60909e875e7d7e8c5e7feefb6e91f09000900000000000000"
+   "zh_text": "竟未能护卫基连总帅……直到最后一{00}刻……",
+   "zh_hex": "15ef2ce8b4e7c6e8e0e9b2e829e86ee881e9a60909e875e7d7e8c5e7fe8700e91f090900000000000000"
   },
   {
    "jp_offset": "0x1f63",
@@ -840,8 +840,8 @@
    "jp_offset": "0x27e9",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "莉莉·玛莲号所属、西玛·卡拉豪少佐…{00}…",
-   "zh_hex": "15e81ee81eef4be845ecffe833e7fbea2402e7f8e845ef4be801e7c2eea2efacefba090009000000000000"
+   "zh_text": "莉莉·玛莲号所属、{00}西玛·卡拉豪少佐……",
+   "zh_hex": "15e81ee81e04e845ecffe833e7fbea240200e7f8e84504e801e7c2eea2b1a30909000000000000"
   },
   {
    "jp_offset": "0x2800",
@@ -1050,8 +1050,8 @@
    "jp_offset": "0x2c8f",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "克罗特·布埃尔……奥尔加·萨布纳克…{00}…夏尼·安德拉斯……",
-   "zh_hex": "15e7d5e7ece7cf04e831e96ae7e10909e82be7e1e85404e83be831e882e7d5090009ef37e89604e7fce82ce7c2e7c8090900000000000000000000"
+   "zh_text": "克罗特·布埃尔……奥尔加·萨布纳{00}克……夏尼·安德拉斯……",
+   "zh_hex": "15e7d5e7ece7cf04e831e96ae7e10909e82be7e1e85404e83be831e88200e7d50909ef37e89604e7fce82ce7c2e7c8090900000000000000000000"
   },
   {
    "jp_offset": "0x2cc0",
@@ -1729,8 +1729,8 @@
    "jp_offset": "0xa5a9",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "是哥哥造的阿普萨拉斯、保住了我的命…{00}…",
-   "zh_hex": "15e7b6e9bce9bce93ee7b4e7d2e838e83be7c2e7c802ea47e859e7baefcce7b4e85309000900000000"
+   "zh_text": "是哥哥造的阿普萨拉斯、{00}保住了我的命……",
+   "zh_hex": "15e7b6e9bce9bce93ee7b4e7d2e838e83be7c2e7c80200ea47e859e7ba8be7b4e853090900000000"
   },
   {
    "jp_offset": "0xa5c5",
@@ -2282,8 +2282,8 @@
    "jp_offset": "0xb25b",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "不过、虽说我们预防者的战斗已经落幕…{00}…",
-   "zh_hex": "15e7b5ef3602e8b8e7edefcce7bbea5ae968ef6ee7b4ef28e7ffef3ae8b7e92aec14090009000000000000"
+   "zh_text": "不过、{00}虽说我们预防者的战斗已经落幕……",
+   "zh_hex": "15e7b5ef360200e8b8e7ed8be7bbea5ae968ade7b4ef28e7ffef3ae8b7e92aec140909000000000000"
   },
   {
    "jp_offset": "0xb275",

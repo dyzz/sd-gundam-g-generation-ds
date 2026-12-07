@@ -1,7 +1,7 @@
 {
  "file": "_STG20B.bin",
  "source_size": 41132,
- "built_size": 45113,
+ "built_size": 45099,
  "edits": [
   {
    "jp_offset": "0x16ea",
@@ -196,8 +196,8 @@
    "jp_offset": "0x1af7",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "从他们不服从蓝色宇宙方针的那一刻起、{00}他们就成了敌人！",
-   "zh_hex": "15e88ae80ce7bbe7b5e050e88ae07fe89fe8bee8bfd0e0f4e7b4e7b787e91fe8470200e80ce7bbe7c5e837e7bae7e3b406000000000000000000000000"
+   "zh_text": "从他们不服从蓝色波斯菊方针的那刻起、{00}他们就成了敌人！",
+   "zh_hex": "15e88ae80ce7bbe7b5e050e88ae07fe89fe9a8e7c8e6d5d0e0f4e7b4e7b7e91fe8470200e80ce7bbe7c5e837e7bae7e3b406000000000000000000000000"
   },
   {
    "jp_offset": "0x1b18",
@@ -217,8 +217,8 @@
    "jp_offset": "0x1b70",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "但对于蓝色宇宙的方针、我们同样怀有无{00}法苟同的想法",
-   "zh_hex": "15e7dbe7bee879e07fe89fe8bee8bfe7b4d0e0f4028be7bbe85de7daeb03e7cbe7dc00e84ee377e85de7b4e7e6e84e00000000000000"
+   "zh_text": "但对于蓝色波斯菊的方针、{00}我们同样怀有无法苟同的想法",
+   "zh_hex": "15e7dbe7bee879e07fe89fe9a8e7c8e6d5e7b4d0e0f402008be7bbe85de7daeb03e7cbe7dce84ee377e85de7b4e7e6e84e00000000000000"
   },
   {
    "jp_offset": "0x1b91",
@@ -315,8 +315,8 @@
    "jp_offset": "0x1d8f",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "说了也不明白的话、就只能下点猛药了…{00}…嘛、也是没办法",
-   "zh_hex": "15e7ede7bae7c0e7b5ef39e809e7b4e81f02e7c5ef32e7c6ef4de822e252ebede7ba090009e93602e7c0e7b6e7d8e8eae84e000000000000"
+   "zh_text": "说了也不明白的话、{00}就只能下点猛药了……嘛、也是没办法",
+   "zh_hex": "15e7ede7bae7c0e7b5ef39e809e7b4e81f0200e7c5ef32e7c689e822e252ebede7ba0909e93602e7c0e7b6e7d8e8eae84e000000000000"
   },
   {
    "jp_offset": "0x1dd4",
@@ -672,8 +672,8 @@
    "jp_offset": "0x26f3",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "特列斯·克休里那达……您、您难道说…{00}…",
-   "zh_hex": "15e7cfe8b5e7c804e7d5e90eef31e7b7ef2b0909e83502e835e866e82ae7ed09000900000000"
+   "zh_text": "特列斯·克休里那达……您、{00}您难道说……",
+   "zh_hex": "15e7cfe8b5e7c804e7d5e90eef31e7b7ef2b0909e8350200e835e866e82ae7ed090900000000"
   },
   {
    "jp_offset": "0x273f",
@@ -777,8 +777,8 @@
    "jp_offset": "0x2a48",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "赤色彗星夏亚·阿兹纳布尔吗……看来是{00}个不可小看的对手",
-   "zh_hex": "15e9e9e89fe04db5ef37e7d604e7d2e856e882e831e7e1e8020909e7f6d9e7b600e828e7b5e7c4e83ee7f6e7b4e7beae00000000000000000000"
+   "zh_text": "红色彗星夏亚·阿兹纳布尔吗……{00}看来是个够格的对手",
+   "zh_hex": "15e9e3e89fe04db5ef37e7d604e7d2e856e882e831e7e1e802090900e7f6d9e7b6e828e920e824e7b4e7beae00000000000000000000"
   },
   {
    "jp_offset": "0x2a8d",
@@ -819,8 +819,8 @@
    "jp_offset": "0x2ba5",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "来吧、尽管放马过来！赤色彗星！",
-   "zh_hex": "15d9e7d002e8f2e93be86ce84fef36d906e9e9e89fe04db50600000000000000000000"
+   "zh_text": "来吧、尽管放马过来！红色彗星！",
+   "zh_hex": "15d9e7d002e8f2e93be86ce84fef36d906e9e3e89fe04db50600000000000000000000"
   },
   {
    "jp_offset": "0x2bbb",
@@ -889,8 +889,8 @@
    "jp_offset": "0x2da9",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "果然、最后还是你吗……希罗·尤尔",
-   "zh_hex": "15e871e7ef02e8c5e7fee7f7e7b6e7b8e8020909e87be7ecef4bea5fe7e1000000"
+   "zh_text": "果然、最后还是你吗……{00}希罗·尤尔",
+   "zh_hex": "15e871e7ef02e8c5e7fee7f7e7b6e7b8e802090900e87be7ec04ea5fe7e1000000"
   },
   {
    "jp_offset": "0x2deb",
@@ -904,7 +904,7 @@
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "希罗·尤尔……我、竟要败在你的手里吗{00}……",
-   "zh_hex": "15e87be7ecef4bea5fe7e10909efcc02ef2cef2ae88fef29e7b8e7b4ef66ef31e80200090900000000"
+   "zh_hex": "15e87be7ec04ea5fe7e10909efcc02ef2cef2ae88fef29e7b8e7b4ef66ef31e80200090900000000"
   },
   {
    "jp_offset": "0x2ea3",
@@ -939,7 +939,7 @@
    "jp_len": 18,
    "kind": "dialogue",
    "zh_text": "希罗·尤尔……方才是我失礼了",
-   "zh_hex": "15e87be7ecef4bea5fe7e10909efb1e836e7b6efcce8a5eb65e7ba0000"
+   "zh_hex": "15e87be7ec04ea5fe7e10909efb1e836e7b6efcce8a5eb65e7ba0000"
   },
   {
    "jp_offset": "0x2f94",
@@ -960,7 +960,7 @@
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "我上了……希罗·尤尔！",
-   "zh_hex": "15efccef4ce7ba0909e87be7ecef4bea5fe7e1ef970000"
+   "zh_hex": "15efccef4ce7ba0909e87be7ec04ea5fe7e1ef970000"
   },
   {
    "jp_offset": "0x3043",
@@ -981,14 +981,14 @@
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "干得漂亮……希罗·尤尔……",
-   "zh_hex": "15e8d3e80aead0eaa20909e87be7ecef4bea5fe7e1090900000000"
+   "zh_hex": "15e8d3e80aead0eaa20909e87be7ec04ea5fe7e1090900000000"
   },
   {
    "jp_offset": "0x30dd",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "是啊……我的这一死、终将证明一切吧…{00}…",
-   "zh_hex": "15e7b6e7c30909efcce7b4e7b9efb6ef6a02e8e2e84aeba3ef39efb6ef3fe7d009000900000000"
+   "zh_text": "是啊……我的这一死、{00}终将证明一切吧……",
+   "zh_hex": "15e7b6e7c309098be7b4e7b987a70200e8e2e84aeba3ef3987ef3fe7d0090900000000"
   },
   {
    "jp_offset": "0x30fe",
@@ -1064,8 +1064,8 @@
    "jp_offset": "0x3308",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "是啊……我的这一死、终将证明一切吧…{00}…",
-   "zh_hex": "15e7b6e7c30909efcce7b4e7b9efb6ef6a02e8e2e84aeba3ef39efb6ef3fe7d009000900000000"
+   "zh_text": "是啊……我的这一死、{00}终将证明一切吧……",
+   "zh_hex": "15e7b6e7c309098be7b4e7b987a70200e8e2e84aeba3ef3987ef3fe7d0090900000000"
   },
   {
    "jp_offset": "0x331f",
@@ -1519,8 +1519,8 @@
    "jp_offset": "0x3d94",
    "jp_len": 34,
    "kind": "dialogue",
-   "zh_text": "若放任蓝色宇宙就此暴走、更大的悲剧将{00}会降临这个世界",
-   "zh_hex": "15e7e7e86ce89ae07fe89fe8bee8bfe7c5e7caea4fe89002e952bee7b4e9dfecb5e84a00e7e2e943ed1ee7b9e828e83ce8f500000000000000"
+   "zh_text": "若放任蓝色波斯菊就此暴走、{00}更大的悲剧将会降临这个世界",
+   "zh_hex": "15e7e7e86ce89ae07fe89fe9a8e7c8e6d5e7c5e7caea4fe8900200e952bee7b4e9dfecb5e84ae7e2e943ed1ee7b9e828e83ce8f500000000000000"
   },
   {
    "jp_offset": "0x3db6",
@@ -1645,8 +1645,8 @@
    "jp_offset": "0x405d",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "原来如此、说起十字先锋、便是新贵族主{00}义……",
-   "zh_hex": "15e8e4efcfe7f0e7ca02e7ede847ea4ae980ef8be96702e8fae7b6ef8ae930eb5ee95400e8ce09090000000000"
+   "zh_text": "原来如此、说起死亡先锋、便是新贵族主{00}义……",
+   "zh_hex": "15e8e4efcfe7f0e7ca02e7ede847a7ebb2b8e96702e8fae7b6ef8ae930eb5ee95400e8ce09090000000000"
   },
   {
    "jp_offset": "0x4074",

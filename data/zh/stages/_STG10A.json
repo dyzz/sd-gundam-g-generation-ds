@@ -1,7 +1,7 @@
 {
  "file": "_STG10A.bin",
  "source_size": 58972,
- "built_size": 64873,
+ "built_size": 64866,
  "edits": [
   {
    "jp_offset": "0x15d6",
@@ -1113,8 +1113,8 @@
    "jp_offset": "0x3177",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "这样一来、我就再也不会忘掉了、是吗…{00}…",
-   "zh_hex": "15e7b9e7daefb6efcf02efcce7c5e80be7c0e7b5e7e2ea4de9d3e7ba02e7b6e80209000900000000000000"
+   "zh_text": "这样一来、我就再也不会忘掉了、{00}是吗……",
+   "zh_hex": "15e7b9e7da87d9028be7c5e80be7c0e7b5e7e2ea4de9d3e7ba0200e7b6e802090900000000000000"
   },
   {
    "jp_offset": "0x31b4",
@@ -2317,8 +2317,8 @@
    "jp_offset": "0xc08e",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "要和队长您交战、我心里实在不太情愿…{00}…",
-   "zh_hex": "15ef2ae7d3e7c9ef34e835e861ef2802efcce82def31e87fef29e7b5e86ae88be9610900090000000000"
+   "zh_text": "要和队长您交战、{00}我心里实在不太情愿……",
+   "zh_hex": "15ef2ae7d3e7c9ef34e835e861ef2802008be82def31e87fef29e7b5e86ae88be96109090000000000"
   },
   {
    "jp_offset": "0xc0c8",
@@ -2499,8 +2499,8 @@
    "jp_offset": "0xc675",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "不……刚才那个少女、还有卡缪·维丹…{00}…",
-   "zh_hex": "15e7b50909e8bce836e7b7e828efacefad02e7f7e7cbe801e917ef4bea54eca6090009000000000000"
+   "zh_text": "不……刚才那个少女、{00}还有卡缪·维丹……",
+   "zh_hex": "15e7b50909e8bce836e7b7e828b1b00200e7f7e7cbe801e91704ea54eca60909000000000000"
   },
   {
    "jp_offset": "0xc689",

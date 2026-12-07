@@ -1,7 +1,7 @@
 {
  "file": "_STG19B_1.bin",
  "source_size": 33732,
- "built_size": 35367,
+ "built_size": 35355,
  "edits": [
   {
    "jp_offset": "0x1472",
@@ -387,8 +387,8 @@
    "jp_offset": "0x1d5b",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "怎么了、穆少佐！？",
-   "zh_hex": "15e7f2e7bde7ba02eb10efacefbaef97050000"
+   "zh_text": "怎么了、弗拉加少佐！？",
+   "zh_hex": "15e7f2e7bde7ba02e9b5e7c2e854b1a3ef97050000"
   },
   {
    "jp_offset": "0x1d83",
@@ -415,8 +415,8 @@
    "jp_offset": "0x1e06",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "基拉！快去追穆少佐！！",
-   "zh_hex": "15e829e7c2ef97e85fe7ebe8ddeb10efacefbaef97ef970000"
+   "zh_text": "基拉！快去追弗拉加少佐！！",
+   "zh_hex": "15e829e7c2ef97e85fe7ebe8dde9b5e7c2e854b1a3ef97ef970000"
   },
   {
    "jp_offset": "0x1e1a",
@@ -443,8 +443,8 @@
    "jp_offset": "0x1eb7",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "这点战果、还不值得您这般夸奖",
-   "zh_hex": "15e7b9e822ef28e87102e7f7e7b5ec48e80ae835e7b9e063e03bec5c0000"
+   "zh_text": "这种程度的战术、{00}还不值得您夸奖",
+   "zh_hex": "15e7b9e7d1ea7de96de7b4ef28ebce0200e7f7e7b5ec48e80ae835e03bec5c0000"
   },
   {
    "jp_offset": "0x1efa",
@@ -660,8 +660,8 @@
    "jp_offset": "0x23eb",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "看来、隼人舰长把指挥权交给你、果然是{00}正确的",
-   "zh_hex": "15e7f6efcf02ea35efb2e7d4ef34e81be8c0e949eb39e861e839e7b802e871e7efe7b600ef3be88ce7b40000"
+   "zh_text": "看来、隼人馆长把指挥权交给你、果然是{00}正确的",
+   "zh_hex": "15e7f6efcf02ea35b4e160ef34e81be8c0e949eb39e861e839e7b802e871e7efe7b600ef3be88ce7b40000"
   },
   {
    "jp_offset": "0x2415",
@@ -680,8 +680,8 @@
    "jp_offset": "0x2456",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "和娜塔尔她相比、我这点指挥官的本事…{00}…",
-   "zh_hex": "15e7d3e7eae945e7e1e88ee8b1e825028be7b9e822e8c0e9498fe7b4d2a9090009000000000000"
+   "zh_text": "和娜塔尔她相比、{00}我这点指挥官的本事……",
+   "zh_hex": "15e7d3e7eae945e7e1e88ee8b1e82502008be7b9e822e8c0e9498fe7b4d2a90909000000000000"
   },
   {
    "jp_offset": "0x248c",
@@ -701,8 +701,8 @@
    "jp_offset": "0x24dc",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "能击退主天使号、是因为大家齐心协力…{00}…",
-   "zh_hex": "15e7c6e7cce880e954e844e83fe83302e7b6ef33e7c1efa5e7dfe924e82de8f6efb00900090000"
+   "zh_text": "能击退主天使号、{00}是因为大家齐心协力……",
+   "zh_hex": "15e7c6e7cce880e954e844e83fe8330200e7b6ef33e7c1bee7dfe924e82de8f6da09090000"
   },
   {
    "jp_offset": "0x24fa",
@@ -770,8 +770,8 @@
    "jp_offset": "0x26a9",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "拉米亚斯舰长！进入殖民地的穆少佐、让{00}人担心！",
-   "zh_hex": "15e7c2e878e7d6e7c8e7d4ef34ef97e892e891e8a9ef38ef63e7b4eb10efacefba02e7f900efb2e9fde82def970000"
+   "zh_text": "拉米亚斯舰长！{00}进入殖民地的弗拉加少佐、让人担心！",
+   "zh_hex": "15e7c2e878e7d6e7c8e7d4ef340600e892e891e8a9ef38bfe7b4e9b5e7c2e854b1a302e7f9b4e9fde82d060000"
   },
   {
    "jp_offset": "0x26c6",
@@ -897,8 +897,8 @@
    "jp_offset": "0x2a52",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "关、关键……！关键在我手上、就在我这{00}里！",
-   "zh_hex": "15e8bb02e8bbeb710909ef97e8bbeb71ef29efccef66ef4c02e7c5ef29efcce7b900ef31ef970000"
+   "zh_text": "钥、钥匙……！{00}钥匙在我手上！",
+   "zh_hex": "15e78e02e78ee3d709090600e78ee3d7ef298baeb2060000"
   },
   {
    "jp_offset": "0x2a6a",
@@ -1157,8 +1157,8 @@
    "jp_offset": "0x323e",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "伤势虽然不深、但切莫勉强、穆少佐",
-   "zh_hex": "15e8f9e8fde8b8e7efe7b5eb0d02e7dbef3feba0eb2ae8ad02eb10efacefba0000"
+   "zh_text": "伤势虽然不深、但切莫勉强、弗拉加少佐",
+   "zh_hex": "15e8f9e8fde8b8e7efe7b5eb0d02e7dbef3feba0eb2ae8ad02e9b5e7c2e854b1a30000"
   },
   {
    "jp_offset": "0x325a",

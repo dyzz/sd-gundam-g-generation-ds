@@ -1,7 +1,7 @@
 {
  "file": "_STG14A.bin",
  "source_size": 41340,
- "built_size": 45283,
+ "built_size": 45281,
  "edits": [
   {
    "jp_offset": "0x14c0",
@@ -252,8 +252,8 @@
    "jp_offset": "0x1be2",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "原来如此……当年的赤色彗星、已经死了{00}吗",
-   "zh_hex": "15e8e4d9e7f0e7ca0909c4e909e7b4e9e9e89fe04db502ef3ae8b7a7e7ba00e8020000000000000000"
+   "zh_text": "原来如此……当年的红色彗星、已经死了{00}吗",
+   "zh_hex": "15e8e4d9e7f0e7ca0909c4e909e7b4e9e3e89fe04db502ef3ae8b7a7e7ba00e8020000000000000000"
   },
   {
    "jp_offset": "0x1bf9",
@@ -1008,8 +1008,8 @@
    "jp_offset": "0x3074",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "赤色彗星、夏亚先生、是吧？",
-   "zh_hex": "15e9e9e89fe04db502ef37e7d6b8b602e7b6e7d0050000000000"
+   "zh_text": "红色彗星、夏亚先生、是吧？",
+   "zh_hex": "15e9e3e89fe04db502ef37e7d6b8b602e7b6e7d0050000000000"
   },
   {
    "jp_offset": "0x309e",
@@ -1036,15 +1036,15 @@
    "jp_offset": "0x30fb",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "……卡缪！？方才那些话、你都听见了…{00}…",
-   "zh_hex": "150909e801e917ef9705efb1e836e7b7e8a4e81f02e7b8e840e8d1e85ce7ba0900090000"
+   "zh_text": "……卡缪！？方才那些话、{00}你都听见了……",
+   "zh_hex": "150909e801e9170605d0e836e7b7e8a4e81f0200e7b8e840e8d1e85ce7ba09090000"
   },
   {
    "jp_offset": "0x312d",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "大尉您、就是吉翁那个赤色彗星、这事是{00}真的吗！？",
-   "zh_hex": "15be86e83502e7c5e7b6e7d9ee88e7b7e828e9e9e89fe04db502e7b9a9e7b600e820e7b4e8020605000000000000000000000000"
+   "zh_text": "大尉您、就是吉翁那个红色彗星、这事是{00}真的吗！？",
+   "zh_hex": "15be86e83502e7c5e7b6e7d9ee88e7b7e828e9e3e89fe04db502e7b9a9e7b600e820e7b4e8020605000000000000000000000000"
   },
   {
    "jp_offset": "0x316d",

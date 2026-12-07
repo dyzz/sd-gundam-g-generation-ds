@@ -1,7 +1,7 @@
 {
  "_about": "Composable glyph relocation/mint plan for the reviewed chapter titles. Nine characters used only by renderA encyclopedia biographies move into candidate-ROM-token-free JP-band cells; one title character reuses its registered ZH cell. Their freed ZH cells, three further reclaimed cells, one unused ZH cell, and one zero-demand redundant two-byte ellipsis cell receive every title glyph required by both the stage-card renderA path and the save/load-slot trampoline path. The committed atlas is the layer's source; normal builds apply this layer in memory. Every payload is a GameHanFont 12px cell written by build/regenerate_gamehanfont_atlas.py (the three former promotions of native JP-band cells are mints of the same face).",
- "source_atlas_sha256": "36df8a03adb7ee697eeca5a52d46df1aaa99a78b362fab66fd6beb6418889d0c",
- "target_atlas_sha256": "4c9aa87167e20bf84f7d3fa07146a31853063bdd83379fd2bfcd82b0cb76b194",
+ "source_atlas_sha256": "ad5c9788efd67f7d2a07ab6cf2e1f54551f6d6cd68de102d10d0920182bddbe7",
+ "target_atlas_sha256": "a0ad46f80030169c6d71b0c22f5dad48e8278a9056ced1a4ec9e3c68c958997a",
  "candidate_rom": {
   "path_hint": "/private/tmp/sdgundam-pr24-baseline.nds",
   "sha1": "06c86732ebf14e6c7f4d660157a01a742ae6c683",

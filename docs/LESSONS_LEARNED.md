@@ -1158,3 +1158,22 @@ portrait's right frame edge; and `456..459` is the third portrait's right frame
 edge. Do not infer capacity from a one-/two-portrait capture or a 4bpp-only OAM
 calculation, and do not extend this safety claim to `920+` (the right-choice
 bracket already owns `920..923`).
+
+### G15. An address inside a text payload is not text (the M3 briefing-pointer corruption)
+
+Phase M3 (`build/move_mode1_glyphs.py`) rewrote every glyph token of every
+`payload_hex` to move mode1-only hanzi into the JP band.  `event_text.json`
+briefing lines are not text, though: after the `0x15` they hold a little-endian
+address into resident pool B (`15 [u32][01 pads] 00`).  The tokenizer read those
+four bytes as glyph tokens, "moved" the ones that matched a moved character, and
+so changed 14 addresses.  Every one still pointed inside pool B, so the build,
+the byte-length locks and the coverage gates stayed green; in game the briefing
+drew the middle or tail of some other sentence (「君！」, a stray line).  Two more
+pointers were off by one, landing on a string's second byte.
+
+Rule: before rewriting tokens in a payload, split it into its line kinds and
+touch only the text lines (`utils.text_codec.iter_event_lines`; `sweep_terms.py`
+and `move_mode1_glyphs.py` both use it).  Check pointers against what they point
+at, not only that they stay in range: gate `briefing_pointer_targets` requires
+each built pointer to land on a string start (or after its 0x01 pads), and the
+self-test moves one pointer by a byte and expects that gate to go red.

@@ -1,7 +1,7 @@
 {
  "file": "_STG13A.bin",
  "source_size": 59480,
- "built_size": 65329,
+ "built_size": 65317,
  "edits": [
   {
    "jp_offset": "0x1354",
@@ -1043,8 +1043,8 @@
    "jp_offset": "0x2e95",
    "jp_len": 12,
    "kind": "dialogue",
-   "zh_text": "『泽诺比亚？』",
-   "zh_hex": "150ce984e972e825e7d6050d0000"
+   "zh_text": "『芝诺比娅？』",
+   "zh_hex": "150ce805e972e825e6be050d0000"
   },
   {
    "jp_offset": "0x2ec5",
@@ -1071,8 +1071,8 @@
    "jp_offset": "0x2f46",
    "jp_len": 34,
    "kind": "dialogue",
-   "zh_text": "代号X……泽诺比亚、从恶灵军团中遗落{00}的碎片",
-   "zh_hex": "15e8e7e833eed90909e984e972e825e7d602e88ae7deeaebe7e0ea5ec0eba9e92a00e7b4ebe0ee5e0000000000"
+   "zh_text": "代号X……芝诺比娅、从恶灵军团中遗落{00}的碎片",
+   "zh_hex": "15e8e7e833eed90909e805e972e825e6be02e88ae7deeaebe7e0ea5ec0eba9e92a00e7b4ebe0ee5e0000000000"
   },
   {
    "jp_offset": "0x2f68",
@@ -1183,8 +1183,8 @@
    "jp_offset": "0x3272",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "那股能力……是∀系统……",
-   "zh_hex": "15e7b7edace7c6efb00909e7b6effee941e929090900000000"
+   "zh_text": "那股能力……是倒A系统……",
+   "zh_hex": "15e7b7edace7c6efb00909e7b6e848ea9ce941e929090900000000"
   },
   {
    "jp_offset": "0x3285",
@@ -1904,8 +1904,8 @@
    "jp_offset": "0xae1c",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "因此、迪安娜女王与{SLOT:4225}耶尔·海姆的存在、{00}都可能成为不确定因素",
-   "zh_hex": "15ef33e7ca02ea11e7fce7eab0e884e832efa1ea31e7e104e91be823e7b4e993ef290200e840e7c4e7c6e837e7c1e7b5e88ce867ef33ec86000000000000"
+   "zh_text": "因此、迪安娜女王与琪耶尔·海姆的{00}存在、可能成为不确定因素",
+   "zh_hex": "15ef33e7ca02ea11e7fce7eab0e884e832efa1ea31e7e104e91be823e7b400e993ef2902e7c4e7c6e837e7c1e7b5e88ce867ef33ec86000000000000"
   },
   {
    "jp_offset": "0xae37",
@@ -2324,8 +2324,8 @@
    "jp_offset": "0xb91c",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "既然迪安娜大人已经被阿格里帕掳走了…{00}…",
-   "zh_hex": "15e8c4e7efea11e7fce7eaefa5efb2ef3ae8b7e7f1e7d2e824ef31eb01e2f7e890e7ba0900090000000000"
+   "zh_text": "既然迪安娜大人已经被阿格里帕掳走{00}了……",
+   "zh_hex": "15e8c4e7efea11e7fce7eabeb4ef3ae8b7e7f1e7d2e824ef31eb01e2f7e89000e7ba09090000000000"
   },
   {
    "jp_offset": "0xb933",
@@ -2457,8 +2457,8 @@
    "jp_offset": "0xbbfb",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "像这样直接面对面地交谈、还是头一回…{00}…",
-   "zh_hex": "15e8e9e7b9e7dae875efcee862e7bee862ef63e861eaf402e7f7e7b6e92eefb6ef52090009000000000000"
+   "zh_text": "像这样直接面对面地交谈、{00}还是头一回……",
+   "zh_hex": "15e8e9e7b9e7dae875b7e862e7bee862bfe861eaf40200e7f7e7b6e92e878c0909000000000000"
   },
   {
    "jp_offset": "0xbc3c",
@@ -2632,8 +2632,8 @@
    "jp_offset": "0xc048",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "像这样直接面对面地交谈、还是头一回…{00}…",
-   "zh_hex": "15e8e9e7b9e7dae875efcee862e7bee862ef63e861eaf402e7f7e7b6e92eefb6ef52090009000000000000"
+   "zh_text": "像这样直接面对面地交谈、{00}还是头一回……",
+   "zh_hex": "15e8e9e7b9e7dae875b7e862e7bee862bfe861eaf40200e7f7e7b6e92e878c0909000000000000"
   },
   {
    "jp_offset": "0xc089",
@@ -2954,8 +2954,8 @@
    "jp_offset": "0xc7e2",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "若一切都已经理顺、那也就用不着你了…{00}…普露兹",
-   "zh_hex": "15e7e7efb6ef3fe840ef3ae8b7e872eab402e7b7e7c0e7c5efb3e7b5e86de7b8e7ba090009e838e858e856000000000000"
+   "zh_text": "若一切都已经理顺、{00}那也就用不着你了……普露兹",
+   "zh_hex": "15e7e787ef3fe840ef3ae8b7e872eab40200e7b7e7c0e7c5d8e7b5e86de7b8e7ba0909e838e858e856000000000000"
   },
   {
    "jp_offset": "0xc841",

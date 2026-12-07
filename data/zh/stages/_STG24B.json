@@ -1,7 +1,7 @@
 {
  "file": "_STG24B.bin",
  "source_size": 46952,
- "built_size": 48493,
+ "built_size": 48488,
  "edits": [
   {
    "jp_offset": "0x1731",
@@ -644,8 +644,8 @@
    "jp_offset": "0x286d",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "我对父亲的那份心意、竟然输给了他们…{00}…！？",
-   "zh_hex": "15efcce7bee888e894e7b4e7b7ea22e82def3c02ef2ce7efe8b9e839e7bae80ce7bb090009ef9705000000"
+   "zh_text": "我对父亲的那份心意、{00}竟然输给了他们……！？",
+   "zh_hex": "158be7bee888e894e7b4e7b7ea22e82def3c0200ef2ce7efe8b9e839e7bae80ce7bb09090605000000"
   },
   {
    "jp_offset": "0x28ce",
@@ -1302,8 +1302,8 @@
    "jp_offset": "0x8c81",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "我对父亲的那份心意、竟然输给了他们…{00}…！？",
-   "zh_hex": "15efcce7bee888e894e7b4e7b7ea22e82def3c02ef2ce7efe8b9e839e7bae80ce7bb090009ef9705000000"
+   "zh_text": "我对父亲的那份心意、{00}竟然输给了他们……！？",
+   "zh_hex": "158be7bee888e894e7b4e7b7ea22e82def3c0200ef2ce7efe8b9e839e7bae80ce7bb09090605000000"
   },
   {
    "jp_offset": "0x8d22",
@@ -1316,8 +1316,8 @@
    "jp_offset": "0x8d55",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "泽诺比亚！？",
-   "zh_hex": "15e984e972e825e7d6060500000000"
+   "zh_text": "芝诺比娅！？",
+   "zh_hex": "15e805e972e825e6be060500000000"
   },
   {
    "jp_offset": "0x8d8c",
@@ -1813,8 +1813,8 @@
    "jp_offset": "0x9bd0",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "不过、我们主天使队的战斗虽就此告终…{00}…",
-   "zh_hex": "15e7b5ef3602efcce7bbe954e844e83fe7c9e7b4ef28e7ffe8b8e7c5e7cae8e5e8e2090009000000"
+   "zh_text": "不过、{00}我们主天使队的战斗虽就此告终……",
+   "zh_hex": "15e7b5ef3602008be7bbe954e844e83fe7c9e7b4ef28e7ffe8b8e7c5e7cae8e5e8e20909000000"
   },
   {
    "jp_offset": "0x9be9",

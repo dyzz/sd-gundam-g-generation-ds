@@ -108,6 +108,16 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   belong to the names: no other text may draw an allocated one (gate
   `idcmd_name_glyphs`), and a name edit that adds a character reruns
   `build/generate_idname_glyphs.py`.
+* **`data/zh/event_text.json` lines are of two kinds** (`utils.text_codec.iter_event_lines`):
+  inline text `…00`, and pointer lines `[u32 → pool B][01 pads]00` that the briefing hook
+  (cave 0x18F480; source / pointer ranges at arm9 0x18F4C4 = `BRIEFING_SOURCE_RANGE`,
+  `BRIEFING_POINTER_RANGE`) follows into `placements/briefing_blobs.json`.  A pointer is
+  NOT text: never token-rewrite, sweep or re-encode its bytes.  Phase M3's mode1 move did
+  exactly that (a 4-byte address read as glyph tokens), silently redirecting 14 briefing
+  lines into the wrong string (2026-12-07; restored from 3e19ff2^).  Every tool that edits
+  event payloads goes through `iter_event_lines`; gate `briefing_pointer_targets` checks
+  every built pointer lands on a string start (or after its 0x01 pads).  Pool B is full
+  (~55 B of holes): an entry's blobs are contiguous, so a rewrite must fit its own span.
 * Never emit 2-byte tokens with low byte 0x00; 0x15-low only outside stage scripts.
 * Digits/`+`/`%` on trampoline surfaces: use the ZH-band atlas glyphs
   (`+`=4158 `2`=4159 `0`=2680 `4`=2939 `%`=3001 …), NOT renderB digit bytes, or they
@@ -141,7 +151,10 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   token-free, scope-tested).  A hanzi that only `utils.capacity.MODE1_ONLY`
   sources use can leave the ZH band: `build/move_mode1_glyphs.py BUILT.nds --jp
   JP.nds` moves every such character into `data/font/mode1_glyphs.json` and
-  rewrites the payloads (scope test `test/test_mode1_glyphs.py`).  Run it when
+  rewrites the payloads (scope test `test/test_mode1_glyphs.py`).  The ZH cell a mint
+  vacates (`from_slot`) is free for bank text and may be re-registered by a
+  non-mint character (2026-12-07: 芝 槲 狐 狸 寂 荆 寞 蜂); the regenerator then draws its
+  new owner.  Run it when
   `python -m utils.capacity` shows the ZH band running low.  A mint takes over its
   cell's JP identity: when text later needs that JP glyph back (2026-12-07: ヴ, slot
   342, for the credits' ヴァンガード), retarget the mint to another free cell

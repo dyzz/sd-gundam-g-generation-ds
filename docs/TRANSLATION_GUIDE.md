@@ -89,6 +89,19 @@ the pilot table (`characters.json`) and unit table (`units.json`): 古恩→格�
 Mk-Ⅱ/Ⅱ/Ⅲ→Mk2/2/3. Kept out of the file: 吉恩 (also ZAFT's GINN ジン), 肯加纳姆
 (ゲンガナム the city).  ドゥガチ = 杜加奇 everywhere (owner confirmed 2026-12-07; the bios' 德卡契 swept).
 
+**Refined-translation rulings (2026-12-07, from the sdgundam-recomp zh-Hans worksheets;
+each checked against the JP of every hit):** 蓝色宇宙→蓝色波斯菊 (ブルーコスモス) ·
+格拉克斯→克拉克斯 (クラックス) · 提提妮斯→迪妮丝 · 十字先锋→死亡先锋 (クロスボーン·バンガード) ·
+泽诺比亚→芝诺比娅 · 银色女王→白银女王 · 隼人舰长/隼人队长→隼人馆长 (ハヤト館長) ·
+蕾蒂·安大佐→蕾蒂·安特佐 (OZ 特佐) · 穆少佐→弗拉加少佐 (where the JP says フラガ少佐;
+ムウ stays 穆) · ∀系统→倒A系统 (JP katakana システム·ターンA, not the ∀ glyph) ·
+冯·西蒂/冯城→冯市 · 米斯尔托→槲寄生 · 生体头脑→生体脑 · 刺激性气体→催泪瓦斯 ·
+闪电伯爵→闪电男爵 · 罗兰·瑟阿克→罗兰·赛亚克 · 奥德穆拉→奥多姆拉 · 赤色彗星→红色彗星.
+The worksheets' 希罗·唯 was NOT adopted: the owner ruling below keeps 希罗·尤尔, and
+`term_sweeps.json` now enforces it (希罗·唯 / 希罗·尤伊 → 希罗·尤尔).  ID-command names
+whose JP is a span of a cut-in line were realigned with the cut-in (idn 185 就来展现一次奇迹吧！,
+305 我会守护的……守护大家, 476 我已找到葬身之地).
+
 **Not sweeps (context-dependent):** 特殊演習 and 特別演習 are TWO DIFFERENT JP menu
 items (hidden vs-Archangel exercise vs free-battle special exercise) — each line
 follows ITS OWN jp reference. 零/零式: Heero's ZERO(-System) lines are 零式; the
@@ -98,8 +111,8 @@ cross-surface name budget).
 
 **Owner rejections (do NOT "fix" these):** 强尼莱汀 has no dot; 劳·鲁·克鲁泽 keeps
 the short mainland form; 希罗·尤尔 (moegirl page title — the 尤伊 forms are
-annotation-only); 零式系统 not MD零式系统 (pool budget); 高达Mk20号机 stays (104px
-budget); 格拉克斯德卡契 has no dot.
+annotation-only; re-affirmed 2026-12-07 over the recomp worksheets' 希罗·唯); 零式系统
+not MD零式系统 (pool budget); 高达Mk20号机 stays (104px budget); 克拉克斯杜加奇 has no dot.
 
 **Burst-variant pilot names (OWNER RULING 2026-07-18; glyph part superseded
 2026-12-06):** keep the full JP-faithful forms — 阿斯兰（SEED）, 基拉（SEED）,
@@ -154,7 +167,8 @@ Weapon-name canon follows biligame unit pages (光束薙刀, 榴弹发射器, �
 ## 3. Style rules (font-imposed + editorial)
 
 Hard constraints (unrenderable if violated — the encoder rejects them):
-* `、` for every pause — **the font has no `，`**; no `～`; `……` in even pairs; full-width
+* `、` for every pause — **the font has no `，`**; no `～`; `……` in even pairs, never split
+  across a line break (2026-12-07: 202 split pairs re-broken); full-width
   `！？`; `·` between name parts; no spaces (use a blank cell only where a gap is required).
 * Every character must exist in the glyph atlas; missing hanzi are added as new atlas glyphs
   (Noto Sans CJK SC, size 13, alpha 110 — the matched raster style) into verified-free
@@ -167,7 +181,7 @@ Editorial:
 * Speech-register: drop Japanese politeness suffixes; person names without honorifics;
   standard renderings for battle idioms (くらえ！→接招！/看招！; 行くぞ！→上！),
   onomatopoeia conventions (くっ→唔).
-* Library bios (人物/机体图鉴, `data/zh/files/library/*_bios.json`) were re-translated sentence by sentence from the JP (2026-12-06): plain encyclopedia prose, no 翻译腔; full names where the JP uses full names (夏亚·阿兹纳布尔, 帕普提马斯·西罗克), short roster names otherwise; マウンテン·サイクル = 山脉循环, グリプス戦争/戦役 = 格里普斯战役, トランスフェイズ装甲 = TP装甲, the game series is G世代. The JP decode still shows a few codebook confusions (愛→受, 請→議, 超→頂, ヨ→ョ); translate the intended word. Edit bios through `build/reflow_bios.py` (draft JSON → `check` → `apply`), never by hand-placing breaks. A character missing from the font is minted rather than paraphrased (2026-12-06: 版 馆 拷 讽 笔 邮 蜘蛛 裙 叉 龟 渔 魄 肤 绊 羁 鸣): add it to `data/font/bio_glyphs.json` on a free token-safe JP-band cell, register it in `charmap.json`, run `build/regenerate_gamehanfont_atlas.py`; bio-only characters must not be used in any other text.
+* Library bios (人物/机体图鉴, `data/zh/files/library/*_bios.json`) were re-translated sentence by sentence from the JP (2026-12-06): plain encyclopedia prose, no 翻译腔; full names where the JP uses full names (夏亚·阿兹纳布尔, 帕普提马斯·西罗克), short roster names otherwise; マウンテン·サイクル = 山脉循环, グリプス戦争/戦役 = 格里普斯战役, トランスフェイズ装甲 = TP装甲, the game series is G世代. The JP decode still shows a few codebook confusions (愛→受, 請→議, 超→頂, ヨ→ョ); translate the intended word. Edit bios through `build/reflow_bios.py` (draft JSON → `check` → `apply`), never by hand-placing breaks. A character missing from the font is minted rather than paraphrased (2026-12-06: 版 馆 拷 讽 笔 邮 蜘蛛 裙 叉 龟 渔 魄 肤 绊 羁 鸣): add it to `data/font/bio_glyphs.json` on a free token-safe JP-band cell, register it in `charmap.json`, run `build/regenerate_gamehanfont_atlas.py`; a bio mint may also serve other renderA-direct sources (`utils.capacity.MODE1_ONLY`: stage / EV / briefing text, 2026-12-07) once listed in its `allowed_text_sources`, never a trampoline surface.
 * Famous quotes (cut-ins) use the community-canonical Chinese renderings — they were
   individually web-verified rather than freshly translated.
 * Consistency sweeps run *across* surfaces: a name fixed in dialogue must also be fixed in

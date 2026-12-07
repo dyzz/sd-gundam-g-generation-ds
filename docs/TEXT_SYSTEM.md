@@ -74,6 +74,11 @@ hanzi) does the same for every hanzi only mode1 sources draw (stage/EV dialogue,
 briefings, ID details, cut-ins): `build/move_mode1_glyphs.py` moves them out of the ZH
 band, rewriting the token of each `zh_hex` / `payload_hex` in place (stage `script` /
 `gameplay` edits excluded), so the ZH band keeps free slots for trampoline text.
+In `event_text.json` only inline lines are rewritten: a briefing pointer line holds a
+pool-B address, not text (`text_codec.iter_event_lines`; the first M3 run rewrote 14
+of those addresses, gate `briefing_pointer_targets` now pins them).  The vacated
+`from_slot` cells are the ZH band's free cells: a new bank-safe hanzi is registered
+on one of them (`python -m utils.capacity` lists them).
 
 **Render dispatch**: the drawer (`0x02013220`) picks renderA or renderB per string context
 (ctx+0x64 bit0). The renderB glyph fetch routes through the **trampoline** at `0x0211A2A0`

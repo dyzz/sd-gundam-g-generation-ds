@@ -1,16 +1,8 @@
 {
  "file": "_STG10SP.bin",
  "source_size": 62912,
- "built_size": 67475,
+ "built_size": 67476,
  "edits": [
-  {
-   "jp_offset": "0xcecd",
-   "jp_len": 1,
-   "kind": "gameplay",
-   "what": "倒X（ターンX / Turn X）获得条件：移除 LV30 门槛",
-   "why": "第三路线 10SP：先击坠月光蝶形态的金卡拉姆使倒X变回普通形态，再由 8 名合资格驾驶员（特列斯/杰克斯/ゼロ/瑟蕾因/捷利特/松永/莱汀/西玛）之一（不组队）击坠普通形态即可获得倒X。授予倒X的判定子程序中，`CALL 取驾驶员等级(api[0x2d]) ; PUSH #30 ; GE`（等级≥30）是唯一的等级门槛，且 8 人共用此子程序。把该 PUSH 的立即数由 0x1e(30) 改为 0x00 后判定变为『等级≥0』＝任意等级，一处改动即对全部 8 人生效。仅改 1 字节、不改变任何操作码/长度/跳转目标，事件脚本控制流与日版保持同构。",
-   "zh_hex": "00"
-  },
   {
    "jp_offset": "0x191e",
    "jp_len": 34,
@@ -1226,8 +1218,8 @@
    "jp_offset": "0x378a",
    "jp_len": 10,
    "kind": "dialogue",
-   "zh_text": "穆少佐……？",
-   "zh_hex": "15eb10efacefba0909050000"
+   "zh_text": "弗拉加少佐……？",
+   "zh_hex": "15e9b5e7c2e854b1a30909050000"
   },
   {
    "jp_offset": "0x37af",
@@ -1394,8 +1386,8 @@
    "jp_offset": "0x3b46",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "芙蕾……你……你能平安、能平安无事…{00}…",
-   "zh_hex": "15e9d7e84c0909e7b80909e7b8e7c6e887e7fc02e7c6e887e7fce7dcefb80900090000"
+   "zh_text": "芙蕾……你……你能平安、{00}能平安无事……",
+   "zh_hex": "15e9d7e84c0909e7b80909e7b8e7c6e887e7fc0200e7c6e887e7fce7dca909090000"
   },
   {
    "jp_offset": "0x3b7a",
@@ -1946,8 +1938,8 @@
    "jp_offset": "0x47d3",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "奥古那边、有赤色彗星、还有高达小队坐{00}镇……",
-   "zh_hex": "15e82be84de7b7e89902e7cbe9e9e89fe04db502e7f7e7cbe812ef2be83ee7c9ecc300e3a20909000000"
+   "zh_text": "奥古那边、有红色彗星、还有高达小队坐{00}镇……",
+   "zh_hex": "15e82be84de7b7e89902e7cbe9e3e89fe04db502e7f7e7cbe812ef2be83ee7c9ecc300e3a20909000000"
   },
   {
    "jp_offset": "0x47ea",
@@ -2004,6 +1996,14 @@
    "kind": "dialogue",
    "zh_text": "唔……！",
    "zh_hex": "15e81d0909ef970000"
+  },
+  {
+   "jp_offset": "0xcecd",
+   "jp_len": 1,
+   "kind": "gameplay",
+   "what": "倒X（ターンX / Turn X）获得条件：移除 LV30 门槛",
+   "why": "第三路线 10SP：先击坠月光蝶形态的金卡拉姆使倒X变回普通形态，再由 8 名合资格驾驶员（特列斯/杰克斯/ゼロ/瑟蕾因/捷利特/松永/莱汀/西玛）之一（不组队）击坠普通形态即可获得倒X。授予倒X的判定子程序中，`CALL 取驾驶员等级(api[0x2d]) ; PUSH #30 ; GE`（等级≥30）是唯一的等级门槛，且 8 人共用此子程序。把该 PUSH 的立即数由 0x1e(30) 改为 0x00 后判定变为『等级≥0』＝任意等级，一处改动即对全部 8 人生效。仅改 1 字节、不改变任何操作码/长度/跳转目标，事件脚本控制流与日版保持同构。",
+   "zh_hex": "00"
   },
   {
    "jp_offset": "0xd57a",

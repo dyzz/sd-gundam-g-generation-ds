@@ -1,7 +1,7 @@
 {
  "file": "_STGSP3B.bin",
  "source_size": 39196,
- "built_size": 41329,
+ "built_size": 41322,
  "edits": [
   {
    "jp_offset": "0x173c",
@@ -980,8 +980,8 @@
    "jp_offset": "0x2f49",
    "jp_len": 14,
    "kind": "dialogue",
-   "zh_text": "多蒙、我们成功了……！",
-   "zh_hex": "15e7e9e94202efcce7bbe837e9b1e7ba0909ef970000"
+   "zh_text": "多蒙、你成功了……！",
+   "zh_hex": "15e7e9e94202e7b8e837e9b1e7ba0909060000"
   },
   {
    "jp_offset": "0x2f78",
@@ -1099,8 +1099,8 @@
    "jp_offset": "0x31f7",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "真是对不起、玲、让你受了这么多的苦…{00}…",
-   "zh_hex": "15e820e7b6e7bee7b5e84702eee402e7f9e7b8e8c8e7bae7b9e7bde7e9e7b4e9e6090009000000"
+   "zh_text": "真是对不起、玲、{00}让你受了这么多的苦……",
+   "zh_hex": "15e820e7b6e7bee7b5e84702eee40200e7f9e7b8e8c8e7bae7b9e7bde7e9e7b4e9e60909000000"
   },
   {
    "jp_offset": "0x3217",
@@ -1169,8 +1169,8 @@
    "jp_offset": "0x33bf",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "能够打倒恶魔高达、全靠大家齐心协力…{00}…",
-   "zh_hex": "15e7c6e920e7f5e848e7dee8d8e812ef2b02efb4e8c7efa5e7dfe924e82de8f6efb009000900000000000000"
+   "zh_text": "能够打倒恶魔高达、{00}全靠大家齐心协力……",
+   "zh_hex": "15e7c6e920e7f5e848e7dee8d8e812ef2b0200bbe8c7bee7dfe924e82de8f6da090900000000000000"
   },
   {
    "jp_offset": "0x33da",
@@ -1211,8 +1211,8 @@
    "jp_offset": "0x87b2",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "明明已经打倒了恶魔高达、新日本却还…{00}…",
-   "zh_hex": "15ef39ef39ef3ae8b7e7f5e848e7bae7dee8d8e812ef2b02ef8ae98aefa6eadfe7f70900090000000000"
+   "zh_text": "明明已经打倒了恶魔高达、{00}新日本却还……",
+   "zh_hex": "15ef39ef39ef3ae8b7e7f5e848e7bae7dee8d8e812ef2b0200ef8ae98ad2eadfe7f709090000000000"
   },
   {
    "jp_offset": "0x87f6",

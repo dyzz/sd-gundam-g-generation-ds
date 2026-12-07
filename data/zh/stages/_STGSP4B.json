@@ -1,7 +1,7 @@
 {
  "file": "_STGSP4B.bin",
  "source_size": 39600,
- "built_size": 42341,
+ "built_size": 42312,
  "edits": [
   {
    "jp_offset": "0x43aa",
@@ -42,8 +42,8 @@
    "jp_offset": "0x5425",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "……十字先锋、要回归它本来的样子了",
-   "zh_hex": "150909ea4ae980ef8be96702ef2aef52e947e978efa6efcfe7b4e7dae886e7ba0000000000000000"
+   "zh_text": "……死亡先锋、要回归它本来的样子了",
+   "zh_hex": "150909a7ebb2b8e96702ef2aef52e947e978efa6efcfe7b4e7dae886e7ba0000000000000000"
   },
   {
    "jp_offset": "0x5463",
@@ -175,8 +175,8 @@
    "jp_offset": "0x573b",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "那不是MS吗！{00}怎么会对这种运输舰下手！？",
-   "zh_hex": "15e7b7e7b5e7b61314e8020600e7f2e7bde7e2e7bee7b9e7d1e986e8b9e7d489ae0605000000000000000000"
+   "zh_text": "那不是MS吗！{00}这种运输舰上怎么会有！？",
+   "zh_hex": "15e7b7e7b5e7b61314e8020600e7b9e7d1e986e8b9e7d4b2e7f2e7bde7e2e7cb0605000000000000000000"
   },
   {
    "jp_offset": "0x5754",
@@ -672,8 +672,8 @@
    "jp_offset": "0x64a6",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "我们十字先锋真正的目的、",
-   "zh_hex": "15efcce7bbea4ae980ef8be967e820ef3be7b4efd4e7b4020000000000"
+   "zh_text": "我们死亡先锋真正的目的、",
+   "zh_hex": "15efcce7bba7ebb2b8e967e820ef3be7b4efd4e7b4020000000000"
   },
   {
    "jp_offset": "0x64bb",
@@ -917,8 +917,8 @@
    "jp_offset": "0x6a74",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "逃生舱里、坐着一个偷渡上船的女孩子…{00}…",
-   "zh_hex": "15e8c2ef8debebef3102ecc3e86defb6e828e0d2e10fef4cea02e7b4efade956e8860900090000000000"
+   "zh_text": "逃生舱里、{00}坐着一个偷渡上船的女孩子……",
+   "zh_hex": "15e8c2b6ebebef310200ecc3e86d87e828e0d2e10fb2ea02e7b4b0e956e88609090000000000"
   },
   {
    "jp_offset": "0x6aa8",
@@ -938,8 +938,8 @@
    "jp_offset": "0x6ad5",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "她这样下去太危险、我先把她带回先锋女{00}王号！",
-   "zh_hex": "15e88ee7b9e7daef4de7ebe86ae935e93202efccef8be81be88ee937ef52ef8be967efad00e884e833ef97000000000000"
+   "zh_text": "总不能就这样不管、{00}我先把她带回先锋母舰！",
+   "zh_hex": "15e881e7b5e7c6e7c5e7b9e7dae7b5e93b02008bb8e81be88ee9378cb8e967e9d5e7d406000000000000"
   },
   {
    "jp_offset": "0x6b0e",
@@ -1001,8 +1001,8 @@
    "jp_offset": "0x6c6a",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "哼……是十字先锋吗",
-   "zh_hex": "15e8b30909e7b6ea4ae980ef8be967e80200000000"
+   "zh_text": "哼……是死亡先锋吗",
+   "zh_hex": "15e8b30909e7b6a7ebb2b8e967e80200000000"
   },
   {
    "jp_offset": "0x6c95",
@@ -1274,15 +1274,15 @@
    "jp_offset": "0x71fb",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "打倒木星那误入邪路的领导者、格拉克斯{00}·杜加奇",
-   "zh_hex": "15e7f5e848d4b5e7b7ea33e891ed12e8d2e7b4ea20ea4bad02e824e7c2e7d5e7c80004e8cbe854e904000000000000000000000000"
+   "zh_text": "打倒木星那误入邪路的领导者、克拉克斯{00}·杜加奇",
+   "zh_hex": "15e7f5e848d4b5e7b7ea33e891ed12e8d2e7b4ea20ea4bad02e7d5e7c2e7d5e7c80004e8cbe854e904000000000000000000000000"
   },
   {
    "jp_offset": "0x7214",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "这就是我们十字先锋的目的",
-   "zh_hex": "15e7b9e7c5e7b6efcce7bbea4ae980ef8be967e7b4efd4e7b40000000000"
+   "zh_text": "这就是我们死亡先锋的目的",
+   "zh_hex": "15e7b9e7c5e7b6efcce7bba7ebb2b8e967e7b4efd4e7b40000000000"
   },
   {
    "jp_offset": "0x724e",
@@ -1302,8 +1302,8 @@
    "jp_offset": "0x728b",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "正是我们十字先锋真正的敌人",
-   "zh_hex": "15ef3be7b6efcce7bbea4ae980ef8be967e820ef3be7b4e7e3efb200000000"
+   "zh_text": "正是我们死亡先锋真正的敌人",
+   "zh_hex": "15ef3be7b6efcce7bba7ebb2b8e967e820ef3be7b4e7e3efb200000000"
   },
   {
    "jp_offset": "0x72bb",
@@ -1386,8 +1386,8 @@
    "jp_offset": "0x7484",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "在我们毫不知情之间、竟发生了这种事…{00}…",
-   "zh_hex": "15ef29efcce7bbea0ae7b5e85ae88be7cde8fc02ef2ce870ef8de7bae7b9e7d1efb8090009000000"
+   "zh_text": "在我们毫不知情之间、{00}竟发生了这种事……",
+   "zh_hex": "15ef298be7bbea0ae7b5e85ae88be7cde8fc0200ef2ce870b6e7bae7b9e7d1a90909000000"
   },
   {
    "jp_offset": "0x74a2",
@@ -1463,8 +1463,8 @@
    "jp_offset": "0x7639",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "明明无心复兴宇宙巴比伦尼亚、却还打着{00}十字先锋的旗号……",
-   "zh_hex": "15ef39ef39e7dce82de9eeeabae8bee8bfe85be825ea5be896e7d602eadfe7f7e7f5e86d00ea4ae980b8e967e7b4eb0be83309090000000000"
+   "zh_text": "明明无心复兴宇宙巴比伦尼亚、却还打着{00}死亡先锋的旗号……",
+   "zh_hex": "15ef39ef39e7dce82de9eeeabae8bee8bfe85be825ea5be896e7d602eadfe7f7e7f5e86d00a7ebb2b8e967e7b4eb0be83309090000000000"
   },
   {
    "jp_offset": "0x7697",
@@ -1652,8 +1652,8 @@
    "jp_offset": "0x7aef",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "当然、虽然我们预防者的战斗已经结束…{00}…",
-   "zh_hex": "15ef53e7ef02e8b8e7efefcce7bbea5ae968ef6ee7b4ef28e7ffef3ae8b7e868e89509000900000000"
+   "zh_text": "当然、{00}虽然我们预防者的战斗已经结束……",
+   "zh_hex": "15c4e7ef0200e8b8e7ef8be7bbea5ae968ade7b4ef28e7ffef3ae8b7e868e895090900000000"
   },
   {
    "jp_offset": "0x7b09",

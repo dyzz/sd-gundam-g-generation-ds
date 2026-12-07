@@ -1,7 +1,7 @@
 {
  "file": "_STGSP5S.bin",
  "source_size": 36260,
- "built_size": 37939,
+ "built_size": 37950,
  "edits": [
   {
    "jp_offset": "0x1421",
@@ -143,8 +143,8 @@
    "jp_offset": "0x167a",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "与十字先锋联手、把木星帝国军……",
-   "zh_hex": "15e832ea4ae980ef8be967ef2eef6602e81befa9ef69e8f8efc4e7e009090000"
+   "zh_text": "与死亡先锋联手、把木星帝国军……",
+   "zh_hex": "15e832a7ebb2b8e967ef2eef6602e81befa9ef69e8f8efc4e7e009090000"
   },
   {
    "jp_offset": "0x16d7",
@@ -505,8 +505,8 @@
    "jp_offset": "0x1cc9",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "蕾蒂·安大佐、能否拜托您去办？",
-   "zh_hex": "15e84ce9f5ef4be7fcefa5efba02e7c6e9bbe91ae7f4e835e7ebe8ea050000"
+   "zh_text": "蕾蒂·安特佐、能否拜托您去办？",
+   "zh_hex": "15e84ce9f504e7fce7cfa302e7c6e9bbe91ae7f4e835e7ebe8ea050000"
   },
   {
    "jp_offset": "0x1ce6",
@@ -562,8 +562,8 @@
    "jp_offset": "0x1db6",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "我们十字先锋、正是为此而存在的",
-   "zh_hex": "15efcce7bbea4ae980ef8be96702ef3be7b6e7c1e7cae89ce993ef29e7b40000"
+   "zh_text": "我们死亡先锋、正是为此而存在的",
+   "zh_hex": "15efcce7bba7ebb2b8e96702ef3be7b6e7c1e7cae89ce993ef29e7b40000"
   },
   {
    "jp_offset": "0x1de2",
@@ -618,7 +618,7 @@
    "jp_offset": "0x6893",
    "jp_len": 35,
    "kind": "script",
-   "zh_hex": "153302000106b0001370143302000115e7b8e7c5e7b6ea4ae980ef8be967e7b4e84be825eacfef4bef37e7e1e7d0050000"
+   "zh_hex": "153302000106b0001370143302000115e7b8e7c5e7b6a7ebb2b8e967e7b4e84be825eacfef4bef37e7e1e7d0050000"
   },
   {
    "jp_offset": "0x68b6",
@@ -1256,14 +1256,14 @@
    "jp_offset": "0x73da",
    "jp_len": 25,
    "kind": "script",
-   "zh_hex": "1533020001068d001370143302000115efcc02e7b6e821e821ebbce7c8ef4be8cbe854e9040000"
+   "zh_hex": "1533020001068d001370143302000115efcc02e7b6ea11ebbce8a3ef4be8cbe854e9040000"
   },
   {
    "jp_offset": "0x73f3",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "是总统的女儿",
-   "zh_hex": "15e7b6e881e929e7b4b0eb7c0000"
+   "zh_text": "是克拉克斯·杜加奇总统的女儿",
+   "zh_hex": "15e7b6e7d5e7c2e7d5e7c804e8cbe854e904e881e929e7b4b0eb7c0000"
   },
   {
    "jp_offset": "0x740d",
@@ -1299,7 +1299,7 @@
    "jp_offset": "0x746b",
    "jp_len": 41,
    "kind": "script",
-   "zh_hex": "153302000106b1001370143302000115eafe02eafee94e0909e7b7eac5eb6902e7b4e88ce7b6e821e821ebbce7c8efa500efb2e7b409090000"
+   "zh_hex": "153302000106b1001370143302000115eafe02eafee94e0909e7b7eac5eb6902e7b4e88ce7b6ea11ebbce8a3efa500efb2e7b409090000"
   },
   {
    "jp_offset": "0x749f",
@@ -1397,7 +1397,7 @@
    "jp_offset": "0x75ff",
    "jp_len": 39,
    "kind": "script",
-   "zh_hex": "153302000106b0001370143302000115e7dce97fef97e821e821ebbce7c8efa5efb2e7b4e7fce935e836e7b6ef40ef2aef97ef970000"
+   "zh_hex": "153302000106b0001370143302000115e7dce97fef97ea11ebbce8a3efa5efb2e7b4e7fce935e836e7b6ef40ef2aef97ef970000"
   },
   {
    "jp_offset": "0x7631",
@@ -1440,7 +1440,7 @@
    "jp_offset": "0x76d0",
    "jp_len": 31,
    "kind": "script",
-   "zh_hex": "153302000106b0001370143302000115e85f02e8e0e9bae821e821ebbce7c8efa5efb2ef52e7ebef97ef970000"
+   "zh_hex": "153302000106b0001370143302000115e85f02e8e0e9baea11ebbce8a3efa5efb2ef52e7ebef97ef970000"
   },
   {
    "jp_offset": "0x7706",
@@ -1483,7 +1483,7 @@
    "jp_offset": "0x7772",
    "jp_len": 25,
    "kind": "script",
-   "zh_hex": "153302000106b1001370143302000115e83ae7d00909e821e821ebbce7c8efa5efb20000"
+   "zh_hex": "153302000106b1001370143302000115e83ae7d00909ea11ebbce8a3efa5efb20000"
   },
   {
    "jp_offset": "0x7796",
@@ -1775,8 +1775,8 @@
    "jp_offset": "0x7c0b",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "不、对西布克·阿诺来说、那才是他真正{00}的名字",
-   "zh_hex": "15e7b502e7bee7f8e831e7d5ef4be7d2e972efcfe7ed02e7b7e836e7b6e80ce820ef3b00e7b4e8ace9800000"
+   "zh_text": "不、对西布克·阿诺来说、{00}那才是你真正的名字",
+   "zh_hex": "15e7b502e7bee7f8e831e7d504e7d2e972d9e7ed0200e7b7e836e7b6e7b8e820ef3be7b4e8ace9800000"
   },
   {
    "jp_offset": "0x7c31",
@@ -1892,7 +1892,7 @@
    "jp_offset": "0x7e1b",
    "jp_len": 29,
    "kind": "script",
-   "zh_hex": "15330200010680001370143302000115e7b8ef52efcfe7ba0909e821e821ebbce7c80000"
+   "zh_hex": "15330200010680001370143302000115e7b8ef52efcfe7ba0909ea11ebbce8a30000"
   },
   {
    "jp_offset": "0x7e43",
@@ -1922,8 +1922,8 @@
    "jp_offset": "0x7e9d",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "你有何求？自由吗？",
-   "zh_hex": "15e7b8e7cb8ae93a05abe8a6e802050000"
+   "zh_text": "迪妮丝啊、你想向杜加奇要什么？{00}自由吗？",
+   "zh_hex": "15ea11ebbce8a3e7c302e7b8e7e69de8cbe854e904ef2ae7dde7bd0500abe8a6e802050000"
   },
   {
    "jp_offset": "0x7ebd",
@@ -2016,7 +2016,7 @@
    "jp_offset": "0x7ff5",
    "jp_len": 38,
    "kind": "script",
-   "zh_hex": "15330200010680001370143302000115e821e821ebbce7c802e7b8e7cae91fea3ced34e86de7b4e7b9e93fe8ed02e7b6e7dd00e7bd050000"
+   "zh_hex": "15330200010680001370143302000115ea11ebbce8a302e7b8e7cae91fea3ced34e86de7b4e7b9e93fe8ed02e7b6e7dd00e7bd050000"
   },
   {
    "jp_offset": "0x8026",

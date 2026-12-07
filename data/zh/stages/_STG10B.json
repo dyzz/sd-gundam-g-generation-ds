@@ -1,7 +1,7 @@
 {
  "file": "_STG10B.bin",
  "source_size": 52568,
- "built_size": 56536,
+ "built_size": 56519,
  "edits": [
   {
    "jp_offset": "0x15ae",
@@ -35,8 +35,8 @@
    "jp_offset": "0x163b",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "穆少佐他们、已经出发了吗？",
-   "zh_hex": "15eb10efacefbae80ce7bb02ef3ae8b7efbee870e7bae802050000"
+   "zh_text": "弗拉加少佐他们、已经出发了吗？",
+   "zh_hex": "15e9b5e7c2e854b1a3e80ce7bb02ef3ae8b7efbee870e7bae802050000"
   },
   {
    "jp_offset": "0x1676",
@@ -70,8 +70,8 @@
    "jp_offset": "0x178f",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "怎么了、穆少佐？马上就要起飞了",
-   "zh_hex": "15e7f2e7bde7ba02eb10efacefba05e84fef4ce7c5ef2ae847ea45e7ba0000"
+   "zh_text": "怎么了、弗拉加少佐？马上就要起飞了",
+   "zh_hex": "15e7f2e7bde7ba02e9b5e7c2e854b1a305e84fef4ce7c5ef2ae847ea45e7ba0000"
   },
   {
    "jp_offset": "0x17be",
@@ -84,8 +84,8 @@
    "jp_offset": "0x17e8",
    "jp_len": 8,
    "kind": "dialogue",
-   "zh_text": "穆少佐？",
-   "zh_hex": "15eb10efacefba050000"
+   "zh_text": "弗拉加少佐？",
+   "zh_hex": "15e9b5e7c2e854b1a3050000"
   },
   {
    "jp_offset": "0x1811",
@@ -868,8 +868,8 @@
    "jp_offset": "0x2d22",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "阿拉斯加守备队、能听到吗！？这里是卡{00}拉巴的奥德穆拉号！",
-   "zh_hex": "15e7d2e7c2e7c8e854e8a8e877e7c902e7c6e8d1e7d7e802ef9705e7b9ef31e7b6e80100e7c2e85be7b4e82be82ceb10e7c2e833ef970000"
+   "zh_text": "阿拉斯加守备队、能听到吗！？这里是卡{00}拉巴的奥多姆拉号！",
+   "zh_hex": "15e7d2e7c2e7c8e854e8a8e877e7c902e7c6e8d1e7d7e802ef9705e7b9ef31e7b6e80100e7c2e85be7b4e82be7e9e823e7c2e833ef970000"
   },
   {
    "jp_offset": "0x2d3a",
@@ -973,8 +973,8 @@
    "jp_offset": "0x2fa5",
    "jp_len": 8,
    "kind": "dialogue",
-   "zh_text": "隼人舰长！",
-   "zh_hex": "15ea35efb2e7d4ef34ef970000"
+   "zh_text": "隼人馆长！",
+   "zh_hex": "15ea35b4e160ef34ef970000"
   },
   {
    "jp_offset": "0x2fc8",
@@ -1484,8 +1484,8 @@
    "jp_offset": "0x3fa6",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "在蓝色宇宙的居中牵线之下、提坦斯与{00}OZ、已经联起手来了",
-   "zh_hex": "15ef29e07fe89fe8bee8bfe7b4ea4cc0eb94e916e7cd8902e821e843e7c8e83200ed1ceeda02ef3ae8b7ef2ee847aed9e7ba000000000000"
+   "zh_text": "在蓝色波斯菊的牵线下、{00}提坦斯和OZ联手了",
+   "zh_hex": "15ef29e07fe89fe9a8e7c8e6d5e7b4eb94e916890200e821e843e7c8e7d3ed1ceedaef2eaee7ba000000000000"
   },
   {
    "jp_offset": "0x3fc5",
@@ -1554,8 +1554,8 @@
    "jp_offset": "0x417f",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "……隼人舰长、刚才率领着那支小队的那{00}个少女……",
-   "zh_hex": "150909ea35efb2e7d4ef3402e8bce836e9e1ea20e86de7b7e883e83ee7c9e7b4e7b700e828efacefad09090000"
+   "zh_text": "……隼人馆长、刚才率领着那支小队的那{00}个少女……",
+   "zh_hex": "150909ea35b4e160ef3402e8bce836e9e1ea20e86de7b7e883e83ee7c9e7b4e7b700e828efacefad09090000"
   },
   {
    "jp_offset": "0x41b5",
@@ -2030,8 +2030,8 @@
    "jp_offset": "0x4f79",
    "jp_len": 10,
    "kind": "dialogue",
-   "zh_text": "啊、隼人舰长",
-   "zh_hex": "15e7c302ea35efb2e7d4ef340000"
+   "zh_text": "啊、隼人馆长",
+   "zh_hex": "15e7c302ea35b4e160ef340000"
   },
   {
    "jp_offset": "0x4f9e",
@@ -2058,8 +2058,8 @@
    "jp_offset": "0x5011",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "……隼人舰长！民兵那边、发来了救援请{00}求！",
-   "zh_hex": "150909ea35efb2e7d4ef34ef97ef38ef93e7b7e89902e870efcfe7bae8cae863e83a00e93aef970000"
+   "zh_text": "……隼人馆长！民兵那边、发来了救援请{00}求！",
+   "zh_hex": "150909ea35b4e160ef34ef97ef38ef93e7b7e89902e870efcfe7bae8cae863e83a00e93aef970000"
   },
   {
    "jp_offset": "0x5044",
@@ -2093,8 +2093,8 @@
    "jp_offset": "0x50ff",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "我记得、好像是某个财阀、组建了一支大{00}规模的自警团……",
-   "zh_hex": "15efcce996e80a02e7c7e8e9e7b6e07de828e384e3a402ea0dea61e7baefb6e883efa500ea42ea91e7b4efb5eb6eea5e09090000"
+   "zh_text": "我记得是听说某个财团、{00}组织了大规模的自警团……",
+   "zh_hex": "158be996e80ae7b6e8d1e7ede07de828e384ea5e0200ea0deb3fe7babeea42ea91e7b4abeb6eea5e09090000"
   },
   {
    "jp_offset": "0x513b",

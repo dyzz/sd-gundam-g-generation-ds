@@ -1,7 +1,7 @@
 {
  "file": "_STG13B.bin",
  "source_size": 44300,
- "built_size": 47984,
+ "built_size": 47968,
  "edits": [
   {
    "jp_offset": "0x14aa",
@@ -231,8 +231,8 @@
    "jp_offset": "0x1a40",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "那些庇护着泽诺比亚的人们……",
-   "zh_hex": "15e7b7e8a4e2e1e8e0e86de984e972e825e7d6e7b4b4e7bb090900000000"
+   "zh_text": "那些庇护着芝诺比娅的人们……",
+   "zh_hex": "15e7b7e8a4e2e1e8e0e86de805e972e825e6bee7b4b4e7bb090900000000"
   },
   {
    "jp_offset": "0x1a53",
@@ -245,8 +245,8 @@
    "jp_offset": "0x1a85",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "隼人舰长……！那台MS、究竟是……",
-   "zh_hex": "15ea35efb2e7d4ef340909ef97e7b7ea16efa7ef9e02e906ef2ce7b60909000000"
+   "zh_text": "隼人馆长……！那台MS、究竟是……",
+   "zh_hex": "15ea35b4e160ef340909ef97e7b7ea16efa7ef9e02e906ef2ce7b60909000000"
   },
   {
    "jp_offset": "0x1ab2",
@@ -280,15 +280,15 @@
    "jp_offset": "0x1b56",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "……泽诺比亚……",
-   "zh_hex": "150909e984e972e825e7d609090000"
+   "zh_text": "……芝诺比娅……",
+   "zh_hex": "150909e805e972e825e6be09090000"
   },
   {
    "jp_offset": "0x1b8a",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "『泽诺比亚？不、我是……』",
-   "zh_hex": "150ce984e972e825e7d605e7b5028be7b609090d000000000000"
+   "zh_text": "『芝诺比娅？不、我是……』",
+   "zh_hex": "150ce805e972e825e6be05e7b5028be7b609090d000000000000"
   },
   {
    "jp_offset": "0x1bd5",
@@ -308,8 +308,8 @@
    "jp_offset": "0x1bf8",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "那便是代号X……泽诺比亚",
-   "zh_hex": "15e7b7e8fae7b6e8e7e833eed90909e984e972e825e7d6000000"
+   "zh_text": "那便是代号X……芝诺比娅",
+   "zh_hex": "15e7b7e8fae7b6e8e7e833eed90909e805e972e825e6be000000"
   },
   {
    "jp_offset": "0x1c0e",
@@ -728,8 +728,8 @@
    "jp_offset": "0x270e",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "OZ的背后、还有蓝色宇宙在撑腰",
-   "zh_hex": "15ed1ceedae7b4e9e4e7fe02e7f7e7cbe07fe89fe8bee8bfef29ea29ee8f00000000"
+   "zh_text": "OZ的背后、还有蓝色波斯菊在撑腰",
+   "zh_hex": "15ed1ceedae7b4e9e4e7fe02e7f7e7cbe07fe89fe9a8e7c8e6d5ef29ea29ee8f00000000"
   },
   {
    "jp_offset": "0x2727",
@@ -749,8 +749,8 @@
    "jp_offset": "0x2768",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "有了蓝色宇宙的后援、OZ只会愈发地打{00}压调整者……",
-   "zh_hex": "15e7cbe7bae07fe89fe8bee8bfe7b4e7fee86302ed1ceedaef32e7e2ed5fe870bfe7f500e992e95ce9fead0909000000000000"
+   "zh_text": "有了蓝色波斯菊的后援、{00}OZ只会愈发地打压调整者……",
+   "zh_hex": "15e7cbe7bae07fe89fe9a8e7c8e6d5e7b4e7fee8630200ed1ceedaef32e7e2ed5fe870bfe7f5e992e95ce9fead0909000000000000"
   },
   {
    "jp_offset": "0x2788",
@@ -1316,8 +1316,8 @@
    "jp_offset": "0x3751",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "代号X……泽诺比亚、绝不被允许存在之{00}物",
-   "zh_hex": "15e8e7e833eed90909e984e972e825e7d602e91ce7b5e7f1e18ee8a7e993ef29e7cd00e99e000000"
+   "zh_text": "代号X……芝诺比娅、绝不被允许存在之{00}物",
+   "zh_hex": "15e8e7e833eed90909e805e972e825e6be02e91ce7b5e7f1e18ee8a7e993ef29e7cd00e99e000000"
   },
   {
    "jp_offset": "0x37d0",
@@ -1477,8 +1477,8 @@
    "jp_offset": "0x3d5c",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "听说OZ的那位闪电伯爵、已经出兵了",
-   "zh_hex": "15e8d1e7eded1ceedae7b4e7b7e834ea44ead3eaa4e3d802ef3ae8b7afcee7ba0000000000000000"
+   "zh_text": "听说OZ的闪电男爵、{00}已经脱离了军队",
+   "zh_hex": "15e8d1e7eded1ceedae7b4ea44ead3ea95e3d80200ef3ae8b7e9e5e901e7bae7e0e7c90000000000000000"
   },
   {
    "jp_offset": "0x3d90",
@@ -1709,7 +1709,7 @@
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "……希罗·尤尔！？",
-   "zh_hex": "150909e87be7ecef4bea5fe7e1ef970500000000"
+   "zh_hex": "150909e87be7ec04ea5fe7e1ef970500000000"
   },
   {
    "jp_offset": "0x9c79",
@@ -1736,8 +1736,8 @@
    "jp_offset": "0x9cdd",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "……隼人舰长！我们也得立刻追上去才行{00}！！",
-   "zh_hex": "150909ea35efb2e7d4ef34ef97efcce7bbe7c0e80ae86be91fe8ddef4ce7ebe836efd600ef97ef970000000000"
+   "zh_text": "……隼人馆长！{00}我们也得去追他才行！！",
+   "zh_hex": "150909ea35b4e160ef3406008be7bbe7c0e80ae7ebe8dde80ce8369f06060000000000"
   },
   {
    "jp_offset": "0x9d0e",
@@ -1793,7 +1793,7 @@
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "……希罗·尤尔！？",
-   "zh_hex": "150909e87be7ecef4bea5fe7e1ef970500000000"
+   "zh_hex": "150909e87be7ec04ea5fe7e1ef970500000000"
   },
   {
    "jp_offset": "0x9ec8",
@@ -1820,8 +1820,8 @@
    "jp_offset": "0x9f2c",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "……隼人舰长！我们也得立刻追上去才行{00}！！",
-   "zh_hex": "150909ea35efb2e7d4ef34ef97efcce7bbe7c0e80ae86be91fe8ddef4ce7ebe836efd600ef97ef970000000000"
+   "zh_text": "……隼人馆长！{00}我们也得去追他才行！！",
+   "zh_hex": "150909ea35b4e160ef3406008be7bbe7c0e80ae7ebe8dde80ce8369f06060000000000"
   },
   {
    "jp_offset": "0x9faa",

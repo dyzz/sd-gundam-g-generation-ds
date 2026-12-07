@@ -1,7 +1,7 @@
 {
  "file": "_STGSP6A.bin",
  "source_size": 39928,
- "built_size": 41661,
+ "built_size": 41648,
  "edits": [
   {
    "jp_offset": "0x1822",
@@ -42,8 +42,8 @@
    "jp_offset": "0x1920",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "是来自正前方的远距离光束！发射源是…{00}…",
-   "zh_hex": "15e7b6efcfefb5ef3bef51efb1e7b4e94cea0fe901e83de895ef97e870ef65ebd6e7b60900090000"
+   "zh_text": "是来自正前方的远距离光束！{00}发射源是……",
+   "zh_hex": "15e7b6d9abef3bbad0e7b4e94cea0fe901e83de8950600e870acebd6e7b609090000"
   },
   {
    "jp_offset": "0x1939",
@@ -392,8 +392,8 @@
    "jp_offset": "0x57fb",
    "jp_len": 12,
    "kind": "dialogue",
-   "zh_text": "格拉克斯·杜加奇……！！",
-   "zh_hex": "15e824e7c2e7d5e7c804e8cbe854e904090906060000000000"
+   "zh_text": "克拉克斯·杜加奇……！！",
+   "zh_hex": "15e7d5e7c2e7d5e7c804e8cbe854e904090906060000000000"
   },
   {
    "jp_offset": "0x5839",
@@ -406,15 +406,15 @@
    "jp_offset": "0x5846",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "操纵这台机体的、正是格拉克斯·杜加奇{00}……",
-   "zh_hex": "15eac7e8e6e7b9ea16e7e4bce7b402ef3be7b6e824e7c2e7d5e7c804e8cbe854e90400090900000000"
+   "zh_text": "操纵这台机体的、正是克拉克斯·杜加奇{00}……",
+   "zh_hex": "15eac7e8e6e7b9ea16e7e4bce7b402ef3be7b6e7d5e7c2e7d5e7c804e8cbe854e90400090900000000"
   },
   {
    "jp_offset": "0x585e",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "是转写了他思维模式的生体头脑",
-   "zh_hex": "15e7b6e9c2ede3e7bae80ca6ea54ea91ea26e7b4b6bce92eeb67000000"
+   "zh_text": "是转写了他思维模式的生体脑",
+   "zh_hex": "15e7b6e9c2ede3e7bae80ca6ea54ea91ea26e7b4b6bceb67000000"
   },
   {
    "jp_offset": "0x5872",
@@ -735,8 +735,8 @@
    "jp_offset": "0x6115",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "若格拉克斯·杜加奇打算毁灭地球、",
-   "zh_hex": "15e7e7e824e7c2e7d5e7c804e8cbe854e904e7f5e889e97ce8e1bf95020000000000"
+   "zh_text": "若克拉克斯·杜加奇打算毁灭地球、",
+   "zh_hex": "15e7e7e7d5e7c2e7d5e7c804e8cbe854e904e7f5e889e97ce8e1bf95020000000000"
   },
   {
    "jp_offset": "0x612d",
@@ -756,8 +756,8 @@
    "jp_offset": "0x6196",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "木星帝国、是受格拉克斯·杜加奇严密统{00}制的国家……",
-   "zh_hex": "15d4b5e8f8a102e7b6e8c8e824e7c2e7d5e7c804e8cbe854e904e067e9bde92900e8dee7b4a1e7df090900000000000000"
+   "zh_text": "木星帝国、是受克拉克斯·杜加奇严密统{00}制的国家……",
+   "zh_hex": "15d4b5e8f8a102e7b6e8c8e7d5e7c2e7d5e7c804e8cbe854e904e067e9bde92900e8dee7b4a1e7df090900000000000000"
   },
   {
    "jp_offset": "0x61d5",
@@ -952,8 +952,8 @@
    "jp_offset": "0x662f",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "若格拉克斯·杜加奇打算毁灭地球……",
-   "zh_hex": "15e7e7e824e7c2e7d5e7c804e8cbe854e904e7f5e889e97ce8e1bf9509090000000000"
+   "zh_text": "若克拉克斯·杜加奇打算毁灭地球……",
+   "zh_hex": "15e7e7e7d5e7c2e7d5e7c804e8cbe854e904e7f5e889e97ce8e1bf9509090000000000"
   },
   {
    "jp_offset": "0x6647",
@@ -973,8 +973,8 @@
    "jp_offset": "0x66af",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "木星帝国、是受格拉克斯·杜加奇严密统{00}制的国家……",
-   "zh_hex": "15d4b5e8f8a102e7b6e8c8e824e7c2e7d5e7c804e8cbe854e904e067e9bde92900e8dee7b4a1e7df090900000000000000"
+   "zh_text": "木星帝国、是受克拉克斯·杜加奇严密统{00}制的国家……",
+   "zh_hex": "15d4b5e8f8a102e7b6e8c8e7d5e7c2e7d5e7c804e8cbe854e904e067e9bde92900e8dee7b4a1e7df090900000000000000"
   },
   {
    "jp_offset": "0x66ee",
@@ -1050,8 +1050,8 @@
    "jp_offset": "0x6883",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "所以、现在向木星军下令的、是父亲的复{00}制人格！",
-   "zh_hex": "15e7fbe7f302e82fef29efc1efa9ef69e7e0ef4de94ee7b402e7b6e888e894e7b4e9ee00e8deefb2e824ef970000"
+   "zh_text": "所以现在向木星军下命令的、{00}是爸爸的复制人偶！",
+   "zh_hex": "15e7fbe7f3e82fef299dd4b5e7e089e853e94ee7b40200e7b6ec2aec2ae7b4e9eee8deb4ea85060000"
   },
   {
    "jp_offset": "0x68a2",
@@ -1456,8 +1456,8 @@
    "jp_offset": "0x9a87",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "格拉克斯·杜加奇！不管你怎么想……",
-   "zh_hex": "15e824e7c2e7d5e7c804e8cbe854e90406e7b5e93be7b8e7f2e7bde7e6090900000000"
+   "zh_text": "克拉克斯·杜加奇！不管你怎么想……",
+   "zh_hex": "15e7d5e7c2e7d5e7c804e8cbe854e90406e7b5e93be7b8e7f2e7bde7e6090900000000"
   },
   {
    "jp_offset": "0x9aa9",

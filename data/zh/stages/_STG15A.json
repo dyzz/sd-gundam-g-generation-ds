@@ -1,7 +1,7 @@
 {
  "file": "_STG15A.bin",
  "source_size": 45236,
- "built_size": 48776,
+ "built_size": 48762,
  "edits": [
   {
    "jp_offset": "0x1672",
@@ -329,8 +329,8 @@
    "jp_offset": "0x1d8b",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "事到如今、我竟还会为情所动……！！",
-   "zh_hex": "15efb8e7d7e7f0efb902efccef2ce7f7e7e2e7c1e88be7fbef300909ef97ef970000000000"
+   "zh_text": "事到如今、{00}你竟然凭一己私情行事……！！",
+   "zh_hex": "15a9e7d7e7f0a20200e7b8ef2ce7efea4987e8c9a8e88b9fa9090906060000000000"
   },
   {
    "jp_offset": "0x1da8",
@@ -462,8 +462,8 @@
    "jp_offset": "0x2173",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "唔！是屏障！？",
-   "zh_hex": "15e81d06e7b6ed4eebfc06050000000000"
+   "zh_text": "唔！{01}墙壁！？",
+   "zh_hex": "15e81d0601e56cee0306050000000000"
   },
   {
    "jp_offset": "0x2199",
@@ -1183,8 +1183,8 @@
    "jp_offset": "0x3518",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "嚯、想不到连我、也成了个大名人了啊…{00}…",
-   "zh_hex": "15e04e02e7e6e7b5e7d7e86eefcc02e7c0e837e7bae828efa5e8acefb2e7bae7c3090009000000000000"
+   "zh_text": "嚯、想不到连我、{00}也成了个大名人了啊……",
+   "zh_hex": "15e04e02e7e6e7b5e7d7e86e8b0200e7c0e837e7bae828bee8acb4e7bae7c30909000000000000"
   },
   {
    "jp_offset": "0x354e",
@@ -1274,8 +1274,8 @@
    "jp_offset": "0x3773",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "夏亚·阿兹纳布尔！？吉翁的赤色彗星、{00}来这里有何贵干！？",
-   "zh_hex": "15ef37e7d604e7d2e856e882e831e7e10605e7d9ee88e7b4e9e9e89fe04db50200d9e7b9ef31e7cb8ae930e8d30605000000000000000000000000"
+   "zh_text": "夏亚·阿兹纳布尔！？吉翁的红色彗星、{00}来这里有何贵干！？",
+   "zh_hex": "15ef37e7d604e7d2e856e882e831e7e10605e7d9ee88e7b4e9e3e89fe04db50200d9e7b9ef31e7cb8ae930e8d30605000000000000000000000000"
   },
   {
    "jp_offset": "0x37ab",
@@ -1288,8 +1288,8 @@
    "jp_offset": "0x37cd",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "并非作为吉翁的赤色彗星……",
-   "zh_hex": "15e957e8f0ef2fe7c1e7d9ee88e7b4e9e9e89fe04db5090900000000"
+   "zh_text": "并非作为吉翁的红色彗星……",
+   "zh_hex": "15e957e8f0ef2fe7c1e7d9ee88e7b4e9e3e89fe04db5090900000000"
   },
   {
    "jp_offset": "0x37de",
@@ -1561,8 +1561,8 @@
    "jp_offset": "0x3fc1",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "等一下、卡迪珍娜·露丝！那个男人他…{00}…",
-   "zh_hex": "15e826efb6ef4d02e801ea11ed88e7eaef4be858e8a3ef97e7b7e828ea95efb2e80c09000900000000"
+   "zh_text": "等一下、卡迪珍娜·露丝！{00}那个男人他……",
+   "zh_hex": "15e826878902e801ea11ed88e7ea04e858e8a30600e7b7e828ea95b4e80c090900000000"
   },
   {
    "jp_offset": "0x4004",
@@ -1687,8 +1687,8 @@
    "jp_offset": "0x981e",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "……不妙！这艘舰要是被击毁、那可就…{00}…！",
-   "zh_hex": "150909e7b5ecc7ef97e7b9eb18e7d4ef2ae7b6e7f1e7cce97c02e7b7e7c4e7c5090009ef9700000000"
+   "zh_text": "……不妙！这艘舰要是被击毁、{00}那可就……！",
+   "zh_hex": "150909e7b5ecc706e7b9eb18e7d4ef2ae7b6e7f1e7cce97c0200e7b7e7c4e7c509090600000000"
   },
   {
    "jp_offset": "0x997b",
@@ -1729,8 +1729,8 @@
    "jp_offset": "0x9a44",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "扎比家的血、不过是其中的几千万分之一{00}罢了！！",
-   "zh_hex": "15e84be825e7dfe7b4e9f602e7b5ef36e7b6e8cfc0e7b4eaa5eafde9f8cde7cd8700eaefe7ba06060000000000000000000000"
+   "zh_text": "扎比家的血、{00}不过是其中的几千亿分之一而已！！",
+   "zh_hex": "15e84be825e7dfe7b4e9f60200e7b5ef36e7b6e8cfc0e7b4eaa5eafdedd4cde7cd87e89cef3a06060000000000000000000000"
   },
   {
    "jp_offset": "0x9a6f",

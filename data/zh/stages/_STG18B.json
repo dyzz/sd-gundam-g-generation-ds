@@ -1,7 +1,7 @@
 {
  "file": "_STG18B.bin",
  "source_size": 44228,
- "built_size": 47234,
+ "built_size": 47224,
  "edits": [
   {
    "jp_offset": "0x1618",
@@ -147,8 +147,8 @@
    "jp_offset": "0x1a0b",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "那东西若是落入蓝色宇宙之手、",
-   "zh_hex": "15e7b7e8bae7f8e7e7e7b6e92ae891e07fe89fe8bee8bfe7cdae02000000"
+   "zh_text": "那东西若是落入蓝色波斯菊之手、",
+   "zh_hex": "15e7b7e8bae7f8e7e7e7b6e92ae891e07fe89fe9a8e7c8e6d5e7cdae02000000"
   },
   {
    "jp_offset": "0x1a1e",
@@ -329,8 +329,8 @@
    "jp_offset": "0x1e4f",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "正是、蕾蒂·安大佐",
-   "zh_hex": "15ef3be7b602e84ce9f5ef4be7fcefa5efba0000"
+   "zh_text": "正是、蕾蒂·安特佐",
+   "zh_hex": "15ef3be7b602e84ce9f504e7fce7cfa30000"
   },
   {
    "jp_offset": "0x1e5e",
@@ -350,8 +350,8 @@
    "jp_offset": "0x1ebe",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "这可是个难得的机会、大佐",
-   "zh_hex": "15e7b9e7c4e7b6e828e866e80ae7b4e7e4e7e202efa5efba0000"
+   "zh_text": "这可是个难得的机会、特佐",
+   "zh_hex": "15e7b9e7c4e7b6e828e866e80ae7b4e7e4e7e202e7cfa30000"
   },
   {
    "jp_offset": "0x1ecd",
@@ -477,7 +477,7 @@
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "那可不对、希罗·尤尔",
-   "zh_hex": "15e7b7e7c4e7b5e7be02e87be7ecef4bea5fe7e10000"
+   "zh_hex": "15e7b7e7c4e7b5e7be02e87be7ec04ea5fe7e10000"
   },
   {
    "jp_offset": "0x21b5",
@@ -567,8 +567,8 @@
    "jp_offset": "0x23e9",
    "jp_len": 10,
    "kind": "dialogue",
-   "zh_text": "这家伙、又来了……",
-   "zh_hex": "15e7b9e7dfe7fd02e8f1efcfe7ba09090000"
+   "zh_text": "这下可好……",
+   "zh_hex": "15e7b989e7c4e7c709090000"
   },
   {
    "jp_offset": "0x2443",
@@ -624,7 +624,7 @@
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "就如我方才所说的那样、希罗·尤尔",
-   "zh_hex": "15e7c5e7f0efccefb1e836e7fbe7ede7b4e7b7e7da02e87be7ecef4bea5fe7e10000"
+   "zh_hex": "15e7c5e7f0efccefb1e836e7fbe7ede7b4e7b7e7da02e87be7ec04ea5fe7e10000"
   },
   {
    "jp_offset": "0x259c",
@@ -1498,8 +1498,8 @@
    "jp_offset": "0x3a87",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "蓝色宇宙的阿兹拉埃尔、也一定会采取某{00}种行动",
-   "zh_hex": "15e07fe89fe8bee8bfe7b4e7d2e856e7c2e96ae7e102e7c087e867e7e2ec9ee987e07d00e7d19fef3000000000"
+   "zh_text": "蓝色波斯菊的阿兹拉埃尔、{00}也一定会采取某种行动",
+   "zh_hex": "15e07fe89fe9a8e7c8e6d5e7b4e7d2e856e7c2e96ae7e10200e7c087e867e7e2ec9ee987e07de7d19fef3000000000"
   },
   {
    "jp_offset": "0x3abe",
@@ -1736,8 +1736,8 @@
    "jp_offset": "0x3fb5",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "第七机动舰队、娜塔尔·巴基露露少佐…{00}…前来报到",
-   "zh_hex": "15e940ec45e7e4ef30e7d4e7c902e7eae945e7e1ef4be85be829e858e858efacefba090009ef51efcfe913e7d70000"
+   "zh_text": "第七机动舰队、{00}娜塔尔·巴基露露少佐……前来报到",
+   "zh_hex": "15e940ec45e7e4ef30e7d4e7c90200e7eae945e7e104e85be829e858e858b1a30909bad9e913e7d70000"
   },
   {
    "jp_offset": "0x3feb",
@@ -1757,8 +1757,8 @@
    "jp_offset": "0x403b",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "这位是蓝色宇宙的理事、穆尔塔·阿兹拉{00}埃尔先生",
-   "zh_hex": "15e7b9e834e7b6e07fe89fe8bee8bfe7b4e872a902eb10e7e1e94504e7d2e856e7c200e96ae7e1b8b6000000000000"
+   "zh_text": "这位是蓝色波斯菊的理事、{00}穆尔塔·阿兹拉埃尔先生",
+   "zh_hex": "15e7b9e834e7b6e07fe89fe9a8e7c8e6d5e7b4e872a90200eb10e7e1e94504e7d2e856e7c2e96ae7e1b8b6000000000000"
   },
   {
    "jp_offset": "0x4052",

@@ -5111,6 +5111,38 @@ def gate_term_sweeps(rep, ctx):
             f"{n} sweep rules hold over every text field and decoded payload")
 
 
+def gate_briefing_pointer_targets(rep, ctx):
+    """Every pointer line of the event/briefing table (data/zh/event_text.json)
+    must aim where the briefing hook can draw it: inside the hook's pointer
+    window (whose literals must be the ones utils.text_codec documents), on the
+    first text byte of a pool-B string — the byte before it a NUL or a 0x01
+    pad, the byte itself not a NUL.  Read from the built image.  Catches a
+    tool that rewrites address bytes as glyph tokens (the 3c regression
+    re-aimed 14 briefing lines at code and other strings) and a pointer one
+    byte into a string (the first glyph drawn from a split token)."""
+    from utils import text_codec as TC
+    az = ctx["a9"]
+    problems = []
+    lits = struct.unpack_from("<4I", az, TC.BRIEFING_HOOK_LITERALS)
+    if lits != TC.BRIEFING_SOURCE_RANGE + TC.BRIEFING_POINTER_RANGE:
+        problems.append(f"hook bounds {[hex(x) for x in lits]} differ from text_codec")
+    ev = json.loads((REPO / "data/zh/event_text.json").read_text())
+    n = 0
+    for e in ev["entries"]:
+        off = int(e["offset"], 16)
+        raw = az[off:off + e["length"]]
+        for _s, _e, ptr in TC.iter_event_lines(raw):
+            if ptr is None:
+                continue
+            n += 1
+            t = ptr - RAM_BASE
+            if az[t] == 0 or az[t - 1] not in (0x00, 0x01):
+                problems.append(f"@{e['offset']} -> {ptr:#010x} is not a string start")
+    rep.add("briefing_pointer_targets", not problems,
+            f"{len(problems)} bad pointer line(s): " + "; ".join(problems[:5]) if problems else
+            f"{n} pointer lines aim at pool-B string starts inside the hook window")
+
+
 GATES = [
     gate_audio_header,
     gate_ui_text_dispatch,
@@ -5166,6 +5198,7 @@ GATES = [
     gate_effect_line_stops,
     gate_bio_line_geometry,
     gate_placement_span_safety,
+    gate_briefing_pointer_targets,
     gate_autoload_bank_loader_safety,
     gate_bark_map_row_liveness,
     gate_patch_literal_safety,
@@ -5246,6 +5279,22 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
 
     expect_fail("NOP the UI text dispatch (the garble regression)",
                 ["ui_text_dispatch"], lambda c: mut_a9(c, UI_DISPATCH_OFF, UI_DISPATCH_NOP))
+    def mut_briefing_pointer(ctx):
+        # re-aim one briefing line one byte into its string (a split token)
+        from utils import text_codec as TC
+        ev = json.loads((REPO / "data/zh/event_text.json").read_text())
+        a = bytearray(ctx["a9"])
+        for e in ev["entries"]:
+            off = int(e["offset"], 16)
+            raw = bytes(a[off:off + e["length"]])
+            lines = [(s, p) for s, _e, p in TC.iter_event_lines(raw) if p is not None]
+            if lines and a[lines[0][1] - RAM_BASE] >= 0xE0:
+                s, p = lines[0]
+                struct.pack_into("<I", a, off + s, p + 1)
+                break
+        ctx["a9"] = bytes(a)
+    expect_fail("aim a briefing pointer one byte into its string",
+                ["briefing_pointer_targets"], mut_briefing_pointer)
     expect_fail("set the dialogue speaker plate's 12x12 flag (0x80->0x81: renderB names draw as atlas glyphs)",
                 ["nameplate_render_path"],
                 lambda c: mut_a9(c, NAMEPLATE_FLAGS_OFF, bytes.fromhex("8120")))

@@ -1,7 +1,7 @@
 {
  "file": "_STG09.bin",
  "source_size": 44360,
- "built_size": 48014,
+ "built_size": 48019,
  "edits": [
   {
    "jp_offset": "0x1380",
@@ -616,8 +616,8 @@
    "jp_offset": "0x241e",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "哟、赤色彗星！我来帮你搭把手了",
-   "zh_hex": "15e09702e9e9e89fe04db5068bd9e910e7b8eb09e81baee7ba0000000000000000000000"
+   "zh_text": "哟、红色彗星！我来帮你搭把手了",
+   "zh_hex": "15e09702e9e3e89fe04db5068bd9e910e7b8eb09e81baee7ba0000000000000000000000"
   },
   {
    "jp_offset": "0x2450",
@@ -889,8 +889,8 @@
    "jp_offset": "0x2ab7",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "『战提坦斯』{00}『阻扎夫特』",
-   "zh_hex": "150cef28e821e843e7c80d000ce8efe84be830e7cf0d0000000000"
+   "zh_text": "『迎战提坦斯』{00}『阻止扎夫特』",
+   "zh_hex": "150ce931ef28e821e843e7c80d000ce8efe869e84be830e7cf0d0000000000"
   },
   {
    "jp_offset": "0x2aec",
@@ -1302,8 +1302,8 @@
    "jp_offset": "0x3471",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "你们会这样想、我并非不能理解、可是…{00}…",
-   "zh_hex": "15e7b8e7bbe7e2e7b9e7dae7e602efcce957e8f0e7b5e7c6e872e89d02e7c4e7b60900090000000000"
+   "zh_text": "你们会这样想、我并非不能理解、{00}可是……",
+   "zh_hex": "15e7b8e7bbe7e2e7b9e7dae7e6028be957e8f0e7b5e7c6e872e89d0200e7c4e7b609090000000000"
   },
   {
    "jp_offset": "0x348d",
@@ -1617,8 +1617,8 @@
    "jp_offset": "0x3c0e",
    "jp_len": 9,
    "kind": "dialogue",
-   "zh_text": "……穆少佐",
-   "zh_hex": "150909eb10efacefba0000"
+   "zh_text": "……弗拉加少佐",
+   "zh_hex": "150909e9b5e7c2e854b1a30000"
   },
   {
    "jp_offset": "0x3c32",

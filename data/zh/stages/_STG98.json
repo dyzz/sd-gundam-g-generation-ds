@@ -1,7 +1,7 @@
 {
  "file": "_STG98.bin",
  "source_size": 74136,
- "built_size": 78841,
+ "built_size": 78832,
  "edits": [
   {
    "jp_offset": "0x1727",
@@ -1281,8 +1281,8 @@
    "jp_offset": "0x76fa",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "但是、万一它走上邪路、到那时、我便…{00}…",
-   "zh_hex": "15e7dbe7b602e9f8efb6e978e890ef4ced12e8d202e7d7e7b7ef2d02efcce8fa09000900000000000000000000"
+   "zh_text": "但是、万一它走上邪路、到那时、{00}我便……",
+   "zh_hex": "15e7dbe7b602e9f887e978e890b2ed12e8d202e7d7e7b7ef2d02008be8fa090900000000000000000000"
   },
   {
    "jp_offset": "0x775d",
@@ -1582,8 +1582,8 @@
    "jp_offset": "0x89b6",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "十字先锋啊",
-   "zh_hex": "15ea4ae980ef8be967e7c30000"
+   "zh_text": "死亡先锋啊",
+   "zh_hex": "15a7ebb2b8e967e7c30000"
   },
   {
    "jp_offset": "0x89f5",
@@ -2203,8 +2203,8 @@
    "jp_offset": "0xa368",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "我们十字先锋、也完成了使命",
-   "zh_hex": "15efcce7bbea4ae980ef8be96702e7c0e87ee837e7bae83fe85300000000000000"
+   "zh_text": "我们死亡先锋、也完成了使命",
+   "zh_hex": "15efcce7bba7ebb2b8e96702e7c0e87ee837e7bae83fe85300000000000000"
   },
   {
    "jp_offset": "0xa38b",
@@ -2700,8 +2700,8 @@
    "jp_offset": "0xb6c2",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "十字先锋的战斗、也已经结束了……",
-   "zh_hex": "15ea4ae980ef8be967e7b4ef28e7ff02e7c0ef3ae8b7e868e895e7ba0909000000000000"
+   "zh_text": "死亡先锋的战斗、也已经结束了……",
+   "zh_hex": "15a7ebb2b8e967e7b4ef28e7ff02e7c0ef3ae8b7e868e895e7ba0909000000000000"
   },
   {
    "jp_offset": "0xb736",
@@ -4142,8 +4142,8 @@
    "jp_offset": "0xf950",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "那里、再没有看不起你、容不下你的人…{00}…",
-   "zh_hex": "15e7b7ef3102e80be7d8e7cbe7f6e7b5e847e7b802ed2fe7b589e7b8e7b4b409000900000000000000"
+   "zh_text": "那里、再没有看不起你、{00}容不下你的人……",
+   "zh_hex": "15e7b7ef3102e80be7d8e7cbe7f6e7b5e847e7b80200ed2fe7b589e7b8e7b4b4090900000000000000"
   },
   {
    "jp_offset": "0xf979",

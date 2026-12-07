@@ -350,6 +350,38 @@ def rendered_width(data: bytes, advance: int, expander=None, _depth: int = 0) ->
     return w
 
 
+#: The briefing hook (code_patches cave 0x18F480): a line whose source lies in
+#: BRIEFING_SOURCE_RANGE and whose first u32 lies in BRIEFING_POINTER_RANGE is
+#: drawn from that address (resident pool B, briefing_blobs.json); the return
+#: fixup then skips the source to its NUL.  The four bounds are u32 literals at
+#: BRIEFING_HOOK_LITERALS (source lo, source hi, pointer lo, pointer hi).
+BRIEFING_SOURCE_RANGE = (0x021985A4, 0x021ACE30)
+BRIEFING_POINTER_RANGE = (0x02121000, 0x0212A8FC)
+BRIEFING_HOOK_LITERALS = 0x18F4C4          # arm9 file offset
+
+
+def iter_event_lines(raw: bytes):
+    """(start, end, pointer|None) for each line of a ``0x15 … 00 00`` event block
+    payload (data/zh/event_text.json), read the way the briefing hook reads it:
+    a line that opens with a pool-B address is a pointer line (its bytes up to
+    the NUL are the address plus 0x01 padding, never text); any other line is
+    inline text ending at its token-aware NUL.  ``end`` indexes that NUL."""
+    import struct
+    lo, hi = BRIEFING_POINTER_RANGE
+    pos = 1 if raw[:1] == b"\x15" else 0
+    while pos < len(raw) and raw[pos] != 0:
+        ptr = struct.unpack_from("<I", raw, pos)[0] if pos + 4 <= len(raw) else 0
+        if lo <= ptr < hi:
+            end = raw.index(0, pos + 4)
+            yield pos, end, ptr
+        else:
+            end = pos
+            while end < len(raw) and raw[end] != 0:
+                end += 2 if raw[end] >= 0xE0 else 1
+            yield pos, end, None
+        pos = end + 1
+
+
 def mask_inline_bank_pointers(raw: bytes, banks: list[tuple[int, int]]) -> bytes:
     """Script operands are addresses, not atlas tokens.
 

@@ -1,7 +1,7 @@
 {
  "file": "_STG11B.bin",
  "source_size": 56704,
- "built_size": 62522,
+ "built_size": 62523,
  "edits": [
   {
    "jp_offset": "0x13db",
@@ -160,8 +160,8 @@
    "jp_offset": "0x1851",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "星历之后的日程、尚未确定……",
-   "zh_hex": "15ef69e8fbe7cde7fee7b4e98aea7d02eccee8b4e88ce867090900000000000000"
+   "zh_text": "正历之后的日程、尚未确定……",
+   "zh_hex": "15ef3be8fbe7cde7fee7b4e98aea7d02eccee8b4e88ce867090900000000000000"
   },
   {
    "jp_offset": "0x1867",
@@ -475,8 +475,8 @@
    "jp_offset": "0x200d",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "不、不行啊！隼人舰长！！这个时机根本{00}来不及……！",
-   "zh_hex": "15e7b502e7b5efd6e7c3ef97ea35efb2e7d4ef34ef97ef97e7b9e828ef2de7e4e9b8efa600efcfe7b5e9cf0909ef970000000000000000"
+   "zh_text": "不、不行啊！隼人馆长！！这个时机根本{00}来不及……！",
+   "zh_hex": "15e7b502e7b5efd6e7c3ef97ea35b4e160ef34ef97ef97e7b9e828ef2de7e4e9b8efa600efcfe7b5e9cf0909ef970000000000000000"
   },
   {
    "jp_offset": "0x204d",
@@ -552,15 +552,15 @@
    "jp_offset": "0x22ce",
    "jp_len": 12,
    "kind": "dialogue",
-   "zh_text": "泽诺……比亚……",
-   "zh_hex": "15e984e9720909e825e7d609090000"
+   "zh_text": "芝诺……比娅……",
+   "zh_hex": "15e805e9720909e825e6be09090000"
   },
   {
    "jp_offset": "0x22f5",
    "jp_len": 12,
    "kind": "dialogue",
-   "zh_text": "『泽诺比亚？』",
-   "zh_hex": "150ce984e972e825e7d6050d0000"
+   "zh_text": "『芝诺比娅？』",
+   "zh_hex": "150ce805e972e825e6be050d0000"
   },
   {
    "jp_offset": "0x2325",
@@ -587,8 +587,8 @@
    "jp_offset": "0x23a6",
    "jp_len": 34,
    "kind": "dialogue",
-   "zh_text": "代号X……泽诺比亚、从恶灵军团中遗落{00}的碎片",
-   "zh_hex": "15e8e7e833eed90909e984e972e825e7d602e88ae7deeaebe7e0ea5ec0eba9e92a00e7b4ebe0ee5e0000000000"
+   "zh_text": "代号X……芝诺比娅、从恶灵军团中遗落{00}的碎片",
+   "zh_hex": "15e8e7e833eed90909e805e972e825e6be02e88ae7deeaebe7e0ea5ec0eba9e92a00e7b4ebe0ee5e0000000000"
   },
   {
    "jp_offset": "0x23c8",
@@ -671,8 +671,8 @@
    "jp_offset": "0x262c",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "那种能力……是∀系统……",
-   "zh_hex": "15e7b7e7d1e7c6efb00909e7b6effee941e92909090000000000"
+   "zh_text": "那种能力……是倒A系统……",
+   "zh_hex": "15e7b7e7d1e7c6efb00909e7b6e848ea9ce941e92909090000000000"
   },
   {
    "jp_offset": "0x266d",
@@ -720,8 +720,8 @@
    "jp_offset": "0x286c",
    "jp_len": 10,
    "kind": "dialogue",
-   "zh_text": "……隼人舰长！",
-   "zh_hex": "150909ea35efb2e7d4ef34ef970000000000"
+   "zh_text": "……隼人馆长！",
+   "zh_hex": "150909ea35b4e160ef34ef970000000000"
   },
   {
    "jp_offset": "0x2891",
@@ -769,8 +769,8 @@
    "jp_offset": "0x29a0",
    "jp_len": 8,
    "kind": "dialogue",
-   "zh_text": "隼人舰长！",
-   "zh_hex": "15ea35efb2e7d4ef34ef97000000"
+   "zh_text": "隼人馆长！",
+   "zh_hex": "15ea35b4e160ef34ef97000000"
   },
   {
    "jp_offset": "0x29c3",
@@ -951,8 +951,8 @@
    "jp_offset": "0x2df1",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "如何、隼人舰长？",
-   "zh_hex": "15e7f0efbc02ea35efb2e7d4ef340500000000"
+   "zh_text": "如何、隼人馆长？",
+   "zh_hex": "15e7f0efbc02ea35b4e160ef340500000000"
   },
   {
    "jp_offset": "0x2e00",
@@ -1280,8 +1280,8 @@
    "jp_offset": "0x3534",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "隼人舰长、变更航向、我们前往新人类研{00}吧",
-   "zh_hex": "15ea35efb2e7d4ef3402e955e952e9c1efc102efcce7bbef51e911ef8aefb2e841ea0c00e7d000000000000000"
+   "zh_text": "隼人馆长、变更航向、我们前往新人类研{00}吧",
+   "zh_hex": "15ea35b4e160ef3402e955e952e9c1efc102efcce7bbef51e911ef8aefb2e841ea0c00e7d000000000000000"
   },
   {
    "jp_offset": "0x9a0e",
@@ -1707,8 +1707,8 @@
    "jp_offset": "0xa73e",
    "jp_len": 10,
    "kind": "dialogue",
-   "zh_text": "……穆少佐？",
-   "zh_hex": "150909eb10efacefba050000"
+   "zh_text": "……弗拉加少佐？",
+   "zh_hex": "150909e9b5e7c2e854b1a3050000"
   },
   {
    "jp_offset": "0xa763",
@@ -1770,8 +1770,8 @@
    "jp_offset": "0xa88e",
    "jp_len": 10,
    "kind": "dialogue",
-   "zh_text": "穆少佐……？",
-   "zh_hex": "15eb10efacefba0909050000"
+   "zh_text": "弗拉加少佐……？",
+   "zh_hex": "15e9b5e7c2e854b1a30909050000"
   },
   {
    "jp_offset": "0xa8b3",
@@ -1924,8 +1924,8 @@
    "jp_offset": "0xac6b",
    "jp_len": 10,
    "kind": "dialogue",
-   "zh_text": "……穆少佐？",
-   "zh_hex": "150909eb10efacefba050000"
+   "zh_text": "……弗拉加少佐？",
+   "zh_hex": "150909e9b5e7c2e854b1a3050000"
   },
   {
    "jp_offset": "0xac90",
@@ -1987,8 +1987,8 @@
    "jp_offset": "0xadb0",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "没想到月之民、竟拥有如此惊人的技术…{00}…",
-   "zh_hex": "15e7d8e7e6e7d7e850e7cdef3802ef2ceb35e7cbe7f0e7caec6defb2e7b4ea64ebce090009000000"
+   "zh_text": "没想到月之民、{00}竟拥有如此惊人的技术……",
+   "zh_hex": "15e7d8e7e6e7d7e850e7cdef380200ef2ceb35e7cbe7f0e7caec6db4e7b4ea64ebce0909000000"
   },
   {
    "jp_offset": "0xae02",
@@ -2057,8 +2057,8 @@
    "jp_offset": "0xafaa",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "您到底有没有在听啊！？隼人舰长！",
-   "zh_hex": "15e835e7d7e9b4e7cbe7d8e7cbef29e8d1e7c3ef9705ea35efb2e7d4ef34ef970000000000"
+   "zh_text": "您到底有没有在听啊！？隼人馆长！",
+   "zh_hex": "15e835e7d7e9b4e7cbe7d8e7cbef29e8d1e7c3ef9705ea35b4e160ef34ef970000000000"
   },
   {
    "jp_offset": "0xafdc",
@@ -2169,8 +2169,8 @@
    "jp_offset": "0xb209",
    "jp_len": 37,
    "kind": "dialogue",
-   "zh_text": "隼人舰长、您难道没意识到这家伙的危险{00}性吗！？",
-   "zh_hex": "15ea35b4e7d4ef3402e835e866e82ae7d8ef3ce92fe7d7e7b9e7dfe7fde7b4e935e93200e951e802060500000000000000"
+   "zh_text": "隼人馆长、您难道没意识到这家伙的危险{00}性吗！？",
+   "zh_hex": "15ea35b4e160ef3402e835e866e82ae7d8ef3ce92fe7d7e7b9e7dfe7fde7b4e935e93200e951e802060500000000000000"
   },
   {
    "jp_offset": "0xb26d",
@@ -2190,8 +2190,8 @@
    "jp_offset": "0xb2d5",
    "jp_len": 12,
    "kind": "dialogue",
-   "zh_text": "唔！穆少佐！？",
-   "zh_hex": "15e81def97eb10efacefbaef9705000000"
+   "zh_text": "唔！弗拉加少佐！？",
+   "zh_hex": "15e81def97e9b5e7c2e854b1a3ef9705000000"
   },
   {
    "jp_offset": "0xb2fc",
@@ -2211,8 +2211,8 @@
    "jp_offset": "0xb349",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "可是穆少佐、这种情况下、我们也可能会{00}有危险……",
-   "zh_hex": "15e7c4e7b6eb10efacefba02e7b9e7d1e88be8d0ef4d02efcce7bbe7c0e7c4e7c6e7e200e7cbe935e932090900000000000000000000"
+   "zh_text": "可是弗拉加少佐、这种情况下、{00}我们也可能会有危险……",
+   "zh_hex": "15e7c4e7b6e9b5e7c2e854b1a302e7b9e7d1e88be8d08902008be7bbe7c0e7c4e7c6e7e2e7cbe935e932090900000000000000000000"
   },
   {
    "jp_offset": "0xb383",
@@ -2260,8 +2260,8 @@
    "jp_offset": "0xb46c",
    "jp_len": 9,
    "kind": "dialogue",
-   "zh_text": "隼人舰长！？",
-   "zh_hex": "15ea35efb2e7d4ef34ef9705000000"
+   "zh_text": "隼人馆长！？",
+   "zh_hex": "15ea35b4e160ef34ef9705000000"
   },
   {
    "jp_offset": "0xb4b4",
@@ -2295,8 +2295,8 @@
    "jp_offset": "0xb546",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "真是抱歉、穆少佐、让你看了这难堪的一{00}幕",
-   "zh_hex": "15e820e7b6e922e92702eb10efacefba02e7f9e7b8e7f6e7bae7b9e866e1fbe7b4efb600ec140000000000"
+   "zh_text": "真是抱歉、弗拉加少佐、{00}让你看了这难堪的一幕",
+   "zh_hex": "15e820e7b6e922e92702e9b5e7c2e854b1a30200e7f9e7b8e7f6e7bae7b9e866e1fbe7b487ec140000000000"
   },
   {
    "jp_offset": "0xb57e",
@@ -2547,8 +2547,8 @@
    "jp_offset": "0xbf92",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "星历之后的日程、尚未确定……",
-   "zh_hex": "15ef69e8fbe7cde7fee7b4e98aea7d02eccee8b4e88ce867090900000000000000"
+   "zh_text": "正历之后的日程、尚未确定……",
+   "zh_hex": "15ef3be8fbe7cde7fee7b4e98aea7d02eccee8b4e88ce867090900000000000000"
   },
   {
    "jp_offset": "0xbfa8",
@@ -3030,8 +3030,8 @@
    "jp_offset": "0xcb50",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "当然、我们主天使队的战斗虽到此为止…{00}…",
-   "zh_hex": "15ef53e7ef02efcce7bbe954e844e83fe7c9e7b4ef28e7ffe8b8e7d7e7cae7c1e869090009000000"
+   "zh_text": "当然、{00}我们主天使队的战斗虽到此为止……",
+   "zh_hex": "15c4e7ef02008be7bbe954e844e83fe7c9e7b4ef28e7ffe8b8e7d7e7cae7c1e8690909000000"
   },
   {
    "jp_offset": "0xcb69",

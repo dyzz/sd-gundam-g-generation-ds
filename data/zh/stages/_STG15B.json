@@ -1,7 +1,7 @@
 {
  "file": "_STG15B.bin",
  "source_size": 52808,
- "built_size": 58578,
+ "built_size": 58577,
  "edits": [
   {
    "jp_offset": "0x13b0",
@@ -35,8 +35,8 @@
    "jp_offset": "0x152f",
    "jp_len": 38,
    "kind": "dialogue",
-   "zh_text": "此前一直是交由隼人舰长指挥、但既然卡{00}拉巴要留守地面、",
-   "zh_hex": "15e7caef51efb6e875e7b6e861e8a6ea35efb2e7d4ef34e8c0e94902e7dbe8c4e7efe80100e7c2e85bef2ae98ce8a8ef63e8620200000000000000"
+   "zh_text": "此前一直是交由隼人馆长指挥、但既然卡{00}拉巴要留守地面、",
+   "zh_hex": "15e7caef51efb6e875e7b6e861e8a6ea35b4e160ef34e8c0e94902e7dbe8c4e7efe80100e7c2e85bef2ae98ce8a8ef63e8620200000000000000"
   },
   {
    "jp_offset": "0x1555",
@@ -91,8 +91,8 @@
    "jp_offset": "0x173a",
    "jp_len": 9,
    "kind": "dialogue",
-   "zh_text": "……穆少佐",
-   "zh_hex": "150909eb10efacefba00000000"
+   "zh_text": "……弗拉加少佐",
+   "zh_hex": "150909e9b5e7c2e854b1a300000000"
   },
   {
    "jp_offset": "0x175e",
@@ -889,8 +889,8 @@
    "jp_offset": "0x2aea",
    "jp_len": 8,
    "kind": "dialogue",
-   "zh_text": "穆少佐？",
-   "zh_hex": "15eb10efacefba0500000000"
+   "zh_text": "弗拉加少佐？",
+   "zh_hex": "15e9b5e7c2e854b1a30500000000"
   },
   {
    "jp_offset": "0x2b0d",
@@ -1197,8 +1197,8 @@
    "jp_offset": "0x3229",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "隼人舰长把指挥权、交到了你的手上、{00}就由你来下决断吧",
-   "zh_hex": "15ea35b4e7d4ef34e81be8c0e949eb3902e861e7d7e7bae7b8e7b4aeb20200e7c5e8a6e7b8d989e8abe982e7d000000000000000"
+   "zh_text": "隼人馆长把指挥权、交到了你的手上、{00}就由你来下决断吧",
+   "zh_hex": "15ea35b4e160ef34e81be8c0e949eb3902e861e7d7e7bae7b8e7b4aeb20200e7c5e8a6e7b8d989e8abe982e7d000000000000000"
   },
   {
    "jp_offset": "0x3263",
@@ -1519,8 +1519,8 @@
    "jp_offset": "0x3997",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "可是、OZ的背后、{00}不就站着蓝色宇宙吗！",
-   "zh_hex": "15e7c4e7b602ed1ceedae7b4e9e4e7fe0200e7b5e7c5e118e86de07fe89fe8bee8bfe802060000000000"
+   "zh_text": "可是、OZ的背后、{00}不就站着蓝色波斯菊吗！",
+   "zh_hex": "15e7c4e7b602ed1ceedae7b4e9e4e7fe0200e7b5e7c5e118e86de07fe89fe9a8e7c8e6d5e802060000000000"
   },
   {
    "jp_offset": "0x39b3",
@@ -1624,15 +1624,15 @@
    "jp_offset": "0x3c16",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "那么蕾蒂·安大佐、会谈一事、慢慢来倒{00}也无妨、不过……",
-   "zh_hex": "15e7b7e7bde84ce9f5ef4be7fcefa5efba02e7e2eaf4efb6efb802e979e979efcfe84800e7c0e7dce97f02e7b5ef3609090000000000000000"
+   "zh_text": "那么蕾蒂·安特佐、会谈一事、慢慢来倒{00}也无妨、不过……",
+   "zh_hex": "15e7b7e7bde84ce9f504e7fce7cfa302e7e2eaf4efb6efb802e979e979efcfe84800e7c0e7dce97f02e7b5ef3609090000000000000000"
   },
   {
    "jp_offset": "0x3c37",
    "jp_len": 34,
    "kind": "dialogue",
-   "zh_text": "那些残留在宇宙的蓝色宇宙派将兵、又该{00}如何处置呢？",
-   "zh_hex": "15e7b7e8a4e97be98cef29e8bee8bfe7b4e07fe89fe8bee8bfe985e84ace02e8f1e89800e7f08ae903ea0ee9070500000000000000"
+   "zh_text": "那些残留在宇宙的蓝色波斯菊派将兵、{00}又该如何处置呢？",
+   "zh_hex": "15e7b7e8a4e97be98cef29e8bee8bfe7b4e07fe89fe9a8e7c8e6d5e985e84ace0200e8f1e898e7f08ae903ea0ee9070500000000000000"
   },
   {
    "jp_offset": "0x3c59",
@@ -2128,15 +2128,15 @@
    "jp_offset": "0xb42a",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "……这里是米斯尔托、对索雷尔家的人而{00}言、是一处有渊源的地方",
-   "zh_hex": "150909e7b9ef31e7b6e878e7c8e7e1e7f402e7bee93ce8afe7e1e7dfe7b4b4e89c009b02e7b687e903e7cbef86ebd6e7b4bfd0000000000000000000"
+   "zh_text": "……这里是槲寄生、对索雷尔家的人而{00}言、是一处有渊源的地方",
+   "zh_hex": "150909e7b9ef31e7b6e817e00db602e7bee93ce8afe7e1e7dfe7b4b4e89c009b02e7b687e903e7cbef86ebd6e7b4bfd0000000000000000000"
   },
   {
    "jp_offset": "0xb461",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "米斯尔托……是吗？",
-   "zh_hex": "15e878e7c8e7e1e7f40909e7b6e80205000000"
+   "zh_text": "槲寄生……是吗？",
+   "zh_hex": "15e817e00db60909e7b6e80205000000"
   },
   {
    "jp_offset": "0xb489",

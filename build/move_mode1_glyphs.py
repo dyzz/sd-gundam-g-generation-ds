@@ -193,9 +193,21 @@ def rewrite_sources(moves: dict[str, tuple[int, int]], old_cm, new_cm, dry: bool
                             and not (rel.startswith("stages/") and kind != "dialogue")):
                         raw = bytes.fromhex(child)
                         out = bytearray()
-                        for off, _tok, ln in tc.iter_tokens(raw):
-                            piece = raw[off:off + ln]
-                            out += swap.get(piece, piece) if ln == 2 else piece
+                        if rel == "event_text.json":
+                            # pointer lines carry a pool-B address, not tokens:
+                            # an address byte >= 0xE0 must never be swapped (the
+                            # 3c regression re-aimed 14 briefing lines)
+                            out += raw
+                            for s, e, ptr in tc.iter_event_lines(raw):
+                                if ptr is None:
+                                    for off, _tok, ln in tc.iter_tokens(raw[s:e]):
+                                        piece = raw[s + off:s + off + ln]
+                                        if ln == 2:
+                                            out[s + off:s + off + 2] = swap.get(piece, piece)
+                        else:
+                            for off, _tok, ln in tc.iter_tokens(raw):
+                                piece = raw[off:off + ln]
+                                out += swap.get(piece, piece) if ln == 2 else piece
                         if bytes(out) != raw:
                             if tc.decode(bytes(out), new_cm) != tc.decode(raw, old_cm):
                                 raise AssertionError(f"{rel}: decode drift in {child[:40]}")

@@ -75,6 +75,18 @@ def payload_text(raw: bytes, cm: tc.Charmap) -> str:
     return "".join(ch if ch is not None else "\0" for _p, ch in _units(raw, cm))
 
 
+def _event_sweep(raw: bytes, rules: list[dict], cm: tc.Charmap, apply: bool):
+    """(decoded inline text, swept payload) of an event_text block: pointer
+    lines hold a pool-B address, never text, so only inline lines are read."""
+    out, text = bytearray(raw), []
+    for s, e, ptr in reversed(list(tc.iter_event_lines(raw))):
+        if ptr is None:
+            text.append(payload_text(raw[s:e], cm))
+            if apply:
+                out[s:e] = sweep_payload(raw[s:e], rules, cm)
+    return "\0".join(text), bytes(out)
+
+
 def iter_docs(spec: dict):
     exempt = set(spec["exempt_files"])
     for path in sorted((DATA / "zh").rglob("*.json")):
@@ -119,11 +131,15 @@ def run(apply: bool, extra_rules: list[dict] | None = None) -> list[str]:
                         if k not in PAYLOAD_KEYS:
                             continue
                         raw = bytes.fromhex(child)
-                        text = payload_text(raw, cm)
+                        if rel == "event_text.json":
+                            text, swept = _event_sweep(raw, rules, cm, apply)
+                        else:
+                            text, swept = payload_text(raw, cm), None
                         hit = [r["old"] for r in rules if r["old"] in text]
                         if not hit:
                             continue
-                        new = sweep_payload(raw, rules, cm) if apply else raw
+                        new = (swept if swept is not None else
+                               sweep_payload(raw, rules, cm)) if apply else raw
                         flexible = rel.startswith("stages/")   # the stage builder relocates
                         if apply and (flexible or len(new) == len(raw)):
                             v[k] = new.hex()

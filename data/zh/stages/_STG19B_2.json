@@ -1,7 +1,7 @@
 {
  "file": "_STG19B_2.bin",
  "source_size": 32024,
- "built_size": 35530,
+ "built_size": 35534,
  "edits": [
   {
    "jp_offset": "0x110b",
@@ -840,8 +840,8 @@
    "jp_offset": "0x24de",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "得到了那种力量的人、为何会丢下穆少佐{00}、独自逃走？",
-   "zh_hex": "15e80ae7d7e7bae7b7e7d1dae851e7b4b402e7c18ae7e2ebb089eb10b1a30002e8eeabe8c2e8900500000000000000000000000000000000"
+   "zh_text": "得到了那种力量的人、{00}为何会丢下弗拉加少佐、独自逃走？",
+   "zh_hex": "15e80ae7d7e7bae7b7e7d1dae851e7b4b40200e7c18ae7e2ebb089e9b5e7c2e854b1a302e8eeabe8c2e8900500000000000000000000000000000000"
   },
   {
    "jp_offset": "0x2522",
@@ -896,8 +896,8 @@
    "jp_offset": "0x2655",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "蓝色宇宙的阿兹拉埃尔、此刻应该身在宇{00}宙才对",
-   "zh_hex": "15e07fe89fe8bee8bfe7b4e7d2e856e7c2e96ae7e102e7cae91fe873e898e88def29e8be00e8bfe836e7be000000000000"
+   "zh_text": "蓝色波斯菊的阿兹拉埃尔、{00}此刻应该身在宇宙才对",
+   "zh_hex": "15e07fe89fe9a8e7c8e6d5e7b4e7d2e856e7c2e96ae7e10200e7cae91fe873e898e88def29e8bee8bfe836e7be000000000000"
   },
   {
    "jp_offset": "0x2669",
@@ -1218,8 +1218,8 @@
    "jp_offset": "0x2e34",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "看来、那弄到手的王牌、马上就要派上用{00}场了呢",
-   "zh_hex": "15e7f6d902e7b7eac4e7d7aee7b4e884ec2b02e84fb2e7c5ef2ae985b2d800e876e7bae9070000000000000000000000"
+   "zh_text": "看来到手的那把钥匙、{00}马上就要派上用场了呢",
+   "zh_hex": "15e7f6d9e7d7aee7b4e7b7e81be78ee3d70200e84fb2e7c5ef2ae985b2d8e876e7bae9070000000000000000000000"
   },
   {
    "jp_offset": "0x2e65",
@@ -1729,8 +1729,8 @@
    "jp_offset": "0x7142",
    "jp_len": 12,
    "kind": "dialogue",
-   "zh_text": "冯·西蒂",
-   "zh_hex": "15e2acef4be7f8e9f5000000"
+   "zh_text": "——冯市",
+   "zh_hex": "15ebafebafe2acebc3000000"
   },
   {
    "jp_offset": "0x717a",
@@ -1743,8 +1743,8 @@
    "jp_offset": "0x71a5",
    "jp_len": 9,
    "kind": "dialogue",
-   "zh_text": "隼人舰长！？",
-   "zh_hex": "15ea35efb2e7d4ef34ef9705000000"
+   "zh_text": "隼人馆长！？",
+   "zh_hex": "15ea35b4e160ef34ef9705000000"
   },
   {
    "jp_offset": "0x71cf",
@@ -1855,15 +1855,15 @@
    "jp_offset": "0x7447",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "但是、蓝色宇宙的穆尔塔·阿兹拉埃尔、{00}绝不会坐视不管",
-   "zh_hex": "15e7dbe7b602e07fe89fe8bee8bfe7b4eb10e7e1e94504e7d2e856e7c2e96ae7e10200e91ce7b5e7e2ecc3e9d9e7b5e93b00000000000000"
+   "zh_text": "但是、蓝色波斯菊的{00}穆尔塔·阿兹拉埃尔、绝不会坐视不管",
+   "zh_hex": "15e7dbe7b602e07fe89fe9a8e7c8e6d5e7b400eb10e7e1e94504e7d2e856e7c2e96ae7e102e91ce7b5e7e2ecc3e9d9e7b5e93b00000000000000"
   },
   {
    "jp_offset": "0x747d",
    "jp_len": 35,
    "kind": "dialogue",
-   "zh_text": "对。蓝色宇宙派系的OZ、正打算对此发{00}动攻击",
-   "zh_hex": "15e7be03e07fe89fe8bee8bfe985e941e7b4ed1ceeda02ef3be7f5e889e7bee7cae87000ef309ee7cc00000000000000"
+   "zh_text": "对。蓝色波斯菊派系的OZ、{00}正打算对此发动攻击",
+   "zh_hex": "15e7be03e07fe89fe9a8e7c8e6d5e985e941e7b4ed1ceeda0200ef3be7f5e889e7bee7cae870ef309ee7cc00000000000000"
   },
   {
    "jp_offset": "0x74bb",
@@ -1960,8 +1960,8 @@
    "jp_offset": "0x7739",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "隼人舰长、特列斯派系的OZ、现在在哪{00}里？",
-   "zh_hex": "15ea35efb2e7d4ef3402e7cfe8b5e7c8e985e941e7b4ed1ceeda02e82fef29ef29e8ff00ef31050000000000"
+   "zh_text": "隼人馆长、特列斯派的OZ{00}现在在哪里？",
+   "zh_hex": "15ea35b4e160ef3402e7cfe8b5e7c8e985e7b4ed1ceeda00e82fef29ef29e8ffef31050000000000"
   },
   {
    "jp_offset": "0x776b",

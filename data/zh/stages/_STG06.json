@@ -1,7 +1,7 @@
 {
  "file": "_STG06.bin",
  "source_size": 59668,
- "built_size": 62576,
+ "built_size": 62566,
  "edits": [
   {
    "jp_offset": "0x16f5",
@@ -924,8 +924,8 @@
    "jp_offset": "0x2fe8",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "撤离阿·巴瓦·库之前、我们还在一起…{00}…",
-   "zh_hex": "15e90ae901e7d2ef4be85be99fef4be9b3e7cdef5102efcce7bbe7f7ef29efb6e8470900090000"
+   "zh_text": "撤离阿·巴瓦·库之前、{00}我们还在一起……",
+   "zh_hex": "15e90ae901e7d204e85be99f04e9b3e7cdba02008be7bbe7f7ef2987e84709090000"
   },
   {
    "jp_offset": "0x3005",
@@ -987,8 +987,8 @@
    "jp_offset": "0x3127",
    "jp_len": 39,
    "kind": "dialogue",
-   "zh_text": "出生地不明、父亲不明、母亲不明",
-   "zh_hex": "15afb6bfe7b5ef3902e888e894e7b5ef3902e9d5e894e7b5ef390000000000"
+   "zh_text": "『出生地：×××{00}{01}父：×××{01}母：×××』",
+   "zh_hex": "150cafb6bfe003e00fe00fe00f0001e888e003e00fe00fe00f01e9d5e003e00fe00fe00f0d0000000000"
   },
   {
    "jp_offset": "0x316f",
@@ -1085,8 +1085,8 @@
    "jp_offset": "0x340f",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "原来……我只不过是个人偶啊",
-   "zh_hex": "15e8e4efcf0909efccef32e7b5ef36e7b6e828efb2ea85e7c30000"
+   "zh_text": "「原来……只是个人偶啊」",
+   "zh_hex": "15e9c3e8e4d90909ef32e7b6e828b4ea85e7c3e9c40000"
   },
   {
    "jp_offset": "0x8bca",
@@ -1428,8 +1428,8 @@
    "jp_offset": "0x9fd1",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "是哥哥造的阿普萨拉斯、保住了我的命…{00}…",
-   "zh_hex": "15e7b6e9bce9bce93ee7b4e7d2e838e83be7c2e7c802ea47e859e7baefcce7b4e8530900090000"
+   "zh_text": "是哥哥造的阿普萨拉斯、{00}保住了我的命……",
+   "zh_hex": "15e7b6e9bce9bce93ee7b4e7d2e838e83be7c2e7c80200ea47e859e7ba8be7b4e85309090000"
   },
   {
    "jp_offset": "0x9fed",
@@ -1841,8 +1841,8 @@
    "jp_offset": "0xa9d5",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "那阿克西斯那种地方、也没我们的事了…{00}…走吧！！",
-   "zh_hex": "15e7b7e7d2e7d5e7f8e7c8e7b7e7d1ef63efb102e7c0e7d8efcce7bbe7b4efb8e7ba090009e890e7d0ef97ef970000"
+   "zh_text": "那阿克西斯那种地方、{00}也没我们的事了……走吧！！",
+   "zh_hex": "15e7b7e7d2e7d5e7f8e7c8e7b7e7d1bfd00200e7c0e7d88be7bbe7b4a9e7ba0909e890e7d006060000"
   },
   {
    "jp_offset": "0xaa0a",
@@ -2086,8 +2086,8 @@
    "jp_offset": "0xaf90",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "那阿克西斯那种地方、也没我们的事了…{00}…走吧！！",
-   "zh_hex": "15e7b7e7d2e7d5e7f8e7c8e7b7e7d1ef63efb102e7c0e7d8efcce7bbe7b4efb8e7ba090009e890e7d0ef97ef970000"
+   "zh_text": "那阿克西斯那种地方、{00}也没我们的事了……走吧！！",
+   "zh_hex": "15e7b7e7d2e7d5e7f8e7c8e7b7e7d1bfd00200e7c0e7d88be7bbe7b4a9e7ba0909e890e7d006060000"
   },
   {
    "jp_offset": "0xafc5",
@@ -2114,8 +2114,8 @@
    "jp_offset": "0xaff2",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "……暗礁宙域的一角",
-   "zh_hex": "150909ea6aee75e8bfeaa7e7b4efb6eb1a0000"
+   "zh_text": "——暗礁宙域、荆棘之园",
+   "zh_hex": "15ebafebafea6aee75e8bfeaa702e933e241e7cde65a0000"
   },
   {
    "jp_offset": "0xb003",
@@ -2261,8 +2261,8 @@
    "jp_offset": "0xb410",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "是……那人心里、藏着不可告人的黑暗…{00}…！",
-   "zh_hex": "15e7b60909e7b7efb2e82def3102ed03e86de7b5e7c4e8e5efb2e7b4ef3eea6a090009ef970000"
+   "zh_text": "是……那人心里、{00}藏着不可告人的黑暗……！",
+   "zh_hex": "15e7b60909e7b7b4e82def310200ed03e86de7b5e7c4e8e5b4e7b4ef3eea6a0909060000"
   },
   {
    "jp_offset": "0xb429",
@@ -2373,8 +2373,8 @@
    "jp_offset": "0xb604",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "能得到那位赤色彗星这般评价、实在荣幸",
-   "zh_hex": "15e7c6e80ae7d7e7b7e834e9e9e89fe04db5e7b9e063ee9eeb2502e87fef29eb19ea8d000000"
+   "zh_text": "能得到那位红色彗星这般评价、实在荣幸",
+   "zh_hex": "15e7c6e80ae7d7e7b7e834e9e3e89fe04db5e7b9e063ee9eeb2502e87fef29eb19ea8d000000"
   },
   {
    "jp_offset": "0xb620",
@@ -2639,8 +2639,8 @@
    "jp_offset": "0xdbaa",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "那样的哈曼、感知到了亲生父亲的异变…{00}…",
-   "zh_hex": "15e7b7e7dae7b4e7e8e87402e87de85ae7d7e7bae894ef8de888e894e7b4e09ee9550900090000"
+   "zh_text": "那样的哈曼、{00}感知到了亲生父亲的异变……",
+   "zh_hex": "15e7b7e7dae7b4e7e8e8740200e87de85ae7d7e7bae894b6e888e894e7b4e09ee95509090000"
   },
   {
    "jp_offset": "0xdbc5",

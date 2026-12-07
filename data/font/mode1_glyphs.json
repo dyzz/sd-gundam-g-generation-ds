@@ -1994,6 +1994,7 @@
     "data/zh/files/library/character_bios.json",
     "data/zh/files/library/unit_bios.json",
     "data/zh/placements/briefing_blobs.json",
+    "data/zh/stages/_STG01.json",
     "data/zh/stages/_STG03_2.json",
     "data/zh/stages/_STG07B.json",
     "data/zh/stages/_STG08A.json",
@@ -2292,6 +2293,7 @@
     "data/zh/stages/_STGSP7B.json",
     "data/zh/stages/_STGSP7S.json",
     "data/zh/stages/_STGX1_2.json",
+    "data/zh/stages/_STGX5A.json",
     "data/zh/stages/_STGX5B.json"
    ],
    "old_cell_sha256": "dc80c8764b8a1f252874762d6713fe858894a1546dba152f144805bedf06e97e",
@@ -2381,7 +2383,8 @@
     "data/zh/stages/_STG22B.json",
     "data/zh/stages/_STG98.json",
     "data/zh/stages/_STGSP1B.json",
-    "data/zh/stages/_STGX4B.json"
+    "data/zh/stages/_STGX4B.json",
+    "data/zh/stages/_STGX6B.json"
    ],
    "old_cell_sha256": "8f6ac5923292c6639b6b7ad9fa88c34552681b5b5ac3e1b07feef07b45c96aa8",
    "new_cell_sha256": "9788a583724f27a867fef6aea78a80f425d8fe39bbace64e783f215b7e4c17e8",
@@ -2669,6 +2672,7 @@
     "data/zh/event_text.json",
     "data/zh/files/barks/0.json",
     "data/zh/placements/briefing_blobs.json",
+    "data/zh/stages/_STG05.json",
     "data/zh/stages/_STG07A.json",
     "data/zh/stages/_STG10SP.json",
     "data/zh/stages/_STG98.json",
@@ -2883,9 +2887,11 @@
    "from_slot": 3232,
    "old_identity": "家",
    "allowed_text_sources": [
+    "data/zh/event_text.json",
     "data/zh/files/barks/1.json",
     "data/zh/files/battle/cutin_quotes.json",
     "data/zh/files/library/character_bios.json",
+    "data/zh/placements/briefing_blobs.json",
     "data/zh/stages/_STG06SP.json",
     "data/zh/stages/_STG07A.json",
     "data/zh/stages/_STG07SP.json",
@@ -5395,6 +5401,7 @@
     "data/zh/files/library/character_bios.json",
     "data/zh/files/library/unit_bios.json",
     "data/zh/stages/_STG11B.json",
+    "data/zh/stages/_STG16A.json",
     "data/zh/stages/_STG19A.json",
     "data/zh/stages/_STG20B.json",
     "data/zh/stages/_STG22A.json",
@@ -6280,6 +6287,7 @@
     "data/zh/event_text.json",
     "data/zh/files/barks/0.json",
     "data/zh/placements/briefing_blobs.json",
+    "data/zh/stages/_STG00S.json",
     "data/zh/stages/_STG08A.json",
     "data/zh/stages/_STG16B.json",
     "data/zh/stages/_STG17A.json",
@@ -7098,6 +7106,7 @@
    "old_identity": "婚",
    "allowed_text_sources": [
     "data/zh/stages/_STG00.json",
+    "data/zh/stages/_STG06.json",
     "data/zh/stages/_STG07SP.json",
     "data/zh/stages/_STG10SP.json",
     "data/zh/stages/_STG14B.json",
@@ -7107,6 +7116,7 @@
     "data/zh/stages/_STG21B.json",
     "data/zh/stages/_STG22B.json",
     "data/zh/stages/_STGSP6B.json",
+    "data/zh/stages/_STGX2.json",
     "data/zh/stages/_STGX3B.json",
     "data/zh/stages/_STGX5A.json"
    ],
@@ -7480,7 +7490,8 @@
     "data/zh/files/barks/0.json",
     "data/zh/files/library/character_bios.json",
     "data/zh/stages/_STG04A.json",
-    "data/zh/stages/_STG04B.json"
+    "data/zh/stages/_STG04B.json",
+    "data/zh/stages/_STGX1_2.json"
    ],
    "old_cell_sha256": "7a14eb94d46f0da4532cb4913a49641352bcf0a4142faa14d9a0790bd8e29f26",
    "new_cell_sha256": "842cf1fd4f827988cfa3aad23f597ab07b6f266053da434a4f68bc0f8a4e4dcf",
@@ -10700,9 +10711,12 @@
    "from_slot": 4087,
    "old_identity": "遜",
    "allowed_text_sources": [
+    "data/zh/stages/_STG07SP.json",
     "data/zh/stages/_STG16B.json",
     "data/zh/stages/_STG17A.json",
-    "data/zh/stages/_STG18B.json"
+    "data/zh/stages/_STG18B.json",
+    "data/zh/stages/_STG19B_1.json",
+    "data/zh/stages/_STG19B_2.json"
    ],
    "old_cell_sha256": "92249a6d3296386876d260483e9c439cecb329d35b33b39302abca59aa0d3734",
    "new_cell_sha256": "e8239505c1c6b589d21e2a3e817d3046191c414591a70cfe7e3e7d5cb7b557c8",

@@ -1,7 +1,7 @@
 {
  "file": "_STG21A.bin",
  "source_size": 76284,
- "built_size": 78829,
+ "built_size": 78844,
  "edits": [
   {
    "jp_offset": "0x16c8",
@@ -826,8 +826,8 @@
    "jp_offset": "0x2b34",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "那、那么喜欢男人就去穿女装吧！",
-   "zh_hex": "15e7b702e7b7e7bde1a1ea92ea95efb2e7c5e7ebea7eefade98fe7d0ef97000000000000"
+   "zh_text": "那、那么喜欢男人的话、{00}就去穿裙子吧！！",
+   "zh_hex": "15e7b702e7b7e7bde1a1ea92ea95b4e7b4e81f0200e7c5e7ebea7ee151e886e7d00606000000000000"
   },
   {
    "jp_offset": "0x2b6e",
@@ -938,8 +938,8 @@
    "jp_offset": "0x2e58",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "哈哈哈！赤色彗星夏亚、竟以正义伙伴自{00}居？",
-   "zh_hex": "15e7e8e7e8e7e806e9e9e89fe04db5ef37e7d602ef2ce7f3ef3be8cee7fdea72ab00ea4c0500000000000000"
+   "zh_text": "哈哈哈！红色彗星夏亚、竟以正义伙伴自{00}居？",
+   "zh_hex": "15e7e8e7e8e7e806e9e3e89fe04db5ef37e7d602ef2ce7f3ef3be8cee7fdea72ab00ea4c0500000000000000"
   },
   {
    "jp_offset": "0x2e8f",
@@ -1526,8 +1526,8 @@
    "jp_offset": "0x3c0e",
    "jp_len": 35,
    "kind": "dialogue",
-   "zh_text": "与其和新吉翁对立、不如考虑加以利用…{00}…",
-   "zh_hex": "15e832e8cfe7d3ef8ae7d9ee88e7bee86b02e7b5e7f0eb41eba1e854e7f3e82ed80900090000000000"
+   "zh_text": "与其和新吉翁对立、{00}不如考虑加以利用……",
+   "zh_hex": "15e832e8cfe7d3ef8ae7d9ee88e7bee86b0200e7b5e7f0eb41eba1e854e7f3e82ed809090000000000"
   },
   {
    "jp_offset": "0x3c4c",
@@ -1645,8 +1645,8 @@
    "jp_offset": "0x3e60",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "我竟擅自动用了迪安娜大人的太阳号…{00}…",
-   "zh_hex": "15efccef2ce0adefb5ef30efb3e7baea11e7fce7eaefa5efb2e7b4e86aeb72e8330900090000000000000000"
+   "zh_text": "我竟擅自动用了迪安娜大人的太阳{00}号……",
+   "zh_hex": "158bef2ce0adabef30d8e7baea11e7fce7eabeb4e7b4e86aeb7200e83309090000000000000000"
   },
   {
    "jp_offset": "0x3e7d",
@@ -2793,8 +2793,8 @@
    "jp_offset": "0x10b73",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "彗星的话、会一闪而过！",
-   "zh_hex": "15e04db5e7b4e81f02e7e287ea44e89cef36060000000000"
+   "zh_text": "彗星的话、{00}应该是更『呼——』地一下才对！",
+   "zh_hex": "15e04db5e7b4e81f0200e873e898e7b6e9520cea3cebafebaf0dbf8789e836e7be060000000000"
   },
   {
    "jp_offset": "0x10bae",

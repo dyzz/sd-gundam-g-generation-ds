@@ -116,7 +116,8 @@
    "slot": 561,
    "old_identity": "帰",
    "allowed_text_sources": [
-    "data/zh/files/library/unit_bios.json"
+    "data/zh/files/library/unit_bios.json",
+    "data/zh/stages/_STG21A.json"
    ],
    "old_cell_sha256": "cc8e506db84ad98df47b01c2d618f96dfa740cef42a23d4e6790204063242727",
    "new_cell_sha256": "8271c3bdb35bc01e686ce632b7e3973fefd7246ac30862119618f91efb878486",
@@ -150,7 +151,19 @@
    "slot": 576,
    "old_identity": "擬",
    "allowed_text_sources": [
-    "data/zh/files/library/character_bios.json"
+    "data/zh/event_text.json",
+    "data/zh/files/library/character_bios.json",
+    "data/zh/placements/briefing_blobs.json",
+    "data/zh/stages/_STG10B.json",
+    "data/zh/stages/_STG11B.json",
+    "data/zh/stages/_STG13B.json",
+    "data/zh/stages/_STG14B.json",
+    "data/zh/stages/_STG14B_2.json",
+    "data/zh/stages/_STG15B.json",
+    "data/zh/stages/_STG19B_1.json",
+    "data/zh/stages/_STG19B_2.json",
+    "data/zh/stages/_STGX4B.json",
+    "data/zh/stages/_STGX6B.json"
    ],
    "old_cell_sha256": "1cfbff3da27b3ae26b03d922bd7515bd322d32e01346b05a03755ca8bf8599b8",
    "new_cell_sha256": "bd6116b00a7fb2bd30032faec99ba6a87bde29480faaef568d920f5fb70b6615",
@@ -172,7 +185,8 @@
    "slot": 586,
    "old_identity": "虐",
    "allowed_text_sources": [
-    "data/zh/files/library/character_bios.json"
+    "data/zh/files/library/character_bios.json",
+    "data/zh/stages/_STG22B.json"
    ],
    "old_cell_sha256": "c9e582a94780bd6d9d7468dc780609565716d3f7d5dd6e8cbf15177c1aaac07c",
    "new_cell_sha256": "ef88b3b87e6cce49febf1fe1a3a42f62e3c255d024a99fed180585912da7fa98",

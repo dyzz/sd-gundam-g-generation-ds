@@ -126,6 +126,11 @@ def sources(data_dir: Path = DATA_DIR):
                     found.append(bytes.fromhex(v))
         IN._walk(doc, fn)
         for raw in found:
+            if rel == "event_text.json":     # pointer lines are pool-B addresses, not tokens
+                for s, e, ptr in tc.iter_event_lines(raw):
+                    if ptr is None:
+                        yield path, rel, raw[s:e] + b"\x00"
+                continue
             yield path, rel, raw
 
 
@@ -313,7 +318,11 @@ def memory_report(jp_arm9: bytes, data_dir: Path = DATA_DIR) -> dict:
     out["pool_a_ui_names_bank"] = (cap, cap - IN._i(pool_a["size"]))
     brief = load("zh/placements/briefing_blobs.json")
     size = IN._i(brief["size"])
-    used = max(IN._i(e["offset"]) + len(bytes.fromhex(e["payload_hex"])) for e in brief["entries"])
+    # the fragments (stage_titles.json) share the bank: their tail is the bank's
+    docs = [brief] + [load("zh/" + rel.removeprefix("zh/"))
+                      for rel in brief.get("fragments", [])]
+    used = max(IN._i(e["offset"]) + len(bytes.fromhex(e["payload_hex"]))
+               for d in docs for e in d["entries"])
     out["retired_atlas_briefing"] = (size, size - used)
     return out
 

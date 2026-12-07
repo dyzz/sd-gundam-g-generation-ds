@@ -32,14 +32,18 @@ class Mode1GlyphTest(unittest.TestCase):
 
     def test_mints_are_registered_jp_band_and_unique(self):
         slots = [int(m["slot"]) for m in self.plan["mints"]]
+        by_slot = {s: c for c, s in self.zh.items()}
+        minted = {m["char"] for m in self.plan["mints"]}
         self.assertEqual(len(slots), len(set(slots)))
         for mint in self.plan["mints"]:
             slot = int(mint["slot"])
             self.assertEqual(self.zh.get(mint["char"]), slot, mint["char"])
             self.assertTrue(224 <= slot < capacity.ZH_BAND, mint["char"])
             self.assertGreaterEqual(int(mint["from_slot"]), capacity.ZH_BAND)
-            self.assertNotIn(int(mint["from_slot"]), set(self.zh.values()),
-                             f"{mint['char']!r}: old ZH slot still registered")
+            # The vacated ZH cell is free for bank text: it may be re-registered,
+            # but only by a character that is not itself a mint.
+            owner = by_slot.get(int(mint["from_slot"]))
+            self.assertNotIn(owner, minted, f"{mint['char']!r}: old ZH slot reused by a mint")
 
     def test_mints_are_scoped_to_mode1_sources(self):
         for mint in self.plan["mints"]:
@@ -69,6 +73,8 @@ class Mode1GlyphTest(unittest.TestCase):
             self.assertNotIn(token[1], (0x00, 0x15))
             self.assertEqual(atlas[slot * c:(slot + 1) * c].hex(), mint["cell_hex"])
             src = int(mint["from_slot"])
+            if src in set(self.zh.values()):
+                continue                 # re-registered: holds its new owner's cell
             self.assertEqual(atlas[src * c:(src + 1) * c].hex(), mint["cell_hex"],
                              f"{mint['char']!r}: old ZH cell is not the same glyph")
 

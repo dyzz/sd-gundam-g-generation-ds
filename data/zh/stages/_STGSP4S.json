@@ -1,7 +1,7 @@
 {
  "file": "_STGSP4S.bin",
  "source_size": 41516,
- "built_size": 44497,
+ "built_size": 44475,
  "edits": [
   {
    "jp_offset": "0x3b3a",
@@ -42,8 +42,8 @@
    "jp_offset": "0x48ed",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "……十字先锋、要回归它本来的样子了",
-   "zh_hex": "150909ea4ae980ef8be96702ef2aef52e947e978efa6efcfe7b4e7dae886e7ba0000"
+   "zh_text": "……死亡先锋、要回归它本来的样子了",
+   "zh_hex": "150909a7ebb2b8e96702ef2aef52e947e978efa6efcfe7b4e7dae886e7ba0000"
   },
   {
    "jp_offset": "0x492b",
@@ -574,8 +574,8 @@
    "jp_offset": "0x5778",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "知道了！",
-   "zh_hex": "15e85ae82ae7ba06000000"
+   "zh_text": "知……知道了！",
+   "zh_hex": "15e85a0909e85ae82ae7ba06000000"
   },
   {
    "jp_offset": "0x57aa",
@@ -763,8 +763,8 @@
    "jp_offset": "0x5fda",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "哼……是十字先锋吗",
-   "zh_hex": "15e8b30909e7b6ea4ae980ef8be967e8020000"
+   "zh_text": "哼……是死亡先锋吗",
+   "zh_hex": "15e8b30909e7b6a7ebb2b8e967e8020000"
   },
   {
    "jp_offset": "0x6005",
@@ -952,8 +952,8 @@
    "jp_offset": "0x63c4",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "没错、木星船队运来的氦3、正是地球的{00}生命线",
-   "zh_hex": "15e7d8e88502efa9ef69ea02e7c9e986efcfe7b4e317ef6002ef3be7b6ef63efd3e7b400ef8de853e9160000"
+   "zh_text": "没错。木星船队运来的氦、{00}正是地球的生命线",
+   "zh_hex": "15e7d8e88503d4b5ea02e7c9e986d9e7b4e3170200ef3be7b6bf95e7b4b6e853e9160000"
   },
   {
    "jp_offset": "0x63e4",
@@ -1057,15 +1057,15 @@
    "jp_offset": "0x664b",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "我们、是十字先锋",
-   "zh_hex": "15efcce7bb02e7b6ea4ae980ef8be9670000"
+   "zh_text": "我们、是死亡先锋",
+   "zh_hex": "15efcce7bb02e7b6a7ebb2b8e9670000"
   },
   {
    "jp_offset": "0x665a",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "打倒木星那误入邪路的领导者、格拉克斯{00}·杜加奇",
-   "zh_hex": "15e7f5e848d4b5e7b7ea33e891ed12e8d2e7b4ea20ea4bad02e824e7c2e7d5e7c80004e8cbe854e904000000000000"
+   "zh_text": "打倒木星那位误入歧途的领导者——{00}克拉克斯·杜加奇",
+   "zh_hex": "15e7f5e848d4b5e7b7e834ea33e891e915ebf5e7b4ea20ea4badebafebaf00e7d5e7c2e7d5e7c804e8cbe854e904000000000000"
   },
   {
    "jp_offset": "0x6673",
@@ -1232,8 +1232,8 @@
    "jp_offset": "0x8803",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "明明无心复兴宇宙巴比伦尼亚、却还打着{00}十字先锋的旗号……",
-   "zh_hex": "15ef39ef39e7dce82de9eeeabae8bee8bfe85be825ea5be896e7d602eadfe7f7e7f5e86d00ea4ae980b8e967e7b4eb0be8330909000000"
+   "zh_text": "明明无心复兴宇宙巴比伦尼亚、却还打着{00}死亡先锋的旗号……",
+   "zh_hex": "15ef39ef39e7dce82de9eeeabae8bee8bfe85be825ea5be896e7d602eadfe7f7e7f5e86d00a7ebb2b8e967e7b4eb0be8330909000000"
   },
   {
    "jp_offset": "0x8861",
@@ -1358,8 +1358,8 @@
    "jp_offset": "0x8af7",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "正是我们十字先锋真正的敌人",
-   "zh_hex": "15ef3be7b6efcce7bbea4ae980ef8be967e820ef3be7b4e7e3efb20000"
+   "zh_text": "正是我们死亡先锋真正的敌人",
+   "zh_hex": "15ef3be7b6efcce7bba7ebb2b8e967e820ef3be7b4e7e3efb20000"
   },
   {
    "jp_offset": "0x8b27",
@@ -1442,8 +1442,8 @@
    "jp_offset": "0x8cf0",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "在我们毫不知情之间、竟发生了这种事…{00}…",
-   "zh_hex": "15ef29efcce7bbea0ae7b5e85ae88be7cde8fc02ef2ce870ef8de7bae7b9e7d1efb80900090000"
+   "zh_text": "在我们毫不知情之间、{00}竟发生了这种事……",
+   "zh_hex": "15ef298be7bbea0ae7b5e85ae88be7cde8fc0200ef2ce870b6e7bae7b9e7d1a909090000"
   },
   {
    "jp_offset": "0x8d0e",
@@ -1519,8 +1519,8 @@
    "jp_offset": "0x8ea5",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "明明无心复兴宇宙巴比伦尼亚、却还打着{00}十字先锋的旗号……",
-   "zh_hex": "15ef39ef39e7dce82de9eeeabae8bee8bfe85be825ea5be896e7d602eadfe7f7e7f5e86d00ea4ae980b8e967e7b4eb0be8330909000000"
+   "zh_text": "明明无心复兴宇宙巴比伦尼亚、却还打着{00}死亡先锋的旗号……",
+   "zh_hex": "15ef39ef39e7dce82de9eeeabae8bee8bfe85be825ea5be896e7d602eadfe7f7e7f5e86d00a7ebb2b8e967e7b4eb0be8330909000000"
   },
   {
    "jp_offset": "0x8f03",
@@ -1624,8 +1624,8 @@
    "jp_offset": "0x9132",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "十字先锋这个名字、我以前曾听说过",
-   "zh_hex": "15ea4ae980ef8be967e7b9e828e8ace98002efcce7f3ef51ea2ae8d1e7edef360000"
+   "zh_text": "死亡先锋这个名字、我以前曾听说过",
+   "zh_hex": "15a7ebb2b8e967e7b9e828e8ace98002efcce7f3ef51ea2ae8d1e7edef360000"
   },
   {
    "jp_offset": "0x914c",
@@ -1673,8 +1673,8 @@
    "jp_offset": "0x9223",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "在贝拉接过指挥官之位后、十字先锋就改{00}变了",
-   "zh_hex": "15ef29e857e7c2efceef36e8c0e949ef92e7cde834e7fe02ea4ae980ef8be967e7c5e9f000e955e7ba0000"
+   "zh_text": "在贝拉接过指挥官之位后、死亡先锋就改{00}变了",
+   "zh_hex": "15ef29e857e7c2efceef36e8c0e949ef92e7cde834e7fe02a7ebb2b8e967e7c5e9f000e955e7ba0000"
   },
   {
    "jp_offset": "0x9243",
@@ -1687,8 +1687,8 @@
    "jp_offset": "0x926b",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "那个木星帝国、就是刚才与你们交战的…{00}…？",
-   "zh_hex": "15e7b7e828efa9ef69e8f8efc402e7c5e7b6e8bce836e832e7b8e7bbe861ef28e7b4090009050000"
+   "zh_text": "那个木星帝国、{00}就是刚才与你们交战的……？",
+   "zh_hex": "15e7b7e828d4b5e8f8a10200e7c5e7b6e8bce836e832e7b8e7bbe861ef28e7b40909050000"
   },
   {
    "jp_offset": "0x92a5",
@@ -1701,8 +1701,8 @@
    "jp_offset": "0x92ac",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "正是我们十字先锋真正的敌人",
-   "zh_hex": "15ef3be7b6efcce7bbea4ae980ef8be967e820ef3be7b4e7e3efb20000"
+   "zh_text": "正是我们死亡先锋真正的敌人",
+   "zh_hex": "15ef3be7b6efcce7bba7ebb2b8e967e820ef3be7b4e7e3efb20000"
   },
   {
    "jp_offset": "0x92dc",
@@ -1897,8 +1897,8 @@
    "jp_offset": "0x96a4",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "明明无心复兴宇宙巴比伦尼亚、却还打着{00}十字先锋的旗号……",
-   "zh_hex": "15ef39ef39e7dce82de9eeeabae8bee8bfe85be825ea5be896e7d602eadfe7f7e7f5e86d00ea4ae980b8e967e7b4eb0be8330909000000"
+   "zh_text": "明明无心复兴宇宙巴比伦尼亚、却还打着{00}死亡先锋的旗号……",
+   "zh_hex": "15ef39ef39e7dce82de9eeeabae8bee8bfe85be825ea5be896e7d602eadfe7f7e7f5e86d00a7ebb2b8e967e7b4eb0be8330909000000"
   },
   {
    "jp_offset": "0x9702",

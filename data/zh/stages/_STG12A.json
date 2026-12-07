@@ -1,7 +1,7 @@
 {
  "file": "_STG12A.bin",
  "source_size": 64204,
- "built_size": 69724,
+ "built_size": 69709,
  "edits": [
   {
    "jp_offset": "0x15ea",
@@ -987,8 +987,8 @@
    "jp_offset": "0x305f",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "昔日的赤色彗星、如今竟沦为了联邦的爪{00}牙……",
-   "zh_hex": "15e134e98ae7b4e9e9e89fe04db502e7f0a2ef2cece5e7c1e7baef2ed1e7b4e81400ebd7090900000000000000000000"
+   "zh_text": "昔日的红色彗星、如今竟沦为了联邦的爪{00}牙……",
+   "zh_hex": "15e134e98ae7b4e9e3e89fe04db502e7f0a2ef2cece5e7c1e7baef2ed1e7b4e81400ebd7090900000000000000000000"
   },
   {
    "jp_offset": "0x3078",
@@ -1232,8 +1232,8 @@
    "jp_offset": "0x3617",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "赤色彗星夏亚·阿兹纳布尔……作为试身{00}手的对手、再合适不过了！",
-   "zh_hex": "15e9e9e89fe04db5ef37e7d604e7d2e856e882e831e7e10909ef2fe7c1e91de88d00aee7b4e7beae02e80ba0ef41e7b5ef36e7ba060000000000000000000000000000"
+   "zh_text": "红色彗星夏亚·阿兹纳布尔……作为试身{00}手的对手、再合适不过了！",
+   "zh_hex": "15e9e3e89fe04db5ef37e7d604e7d2e856e882e831e7e10909ef2fe7c1e91de88d00aee7b4e7beae02e80ba0ef41e7b5ef36e7ba060000000000000000000000000000"
   },
   {
    "jp_offset": "0x3661",
@@ -1680,8 +1680,8 @@
    "jp_offset": "0x41bd",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "总之、先把那个叫格雷米的家伙解决掉…{00}…上了！",
-   "zh_hex": "15e881e7cd02b8e81be7b7e828e8c1e824e8afe878e7b4e7dfe7fde89de8abe9d3090009b2e7ba06000000000000000000000000"
+   "zh_text": "总之、先把那个叫格雷米的家伙解决{00}掉……上了！",
+   "zh_hex": "15e881e7cd02b8e81be7b7e828e8c1e824e8afe878e7b4e7dfe7fde89de8ab00e9d30909b2e7ba06000000000000000000000000"
   },
   {
    "jp_offset": "0x41fc",
@@ -1785,8 +1785,8 @@
    "jp_offset": "0x4495",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "不、不是那样的！那只是顺势而为罢了…{00}…",
-   "zh_hex": "15e7b502e7b5e7b6e7b7e7dae7b406e7b7ef32e7b6eab4e8fde89ce7c1eaefe7ba0900090000000000000000"
+   "zh_text": "不、不是那样的！{00}那只是顺势而为罢了……",
+   "zh_hex": "15e7b502e7b5e7b6e7b7e7dae7b40600e7b7ef32e7b6eab4e8fde89ce7c1eaefe7ba09090000000000000000"
   },
   {
    "jp_offset": "0x44cb",
@@ -1799,8 +1799,8 @@
    "jp_offset": "0x44e6",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "纵然您是奥古的人、我这颗心、也依然…{00}…",
-   "zh_hex": "15e8e6e7efe835e7b6e82be84de7b4efb202efcce7b9e3abe82d02e7c0eafce7ef090009000000000000"
+   "zh_text": "纵然您是奥古的人、我这颗心、{00}也依然……",
+   "zh_hex": "15e8e6e7efe835e7b6e82be84de7b4b4028be7b9e3abe82d0200e7c0eafce7ef0909000000000000"
   },
   {
    "jp_offset": "0x4517",
@@ -1946,8 +1946,8 @@
    "jp_offset": "0x486e",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "你这家伙！？原来如此、你就是莉娜的…{00}…",
-   "zh_hex": "15e7b8e7b9e7dfe7fdef9705e8e4efcfe7f0e7ca02e7b8e7c5e7b6e81ee7eae7b40900090000000000"
+   "zh_text": "你这家伙！？原来如此、{00}你就是莉娜的……",
+   "zh_hex": "15e7b8e7b9e7dfe7fd0605e8e4d9e7f0e7ca0200e7b8e7c5e7b6e81ee7eae7b409090000000000"
   },
   {
    "jp_offset": "0x4882",
@@ -2317,8 +2317,8 @@
    "jp_offset": "0x516a",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "走散的时候、我还一度不知如何是好呢…{00}…",
-   "zh_hex": "15e890ef68e7b4ef2dea3902efcce7f7efb6e96de7b5e85ae7f0efbce7b6e7c7e907090009000000000000000000"
+   "zh_text": "走散的时候、{00}我还一度不知如何是好呢……",
+   "zh_hex": "15e890a4e7b4ef2dea3902008be7f787e96de7b5e85ae7f08ae7b6e7c7e9070909000000000000000000"
   },
   {
    "jp_offset": "0x51a0",
@@ -2464,8 +2464,8 @@
    "jp_offset": "0xe166",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "……不好！这艘舰要是被击毁、那可就…{00}…！",
-   "zh_hex": "150909e7b5e7c7ef97e7b9eb18e7d4ef2ae7b6e7f1e7cce97c02e7b7e7c4e7c5090009ef97000000000000"
+   "zh_text": "……不好！这艘舰要是被击毁、{00}那可就……！",
+   "zh_hex": "150909e7b5e7c706e7b9eb18e7d4ef2ae7b6e7f1e7cce97c0200e7b7e7c4e7c5090906000000000000"
   },
   {
    "jp_offset": "0xe1b2",
@@ -2884,8 +2884,8 @@
    "jp_offset": "0xeb5f",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "当然、虽说我们预防者的战斗已经结束…{00}…",
-   "zh_hex": "15ef53e7ef02e8b8e7edefcce7bbea5ae968ef6ee7b4ef28e7ffef3ae8b7e868e89509000900000000000000"
+   "zh_text": "当然、{00}虽说我们预防者的战斗已经结束……",
+   "zh_hex": "15c4e7ef0200e8b8e7ed8be7bbea5ae968ade7b4ef28e7ffef3ae8b7e868e895090900000000000000"
   },
   {
    "jp_offset": "0xeb79",
@@ -2975,8 +2975,8 @@
    "jp_offset": "0xed34",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "当然、我们主天使队的战斗虽到此为止…{00}…",
-   "zh_hex": "15ef53e7ef02efcce7bbe954e844e83fe7c9e7b4ef28e7ffe8b8e7d7e7cae7c1e86909000900000000"
+   "zh_text": "当然、{00}我们主天使队的战斗虽到此为止……",
+   "zh_hex": "15c4e7ef02008be7bbe954e844e83fe7c9e7b4ef28e7ffe8b8e7d7e7cae7c1e869090900000000"
   },
   {
    "jp_offset": "0xed4d",

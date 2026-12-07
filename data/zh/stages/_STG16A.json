@@ -1,7 +1,7 @@
 {
  "file": "_STG16A.bin",
  "source_size": 40456,
- "built_size": 43245,
+ "built_size": 43213,
  "edits": [
   {
    "jp_offset": "0x1464",
@@ -21,8 +21,8 @@
    "jp_offset": "0x154c",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "（泽诺比亚……连你、也在那里吗？）",
-   "zh_hex": "150ae984e972e825e7d60909e86ee7b802e7c0ef29e7b7ef31e802050b00000000"
+   "zh_text": "（芝诺比娅……连你、也在那里吗？）",
+   "zh_hex": "150ae805e972e825e6be0909e86ee7b802e7c0ef29e7b7ef31e802050b00000000"
   },
   {
    "jp_offset": "0x1583",
@@ -420,8 +420,8 @@
    "jp_offset": "0x1f1f",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "克瓦特罗大尉已乘联络艇前去迎接、想必{00}很快就能抵达这边",
-   "zh_hex": "15e7d5e99fe7cfe7ecefa5efc6ef3aebb1ef2ee08ce0b1ef51e7ebe931efce02e7e6e86000e981e85fe7c5e7c6e96eef2be7b9e8990000"
+   "zh_text": "克瓦特罗大尉乘交通艇去接了、{00}应该马上就能回来",
+   "zh_hex": "15e7d5e99fe7cfe7ecbe86ebb1e861c2e0b1e7ebb7e7ba0200e873e898e84fb2e7c5e7c68cd90000"
   },
   {
    "jp_offset": "0x1f59",
@@ -992,8 +992,8 @@
    "jp_offset": "0x808d",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "组建突入部队！立即突入内部、把女王…{00}…",
-   "zh_hex": "15ea0dea61e8b6e891ef70e7c9ef97e86be855e8b6e891e99aef7002e81befade8840900090000"
+   "zh_text": "组建突入部队！立即突入内部、{00}把女王……",
+   "zh_hex": "15ea0dea61e8b6e891cce7c906e86be855e8b6e891e99acc0200e81bb0e88409090000"
   },
   {
    "jp_offset": "0x80d2",
@@ -1118,15 +1118,15 @@
    "jp_offset": "0x83d6",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "……这里是米斯尔托、对索雷尔家的人而{00}言、是个有渊源的地方",
-   "zh_hex": "150909e7b9ef31e7b6e878e7c8e7e1e7f402e7bee93ce8afe7e1e7dfe7b4b4e89c009b02e7b6e828e7cbef86ebd6e7b4bfd0000000000000"
+   "zh_text": "……这里是槲寄生、{00}是与索雷尔家渊源深厚的地方",
+   "zh_hex": "150909e7b9ef31e7b6e817e00db60200e7b6e832e93ce8afe7e1e7dfef86ebd6eb0de198e7b4bfd0000000000000"
   },
   {
    "jp_offset": "0x840d",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "米斯尔托……是吗？",
-   "zh_hex": "15e878e7c8e7e1e7f40909e7b6e802050000"
+   "zh_text": "槲寄生……是吗？",
+   "zh_hex": "15e817e00db60909e7b6e802050000"
   },
   {
    "jp_offset": "0x8435",

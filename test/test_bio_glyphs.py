@@ -2,7 +2,8 @@
 
 Bio mints sit in cells whose tokens no other text uses; a JP-band one would
 draw the renderB glyph on a trampoline surface, so each minted character must
-stay inside the renderA-direct bio banks it declares, and be used there.
+stay inside the renderA-direct (mode1) sources it declares (the bio banks,
+or stage / EV / briefing text since 2026-12-07), and be used there.
 """
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
-from utils import font_atlas, text_codec  # noqa: E402
+from utils import capacity, font_atlas, text_codec  # noqa: E402
 
 PLAN = REPO / "data/font/bio_glyphs.json"
 CHARMAP = REPO / "data/charmap.json"
@@ -53,8 +54,9 @@ class BioGlyphTest(unittest.TestCase):
             hits = text_hits(char)
             self.assertTrue(hits, f"{char!r} is minted but unused")
             self.assertLessEqual(hits, set(mint["allowed_text_sources"]), char)
-            for source in mint["allowed_text_sources"]:
-                self.assertIn("/library/", source)
+            for source in mint["allowed_text_sources"]:   # renderA-direct (mode1) only
+                rel = source.removeprefix("data/zh/")
+                self.assertTrue(capacity._rel_match(rel, capacity.MODE1_ONLY), source)
 
     def test_tokens_are_safe_and_cells_compose(self):
         atlas = font_atlas.load_effective_atlas(REPO / "data")
