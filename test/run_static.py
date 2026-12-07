@@ -98,7 +98,7 @@ BIO_GLYPH_PLAN_PATH = REPO / "data" / "font" / "bio_glyphs.json"
 sys.path.insert(0, str(REPO))
 from utils.extract import walkers as extract_walkers  # noqa: E402
 from utils.extract.gamerom import GameROM  # noqa: E402
-from utils import trampoline_latin  # noqa: E402
+from utils import text_codec, trampoline_latin  # noqa: E402
 
 RAM_BASE = 0x02000000
 
@@ -2896,41 +2896,11 @@ def gate_translation_coverage(rep, ctx, update=False):
         rep.add("translation_coverage", True, f">= baseline; {summary}")
 
 
-def _make_dict_expander(a9: bytes, base: int):
-    cnt = struct.unpack_from("<H", a9, base)[0] // 2
-
-    def expand(idx):
-        if 0 <= idx < cnt:
-            o = struct.unpack_from("<H", a9, base + idx * 2)[0]
-            s = base + o
-            e = a9.find(b"\x00", s)
-            return a9[s:e] if e >= 0 else a9[s:]
-        return None
-    return expand
-
-
-def _rendered_width(payload, advance, expander, depth=0):
-    p, n, w = 0, len(payload), 0
-    while p < n:
-        b = payload[p]
-        if b == 0x00:
-            p += 1
-            continue
-        if b < 0xE0:
-            w += advance
-            p += 1
-        else:
-            if p + 1 >= n:
-                w += advance
-                break
-            cc = (b << 8) | payload[p + 1]
-            p += 2
-            if cc >= 0xF000:
-                sub = expander(cc - 0xF000) if (expander and depth < FREF_MAX_DEPTH) else None
-                w += _rendered_width(sub, advance, expander, depth + 1) if sub is not None else advance
-            else:
-                w += advance
-    return w
+# UI / system dictionary macros and fixed-advance widths go through the shared
+# codec: its expander ends an entry token-aware (a 2-byte glyph may carry a 0x00
+# low byte, e.g. DICT_SYS 0x459 「完」 = E1 00), which a byte-wise find(0) cut short.
+_make_dict_expander = text_codec.make_macro_expander
+_rendered_width = text_codec.rendered_width
 
 
 def _read_string_any_bank(a9: bytes, ptr: int):
@@ -5126,6 +5096,21 @@ def gate_capacity_headroom(rep, ctx):
     rep.add("capacity_headroom", not bad, ("; ".join(bad) + " — " if bad else "") + msg)
 
 
+def gate_term_sweeps(rep, ctx):
+    """No old form of data/term_sweeps.json (the TRANSLATION_GUIDE §2b global
+    sweeps and the Roman-numeral ruling) survives in any data/zh text field or
+    in the decoded text of any encoded payload (build/sweep_terms.py --check)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("sweep_terms", REPO / "build/sweep_terms.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    left = mod.run(apply=False, extra_rules=ctx.get("term_rules_extra"))
+    n = len(mod.load_rules()["rules"])
+    rep.add("term_sweeps", not left,
+            f"{len(left)} old form(s) left, e.g. {left[:3]}" if left else
+            f"{n} sweep rules hold over every text field and decoded payload")
+
+
 GATES = [
     gate_audio_header,
     gate_ui_text_dispatch,
@@ -5171,6 +5156,7 @@ GATES = [
     gate_id_command_names,
     gate_idcmd_name_glyphs,
     gate_capacity_headroom,
+    gate_term_sweeps,
     gate_trampoline_latin,
     gate_name_pointer_band,
     gate_bank_onebyte_regression,
@@ -5260,9 +5246,9 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
 
     expect_fail("NOP the UI text dispatch (the garble regression)",
                 ["ui_text_dispatch"], lambda c: mut_a9(c, UI_DISPATCH_OFF, UI_DISPATCH_NOP))
-    expect_fail("restore the dialogue speaker plate to penY+0 (names ride the border)",
+    expect_fail("set the dialogue speaker plate's 12x12 flag (0x80->0x81: renderB names draw as atlas glyphs)",
                 ["nameplate_render_path"],
-                lambda c: mut_a9(c, NAMEPLATE_Y_OFF, NAMEPLATE_Y_ORIG))
+                lambda c: mut_a9(c, NAMEPLATE_FLAGS_OFF, bytes.fromhex("8120")))
     expect_fail("re-widen the dialogue speaker surface to fourteen tiles",
                 ["dialogue_nameplate_geometry"],
                 lambda c: mut_a9(c, 0x2BCC0, bytes.fromhex("0e20")))
@@ -5379,10 +5365,11 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
                 ["field_width_budgets"],
                 lambda c: mut_a9(c, ID_CMD_TABLE_OFF + 273 * ID_CMD_REC,
                                  struct.pack("<I", 0x0232D000)))
-    expect_fail("point an ID title at an 84px string beyond the 64px battle-current row",
+    expect_fail("put a 12px atlas glyph into an ID title (wider than the 64px battle-current row)",
                 ["field_width_budgets"],
-                lambda c: mut_a9(c, ID_CMD_TABLE_OFF + 201 * ID_CMD_REC + ID_CMD_NAME_OFF,
-                                 struct.pack("<I", 0x0219011A)))
+                lambda c: mut_a9(c, _ram_to_file(c["a9"], struct.unpack_from(
+                    "<I", c["a9"], ID_CMD_TABLE_OFF + 201 * ID_CMD_REC + ID_CMD_NAME_OFF)[0]),
+                                 bytes.fromhex("e9a8")))
     expect_fail("relocate a unit name into the 0x0219 band (the 出击 deploy freeze)",
                 ["name_pointer_band"],
                 lambda c: mut_a9(c, MASTER_TABLE_OFF + 184 * MASTER_STRIDE + MASTER_NAME_OFF,
@@ -5524,6 +5511,11 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
             "file_offset": hex(first), "old_hex": "", "new_hex": "aa",
             "what": "self-test overlap with the first resident cave entry"})
         ctx["patches_spec"] = spec
+    def mut_term_rule(ctx):
+        ctx["term_rules_extra"] = [{"old": "布莱特", "new": "布莱德"}]
+    expect_fail("ban a name the translation uses (an unswept old form)",
+                ["term_sweeps"], mut_term_rule)
+
     expect_fail("two writers claim the same head byte (vacated-span reuse class)",
                 ["placement_span_safety"], mut_placement_overlap)
 

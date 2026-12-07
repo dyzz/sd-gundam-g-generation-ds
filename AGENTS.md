@@ -142,7 +142,13 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   sources use can leave the ZH band: `build/move_mode1_glyphs.py BUILT.nds --jp
   JP.nds` moves every such character into `data/font/mode1_glyphs.json` and
   rewrites the payloads (scope test `test/test_mode1_glyphs.py`).  Run it when
-  `python -m utils.capacity` shows the ZH band running low.  Non-hanzi cells (e.g. β) are copied from a proven
+  `python -m utils.capacity` shows the ZH band running low.  A mint takes over its
+  cell's JP identity: when text later needs that JP glyph back (2026-12-07: ヴ, slot
+  342, for the credits' ヴァンガード), retarget the mint to another free cell
+  (`slot`, `old_identity`, `old_cell_sha256`, the charmap entry, the payload tokens,
+  `effective_atlas_sha256`) and confirm with `--check-atlas`.  Terminology and
+  name-variant rulings live in `data/term_sweeps.json`: `build/sweep_terms.py`
+  applies them, gate `term_sweeps` enforces them (docs/TRANSLATION_GUIDE.md §2b).  Non-hanzi cells (e.g. β) are copied from a proven
   bitmap cell byte-exact.
 * Name glyphs (ID-command names, pilot / unit / weapon names, ID summaries and
   pilot-skill names) are not atlas

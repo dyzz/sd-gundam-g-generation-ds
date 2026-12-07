@@ -136,7 +136,7 @@ The semantic name mapping, grouped per owner:
 // characters.json
 {"cid": 2, "zh": "爱娜·萨哈林", "ptr": "0x218E68F",
  "ids": [{"idn": 6, "name": {"zh": "我的战争！！", "ptr": "0x2328FA9"},
-          "summary": {"zh": "放水", "ptr": "0x218FEE4"}}]}
+          "summary": {"zh": "手下留情", "ptr": "0x2328768"}}]}
 ```
 
 * `ptr` re-aims the record's pointer word at a relocated string (bytes live in

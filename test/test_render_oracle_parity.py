@@ -2,16 +2,16 @@
 """test_render_oracle_parity.py — trust anchor for the offline pixel oracle.
 
 Compares render_oracle output against a LIVE melonDS capture of the first
-dialogue scene (test/golden/dialogue_scene.png, recaptured by boot_smoke
---update-golden).  If the oracle's stroke mask matches the emulator's text
+dialogue scene (test/golden/dialogue_scene.png, 256x403 melonDS window geometry: the 19px
+menu bar, then both screens; test/live/test_boot_smoke.py shares it).  If the oracle's stroke mask matches the emulator's text
 pixels (IoU), then offline coverage runs (coverage_render.py) are trusted to
 stand in for emulator playthroughs.
 
     .venv/bin/python test/test_render_oracle_parity.py <rom.nds>
 
-The golden crop contains the dialogue text region of the first ADV scene
-(夏亚: 木马是开往所罗门还是格拉纳达、战局也会随之改变……).  We re-render that
-exact line from the stage source bytes and require stroke-mask IoU >= 0.80
+The golden crop contains the first text line of the first ADV scene once it
+has fully typed out (玛利根: 木马似乎还没有察觉到我们的存在).  We re-render
+that exact line from the stage source bytes and require stroke-mask IoU >= 0.80
 after best-offset alignment (emulator applies palette/alpha; masks compare
 shape only).  A broken oracle (wrong font, wrong slot math, wrong 2bpp
 unpack) scores < 0.3.
@@ -62,9 +62,9 @@ def main() -> int:
         print("SKIP: no dialogue golden captured yet")
         return 0
 
-    # The golden shows the typewriter-partial first line 木马似乎还没有察觉到我
-    # (12 glyphs) of _STG00's 玛利根 line.  Encode exactly those 12 glyphs from
-    # the source bytes so oracle output matches the visible capture.
+    # The golden shows the complete first line of _STG00's 玛利根 line
+    # (木马似乎还没有察觉到我们的存在).  Encode the glyphs up to the first line
+    # break from the source bytes so oracle output matches the capture.
     stg = json.loads((REPO / "data/zh/stages/_STG00.json").read_text())
     target = None
     for r in stg.get("edits", []):
@@ -74,7 +74,7 @@ def main() -> int:
             body = blob[1:] if blob[:1] == b"\x15" else blob
             glyphs = []
             i = 0
-            while i < len(body) and len(glyphs) < 12:
+            while i < len(body) and body[i] != 0x00:
                 b0 = body[i]
                 if b0 >= 0xE0:
                     glyphs.append(body[i:i + 2]); i += 2

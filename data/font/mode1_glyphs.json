@@ -1329,18 +1329,6 @@
    "cell_hex": "00500295a4095929969956a999680a595595996aaa99552595a926aa092400552500aa2a"
   },
   {
-   "char": "嘻",
-   "slot": 342,
-   "from_slot": 2975,
-   "old_identity": "ヴ",
-   "allowed_text_sources": [
-    "data/zh/files/barks/0.json"
-   ],
-   "old_cell_sha256": "1fd85118c3a93080fef8eaadb4055fcdb8a19ccd25eb1278a3f73c4e98fdb63e",
-   "new_cell_sha256": "ff52c282c77d217ec0d4b8e395b99902b8667c5b191511ff1c5138fb8cb841f2",
-   "cell_hex": "004002955595996aaa99552599a92699552599a62959559595a9a6aa092400552500aa2a"
-  },
-  {
    "char": "固",
    "slot": 343,
    "from_slot": 2976,
@@ -11170,6 +11158,18 @@
    "old_cell_sha256": "714d82e1da2c9622677233e81fdb3a07888b853c17ec07866ee55520ec870db7",
    "new_cell_sha256": "f6fb417ffd3cf68027bde1e690ea03db88f5062ebf0f44d4311f390b0e584b03",
    "cell_hex": "4042025555956a6aaa80a6025555959aa6a950550990a609545525a8a62a555595aaaaaa"
+  },
+  {
+   "char": "嘻",
+   "slot": 1260,
+   "from_slot": 2975,
+   "old_identity": "暖",
+   "allowed_text_sources": [
+    "data/zh/files/barks/0.json"
+   ],
+   "old_cell_sha256": "db138f41db1d5e5c5e3762384103919671a37bd5ac385976a3aa0c0da4c38937",
+   "new_cell_sha256": "ff52c282c77d217ec0d4b8e395b99902b8667c5b191511ff1c5138fb8cb841f2",
+   "cell_hex": "004002955595996aaa99552599a92699552599a62959559595a9a6aa092400552500aa2a"
   }
  ]
 }

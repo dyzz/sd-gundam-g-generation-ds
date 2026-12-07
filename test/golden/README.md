@@ -15,7 +15,8 @@ passed every other gate (that is how progress gets locked in).
 | `names_baseline.json` | `gate_unit_weapon_names`, `gate_id_command_names` | *Ratchet.* Floors for translated unit/weapon name counts and ID-command name/summary/detail counts, plus the play-test squad records that must render Chinese. |
 | `title.png` | `test/live/test_boot_render.py` | Golden title-screen window capture (256x403 melonDS window). The title art is untouched by the translation, so this golden is stable; a corrupted boot scores far above the compare threshold. Verified against the shipped ROM on this rig. |
 | `join_choice_template.png` | live grinds | Template of the ally-JOIN choice box in the first stage — the navigation anchor the combat grind uses to answer the choice deterministically. |
-| `dialogue_scene.png`, `info.png` | `test/live/test_boot_smoke.py` | *Not shipped pre-captured.* First-run captures: created by `test_boot_smoke.py --update-golden` (and `--full --update-golden` for the info page) on a rig whose input preflight passes, then committed. The boot smoke SKIPs the compare (with a loud message) while they are absent. |
+| `dialogue_scene.png` | `test/test_render_oracle_parity.py`, `test/live/test_boot_smoke.py` | 256x403 window geometry (19px menu bar + both screens) of the first ADV line of _STG00 fully typed out (玛利根: 木马似乎还没有察觉到我们的存在), recaptured 2026-12-07 on the GameHanFont atlas (melonDS runner screenshot under the original menu bar). The oracle parity test renders that line from source and needs stroke IoU >= 0.80. |
+| `info.png` | `test/live/test_boot_smoke.py` | *Not shipped pre-captured.* First-run captures: created by `test_boot_smoke.py --update-golden` (and `--full --update-golden` for the info page) on a rig whose input preflight passes, then committed. The boot smoke SKIPs the compare (with a loud message) while they are absent. |
 
 ## Regeneration
 

@@ -305,7 +305,7 @@ Measured field budgets (px unless noted):
 | surface | budget |
 |---|---|
 | dialogue / cut-in box | 18 cells × 2 lines (12 px cells) |
-| ID-command LIST summary | **64 px** (column x176, clipped by the selection bracket at x240) — ≈5 hanzi |
+| ID-command LIST summary | **64 px** (column x176, clipped by the selection bracket at x240) — 8 renderB codes (8 px each); summaries are written out in full within that (2026-12-07: 手下留情, 全队命中↑, 指挥范围战斗力↑ …, no 1-hanzi abbreviations), in pool A |
 | ID-command detail box | ~76 px (≈6 hanzi + margin) |
 | ID-command titles, all surfaces | **code count, 8 px each** — the game truncates every ID-title surface by glyph codes (15 / 14 / 9 / 8, table in §5 ID-command names), so a title fits when every code is an 8px renderB glyph; the binding box is the pre-battle current-ID row (`stride8=8`, 8 codes = 64 px). On 配属 the three 2-tile-high rows share a worst-case 72-char-tile reservation `0x263..0x2AA` (max 12 tiles/row including the engine's padding/advance), and the right ability bank begins at the non-overlap boundary `0x2AB` (LESSONS §A15). Gate: `field_width_budgets`. |
 | chapter title (`stage descriptor +0x10`, shared by load list and battle terrain page) | **10 fullwidth glyphs shared cap.** The load list draws at x=48 before the status frame at x=200: 12 glyphs (144 px) fit and a 13th is overpainted; its decoder cap is 26. The battle terrain page draws at x=96 before `回` at x=216 and passes a hard decoder cap of 10: a 10-glyph probe reaches x=216 exactly, while the 11th is not drawn. Normal-flow py-desmume probes used cartridge saves on both surfaces; `stage_titles.json.display_limits` pins the measured geometry. |

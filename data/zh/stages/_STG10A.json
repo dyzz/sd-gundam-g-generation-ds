@@ -1,7 +1,7 @@
 {
  "file": "_STG10A.bin",
  "source_size": 58972,
- "built_size": 64872,
+ "built_size": 64873,
  "edits": [
   {
    "jp_offset": "0x15d6",
@@ -553,8 +553,8 @@
    "jp_offset": "0x2433",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "情况如你所见、辛纳普斯！",
-   "zh_hex": "15e88be8d0e7f0e7b8e7fbe85c02ea58e882e838e7c8ef97000000"
+   "zh_text": "情况如你所见、西纳普斯！",
+   "zh_hex": "15e88be8d0e7f0e7b8e7fbe85c02e7f8e882e838e7c8ef97000000"
   },
   {
    "jp_offset": "0x2444",
@@ -932,7 +932,7 @@
    "jp_len": 9,
    "kind": "dialogue",
    "zh_text": "啊、唔…",
-   "zh_hex": "15e7c302e81d090000"
+   "zh_hex": "15e7c302e81d09090000"
   },
   {
    "jp_offset": "0x2e1f",
@@ -1939,8 +1939,8 @@
    "jp_offset": "0x468f",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "另外、吉翁那边提出、希望在萨达兰举行{00}会谈",
-   "zh_hex": "15e99be8f702e7d9ee88e7b7e899e821af02e87be965ef29e83bef2be86fea219f00e7e2eaf400000000000000"
+   "zh_text": "另外、吉翁那边提出、希望在萨达朗举行{00}会谈",
+   "zh_hex": "15e99be8f702e7d9ee88e7b7e899e821af02e87be965ef29e83bef2bea90ea219f00e7e2eaf400000000000000"
   },
   {
    "jp_offset": "0x46a9",
@@ -2590,8 +2590,8 @@
    "jp_offset": "0xc8d3",
    "jp_len": 8,
    "kind": "dialogue",
-   "zh_text": "亨肯中佐？",
-   "zh_hex": "15e246e93dc0a3050000000000"
+   "zh_text": "汉肯中佐？",
+   "zh_hex": "15ef82e93dc0a3050000000000"
   },
   {
    "jp_offset": "0xc8f6",
