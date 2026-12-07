@@ -90,10 +90,10 @@ Everything not listed above (3,068 of 3,254 NitroFS files incl. `sound_data.sdat
 0x021B6DB8  end of the ORIGINAL JP image (JP autoload list sat at file 0x1B6DA0..0x1B6DB8)
 ─ appended payloads (translated build only; contiguous in file AND in RAM) ─
 0x023027A0  glyph atlas       (autoload #3)  0x25F80 B = 4,320 slots × 36 B   file 0x1B6DA0
-0x02328720  relocated pool A  (autoload #4)  `size` B (≤ 0x40E0, now 0x48)   file 0x1DCD20
+0x02328720  relocated pool A  (autoload #4)  `size` B (≤ 0x40E0, now 0x6C4)  file 0x1DCD20
 0x02121000  resident pool B (retired JP atlas) 0x0A3D8 B                       file 0x121000
             new 4-entry autoload list right after pool A (file 0x1DCD20 + size,
-            0x30 B; 0x1DCD68 with the 0x48-B bank); the arm9 image ends 0x30 B later
+            0x30 B; 0x1DD3E4 with the 0x6C4-B bank); the arm9 image ends 0x30 B later (0x1DD414)
 ─ fixed runtime regions (same in JP and translated) ─
 [0x021B6860, 0x023027A0)  crt0 BSS-clear range (StaticBssStart..StaticBssEnd)
  0x0232C800               stage (_STG) load buffer base, size 0x13800 → ends 0x02340000
@@ -110,7 +110,7 @@ Everything not listed above (3,068 of 3,254 NitroFS files incl. `sound_data.sdat
 [0x02121000, 0x0212B3D8)  resident pool B — inside retired atlas, before BSS
 [0x0211A3A0, 0x0211B0A0)  renderB extension tier (routine + 103 cells, slots 2093..2195) — retired atlas hole A
 [0x0211B0A0, 0x0211C1FC)  ID-command detail overflow pool (idcmd_detail_overflow.json) — retired atlas hole A
-[0x0211CD80, 0x0211D5D8)  system text bank (win/lose conditions, terrain) — retired atlas
+[0x0211CD80, 0x0211D5D4)  system text bank (win/lose conditions, terrain) — retired atlas
 [0x0211D600, 0x0211FE88)  ID-command name bank (8x12 renderB names) — retired atlas (capped at 0x02120500)
 [0x02120500, 0x02120F10)  trampoline Latin advance table + left-bearing cells — retired atlas
 [0x02120F10, 0x02121000)  re-homed trampoline UI labels (retired_atlas_labels.json) — retired atlas
@@ -125,8 +125,8 @@ Everything not listed above (3,068 of 3,254 NitroFS files incl. `sound_data.sdat
 
 Key derived facts:
 
-* **File↔RAM delta for the appended block:** file `[0x1B6DA0, 0x1FCFAC)` maps to RAM
-  `[0x023027A0, 0x023489AC)` with a single delta **`+0x0214BA00`** (atlas + pool A are
+* **File↔RAM delta for the appended block:** file `[0x1B6DA0, 0x1B6DA0 + 0x25F80 + size)` (now
+  `0x1DD3E4`) maps to RAM `[0x023027A0, 0x02328720 + size)` with a single delta **`+0x0214BA00`** (atlas + pool A are
   contiguous in both spaces). Pool B is resident (RAM = file + `0x02000000`).
 * **Why the atlas sits at exactly `0x023027A0`:** that address is `StaticBssEnd` — the
   *exclusive* upper bound of the crt0 BSS clear — and was the original arena-lo. Anything
@@ -164,8 +164,8 @@ autoload table and melonDS runner read-backs of the JP ROM and that build (frame
   survives all gameplay.
 * **`[0x023027A0, 0x0232C800)` (0x2A060 B) is the only main-RAM gap the original game never
   uses**: atlas `0x25F80` B + pool A `0x40E0` B. Since the 2026-12-07 compaction pool A
-  holds only the 12 strings `ui.json` / `units.json` point at (0x48 B, packed from offset
-  0); the rest of the `0x40E0` B is free for new strings (`capacity` field; the build
+  holds the 12 strings `ui.json` / `units.json` point at plus, since phase 4, the 120
+  full ID-command summaries (132 strings, 0x6C4 B, packed from offset 0); the rest of the `0x40E0` B is free for new strings (`capacity` field; the build
   refuses a larger `size`). It sits above `0x02190000`, so never a unit/pilot name there.
   The old 0x2028C-B bank (128 KB of dead relocation data copied onto the fixed buffers at
   every boot) is gone.
@@ -207,7 +207,7 @@ autoload table and melonDS runner read-backs of the JP ROM and that build (frame
 | `0x0212D770–0x021B6860` | 548.2 KB | ARM9 program (rest) |
 | `0x021B6860–0x023027A0` | 1,327.8 KB | ARM9 BSS (cleared at boot) |
 | `0x023027A0–0x02328720` | 151.9 KB | ZH glyph atlas |
-| `0x02328720–0x0232C800` | 16.2 KB | ZH pool A (12 strings, 72 B used; the rest free) |
+| `0x02328720–0x0232C800` | 16.2 KB | ZH pool A (132 strings, 1,732 B used; the rest free) |
 | `0x0232C800–0x023C0000` | 590.0 KB | game fixed buffers |
 | `0x023C0000–0x023D8D14` | 99.3 KB | ARM7 resident code + data |
 | `0x023D8D14–0x023E0000` | 28.7 KB | ARM7 reserve, no writes seen |
@@ -248,7 +248,7 @@ for each 12-byte list entry {ramAddr, size, bssSize}:
   `+0x10` StaticBssEnd (`0x023027A0`). Only the first two words are patched.
 * **JP list** (file `0x1B6DA0`): 2 entries — ITCM `{0x01FF8000, 0x520, 0}`,
   DTCM `{0x027C0000, 0x020, 0}`.
-* **Local translated list** (file `0x1FCFAC`): 4 entries — ITCM, DTCM, then
+* **Local translated list** (file `0x1DCD20 + size`, now `0x1DD3E4`): 4 entries — ITCM, DTCM, then
   `{0x023027A0, 0x25F80, 0}` (glyph atlas), `{0x02328720, size, 0}` (pool A, `size` ≤ `0x40E0`). Adjacency must be exact: the payloads are inserted at
   file `0x1B6DA0` (displacing the old list), and
   `0x520 + 0x20 + ΣpayloadSizes == newListFileOff − 0x1B6860` or the source cursor lands in
@@ -272,7 +272,7 @@ RAM = `0x02000000 + file` unless stated. JP→ZH columns show patched literals.
 | arena-lo literal | `0xA48F8` | JP `0x023027A0` → ZH **`0x02348A00`** (pinned `HEAP_FLOOR`, the value every release shipped; nothing allocates from the arena, §2.1) |
 | arena-hi literal | `0xA496C` | `0x023C0000` (unchanged; do not touch) |
 | glyph-atlas autoload payload | `0x1B6DA0` | → RAM `0x023027A0`, `0x25F80` B (4,320 × 36) |
-| pool A autoload payload | `0x1DCD20` | → RAM `0x02328720`, `size` B (now `0x48`) |
+| pool A autoload payload | `0x1DCD20` | → RAM `0x02328720`, `size` B (now `0x6C4`) |
 | pool B resident payload | `0x121000` | → RAM `0x02121000`, `0xA3D8` B; mission briefings, 18 BackStage help strings, and chapter titles |
 | new autoload list | `0x1DCD20 + size` | 4 × 12 B; the arm9 image ends right after it |
 
@@ -321,8 +321,8 @@ ledger. The separate local TWiLight fix embeds pool B at `0x02121000..0x0212B3D8
 and removes its former fifth autoload entry; the font/UI entries and heap
 bounds remain unchanged.
 
-The system text bank (2026-12-03) reserves file `0x11CD80..0x11D5D8` (RAM
-`0x0211CD80..0x0211D5D8`, 2,136 B, ledger pool `retired_atlas_system_text`)
+The system text bank (2026-12-03) reserves file `0x11CD80..0x11D5D4` (RAM
+`0x0211CD80..0x0211D5D4`, 2,132 B, ledger pool `retired_atlas_system_text`)
 between the EV/TEAM bank and pool B. It holds the 113 win/lose condition texts
 (`g_CondTexts` `0x0216A418`, two NUL-terminated lines each, font mode 1, at most
 18 codes per line) and 62 of the 67 terrain names (`g_TerrainTable` `0x020E6D70`,

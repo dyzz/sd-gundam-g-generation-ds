@@ -190,7 +190,8 @@ offsets into arm9, or bank-relative for the autoload banks):
   macro store begins). Same contract as `retired_atlas_labels.json`: ZH-band
   (bank) payloads, sites re-aimed by `data/zh/ui.json` labels.
 * `ui_names_bank.json` (→ RAM `0x02328720`, appended autoload bank) — pool A:
-  the strings `ui.json` / `units.json` `ptr` fields aim at, packed from offset 0.
+  the strings `ui.json` / `units.json` `ptr` fields and the `characters.json` ID
+  summary `ptr` fields aim at (132 strings, 0x6C4 B), packed from offset 0.
   `size` (word-aligned used length) may grow up to `capacity` (`0x40E0`, the span
   that survives the stage/work buffers at `0x0232C800`); the build refuses more.
   Above `0x02190000`: weapon names, summaries, UI labels only, never unit/pilot
