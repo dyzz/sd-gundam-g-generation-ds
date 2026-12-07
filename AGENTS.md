@@ -72,7 +72,8 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 * **renderA-direct surfaces** — every slot renders from the 12x12 atlas; one-byte
   codes 0x20..0xDF are fine (atlas low slots are ZH-patched): stage dialogue, barks,
   cut-ins, library/hangar banks, `data/zh/placements/briefing_blobs.json`,
-  `data/zh/placements/idcmd_detail_pool.json` (and `data/zh/event_text.json`
+  the ID effect details (source `data/zh/idcmd_details.json`, packed by
+  `build/encode_idcmd_details.py`) (and `data/zh/event_text.json`
   payloads are script records, not text).
 * **Trampoline surfaces** — slots < 2196 render from the renderB 8x16 JP UI font
   whose charset DIFFERS (atlas 206=兵, renderB 206=無; full table:
@@ -148,6 +149,9 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   then `build/encode_renderb_names.py`.  The four description banks
   (1da/1db/1df/1e0) keep ZH-band hanzi in zh_hex; the build compiles them to the
   renderB face, so edit them as before and regenerate the glyphs.
+* Glyph and pool headroom: `python -m utils.capacity <built> --jp <JP ROM>` (gate
+  `capacity_headroom`).  A renderB slot is taken only by mode0 text; mode1-only
+  sources (`utils/capacity.py` `MODE1_ONLY`) read the atlas cell of the same number.
 * Growing a pooled string: ui bank heap-safe gaps, resident-cave zero runs, then
   ledger-vacated spans (`data/zh/placements/relocation_ledger.json` is the
   anti-double-allocation record; NEVER hand out pool bytes without going through it).

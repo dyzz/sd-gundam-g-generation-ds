@@ -172,6 +172,12 @@ offsets into arm9, or bank-relative for the autoload banks):
 
 * `battle_name_pool.json`, `idcmd_detail_pool.json`, `post_dict_labels.json`,
   `resident_caves.json` — in-place pools/caves inside the code image.
+* `idcmd_detail_pool.json` and `idcmd_detail_overflow.json` (file `0x11B0A0..0x11C1FC`,
+  ledger pool `retired_atlas_idcmd_details`) are generated: `build/encode_idcmd_details.py`
+  packs the records of `data/zh/idcmd_details.json` (one `{didx, zh}` per effect
+  detail, `{00}` line break, `{01}` blank cell; stage surface, at most 3 lines × 20
+  cells) into them and writes `characters.json` `detail_offsets`.  Edit the source,
+  then rerun the script.
 * `retired_atlas_labels.json` — trampoline UI labels that outgrew their in-place
   slot, in the retired atlas at file `0x120F10..0x121000` (ledger pool
   `retired_atlas_labels`); a `data/zh/ui.json` label re-aims their literal sites.

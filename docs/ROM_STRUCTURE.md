@@ -108,6 +108,8 @@ Everything not listed above (3,068 of 3,254 NitroFS files incl. `sound_data.sdat
 [0x023D8D14, 0x023E0000)  rest of the ARM7 reserve (28.7 KB); no writes seen
 [0x023E0000, 0x023EC000)  unused by the game (48 KB); other nds-bootstrap modes may use it
 [0x02121000, 0x0212B3D8)  resident pool B — inside retired atlas, before BSS
+[0x0211A3A0, 0x0211B0A0)  renderB extension tier (routine + 103 cells, slots 2093..2195) — retired atlas hole A
+[0x0211B0A0, 0x0211C1FC)  ID-command detail overflow pool (idcmd_detail_overflow.json) — retired atlas hole A
 [0x0211CD80, 0x0211D5D8)  system text bank (win/lose conditions, terrain) — retired atlas
 [0x0211D600, 0x0211FE88)  ID-command name bank (8x12 renderB names) — retired atlas (capped at 0x02120500)
 [0x02120500, 0x02120F10)  trampoline Latin advance table + left-bearing cells — retired atlas
@@ -199,7 +201,7 @@ autoload table and melonDS runner read-backs of the JP ROM and that build (frame
 | Range | Size | Owner |
 |---|---:|---|
 | `0x02000000–0x0211A2A0` | 1,128.7 KB | ARM9 program |
-| `0x0211A2A0–0x0212D770` | 77.2 KB | retired JP atlas: ZH pool B 41.0 KB, EV/TEAM bank 1.7 KB, system text bank 2.1 KB, ID-command name bank 10.1 KB, trampoline Latin 2.5 KB, caves; ~21 KB still JP bytes |
+| `0x0211A2A0–0x0212D770` | 77.2 KB | retired JP atlas: ZH pool B 41.0 KB, EV/TEAM bank 1.7 KB, system text bank 2.1 KB, ID-command name bank 10.1 KB, trampoline Latin 2.5 KB, renderB extension tier 3.3 KB, ID-detail overflow pool 4.3 KB, tail labels 8.9 KB, caves; the 204 B at `0x0211C534` and the unused tails of each pool are the only spare bytes (`python -m utils.capacity`) |
 | `0x0212D770–0x021B6860` | 548.2 KB | ARM9 program (rest) |
 | `0x021B6860–0x023027A0` | 1,327.8 KB | ARM9 BSS (cleared at boot) |
 | `0x023027A0–0x02328720` | 151.9 KB | ZH glyph atlas |
@@ -358,6 +360,20 @@ trampoline UI labels that outgrew their in-place JP slot
 (`data/zh/placements/retired_atlas_labels.json`); 无ID能力 lives there so its ID can
 use the ZH-band Latin glyphs, and its five literal sites are re-aimed by
 `data/zh/ui.json`.
+
+Hole A of the retired atlas (2026-12-07), file `0x11A39C..0x11C1FC` (7,776 B, no
+pointer word into it, byte-identical to JP until then), holds two pools:
+
+* the **renderB extension tier** (ledger pool `retired_atlas_renderb_ext`,
+  `0x0211A3A0..0x0211B0A0`): the trampoline sends every slot < 2196 to renderB, but
+  the JP renderB table (`0x02133F14`) ends at slot 2093, where `DICT_SYS` begins.
+  The cave's cell-address step (`0x0211A2BA`, was `lsls r0,r1,#5; adds r6,r2,r0`)
+  is a BL to the 24-byte routine at `0x0211A3A0`, which rebases slots 2093..2195
+  onto 103 cells at `0x0211A3C0` (`utils/idcmd_names.py` `EXT_*`; unused cells blank);
+* the **ID-detail overflow pool** (ledger pool `retired_atlas_idcmd_details`,
+  `0x0211B0A0..0x0211C1FC`, 4,444 B): detail records that no longer fit the original
+  pool (`utils/idcmd_details.py`), reached through the detail offset table
+  (string = `0x020F9048` + u32[didx]).
 
 Do not place this extension at the previous arena-lo `0x02348A00`: the game
 loads `c3a.bin` directly into `0x02340000..0x02349584` during boot. A raised SDK

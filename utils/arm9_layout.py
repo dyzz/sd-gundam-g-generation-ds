@@ -63,9 +63,8 @@ import json
 import struct
 from pathlib import Path
 
-from . import (battle_system_graphics, font_atlas, idcmd_names, map_command_menu, system_text, team_attack,
-               trampoline_latin,
-               text_codec)
+from . import (battle_system_graphics, font_atlas, idcmd_details, idcmd_names, map_command_menu,
+               system_text, team_attack, trampoline_latin, text_codec)
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
@@ -296,6 +295,7 @@ def _apply_ui(img: _Image, data_dir: Path):
 _PLACEMENT_FILES = (
     "zh/placements/battle_name_pool.json",
     "zh/placements/idcmd_detail_pool.json",
+    "zh/placements/idcmd_detail_overflow.json",
     "zh/placements/post_dict_labels.json",
     "zh/placements/resident_caves.json",
     "zh/placements/retired_atlas_labels.json",
@@ -315,6 +315,7 @@ _CANONICAL_PLACEMENT_BANDS = {
     "zh/placements/post_dict_labels.json": L.POST_DICT_LABEL_BAND,
     "zh/placements/retired_atlas_labels.json": RETIRED_LABELS_BAND,
     "zh/placements/atlas_tail_labels.json": ATLAS_TAIL_LABELS_BAND,
+    "zh/placements/idcmd_detail_overflow.json": idcmd_details.OVERFLOW,
 }
 
 
@@ -683,6 +684,11 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     img.put(id_file, idbank["bytes"], "ID-command name retired-atlas bank")
     for edit in idbank["edits"]:
         img.put_u32(edit["site"], edit["new"], edit["what"], expect_old=edit["old"])
+    _ledger_owns(_load(data_dir, "zh/placements/relocation_ledger.json"),
+                 idcmd_names.EXT_POOL, idcmd_names.EXT_ROUTINE_RAM, idcmd_names.EXT_END_RAM)
+    _ledger_owns(_load(data_dir, "zh/placements/relocation_ledger.json"),
+                 idcmd_details.OVERFLOW_POOL, idcmd_details.OVERFLOW[0] + RAM_BASE,
+                 idcmd_details.OVERFLOW[1] + RAM_BASE)
     for off, cell, slot in idbank["cells"]:
         if img.buf[off:off + len(cell)] != img.jp[off:off + len(cell)]:
             raise ValueError(f"renderB cell {slot}: another head writer got there first")

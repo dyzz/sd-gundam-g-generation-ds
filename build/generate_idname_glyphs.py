@@ -169,7 +169,6 @@ def main() -> int:
 
     arm9 = bytes(ndspy.rom.NintendoDSRom.fromFile(str(args.rom)).arm9)
     live = IN.live_slots(arm9, data)
-    minted = {int(s) for s in cm["two_byte_zh"].values() if int(s) < 2196}
 
     identity: dict[str, list[int]] = {}
     for s in sorted(rc, key=int):
@@ -182,8 +181,7 @@ def main() -> int:
         ch = info.get("char")
         if ch and not (IN.is_cjk(ch) or info.get("kind") == "kana"):
             return False            # keep every Latin/digit/punct/symbol glyph
-        return (224 <= s < IN.RENDERB_SLOTS and IN.token_safe(s)
-                and s not in live and s not in minted)
+        return 224 <= s < IN.RENDERB_SLOTS and IN.token_safe(s) and s not in live
 
     slots: dict[int, tuple[str, bool]] = {}
     for c in cjk:                                   # 1. identity reuse
@@ -212,7 +210,7 @@ def main() -> int:
     for s in sorted(rc, key=int):
         ch = rc[s].get("char")
         if (not ch or IN.is_cjk(ch) or _is_kana(ch) or rc[s].get("kind") in ("kana", "hanzi")
-                or not 0 <= int(s) < IN.RENDERB_SLOTS):
+                or not 0 <= int(s) < IN.RENDERB_NATIVE):
             continue
         off = L.RENDERB_OFF + int(s) * IN.CELL_BYTES
         cell = refit_cell(jp9[off:off + IN.CELL_BYTES])

@@ -69,6 +69,7 @@ BANK_JSONS = [
     ("data/zh/ev_extra_text.json", "stage"),
     ("data/zh/event_text.json", "stage"),
     ("data/zh/placements/idcmd_detail_pool.json", "stage"),
+    ("data/zh/placements/idcmd_detail_overflow.json", "stage"),
     ("data/zh/placements/resident_caves.json", "bank"),
     ("data/zh/placements/ui_names_bank.json", "bank"),
     ("data/zh/placements/post_dict_labels.json", "bank"),

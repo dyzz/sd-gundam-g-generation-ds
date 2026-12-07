@@ -57,7 +57,21 @@ ALIASES = {"·": "・", "—": "ー", "(": "（", ")": "）", "+": "＋"}
 #: Ex-S / ファッツ-00 with the dash at 338, not the kana ー at 220
 NATIVE_PINS = {"-": 338}
 CELL_BYTES = L.RENDERB_CELL
-RENDERB_SLOTS = 2093
+#: the JP renderB table: file 0x133F14 up to the system dictionary (DICT_SYS)
+RENDERB_NATIVE = (L.DICT_SYS - L.RENDERB_OFF) // L.RENDERB_CELL      # 2093
+#: renderB-path slots: the trampoline sends slots < 2196 to renderB, so slots
+#: 2093..2195 (which the JP table would read out of DICT_SYS) draw from an
+#: extension table in the retired JP atlas.  The 4-byte cell-address step of
+#: the trampoline cave (+0x1A, ``lsls r0,r1,#5; adds r6,r2,r0``) is a BL to
+#: ``EXT_ROUTINE``, which rebases those slots onto ``EXT_TABLE``
+#: (data/patches/code_patches.json; ledger pool ``EXT_POOL``).
+RENDERB_SLOTS = L.TRAMPOLINE_SPLIT                                   # 2196
+EXT_ROUTINE_RAM = 0x0211A3A0
+EXT_TABLE_RAM = 0x0211A3C0
+EXT_END_RAM = EXT_TABLE_RAM + (RENDERB_SLOTS - RENDERB_NATIVE) * L.RENDERB_CELL
+EXT_POOL = "retired_atlas_renderb_ext"
+#: the routine's bytes (data/patches/code_patches.json @0x11A3A0)
+EXT_ROUTINE_HEX = "034b994201dbc91a024a4801161870472d080000c0a31102"
 
 
 def _i(value) -> int:
@@ -88,6 +102,20 @@ def token_safe(slot: int) -> bool:
 
 
 @lru_cache(maxsize=None)
+def cell_offset(slot: int) -> int:
+    """arm9 file offset of renderB slot ``slot``'s 32-byte cell."""
+    if 0 <= slot < RENDERB_NATIVE:
+        return L.RENDERB_OFF + slot * CELL_BYTES
+    if slot < RENDERB_SLOTS:
+        return EXT_TABLE_RAM - RAM_BASE + (slot - RENDERB_NATIVE) * CELL_BYTES
+    raise ValueError(f"slot {slot} is not on the renderB path")
+
+
+def renderb_cell(arm9: bytes, slot: int) -> bytes:
+    off = cell_offset(slot)
+    return bytes(arm9[off:off + CELL_BYTES])
+
+
 def native_slots(data_dir: Path = DATA_DIR) -> dict[str, int]:
     """renderB-native slots for non-CJK name characters (lowest safe slot)."""
     rc = json.loads((data_dir / "renderb_charset.json").read_text())["slots"]
@@ -196,8 +224,10 @@ def build_bank(jp_arm9: bytes, characters: dict, data_dir: Path = DATA_DIR) -> d
     bank += bytes(-len(bank) % 4)
     if BANK_RAM + len(bank) > BANK_LIMIT:
         raise ValueError(f"ID name bank {len(bank)} B overruns {BANK_LIMIT:#x}")
-    cells = [(L.RENDERB_OFF + slot * CELL_BYTES, cell, slot)
-             for slot, cell in sorted({**refit_cells(data_dir), **registry_cells(data_dir)}.items())]
+    glyphs = {s: bytes(CELL_BYTES) for s in range(RENDERB_NATIVE, RENDERB_SLOTS)}
+    glyphs.update(refit_cells(data_dir))
+    glyphs.update(registry_cells(data_dir))
+    cells = [(cell_offset(slot), cell, slot) for slot, cell in sorted(glyphs.items())]
     return {"ram": BANK_RAM, "bytes": bytes(bank), "edits": edits, "cells": cells}
 
 

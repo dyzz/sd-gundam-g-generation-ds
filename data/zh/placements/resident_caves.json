@@ -4,19 +4,9 @@
  "end": "0x1985A4",
  "entries": [
   {
-   "offset": "0xC77",
-   "text": "使用条件、战斗中对象、仅自身（效果）搭乘泰拉·斯欧诺时强化攻击能力、命中时减少对方SP",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710beb09ebb1eaeae7c204e7c8eb91e972ef2de8ade9a59ee7cce7c6da0200e853c0ef2ded24b1e7bed014eed40000"
-  },
-  {
    "offset": "0xCC4",
    "text": "绝不能败！",
    "payload_hex": "e91ce7b5e7c6e88fef97"
-  },
-  {
-   "offset": "0xEFB",
-   "text": "使用条件、战斗中对象、仅自身（效果）封印对方队伍的散开与行动、攻击命中的对手ID封印1回合",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710beb83ec4fe7bed0e7c9ec07e7b4a4e7fae8329fef3002009ee7cce853c0e7b4e7beae1211eb83ec4f0e8ca00000"
   },
   {
    "offset": "0xF48",
@@ -24,24 +14,9 @@
    "payload_hex": "e8bee8bfe947ebc3ef38"
   },
   {
-   "offset": "0x13A7",
-   "text": "使用条件、战斗中对象、仅自身（效果）大幅强化防御能力、HP30%以下的攻击目标必定击破",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710bbee665e8ade9a5e968ec68e7c6da02eed2eed410e998ead900e7f389e7b49ee7ccd5e96fe860e867e7ccc70000"
-  },
-  {
    "offset": "0x13F4",
    "text": "多活几年",
    "payload_hex": "e7e9e8d4eaa5e9090000"
-  },
-  {
-   "offset": "0x14BB",
-   "text": "使用条件、战斗中对象、仅自身（效果）回避率+40%、装甲+4、受到的伤害减轻至1／3",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710b8ccae9e1ef5eea9be998ead902e98febdbef5eea9b0200e8c8e7d7e7b4e8f9e988ed24e990e8970eefaf100000"
-  },
-  {
-   "offset": "0x190B",
-   "text": "使用条件、战斗中对象、仅自身（效果）必定回避敌方攻击、无效化攻击目标的特殊防御与装甲",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710be860e8678ccae7e3d09ee7cc0200e7dcea8fe9a59ee7ccd5e96fe7b4e7cfed7be968ec68e832e98febdb0000"
   },
   {
    "offset": "0x1AD7",
@@ -124,24 +99,9 @@
    "payload_hex": "e1a5e2620300"
   },
   {
-   "offset": "0x1E13",
-   "text": "使用条件、战斗中对象、仅自身（效果）攻击力+40%、无效化攻击目标的特殊防御与装甲",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710b9ee7ccdaef5eea9be998ead90200e7dcea8fe9a59ee7ccd5e96fe7b4e7cfed7be968ec68e832e98febdb0000"
-  },
-  {
-   "offset": "0x248B",
-   "text": "使用条件、战斗中{01}{01}对象、仅自身{00}（效果）大幅强化攻击、必定回避敌方攻击{00}无效化对方的特殊防御与装甲",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710bbee665e8ade9a59ee7cc02e860e8678ccae7e3d09ee7cc00e7dcea8fe9a5e7bed0e7b4e7cfed7be968ec68e832e98febdb0000"
-  },
-  {
    "offset": "0x24E3",
    "text": "……烦死了",
    "payload_hex": "7c7ce95bef6ae7ba00"
-  },
-  {
-   "offset": "0x259F",
-   "text": "使用条件、战斗中{01}{01}对象、仅自身{00}（效果）大幅强化攻击能力、发动先制攻击{00}命中时封印对方ID、必定回避敌方攻击",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710bbee665e8ade9a59ee7cce7c6da02e870ef30b8e8de9ee7cc00e853c0ef2deb83ec4fe7bed0121102e860e8678ccae7e3d09ee7cc0000"
   },
   {
    "offset": "0x25F7",
@@ -327,11 +287,6 @@
    "offset": "0x2F4A",
    "text": "如果不战斗",
    "payload_hex": "e7f0e871e7b5ef28e7ff00"
-  },
-  {
-   "offset": "0x2FAF",
-   "text": "使用条件、战斗中{01}{01}对象、仅自身{00}（效果）强化攻击能力、必定回避敌方攻击{00}命中时封印对方ID1回合、发动先制攻击",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710be8ade9a59ee7cce7c6da02e860e8678ccae7e3d09ee7cc00e853c0ef2deb83ec4fe7bed012110e8ca002e870ef30b8e8de9ee7cc0000"
   },
   {
    "offset": "0x3007",
@@ -2489,19 +2444,9 @@
    "payload_hex": "efb4e80a"
   },
   {
-   "offset": "0x48D7",
-   "text": "使用条件、战斗中对象、仅自身（效果）攻击与命中上升、封印对手的散开、HP30%以下的攻击目标必定击破",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710b9ee7cce832e853c0b2ed2b02eb83ec4fe7beaee7b4a4e7fa0200eed2eed410e998ead9e7f389e7b49ee7ccd5e96fe860e867e7ccc70000"
-  },
-  {
    "offset": "0x492F",
    "text": "班迪特",
    "payload_hex": "e4b7e65ce3c300"
-  },
-  {
-   "offset": "0x4AA3",
-   "text": "使用条件、战斗中对象、仅自身（效果）命中率与攻击力+40%、必定回避攻击、无效化对方的特殊防御",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710be853c0e9e1e8329ee7ccdaef5eea9be998ead90200e860e8678cca9ee7cc02e7dcea8fe9a5e7bed0e7b4e7cfed7be968ec680000"
   },
   {
    "offset": "0x4AF8",
@@ -2509,19 +2454,9 @@
    "payload_hex": "e8f0ef8de855ef6ad900"
   },
   {
-   "offset": "0x4E97",
-   "text": "使用条件、战斗中对象、仅自身（效果）攻击力增加、封印对方的散开、HP30%以下的攻击目标必定击破",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710b9ee7ccdaea3de85402eb83ec4fe7bed0e7b4a4e7fa0200eed2eed410e998ead9e7f389e7b49ee7ccd5e96fe860e867e7ccc70000"
-  },
-  {
    "offset": "0x4EEC",
    "text": "我绝不会输",
    "payload_hex": "efcce91ce7b5e7e2e8b900"
-  },
-  {
-   "offset": "0x5177",
-   "text": "使用条件、战斗中对象、仅自身（效果）大幅强化攻击能力、无效化对方的特殊防御。必定回避敌人的攻击",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710bbee665e8ade9a59ee7cce7c6da02e7dcea8fe9a5e7bed000e7b4e7cfed7be968ec6803e860e8678ccae7e3b4e7b49ee7cc0000"
   },
   {
    "offset": "0x51CB",
@@ -2529,19 +2464,9 @@
    "payload_hex": "e7bee7b8e7d8eabaea8200"
   },
   {
-   "offset": "0x5343",
-   "text": "使用条件、战斗中{01}{01}对象、仅自身{00}（效果）卡缪在队伍中时、攻击能力大幅强化{00}无效化对方的特殊防御",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710be801e917ef29e7c9ec07c0ef2d029ee7cce7c6dabee665e8ade9a500e7dcea8fe9a5e7bed0e7b4e7cfed7be968ec680000"
-  },
-  {
    "offset": "0x5396",
    "text": "成为同志！",
    "payload_hex": "e837e7c1e85dea18d900"
-  },
-  {
-   "offset": "0x53FB",
-   "text": "使用条件、战斗中对象、仅自身（效果）近战攻击力大幅上升、但无法回避敌方攻击。战斗结束前不会被击破",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710b96ef289ee7ccdabee665b2ed2b02e7dbe7dce84e8cca00e7e3d09ee7cc03ef28e7ffe868e895bae7b5e7e2e7f1e7ccc70000"
   },
   {
    "offset": "0x544E",
@@ -6289,21 +6214,6 @@
    "payload_hex": "e65ce40de282e5cae338"
   },
   {
-   "offset": "0x94FD",
-   "text": "使用条件、地图对象、指挥范围（效果）1回合内除自己以外的同伴命中率和攻击力+20%、装甲+2",
-   "payload_hex": "e83fd8e9d4e99102bfeb2d0101e7beebf202e8c0e949ec8ee9de000aea8fe8710b0e8ca0e99ae974abe8c9e7f3e8f7e7b4e85dea72e853c000e9e1e7d39ee7ccdaef5e0fe998ead902e98febdbef5e0f0000"
-  },
-  {
-   "offset": "0x9550",
-   "text": "使用条件、战斗中对象、仅自身（效果）命中率+40%、攻击力+40%、无效化对方的特殊防御",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710be853c0e9e1ef5eea9be998ead9029ee7ccdaef5eea9be998ead90200e7dcea8fe9a5e7bed0e7b4e7cfed7be968ec680000"
-  },
-  {
-   "offset": "0x95A2",
-   "text": "使用条件、地图{01}{01}对象、指挥范围{00}（效果）1回合内除自身外的我方反应+20{00}命中率和攻击力+20%",
-   "payload_hex": "e83fd8e9d4e99102bfeb2d0101e7beebf202e8c0e949ec8ee9de000aea8fe8710b0e8ca0e99ae974abe88de8f7e7b48bd0e87ce873ef5e0fe99800e853c0e9e1e7d39ee7ccdaef5e0fe998ead90000"
-  },
-  {
    "offset": "0x95F3",
    "text": "一人也要战",
    "payload_hex": "efb6efb2e7c0ef2aef2800"
@@ -7934,26 +7844,6 @@
    "payload_hex": "e7f3efa6e7d4e7c1eb6300"
   },
   {
-   "offset": "0xA565",
-   "text": "使用条件、战斗中对象、仅自身（效果）命中率+20%、攻击力+40%、无效化对方的特殊防御",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710be853c0e9e1ef5e0fe998ead9029ee7ccdaef5eea9be998ead90200e7dcea8fe9a5e7bed0e7b4e7cfed7be968ec680000"
-  },
-  {
-   "offset": "0xA5B5",
-   "text": "使用条件、战斗中对象、仅自身（效果）间接攻击时封印对方的散开、攻击命中的对手移动被封印1回合",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710be8fcb79ee7ccef2deb83ec4fe7bed0e7b4a4e7fa02009ee7cce853c0e7b4e7beaeec83ef30e7f1eb83ec4f0e8ca00000"
-  },
-  {
-   "offset": "0xA606",
-   "text": "使用条件、地图对象、仅自身（效果）1回合内命中率+20%、反应+20、攻击力+20%、装甲+2",
-   "payload_hex": "e83fd8e9d4e99102bfeb2d0101e7beebf202eb7aabe88d000aea8fe8710b0e8ca0e99ae853c0e9e1ef5e0fe998ead90200e87ce873ef5e0fe998029ee7ccdaef5e0fe998ead902e98febdbef5e0f0000"
-  },
-  {
-   "offset": "0xA656",
-   "text": "使用条件、地图对象、仅自身（效果）无限持续、搭乘∀高达时、直到通关为止保持超级化",
-   "payload_hex": "e83fd8e9d4e99102bfeb2d0101e7beebf202eb7aabe88d000aea8fe8710be7dceb23e9efe9ad02eb09ebb1effee812ef2bef2d0200e875e7d7c2e8bbe7c1e869ea47e9efeaf6eaeee9a50000"
-  },
-  {
    "offset": "0xA6A2",
    "text": "折叠式火箭炮",
    "payload_hex": "e2f3e12ae247e0cde50de47100"
@@ -8234,16 +8124,6 @@
    "payload_hex": "ef28e7ffe855ef3ce8ce"
   },
   {
-   "offset": "0xE6DC",
-   "text": "使用条件、战斗中对象、仅自身（效果）攻击力+20%。替队伍承受所有攻击、伤害减至1／4",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710b9ee7ccdaef5e0fe998ead90300ea50e7c9ec07ea75e8c8e7fbe7cb9ee7cc02e8f9e988ed24e8970eefafea9b0000"
-  },
-  {
-   "offset": "0xE72A",
-   "text": "使用条件、地图对象、仅自身（效果）1回合内回避率+20%、反应+20、装甲+2、发动先制攻击",
-   "payload_hex": "e83fd8e9d4e99102bfeb2d0101e7beebf202eb7aabe88d000aea8fe8710b0e8ca0e99a8ccae9e1ef5e0fe998ead90200e87ce873ef5e0fe99802e98febdbef5e0f02e870ef30b8e8de9ee7cc0000"
-  },
-  {
    "offset": "0xE7B4",
    "text": "金卡拉姆队大大名",
    "payload_hex": "e902e801e7c2e823e7c9efa5efa5e8ac00"
@@ -8252,11 +8132,6 @@
    "offset": "0xE7C5",
    "text": "金卡拉姆队大大名",
    "payload_hex": "e902e801e7c2e823e7c9efa5efa5e8ac00"
-  },
-  {
-   "offset": "0xE7D6",
-   "text": "使用条件、战斗中对象、仅自身（效果）攻击力+20%、无效化敌方装甲、间接攻击时封印敌方散开",
-   "payload_hex": "e83fd8e9d4e99102ef28e7ffc00101e7beebf202eb7aabe88d000aea8fe8710b9ee7ccdaef5e0fe998ead902e7dcea8fe9a5e7e3d0e98febdb0200e8fcb79ee7ccef2deb83ec4fe7e3d0a4e7fa0000"
   }
  ]
 }

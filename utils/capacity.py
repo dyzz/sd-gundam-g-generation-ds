@@ -56,6 +56,7 @@ MODE1_ONLY = {
     "ev_extra_text.json": "EV / special TEAM dialogue fragments",
     "placements/briefing_blobs.json": "briefing / help / chapter-card sentences",
     "placements/idcmd_detail_pool.json": "ID-command effect details (mode1 sentence box)",
+    "placements/idcmd_detail_overflow.json": "ID-command effect details (overflow pool)",
     "files/battle/cutin_quotes.json": "battle cut-in quote lines (BtlLine)",
     "files/barks/": "battle voice lines (BtlLine_Next -> MsgWin_DrawText)",
     "files/library/character_bios.json": "encyclopedia biographies",
@@ -85,6 +86,7 @@ HEADROOM = {
 POOL_HEADROOM = {
     "retired_atlas_idcmd_names": 1024,
     "retired_atlas_tail_labels": 1024,
+    "retired_atlas_idcmd_details": 1024,
 }
 
 
@@ -300,8 +302,9 @@ def memory_report(jp_arm9: bytes, data_dir: Path = DATA_DIR) -> dict:
                                        load("zh/ev_extra_text.json"), cm)
     sysb = system_text.build_bank(jp_arm9, load("zh/system_text.json"), cm)
     idb = IN.build_bank(jp_arm9, load("zh/characters.json"), data_dir)
-    out["retired_atlas_ev_team"] = (system_text.BANK_RAM - team["ram"],
-                                    system_text.BANK_RAM - team["ram"] - len(team["bytes"]))
+    team_end = 0x0211CD00            # the EV03 decoder cave follows the TEAM bank
+    out["retired_atlas_ev_team"] = (team_end - team["ram"],
+                                    team_end - team["ram"] - len(team["bytes"]))
     out["retired_atlas_system_text"] = (IN.BANK_RAM - sysb["ram"],
                                         IN.BANK_RAM - sysb["ram"] - len(sysb["bytes"]))
     out["retired_atlas_idcmd_names"] = (IN.BANK_LIMIT - IN.BANK_RAM,
@@ -309,6 +312,7 @@ def memory_report(jp_arm9: bytes, data_dir: Path = DATA_DIR) -> dict:
     for stem, pool in (("retired_atlas_labels", "retired_atlas_labels"),
                        ("atlas_tail_labels", "retired_atlas_tail_labels"),
                        ("idcmd_detail_pool", "idcmd_detail_pool"),
+                       ("idcmd_detail_overflow", "retired_atlas_idcmd_details"),
                        ("resident_caves", "resident_caves (tail)")):
         out[pool] = _placement_tail(data_dir, stem)
     brief = load("zh/placements/briefing_blobs.json")

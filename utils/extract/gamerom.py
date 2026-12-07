@@ -78,6 +78,14 @@ class GameROM:
         self.renderb_slots = (L.DICT_SYS - L.RENDERB_OFF) // L.RENDERB_CELL   # 2093
         self._renderb_bytes = self.arm9[
             L.RENDERB_OFF:L.RENDERB_OFF + self.renderb_slots * L.RENDERB_CELL]
+        # translated image: slots 2093..2195 draw from the extension table
+        # (utils/idcmd_names.py EXT_*) when the trampoline calls its routine
+        from .. import idcmd_names as _IN
+        ext = _IN.EXT_ROUTINE_RAM - L.RAM_BASE
+        if self.arm9[ext:ext + 16] == bytes.fromhex(_IN.EXT_ROUTINE_HEX)[:16]:
+            t = _IN.EXT_TABLE_RAM - L.RAM_BASE
+            self._renderb_bytes += self.arm9[t:_IN.EXT_END_RAM - L.RAM_BASE]
+            self.renderb_slots = _IN.RENDERB_SLOTS
 
     def atlas_cell(self, slot: int) -> bytes:
         if 0 <= slot < self.atlas_slots:

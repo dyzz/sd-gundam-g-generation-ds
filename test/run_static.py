@@ -3451,10 +3451,10 @@ def gate_id_command_names(rep, ctx, update=False):
     # renderB slots redrawn as Chinese ID-name glyphs (data/font/idname_glyphs.json):
     # inside an ID name they are translated content like ZH-band atlas slots —
     # but only where THIS ROM's renderB cell really is the registered glyph
+    from utils import idcmd_names as _IN
     idname_slots = {int(k) for k, e in json.loads(
         (REPO / "data/font/idname_glyphs.json").read_text())["slots"].items()
-        if az[RENDERB_CELLS_OFF + int(k) * 32:RENDERB_CELLS_OFF + int(k) * 32 + 32]
-        == bytes.fromhex(e["cell"])}
+        if _IN.renderb_cell(az, int(k)) == bytes.fromhex(e["cell"])}
 
     def scan2(foff, depth=0, name_field=False):
         issues, has_zh = [], False
@@ -3790,9 +3790,7 @@ def gate_idcmd_name_glyphs(rep, ctx):
     reg = IN.load_registry()["slots"]
     rc = json.loads((REPO / "data/renderb_charset.json").read_text())["slots"]
     fails = []
-    bad = [int(k) for k, e in reg.items()
-           if az[XL.RENDERB_OFF + int(k) * XL.RENDERB_CELL:
-                 XL.RENDERB_OFF + (int(k) + 1) * XL.RENDERB_CELL] != bytes.fromhex(e["cell"])]
+    bad = [int(k) for k, e in reg.items() if IN.renderb_cell(az, int(k)) != bytes.fromhex(e["cell"])]
     if bad:
         fails.append(f"{len(bad)} registered cell(s) missing from renderB, e.g. slot {bad[0]}")
     lie = [int(k) for k, e in reg.items()
@@ -3825,10 +3823,17 @@ def gate_idcmd_name_glyphs(rep, ctx):
     if stale:
         fails.append(f"{len(stale)} renderB string(s) differ from their zh "
                      f"text (run build/encode_renderb_names.py), e.g. {stale[0]['text']!r}")
+    # (3b) the renderB extension tier: the cave's cell-address step calls the
+    # routine that rebases slots 2093..2195 onto the extension table
+    ext = IN.EXT_ROUTINE_RAM - RAM_BASE
+    if (az[ext:ext + 24] != bytes.fromhex(IN.EXT_ROUTINE_HEX)
+            or az[0x11A2BA:0x11A2BE] != bytes.fromhex("00f071f8")):
+        fails.append("renderB extension tier routine / cave BL missing: "
+                     "slots 2093..2195 would draw DICT_SYS bytes")
     # (4) the native Latin / symbol cells refit to the hanzi rows 3..13
     refit = IN.refit_cells()
     off_refit = [k for k, cell in refit.items()
-                 if az[XL.RENDERB_OFF + k * XL.RENDERB_CELL:][:XL.RENDERB_CELL] != cell]
+                 if IN.renderb_cell(az, k) != cell]
     if off_refit:
         fails.append(f"{len(off_refit)} refit cell(s) missing from renderB, e.g. slot {off_refit[0]}")
     # (5) the mode0 description banks carry no 12x12 atlas glyph
@@ -4001,8 +4006,20 @@ def gate_idcmd_detail_integrity(rep, ctx):
         widths = line_widths(vz)
         if len(widths) > ID_DETAIL_MAX_LINES or max(widths, default=0) > ID_DETAIL_LINE_CELLS:
             geometry.append((k, widths))
-    if missing or geometry:
+    # source of truth: every record the table reaches is its data/zh/idcmd_details.json text
+    from utils import idcmd_details as IDD
+    drift = []
+    for k, text in sorted(IDD.load().items()):
+        oz = struct.unpack_from("<I", az, ID_CMD_DETAIL_OFFTAB + k * 4)[0]
+        fz = _ram_to_file(az, ID_CMD_DETAIL_OFFTAB_RAM + oz)
+        want = IDD.encode(text) + IDD.END
+        if fz is None or az[fz:fz + len(want)] != want:
+            drift.append(k)
+    if missing or geometry or drift:
         problems = []
+        if drift:
+            problems.append(f"{len(drift)} detail record(s) differ from data/zh/idcmd_details.json "
+                            f"(run build/encode_idcmd_details.py), e.g. didx {drift[0]}")
         if missing:
             problems.append(f"{missing}/{n} views lost their （效果） line")
         if geometry:
@@ -4755,6 +4772,7 @@ def gate_placement_span_safety(rep, ctx):
                       len(e["payload_hex"]) // 2, f"caves@{e['offset']}"))
     for rel, base_key in (("battle_name_pool", "file_offset"),
                           ("idcmd_detail_pool", "file_offset"),
+                          ("idcmd_detail_overflow", "file_offset"),
                           ("post_dict_labels", "file_offset"),
                           ("retired_atlas_labels", "file_offset"),
                           ("atlas_tail_labels", "file_offset")):
@@ -5315,6 +5333,11 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
                 lambda c: mut_a9(c, RENDERB_CELLS_OFF + _ids * 32,
                                  c["jp_a9"][RENDERB_CELLS_OFF + _ids * 32:
                                             RENDERB_CELLS_OFF + _ids * 32 + 32]))
+    from utils import idcmd_names as _INm
+    _ext = _INm.EXT_ROUTINE_RAM - RAM_BASE
+    expect_fail("drop the renderB extension-tier routine (slots 2093..2195 read DICT_SYS)",
+                ["idcmd_name_glyphs"],
+                lambda c: mut_a9(c, _ext, c["jp_a9"][_ext:_ext + 24]))
     expect_fail("point the trampoline Latin cave at the old 12px cells (FAKE0 = 0)",
                 ["trampoline_latin"], lambda c: mut_a9(c, 0x11A38C, bytes(4)))
     _tl = trampoline_latin.CELLS_RAM - RAM_BASE

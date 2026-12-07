@@ -270,6 +270,9 @@ The translation keeps that design:
 * Gates: `idcmd_name_glyphs` (cells present, identity reuse truthful, no other text on
   an allocated slot, every name byte-exact), `field_width_budgets` (no 12px code in a
   title, length ≤ max(15, JP)), `id_command_names` (garbage / coverage ratchet).
+* **Extension tier** — renderB-path slots run to 2195: slots 2093..2195 (beyond the JP
+  table, which ends where `DICT_SYS` begins) draw from 103 cells in hole A of the retired
+  atlas (`ROM_STRUCTURE.md`, renderB extension tier); the generator hands them out last.
 * **Headroom** — `python -m utils.capacity <built ROM> --jp <JP ROM>` counts the free
   renderB cells (mode0), the free ZH-band and JP-band atlas cells (mode1) and the byte
   tail of each text pool; gate `capacity_headroom` holds them at or above
