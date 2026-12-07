@@ -16,7 +16,10 @@ and every JP-band cell that Chinese text does not use stay byte-identical):
   same-character reuse payloads.  The three historical "promotions" (copies of
   native JP-band cells) become ordinary mints so titles share the face;
 * the bio layer (``bio_glyphs.json``): JP-band mints for encyclopedia-only
-  hanzi; their old-cell contracts are the untouched native cells.
+  hanzi; their old-cell contracts are the untouched native cells;
+* the mode1 layer (``mode1_glyphs.json``, build/move_mode1_glyphs.py): JP-band
+  mints for hanzi only mode1 text draws.  Each moved character's old ZH cell
+  (``from_slot``) keeps its GameHanFont cell in the base atlas.
 
 After composition every ``two_byte_zh`` hanzi slot of the effective atlas holds
 its GameHanFont cell (asserted).  ``gamehanfont_cells.json`` records the
@@ -42,6 +45,7 @@ ATLAS_PATH = REPO / "data/font/atlas12.bin"
 CHARMAP_PATH = REPO / "data/charmap.json"
 TITLE_PLAN_PATH = REPO / "data/font/stage_title_glyphs.json"
 BIO_PLAN_PATH = REPO / "data/font/bio_glyphs.json"
+MODE1_PLAN_PATH = REPO / "data/font/mode1_glyphs.json"
 REPORT_PATH = REPO / "data/font/gamehanfont_cells.json"
 
 BASELINE_COMMIT = "63d481a0361c645d75a173233653f3d636204c14"
@@ -85,6 +89,8 @@ def compose(font: GameHanFont, base: bytes) -> dict[str, bytes]:
     title = json.loads(TITLE_PLAN_PATH.read_text(encoding="utf-8"))
     bio = (json.loads(BIO_PLAN_PATH.read_text(encoding="utf-8"))
            if BIO_PLAN_PATH.exists() else None)
+    mode1 = (json.loads(MODE1_PLAN_PATH.read_text(encoding="utf-8"))
+             if MODE1_PLAN_PATH.exists() else None)
 
     # Historical promotions copied native JP cells; they become GameHanFont mints.
     for promotion in title.pop("promotions", []):
@@ -99,6 +105,8 @@ def compose(font: GameHanFont, base: bytes) -> dict[str, bytes]:
     mint_slots = {int(m["slot"]): m.get("old_char") for m in title["mints"]}
     if bio:
         owned |= {int(m["slot"]) for m in bio["mints"]}
+    if mode1:
+        owned |= {int(m["slot"]) for m in mode1["mints"]}
     identity: dict[int, str] = {}
     for char, slot in zh.items():
         if slot in owned:
@@ -109,6 +117,9 @@ def compose(font: GameHanFont, base: bytes) -> dict[str, bytes]:
                 identity[slot] = old
             continue
         identity[slot] = char
+    if mode1:                            # a moved character's old ZH cell stays its own
+        for m in mode1["mints"]:
+            identity.setdefault(int(m["from_slot"]), m["char"])
     for move in title["moves"]:          # a moved character's old ZH cell
         if int(move["from_slot"]) not in mint_slots:
             raise ValueError(f"move source {move['char']!r} is not re-minted")
@@ -144,6 +155,13 @@ def compose(font: GameHanFont, base: bytes) -> dict[str, bytes]:
             mint["new_cell_sha256"] = sha256(payload)
             mint["cell_hex"] = payload.hex()
         effective = font_atlas.compose_bio_glyphs(effective, bio)
+    if mode1:
+        for mint in mode1["mints"]:
+            payload = font.cell(mint["char"])
+            mint["old_cell_sha256"] = sha256(_cell(effective, int(mint["slot"])))
+            mint["new_cell_sha256"] = sha256(payload)
+            mint["cell_hex"] = payload.hex()
+        effective = font_atlas.compose_mode1_glyphs(effective, mode1)
 
     bad = [c for c, s in zh.items() if _cell(effective, s) != font.cell(c)]
     if bad:
@@ -171,6 +189,8 @@ def compose(font: GameHanFont, base: bytes) -> dict[str, bytes]:
     }
     if bio:
         out["data/font/bio_glyphs.json"] = _dump(bio)
+    if mode1:
+        out["data/font/mode1_glyphs.json"] = _dump(mode1)
     return out
 
 
@@ -184,6 +204,9 @@ def check_atlas() -> None:
     if BIO_PLAN_PATH.exists():
         atlas = font_atlas.compose_bio_glyphs(
             atlas, json.loads(BIO_PLAN_PATH.read_text(encoding="utf-8")))
+    if MODE1_PLAN_PATH.exists():
+        atlas = font_atlas.compose_mode1_glyphs(
+            atlas, json.loads(MODE1_PLAN_PATH.read_text(encoding="utf-8")))
     if sha256(atlas) != report["effective_atlas_sha256"]:
         raise ValueError(f"composed atlas {sha256(atlas)} != recorded "
                          f"{report['effective_atlas_sha256']}")

@@ -5516,10 +5516,13 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
     def mut_placement_overlap(ctx):
         import copy as _copy
         spec = _copy.deepcopy(ctx["patches_spec"])
-        # a patch body colliding with an existing cave placement byte
+        # a patch body colliding with an existing cave placement byte (the
+        # first live resident_caves entry, so the target survives cleanups)
+        caves = json.loads((REPO / "data/zh/placements/resident_caves.json").read_text())
+        first = int(caves["file_offset"], 16) + int(caves["entries"][0]["offset"], 16)
         spec["entries"].append({
-            "file_offset": "0x186C78", "old_hex": "", "new_hex": "aa",
-            "what": "self-test overlap with the cid-137 cave entry"})
+            "file_offset": hex(first), "old_hex": "", "new_hex": "aa",
+            "what": "self-test overlap with the first resident cave entry"})
         ctx["patches_spec"] = spec
     expect_fail("two writers claim the same head byte (vacated-span reuse class)",
                 ["placement_span_safety"], mut_placement_overlap)

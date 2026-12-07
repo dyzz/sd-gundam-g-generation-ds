@@ -73,7 +73,7 @@ REFERENCE_KEYS = frozenset({"jp_hex"})
 #: each step of the capacity plan lands (never lowered to fit a change).
 HEADROOM = {
     "renderb_free": 200,
-    "zh_band_free": 0,
+    "zh_band_free": 100,
     "jp_band_free": 300,
 }
 #: text pools whose byte headroom is gated (bytes)

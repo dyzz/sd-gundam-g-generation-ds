@@ -65,11 +65,13 @@ The 12×12 glyph atlas autoload payload, verbatim: 4,320 slots × 36 bytes (2 bp
 Copied to RAM `0x023027A0` at boot. Slot semantics in `charmap.json`. Every hanzi cell
 Chinese text uses is a GameHanFont 12px raster written by
 `build/regenerate_gamehanfont_atlas.py` (`font/gamehanfont_cells.json` = provenance and
-hashes). Builds compose three layers over it (`utils/font_atlas.load_effective_atlas`):
+hashes). Builds compose four layers over it (`utils/font_atlas.load_effective_atlas`):
 `font/stage_title_glyphs.json` (chapter-title moves/mints), `font/bio_glyphs.json`
 (encyclopedia-only mints: `{char, slot, old_identity, allowed_text_sources,
-old_cell_sha256, new_cell_sha256, cell_hex}`) and `font/latin_glyphs.json`; each cell
-carries its own old/new hash contract.
+old_cell_sha256, new_cell_sha256, cell_hex}`), `font/mode1_glyphs.json` (the same
+schema plus `from_slot`: hanzi only mode1 sources draw, moved out of the ZH band by
+`build/move_mode1_glyphs.py`) and `font/latin_glyphs.json`; each cell carries its own
+old/new hash contract.
 
 ## jp/gallery.json + zh/gallery.json (→ `utils/gallery_titles.py`)
 

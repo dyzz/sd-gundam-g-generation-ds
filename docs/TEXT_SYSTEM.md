@@ -62,13 +62,18 @@ value 1, plus a bottom-right L-shadow (value 2) equal to the stroke dilated one 
 right/down/down-right (rule verified on 2194/2194 original glyphs). Kana, Latin, digits and
 punctuation keep their original-game cells. `build/regenerate_gamehanfont_atlas.py --ghf
 fullwidth.txt --fusion fusion-pixel-12px-proportional-zh_hans.ttf` rewrites the base atlas
-and the payloads of both glyph layers (`stage_title_glyphs.json`, `bio_glyphs.json`) and
+and the payloads of the glyph layers (`stage_title_glyphs.json`, `bio_glyphs.json`,
+`mode1_glyphs.json`) and
 records hashes and the Fusion-fallback list in `data/font/gamehanfont_cells.json`
 (`--check-atlas` re-verifies them without the fonts); the `glyph_style_uniformity` static
 gate enforces the grammar on every slot. Use that generator for any new glyph or the
 weight/baseline mismatch is visible on screen. Encyclopedia-only hanzi live in the bio
 layer: JP-band cells whose tokens no text uses, confined to the bio banks
-(`test/test_bio_glyphs.py`).
+(`test/test_bio_glyphs.py`).  The mode1 layer (`mode1_glyphs.json`, 2026-12-07: 548
+hanzi) does the same for every hanzi only mode1 sources draw (stage/EV dialogue,
+briefings, ID details, cut-ins): `build/move_mode1_glyphs.py` moves them out of the ZH
+band, rewriting the token of each `zh_hex` / `payload_hex` in place (stage `script` /
+`gameplay` edits excluded), so the ZH band keeps free slots for trampoline text.
 
 **Render dispatch**: the drawer (`0x02013220`) picks renderA or renderB per string context
 (ctx+0x64 bit0). The renderB glyph fetch routes through the **trampoline** at `0x0211A2A0`

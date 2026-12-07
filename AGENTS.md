@@ -138,7 +138,11 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   (3) register it and run `build/regenerate_gamehanfont_atlas.py` (GameHanFont
   12px, Fusion Pixel fallback, drop-shadow grammar per docs/TEXT_SYSTEM.md), then
   verify the crop.  Bio-only characters go in `data/font/bio_glyphs.json` (JP-band,
-  token-free, scope-tested).  Non-hanzi cells (e.g. β) are copied from a proven
+  token-free, scope-tested).  A hanzi that only `utils.capacity.MODE1_ONLY`
+  sources use can leave the ZH band: `build/move_mode1_glyphs.py BUILT.nds --jp
+  JP.nds` moves every such character into `data/font/mode1_glyphs.json` and
+  rewrites the payloads (scope test `test/test_mode1_glyphs.py`).  Run it when
+  `python -m utils.capacity` shows the ZH band running low.  Non-hanzi cells (e.g. β) are copied from a proven
   bitmap cell byte-exact.
 * Name glyphs (ID-command names, pilot / unit / weapon names, ID summaries and
   pilot-skill names) are not atlas
