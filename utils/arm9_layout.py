@@ -37,14 +37,14 @@ two moves:
    0x1B6DA0.  Boot-time facts that pin the RAM addresses:
      * the crt0 BSS clear runs [0x021B6860, 0x023027A0): the atlas sits exactly
        at the byte where clearing STOPS, the byte the original heap began at;
-     * the heap floor literal (arena-lo) is bumped past the UI bank so the heap
-       can never overwrite it;
+     * the heap floor literal (arena-lo) is pinned at 0x02348A00, above the UI
+       bank (the game never allocates from the arena, the value is inert);
      * the briefing/help/title bank occupies the retired resident JP atlas
        at RAM 0x02121000, so it needs no heap change or autoload entry.
        This avoids the nds-bootstrap ROM-in-RAM window 0x023EC000..0x023FC000.
    Module-params words at 0xB0C/0xB10 must point at the relocated list, the
    renderer's atlas base literal at 0x1315C at the relocated atlas, and the
-   arena-lo literal at 0xA48F8 at the first free byte above the UI bank.
+   arena-lo literal at 0xA48F8 at HEAP_FLOOR.
 
    EV/special TEAM records use the original, retired glyph-atlas tail at
    RAM 0x0211C600. It is inside the resident image, after every rendering cave,
@@ -82,7 +82,13 @@ MP_AUTOLOAD_SRC = 0xB14
 MP_BSS_END = 0xB1C
 FONT_PTR_LITERAL = 0x1315C    # glyph renderer's atlas base
 ARENA_LO_LITERAL = 0xA48F8    # default heap floor
-ARENA_ALIGN = 0x100
+# The game never allocates from the OS arena (no OS_InitAlloc), so the floor is
+# inert; it stays pinned at the value every release shipped with (the end of
+# the pre-compaction pool A bank) instead of following the bank's length.
+HEAP_FLOOR = 0x02348A00
+# Pool A durable span: [0x02328720, 0x0232C800); above it the stage and work
+# buffers overwrite whatever the autoload copied.
+POOL_A_CAPACITY = 0x40E0
 
 FONT_RAM = 0x023027A0         # == BSS-clear end == original heap floor
 ITCM_ENTRY = (0x01FF8000, 0x520, 0)
@@ -549,6 +555,8 @@ def _bank_bytes(data_dir: Path, rel: str) -> tuple[int, bytes]:
     """Rebuild a string bank and its declared fragments."""
     d = _load(data_dir, rel)
     size = _i(d["size"])
+    if "capacity" in d and size > _i(d["capacity"]):
+        raise ValueError(f"{rel}: size {size:#x} exceeds capacity {d['capacity']}")
     blob = bytearray(size)
     written = bytearray(size)
     documents = [(rel, d)]
@@ -741,7 +749,10 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     autoload_list = b"".join(struct.pack("<3I", *e) for e in entries)
 
     list_start = RAM_BASE + LIST_OFF + len(font) + len(ui_bank)
-    heap_floor = (ui_ram + len(ui_bank) + ARENA_ALIGN - 1) & ~(ARENA_ALIGN - 1)
+    if len(ui_bank) > POOL_A_CAPACITY:
+        raise ValueError(f"UI bank ({len(ui_bank):#x} B) runs past pool A's durable span "
+                         f"({POOL_A_CAPACITY:#x} B, RAM 0x0232C800)")
+    heap_floor = HEAP_FLOOR
     img.put_u32(MP_LIST_START, list_start, "autoload list start")
     img.put_u32(MP_LIST_END, list_start + len(autoload_list), "autoload list end")
     img.put_u32(FONT_PTR_LITERAL, FONT_RAM, "renderer atlas base")

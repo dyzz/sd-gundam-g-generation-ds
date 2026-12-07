@@ -90,10 +90,10 @@ Everything not listed above (3,068 of 3,254 NitroFS files incl. `sound_data.sdat
 0x021B6DB8  end of the ORIGINAL JP image (JP autoload list sat at file 0x1B6DA0..0x1B6DB8)
 ─ appended payloads (translated build only; contiguous in file AND in RAM) ─
 0x023027A0  glyph atlas       (autoload #3)  0x25F80 B = 4,320 slots × 36 B   file 0x1B6DA0
-0x02328720  relocated pool A  (autoload #4)  0x2028C B                        file 0x1DCD20
+0x02328720  relocated pool A  (autoload #4)  `size` B (≤ 0x40E0, now 0x48)   file 0x1DCD20
 0x02121000  resident pool B (retired JP atlas) 0x0A3D8 B                       file 0x121000
-            new 4-entry autoload list @ file 0x1FCFAC (RAM 0x021FCFAC), 0x30 B;
-            arm9 image ends at file 0x1FCFDC
+            new 4-entry autoload list right after pool A (file 0x1DCD20 + size,
+            0x30 B; 0x1DCD68 with the 0x48-B bank); the arm9 image ends 0x30 B later
 ─ fixed runtime regions (same in JP and translated) ─
 [0x021B6860, 0x023027A0)  crt0 BSS-clear range (StaticBssStart..StaticBssEnd)
  0x0232C800               stage (_STG) load buffer base, size 0x13800 → ends 0x02340000
@@ -163,10 +163,12 @@ autoload table and melonDS runner read-backs of the JP ROM and that build (frame
   start addresses; it is backed by the existing runtime finding that `[0x02328720, 0x0232C800)`
   survives all gameplay.
 * **`[0x023027A0, 0x0232C800)` (0x2A060 B) is the only main-RAM gap the original game never
-  uses**, and the translated build fills it exactly: atlas `0x25F80` B + durable pool A head
-  `0x40E0` B. **No free space is left there**; a larger font needs other space (the retired
-  JP atlas still holds ~31 KB of JP-identical bytes, estimated by byte comparison and not
-  checked against the allocation ledger) or on-demand glyph loading.
+  uses**: atlas `0x25F80` B + pool A `0x40E0` B. Since the 2026-12-07 compaction pool A
+  holds only the 12 strings `ui.json` / `units.json` point at (0x48 B, packed from offset
+  0); the rest of the `0x40E0` B is free for new strings (`capacity` field; the build
+  refuses a larger `size`). It sits above `0x02190000`, so never a unit/pilot name there.
+  The old 0x2028C-B bank (128 KB of dead relocation data copied onto the fixed buffers at
+  every boot) is gone.
 * **Retired JP atlas = `g_Font1Glyphs` `[0x0211A2A0, 0x0212D770)`**, 2,196 glyphs × 0x24.
   Its only reader is `Text_DrawGlyphFont1` (`0x02013108`) through the literal at `0x0201315C`,
   which the build retargets to `0x023027A0`; nothing writes it. The other relocations into
@@ -205,8 +207,8 @@ autoload table and melonDS runner read-backs of the JP ROM and that build (frame
 | `0x0212D770–0x021B6860` | 548.2 KB | ARM9 program (rest) |
 | `0x021B6860–0x023027A0` | 1,327.8 KB | ARM9 BSS (cleared at boot) |
 | `0x023027A0–0x02328720` | 151.9 KB | ZH glyph atlas |
-| `0x02328720–0x0232C800` | 16.2 KB | ZH pool A, durable head |
-| `0x0232C800–0x023C0000` | 590.0 KB | game fixed buffers; pool A tail (112.4 KB) overlaps their start |
+| `0x02328720–0x0232C800` | 16.2 KB | ZH pool A (12 strings, 72 B used; the rest free) |
+| `0x0232C800–0x023C0000` | 590.0 KB | game fixed buffers |
 | `0x023C0000–0x023D8D14` | 99.3 KB | ARM7 resident code + data |
 | `0x023D8D14–0x023E0000` | 28.7 KB | ARM7 reserve, no writes seen |
 | `0x023E0000–0x023EC000` | 48 KB | unused by the game |
@@ -247,7 +249,7 @@ for each 12-byte list entry {ramAddr, size, bssSize}:
 * **JP list** (file `0x1B6DA0`): 2 entries — ITCM `{0x01FF8000, 0x520, 0}`,
   DTCM `{0x027C0000, 0x020, 0}`.
 * **Local translated list** (file `0x1FCFAC`): 4 entries — ITCM, DTCM, then
-  `{0x023027A0, 0x25F80, 0}` (glyph atlas), `{0x02328720, 0x2028C, 0}` (pool A). Adjacency must be exact: the payloads are inserted at
+  `{0x023027A0, 0x25F80, 0}` (glyph atlas), `{0x02328720, size, 0}` (pool A, `size` ≤ `0x40E0`). Adjacency must be exact: the payloads are inserted at
   file `0x1B6DA0` (displacing the old list), and
   `0x520 + 0x20 + ΣpayloadSizes == newListFileOff − 0x1B6860` or the source cursor lands in
   the wrong place. Payload sizes must be multiples of 4 (the copy loop is word-wise).
@@ -267,12 +269,12 @@ RAM = `0x02000000 + file` unless stated. JP→ZH columns show patched literals.
 | autoload copier routine | `0x9C4` | `0x020009C4` (called from crt0 `0x02000888`) |
 | ModuleParams | `0xB0C` | ListStart JP `0x021B6DA0` → ZH `0x021FCFAC`; ListEnd JP `0x021B6DB8` → ZH `0x021FCFDC`; AutoloadStart/BssStart `0x021B6860`; BssEnd `0x023027A0` (all others unchanged) |
 | BSS clear range | — | `[0x021B6860, 0x023027A0)` — nothing translated may live here |
-| arena-lo literal | `0xA48F8` | JP `0x023027A0` → ZH **`0x02348A00`** (SDK arena base, bumped above the payloads; nothing allocates from the arena, §2.1) |
+| arena-lo literal | `0xA48F8` | JP `0x023027A0` → ZH **`0x02348A00`** (pinned `HEAP_FLOOR`, the value every release shipped; nothing allocates from the arena, §2.1) |
 | arena-hi literal | `0xA496C` | `0x023C0000` (unchanged; do not touch) |
 | glyph-atlas autoload payload | `0x1B6DA0` | → RAM `0x023027A0`, `0x25F80` B (4,320 × 36) |
-| pool A autoload payload | `0x1DCD20` | → RAM `0x02328720`, `0x2028C` B |
+| pool A autoload payload | `0x1DCD20` | → RAM `0x02328720`, `size` B (now `0x48`) |
 | pool B resident payload | `0x121000` | → RAM `0x02121000`, `0xA3D8` B; mission briefings, 18 BackStage help strings, and chapter titles |
-| new autoload list | `0x1FCFAC` | 4 × 12 B; arm9 image ends `0x1FCFDC` |
+| new autoload list | `0x1DCD20 + size` | 4 × 12 B; the arm9 image ends right after it |
 
 ### 4.2 Text decode / render engine
 
@@ -346,7 +348,7 @@ names compiled from `data/zh/characters.json` (`utils/idcmd_names.py`); each of 
 its JP value asserted. The names draw from renderB slots whose cells
 (`0x02133F14` + slot×32) the build overwrites with the 8×12 name glyphs of
 `data/font/idname_glyphs.json`; the previous short names in pool A
-(`ui_names_bank`) are left as unreferenced retired data.  The bank may grow up to
+(`ui_names_bank`) were dropped in the 2026-12-07 compaction.  The bank may grow up to
 `0x02120500`.
 
 The trampoline Latin block (2026-12-04) reserves file `0x120500..0x120F10` (RAM

@@ -79,7 +79,7 @@ Starting from the Japanese arm9 image (1,797,560 B):
    ones in the existing tiles of the 167-tile `g_MenuGfx` bank (no layout change), and
    the bank is recompressed into its original `0xACC`-byte block.
 6. **Append the autoload tail**: 12×12 glyph atlas (`data/font/atlas12.bin`, `0x25F80` B)
-   + pool A (`0x2028C` B) + pool B (`0xA3D8` B) + the new 5-entry autoload list; patch
+   + pool A (`size` B, ≤ `0x40E0`) + the new 4-entry autoload list; patch
    ModuleParams (`0xB0C/0xB10`), the renderer atlas pointer (`0x1315C` → `0x023027A0`)
    and the heap floor (`0xA48F8` → `0x02348A00`). Mechanism: `ROM_STRUCTURE.md` §3.
 7. **Self-check** — sha1 vs `data/manifest.json`.

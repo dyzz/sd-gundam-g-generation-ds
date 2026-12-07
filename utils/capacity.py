@@ -19,9 +19,6 @@ it.  A source is only taken off a path when the repository proves it:
 * ``MODE0_ONLY`` — sources every reader of which draws in mode0 (their
   ``_about`` names the reader and its font mode).  The renderB name targets
   of utils/renderb_names.py are registry text and not scanned at all.
-* pool A (``ui_names_bank``) entries at or after ``POOL_A_LIVE_END``: the
-  autoload copies them to RAM >= 0x0232C800, where the fixed work buffers live,
-  so nothing can read them after boot.
 * ``jp_hex`` fields are JP reference bytes, never written to the ROM.
 
 Every other source (JP strings the built image still aims at, the dictionary
@@ -45,9 +42,6 @@ DATA_DIR = IN.DATA_DIR
 RAM_BASE = 0x02000000
 ZH_BAND = L.TRAMPOLINE_SPLIT           # 2196
 ATLAS_SLOTS = 4320                     # 0xE000 + 4096 tokens
-POOL_A = "ui_names_bank"
-#: pool A bytes from here on land on the fixed work buffers (RAM 0x0232C800)
-POOL_A_LIVE_END = 0x40E0
 
 #: data/zh sources drawn only by mode1 (12x12 atlas) readers
 MODE1_ONLY = {
@@ -87,6 +81,7 @@ POOL_HEADROOM = {
     "retired_atlas_idcmd_names": 1024,
     "retired_atlas_tail_labels": 1024,
     "retired_atlas_idcmd_details": 1024,
+    "pool_a_ui_names_bank": 4096,
 }
 
 
@@ -121,8 +116,6 @@ def sources(data_dir: Path = DATA_DIR):
                     continue
                 if (f.stem, n) in skip_ent:
                     continue          # registry text (utils/renderb_names.py)
-                if f.stem == POOL_A and IN._i(e["offset"]) >= POOL_A_LIVE_END:
-                    continue
                 yield path, f"{rel}#{n}", bytes.fromhex(e["payload_hex"])
             doc = {k: v for k, v in doc.items() if k != "entries"}
         found = []
@@ -315,6 +308,9 @@ def memory_report(jp_arm9: bytes, data_dir: Path = DATA_DIR) -> dict:
                        ("idcmd_detail_overflow", "retired_atlas_idcmd_details"),
                        ("resident_caves", "resident_caves (tail)")):
         out[pool] = _placement_tail(data_dir, stem)
+    pool_a = load("zh/placements/ui_names_bank.json")
+    cap = IN._i(pool_a["capacity"])
+    out["pool_a_ui_names_bank"] = (cap, cap - IN._i(pool_a["size"]))
     brief = load("zh/placements/briefing_blobs.json")
     size = IN._i(brief["size"])
     used = max(IN._i(e["offset"]) + len(bytes.fromhex(e["payload_hex"])) for e in brief["entries"])

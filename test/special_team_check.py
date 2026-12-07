@@ -97,7 +97,8 @@ def _resident_pool(rom: GameROM) -> tuple[int, int, int, int]:
     _require(rom.atlas_slots >= 2196, "relocated atlas glyph bank is incomplete")
     ui = [b for b in banks if b[0] == 0x02328720]
     _require(len(ui) == 1, "existing UI autoload bank missing/duplicated")
-    _require(struct.unpack_from("<I", data, ARENA_LO_WORD)[0] == (ui[0][0] + ui[0][1] + 255) & ~255,
+    _require(struct.unpack_from("<I", data, ARENA_LO_WORD)[0] == 0x02348A00
+             and ui[0][0] + ui[0][1] <= 0x0232C800,
              "resident TEAM pool unexpectedly changes the existing heap floor")
     for other_ram, other_size, other_bss, _ in banks:
         if not 0x02000000 <= other_ram < 0x02400000:

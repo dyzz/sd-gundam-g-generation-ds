@@ -4690,9 +4690,12 @@ def gate_autoload_bank_loader_safety(rep, ctx):
             banks.append((ram, ram + size + bss))
     if source != list_start:
         problems.append("autoload source cursor does not end at list")
-    if entries != [(0x01FF8000, 0x520, 0), (0x027C0000, 0x20, 0),
-                   (0x023027A0, 0x25F80, 0), (0x02328720, 0x2028C, 0)]:
-        problems.append("font/UI or original ITCM/DTCM autoload layout changed")
+    if (entries[:3] != [(0x01FF8000, 0x520, 0), (0x027C0000, 0x20, 0),
+                        (0x023027A0, 0x25F80, 0)]
+            or len(entries) != 4 or entries[3][0] != 0x02328720 or entries[3][2]
+            or not 0 < entries[3][1] <= RELOC_POOL_A_FRONT[1] - RELOC_POOL_A_FRONT[0]):
+        problems.append("font/UI or original ITCM/DTCM autoload layout changed "
+                        "(pool A must fit [0x02328720, 0x0232C800))")
     banks.extend([(RAM_BASE, RAM_BASE + 0x1B6860), RELOC_POOL_B])
     clo, chi = NDS_BOOTSTRAP_ROM_PRELOAD
     overlap = sum(max(0, min(hi, chi) - max(lo, clo)) for lo, hi in banks)

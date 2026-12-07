@@ -9,6 +9,8 @@ from pathlib import Path
 from utils import text_codec
 
 REPO = Path(__file__).resolve().parents[1]
+# autoload list = source block 0x1B6860 + ITCM 0x520 + DTCM 0x20 + atlas 0x25F80 + pool A 0x48
+LIST = 0x1B6860 + 0x520 + 0x20 + 0x25F80 + 0x48
 
 def load_gate():
     spec = importlib.util.spec_from_file_location('twilight_gate', REPO/'test/run_static.py')
@@ -21,10 +23,10 @@ class TwilightResidentTest(unittest.TestCase):
     def setUpClass(cls):
         cls.gate = load_gate()
         a = bytearray(0x1FD000)
-        start = 0x1FCFAC
+        start = LIST
         struct.pack_into('<II', a, 0xB0C, 0x02000000+start, 0x02000000+start+48)
         for i,e in enumerate([(0x1FF8000,0x520,0),(0x27C0000,0x20,0),
-                              (0x23027A0,0x25F80,0),(0x2328720,0x2028C,0)]):
+                              (0x23027A0,0x25F80,0),(0x2328720,0x48,0)]):
             struct.pack_into('<III',a,start+i*12,*e)
         for p,v in [(0x1315C,0x23027A0),(0xA48F8,0x2348A00),(0xA496C,0x23C0000)]:
             struct.pack_into('<I',a,p,v)
@@ -45,13 +47,13 @@ class TwilightResidentTest(unittest.TestCase):
         self.assertTrue(self.accepts(self.good))
 
     def test_legacy_high_ram_autoload_rejected(self):
-        a=bytearray(self.good);start=0x1FCFAC
+        a=bytearray(self.good);start=LIST
         struct.pack_into('<I',a,0xB10,0x02000000+start+60)
         struct.pack_into('<III',a,start+48,0x23E7000,0xA3D8,0)
         self.assertFalse(self.accepts(a))
 
     def test_reusing_loader_window_rejected(self):
-        a=bytearray(self.good);struct.pack_into('<I',a,0x1FCFAC+36,0x23EC000)
+        a=bytearray(self.good);struct.pack_into('<I',a,LIST+36,0x23EC000)
         self.assertFalse(self.accepts(a))
 
     def test_resident_corruption_and_live_font_donor_rejected(self):

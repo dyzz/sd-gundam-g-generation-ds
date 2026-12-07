@@ -252,7 +252,7 @@ The translation keeps that design:
   `data/zh` ptr string, macros expanded).  A source only mode1 readers draw (stage and
   EV dialogue, briefings, ID details, cut-ins, barks, bios, 44a) reads the 12×12 atlas
   cell of the same slot number, never the renderB cell, so it does not hold a renderB
-  slot; neither do the dead pool A strings past offset `0x40E0` nor `jp_hex` reference
+  slot; neither do `jp_hex` reference
   bytes.  Cells are the MuzaiPixel
   8×12 bitmap font (SIL OFL 1.1, `data/font/OFL-MuzaiPixel.txt`) rendered at 12px into
   the renderB grammar.  Regenerate with

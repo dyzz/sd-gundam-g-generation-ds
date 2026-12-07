@@ -187,10 +187,13 @@ offsets into arm9, or bank-relative for the autoload banks):
   `retired_atlas_tail_labels`, 9,112 B; canonical band ends where the 0x12D770
   macro store begins). Same contract as `retired_atlas_labels.json`: ZH-band
   (bank) payloads, sites re-aimed by `data/zh/ui.json` labels.
-* `ui_names_bank.json` (→ RAM `0x02328720`) and `briefing_blobs.json`
-  (→ RAM `0x023E7000`) — the two appended autoload banks. Note: only
-  `[0x02328720, 0x0232C800)` of pool A is referenced at runtime; the remainder is
-  retired data kept byte-exact on purpose (see `ROM_STRUCTURE.md` §2).
+* `ui_names_bank.json` (→ RAM `0x02328720`, appended autoload bank) — pool A:
+  the strings `ui.json` / `units.json` `ptr` fields aim at, packed from offset 0.
+  `size` (word-aligned used length) may grow up to `capacity` (`0x40E0`, the span
+  that survives the stage/work buffers at `0x0232C800`); the build refuses more.
+  Above `0x02190000`: weapon names, summaries, UI labels only, never unit/pilot
+  names. `briefing_blobs.json` is the resident pool B in the retired JP atlas
+  (see `ROM_STRUCTURE.md` §2).
 * `relocation_ledger.json` — the anti-double-allocation record for pool bytes
   (never hand out placement space without going through it).
 
