@@ -113,6 +113,14 @@ MODE0_LABELS = {
     0x0214B58C: "g_StrNoItems",        # 選択リストなし (empty list page)
     0x0214AEC8: "g_AffinityCondNames", # 男性／子供
     0x0214AED8: "g_AffinityCondNames", # 女性／子供
+    # proven 2026-12-07 by the font/dictionary pair the JP bytes read as: each
+    # reads as Japanese only through the renderB charset with the system
+    # dictionary (mode0), never through the atlas with the text dictionary
+    0x0214ACD5: "なし",                # 无 (sites 0x1B4F78, 0x39E38)
+    0x0214ACE6: "ノーマル",            # 普通 (coat table 0x1B511C / 0x1B5188)
+    0x0214ACEB: "ビームS",             # 光束S
+    0x0214ACEF: "ビームC",             # 光束C
+    0x0214AF06: "セーブデータがありません",  # 没有存档 (0x853DC)
 }
 #: description banks drawn line by line in mode0 (SkillDesc_Draw, StatusScr_*,
 #: BstgList_DrawIDCmdText, BstgS_UnitInfo_Draw*): their ZH-band hanzi are

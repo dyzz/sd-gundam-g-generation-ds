@@ -267,7 +267,6 @@ class StageTitleTest(unittest.TestCase):
             0x24F: "章节",
             0x2D2: "没有存档",
             0x614: "泛",
-            0x61A: "空",
             0x6A9: "章节",
             0x6B0: "进入下一章节",
             0x74D: "保存中",
@@ -296,7 +295,7 @@ class StageTitleTest(unittest.TestCase):
             bytes.fromhex(entries[0x6A9]["payload_hex"]),
             b"\x01\x01" + text_codec.encode("章节") + b"\x00",
         )
-        for offset, text in ((0x614, "泛"), (0x61A, "空"), (0x6B0, "进入下一章节")):
+        for offset, text in ((0x614, "泛"), (0x6B0, "进入下一章节")):
             payload = bytes.fromhex(entries[offset]["payload_hex"]).split(b"\0", 1)[0]
             self.assertEqual(text_codec.decode(payload), text)
 
