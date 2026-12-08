@@ -68,9 +68,9 @@ class Charmap:
             self.slot_to_char.setdefault(code, ch)                   # slot == code (<224)
         for slot_s, ch in raw["jp_slot_chars"].items():
             self.slot_to_char.setdefault(int(slot_s), ch)            # JP slots 224..2195
-        # decode-side refinements: slots whose glyph was established from in-game
-        # JP/source evidence later. They refine the original atlas identity but
-        # never override a translated-ROM glyph registration.
+        # decode-side identities of ZH-band cells not (yet) in two_byte_zh.  JP-band
+        # identities live only in jp_slot_chars (verified against the JP ROM's
+        # bitmaps; gate jp_band_cells keeps those cells equal to the JP ROM).
         for slot_s, ch in raw.get("slot_chars_extra", {}).items():
             self.slot_to_char[int(slot_s)] = ch
         for ch, slot in self.two_byte_zh.items():
@@ -82,15 +82,18 @@ class Charmap:
         # encode targets.
         self.zh_extra_slots: dict[str, int] = {}   # deliberately empty (see above)
         # char -> JP slot (for chars only present as original Japanese glyphs).
-        # Only a slot whose EFFECTIVE identity is still that character: a
-        # jp_slot_chars label that slot_chars_extra corrected (844 is 拶, not
-        # 授) or whose cell a mint took over (1136 draws 衍, not 浅; 294 draws
-        # 隶, not v) would emit a token that draws another glyph — the
-        # 目光短衍 / 传拶 garble class.  No such slot -> None: reword or mint.
+        # Only a slot whose EFFECTIVE identity is still that character: a cell a
+        # mint or registration took over (1136 draws 衍, not 浅; 294 draws 隶,
+        # not v) would emit a token that draws another glyph — the 目光短衍 /
+        # 传拶 garble class.  Hanzi never reach this table (see slot_of).
+        # A registered cell belongs to its registration, and hanzi are never a
+        # fallback target (slot_of), so neither enters the table.
+        registered = set(self.two_byte_zh.values())
         self.jp_char_to_slot: dict[str, int] = {}
         for slot_s, ch in raw["jp_slot_chars"].items():
             slot = int(slot_s)
-            if slot >= TWO_BYTE_SLOT_OFFSET and self.slot_to_char.get(slot) == ch:
+            if (slot >= TWO_BYTE_SLOT_OFFSET and slot not in registered
+                    and not _is_cjk_ideograph(ch) and self.slot_to_char.get(slot) == ch):
                 self.jp_char_to_slot.setdefault(ch, slot)
         self.text_bytes: set[int] = set(self.one_byte.values()) | {TERMINATOR}
 

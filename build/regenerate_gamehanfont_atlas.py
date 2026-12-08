@@ -17,6 +17,9 @@ and every JP-band cell that Chinese text does not use stay byte-identical):
   native JP-band cells) become ordinary mints so titles share the face;
 * the bio layer (``bio_glyphs.json``): JP-band mints for encyclopedia-only
   hanzi; their old-cell contracts are the untouched native cells;
+* every JP-band cell that no registration and no layer owns: copied from the
+  JAPANESE ROM's atlas (``--jp``), so jp_slot_chars is that slot's identity on
+  both ROMs;
 * the mode1 layer (``mode1_glyphs.json``, build/move_mode1_glyphs.py): JP-band
   mints for hanzi only mode1 text draws.  Each moved character's old ZH cell
   (``from_slot``) keeps its GameHanFont cell in the base atlas.
@@ -83,9 +86,19 @@ def registry() -> dict[str, int]:
     return {char: int(slot) for char, slot in raw.items() if is_hanzi(char)}
 
 
-def compose(font: GameHanFont, base: bytes) -> dict[str, bytes]:
+def jp_atlas(jp_rom: Path) -> bytes:
+    """The JAPANESE ROM's own 12x12 atlas (JP band 0..2195)."""
+    import ndspy.rom
+    from utils.extract import layout as L
+    arm9 = bytes(ndspy.rom.NintendoDSRom.fromFile(str(jp_rom)).arm9)
+    return arm9[L.JP_ATLAS_OFF:L.JP_ATLAS_OFF + L.JP_ATLAS_SLOTS * CELL]
+
+
+def compose(font: GameHanFont, base: bytes, jp: bytes) -> dict[str, bytes]:
     """Return {repo-relative path: new bytes} for every generated artifact."""
     zh = registry()
+    registered = {int(s) for s in json.loads(
+        CHARMAP_PATH.read_text(encoding="utf-8"))["two_byte_zh"].values()}
     title = json.loads(TITLE_PLAN_PATH.read_text(encoding="utf-8"))
     bio = (json.loads(BIO_PLAN_PATH.read_text(encoding="utf-8"))
            if BIO_PLAN_PATH.exists() else None)
@@ -127,6 +140,15 @@ def compose(font: GameHanFont, base: bytes) -> dict[str, bytes]:
     atlas = bytearray(base)
     for slot, char in identity.items():
         _put(atlas, slot, font.cell(char))
+    # Every JP-band cell no registration or glyph layer owns is the JAPANESE
+    # ROM's own cell, so a slot has ONE identity (jp_slot_chars) on both ROMs.
+    # The baseline carried 95 unrecorded repaints (946: 讐 in JP, 重 here), the
+    # source of the label confusion behind the 传拶 / 目光短衍 garbles.
+    layer = owned | set(mint_slots)
+    restored = [s for s in range(224, len(jp) // CELL)
+                if s not in registered and s not in layer and _cell(atlas, s) != _cell(jp, s)]
+    for slot in restored:
+        _put(atlas, slot, _cell(jp, slot))
     new_base = bytes(atlas)
 
     for move in title["moves"]:
@@ -179,7 +201,8 @@ def compose(font: GameHanFont, base: bytes) -> dict[str, bytes]:
         "base_atlas_sha256": sha256(new_base),
         "effective_atlas_sha256": sha256(effective),
         "counts": {"registered_hanzi": len(zh), "fusion_fallback": len(fusion),
-                   "base_cells_redrawn": len(identity)},
+                   "base_cells_redrawn": len(identity),
+                   "jp_cells_restored": len(restored)},
         "fusion_fallback_chars": "".join(fusion),
     }
     out = {
@@ -217,6 +240,8 @@ def main() -> int:
     ap.add_argument("--ghf", type=Path, help="GameHanFont glyphs/12px/fullwidth.txt")
     ap.add_argument("--fusion", type=Path, help="fusion-pixel-12px-proportional-zh_hans.ttf")
     ap.add_argument("--base-atlas", type=Path, help=f"atlas12.bin of {BASELINE_COMMIT[:7]}")
+    ap.add_argument("--jp", type=Path, help="original JP ROM (its atlas restores every "
+                    "unregistered JP-band cell)")
     ap.add_argument("--check", action="store_true", help="verify instead of writing")
     ap.add_argument("--check-atlas", action="store_true",
                     help="verify committed hashes without the font sources")
@@ -225,9 +250,10 @@ def main() -> int:
         check_atlas()
         print("GameHanFont atlas hashes verified")
         return 0
-    if args.ghf is None:
-        ap.error("--ghf is required unless --check-atlas is used")
-    out = compose(GameHanFont(args.ghf, args.fusion), baseline_atlas(args.base_atlas))
+    if args.ghf is None or args.jp is None:
+        ap.error("--ghf and --jp are required unless --check-atlas is used")
+    out = compose(GameHanFont(args.ghf, args.fusion), baseline_atlas(args.base_atlas),
+                  jp_atlas(args.jp))
     stale = [p for p, b in out.items() if not (REPO / p).is_file() or (REPO / p).read_bytes() != b]
     if args.check:
         for p in stale:

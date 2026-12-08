@@ -48,8 +48,8 @@ index → owning cid/utid; no in-ROM index table exists) and
 |---|---|---|
 | `one_byte` | char → code 0x00–0xDF | 1-byte codes; the code IS the glyph slot |
 | `two_byte_zh` | char → preferred atlas slot | Chinese encoding identities (normally slot ≥ 2196; a few liveness-proved, stage-only legacy glyphs occupy candidate-dead JP-band cells) |
-| `jp_slot_chars` | slot 224–2195 → char | original Japanese glyphs (decode aid) |
-| `slot_chars_extra` | slot → char | decode-side identity refinements (incl. the VLM-identified atlas cells); **override decoding only** — encoding preferences are frozen so build output can't drift |
+| `jp_slot_chars` | slot 224–2195 → char | the JP ROM's own glyph at every JP-band cell, bitmap-verified (decode aid; gate `jp_band_cells` keeps unregistered cells equal to the JP ROM) |
+| `slot_chars_extra` | slot ≥ 2196 → char | decode-only identities of ZH-band cells not in `two_byte_zh`; no JP-band entries (one label per cell) |
 
 ## renderb_charset.json
 

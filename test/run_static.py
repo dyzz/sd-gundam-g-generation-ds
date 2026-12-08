@@ -57,6 +57,7 @@ in-game failure the gate protects against.
   id_command_names            ID-command name/summary/detail garbage or coverage loss
   idcmd_name_glyphs           8x12 ID-name glyphs missing / their renderB slots garbling other text
   payload_text_consistency    briefing/dialogue bytes drawing another glyph than the text (辉抽/对柄)
+  jp_band_cells               an unregistered JP-band atlas cell drawn differently from the JP ROM (946 讐/重)
   zh_prose_registered_glyphs  renderA Chinese prose drawing a hanzi from an unregistered JP cell (传拶/目光短衍)
   name_pointer_band           the 出击/deploy HARD-FREEZE from a unit/pilot name ptr >= 0x02190000
   effect_line_stops           special-box record bleed (duplicate/phantom ability lines)
@@ -5452,8 +5453,9 @@ def gate_payload_text_consistency(rep, ctx):
     text) the decoded payload must equal the text.  Catches a token that
     draws another glyph (the 战果辉抽 / 对柄 / 目光短网 class: the text was
     right, the bytes drew 抽 / 柄 / 网, and every text-level check passed).
-    event_text.json is not covered yet: 69 of its annotations are known stale
-    (decode artefacts from before the extractor fixes) and need regenerating."""
+    event_text.json is covered line by line: an inline line decodes in place,
+    a pointer line through the pool-B briefing string it points at; the
+    annotation lists the lines joined by " / "."""
     cm = text_codec.load_charmap()
     records = []
     blobs = json.loads((REPO / "data/zh/placements/briefing_blobs.json").read_text())
@@ -5473,6 +5475,26 @@ def gate_payload_text_consistency(rep, ctx):
         walk(json.loads(path.read_text(encoding="utf-8")))
     records += ctx.get("payload_text_extra", [])
     bad = []
+    import bisect
+    pool = {int(e["offset"], 16): bytes.fromhex(e["payload_hex"]) for e in blobs["entries"]}
+    starts = sorted(pool)
+    base = text_codec.BRIEFING_POINTER_RANGE[0]
+    events = json.loads((REPO / "data/zh/event_text.json").read_text())["entries"]
+    for e in events + ctx.get("event_text_extra", []):
+        raw = bytes.fromhex(e["payload_hex"])
+        drawn = []
+        for s, end, ptr in text_codec.iter_event_lines(raw):
+            if ptr is None:
+                drawn.append(text_codec.decode(raw[s:end], cm))
+                continue
+            at = ptr - base
+            i = bisect.bisect_right(starts, at) - 1
+            blob = pool[starts[i]] if i >= 0 else b""
+            drawn.append(text_codec.decode(blob[at - starts[i]:], cm) if i >= 0 else "?")
+        got = " / ".join(_payload_text_canon(x, cm) for x in drawn)
+        want = " / ".join(_payload_text_canon(x, cm) for x in e["zh"].split(" / "))
+        if got != want:
+            bad.append(f"event_text@{e['offset']}: text {e['zh']!r} but the bytes draw {got!r}")
     for where, text, hx, stage in records:
         raw = bytes.fromhex(hx)
         if stage:
@@ -5485,7 +5507,31 @@ def gate_payload_text_consistency(rep, ctx):
             bad.append(f"{where}: text {text!r} but the bytes draw {drawn!r}")
     rep.add("payload_text_consistency", not bad,
             f"{len(bad)} payload(s) draw other text: " + "; ".join(bad[:4]) if bad else
-            f"{len(records)} briefing strings and stage dialogue records draw their text")
+            f"{len(records)} briefing strings / stage dialogue records and "
+            f"{len(events)} event_text entries draw their text")
+
+
+def gate_jp_band_cells(rep, ctx):
+    """Every JP-band atlas cell (224..2195) that charmap two_byte_zh does not
+    register is byte-identical to the JAPANESE ROM's own cell, so a slot has
+    ONE identity (jp_slot_chars) on both ROMs.  The baseline atlas once carried
+    95 unrecorded repaints (946: 讐 in JP, 重 here; 603: 居 / 巨) that split
+    every identity table in two; build/regenerate_gamehanfont_atlas.py --jp now
+    restores them and this gate keeps it so."""
+    from utils import font_atlas
+    from utils.extract import layout as L
+    cm = text_codec.load_charmap()
+    reg = set(cm.two_byte_zh.values())
+    cell = L.GLYPH_CELL
+    eff = ctx.get("atlas_override") or font_atlas.load_effective_atlas(REPO / "data")
+    jp = ctx["jp_a9"][L.JP_ATLAS_OFF:L.JP_ATLAS_OFF + L.JP_ATLAS_SLOTS * cell]
+    bad = [s for s in range(224, L.JP_ATLAS_SLOTS)
+           if s not in reg and eff[s * cell:(s + 1) * cell] != jp[s * cell:(s + 1) * cell]]
+    rep.add("jp_band_cells", not bad,
+            f"{len(bad)} unregistered JP-band cell(s) differ from the JP ROM: "
+            + ", ".join(f"{s} ({cm.slot_to_char.get(s, '?')})" for s in bad[:12]) if bad else
+            f"{L.JP_ATLAS_SLOTS - 224 - len(reg & set(range(224, L.JP_ATLAS_SLOTS)))} "
+            "unregistered JP-band cells equal the JP ROM's own")
 
 
 def gate_zh_prose_registered_glyphs(rep, ctx):
@@ -5686,6 +5732,7 @@ GATES = [
     gate_capacity_headroom,
     gate_term_sweeps,
     gate_payload_text_consistency,
+    gate_jp_band_cells,
     gate_zh_prose_registered_glyphs,
     gate_trampoline_latin,
     gate_name_pointer_band,
@@ -6099,6 +6146,15 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
         ctx["payload_text_extra"] = [("self-test", "目光短浅", text_codec.encode("目光短网").hex(), False)]
     expect_fail("a payload token that draws another glyph than its text",
                 ["payload_text_consistency"], mut_payload_glyph)
+
+    def mut_jp_band_repaint(ctx):
+        # repaint unregistered slot 946 (讐) with another cell, as the old baseline did
+        from utils import font_atlas
+        at = bytearray(font_atlas.load_effective_atlas(REPO / "data"))
+        at[946 * 36:947 * 36] = at[947 * 36:948 * 36]
+        ctx["atlas_override"] = bytes(at)
+    expect_fail("an unregistered JP-band cell repainted away from the JP ROM",
+                ["jp_band_cells"], mut_jp_band_repaint)
 
     def mut_prose_native_cell(ctx):
         # 授 written through the JP label of slot 844, whose cell draws 拶

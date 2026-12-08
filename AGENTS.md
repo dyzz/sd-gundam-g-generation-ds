@@ -135,16 +135,21 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 
 ## Glyph minting / slot registry (charmap + atlas move together)
 
-* `data/charmap.json two_byte_zh` = the ENCODABLE registry; `slot_chars_extra` =
-  decode-only bitmap identities (never encode targets until promoted);
-  `jp_slot_chars` = the original JP identities (coverage denominator — a JP-band
-  slot must keep its truthful JP label even when reclaimed).
+* `data/charmap.json two_byte_zh` = the ENCODABLE registry; `jp_slot_chars` =
+  the JP ROM's own identity of every JP-band cell, verified against the JP
+  bitmaps (coverage denominator — a JP-band slot keeps its truthful JP label even
+  when reclaimed); `slot_chars_extra` = ZH-band decode-only identities only
+  (never encode targets until promoted; no JP-band entries — one label per cell).
+* **Every unregistered JP-band cell (224..2195) of the atlas equals the JP ROM's
+  own cell** (gate `jp_band_cells`).  `build/regenerate_gamehanfont_atlas.py`
+  requires `--jp <JP ROM>` and restores any drifted cell; a cell may differ only
+  because a registered character or a recorded mint owns it.  Never repaint a
+  JP-band cell by hand (2026-12-08: 95 unrecorded repaints, e.g. 946 讐→重,
+  were restored).
 * **A hanzi in Chinese text is encoded ONLY through `two_byte_zh`** (cells the
   regenerator draws from the character itself).  Never through a native JP-band
-  cell: its label is not trustworthy (jp_slot_chars / slot_chars_extra disagree;
-  844 is labelled 授 but draws 拶), mints repaint it (1136 = 衍, not 浅), and old
-  base-atlas repaints make the JP ROM and this atlas draw different glyphs at one
-  slot (946: 讐 in JP, 重 here).  `Charmap.slot_of` returns None for an
+  cell: it is a JP glyph (844 draws 拶, not 授), and mints repaint it (1136 = 衍,
+  not 浅).  `Charmap.slot_of` returns None for an
   unregistered hanzi and the build stops: register the character, never reword
   around it.  Gate `zh_prose_registered_glyphs` holds committed renderA prose
   (dialogue, briefings, event lines, cut-ins, titles, `{SLOT:n}` in banks) to it.
@@ -154,7 +159,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   fields + the built ROM's text surfaces — procedure in docs/LESSONS_LEARNED.md §G);
   (2) JP-band cells only for chars that will NEVER appear on a trampoline surface
   (dialogue/bark-only), and their JP tokens must be candidate-ROM token-free;
-  (3) register it and run `build/regenerate_gamehanfont_atlas.py` (GameHanFont
+  (3) register it and run `build/regenerate_gamehanfont_atlas.py --jp <JP ROM>` (GameHanFont
   12px, Fusion Pixel fallback, drop-shadow grammar per docs/TEXT_SYSTEM.md), then
   verify the crop.  Bio-only characters go in `data/font/bio_glyphs.json` (JP-band,
   token-free, scope-tested).  A hanzi that only `utils.capacity.MODE1_ONLY`
@@ -199,7 +204,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 
 `build/build.py` from a clean tree (strict manifest verify; refresh via
 `build/refresh_manifest.py` after intended data changes), then:
-1. `test/run_static.py <rom>` — ALL 60 gates, including the ratchets
+1. `test/run_static.py <rom>` — ALL 72 gates, including the ratchets
    (`translation_coverage`, `unit_weapon_names`, `id_command_names`,
    `bank_onebyte_regression`, `autoload_bank_loader_safety`),
    `pool_trampoline_tokens` (zero JP-band 2-byte
