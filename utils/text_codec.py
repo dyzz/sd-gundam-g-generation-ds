@@ -76,11 +76,16 @@ class Charmap:
         # "Glyph minting"); unverified/unsure entries must never become
         # encode targets.
         self.zh_extra_slots: dict[str, int] = {}   # deliberately empty (see above)
-        # char -> JP slot (for chars only present as original Japanese glyphs)
+        # char -> JP slot (for chars only present as original Japanese glyphs).
+        # Only a slot whose EFFECTIVE identity is still that character: a
+        # jp_slot_chars label that slot_chars_extra corrected (844 is 拶, not
+        # 授) or whose cell a mint took over (1136 draws 衍, not 浅; 294 draws
+        # 隶, not v) would emit a token that draws another glyph — the
+        # 目光短衍 / 传拶 garble class.  No such slot -> None: reword or mint.
         self.jp_char_to_slot: dict[str, int] = {}
         for slot_s, ch in raw["jp_slot_chars"].items():
             slot = int(slot_s)
-            if slot >= TWO_BYTE_SLOT_OFFSET:
+            if slot >= TWO_BYTE_SLOT_OFFSET and self.slot_to_char.get(slot) == ch:
                 self.jp_char_to_slot.setdefault(ch, slot)
         self.text_bytes: set[int] = set(self.one_byte.values()) | {TERMINATOR}
 

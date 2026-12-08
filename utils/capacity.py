@@ -258,9 +258,7 @@ def glyph_report(arm9: bytes, jp_arm9: bytes, data_dir: Path = DATA_DIR) -> dict
     jp_atlas = jp_arm9[L.JP_ATLAS_OFF:L.JP_ATLAS_OFF + L.JP_ATLAS_SLOTS * cell]
     repainted = {s for s in range(224, ZH_BAND)
                  if atlas[s * cell:(s + 1) * cell] != jp_atlas[s * cell:(s + 1) * cell]}
-    jp_ident = {}
-    for s, ch in cm["jp_slot_chars"].items():
-        jp_ident.setdefault(ch, int(s))          # the encoder's jp_char_to_slot
+    jp_ident = tc.Charmap(data_dir / "charmap.json").jp_char_to_slot   # the encoder's own fallback
     by_text = {jp_ident[ch] for ch in used_chars
                if ch in jp_ident and ch not in tz and ch not in cm["one_byte"]}
     minted = {s for s in tz.values() if s < ZH_BAND}
