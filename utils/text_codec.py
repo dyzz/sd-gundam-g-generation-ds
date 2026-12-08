@@ -37,6 +37,11 @@ CONTROL_BYTE = 0x01           # inline control/layout code (1 byte)
 TERMINATOR = 0x00
 
 
+def _is_cjk_ideograph(ch: str) -> bool:
+    o = ord(ch) if len(ch) == 1 else -1
+    return 0x4E00 <= o <= 0x9FFF or 0x3400 <= o <= 0x4DBF or 0xF900 <= o <= 0xFAFF
+
+
 class Charmap:
     """Bidirectional char <-> code tables loaded from data/charmap.json."""
 
@@ -152,7 +157,12 @@ class Charmap:
             if slot is not None and not self._token_hazard(slot, allow_low15):
                 return slot
             return None
-        slot = self.jp_char_to_slot.get(ch)
+        # A CJK ideograph is ONLY encoded through the registry (two_byte_zh,
+        # GameHanFont cells): never through a native JP cell, whose label may
+        # be wrong (844 is 拶, not 授), whose cell a later mint may repaint,
+        # and whose shape is the Japanese face.  Unregistered -> None: register
+        # it (charmap + build/regenerate_gamehanfont_atlas.py), never reword.
+        slot = None if _is_cjk_ideograph(ch) else self.jp_char_to_slot.get(ch)
         if slot is not None and not self._token_hazard(slot, allow_low15):
             return slot
         # last resort on stage surfaces too (keeps proven JP bytes stable)

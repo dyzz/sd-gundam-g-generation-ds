@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The encoder's JP-band fallback only targets cells that still draw the char.
+"""Chinese characters encode only through registered (GameHanFont) cells.
 
 `Charmap.jp_char_to_slot` used to trust raw `jp_slot_chars`, so a character
 whose JP label was later corrected (844 is 拶, not 授) or whose cell a mint
@@ -41,12 +41,22 @@ class JpFallbackTest(unittest.TestCase):
                  if eff[s * cell:(s + 1) * cell] != base[s * cell:(s + 1) * cell]]
         self.assertEqual(moved, [])
 
-    def test_known_garbles_are_refused(self):
-        self.assertNotEqual(self.cm.slot_of("授"), 844)   # 844 draws 拶
-        self.assertIsNone(self.cm.slot_of("浅"))          # 1136 draws the 衍 mint
-        self.assertIsNone(self.cm.slot_of("勘"))          # 511 draws 勧
-        with self.assertRaises(ValueError):
-            text_codec.encode("目光短浅")
+    def test_hanzi_never_encode_to_an_unregistered_jp_cell(self):
+        reg = set(self.cm.two_byte_zh.values())
+        bad = {}
+        for ch in self.cm.jp_char_to_slot:
+            if text_codec._is_cjk_ideograph(ch):
+                slot = self.cm.slot_of(ch, allow_low15=True)
+                if slot is not None and slot >= 224 and slot not in reg:
+                    bad[ch] = slot
+        self.assertEqual(bad, {})
+
+    def test_known_garbles_use_their_own_cells(self):
+        tz = self.cm.two_byte_zh
+        self.assertEqual(self.cm.slot_of("授"), tz["授"])   # not 844 (draws 拶)
+        self.assertEqual(self.cm.slot_of("浅"), tz["浅"])   # not 1136 (衍 mint)
+        self.assertEqual(self.cm.slot_of("勘"), tz["勘"])   # not 511 (draws 勧)
+        self.assertGreaterEqual(tz["授"], 2196)
 
 
 if __name__ == "__main__":

@@ -139,6 +139,15 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   decode-only bitmap identities (never encode targets until promoted);
   `jp_slot_chars` = the original JP identities (coverage denominator — a JP-band
   slot must keep its truthful JP label even when reclaimed).
+* **A hanzi in Chinese text is encoded ONLY through `two_byte_zh`** (cells the
+  regenerator draws from the character itself).  Never through a native JP-band
+  cell: its label is not trustworthy (jp_slot_chars / slot_chars_extra disagree;
+  844 is labelled 授 but draws 拶), mints repaint it (1136 = 衍, not 浅), and old
+  base-atlas repaints make the JP ROM and this atlas draw different glyphs at one
+  slot (946: 讐 in JP, 重 here).  `Charmap.slot_of` returns None for an
+  unregistered hanzi and the build stops: register the character, never reword
+  around it.  Gate `zh_prose_registered_glyphs` holds committed renderA prose
+  (dialogue, briefings, event lines, cut-ins, titles, `{SLOT:n}` in banks) to it.
 * A new hanzi gets a cell by: (1) preferring a **ZH-band (>= 2196)** cell — reclaim a
   zero-demand registered char or a junk cell (stray kana/latin) whose token is unused
   in `data/**` hex AND in the built ROM's text surfaces (token-scan of `data/**` hex

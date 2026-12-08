@@ -57,6 +57,7 @@ in-game failure the gate protects against.
   id_command_names            ID-command name/summary/detail garbage or coverage loss
   idcmd_name_glyphs           8x12 ID-name glyphs missing / their renderB slots garbling other text
   payload_text_consistency    briefing/dialogue bytes drawing another glyph than the text (辉抽/对柄)
+  zh_prose_registered_glyphs  renderA Chinese prose drawing a hanzi from an unregistered JP cell (传拶/目光短衍)
   name_pointer_band           the 出击/deploy HARD-FREEZE from a unit/pilot name ptr >= 0x02190000
   effect_line_stops           special-box record bleed (duplicate/phantom ability lines)
   bio_line_geometry           half-empty library bio boxes (JP-inherited premature breaks)
@@ -5487,6 +5488,98 @@ def gate_payload_text_consistency(rep, ctx):
             f"{len(records)} briefing strings and stage dialogue records draw their text")
 
 
+def gate_zh_prose_registered_glyphs(rep, ctx):
+    """Chinese prose on a renderA (12x12 atlas) surface draws every hanzi from
+    a REGISTERED cell (charmap two_byte_zh, drawn by
+    build/regenerate_gamehanfont_atlas.py from the character itself), never
+    from an unregistered JP-band cell.  A JP-band cell's identity is not
+    trustworthy for Chinese text: jp_slot_chars / slot_chars_extra disagree on
+    it (844 is labelled 授 but draws 拶), mints repaint it (1136 draws 衍, not
+    浅), and older base-atlas repaints make the JP ROM and this atlas draw
+    different glyphs at one slot (946: 讐 in the JP ROM, 重 here).  The encoder
+    refuses such slots for hanzi (utils/text_codec.py Charmap.slot_of); this
+    gate holds the committed bytes to the same rule.  Covered: stage dialogue
+    (after the last 0x15), briefing strings, event_text inline lines,
+    EV03 fragments, cut-in quotes, chapter-title cards, and explicit {SLOT:n}
+    references in text-encoded library / bark banks.  Script records, JP-kept
+    pool strings and trampoline surfaces (slots < 2196 draw renderB there) are
+    out of scope."""
+    import re
+    cm = text_codec.load_charmap()
+    reg = set(cm.two_byte_zh.values())
+
+    def native_hanzi(slot):
+        return (224 <= slot < 2196 and slot not in reg
+                and text_codec._is_cjk_ideograph(cm.slot_to_char.get(slot, "")))
+
+    def scan(where, raw):
+        for _, tok, ln in text_codec.iter_tokens(raw):
+            if ln == 2 and 0xE000 <= tok < 0xF000 and native_hanzi(tok - 0xDF20):
+                bad.append(f"{where}: slot {tok - 0xDF20} ({cm.slot_to_char[tok - 0xDF20]})")
+
+    bad: list[str] = []
+    n = 0
+    zh = REPO / "data/zh"
+    for path in sorted((zh / "stages").glob("*.json")):
+        def walk(v):
+            nonlocal n
+            if isinstance(v, dict):
+                if v.get("kind") == "dialogue" and isinstance(v.get("zh_hex"), str):
+                    raw = bytes.fromhex(v["zh_hex"])
+                    marks = [o for o, t, ln in text_codec.iter_tokens(raw) if ln == 1 and t == 0x15]
+                    if marks:
+                        n += 1
+                        scan(f"{path.stem}@{v.get('jp_offset')}", raw[marks[-1] + 1:])
+                for child in v.values():
+                    walk(child)
+            elif isinstance(v, list):
+                for child in v:
+                    walk(child)
+        walk(json.loads(path.read_text(encoding="utf-8")))
+    for e in json.loads((zh / "placements/briefing_blobs.json").read_text())["entries"]:
+        n += 1
+        scan(f"briefing_blobs@{e['offset']}", bytes.fromhex(e["payload_hex"]))
+    for e in json.loads((zh / "event_text.json").read_text())["entries"]:
+        raw = bytes.fromhex(e["payload_hex"])
+        for s, end, ptr in text_codec.iter_event_lines(raw):
+            if ptr is None:
+                n += 1
+                scan(f"event_text@{e['offset']}", raw[s:end])
+    for e in json.loads((zh / "ev_extra_text.json").read_text()).get("entries", []):
+        if "payload_hex" in e:
+            n += 1
+            scan(f"ev_extra_text@{e.get('offset')}", bytes.fromhex(e["payload_hex"]))
+    for g in json.loads((zh / "files/battle/cutin_quotes.json").read_text())["groups"]:
+        n += 1
+        scan(f"cutin_quotes#{g['group']}", bytes.fromhex(g["zh_hex"]))
+    for e in json.loads((zh / "placements/stage_titles.json").read_text())["entries"]:
+        if e.get("surface") == "stage" and "payload_hex" in e:
+            n += 1
+            scan(f"stage_titles {e['id']}", bytes.fromhex(e["payload_hex"]))
+    # text-encoded banks: literal hanzi go through the encoder (registry-only);
+    # an explicit {SLOT:n} bypasses it.  31e @0x0 is the bank's index-like
+    # header (see weapon_names.json "note"), kept byte-exact, not prose.
+    for rel in ("files/library/character_bios.json", "files/library/unit_bios.json",
+                "files/library/weapon_names.json", *(f"files/barks/{p.name}" for p in
+                                                      sorted((zh / "files/barks").glob("*.json")))):
+        doc = json.loads((zh / rel).read_text())
+        for rec in doc.get("records", []) + doc.get("edits", []):
+            if not isinstance(rec.get("zh"), str) or "zh_hex" in rec:
+                continue
+            if rel.endswith("weapon_names.json") and rec.get("offset") == "0x0":
+                continue
+            n += 1
+            for m in re.finditer(r"\{SLOT:(\d+)\}", rec["zh"]):
+                if native_hanzi(int(m.group(1))):
+                    bad.append(f"{rel}@{rec.get('offset', rec.get('index'))}: "
+                               f"{{SLOT:{m.group(1)}}} ({cm.slot_to_char[int(m.group(1))]})")
+    for where, hx in ctx.get("prose_extra", []):
+        scan(where, bytes.fromhex(hx))
+    rep.add("zh_prose_registered_glyphs", not bad,
+            f"{len(bad)} prose glyph(s) on unregistered JP cells: " + "; ".join(bad[:5]) if bad else
+            f"{n} renderA prose records draw every hanzi from a registered cell")
+
+
 # The briefing/EV03 decoder cave keeps its line state in ONE global word
 # (0x0218F47C): a 0xF0xx macro in a target makes Text_PushCode re-enter the
 # decoder, the inner call clears that state and the outer one returns a wrong
@@ -5593,6 +5686,7 @@ GATES = [
     gate_capacity_headroom,
     gate_term_sweeps,
     gate_payload_text_consistency,
+    gate_zh_prose_registered_glyphs,
     gate_trampoline_latin,
     gate_name_pointer_band,
     gate_bank_onebyte_regression,
@@ -6005,6 +6099,12 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
         ctx["payload_text_extra"] = [("self-test", "目光短浅", text_codec.encode("目光短网").hex(), False)]
     expect_fail("a payload token that draws another glyph than its text",
                 ["payload_text_consistency"], mut_payload_glyph)
+
+    def mut_prose_native_cell(ctx):
+        # 授 written through the JP label of slot 844, whose cell draws 拶
+        ctx["prose_extra"] = [("self-test", text_codec.encode_slot(844).hex())]
+    expect_fail("Chinese prose drawing a hanzi from an unregistered JP cell",
+                ["zh_prose_registered_glyphs"], mut_prose_native_cell)
 
     def mut_cheat_label(ctx):
         # a label grows by one byte without a cave rebuild: the next label shifts
