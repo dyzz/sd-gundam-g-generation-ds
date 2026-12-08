@@ -19,6 +19,7 @@ Every rule's ``old`` form is replaced by ``new`` in
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import re
 import sys
@@ -90,6 +91,43 @@ def _event_sweep(raw: bytes, rules: list[dict], cm: tc.Charmap, apply: bool):
             if apply:
                 out[s:e] = sweep_payload(raw[s:e], rules, cm)
     return "\0".join(text), bytes(out)
+
+
+def _briefing_split_terms(events: dict, rules: list[dict], cm: tc.Charmap) -> list[str]:
+    """Old forms that only appear once an event's lines are read together.
+
+    A briefing record is a run of lines, each inline text or a pointer into
+    pool B (placements/briefing_blobs.json), drawn one below the other; a name
+    broken across two of them (…地球的德卡 / 契总统) is still the old name on
+    screen, but no single payload holds it.  Always manual: moving a break
+    means rewriting two equal-length strings."""
+    blobs = json.loads((DATA / "zh/placements/briefing_blobs.json").read_text(encoding="utf-8"))
+    pool = {int(e["offset"], 16): bytes.fromhex(e["payload_hex"]) for e in blobs["entries"]}
+    starts = sorted(pool)
+    base = tc.BRIEFING_POINTER_RANGE[0]
+    out = []
+    for e in events["entries"]:
+        raw = bytes.fromhex(e["payload_hex"])
+        lines = []
+        for s, end, ptr in tc.iter_event_lines(raw):
+            if ptr is None:
+                lines.append(payload_text(raw[s:end], cm))
+                continue
+            at = ptr - base
+            i = bisect.bisect_right(starts, at) - 1
+            if i < 0:
+                continue
+            blob = pool[starts[i]]          # each payload stops before its NUL
+            if at - starts[i] < len(blob):
+                lines.append(payload_text(blob[at - starts[i]:], cm))
+        if len(lines) < 2:
+            continue
+        joined = PAYLOAD_BREAK.sub("", "".join(lines))
+        for r in rules:
+            if r["old"] in joined and not any(r["old"] in line for line in lines):
+                out.append(f"event_text.json@{e['offset']}: {r['old']} split across "
+                           "briefing lines (manual)")
+    return out
 
 
 def iter_docs(spec: dict):
@@ -175,6 +213,8 @@ def run(apply: bool, extra_rules: list[dict] | None = None) -> list[str]:
                     else:
                         walk(child, f"{where}[{i}]", kind)
         walk(doc, "")
+        if rel == "event_text.json":
+            left += _briefing_split_terms(doc, rules, cm)
         if growth[0] and "built_size" in doc:
             doc["built_size"] += growth[0]
         if apply and changed[0]:

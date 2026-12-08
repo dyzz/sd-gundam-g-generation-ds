@@ -56,6 +56,7 @@ in-game failure the gate protects against.
   weapon_name_width           pre-battle current-weapon 96px row overrun / black-screen freeze
   id_command_names            ID-command name/summary/detail garbage or coverage loss
   idcmd_name_glyphs           8x12 ID-name glyphs missing / their renderB slots garbling other text
+  payload_text_consistency    briefing/dialogue bytes drawing another glyph than the text (辉抽/对柄)
   name_pointer_band           the 出击/deploy HARD-FREEZE from a unit/pilot name ptr >= 0x02190000
   effect_line_stops           special-box record bleed (duplicate/phantom ability lines)
   bio_line_geometry           half-empty library bio boxes (JP-inherited premature breaks)
@@ -5429,6 +5430,63 @@ def gate_term_sweeps(rep, ctx):
             f"{n} sweep rules hold over every text field and decoded payload")
 
 
+def _payload_text_canon(s: str, cm) -> str:
+    """Shared normal form of an annotation and of a decoded payload: a stale
+    {SLOT:n} annotation reads as the character now registered there, a 0x01
+    pad is a blank (trimmed at the ends), trailing NULs go, and a run of
+    ellipsis glyphs counts once (the 0x09 pair decodes as one 「……」 cell)."""
+    import re
+    s = re.sub(r"\{SLOT:(\d+)\}",
+               lambda m: cm.slot_to_char.get(int(m.group(1)), m.group(0)), s)
+    s = s.replace("{01}", " ").strip()
+    s = re.sub(r"(\{00\})+$", "", s).strip()
+    return re.sub(r"…+", "…", s)
+
+
+def gate_payload_text_consistency(rep, ctx):
+    """The built bytes draw what the annotation says.  For every pool-B
+    briefing string (data/zh/placements/briefing_blobs.json text vs
+    payload_hex) and every stage dialogue record (zh_text vs zh_hex, the
+    dialogue after the last 0x15 marker — the script bytes before it are not
+    text) the decoded payload must equal the text.  Catches a token that
+    draws another glyph (the 战果辉抽 / 对柄 / 目光短网 class: the text was
+    right, the bytes drew 抽 / 柄 / 网, and every text-level check passed).
+    event_text.json is not covered yet: 69 of its annotations are known stale
+    (decode artefacts from before the extractor fixes) and need regenerating."""
+    cm = text_codec.load_charmap()
+    records = []
+    blobs = json.loads((REPO / "data/zh/placements/briefing_blobs.json").read_text())
+    for e in blobs["entries"]:
+        records.append((f"briefing_blobs@{e['offset']}", e["text"], e["payload_hex"], False))
+    for path in sorted((REPO / "data/zh/stages").glob("*.json")):
+        def walk(v):
+            if isinstance(v, dict):
+                if v.get("kind") == "dialogue" and "zh_hex" in v and "zh_text" in v:
+                    records.append((f"{path.stem}@{v.get('jp_offset')}",
+                                    v["zh_text"], v["zh_hex"], True))
+                for child in v.values():
+                    walk(child)
+            elif isinstance(v, list):
+                for child in v:
+                    walk(child)
+        walk(json.loads(path.read_text(encoding="utf-8")))
+    records += ctx.get("payload_text_extra", [])
+    bad = []
+    for where, text, hx, stage in records:
+        raw = bytes.fromhex(hx)
+        if stage:
+            marks = [o for o, t, ln in text_codec.iter_tokens(raw) if ln == 1 and t == 0x15]
+            if marks:
+                raw = raw[marks[-1] + 1:]
+                text = text.rsplit("ぁ", 1)[-1]   # the annotation spells 0x15 as ぁ
+        drawn = text_codec.decode(raw, cm)
+        if _payload_text_canon(drawn, cm) != _payload_text_canon(text, cm):
+            bad.append(f"{where}: text {text!r} but the bytes draw {drawn!r}")
+    rep.add("payload_text_consistency", not bad,
+            f"{len(bad)} payload(s) draw other text: " + "; ".join(bad[:4]) if bad else
+            f"{len(records)} briefing strings and stage dialogue records draw their text")
+
+
 # The briefing/EV03 decoder cave keeps its line state in ONE global word
 # (0x0218F47C): a 0xF0xx macro in a target makes Text_PushCode re-enter the
 # decoder, the inner call clears that state and the outer one returns a wrong
@@ -5534,6 +5592,7 @@ GATES = [
     gate_idcmd_name_glyphs,
     gate_capacity_headroom,
     gate_term_sweeps,
+    gate_payload_text_consistency,
     gate_trampoline_latin,
     gate_name_pointer_band,
     gate_bank_onebyte_regression,
@@ -5934,6 +5993,18 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
         ctx["term_rules_extra"] = [{"old": "布莱特", "new": "布莱德"}]
     expect_fail("ban a name the translation uses (an unswept old form)",
                 ["term_sweeps"], mut_term_rule)
+
+    def mut_term_rule_split(ctx):
+        # only readable across two briefing lines (0x19BDD0: …倒X的 / 金卡拉姆、)
+        ctx["term_rules_extra"] = [{"old": "动用倒X的金卡拉姆", "new": "动用倒X的某人"}]
+    expect_fail("an old form broken across two briefing lines",
+                ["term_sweeps"], mut_term_rule_split)
+
+    def mut_payload_glyph(ctx):
+        # a briefing string whose bytes draw 网 (4048) where the text says 浅
+        ctx["payload_text_extra"] = [("self-test", "目光短浅", text_codec.encode("目光短网").hex(), False)]
+    expect_fail("a payload token that draws another glyph than its text",
+                ["payload_text_consistency"], mut_payload_glyph)
 
     def mut_cheat_label(ctx):
         # a label grows by one byte without a cave rebuild: the next label shifts
