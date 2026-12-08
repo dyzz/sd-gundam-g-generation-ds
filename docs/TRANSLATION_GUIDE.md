@@ -89,6 +89,11 @@ the pilot table (`characters.json`) and unit table (`units.json`): 古恩→格�
 Mk-Ⅱ/Ⅱ/Ⅲ→Mk2/2/3. Kept out of the file: 吉恩 (also ZAFT's GINN ジン), 肯加纳姆
 (ゲンガナム the city).  ドゥガチ = 杜加奇 everywhere (owner confirmed 2026-12-07; the bios' 德卡契 swept).
 
+**Hangar tab names (owner ruling 2026-12-08):** 補給 = 补给 · 処分 = 出售 · 補修 = 修理
+(tabs `3b6`, the BackStage help line, the over-250-units warning). UI only: 処分 in dialogue
+keeps its contextual sense (处分/处理掉), and 补给点 stays. 售 was added to the atlas for this
+(ZH-band slot 2626, the cell vacated by the mode1 move of 抓).
+
 **Refined-translation rulings (2026-12-07, from the sdgundam-recomp zh-Hans worksheets;
 each checked against the JP of every hit):** 蓝色宇宙→蓝色波斯菊 (ブルーコスモス) ·
 格拉克斯→克拉克斯 (クラックス) · 提提妮斯→迪妮丝 · 十字先锋→死亡先锋 (クロスボーン·バンガード) ·

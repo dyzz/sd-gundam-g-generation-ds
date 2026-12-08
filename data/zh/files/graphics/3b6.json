@@ -1,8 +1,12 @@
 {
  "file": "3b6.bin",
- "what": "Hangar tabs 补给/处分/补修/改造/强化/分解.",
+ "what": "Hangar tabs 补给/出售/修理/改造/强化/分解.",
  "format": "atlas_graphics",
  "repack_tiles": true,
+ "copy_original": [
+  {"what": "出售 tab slope column (cleared JP shadow) restored from the untouched 补给 tab", "from": [32, 0], "to": [72, 0], "width": 1, "height": 16},
+  {"what": "修理 tab slope column restored the same way", "from": [32, 0], "to": [112, 0], "width": 1, "height": 16}
+ ],
  "palette_indices": {
   "stroke": 15,
   "shadow": 2
@@ -21,7 +25,7 @@
    }
   },
   {
-   "text": "处分",
+   "text": "出售",
    "x": 48,
    "y": 2,
    "clear": {
@@ -33,7 +37,7 @@
    }
   },
   {
-   "text": "补修",
+   "text": "修理",
    "x": 88,
    "y": 2,
    "clear": {

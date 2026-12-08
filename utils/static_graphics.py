@@ -365,6 +365,7 @@ def repaint_atlas_text(
             raise ValueError("4bpp stroke/shadow indices must be in 0..15")
         return stroke, shadow
 
+    drawn: set[tuple[int, int]] = set()
     for label_index, label in enumerate(table["labels"]):
         stroke_index, shadow_index = _palette(
             label.get("palette_indices", table["palette_indices"]))
@@ -492,6 +493,25 @@ def repaint_atlas_text(
                         raise ValueError(
                             f"{where}: atlas slot {slot} contains unsupported value {value}"
                         )
+                    if value:
+                        drawn.add((target_x, target_y))
+
+    # ``copy_original``: restore pristine JP artwork from ``from`` over a
+    # ``width`` x ``height`` block at ``to`` after the labels are drawn.  A
+    # clear rectangle that reaches into a tab's slope refills old shadow
+    # pixels with the flat face sample; copying the slope back from an
+    # untouched sibling tab keeps those tiles identical (and shareable).
+    # New glyph pixels are never overwritten.
+    for copy in table.get("copy_original", []):
+        sx, sy = (int(v) for v in copy["from"])
+        tx, ty = (int(v) for v in copy["to"])
+        for yy in range(int(copy["height"])):
+            for xx in range(int(copy["width"])):
+                if (tx + xx, ty + yy) in drawn:
+                    raise ValueError(
+                        f"{table['file']}: copy_original would overwrite glyph ink "
+                        f"at ({tx + xx}, {ty + yy})")
+                canvas[ty + yy][tx + xx] = original_canvas[sy + yy][sx + xx]
 
     _apply_pixel_moves(canvas, table)
 
