@@ -54,6 +54,12 @@ class BattleSystemGraphicsTest(unittest.TestCase):
         self.assertEqual(decoded.height, 2)
         self.assertEqual(decoded.values, values)
 
+    def test_extra_glyph_shadow_matches_atlas_rule(self):
+        rows = ["#" + "." * 11] + ["." * 12] * 11
+        cell = battle_system_graphics.extra_glyph_cells({"x": rows})["x"]
+        self.assertEqual(cell[0][:3], [1, 2, 0])
+        self.assertEqual(cell[1][:3], [2, 2, 0])
+
     def test_wrong_source_hash_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "sha256"):
             battle_system_graphics._require_hash(
@@ -62,15 +68,14 @@ class BattleSystemGraphicsTest(unittest.TestCase):
                 where="synthetic source",
             )
 
-    def test_spec_translates_only_runtime_proven_p1_surfaces(self):
+    def test_spec_translates_every_menu_item(self):
         spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
         translated = {
             int(index)
             for label in spec["menu_labels"]
             for index in label["indices"]
         }
-        self.assertEqual(translated, {5, 6, 7, 8, 12, 13, 14, 15})
-        self.assertTrue(translated.isdisjoint({9, 10, 11, 16, 17, 18}))
+        self.assertEqual(translated, set(range(5, 19)))
         self.assertEqual(spec["prompt"]["text"], "结束回合？")
         self.assertEqual(spec["confirmation"]["yes_text"], "是")
         self.assertEqual(spec["confirmation"]["no_text"], "否")
@@ -84,9 +89,9 @@ class BattleSystemGraphicsTest(unittest.TestCase):
         layout_capacity = (
             int(source["layout_end"], 0) - int(source["layout_start"], 0)
         )
-        self.assertEqual(tile_capacity - expected["used_tiles"], 39)
+        self.assertEqual(tile_capacity - expected["used_tiles"], 51)
         self.assertEqual(
-            compressed_capacity - expected["compressed_size"], 302
+            compressed_capacity - expected["compressed_size"], 453
         )
         self.assertEqual(layout_capacity - expected["layout_size"], 32)
 

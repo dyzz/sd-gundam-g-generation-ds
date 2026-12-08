@@ -1,6 +1,6 @@
 {
  "format": "arm9_battle_system_graphics",
- "what": "In-battle START system menu, turn-end prompt, and yes/no confirmation. The writer rebuilds all shared tile layouts atomically while translating only the runtime-proven P1 surfaces.",
+ "what": "In-battle START system menu, turn-end prompt, and yes/no confirmation. The writer rebuilds all shared tile layouts atomically and translates every label surface (menu items 5–18, prompt, yes/no).",
  "source": {
   "arm9_base": "0x02000000",
   "arm9_size": 1797560,
@@ -51,8 +51,39 @@
    "id": "settings",
    "text": "设置",
    "indices": [8, 15]
+  },
+  {
+   "id": "full_map",
+   "text": "全体地图",
+   "indices": [9, 16]
+  },
+  {
+   "id": "win_conditions",
+   "text": "胜利条件",
+   "indices": [10, 17]
+  },
+  {
+   "id": "unit_list",
+   "text": "部队一览",
+   "indices": [11, 18]
   }
  ],
+ "extra_glyphs": {
+  "览": [
+   "#..#...#....",
+   "#..#...####.",
+   "#..#..#.#...",
+   "...#.#...#..",
+   "..#######...",
+   "..#.....#...",
+   "..#..#..#...",
+   "..#..#..#...",
+   "....#.#.....",
+   "...#..#...#.",
+   "###...#####.",
+   "............"
+  ]
+ },
  "prompt": {
   "index": 19,
   "text": "结束回合？",
@@ -85,10 +116,10 @@
   }
  },
  "expected": {
-  "used_tiles": 143,
-  "compressed_size": 2184,
+  "used_tiles": 131,
+  "compressed_size": 2033,
   "layout_size": 772,
-  "graphics_sha256": "fc6c7d53fa674f7c777483b34c955ee59b515f981b1d390b4e05c93eea60bc34",
-  "layouts_sha256": "4bb808d2dc774475826b9f51e57383fb5cd6d27faa11d8050691723380549976"
+  "graphics_sha256": "d095c7ee23131678bee8b6f37935e2a1676b9d728de3ae31d5bfbd163b731245",
+  "layouts_sha256": "5a6be948aa72b51320a79f6f0d12b94b651ab462dc7616463e67bbb0db9c9a98"
  }
 }

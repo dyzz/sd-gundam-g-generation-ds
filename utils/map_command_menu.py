@@ -178,10 +178,13 @@ def paint_labels(table: dict, stock: dict, *, atlas: bytes,
         surface = [row[:] for row in stock[index]]
         base = backgrounds[label["background"]]
         x0, y0, x1, y1 = (_int(v) for v in label["clear"])
+        # Optional flat face per row (the button middle is a plain vertical
+        # gradient): keeps the refill exact where the stock face is all ink.
+        face_rows = label.get("face_rows")
         for y in range(y0, y1):
             for x in range(x0, x1):
                 if surface[y][x] in ink:
-                    surface[y][x] = base[y][x]
+                    surface[y][x] = face_rows[y - y0] if face_rows else base[y][x]
         clip = bool(label.get("clip"))
         for item in label["draw"]:
             if isinstance(item, dict):

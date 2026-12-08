@@ -135,6 +135,16 @@ DATA_FILE_TABLES = {
     "49f.bin": "graphics/49f.json",
     "486.bin": "graphics/486.json",
     "215.bin": "graphics/215.json",
+    "216.bin": "graphics/216.json",
+    "210.bin": "graphics/210.json",
+    "4a2.bin": "graphics/4a2.json",
+    "4a1.bin": "graphics/4a1.json",
+    "217.bin": "graphics/217.json",
+    "426.bin": "graphics/426.json",
+    "431.bin": "graphics/431.json",
+    "476.bin": "graphics/476.json",
+    "4a5.bin": "graphics/4a5.json",
+    "488.bin": "graphics/488.json",
     "42f.bin": "graphics/42f.json",
     "3bc.bin": "graphics/3bc.json",
     "43c.bin": "graphics/43c.json",
@@ -326,7 +336,10 @@ def _build_bio_bank(table: dict, jp: bytes) -> bytes:
 
 
 def _build_graphics(table: dict, jp: bytes) -> bytes:
-    """Raw-tile repaint: replace annotated regions, asserting the original bytes."""
+    """Raw-tile repaint: replace annotated regions, asserting the original bytes.
+    ``append_hex`` (optional) is added after the original end of the file — a
+    pack whose repainted chars no longer fit their block gets a new block
+    there, with its table entry re-pointed by a region."""
     buf = bytearray(jp)
     for reg in table["regions"]:
         off = int(reg["offset"], 16)
@@ -339,6 +352,7 @@ def _build_graphics(table: dict, jp: bytes) -> bytes:
                 f"{table['file']} region @{reg['offset']}: source bytes differ from the "
                 "expected Japanese original — wrong input file?")
         buf[off:off + len(new)] = new
+    buf += bytes.fromhex(table.get("append_hex", ""))
     return bytes(buf)
 
 

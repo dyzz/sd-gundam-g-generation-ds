@@ -64,6 +64,14 @@
     {"jp": "レベルアップ！", "zh": "升级！", "box": [140, 8, 232, 23], "bg": 0, "aa_min": 2,
      "keep": {"side": "suffix", "split": 216}, "render": "升级"}
    ]
+  },
+  "4a5.bin": {
+   "what": "Stage-start / START-menu objective screen titles 勝利条件 and 敗北条件 (LZSS pack, part 2): only the first character differs (利条件 / 北条件 are the same in Chinese), so only 勝 / 敗 are redrawn.",
+   "pack": {"first_part": 2, "last_part": 3, "part": 2},
+   "titles": [
+    {"jp": "勝", "zh": "胜", "box": [9, 29, 30, 47], "bg": 1, "render": "胜", "font": {"embolden": 4}},
+    {"jp": "敗", "zh": "败", "box": [9, 109, 30, 127], "bg": 1, "render": "败", "font": {"embolden": 4}}
+   ]
   }
  }
 }

@@ -338,6 +338,7 @@ def _draw_text(
     clear_indices: set[int],
     fallback_background: int,
     where: str,
+    extra_glyphs: dict[str, list[list[int]]] | None = None,
 ) -> None:
     x0, y0, x1, y1 = box
     width = len(pixels[0])
@@ -363,13 +364,17 @@ def _draw_text(
     target_x = x0 + (x1 - x0 - text_width) // 2
     target_y = y0 + (y1 - y0 - text_height) // 2
     for char in text:
-        try:
-            slot = int(char_slots[char])
-        except KeyError as exc:
-            raise ValueError(
-                f"{where}: no committed atlas slot for {char!r}"
-            ) from exc
-        glyph = static_graphics.atlas_cell(atlas, slot)
+        if extra_glyphs and char in extra_glyphs:
+            slot = char
+            glyph = extra_glyphs[char]
+        else:
+            try:
+                slot = int(char_slots[char])
+            except KeyError as exc:
+                raise ValueError(
+                    f"{where}: no committed atlas slot for {char!r}"
+                ) from exc
+            glyph = static_graphics.atlas_cell(atlas, slot)
         for y, row in enumerate(glyph):
             for x, value in enumerate(row):
                 if value == 1:
@@ -381,6 +386,30 @@ def _draw_text(
                         f"{where}: atlas slot {slot} has value {value}"
                     )
         target_x += static_graphics.ATLAS_CELL
+
+
+def extra_glyph_cells(document: dict | None) -> dict[str, list[list[int]]]:
+    """Hand-drawn 12x12 cells for characters the runtime atlas lacks
+    (``#`` = stroke). The drop shadow is derived exactly as every committed
+    atlas cell has it: right, below and below-right of each stroke pixel."""
+    cells = {}
+    for char, rows in (document or {}).items():
+        if len(rows) != static_graphics.ATLAS_CELL or any(
+            len(row) != static_graphics.ATLAS_CELL or set(row) - {"#", "."}
+            for row in rows
+        ):
+            raise ValueError(f"extra glyph {char!r}: expected 12 rows of 12 '#'/'.'")
+        size = static_graphics.ATLAS_CELL
+        cell = [[1 if rows[y][x] == "#" else 0 for x in range(size)] for y in range(size)]
+        for y in range(size):
+            for x in range(size):
+                if cell[y][x] == 0 and any(
+                    x >= dx and y >= dy and rows[y - dy][x - dx] == "#"
+                    for dx, dy in ((1, 0), (0, 1), (1, 1))
+                ):
+                    cell[y][x] = 2
+        cells[char] = cell
+    return cells
 
 
 def _encode_rle_layout(
@@ -743,6 +772,7 @@ def patch_arm9(
                 clear_indices=clear_indices,
                 fallback_background=fallback_background,
                 where=f"battle system menu layout {index}",
+                extra_glyphs=extra_glyph_cells(table.get("extra_glyphs")),
             )
         elif index == prompt_index:
             _draw_text(

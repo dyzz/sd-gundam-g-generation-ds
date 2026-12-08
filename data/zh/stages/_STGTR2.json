@@ -28,15 +28,15 @@
    "jp_offset": "0x11bd",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "真正的实战里、敌人有时也会结成『小{00}队』",
-   "zh_hex": "15e820ef3be7b4e87fef28ef3102e7e3efb2e7cbef2de7c0e7e2e868e8370ce83e00e7c90d0000"
+   "zh_text": "真正的实战里、{00}敌人有时也会结成『小队』",
+   "zh_hex": "15e820ef3be7b4e87fef28ef310200e7e3efb2e7cbef2de7c0e7e2e868e8370ce83ee7c90d0000"
   },
   {
    "jp_offset": "0x11da",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "先让我看看、面对这样的对手你打算怎么{00}打",
-   "zh_hex": "15ef8be7f9efcce7f6e7f602e862e7bee7b9e7dae7b4e7beef66e7b8e7f5e889e7f2e7bd00e7f50000"
+   "zh_text": "先让我看看、{00}面对这样的对手你打算怎么打",
+   "zh_hex": "15ef8be7f9efcce7f6e7f60200e862e7bee7b9e7dae7b4e7beef66e7b8e7f5e889e7f2e7bde7f50000"
   },
   {
    "jp_offset": "0x1219",
@@ -70,15 +70,15 @@
    "jp_offset": "0x129d",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "那么！只要瓦解掉敌方的『小队』就行了{00}！",
-   "zh_hex": "15e7b7e7bdef97ef32ef2ae99fe89de9d3e7e3efb1e7b40ce83ee7c90de7c5efd6e7ba00ef970000"
+   "zh_text": "那么！只要瓦解掉敌方的『小队』{00}就行了！",
+   "zh_hex": "15e7b7e7bdef97ef32ef2ae99fe89de9d3e7e3efb1e7b40ce83ee7c90d00e7c5efd6e7baef970000"
   },
   {
    "jp_offset": "0x12dc",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "瓦解敌方『小队』！玛利根、米加粒子炮{00}、发射！",
-   "zh_hex": "15e99fe89de7e3d00ce83ee7c90d06e845e82ee9b802e878e854ec84e886e95a0002e870ac06000000000000"
+   "zh_text": "瓦解敌方『小队』！{00}玛利根、米加粒子炮、发射！",
+   "zh_hex": "15e99fe89de7e3d00ce83ee7c90d0600e845e82ee9b802e878e854ec84e886e95a02e870ac06000000000000"
   },
   {
    "jp_offset": "0x132a",
@@ -105,8 +105,8 @@
    "jp_offset": "0x13bb",
    "jp_len": 36,
    "kind": "dialogue",
-   "zh_text": "拥有一种名为『间接』的攻击方式、能攻{00}击远处的格子",
-   "zh_hex": "15eb35e7cbefb6e7d1e8ace7c10ce8fcefce0de7b4ef67e7ccefb1ea2602e7c6ef6700e7cce94ce903e7b4e824e8860000"
+   "zh_text": "拥有一种名为『间接』的攻击方式、{00}能攻击远处的格子",
+   "zh_hex": "15eb35e7cbefb6e7d1e8ace7c10ce8fcefce0de7b4ef67e7ccefb1ea260200e7c6ef67e7cce94ce903e7b4e824e8860000"
   },
   {
    "jp_offset": "0x13df",
@@ -168,8 +168,8 @@
    "jp_offset": "0x1534",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "巧妙运用『间接』和『散开』、来打倒我{00}们试试看！",
-   "zh_hex": "15ec13ecc7e986efb30ce8fcefce0de7d30cef68e7fa0d02efcfe7f5e848efcc00e7bbe91de91de7f6ef970000"
+   "zh_text": "巧妙运用『间接』和『散开』、{00}来打倒我们试试看！",
+   "zh_hex": "15ec13ecc7e986efb30ce8fcefce0de7d30cef68e7fa0d0200efcfe7f5e848efcce7bbe91de91de7f6ef970000"
   },
   {
    "jp_offset": "0x1578",
@@ -210,8 +210,8 @@
    "jp_offset": "0x162c",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "包括我在内、海兵队全体、就都归你指挥{00}了",
-   "zh_hex": "15eabbe157efccef29e99a02e91bef93e7c9efb4ef4f02e7c5e840e947e7b8e8c0e94900e7ba0000"
+   "zh_text": "包括我在内、海兵队全体、{00}就都归你指挥了",
+   "zh_hex": "15eabbe157efccef29e99a02e91bef93e7c9efb4ef4f0200e7c5e840e947e7b8e8c0e949e7ba0000"
   },
   {
    "jp_offset": "0x1665",
@@ -483,15 +483,15 @@
    "jp_offset": "0x1c02",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "捕获的应该是里克·大魔、和高机动型扎{00}古吧",
-   "zh_hex": "15cfe9d8e7b4e873e898e7b6ef31e7d504bee8d802e7d3e812e7e4ef30e977e84b00e84de7d00000000000"
+   "zh_text": "捕获的应该是里克·大魔、{00}和高机动型扎古吧",
+   "zh_hex": "15cfe9d8e7b4e873e898e7b6ef31e7d504bee8d80200e7d3e812e7e4ef30e977e84be84de7d00000000000"
   },
   {
    "jp_offset": "0x1c20",
    "jp_len": 36,
    "kind": "dialogue",
-   "zh_text": "直接拿来用也行、不过拿去『改造』、说{00}不定也不错",
-   "zh_hex": "15e875efcee9a7efcfefb3e7c0efd602e7b5ef36e9a7e7eb0ce9f0e93e0d02e7ed00e7b5e867e7c0e7b5e8850000"
+   "zh_text": "直接拿来用也行、不过拿去『改造』、{00}说不定也不错",
+   "zh_hex": "15e875efcee9a7efcfefb3e7c0efd602e7b5ef36e9a7e7eb0ce9f0e93e0d0200e7ede7b5e867e7c0e7b5e8850000"
   },
   {
    "jp_offset": "0x1c70",
@@ -504,8 +504,8 @@
    "jp_offset": "0x1c7f",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "游戏中登场的大多数单位、都能进行『分{00}解』和『改造』",
-   "zh_hex": "15ea94ea3eef4ee9a0e876e7b4efa5e7e9e914e918e83402e840e7c6e892efd60cefae00e89d0de7d30ce9f0e93e0d0000"
+   "zh_text": "游戏中登场的大多数单位、{00}都能进行『分解』和『改造』",
+   "zh_hex": "15ea94ea3eef4ee9a0e876e7b4efa5e7e9e914e918e8340200e840e7c6e892efd60cefaee89d0de7d30ce9f0e93e0d0000"
   },
   {
    "jp_offset": "0x1c9f",
@@ -623,15 +623,15 @@
    "jp_offset": "0x1e4d",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "这种情况会花费补给点、最多可强化到2{00}级",
-   "zh_hex": "15e7b9e7d1e88be8d0e7e2e0cae95dea81e839e82202e8c5e7e9e7c4e8ade9a5e7d7ef5f00eaee0000"
+   "zh_text": "这种情况会花费补给点、{00}最多可强化到2级",
+   "zh_hex": "15e7b9e7d1e88be8d0e7e2e0cae95dea81e839e8220200e8c5e7e9e7c4e8ade9a5e7d7ef5feaee0000"
   },
   {
    "jp_offset": "0x1e6e",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "活用这些『改造』和『强化』、增强部队{00}、",
-   "zh_hex": "15e8d4efb3e7b9e8a40ce9f0e93e0de7d30ce8ade9a50d02ea3de8adef70e7c900020000"
+   "zh_text": "活用这些『改造』和『强化』、{00}增强部队、",
+   "zh_hex": "15e8d4efb3e7b9e8a40ce9f0e93e0de7d30ce8ade9a50d0200ea3de8adef70e7c9020000"
   },
   {
    "jp_offset": "0x1e8f",
@@ -679,8 +679,8 @@
    "jp_offset": "0x1f6b",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "似乎有一支联邦的巡逻舰队、正朝我们接{00}近过来！",
-   "zh_hex": "15e045e041e7cb87e883ef2ed1e7b4e105e128e7d4e7c902ef3be0688be7bbb70096ef36d906000000000000000000"
+   "zh_text": "似乎有一支联邦的巡逻舰队、{00}正朝我们接近过来！",
+   "zh_hex": "15e045e041e7cb87e883ef2ed1e7b4e105e128e7d4e7c90200ef3be0688be7bbb796ef36d906000000000000000000"
   },
   {
    "jp_offset": "0x1fa2",

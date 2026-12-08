@@ -1,0 +1,71 @@
+{
+ "format": "obj_labels",
+ "what": "OBJ-bank banner and label sprites (battle phase banners, turn banner, hit/critical pop-ups, defeat banner, development-tree hint). build/generate_obj_labels.py redraws only the characters that differ from Chinese, inside the JP drawing's own tiles, styled from the JP pixels (per-row fill / outline / shadow indices).",
+ "files": {
+  "4a2.bin": {
+   "what": "Phase banners 自軍/敵軍/友軍/第三軍 攻撃開始 → 自军/敌军/友军/第三军 攻击开始 (攻撃開始 tiles are shared by all four).",
+   "style": {"outline": [3], "shadow": [1, 2], "shadow_offset": [1, 1], "shadow_dither": true, "outline_diagonal": true},
+   "glyphs": [
+    {"jp": "撃", "zh": "击", "anim": 0, "cell": 12, "box": [0, -13, 25, 19], "core": [1, -11, 24, 17], "keep_edge": [0, 0], "embolden": 0.02, "threshold": 0.5},
+    {"jp": "開", "zh": "开", "anim": 0, "cell": 12, "box": [25, -13, 51, 19], "keep_edge": [0, 1], "embolden": 0.02, "threshold": 0.5},
+    {"jp": "軍", "zh": "军", "anim": 0, "cell": 12, "box": [-72, -13, -43, 19], "keep_edge": [1, 0], "embolden": 0.02, "threshold": 0.5},
+    {"jp": "敵", "zh": "敌", "anim": 1, "cell": 12, "box": [-103, -13, -72, 19], "keep_edge": [0, 1], "embolden": 0.02, "threshold": 0.5},
+    {"jp": "軍", "zh": "军", "anim": 1, "cell": 12, "box": [-72, -13, -43, 19], "core": [-71, -10, -44, 17], "keep_edge": [1, 0], "embolden": 0.02, "threshold": 0.5},
+    {"jp": "軍", "zh": "军", "anim": 2, "cell": 12, "box": [-72, -13, -43, 19], "keep_edge": [1, 0], "embolden": 0.02, "threshold": 0.5},
+    {"jp": "軍", "zh": "军", "anim": 3, "cell": 12, "box": [-56, -13, -27, 19], "core": [-55, -10, -28, 17], "keep_edge": [1, 0], "_note": "tiles 89/112/113 are shared with 敌军 (anim 1) at +16 px: same core shifted", "embolden": 0.02, "threshold": 0.5}
+   ]
+  },
+  "4a1.bin": {
+   "what": "Turn banner ターン → 回合 (italic; the 64x32 sprite has blank slots at x -20..-13 above and below the middle band, so the two characters sit either side of that gap).",
+   "style": {"outline": [3], "shadow": [1, 2], "shadow_offset": [1, 1], "shadow_dither": true, "outline_diagonal": true},
+   "glyphs": [
+    {"jp": "ター", "zh": "回", "anim": 0, "cell": 7, "box": [-52, -31, -20, 1], "core": [-43, -21, -22, -3], "embolden": 0, "threshold": 0.5, "shear": 0.15},
+    {"jp": "ーン", "zh": "合", "anim": 0, "cell": 7, "box": [-20, -31, 12, 1], "core": [-12, -21, 10, -3], "embolden": 0, "threshold": 0.5, "shear": 0.15}
+   ]
+  },
+  "426.bin": {
+   "what": "Defeat banner 撃破!! → 击破!! (only 撃 is redrawn: dark strokes on the yellow/white ground block).",
+   "style": {"outline": [6, 7, 15], "outline_diagonal": true},
+   "glyphs": [
+    {"jp": "撃", "zh": "击", "anim": 0, "cell": 0, "box": [13, 24, 30, 40], "core": [15, 25, 29, 38], "keep_edge": [0, 1], "embolden": 0, "threshold": 0.5}
+   ]
+  },
+  "431.bin": {
+   "what": "Development-tree hint R 開発系統図 → R 开发系统图 (12px runtime-atlas glyphs on the label's dark field; 系 is the same in Chinese).",
+   "style": {"background": 1},
+   "glyphs": [
+    {"jp": "開", "zh": "开", "source": "atlas", "anim": 0, "cell": 0, "box": [18, 3, 30, 14]},
+    {"jp": "発", "zh": "发", "source": "atlas", "anim": 0, "cell": 0, "box": [30, 3, 42, 14]},
+    {"jp": "統", "zh": "统", "source": "atlas", "anim": 0, "cell": 0, "box": [54, 3, 66, 14]},
+    {"jp": "図", "zh": "图", "source": "atlas", "anim": 0, "cell": 0, "box": [66, 3, 78, 14]}
+   ]
+  },
+  "217.bin": {
+   "what": "Battle damage pop-ups ヒット! → 命中! and クリティカル!! → 暴击!! (8px strips: Fusion Pixel 8px, OFL-1.1, bitmaps, yellow on a black ring; the glyphs are 7 rows, so the ring is drawn above them only).",
+   "style": {"outline": [1], "outline_diagonal": true},
+   "glyphs": [
+    {"jp": "ヒット!", "zh": "命中!", "source": "mask", "anim": 14, "cell": 0, "box": [0, 4, 32, 12], "core": [0, 5, 32, 12],
+     "mask": ["...#.......#.....#", "..#.#...#######..#", "##.####.#..#..#..#", "........#..#..#..#", "###.###.#######...", "###.#.#....#.....#", "....#......#......"]},
+    {"jp": "クリティカル!!", "zh": "暴击!!", "source": "mask", "anim": 15, "cell": 0, "box": [0, 4, 64, 12], "core": [0, 5, 64, 12],
+     "mask": [".#####.....#.....#..#", ".#####...#####...#..#", "..#.#......#.....#..#", "#######.#######..#..#", ".#.#.#.....#.........", "..###....#.#.#...#..#", "##.#.##..#####......."]}
+   ]
+  },
+  "476.bin": {
+   "what": "Map status-marker block (sub-screen BG resource the game copies markers out of): Bコート/光の翼/DG細胞/レルム・D/ABCマント → B涂层/光之翼/DG细胞/雷尔姆·D/ABC披风, whole label redrawn in Fusion Pixel 8px (OFL-1.1) bitmaps with the block's own stroke/shadow indices; the other markers (I F, B F, FFB, 月光蝶, PS/TP/LM装甲, TP/GP, 分身, P・D) read the same in Chinese.",
+   "kind": "bgres",
+   "style": {"stroke": 14, "shadow": 10},
+   "labels": [
+    {"jp": "Bコート", "zh": "B涂层", "box": [82, 4, 118, 14], "y": 5,
+     "mask": ["###..#...#....######", "#..#....#.#...#....#", "###..#.#####..######", "#..#.....#....#.....", "#..#.#.#####..######", "###..#...#....#.#.#.", ".....#.#.#.#.#.###.#"]},
+    {"jp": "光の翼", "zh": "光之翼", "box": [202, 4, 238, 14], "y": 5,
+     "mask": ["...#.......#....#######", ".#.#.#...#####...#.##.#", "...#.........#....##.##", "#######.....#....#.##..", "..#.#......#....#######", "..#.#.#..##............", "##..###.#..####.##...##"]},
+    {"jp": "DG細胞", "zh": "DG细胞", "box": [162, 20, 198, 30], "y": 21,
+     "mask": ["###...###..#.####.###.#..", "#..#.#....#..#.##.#.#.###", "#..#.#.....#.#.##.####..#", "#..#.#.##.#..####.#.#.###", "#..#.#..#.##.#.##.###.###", "###...###....#.##.#.#.#..", "..........##.####.#.#.###"]},
+    {"jp": "レルム・D", "zh": "雷尔姆·D", "box": [42, 36, 78, 46], "y": 37,
+     "mask": ["..###....#.......#.###......###.", "#######..######..#.#.#......#..#", "#.##.##.#..#..#.####.#......#..#", ".........#.#.#..#.#####..#..#..#", ".#####...#.#..#.##.#.#......#..#", ".#.#.#..#..#..#..######.....###.", ".#####....##....#...##.........."]},
+    {"jp": "ABCマント", "zh": "ABC披风", "box": [82, 36, 118, 46], "y": 37,
+     "mask": [".##..###...###..#..#....#####.", "#..#.#..#.#....#######..#...#.", "#..#.###..#.....##.#.#..##.##.", "####.#..#.#.....#####...#.#.#.", "#..#.#..#.#....####.#...##.##.", "#..#.###...###..##.#....#...#.", "...............##.#.##.#....##"]}
+   ]
+  }
+ }
+}
