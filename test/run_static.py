@@ -4028,7 +4028,9 @@ def gate_idcmd_name_glyphs(rep, ctx):
     ROM's renderB font and every identity-reuse slot really is that character;
     (2) no OTHER text draws an allocated (non-identity) slot — its old renderB
     glyph is gone, so that text would garble; (3) every translated name in
-    data/zh/characters.json is exactly what its IDCmdTable pointer reaches."""
+    data/zh/characters.json is exactly what its IDCmdTable pointer reaches;
+    (4b) the allocated slots fill one run from the bottom, the free cells one
+    run above them."""
     from utils import idcmd_names as IN
     from utils.extract import layout as XL
     az = ctx["a9"]
@@ -4081,6 +4083,16 @@ def gate_idcmd_name_glyphs(rep, ctx):
                  if IN.renderb_cell(az, k) != cell]
     if off_refit:
         fails.append(f"{len(off_refit)} refit cell(s) missing from renderB, e.g. slot {off_refit[0]}")
+    # (4b) the allocation is one run from the bottom: no free renderB cell
+    #      lies below the highest allocated slot (the headroom is one run above)
+    from utils import capacity as CAP
+    rb_free = CAP.glyph_report(az, ctx["jp_a9"], CAP.DATA_DIR,
+                               jp_file=ctx["jp_file"])["_sets"]["renderb_free"]
+    alloc_top = max((int(k) for k, e in reg.items() if not e["reuse"]), default=0)
+    gaps = sorted(s for s in rb_free if s < alloc_top)
+    if gaps:
+        fails.append(f"{len(gaps)} free renderB cell(s) below the allocation top {alloc_top} "
+                     f"(rerun build/generate_idname_glyphs.py): {gaps[:6]}")
     # (5) the mode0 description banks carry no 12x12 atlas glyph
     for name in sorted(RN.BANK_FILES):
         raw = ctx["cand_file"](name)
@@ -5683,9 +5695,12 @@ def gate_zh_prose_registered_glyphs(rep, ctx):
     refuses such slots for hanzi (utils/text_codec.py Charmap.slot_of); this
     gate holds the committed bytes to the same rule.  Covered: stage dialogue
     (after the last 0x15), briefing strings, event_text inline lines,
-    EV03 fragments, cut-in quotes, chapter-title cards, and explicit {SLOT:n}
-    references in text-encoded library / bark banks.  Script records, JP-kept
-    pool strings and trampoline surfaces (slots < 2196 draw renderB there) are
+    EV03 fragments, cut-in quotes, chapter-title cards, explicit {SLOT:n}
+    references in text-encoded library / bark banks, the library weapon list's
+    names (after its JP header) and every rewritten segment of a DICT_TEXT
+    string edit (2026-12-09: 失败 drew 失 from JP cell 906, 可动光束炮 drew 可光束
+    from 446/753/1193).  Script records, JP-kept pool strings and dictionary
+    segments, and trampoline surfaces (slots < 2196 draw renderB there) are
     out of scope."""
     import re
     cm = text_codec.load_charmap()
@@ -5750,12 +5765,36 @@ def gate_zh_prose_registered_glyphs(rep, ctx):
             if not isinstance(rec.get("zh"), str) or "zh_hex" in rec:
                 continue
             if rel.endswith("weapon_names.json") and rec.get("offset") == "0x0":
+                # the header bytes are the JP file's own; the names after it
+                # are prose: a native hanzi token there differs from the JP byte
+                from utils import data_files
+                raw = data_files._record_bytes(rec, data_files.text_surface(doc["file"]))
+                jp = ctx["jp_file"](doc["file"])
+                n += 1
+                for o, tok, ln in text_codec.iter_tokens(raw):
+                    if (ln == 2 and 0xE000 <= tok < 0xF000 and native_hanzi(tok - 0xDF20)
+                            and raw[o:o + 2] != jp[o:o + 2]):
+                        bad.append(f"{rel}@0x0+{o:#x}: slot {tok - 0xDF20} "
+                                   f"({cm.slot_to_char[tok - 0xDF20]})")
                 continue
             n += 1
             for m in re.finditer(r"\{SLOT:(\d+)\}", rec["zh"]):
                 if native_hanzi(int(m.group(1))):
                     bad.append(f"{rel}@{rec.get('offset', rec.get('index'))}: "
                                f"{{SLOT:{m.group(1)}}} ({cm.slot_to_char[int(m.group(1))]})")
+    # DICT_TEXT string edits (renderA, read by mode1 text): a segment the
+    # translation rewrote is Chinese; a segment equal to the JP entry is JP-kept
+    for e in json.loads((zh / "ui.json").read_text())["dictionary"]["string_edits"]:
+        raw = bytes.fromhex(e["payload_hex"])
+        at = UI_DICT_OFF + int(e["offset"], 16)
+        jp = ctx["jp_a9"][at:at + len(raw)]
+        seg = 0
+        for o, tok, ln in [*text_codec.iter_tokens(raw), (len(raw), 0, 1)]:
+            if ln == 1 and tok == 0:
+                if raw[seg:o] != jp[seg:o]:
+                    n += 1
+                    scan(f"ui.json dictionary@{e['offset']}+{seg:#x}", raw[seg:o])
+                seg = o + 1
     for where, hx in ctx.get("prose_extra", []):
         scan(where, bytes.fromhex(hx))
     rep.add("zh_prose_registered_glyphs", not bad,

@@ -14,13 +14,13 @@
    "offset": "0x1b",
    "size": 15,
    "zh": "。全队{00}。{F0:2910}全回复",
-   "zh_hex": "03e85bec180003fb5ee85be8e3e908"
+   "zh_hex": "03e85bec170003fb5ee85be8e3e908"
   },
   {
    "offset": "0x34",
    "size": 8,
    "zh": "对象全军",
-   "zh_hex": "e93eebb0e85be869"
+   "zh_hex": "e93eebafe85be869"
   },
   {
    "offset": "0x3d",
@@ -38,19 +38,19 @@
    "offset": "0x60",
    "size": 18,
    "zh": "对象全队{00}。恢复{F0:3586}{SLOT:2022}",
-   "zh_hex": "e93eebb0e85bec180003e999e908fe02e706"
+   "zh_hex": "e93eebafe85bec170003e999e908fe02e706"
   },
   {
    "offset": "0x7c",
    "size": 20,
    "zh": "指挥范围内{00}。恢复{F0:3841}{SLOT:2022}",
-   "zh_hex": "e9c9e9cceb63e8e6e8660003e999e908ff01e706"
+   "zh_hex": "e9c9e9cceb62e8e6e8660003e999e908ff01e706"
   },
   {
    "offset": "0x97",
    "size": 19,
    "zh": "。对象全军{00}。恢复{F0:3841}{SLOT:2022}",
-   "zh_hex": "03e93eebb0e85be8690003e999e908ff01e706"
+   "zh_hex": "03e93eebafe85be8690003e999e908ff01e706"
   },
   {
    "offset": "0xb4",
@@ -62,13 +62,13 @@
    "offset": "0xc3",
    "size": 41,
    "zh": "。条件士郎{00}。对象接队{00}。{F0:2910}接俺复{00}。{00}。{00}。{00}恢复{F0:3586}{SLOT:2022}",
-   "zh_hex": "03ea2be826e903ebf70003e93eebb0b7ec180003fb5eb788e90800030003000300e999e908fe02e706"
+   "zh_hex": "03ea2be826e903ebf60003e93eebafb7ec170003fb5eb788e90800030003000300e999e908fe02e706"
   },
   {
    "offset": "0xf8",
    "size": 26,
    "zh": "{F0:1225}捷多{00}。对象全队{00}。恢复{F0:3586}{SLOT:2022}",
-   "zh_hex": "f4c9e9d3e90b0003e93eebb0e85bec180003e999e908fe02e706"
+   "zh_hex": "f4c9e9d3e90b0003e93eebafe85bec170003e999e908fe02e706"
   },
   {
    "offset": "0x117",
@@ -80,13 +80,13 @@
    "offset": "0x12c",
    "size": 9,
    "zh": "对象死身{F0:1222}",
-   "zh_hex": "e93eebb0a7ebc6f4c6"
+   "zh_hex": "e93eebafa7ebc5f4c6"
   },
   {
    "offset": "0x136",
    "size": 8,
    "zh": "。{01}{01}{01}全队",
-   "zh_hex": "03010101e85bec18"
+   "zh_hex": "03010101e85bec17"
   },
   {
    "offset": "0x13f",
@@ -98,7 +98,7 @@
    "offset": "0x14b",
    "size": 19,
    "zh": "。对象死身{F0:1222}{00}。{01}死军接机",
-   "zh_hex": "03e93eebb0a7ebc6f4c6000301a7e869b7ea24"
+   "zh_hex": "03e93eebafa7ebc5f4c6000301a7e869b7ea24"
   },
   {
    "offset": "0x15f",
@@ -110,103 +110,103 @@
    "offset": "0x16b",
    "size": 60,
    "zh": "。攻击命中时ミ{00}。将对手{00}。{F0:1011}归、{00}。{00}。{00}。{00}{00}{00}持续、回合{00}。命中率ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "03e9eae875e8d1e7fbea077a0003e942e93ee9b30003f3f3e97ee001000300030003000000e9c8eb2902e8e3e8c20003e8d1e7fbeab1e071fb5de706"
+   "zh_hex": "03e9eae875e8d1e7fbea077a0003e942e93ee9b30003f3f3e97ee001000300030003000000e9c8eb2802e8e3e8c20003e8d1e7fbeab0e071fb5de706"
   },
   {
    "offset": "0x1ae",
    "size": 35,
    "zh": "。{00}对象全队{00}。持续、回合{00}。命中率ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "0300e93eebb0e85bec180003e9c8eb2902e8e3e8c20003e8d1e7fbeab1e071fb5de706"
+   "zh_hex": "0300e93eebafe85bec170003e9c8eb2802e8e3e8c20003e8d1e7fbeab0e071fb5de706"
   },
   {
    "offset": "0x1d6",
    "size": 23,
    "zh": "。{00}指挥范围内{00}。持续、回合",
-   "zh_hex": "0300e9c9e9cceb63e8e6e8660003e9c8eb2902e8e3e8c2"
+   "zh_hex": "0300e9c9e9cceb62e8e6e8660003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x213",
    "size": 9,
    "zh": "。对象全队",
-   "zh_hex": "03e93eebb0e85bec18"
+   "zh_hex": "03e93eebafe85bec17"
   },
   {
    "offset": "0x243",
    "size": 24,
    "zh": "。对象敌接队{00}。命中率ユ{F0:1625}{SLOT:2022}",
-   "zh_hex": "03e93eebb0e9eeb7ec180003e8d1e7fbeab1e072f659e706"
+   "zh_hex": "03e93eebafe9eeb7ec170003e8d1e7fbeab0e072f659e706"
   },
   {
    "offset": "0x262",
    "size": 25,
    "zh": "。{00}持续、回合{00}。回避率ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "0300e9c8eb2902e8e3e8c20003e8e3ebf1eab1e071fb5de706"
+   "zh_hex": "0300e9c8eb2802e8e3e8c20003e8e3ebf0eab0e071fb5de706"
   },
   {
    "offset": "0x282",
    "size": 11,
    "zh": "。{00}持续、回合",
-   "zh_hex": "0300e9c8eb2902e8e3e8c2"
+   "zh_hex": "0300e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x2ac",
    "size": 33,
    "zh": "对象全队{00}。持续、回合{00}。回避率ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "e93eebb0e85bec180003e9c8eb2902e8e3e8c20003e8e3ebf1eab1e071fb5de706"
+   "zh_hex": "e93eebafe85bec170003e9c8eb2802e8e3e8c20003e8e3ebf0eab0e071fb5de706"
   },
   {
    "offset": "0x2d2",
    "size": 23,
    "zh": "。{00}指挥范围内{00}。持续、回合",
-   "zh_hex": "0300e9c9e9cceb63e8e6e8660003e9c8eb2902e8e3e8c2"
+   "zh_hex": "0300e9c9e9cceb62e8e6e8660003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x2fc",
    "size": 51,
    "zh": "指挥范围内{00}。持续、回合{00}。命中率ャ{F0:2909}{SLOT:2022}{00}。{F0:50}爆ャ{F0:2909}{SLOT:2022}{00}。{00}。",
-   "zh_hex": "e9c9e9cceb63e8e6e8660003e9c8eb2902e8e3e8c20003e8d1e7fbeab1e071fb5de7060003f032e4cce071fb5de70600030003"
+   "zh_hex": "e9c9e9cceb62e8e6e8660003e9c8eb2802e8e3e8c20003e8d1e7fbeab0e071fb5de7060003f032e4cce071fb5de70600030003"
   },
   {
    "offset": "0x384",
    "size": 8,
    "zh": "对象全队",
-   "zh_hex": "e93eebb0e85bec18"
+   "zh_hex": "e93eebafe85bec17"
   },
   {
    "offset": "0x39f",
    "size": 9,
    "zh": "。对象全队",
-   "zh_hex": "03e93eebb0e85bec18"
+   "zh_hex": "03e93eebafe85bec17"
   },
   {
    "offset": "0x408",
    "size": 8,
    "zh": "对象全队",
-   "zh_hex": "e93eebb0e85bec18"
+   "zh_hex": "e93eebafe85bec17"
   },
   {
    "offset": "0x430",
    "size": 23,
    "zh": "对象敌接队{00}。回避率ユ{F0:1625}{SLOT:2022}",
-   "zh_hex": "e93eebb0e9eeb7ec180003e8e3ebf1eab1e072f659e706"
+   "zh_hex": "e93eebafe9eeb7ec170003e8e3ebf0eab0e072f659e706"
   },
   {
    "offset": "0x44e",
    "size": 11,
    "zh": "。{00}对象敌接队",
-   "zh_hex": "0300e93eebb0e9eeb7ec18"
+   "zh_hex": "0300e93eebafe9eeb7ec17"
   },
   {
    "offset": "0x478",
    "size": 17,
    "zh": "持续、回合{00}。{F0:368}ャ{F0:2909}",
-   "zh_hex": "e9c8eb2902e8e3e8c20003f170e071fb5d"
+   "zh_hex": "e9c8eb2802e8e3e8c20003f170e071fb5d"
   },
   {
    "offset": "0x494",
    "size": 9,
    "zh": "持续、回合",
-   "zh_hex": "e9c8eb2902e8e3e8c2"
+   "zh_hex": "e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x4aa",
@@ -218,13 +218,13 @@
    "offset": "0x4b8",
    "size": 47,
    "zh": "持续、回合{00}。命中率ャ{F0:2909}{SLOT:2022}{00}。{F0:50}爆ャ{F0:2909}{SLOT:2022}{00}。{F0:368}ャ{F0:2909}{00}。{00}。",
-   "zh_hex": "e9c8eb2902e8e3e8c20003e8d1e7fbeab1e071fb5de7060003f032e4cce071fb5de7060003f170e071fb5d00030003"
+   "zh_hex": "e9c8eb2802e8e3e8c20003e8d1e7fbeab0e071fb5de7060003f032e4cce071fb5de7060003f170e071fb5d00030003"
   },
   {
    "offset": "0x4f4",
    "size": 19,
    "zh": "对象全队{00}。持续、回合",
-   "zh_hex": "e93eebb0e85bec180003e9c8eb2902e8e3e8c2"
+   "zh_hex": "e93eebafe85bec170003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x514",
@@ -236,7 +236,7 @@
    "offset": "0x520",
    "size": 19,
    "zh": "对象全队{00}。持续、回合",
-   "zh_hex": "e93eebb0e85bec180003e9c8eb2902e8e3e8c2"
+   "zh_hex": "e93eebafe85bec170003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x540",
@@ -248,7 +248,7 @@
    "offset": "0x54c",
    "size": 37,
    "zh": "对象敌全队{00}。{F0:368}ユ{F0:1625}{00}。{00}。{00}。{00}。{00}{00}对象敌接队",
-   "zh_hex": "e93eebb0e9eee85bec180003f170e072f65900030003000300030000e93eebb0e9eeb7ec18"
+   "zh_hex": "e93eebafe9eee85bec170003f170e072f65900030003000300030000e93eebafe9eeb7ec17"
   },
   {
    "offset": "0x57e",
@@ -260,7 +260,7 @@
    "offset": "0x58c",
    "size": 9,
    "zh": "对象敌接队",
-   "zh_hex": "e93eebb0e9eeb7ec18"
+   "zh_hex": "e93eebafe9eeb7ec17"
   },
   {
    "offset": "0x5a2",
@@ -272,19 +272,19 @@
    "offset": "0x5b0",
    "size": 68,
    "zh": "对象敌全队{00}。{F0:1471}爆ユ{F0:1625}{SLOT:2022}{00}。{F0:50}爆ユ{F0:1625}{SLOT:2022}{00}。{F0:368}ユ{F0:1625}{00}。{00}。{00}{00}持续、回合{00}。見击ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "e93eebb0e9eee85bec180003f5bfe4cce072f659e7060003f032e4cce072f659e7060003f170e072f659000300030000e9c8eb2902e8e3e8c200039ae875e071fb5de706"
+   "zh_hex": "e93eebafe9eee85bec170003f5bfe4cce072f659e7060003f032e4cce072f659e7060003f170e072f659000300030000e9c8eb2802e8e3e8c200039ae875e071fb5de706"
   },
   {
    "offset": "0x5fb",
    "size": 10,
    "zh": "。持续、回合",
-   "zh_hex": "03e9c8eb2902e8e3e8c2"
+   "zh_hex": "03e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x612",
    "size": 27,
    "zh": "。攻击ャ{F0:2909}{SLOT:2022}{00}。{00}。{00}。{00}持续、回合",
-   "zh_hex": "03e9eae875e071fb5de70600030003000300e9c8eb2902e8e3e8c2"
+   "zh_hex": "03e9eae875e071fb5de70600030003000300e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x646",
@@ -296,31 +296,31 @@
    "offset": "0x653",
    "size": 31,
    "zh": "。对象接队{00}。持续、回合{00}。攻击ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "03e93eebb0b7ec180003e9c8eb2902e8e3e8c20003e9eae875e071fb5de706"
+   "zh_hex": "03e93eebafb7ec170003e9c8eb2802e8e3e8c20003e9eae875e071fb5de706"
   },
   {
    "offset": "0x677",
    "size": 64,
    "zh": "。接下全攻击{00}。将伤害{00}。减至、ヒ.{00}。装甲ャ.{00}。{00}。{00}对象全队{00}。持续、回合",
-   "zh_hex": "03e9d6e7f2e85be9eae8750003e942e831e9370003e870eb5202e06be0020003eb8deac7e071e0020003000300e93eebb0e85bec180003e9c8eb2902e8e3e8c2"
+   "zh_hex": "03e9d6e7f2e85be9eae8750003e942e831e9370003e870eb5102e06be0020003eb8ceac6e071e0020003000300e93eebafe85bec170003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x6c4",
    "size": 70,
    "zh": "。攻击ャ{F0:2909}{SLOT:2022}{00}。{00}。{00}对象接队{00}。持续、回合{00}。{F0:1471}爆ャ{F0:2909}{SLOT:2022}{00}。{F0:50}爆ャ{F0:2909}{SLOT:2022}{00}。攻击ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "03e9eae875e071fb5de7060003000300e93eebb0b7ec180003e9c8eb2902e8e3e8c20003f5bfe4cce071fb5de7060003f032e4cce071fb5de7060003e9eae875e071fb5de706"
+   "zh_hex": "03e9eae875e071fb5de7060003000300e93eebafb7ec170003e9c8eb2802e8e3e8c20003f5bfe4cce071fb5de7060003f032e4cce071fb5de7060003e9eae875e071fb5de706"
   },
   {
    "offset": "0x70b",
    "size": 51,
    "zh": "。对象接队{00}。持续、回合{00}。{F0:1471}爆ャ{F0:2909}{SLOT:2022}{00}。{F0:368}ャ{F0:2909}{00}。攻击ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "03e93eebb0b7ec180003e9c8eb2902e8e3e8c20003f5bfe4cce071fb5de7060003f170e071fb5d0003e9eae875e071fb5de706"
+   "zh_hex": "03e93eebafb7ec170003e9c8eb2802e8e3e8c20003f5bfe4cce071fb5de7060003f170e071fb5d0003e9eae875e071fb5de706"
   },
   {
    "offset": "0x73f",
    "size": 62,
    "zh": "。指挥范围内{00}。持续、回合{00}。攻击ャ{F0:2909}{SLOT:2022}{00}。{00}。{00}。{00}指挥范围内{00}。持续、回合",
-   "zh_hex": "03e9c9e9cceb63e8e6e8660003e9c8eb2902e8e3e8c20003e9eae875e071fb5de70600030003000300e9c9e9cceb63e8e6e8660003e9c8eb2902e8e3e8c2"
+   "zh_hex": "03e9c9e9cceb62e8e6e8660003e9c8eb2802e8e3e8c20003e9eae875e071fb5de70600030003000300e9c9e9cceb62e8e6e8660003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x78a",
@@ -332,7 +332,7 @@
    "offset": "0x797",
    "size": 22,
    "zh": "。指挥范围内{00}。持续、回合",
-   "zh_hex": "03e9c9e9cceb63e8e6e8660003e9c8eb2902e8e3e8c2"
+   "zh_hex": "03e9c9e9cceb62e8e6e8660003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x7c6",
@@ -344,19 +344,19 @@
    "offset": "0x7e8",
    "size": 23,
    "zh": "命中率ャ{F0:2774}{SLOT:2022}{00}。見击ャ{F0:2774}{SLOT:2022}",
-   "zh_hex": "e8d1e7fbeab1e071fad6e70600039ae875e071fad6e706"
+   "zh_hex": "e8d1e7fbeab0e071fad6e70600039ae875e071fad6e706"
   },
   {
    "offset": "0x806",
    "size": 25,
    "zh": "。{00}命中率ャ{F0:2909}{SLOT:2022}{00}。見击ャ{F0:2774}{SLOT:2022}",
-   "zh_hex": "0300e8d1e7fbeab1e071fb5de70600039ae875e071fad6e706"
+   "zh_hex": "0300e8d1e7fbeab0e071fb5de70600039ae875e071fad6e706"
   },
   {
    "offset": "0x826",
    "size": 25,
    "zh": "。{00}回避率ャ{F0:2774}{SLOT:2022}{00}。見击ャ{F0:2774}{SLOT:2022}",
-   "zh_hex": "0300e8e3ebf1eab1e071fad6e70600039ae875e071fad6e706"
+   "zh_hex": "0300e8e3ebf0eab0e071fad6e70600039ae875e071fad6e706"
   },
   {
    "offset": "0x846",
@@ -386,7 +386,7 @@
    "offset": "0x89f",
    "size": 54,
    "zh": "。攻击ャ{F0:2774}{SLOT:2022}{00}。{00}。{00}。{00}。{00}{00}对象接队{00}。命中率ャ{F0:2774}{SLOT:2022}{00}。攻击ャ{F0:2774}{SLOT:2022}",
-   "zh_hex": "03e9eae875e071fad6e70600030003000300030000e93eebb0b7ec180003e8d1e7fbeab1e071fad6e7060003e9eae875e071fad6e706"
+   "zh_hex": "03e9eae875e071fad6e70600030003000300030000e93eebafb7ec170003e8d1e7fbeab0e071fad6e7060003e9eae875e071fad6e706"
   },
   {
    "offset": "0x8da",
@@ -398,19 +398,19 @@
    "offset": "0x8f0",
    "size": 23,
    "zh": "命中率ャ{F0:2774}{SLOT:2022}{00}。見击ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "e8d1e7fbeab1e071fad6e70600039ae875e071fb5de706"
+   "zh_hex": "e8d1e7fbeab0e071fad6e70600039ae875e071fb5de706"
   },
   {
    "offset": "0x90e",
    "size": 25,
    "zh": "。{00}命中率ャ{F0:2909}{SLOT:2022}{00}。見击ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "0300e8d1e7fbeab1e071fb5de70600039ae875e071fb5de706"
+   "zh_hex": "0300e8d1e7fbeab0e071fb5de70600039ae875e071fb5de706"
   },
   {
    "offset": "0x92e",
    "size": 25,
    "zh": "。{00}回避率ャ{F0:2774}{SLOT:2022}{00}。見击ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "0300e8e3ebf1eab1e071fad6e70600039ae875e071fb5de706"
+   "zh_hex": "0300e8e3ebf0eab0e071fad6e70600039ae875e071fb5de706"
   },
   {
    "offset": "0x94e",
@@ -428,7 +428,7 @@
    "offset": "0x978",
    "size": 23,
    "zh": "回避率ャ{F0:2909}{SLOT:2022}{00}。見击ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "e8e3ebf1eab1e071fb5de70600039ae875e071fb5de706"
+   "zh_hex": "e8e3ebf0eab0e071fb5de70600039ae875e071fb5de706"
   },
   {
    "offset": "0x996",
@@ -458,55 +458,55 @@
    "offset": "0x9ef",
    "size": 54,
    "zh": "。攻击ャ{F0:2909}{SLOT:2022}{00}。{00}。{00}。{00}。{00}{00}对象接队{00}。命中率ャ{F0:2774}{SLOT:2022}{00}。攻击ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "03e9eae875e071fb5de70600030003000300030000e93eebb0b7ec180003e8d1e7fbeab1e071fad6e7060003e9eae875e071fb5de706"
+   "zh_hex": "03e9eae875e071fb5de70600030003000300030000e93eebafb7ec170003e8d1e7fbeab0e071fad6e7060003e9eae875e071fb5de706"
   },
   {
    "offset": "0xa2a",
    "size": 35,
    "zh": "。{00}对象接队{00}。命中率ャ{F0:2909}{SLOT:2022}{00}。攻击ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "0300e93eebb0b7ec180003e8d1e7fbeab1e071fb5de7060003e9eae875e071fb5de706"
+   "zh_hex": "0300e93eebafb7ec170003e8d1e7fbeab0e071fb5de7060003e9eae875e071fb5de706"
   },
   {
    "offset": "0xa52",
    "size": 45,
    "zh": "。{00}对象接队{00}。{F0:1471}爆ャ{F0:2774}{SLOT:2022}{00}。{F0:50}爆ャ{F0:2774}{SLOT:2022}{00}。攻击ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "0300e93eebb0b7ec180003f5bfe4cce071fad6e7060003f032e4cce071fad6e7060003e9eae875e071fb5de706"
+   "zh_hex": "0300e93eebafb7ec170003f5bfe4cce071fad6e7060003f032e4cce071fad6e7060003e9eae875e071fb5de706"
   },
   {
    "offset": "0xa84",
    "size": 16,
    "zh": "对象全队{00}。{F0:368}ャ{F0:2774}",
-   "zh_hex": "e93eebb0e85bec180003f170e071fad6"
+   "zh_hex": "e93eebafe85bec170003f170e071fad6"
   },
   {
    "offset": "0xa95",
    "size": 58,
    "zh": "。攻击ャ{F0:2909}{SLOT:2022}{00}。{00}。{00}。{00}{00}对象接队{00}。{F0:1471}爆ャ{F0:2774}{SLOT:2022}{00}。{F0:368}ャ{F0:2909}{00}。攻击ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "03e9eae875e071fb5de7060003000300030000e93eebb0b7ec180003f5bfe4cce071fad6e7060003f170e071fb5d0003e9eae875e071fb5de706"
+   "zh_hex": "03e9eae875e071fb5de7060003000300030000e93eebafb7ec170003f5bfe4cce071fad6e7060003f170e071fb5d0003e9eae875e071fb5de706"
   },
   {
    "offset": "0xad4",
    "size": 20,
    "zh": "对象敌接队{00}。見击ユ{F0:1625}{SLOT:2022}",
-   "zh_hex": "e93eebb0e9eeb7ec1800039ae875e072f659e706"
+   "zh_hex": "e93eebafe9eeb7ec1700039ae875e072f659e706"
   },
   {
    "offset": "0xaef",
    "size": 46,
    "zh": "。封印散开{01}{00}。攻击ャ{F0:2909}{SLOT:2022}{00}。暴击{01}{01}{00}。{00}。{00}。{00}对象敌接队",
-   "zh_hex": "03e940e8a3e9f2e975010003e9eae875e071fb5de7060003ea14e875010100030003000300e93eebb0e9eeb7ec18"
+   "zh_hex": "03e940e8a3e9f2e975010003e9eae875e071fb5de7060003ea14e875010100030003000300e93eebafe9eeb7ec17"
   },
   {
    "offset": "0xb2a",
    "size": 27,
    "zh": "。攻击ユ{F0:1625}{SLOT:2022}{00}。{00}。{00}。{00}对象敌接队",
-   "zh_hex": "03e9eae875e072f659e70600030003000300e93eebb0e9eeb7ec18"
+   "zh_hex": "03e9eae875e072f659e70600030003000300e93eebafe9eeb7ec17"
   },
   {
    "offset": "0xb52",
    "size": 27,
    "zh": "。攻击ユ{F0:1625}{SLOT:2022}{00}。{00}。{00}。{00}对象敌接队",
-   "zh_hex": "03e9eae875e072f659e70600030003000300e93eebb0e9eeb7ec18"
+   "zh_hex": "03e9eae875e072f659e70600030003000300e93eebafe9eeb7ec17"
   },
   {
    "offset": "0xb86",
@@ -518,13 +518,13 @@
    "offset": "0xb93",
    "size": 18,
    "zh": "。对象敌接队{00}。{F0:368}ユ{F0:1625}",
-   "zh_hex": "03e93eebb0e9eeb7ec180003f170e072f659"
+   "zh_hex": "03e93eebafe9eeb7ec170003f170e072f659"
   },
   {
    "offset": "0xba6",
    "size": 27,
    "zh": "。攻击ユ{F0:1625}{SLOT:2022}{00}。{00}。{00}。{00}对象敌接队",
-   "zh_hex": "03e9eae875e072f659e70600030003000300e93eebb0e9eeb7ec18"
+   "zh_hex": "03e9eae875e072f659e70600030003000300e93eebafe9eeb7ec17"
   },
   {
    "offset": "0xbce",
@@ -542,25 +542,25 @@
    "offset": "0xbe3",
    "size": 10,
    "zh": "。持续、回合",
-   "zh_hex": "03e9c8eb2902e8e3e8c2"
+   "zh_hex": "03e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0xc08",
    "size": 9,
    "zh": "持续、回合",
-   "zh_hex": "e9c8eb2902e8e3e8c2"
+   "zh_hex": "e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0xc2c",
    "size": 9,
    "zh": "持续、回合",
-   "zh_hex": "e9c8eb2902e8e3e8c2"
+   "zh_hex": "e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0xc57",
    "size": 10,
    "zh": "。持续、回合",
-   "zh_hex": "03e9c8eb2902e8e3e8c2"
+   "zh_hex": "03e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0xc7a",
@@ -572,7 +572,7 @@
    "offset": "0xc8c",
    "size": 45,
    "zh": "持续、回合{00}。攻击ャ{F0:2909}{SLOT:2022}{00}。{F0:1000}ャ。{00}。{00}。{00}。{00}{00}持续、回合",
-   "zh_hex": "e9c8eb2902e8e3e8c20003e9eae875e071fb5de7060003f3e8e071030003000300030000e9c8eb2902e8e3e8c2"
+   "zh_hex": "e9c8eb2802e8e3e8c20003e9eae875e071fb5de7060003f3e8e071030003000300030000e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0xcc6",
@@ -584,13 +584,13 @@
    "offset": "0xcdc",
    "size": 9,
    "zh": "持续、回合",
-   "zh_hex": "e9c8eb2902e8e3e8c2"
+   "zh_hex": "e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0xcfe",
    "size": 39,
    "zh": "。攻击ャ{F0:2909}{SLOT:2022}{00}。{F0:1000}ャ。{00}。{00}{00}持续、回合{00}。{F0:368}ャ{F0:2909}",
-   "zh_hex": "03e9eae875e071fb5de7060003f3e8e0710300030000e9c8eb2902e8e3e8c20003f170e071fb5d"
+   "zh_hex": "03e9eae875e071fb5de7060003f3e8e0710300030000e9c8eb2802e8e3e8c20003f170e071fb5d"
   },
   {
    "offset": "0xd26",
@@ -602,49 +602,49 @@
    "offset": "0xd3c",
    "size": 61,
    "zh": "持续、回合{00}。命中率ャ{F0:2909}{SLOT:2022}{00}。{F0:368}ャ{F0:2909}{00}。見击ャ{F0:2909}{SLOT:2022}{00}。{F0:1000}ャ。{00}。{00}持续、回合",
-   "zh_hex": "e9c8eb2902e8e3e8c20003e8d1e7fbeab1e071fb5de7060003f170e071fb5d00039ae875e071fb5de7060003f3e8e07103000300e9c8eb2902e8e3e8c2"
+   "zh_hex": "e9c8eb2802e8e3e8c20003e8d1e7fbeab0e071fb5de7060003f170e071fb5d00039ae875e071fb5de7060003f3e8e07103000300e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0xd87",
    "size": 92,
    "zh": "。攻击ャ{F0:2909}{SLOT:2022}{00}。{F0:368}ャ{F0:2909}{00}。{F0:1000}ャ。{00}。{00}对象接队{00}。持续、回合{00}。回避率ャ{F0:2909}{SLOT:2022}{00}。{F0:1000}ャ。{00}。{00}。{00}对象全队{00}。持续、回合",
-   "zh_hex": "03e9eae875e071fb5de7060003f170e071fb5d0003f3e8e07103000300e93eebb0b7ec180003e9c8eb2902e8e3e8c20003e8e3ebf1eab1e071fb5de7060003f3e8e071030003000300e93eebb0e85bec180003e9c8eb2902e8e3e8c2"
+   "zh_hex": "03e9eae875e071fb5de7060003f170e071fb5d0003f3e8e07103000300e93eebafb7ec170003e9c8eb2802e8e3e8c20003e8e3ebf0eab0e071fb5de7060003f3e8e071030003000300e93eebafe85bec170003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0xe03",
    "size": 30,
    "zh": "。对象全队{00}。持续、回合{00}。命体俺闘見击",
-   "zh_hex": "03e93eebb0e85bec180003e9c8eb2902e8e3e8c20003e8d1bc88c59ae875"
+   "zh_hex": "03e93eebafe85bec170003e9c8eb2802e8e3e8c20003e8d1bc88c59ae875"
   },
   {
    "offset": "0xe22",
    "size": 47,
    "zh": "。ャ{F0:2909}{SLOT:2022}{01}装甲ャ。{00}。{F0:368}ャ{F0:2909}{00}。{00}指挥范围内{00}。持续、回合",
-   "zh_hex": "03e071fb5de70601eb8deac7e071030003f170e071fb5d000300e9c9e9cceb63e8e6e8660003e9c8eb2902e8e3e8c2"
+   "zh_hex": "03e071fb5de70601eb8ceac6e071030003f170e071fb5d000300e9c9e9cceb62e8e6e8660003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0xe60",
    "size": 21,
    "zh": "指挥范围内{00}。持续、回合",
-   "zh_hex": "e9c9e9cceb63e8e6e8660003e9c8eb2902e8e3e8c2"
+   "zh_hex": "e9c9e9cceb62e8e6e8660003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0xe8b",
    "size": 22,
    "zh": "。指挥范围内{00}。持续、回合",
-   "zh_hex": "03e9c9e9cceb63e8e6e8660003e9c8eb2902e8e3e8c2"
+   "zh_hex": "03e9c9e9cceb62e8e6e8660003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0xeb7",
    "size": 138,
    "zh": "。指挥范围内{00}。持续、回合{00}。命中率ャ{F0:2909}{SLOT:2022}{00}。見击ャ{F0:2909}{SLOT:2022}{00}。{F0:1000}ャ。{00}。{00}对象接军{00}。持续、回合{00}。恢复{F0:3586}{SLOT:2022}{00}。回避率ャ{F0:2909}{SLOT:2022}{00}。{F0:1000}ャ。{00}。{00}对象全军{00}。持续、回合{00}。命体俺闘見击",
-   "zh_hex": "03e9c9e9cceb63e8e6e8660003e9c8eb2902e8e3e8c20003e8d1e7fbeab1e071fb5de70600039ae875e071fb5de7060003f3e8e07103000300e93eebb0b7e8690003e9c8eb2902e8e3e8c20003e999e908fe02e7060003e8e3ebf1eab1e071fb5de7060003f3e8e07103000300e93eebb0e85be8690003e9c8eb2902e8e3e8c20003e8d1bc88c59ae875"
+   "zh_hex": "03e9c9e9cceb62e8e6e8660003e9c8eb2802e8e3e8c20003e8d1e7fbeab0e071fb5de70600039ae875e071fb5de7060003f3e8e07103000300e93eebafb7e8690003e9c8eb2802e8e3e8c20003e999e908fe02e7060003e8e3ebf0eab0e071fb5de7060003f3e8e07103000300e93eebafe85be8690003e9c8eb2802e8e3e8c20003e8d1bc88c59ae875"
   },
   {
    "offset": "0xf42",
    "size": 25,
    "zh": "。ャ{F0:2909}{SLOT:2022}{01}装甲ャ。{00}。{F0:368}ャ{F0:2909}{00}。",
-   "zh_hex": "03e071fb5de70601eb8deac7e071030003f170e071fb5d0003"
+   "zh_hex": "03e071fb5de70601eb8ceac6e071030003f170e071fb5d0003"
   },
   {
    "offset": "0xf88",
@@ -662,19 +662,19 @@
    "offset": "0xfc8",
    "size": 52,
    "zh": "对象接队{00}。回避率ャ{F0:2774}{SLOT:2022}{00}。{F0:1000}ャ.{00}。{00}。{00}。{00}{F0:1225}爱娜{00}。对象全队",
-   "zh_hex": "e93eebb0b7ec180003e8e3ebf1eab1e071fad6e7060003f3e8e071e00200030003000300f4c9eaa1e9240003e93eebb0e85bec18"
+   "zh_hex": "e93eebafb7ec170003e8e3ebf0eab0e071fad6e7060003f3e8e071e00200030003000300f4c9eaa0e9240003e93eebafe85bec17"
   },
   {
    "offset": "0x100a",
    "size": 49,
    "zh": "。攻击ャ{F0:2774}{SLOT:2022}{00}。{F0:1000}ャ.{00}。{00}对象接队{00}。{F0:368}ャ{F0:2774}{00}。攻击ャ{F0:2774}{SLOT:2022}",
-   "zh_hex": "03e9eae875e071fad6e7060003f3e8e071e002000300e93eebb0b7ec180003f170e071fad60003e9eae875e071fad6e706"
+   "zh_hex": "03e9eae875e071fad6e7060003f3e8e071e002000300e93eebafb7ec170003f170e071fad60003e9eae875e071fad6e706"
   },
   {
    "offset": "0x1048",
    "size": 8,
    "zh": "对象全队",
-   "zh_hex": "e93eebb0e85bec18"
+   "zh_hex": "e93eebafe85bec17"
   },
   {
    "offset": "0x105e",
@@ -686,37 +686,37 @@
    "offset": "0x1066",
    "size": 41,
    "zh": "。攻击ャ{F0:2909}{SLOT:2022}{00}。{F0:1000}ャ。{00}。{00}{00}回避率ャ{F0:2909}{SLOT:2022}{00}。{F0:1000}ャ。",
-   "zh_hex": "03e9eae875e071fb5de7060003f3e8e0710300030000e8e3ebf1eab1e071fb5de7060003f3e8e07103"
+   "zh_hex": "03e9eae875e071fb5de7060003f3e8e0710300030000e8e3ebf0eab0e071fb5de7060003f3e8e07103"
   },
   {
    "offset": "0x1096",
    "size": 31,
    "zh": "。{00}对象全队{00}。回避率ャ{F0:2774}{SLOT:2022}{00}。{F0:1000}ャ。",
-   "zh_hex": "0300e93eebb0e85bec180003e8e3ebf1eab1e071fad6e7060003f3e8e07103"
+   "zh_hex": "0300e93eebafe85bec170003e8e3ebf0eab0e071fad6e7060003f3e8e07103"
   },
   {
    "offset": "0x10ba",
    "size": 31,
    "zh": "。{00}对象全队{00}。回避率ャ{F0:2909}{SLOT:2022}{00}。{F0:1000}ャ。",
-   "zh_hex": "0300e93eebb0e85bec180003e8e3ebf1eab1e071fb5de7060003f3e8e07103"
+   "zh_hex": "0300e93eebafe85bec170003e8e3ebf0eab0e071fb5de7060003f3e8e07103"
   },
   {
    "offset": "0x10de",
    "size": 11,
    "zh": "。{00}对象敌接队",
-   "zh_hex": "0300e93eebb0e9eeb7ec18"
+   "zh_hex": "0300e93eebafe9eeb7ec17"
   },
   {
    "offset": "0x10f7",
    "size": 102,
    "zh": "。对象敌全队{00}。{F0:1471}爆ユ{F0:1625}{SLOT:2022}{00}。{F0:1000}ユ·{00}。{00}。{00}。{00}对象敌全队{00}。{F0:50}爆ユ{F0:1625}{SLOT:2022}{00}。{F0:1000}ユ·{00}。{00}。{00}。{00}对象敌全队{00}。攻击ユ{F0:1625}{SLOT:2022}{00}。{F0:1000}ユ·",
-   "zh_hex": "03e93eebb0e9eee85bec180003f5bfe4cce072f659e7060003f3e8e0720400030003000300e93eebb0e9eee85bec180003f032e4cce072f659e7060003f3e8e0720400030003000300e93eebb0e9eee85bec180003e9eae875e072f659e7060003f3e8e07204"
+   "zh_hex": "03e93eebafe9eee85bec170003f5bfe4cce072f659e7060003f3e8e0720400030003000300e93eebafe9eee85bec170003f032e4cce072f659e7060003f3e8e0720400030003000300e93eebafe9eee85bec170003e9eae875e072f659e7060003f3e8e07204"
   },
   {
    "offset": "0x1162",
    "size": 75,
    "zh": "。{00}对象敌全队{00}。{F0:1471}爆ユ{F0:1625}{SLOT:2022}{00}。{F0:50}爆ユ{F0:1625}{SLOT:2022}{00}。攻击ユ{F0:1625}{SLOT:2022}{00}。{F0:1000}ユ·{00}。{00}对象敌接队{00}。{F0:368}ユ{F0:1625}",
-   "zh_hex": "0300e93eebb0e9eee85bec180003f5bfe4cce072f659e7060003f032e4cce072f659e7060003e9eae875e072f659e7060003f3e8e07204000300e93eebb0e9eeb7ec180003f170e072f659"
+   "zh_hex": "0300e93eebafe9eee85bec170003f5bfe4cce072f659e7060003f032e4cce072f659e7060003e9eae875e072f659e7060003f3e8e07204000300e93eebafe9eeb7ec170003f170e072f659"
   },
   {
    "offset": "0x11ae",
@@ -728,7 +728,7 @@
    "offset": "0x11c4",
    "size": 9,
    "zh": "对象敌接队",
-   "zh_hex": "e93eebb0e9eeb7ec18"
+   "zh_hex": "e93eebafe9eeb7ec17"
   },
   {
    "offset": "0x11db",
@@ -740,13 +740,13 @@
    "offset": "0x11e3",
    "size": 42,
    "zh": "。攻击ユ{F0:1625}{SLOT:2022}{00}。{F0:1000}ユ·{00}。{00}指挥范围内{00}。持续、回合",
-   "zh_hex": "03e9eae875e072f659e7060003f3e8e07204000300e9c9e9cceb63e8e6e8660003e9c8eb2902e8e3e8c2"
+   "zh_hex": "03e9eae875e072f659e7060003f3e8e07204000300e9c9e9cceb62e8e6e8660003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x1220",
    "size": 21,
    "zh": "指挥范围内{00}。持续、回合",
-   "zh_hex": "e9c9e9cceb63e8e6e8660003e9c8eb2902e8e3e8c2"
+   "zh_hex": "e9c9e9cceb62e8e6e8660003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x1242",
@@ -758,19 +758,19 @@
    "offset": "0x124f",
    "size": 22,
    "zh": "。指挥范围内{00}。持续、回合",
-   "zh_hex": "03e9c9e9cceb63e8e6e8660003e9c8eb2902e8e3e8c2"
+   "zh_hex": "03e9c9e9cceb62e8e6e8660003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x127b",
    "size": 28,
    "zh": "。对象全军{00}。持续·回合{00}。{F0:368}ャ{F0:2909}",
-   "zh_hex": "03e93eebb0e85be8690003e9c8eb2904e8e3e8c20003f170e071fb5d"
+   "zh_hex": "03e93eebafe85be8690003e9c8eb2804e8e3e8c20003f170e071fb5d"
   },
   {
    "offset": "0x1298",
    "size": 6,
    "zh": "。死身{F0:1222}",
-   "zh_hex": "03a7ebc6f4c6"
+   "zh_hex": "03a7ebc5f4c6"
   },
   {
    "offset": "0x129f",
@@ -782,25 +782,25 @@
    "offset": "0x12a7",
    "size": 23,
    "zh": "。{F0:2910}{F0:1625}{SLOT:2022}以下{00}。的敌女必击通",
-   "zh_hex": "03fb5ef659e706e824e7f20003ead5e9eeb0e98ce875c2"
+   "zh_hex": "03fb5ef659e706e824e7f20003ead4e9eeb0e98ce875c2"
   },
   {
    "offset": "0x12c8",
    "size": 33,
    "zh": "攻击ャ{F0:2909}{SLOT:2022}{00}。{F0:2910}{F0:1625}{SLOT:2022}{F0:1134}{00}。的敌女必击通{01}",
-   "zh_hex": "e9eae875e071fb5de7060003fb5ef659e706f46e0003ead5e9eeb0e98ce875c201"
+   "zh_hex": "e9eae875e071fb5de7060003fb5ef659e706f46e0003ead4e9eeb0e98ce875c201"
   },
   {
    "offset": "0x12f0",
    "size": 15,
    "zh": "持续、回合{00}。先攻",
-   "zh_hex": "e9c8eb2902e8e3e8c20003e857e9ea"
+   "zh_hex": "e9c8eb2802e8e3e8c20003e857e9ea"
   },
   {
    "offset": "0x1306",
    "size": 55,
    "zh": "。{00}持续、回合{00}。命中率ャ{F0:2909}{SLOT:2022}{00}。{F0:50}爆ャ{F0:2909}{SLOT:2022}{00}。人見{00}。{00}。{00}持续、回合",
-   "zh_hex": "0300e9c8eb2902e8e3e8c20003e8d1e7fbeab1e071fb5de7060003f032e4cce071fb5de7060003b49a0003000300e9c8eb2902e8e3e8c2"
+   "zh_hex": "0300e9c8eb2802e8e3e8c20003e8d1e7fbeab0e071fb5de7060003f032e4cce071fb5de7060003b49a0003000300e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x134a",
@@ -818,7 +818,7 @@
    "offset": "0x135b",
    "size": 10,
    "zh": "。持续、回合",
-   "zh_hex": "03e9c8eb2902e8e3e8c2"
+   "zh_hex": "03e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x1372",
@@ -836,7 +836,7 @@
    "offset": "0x1388",
    "size": 9,
    "zh": "持续、回合",
-   "zh_hex": "e9c8eb2902e8e3e8c2"
+   "zh_hex": "e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x139f",
@@ -890,67 +890,67 @@
    "offset": "0x1440",
    "size": 26,
    "zh": "先攻{00}。{F0:2910}{F0:1625}{SLOT:2022}{F0:1134}{00}。的敌女必击通",
-   "zh_hex": "e857e9ea0003fb5ef659e706f46e0003ead5e9eeb0e98ce875c2"
+   "zh_hex": "e857e9ea0003fb5ef659e706f46e0003ead4e9eeb0e98ce875c2"
   },
   {
    "offset": "0x145f",
    "size": 71,
    "zh": "。全部单位{00}。强化以外{00}。{F0:3}效果{00}。全消除{00}。{00}。{00}{00}对象全队{00}。攻击时{00}。不击破敌人{00}。",
-   "zh_hex": "03e85bebf8e89ee8370003e97de896e824e90a0003f003e9edea320003e85bea81ec22000300030000e93eebb0e85bec180003e9eae875ea070003e7f3e875eae7e9eee81d0003"
+   "zh_hex": "03e85bebf7e89ee8370003e97de896e824e90a0003f003e9edea320003e85bea81ec21000300030000e93eebafe85bec170003e9eae875ea070003e7f3e875eae6e9eee81d0003"
   },
   {
    "offset": "0x14ac",
    "size": 33,
    "zh": "命中率ャ{F0:2774}{SLOT:2022}{00}。敌不能俺闘{00}。機常目ャ{F0:3842}{SLOT:2022}",
-   "zh_hex": "e8d1e7fbeab1e071fad6e7060003e9eee7f3eb4a88c5000392b3d5e071ff02e706"
+   "zh_hex": "e8d1e7fbeab0e071fad6e7060003e9eee7f3eb4988c5000392b3d5e071ff02e706"
   },
   {
    "offset": "0x14ce",
    "size": 41,
    "zh": "。整场战斗{00}。不倒{00}。{00}命中率ャ{F0:2774}{SLOT:2022}{00}。見击ャ{F0:3121}{SLOT:2022}",
-   "zh_hex": "03e9f4e8eee9afe9f60003e7f3e84a000300e8d1e7fbeab1e071fad6e70600039ae875e071fc31e706"
+   "zh_hex": "03e9f4e8eee9afe9f60003e7f3e84a000300e8d1e7fbeab0e071fad6e70600039ae875e071fc31e706"
   },
   {
    "offset": "0x14fe",
    "size": 19,
    "zh": "。{00}将伤害{00}。减至、ヒ·{01}",
-   "zh_hex": "0300e942e831e9370003e870eb5202e06b0401"
+   "zh_hex": "0300e942e831e9370003e870eb5102e06b0401"
   },
   {
    "offset": "0x1523",
    "size": 18,
    "zh": "。将伤害{00}。减至、ヒ·{01}",
-   "zh_hex": "03e942e831e9370003e870eb5202e06b0401"
+   "zh_hex": "03e942e831e9370003e870eb5102e06b0401"
   },
   {
    "offset": "0x153c",
    "size": 27,
    "zh": "恢复{F0:3841}{SLOT:2022}{00}。将伤害{00}。减至、ヒ·{01}",
-   "zh_hex": "e999e908ff01e7060003e942e831e9370003e870eb5202e06b0401"
+   "zh_hex": "e999e908ff01e7060003e942e831e9370003e870eb5102e06b0401"
   },
   {
    "offset": "0x1560",
    "size": 125,
    "zh": "回避率ャ{F0:2774}{SLOT:2022}{00}。{F0:1000}ャ.{00}。将伤害{00}。减至、ヒ·{01}{00}。{00}。{00}装甲ャ.{00}。将伤害{00}。减至、ヒ·{00}。{F0:2910}{F0:1625}{SLOT:2022}{F0:1134}{00}。的敌女必击通{01}{00}。{00}接下全攻击{00}。将伤害{00}。减至、ヒ.",
-   "zh_hex": "e8e3ebf1eab1e071fad6e7060003f3e8e071e0020003e942e831e9370003e870eb5202e06b04010003000300eb8deac7e071e0020003e942e831e9370003e870eb5202e06b040003fb5ef659e706f46e0003ead5e9eeb0e98ce875c201000300e9d6e7f2e85be9eae8750003e942e831e9370003e870eb5202e06be002"
+   "zh_hex": "e8e3ebf0eab0e071fad6e7060003f3e8e071e0020003e942e831e9370003e870eb5102e06b04010003000300eb8ceac6e071e0020003e942e831e9370003e870eb5102e06b040003fb5ef659e706f46e0003ead4e9eeb0e98ce875c201000300e9d6e7f2e85be9eae8750003e942e831e9370003e870eb5102e06be002"
   },
   {
    "offset": "0x15e4",
    "size": 40,
    "zh": "攻击ャ{F0:2909}{SLOT:2022}{00}。常下接見击{00}。将伤害{00}。减至、ヒ.{01}{01}",
-   "zh_hex": "e9eae875e071fb5de7060003b3e7f2b79ae8750003e942e831e9370003e870eb5202e06be0020101"
+   "zh_hex": "e9eae875e071fb5de7060003b3e7f2b79ae8750003e942e831e9370003e870eb5102e06be0020101"
   },
   {
    "offset": "0x160f",
    "size": 53,
    "zh": "。接下全攻击{00}。将伤害{00}。减至、ヒ.{00}。装甲ャ.{00}。{00}。{00}封印行动",
-   "zh_hex": "03e9d6e7f2e85be9eae8750003e942e831e9370003e870eb5202e06be0020003eb8deac7e071e0020003000300e940e8a3eb86e88d"
+   "zh_hex": "03e9d6e7f2e85be9eae8750003e942e831e9370003e870eb5102e06be0020003eb8ceac6e071e0020003000300e940e8a3eb85e88d"
   },
   {
    "offset": "0x1650",
    "size": 8,
    "zh": "封印行动",
-   "zh_hex": "e940e8a3eb86e88d"
+   "zh_hex": "e940e8a3eb85e88d"
   },
   {
    "offset": "0x166b",
@@ -962,13 +962,13 @@
    "offset": "0x1680",
    "size": 23,
    "zh": "封印散开{01}{00}。命中率ャ{F0:2774}{SLOT:2022}",
-   "zh_hex": "e940e8a3e9f2e975010003e8d1e7fbeab1e071fad6e706"
+   "zh_hex": "e940e8a3e9f2e975010003e8d1e7fbeab0e071fad6e706"
   },
   {
    "offset": "0x169e",
    "size": 25,
    "zh": "。{00}封印散开{01}{00}。命中率ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "0300e940e8a3e9f2e975010003e8d1e7fbeab1e071fb5de706"
+   "zh_hex": "0300e940e8a3e9f2e975010003e8d1e7fbeab0e071fb5de706"
   },
   {
    "offset": "0x16be",
@@ -980,43 +980,43 @@
    "offset": "0x16db",
    "size": 61,
    "zh": "。封印散开{00}。命中率ャ{F0:2909}{SLOT:2022}{00}。見击ャ{F0:2909}{SLOT:2022}{00}。{00}。{00}。{00}封印散开{00}。攻击ャ{F0:2774}{SLOT:2022}",
-   "zh_hex": "03e940e8a3e9f2e9750003e8d1e7fbeab1e071fb5de70600039ae875e071fb5de70600030003000300e940e8a3e9f2e9750003e9eae875e071fad6e706"
+   "zh_hex": "03e940e8a3e9f2e9750003e8d1e7fbeab0e071fb5de70600039ae875e071fb5de70600030003000300e940e8a3e9f2e9750003e9eae875e071fad6e706"
   },
   {
    "offset": "0x1719",
    "size": 23,
    "zh": "。{F0:2910}{F0:1625}{SLOT:2022}以下{00}。的敌女必击通",
-   "zh_hex": "03fb5ef659e706e824e7f20003ead5e9eeb0e98ce875c2"
+   "zh_hex": "03fb5ef659e706e824e7f20003ead4e9eeb0e98ce875c2"
   },
   {
    "offset": "0x1733",
    "size": 57,
    "zh": "。封印散开{00}。命中率ャ{F0:2909}{SLOT:2022}{00}。攻击ャ{F0:2774}{SLOT:2022}{00}。{F0:2910}{F0:1625}{SLOT:2022}{F0:1134}{00}。的敌女必击通",
-   "zh_hex": "03e940e8a3e9f2e9750003e8d1e7fbeab1e071fb5de7060003e9eae875e071fad6e7060003fb5ef659e706f46e0003ead5e9eeb0e98ce875c2"
+   "zh_hex": "03e940e8a3e9f2e9750003e8d1e7fbeab0e071fb5de7060003e9eae875e071fad6e7060003fb5ef659e706f46e0003ead4e9eeb0e98ce875c2"
   },
   {
    "offset": "0x1770",
    "size": 33,
    "zh": "用间接攻击{01}{00}。时ミ强制对手{01}{01}{00}。散开{01}",
-   "zh_hex": "eac4ec17e9d6e9eae875010003ea077ae97de881e93ee9b301010003e9f2e97501"
+   "zh_hex": "eac3ec16e9d6e9eae875010003ea077ae97de881e93ee9b301010003e9f2e97501"
   },
   {
    "offset": "0x1796",
    "size": 117,
    "zh": "。{00}攻击ャ{F0:2909}{SLOT:2022}{00}。命体的对時{00}。封移动{00}。、回合{00}。{00}。{00}封印散开{00}。命中的对手{00}。封移动{00}。、回合{00}。{00}。{00}命中率ャ{F0:2909}{SLOT:2022}{00}。命体的对時{00}。封{F0:3}{00}。、回合",
-   "zh_hex": "0300e9eae875e071fb5de7060003e8d1bcead5e93eaa0003e940eafbe88d000302e8e3e8c20003000300e940e8a3e9f2e9750003e8d1e7fbead5e93ee9b30003e940eafbe88d000302e8e3e8c20003000300e8d1e7fbeab1e071fb5de7060003e8d1bcead5e93eaa0003e940f003000302e8e3e8c2"
+   "zh_hex": "0300e9eae875e071fb5de7060003e8d1bcead4e93eaa0003e940eafae88d000302e8e3e8c20003000300e940e8a3e9f2e9750003e8d1e7fbead4e93ee9b30003e940eafae88d000302e8e3e8c20003000300e8d1e7fbeab0e071fb5de7060003e8d1bcead4e93eaa0003e940f003000302e8e3e8c2"
   },
   {
    "offset": "0x1810",
    "size": 27,
    "zh": "命中的对手{00}。封{F0:3}{00}。、回合{00}。人見",
-   "zh_hex": "e8d1e7fbead5e93ee9b30003e940f003000302e8e3e8c20003b49a"
+   "zh_hex": "e8d1e7fbead4e93ee9b30003e940f003000302e8e3e8c20003b49a"
   },
   {
    "offset": "0x1830",
    "size": 74,
    "zh": "封印行动{00}。封印散开{00}。命中的对手{00}。封{F0:3}{00}。、回合{00}。{00}{00}{00}命中的对手{00}。{F0:3}移动{00}。封、俺合",
-   "zh_hex": "e940e8a3eb86e88d0003e940e8a3e9f2e9750003e8d1e7fbead5e93ee9b30003e940f003000302e8e3e8c20003000000e8d1e7fbead5e93ee9b30003f003eafbe88d0003e9400288e8c2"
+   "zh_hex": "e940e8a3eb85e88d0003e940e8a3e9f2e9750003e8d1e7fbead4e93ee9b30003e940f003000302e8e3e8c20003000000e8d1e7fbead4e93ee9b30003f003eafae88d0003e9400288e8c2"
   },
   {
    "offset": "0x187f",
@@ -1034,19 +1034,19 @@
    "offset": "0x18e8",
    "size": 254,
    "zh": "暴击{01}{01}{00}。不击破{00}。敌人{00}。{00}。{00}。{00}{00}攻击ャ{F0:3121}{SLOT:2022}{00}。暴击{01}{01}{00}。{00}。{00}。{00}。{00}{00}封印散开{01}{00}。攻击ャ{F0:2774}{SLOT:2022}{00}。暴击{01}{01}{00}。{00}。{00}。{00}攻击ャ{F0:2774}{SLOT:2022}{00}。暴击{00}。命中的对手{00}。封{F0:3}{00}。、回合{01}{00}。暴击{00}。命中的对手{00}。{F0:3}移动{00}。封、回合{00}。{00}。{00}{00}{00}完全回避{00}。{00}。{00}。{00}。{00}。{00}{00}攻击ャ{F0:2774}{SLOT:2022}{00}。完接俺闘{01}{01}{00}。{00}。{00}。{00}。{00}命中率ャ{F0:2774}{SLOT:2022}{00}。見击ャ{F0:2774}{SLOT:2022}{00}。完接俺闘",
-   "zh_hex": "ea14e87501010003e7f3e875eae70003e9eee81d0003000300030000e9eae875e071fc31e7060003ea14e875010100030003000300030000e940e8a3e9f2e975010003e9eae875e071fad6e7060003ea14e875010100030003000300e9eae875e071fad6e7060003ea14e8750003e8d1e7fbead5e93ee9b30003e940f003000302e8e3e8c2010003ea14e8750003e8d1e7fbead5e93ee9b30003f003eafbe88d0003e94002e8e3e8c200030003000000e92fe85be8e3ebf1000300030003000300030000e9eae875e071fad6e7060003e92fb788c50101000300030003000300e8d1e7fbeab1e071fad6e70600039ae875e071fad6e7060003e92fb788c5"
+   "zh_hex": "ea14e87501010003e7f3e875eae60003e9eee81d0003000300030000e9eae875e071fc31e7060003ea14e875010100030003000300030000e940e8a3e9f2e975010003e9eae875e071fad6e7060003ea14e875010100030003000300e9eae875e071fad6e7060003ea14e8750003e8d1e7fbead4e93ee9b30003e940f003000302e8e3e8c2010003ea14e8750003e8d1e7fbead4e93ee9b30003f003eafae88d0003e94002e8e3e8c200030003000000e92fe85be8e3ebf0000300030003000300030000e9eae875e071fad6e7060003e92fb788c50101000300030003000300e8d1e7fbeab0e071fad6e70600039ae875e071fad6e7060003e92fb788c5"
   },
   {
    "offset": "0x19eb",
    "size": 30,
    "zh": "。命中率ャ{F0:2909}{SLOT:2022}{00}。見击ャ{F0:2774}{SLOT:2022}{00}。{F0:375}{F0:50}",
-   "zh_hex": "03e8d1e7fbeab1e071fb5de70600039ae875e071fad6e7060003f177f032"
+   "zh_hex": "03e8d1e7fbeab0e071fb5de70600039ae875e071fad6e7060003f177f032"
   },
   {
    "offset": "0x1a0e",
    "size": 60,
    "zh": "。{00}攻击ャ{F0:2909}{SLOT:2022}{00}。完接俺闘{01}{01}{00}。{00}。{00}。{00}。{00}命中率ャ{F0:2909}{SLOT:2022}{00}。見击ャ{F0:2909}{SLOT:2022}{00}。完接俺闘",
-   "zh_hex": "0300e9eae875e071fb5de7060003e92fb788c50101000300030003000300e8d1e7fbeab1e071fb5de70600039ae875e071fb5de7060003e92fb788c5"
+   "zh_hex": "0300e9eae875e071fb5de7060003e92fb788c50101000300030003000300e8d1e7fbeab0e071fb5de70600039ae875e071fb5de7060003e92fb788c5"
   },
   {
    "offset": "0x1a4f",
@@ -1058,49 +1058,49 @@
    "offset": "0x1a67",
    "size": 33,
    "zh": "。命中的对手{00}。封{F0:3}{00}。、俺合{00}。完全回避",
-   "zh_hex": "03e8d1e7fbead5e93ee9b30003e940f00300030288e8c20003e92fe85be8e3ebf1"
+   "zh_hex": "03e8d1e7fbead4e93ee9b30003e940f00300030288e8c20003e92fe85be8e3ebf0"
   },
   {
    "offset": "0x1a8b",
    "size": 64,
    "zh": "。攻击ャ{F0:2909}{SLOT:2022}{00}。命中的对手{00}。封{F0:3}{00}。、回合{00}。完全回避{00}。{00}暴击{00}。完全回避{01}",
-   "zh_hex": "03e9eae875e071fb5de7060003e8d1e7fbead5e93ee9b30003e940f003000302e8e3e8c20003e92fe85be8e3ebf1000300ea14e8750003e92fe85be8e3ebf101"
+   "zh_hex": "03e9eae875e071fb5de7060003e8d1e7fbead4e93ee9b30003e940f003000302e8e3e8c20003e92fe85be8e3ebf0000300ea14e8750003e92fe85be8e3ebf001"
   },
   {
    "offset": "0x1ad4",
    "size": 26,
    "zh": "攻击ャ{F0:2774}{SLOT:2022}{00}。暴击{00}。完全回避",
-   "zh_hex": "e9eae875e071fad6e7060003ea14e8750003e92fe85be8e3ebf1"
+   "zh_hex": "e9eae875e071fad6e7060003ea14e8750003e92fe85be8e3ebf0"
   },
   {
    "offset": "0x1af3",
    "size": 27,
    "zh": "。攻击ャ{F0:2909}{SLOT:2022}{00}。暴击{00}。完全回避",
-   "zh_hex": "03e9eae875e071fb5de7060003ea14e8750003e92fe85be8e3ebf1"
+   "zh_hex": "03e9eae875e071fb5de7060003ea14e8750003e92fe85be8e3ebf0"
   },
   {
    "offset": "0x1b13",
    "size": 31,
    "zh": "。攻击ャ{F0:2774}{SLOT:2022}{00}。暴击{00}。完全回避{00}。人見",
-   "zh_hex": "03e9eae875e071fad6e7060003ea14e8750003e92fe85be8e3ebf10003b49a"
+   "zh_hex": "03e9eae875e071fad6e7060003ea14e8750003e92fe85be8e3ebf00003b49a"
   },
   {
    "offset": "0x1b38",
    "size": 30,
    "zh": "攻击ャ{F0:2909}{SLOT:2022}{00}。暴击{00}。完全回避{00}。人見",
-   "zh_hex": "e9eae875e071fb5de7060003ea14e8750003e92fe85be8e3ebf10003b49a"
+   "zh_hex": "e9eae875e071fb5de7060003ea14e8750003e92fe85be8e3ebf00003b49a"
   },
   {
    "offset": "0x1b5c",
    "size": 157,
    "zh": "命中的对手{00}。封{F0:3}{00}。、回合{00}。暴击{00}。完全回避{00}。{00}{00}{00}命中的对手{00}。封{F0:3}、回合{00}。攻击ャ{F0:2774}{SLOT:2022}{00}。人制連接俺闘{00}。暴击{00}。{00}{00}命中的对手{00}。封{F0:3}、回合{00}。攻击ャ{F0:3121}{SLOT:2022}{00}。人制連接俺闘{00}。暴击{00}。{00}{00}{F0:158}{F0:162}无效{01}",
-   "zh_hex": "e8d1e7fbead5e93ee9b30003e940f003000302e8e3e8c20003ea14e8750003e92fe85be8e3ebf10003000000e8d1e7fbead5e93ee9b30003e940f00302e8e3e8c20003e9eae875e071fad6e7060003b4e881dbb788c50003ea14e87500030000e8d1e7fbead5e93ee9b30003e940f00302e8e3e8c20003e9eae875e071fc31e7060003b4e881dbb788c50003ea14e87500030000f09ef0a2ea04e9ed01"
+   "zh_hex": "e8d1e7fbead4e93ee9b30003e940f003000302e8e3e8c20003ea14e8750003e92fe85be8e3ebf00003000000e8d1e7fbead4e93ee9b30003e940f00302e8e3e8c20003e9eae875e071fad6e7060003b4e881dbb788c50003ea14e87500030000e8d1e7fbead4e93ee9b30003e940f00302e8e3e8c20003e9eae875e071fc31e7060003b4e881dbb788c50003ea14e87500030000f09ef0a2ea04e9ed01"
   },
   {
    "offset": "0x1c04",
    "size": 23,
    "zh": "命中率ャ{F0:2909}{SLOT:2022}{00}。{F0:158}{F0:162}无效{01}",
-   "zh_hex": "e8d1e7fbeab1e071fb5de7060003f09ef0a2ea04e9ed01"
+   "zh_hex": "e8d1e7fbeab0e071fb5de7060003f09ef0a2ea04e9ed01"
   },
   {
    "offset": "0x1c22",
@@ -1112,13 +1112,13 @@
    "offset": "0x1c3f",
    "size": 101,
    "zh": "。命中率ャ{F0:2774}{SLOT:2022}{00}。見击ャ{F0:2774}{SLOT:2022}{00}。{F0:158}{F0:162}无效{00}。{00}。{00}。{00}命中率ャ{F0:2909}{SLOT:2022}{00}。見击ャ{F0:2774}{SLOT:2022}{00}。{F0:158}{F0:162}无效{00}。{00}。{00}。{00}攻击ャ{F0:2909}{SLOT:2022}{00}。{F0:158}{F0:162}无效",
-   "zh_hex": "03e8d1e7fbeab1e071fad6e70600039ae875e071fad6e7060003f09ef0a2ea04e9ed00030003000300e8d1e7fbeab1e071fb5de70600039ae875e071fad6e7060003f09ef0a2ea04e9ed00030003000300e9eae875e071fb5de7060003f09ef0a2ea04e9ed"
+   "zh_hex": "03e8d1e7fbeab0e071fad6e70600039ae875e071fad6e7060003f09ef0a2ea04e9ed00030003000300e8d1e7fbeab0e071fb5de70600039ae875e071fad6e7060003f09ef0a2ea04e9ed00030003000300e9eae875e071fb5de7060003f09ef0a2ea04e9ed"
   },
   {
    "offset": "0x1cab",
    "size": 22,
    "zh": "。指挥范围内{00}。持续、回合",
-   "zh_hex": "03e9c9e9cceb63e8e6e8660003e9c8eb2902e8e3e8c2"
+   "zh_hex": "03e9c9e9cceb62e8e6e8660003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x1cce",
@@ -1130,7 +1130,7 @@
    "offset": "0x1cd6",
    "size": 119,
    "zh": "。攻击ャ{F0:2909}{SLOT:2022}{00}。{00}暴击{00}。特殊防御无效{00}。{00}。{00}。{00}。{00}{00}攻击ャ{F0:2774}{SLOT:2022}{00}。暴击{01}{01}{00}。{F0:158}{F0:162}无效{01}{00}。{00}。{00}。{00}攻击ャ{F0:2774}{SLOT:2022}{00}。暴击{00}。{F0:158}{F0:162}无效{00}。完全回避{00}。{00}。",
-   "zh_hex": "03e9eae875e071fb5de706000300ea14e8750003eaa8ea57ec19e988ea04e9ed00030003000300030000e9eae875e071fad6e7060003ea14e87501010003f09ef0a2ea04e9ed0100030003000300e9eae875e071fad6e7060003ea14e8750003f09ef0a2ea04e9ed0003e92fe85be8e3ebf100030003"
+   "zh_hex": "03e9eae875e071fb5de706000300ea14e8750003eaa7ea57ec18e988ea04e9ed00030003000300030000e9eae875e071fad6e7060003ea14e87501010003f09ef0a2ea04e9ed0100030003000300e9eae875e071fad6e7060003ea14e8750003f09ef0a2ea04e9ed0003e92fe85be8e3ebf000030003"
   },
   {
    "offset": "0x1d5b",
@@ -1166,7 +1166,7 @@
    "offset": "0x1df0",
    "size": 26,
    "zh": "攻击ャ{F0:2774}{SLOT:2022}{00}。暴击{00}。装甲无效",
-   "zh_hex": "e9eae875e071fad6e7060003ea14e8750003eb8deac7ea04e9ed"
+   "zh_hex": "e9eae875e071fad6e7060003ea14e8750003eb8ceac6ea04e9ed"
   },
   {
    "offset": "0x1e0f",
@@ -1178,19 +1178,19 @@
    "offset": "0x1e51",
    "size": 19,
    "zh": "。{F0:158}{F0:162}无效{00}。装甲无效",
-   "zh_hex": "03f09ef0a2ea04e9ed0003eb8deac7ea04e9ed"
+   "zh_hex": "03f09ef0a2ea04e9ed0003eb8ceac6ea04e9ed"
   },
   {
    "offset": "0x1e6c",
    "size": 127,
    "zh": "攻击ャ{F0:2774}{SLOT:2022}{00}。暴击{00}。完全回避{00}。{F0:158}{F0:162}无效{00}。装甲无效{00}。条件{SLOT:2008}高达9{00}。持续{SLOT:2008}出击中{01}{00}。卫星炮{00}。{F0:658}{F0:365}{00}。{00}持续{SLOT:2008}出击中{00}。觉醒{00}。自由{00}。可接弹发私{01}",
-   "zh_hex": "e9eae875e071fad6e7060003ea14e8750003e92fe85be8e3ebf10003f09ef0a2ea04e9ed0003eb8deac7ea04e9ed0003ea2be826e6f8ec51ebd4e01b0003e9c8eb29e6f8e874e875e7fb010003e8a2ea0bea960003f292f16d000300e9c8eb29e6f8e874e875e7fb0003eb95ebfd0003eb51eac60003e8bbb7e97ce8b1a801"
+   "zh_hex": "e9eae875e071fad6e7060003ea14e8750003e92fe85be8e3ebf00003f09ef0a2ea04e9ed0003eb8ceac6ea04e9ed0003ea2be826e6f8ec50ebd3e01b0003e9c8eb28e6f8e874e875e7fb010003e8a2ea0bea960003f292f16d000300e9c8eb28e6f8e874e875e7fb0003eb94ebfc0003eb50eac50003e8bbb7e97ce8b1a801"
   },
   {
    "offset": "0x1ef0",
    "size": 67,
    "zh": "持续{SLOT:2008}出击中{00}。觉醒{00}。自由{00}。力场{00}。可全弹发射{00}。条件{SLOT:2008}59{00}。持续{SLOT:2008}出击体",
-   "zh_hex": "e9c8eb29e6f8e874e875e7fb0003eb95ebfd0003eb51eac60003e889e8ee0003e8bbe85be97ce8b1e9410003ea2be826e6f8e017e01b0003e9c8eb29e6f8e874e875bc"
+   "zh_hex": "e9c8eb28e6f8e874e875e7fb0003eb94ebfc0003eb50eac50003e889e8ee0003e8bbe85be97ce8b1e9410003ea2be826e6f8e017e01b0003e9c8eb28e6f8e874e875bc"
   },
   {
    "offset": "0x1f34",
@@ -1202,7 +1202,7 @@
    "offset": "0x1f44",
    "size": 23,
    "zh": "条件{SLOT:2008}59{00}。持续{SLOT:2008}出击体",
-   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb29e6f8e874e875bc"
+   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb28e6f8e874e875bc"
   },
   {
    "offset": "0x1f5c",
@@ -1214,7 +1214,7 @@
    "offset": "0x1f6c",
    "size": 23,
    "zh": "条件{SLOT:2008}59{00}。持续{SLOT:2008}出击体",
-   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb29e6f8e874e875bc"
+   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb28e6f8e874e875bc"
   },
   {
    "offset": "0x1f84",
@@ -1226,7 +1226,7 @@
    "offset": "0x1f94",
    "size": 23,
    "zh": "条件{SLOT:2008}59{00}。持续{SLOT:2008}出击体",
-   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb29e6f8e874e875bc"
+   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb28e6f8e874e875bc"
   },
   {
    "offset": "0x1fac",
@@ -1238,7 +1238,7 @@
    "offset": "0x1fbc",
    "size": 23,
    "zh": "条件{SLOT:2008}59{00}。持续{SLOT:2008}出击体",
-   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb29e6f8e874e875bc"
+   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb28e6f8e874e875bc"
   },
   {
    "offset": "0x1fd4",
@@ -1250,7 +1250,7 @@
    "offset": "0x1fe4",
    "size": 23,
    "zh": "条件{SLOT:2008}59{00}。持续{SLOT:2008}出击体",
-   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb29e6f8e874e875bc"
+   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb28e6f8e874e875bc"
   },
   {
    "offset": "0x1ffc",
@@ -1262,7 +1262,7 @@
    "offset": "0x200c",
    "size": 23,
    "zh": "条件{SLOT:2008}59{00}。持续{SLOT:2008}出击体",
-   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb29e6f8e874e875bc"
+   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb28e6f8e874e875bc"
   },
   {
    "offset": "0x2024",
@@ -1274,25 +1274,25 @@
    "offset": "0x2034",
    "size": 71,
    "zh": "条件{SLOT:2008}高达9{00}。持续{SLOT:2008}出击中{01}{00}。卫星{00}。{F0:658}{F0:365}{00}。{00}。{00}搭乘{00}。持续{SLOT:2008}出击中{01}{00}。超强化",
-   "zh_hex": "ea2be826e6f8ec51ebd4e01b0003e9c8eb29e6f8e874e875e7fb010003e8a2ea0b0003f292f16d0003000300e9dde8090003e9c8eb29e6f8e874e875e7fb010003ebbfe97de896"
+   "zh_hex": "ea2be826e6f8ec50ebd3e01b0003e9c8eb28e6f8e874e875e7fb010003e8a2ea0b0003f292f16d0003000300e9dde8090003e9c8eb28e6f8e874e875e7fb010003ebbee97de896"
   },
   {
    "offset": "0x2084",
    "size": 27,
    "zh": "搭乘{00}。持续{SLOT:2008}出击中{01}{00}。超强化",
-   "zh_hex": "e9dde8090003e9c8eb29e6f8e874e875e7fb010003ebbfe97de896"
+   "zh_hex": "e9dde8090003e9c8eb28e6f8e874e875e7fb010003ebbee97de896"
   },
   {
    "offset": "0x20a8",
    "size": 27,
    "zh": "搭乘{00}。持续{SLOT:2008}出击中{01}{00}。超强化",
-   "zh_hex": "e9dde8090003e9c8eb29e6f8e874e875e7fb010003ebbfe97de896"
+   "zh_hex": "e9dde8090003e9c8eb28e6f8e874e875e7fb010003ebbee97de896"
   },
   {
    "offset": "0x20cc",
    "size": 23,
    "zh": "条件{SLOT:2008}59{00}。持续{SLOT:2008}出击体",
-   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb29e6f8e874e875bc"
+   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb28e6f8e874e875bc"
   },
   {
    "offset": "0x20e4",
@@ -1304,7 +1304,7 @@
    "offset": "0x20f4",
    "size": 23,
    "zh": "条件{SLOT:2008}59{00}。持续{SLOT:2008}出击体",
-   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb29e6f8e874e875bc"
+   "zh_hex": "ea2be826e6f8e017e01b0003e9c8eb28e6f8e874e875bc"
   },
   {
    "offset": "0x210c",
@@ -1316,37 +1316,37 @@
    "offset": "0x211c",
    "size": 25,
    "zh": "持续{SLOT:2008}出击中{01}{00}。变温柔人格",
-   "zh_hex": "e9c8eb29e6f8e874e875e7fb010003e8b3ea85ea35e81dea3d"
+   "zh_hex": "e9c8eb28e6f8e874e875e7fb010003e8b3ea85ea35e81dea3d"
   },
   {
    "offset": "0x2140",
    "size": 26,
    "zh": "持续{SLOT:2008}出击中{01}{00}。变军人人格{01}",
-   "zh_hex": "e9c8eb29e6f8e874e875e7fb010003e8b3e869e81de81dea3d01"
+   "zh_hex": "e9c8eb28e6f8e874e875e7fb010003e8b3e869e81de81dea3d01"
   },
   {
    "offset": "0x2164",
    "size": 26,
    "zh": "持续{SLOT:2008}出击中{01}{00}。变军人人格{01}",
-   "zh_hex": "e9c8eb29e6f8e874e875e7fb010003e8b3e869e81de81dea3d01"
+   "zh_hex": "e9c8eb28e6f8e874e875e7fb010003e8b3e869e81de81dea3d01"
   },
   {
    "offset": "0x2188",
    "size": 25,
    "zh": "持续{SLOT:2008}出击中{01}{00}。变温柔人格",
-   "zh_hex": "e9c8eb29e6f8e874e875e7fb010003e8b3ea85ea35e81dea3d"
+   "zh_hex": "e9c8eb28e6f8e874e875e7fb010003e8b3ea85ea35e81dea3d"
   },
   {
    "offset": "0x21ac",
    "size": 37,
    "zh": "条件{SLOT:2008}{SLOT:2020}高达{00}。持续{SLOT:2008}出击中{01}{00}。{F0:300}席发动",
-   "zh_hex": "ea2be826e6f8e704ec51ebd40003e9c8eb29e6f8e874e875e7fb010003f12ce376e8b1e88d"
+   "zh_hex": "ea2be826e6f8e704ec50ebd30003e9c8eb28e6f8e874e875e7fb010003f12ce376e8b1e88d"
   },
   {
    "offset": "0x21d6",
    "size": 10,
    "zh": "。{00}对象全队",
-   "zh_hex": "0300e93eebb0e85bec18"
+   "zh_hex": "0300e93eebafe85bec17"
   },
   {
    "offset": "0x21e1",
@@ -1358,31 +1358,31 @@
    "offset": "0x21ef",
    "size": 85,
    "zh": "。{F0:1225}蕾拉{00}。接下全攻击{00}。将伤害{00}。减至、ヒ.{00}。{F0:1000}ャ.{01}{00}。条件卡缪{00}。攻击ャ{F0:2774}{SLOT:2022}{00}。暴击{00}。{F0:158}{F0:162}无效",
-   "zh_hex": "03f4c9eb78e9c30003e9d6e7f2e85be9eae8750003e942e831e9370003e870eb5202e06be0020003f3e8e071e002010003ea2be826e8a1eb2e0003e9eae875e071fad6e7060003ea14e8750003f09ef0a2ea04e9ed"
+   "zh_hex": "03f4c9eb77e9c30003e9d6e7f2e85be9eae8750003e942e831e9370003e870eb5102e06be0020003f3e8e071e002010003ea2be826e8a1eb2d0003e9eae875e071fad6e7060003ea14e8750003f09ef0a2ea04e9ed"
   },
   {
    "offset": "0x2247",
    "size": 27,
    "zh": "。{F0:1225}捷多{00}。对象全队{00}。恢复{F0:3586}{SLOT:2022}",
-   "zh_hex": "03f4c9e9d3e90b0003e93eebb0e85bec180003e999e908fe02e706"
+   "zh_hex": "03f4c9e9d3e90b0003e93eebafe85bec170003e999e908fe02e706"
   },
   {
    "offset": "0x2267",
    "size": 27,
    "zh": "。捷利特{00}。对象全队{00}。恢复{F0:3586}{SLOT:2022}",
-   "zh_hex": "03e9d3e87eeaa80003e93eebb0e85bec180003e999e908fe02e706"
+   "zh_hex": "03e9d3e87eeaa70003e93eebafe85bec170003e999e908fe02e706"
   },
   {
    "offset": "0x2287",
    "size": 19,
    "zh": "。对象全队{00}。恢复{F0:3586}{SLOT:2022}",
-   "zh_hex": "03e93eebb0e85bec180003e999e908fe02e706"
+   "zh_hex": "03e93eebafe85bec170003e999e908fe02e706"
   },
   {
    "offset": "0x22a4",
    "size": 18,
    "zh": "搭乘皇帝{00}。{F0:2910}全回复",
-   "zh_hex": "e9dde809ead6e9620003fb5ee85be8e3e908"
+   "zh_hex": "e9dde809ead5e9620003fb5ee85be8e3e908"
   },
   {
    "offset": "0x22d7",
@@ -1394,7 +1394,7 @@
    "offset": "0x22e8",
    "size": 17,
    "zh": "{F0:1225}玛雅{00}。持续、回合",
-   "zh_hex": "f4c9eab4ec2c0003e9c8eb2902e8e3e8c2"
+   "zh_hex": "f4c9eab3ec2b0003e9c8eb2802e8e3e8c2"
   },
   {
    "offset": "0x2307",
@@ -1406,19 +1406,19 @@
    "offset": "0x2318",
    "size": 18,
    "zh": "持续、回合{00}。捕获{SLOT:2028}。",
-   "zh_hex": "e9c8eb2902e8e3e8c20003e9cfeb6fe70c03"
+   "zh_hex": "e9c8eb2802e8e3e8c20003e9cfeb6ee70c03"
   },
   {
    "offset": "0x2334",
    "size": 85,
    "zh": "攻击ャ{F0:2774}{SLOT:2022}{00}。暴击{01}{01}{00}。将伤害{00}。减至、ヒ·{01}{01}{01}{00}。{00}。{00}命中率ャ{F0:2774}{SLOT:2022}{00}。攻击ャ{F0:2774}{SLOT:2022}{00}。完接俺闘{00}。{F0:158}{F0:162}无效",
-   "zh_hex": "e9eae875e071fad6e7060003ea14e87501010003e942e831e9370003e870eb5202e06b040101010003000300e8d1e7fbeab1e071fad6e7060003e9eae875e071fad6e7060003e92fb788c50003f09ef0a2ea04e9ed"
+   "zh_hex": "e9eae875e071fad6e7060003ea14e87501010003e942e831e9370003e870eb5102e06b040101010003000300e8d1e7fbeab0e071fad6e7060003e9eae875e071fad6e7060003e92fb788c50003f09ef0a2ea04e9ed"
   },
   {
    "offset": "0x2390",
    "size": 39,
    "zh": "对象接队{00}。{F0:1471}爆ャ{F0:2909}{SLOT:2022}{00}。{F0:368}ャ{F0:2774}{00}。攻击ャ{F0:2909}{SLOT:2022}",
-   "zh_hex": "e93eebb0b7ec180003f5bfe4cce071fb5de7060003f170e071fad60003e9eae875e071fb5de706"
+   "zh_hex": "e93eebafb7ec170003f5bfe4cce071fb5de7060003f170e071fad60003e9eae875e071fb5de706"
   }
  ]
 }

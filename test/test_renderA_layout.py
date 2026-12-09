@@ -6,7 +6,8 @@
   with no hole (hazard slots skipped), non-hanzi first, then hanzi in
   code-point order; the free cells are one run above it.
 * renderA-only block (JP band): hanzi only utils.capacity.MODE1_ONLY sources
-  draw, in code-point order; the bank table never hands one out.
+  draw, in code-point order, ending right under the ZH band (its free cells
+  below it); the bank table never hands one out.
 """
 from __future__ import annotations
 
@@ -70,6 +71,14 @@ class RenderALayoutTest(unittest.TestCase):
     def test_block_avoids_cells_text_draws_as_jp_glyphs(self):
         block = {s for s in self.table.values() if s < ZH}
         self.assertEqual(block & R.referenced_jp_cells(self.raw), set())
+
+    def test_block_ends_under_the_zh_band(self):
+        # one run: the block's top is the highest JP-band cell it may take, so
+        # its free cells (the headroom for new mode1-only hanzi) lie below it
+        block = {s for s in self.table.values() if s < ZH}
+        refs = R.referenced_jp_cells(self.raw)
+        top = max(s for s in range(224, ZH) if R.safe(s) and s not in refs)
+        self.assertEqual(max(block), top)
 
     def test_nonhanzi_cells_follow_the_table(self):
         cells = json.loads((REPO / "data/font/nonhanzi_cells.json").read_text(encoding="utf-8"))

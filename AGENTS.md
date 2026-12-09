@@ -154,14 +154,22 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   source draws plus every non-hanzi, packed from 2196 with no hole (non-hanzi
   first, then hanzi in code-point order; hazard slots with token low byte
   0x00/0x15 skipped), the free cells one run above it; the **renderA-only
-  block** (JP band, 981..2195 today) holds, in code-point order, the hanzi only
-  MODE1_ONLY sources draw, in JP-band cells no text draws as a JP glyph.  No
+  block** (JP band, 1033..2195 today) holds, in code-point order, the hanzi only
+  MODE1_ONLY sources draw, in the highest JP-band cells no text draws as a JP
+  glyph: it ends at 2195 right under the ZH band, so the table is one run, and
+  its headroom (the free JP-band cells) lies below it.  Its only holes are
+  hazard slots and cells original JP text still draws (pointer-site strings,
+  the weapon list header, renderB numbers in the description banks).  No
   side tables: `two_byte_zh_bank`, `slot_chars_extra` and the glyph layers
   (`stage_title_glyphs` / `bio_glyphs` / `mode1_glyphs`) are retired.  Two encode
   views (`utils/text_codec.encode_tables`, `Charmap.stage_zh` / `bank_zh`):
   renderA = `one_byte` + `two_byte_zh`; bank = its ZH-band part (trampoline
   surfaces and every source that is not MODE1_ONLY, the dictionary string edits
-  included, where a slot < 2196 may draw renderB).  Encode with the surface's
+  included).  A rewritten DICT_TEXT string edit and the library weapon names
+  draw every hanzi from its registered cell, never the JP cell of the same
+  character (2026-12-09: 失败 / 可动光束炮 drew 失 / 可光束 from JP cells, which
+  mixed two faces and pinned ~110 JP-band cells; gate
+  `zh_prose_registered_glyphs`).  Encode with the surface's
   view; never borrow, never reword around a missing cell.  Gates
   `charmap_surface_tables` (no Chinese payload outside MODE1_ONLY draws a block
   slot), `glyph_identity_consistency` (every character its own distinct cell)
@@ -203,7 +211,8 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   pilot-skill names) are not atlas
   cells: they live in renderB slots owned by `data/font/idname_glyphs.json`
   (identity reuse, else laid out in code-point order over the token-scan-proven
-  unused slots; the scan counts the JP bytes the mode0 files keep, read from the
+  unused slots in ascending order, so the allocation is one run from the bottom
+  and the free cells one run above it — gate `idcmd_name_glyphs` (4b); the scan counts the JP bytes the mode0 files keep, read from the
   JP ROM — 2026-12-09: the 予備 caption template lost 説 to an allocation that
   could not see them); never hand out one of those
   slots to other text.  After editing a name's `zh`, run

@@ -1254,3 +1254,21 @@ allocator itself became canonical (code-point order over the free slots, no
 
 Rule: "unused" means unused by every byte the ROM will hold, not by every byte the
 repo rewrote.
+
+### G19. A Chinese word drawn through JP cells pins the table (2026-12-09)
+Laying both tables out as single runs showed the renderA block (981..2195) broken by
+114 cells original JP text still drew, and the renderB free cells scattered.  103 of
+the pinned JP-band cells came from the DICT_TEXT string edits: translated words kept
+the JP cell of every kanji Chinese shares (失败 = JP 失 + registered 败, 程度, 计画 …),
+and the library weapon names did the same through `{SLOT:n}` (可动光束炮 = JP 可 光 束).
+Those lines mixed two typefaces, and every such cell was a hole the block had to step
+around.  The 133 dictionary tokens and the weapon names now draw registered cells
+(`zh_prose_registered_glyphs` covers both; a dictionary segment equal to the JP entry
+stays JP-kept), the block is anchored at 2195 under the ZH band (1033..2195, 62 holes:
+hazard slots and pointer-site / header / renderB-number pins), and the renderB
+allocator fills free slots in ascending order, so its 525 free cells are one run above
+the allocation.  Fixing the dictionary also freed the renderB cells its macro
+expansions had pinned (free 470 → 525).
+
+Rule: a hanzi in Chinese text has one cell, its registered one, even where a JP cell
+"looks the same"; layout holes are evidence of text that still draws something else.

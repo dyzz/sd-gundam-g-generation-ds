@@ -14,61 +14,61 @@
    "offset": "0xc",
    "size": 56,
    "zh": "威力450以下的光束属性射击无效{00}超过则伤害减轻30%",
-   "zh_hex": "e923e889e002fe02e824e7f2ead5e858ea2ae953e996e941e875ea04e9ed0003ebbfebd5e87ae831e937e870ebcdf659e70600030003"
+   "zh_hex": "e923e889e002fe02e824e7f2ead4e858ea2ae953e996e941e875ea04e9ed0003ebbeebd4e87ae831e937e870ebccf659e70600030003"
   },
   {
    "offset": "0x44",
    "size": 52,
    "zh": "威力250以下光束属性攻击无效{00}超过则伤害减轻20%",
-   "zh_hex": "e923e889ff01e001e824e7f2e858ea2ae953e996e9eae875ea04e9ed0003ebbfebd5e87ae831e937e870ebcdfb5de70600030003"
+   "zh_hex": "e923e889ff01e001e824e7f2e858ea2ae953e996e9eae875ea04e9ed0003ebbeebd4e87ae831e937e870ebccfb5de70600030003"
   },
   {
    "offset": "0x78",
    "size": 36,
    "zh": "威力900以下的实弹属性攻击无效",
-   "zh_hex": "e923e889ff02e001e824e7f2ead5e935e97ce953e996e9eae875ea04e9ed000300030003"
+   "zh_hex": "e923e889ff02e001e824e7f2ead4e935e97ce953e996e9eae875ea04e9ed000300030003"
   },
   {
    "offset": "0x9c",
    "size": 36,
    "zh": "威力900以下的实弹属性攻击无效",
-   "zh_hex": "e923e889ff02e001e824e7f2ead5e935e97ce953e996e9eae875ea04e9ed000300030003"
+   "zh_hex": "e923e889ff02e001e824e7f2ead4e935e97ce953e996e9eae875ea04e9ed000300030003"
   },
   {
    "offset": "0xc0",
    "size": 52,
    "zh": "威力450以下的光束攻击无效{00}超过则伤害减轻30%",
-   "zh_hex": "e923e889e002fe02e824e7f2ead5e858ea2ae9eae875ea04e9ed0003ebbfebd5e87ae831e937e870ebcdf659e70600030003"
+   "zh_hex": "e923e889e002fe02e824e7f2ead4e858ea2ae9eae875ea04e9ed0003ebbeebd4e87ae831e937e870ebccf659e70600030003"
   },
   {
    "offset": "0xf4",
    "size": 80,
    "zh": "{F0:876}450以下的射击攻击无效、{00}超过则伤害减轻30%{00}{F0:876}900以下的实弹格斗攻击也无效",
-   "zh_hex": "f36ce002fe02e824e7f2ead5e941e875e9eae875ea04e9ed7a0003ebbfebd5e87ae831e937e870ebcdf659e7060003f36cff02e001e824e7f2ead5e935e97cea3de9f6e9eae875e80aea04e9ed000003"
+   "zh_hex": "f36ce002fe02e824e7f2ead4e941e875e9eae875ea04e9ed7a0003ebbeebd4e87ae831e937e870ebccf659e7060003f36cff02e001e824e7f2ead4e935e97cea3de9f6e9eae875e80aea04e9ed000003"
   },
   {
    "offset": "0x144",
    "size": 72,
    "zh": "威力450以下光束属性射击无效{00}超过则伤害减轻30%{00}仅{F0:94}及强化人可用",
-   "zh_hex": "e923e889e002fe02e824e7f2e858ea2ae953e996e941e875ea04e9ed0003ebbfebd5e87ae831e937e870ebcdf659e7060003e81ef05ee8ade97de896e81de8bbeac4000000030000"
+   "zh_hex": "e923e889e002fe02e824e7f2e858ea2ae953e996e941e875ea04e9ed0003ebbeebd4e87ae831e937e870ebccf659e7060003e81ef05ee8ade97de896e81de8bbeac3000000030000"
   },
   {
    "offset": "0x18c",
    "size": 44,
    "zh": "威力450以下攻击无效{00}超过则伤害减轻50%",
-   "zh_hex": "e923e889e002fe02e824e7f2e9eae875ea04e9ed0003ebbfebd5e87ae831e937e870ebcdfe02e70600030003"
+   "zh_hex": "e923e889e002fe02e824e7f2e9eae875ea04e9ed0003ebbeebd4e87ae831e937e870ebccfe02e70600030003"
   },
   {
    "offset": "0x1b8",
    "size": 32,
    "zh": "有30%概率完全回避所有攻击",
-   "zh_hex": "ea1af659e706ea48eab1e92fe85be8e3ebf1e9b1ea1ae9eae875000300030003"
+   "zh_hex": "ea1af659e706ea48eab0e92fe85be8e3ebf0e9b1ea1ae9eae875000300030003"
   },
   {
    "offset": "0x1d8",
    "size": 48,
    "zh": "有25%概率完全回避所有攻击{00}仅{F0:94}及强化人可用",
-   "zh_hex": "ea1aff01e706ea48eab1e92fe85be8e3ebf1e9b1ea1ae9eae8750003e81ef05ee8ade97de896e81de8bbeac400030003"
+   "zh_hex": "ea1aff01e706ea48eab0e92fe85be8e3ebf0e9b1ea1ae9eae8750003e81ef05ee8ade97de896e81de8bbeac300030003"
   },
   {
    "offset": "0x208",
@@ -80,61 +80,61 @@
    "offset": "0x224",
    "size": 32,
    "zh": "以40%概率完全回避所有攻击",
-   "zh_hex": "e824fad6e706ea48eab1e92fe85be8e3ebf1e9b1ea1ae9eae875000300030003"
+   "zh_hex": "e824fad6e706ea48eab0e92fe85be8e3ebf0e9b1ea1ae9eae875000300030003"
   },
   {
    "offset": "0x244",
    "size": 44,
    "zh": "威力350以下攻击无效{00}超过则伤害减轻20%",
-   "zh_hex": "e923e88904fe02e824e7f2e9eae875ea04e9ed0003ebbfebd5e87ae831e937e870ebcdfb5de70600030003"
+   "zh_hex": "e923e88904fe02e824e7f2e9eae875ea04e9ed0003ebbeebd4e87ae831e937e870ebccfb5de70600030003"
   },
   {
    "offset": "0x270",
    "size": 52,
    "zh": "威力350以下光束属性攻击无效{00}超过则伤害减轻20%",
-   "zh_hex": "e923e88904fe02e824e7f2e858ea2ae953e996e9eae875ea04e9ed0003ebbfebd5e87ae831e937e870ebcdfb5de70600030003"
+   "zh_hex": "e923e88904fe02e824e7f2e858ea2ae953e996e9eae875ea04e9ed0003ebbeebd4e87ae831e937e870ebccfb5de70600030003"
   },
   {
    "offset": "0x2a4",
    "size": 48,
    "zh": "威力450以下的攻击无效{00}超过则伤害减轻50%",
-   "zh_hex": "e923e889e002fe02e824e7f2ead5e9eae875ea04e9ed0003ebbfebd5e87ae831e937e870ebcdfe02e70600030003"
+   "zh_hex": "e923e889e002fe02e824e7f2ead4e9eae875ea04e9ed0003ebbeebd4e87ae831e937e870ebccfe02e70600030003"
   },
   {
    "offset": "0x2d4",
    "size": 48,
    "zh": "威力450以下的攻击无效{00}超过则伤害减轻50%",
-   "zh_hex": "e923e889e002fe02e824e7f2ead5e9eae875ea04e9ed0003ebbfebd5e87ae831e937e870ebcdfe02e70600030003"
+   "zh_hex": "e923e889e002fe02e824e7f2ead4e9eae875ea04e9ed0003ebbeebd4e87ae831e937e870ebccfe02e70600030003"
   },
   {
    "offset": "0x304",
    "size": 48,
    "zh": "威力300以下的攻击无效{00}超过则伤害减轻10%",
-   "zh_hex": "e923e889f659e001e824e7f2ead5e9eae875ea04e9ed0003ebbfebd5e87ae831e937e870ebcdfad5e70600030003"
+   "zh_hex": "e923e889f659e001e824e7f2ead4e9eae875ea04e9ed0003ebbeebd4e87ae831e937e870ebccfad5e70600030003"
   },
   {
    "offset": "0x334",
    "size": 48,
    "zh": "威力300以下的攻击无效{00}超过则伤害减轻20%",
-   "zh_hex": "e923e889f659e001e824e7f2ead5e9eae875ea04e9ed0003ebbfebd5e87ae831e937e870ebcdfb5de70600030003"
+   "zh_hex": "e923e889f659e001e824e7f2ead4e9eae875ea04e9ed0003ebbeebd4e87ae831e937e870ebccfb5de70600030003"
   },
   {
    "offset": "0x364",
    "size": 48,
    "zh": "威力400以下的攻击无效{00}超过则伤害减轻20%",
-   "zh_hex": "e923e889fad6e001e824e7f2ead5e9eae875ea04e9ed0003ebbfebd5e87ae831e937e870ebcdfb5de70600030003"
+   "zh_hex": "e923e889fad6e001e824e7f2ead4e9eae875ea04e9ed0003ebbeebd4e87ae831e937e870ebccfb5de70600030003"
   },
   {
    "offset": "0x394",
    "size": 48,
    "zh": "威力550以下射击攻击无效{00}超过则伤害减轻50%",
-   "zh_hex": "e923e889e003fe02e824e7f2e941e875e9eae875ea04e9ed0003ebbfebd5e87ae831e937e870ebcdfe02e70600030003"
+   "zh_hex": "e923e889e003fe02e824e7f2e941e875e9eae875ea04e9ed0003ebbeebd4e87ae831e937e870ebccfe02e70600030003"
   },
   {
    "offset": "0x3c4",
    "size": 52,
    "zh": "（可变相位转移装甲）{00}{F0:876}900以下的实弹属性攻击无效",
-   "zh_hex": "7de8bbe8b3eadde837ebc9eafbeb8deac77e0003f36cff02e001e824e7f2ead5e935e97ce953e996e9eae875ea04e9ed00030003"
+   "zh_hex": "7de8bbe8b3eadce837ebc8eafaeb8ceac67e0003f36cff02e001e824e7f2ead4e935e97ce953e996e9eae875ea04e9ed00030003"
   },
   {
    "offset": "0x3f8",

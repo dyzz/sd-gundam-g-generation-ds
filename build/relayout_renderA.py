@@ -11,9 +11,10 @@ rebuilds it in canonical order and rewrites every committed payload to match:
   one run at the top of the band.
 * **renderA-only block (JP band)** — every hanzi only ``utils.capacity.MODE1_ONLY``
   sources draw (dialogue, briefings, events, cut-ins, barks, bios, ID details),
-  in code-point order, in the tightest window of JP-band cells no text draws
+  in code-point order, in the highest JP-band cells no text draws
   (``utils.capacity.glyph_report`` jp_free, plus the cells the table itself
-  holds now).  The renderB path never reads these numbers as atlas cells.
+  holds now): it ends at 2195, right under the ZH band, so the table is one
+  run and the free JP-band cells (its headroom) lie below it.  The renderB path never reads these numbers as atlas cells.
 
 Characters nothing uses are unregistered (their cells return to the JP ROM's
 own cell / a blank cell when the atlas is regenerated), the bank-only cells
@@ -266,8 +267,9 @@ def plan(cm: dict, built: Path, jp: Path) -> tuple[dict[str, int], list[str]]:
     n = len(only1)
     if n > len(cand):
         raise SystemExit(f"{n} renderA-only characters, {len(cand)} free JP-band cells")
-    i = min(range(len(cand) - n + 1), key=lambda k: (cand[k + n - 1] - cand[k], -k)) if n else 0
-    block = cand[i:i + n]
+    # the n highest free cells: the block ends at 2195, right under the ZH
+    # band, so the renderA table is one run and its free cells stay below it
+    block = cand[len(cand) - n:]
     new = {c: s for c, s in zip(order, zh_slots)}
     new.update({c: s for c, s in zip(only1, block)})
     for c in SUPPORT_CAVE_CHARS:

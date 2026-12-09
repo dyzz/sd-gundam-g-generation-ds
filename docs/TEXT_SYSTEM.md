@@ -66,8 +66,11 @@ different glyph on renderB (§3; `utils/text_codec.encode_tables`).
 character a non-`MODE1_ONLY` source draws plus every non-hanzi, packed without a hole
 (non-hanzi first, then hanzi in code-point order; tokens with low byte 0x00/0x15
 skipped) with the free cells in one run above; the **renderA-only block** (JP band,
-981..2195 today) holds, in code-point order, the hanzi only mode1 sources draw, in
-JP-band cells no text draws as a JP glyph.  Every registered hanzi is drawn from **GameHanFont 12px**
+1033..2195 today) holds, in code-point order, the hanzi only mode1 sources draw, in
+the highest JP-band cells no text draws as a JP glyph: it ends at 2195 right under the
+ZH band, so the whole table is one run (block + ZH band), with its two headrooms at
+its two ends (free ZH cells above, free JP-band cells below).  The block's only holes
+are hazard slots and cells original JP text still draws.  Every registered hanzi is drawn from **GameHanFont 12px**
 (kiler398/GameHanFont @ `8704b7a`, `glyphs/12px/fullwidth.txt`, SIL OFL 1.1,
 `data/font/OFL-GameHanFont.txt`; its hanzi are Fusion Pixel 12px, `data/font/OFL-FusionPixel.txt`).
 A hanzi outside its GB2312-1 set (Japanese forms such as 機 議, rare characters such as
@@ -272,9 +275,11 @@ the translation does too, and one glyph per character serves every source.
 `build/generate_idname_glyphs.py` collects the characters of all sources (the
 description banks and the hangar parts included); a character whose renderB
 identity is already itself reuses that slot, the rest are laid out in code-point
-order over the free slots — slots no other mode0 text draws, counting the JP bytes
-the mode0 files keep (`utils/capacity.jp_kept`, read from the JP ROM).
-`build/encode_renderb_names.py` then rewrites the payloads.
+order over the free slots in ascending order — slots no other mode0 text draws,
+counting the JP bytes the mode0 files keep (`utils/capacity.jp_kept`, read from the JP
+ROM).  The allocation is one run from slot 224 (interrupted only by reuse slots and
+cells other text draws) and the free cells, the headroom, one run above it (gate
+`idcmd_name_glyphs` (4b)).  `build/encode_renderb_names.py` then rewrites the payloads.
 
 The JP game draws every ID-command name (the 名台词 title) through the trampoline
 with renderB: 8px advance, kanji ink in a 7×12 box (columns 1..7, rows 2..13, shadow

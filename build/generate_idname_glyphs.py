@@ -11,8 +11,9 @@ For every Chinese character those names use:
   1. a renderB slot whose identity is already that character is reused
      (the cell is redrawn in the same 8x12 face; the character does not change);
   2. the rest are laid out canonically, in code-point order (the fullwidth
-     Latin twins last), over the free slots in ascending order (slots with a
-     known renderB identity first): renderB slots whose identity is not a
+     Latin twins last), over the free slots in ascending order (the table
+     fills one run from slot 224; the free cells stay one run above it, the
+     headroom): renderB slots whose identity is not a
      Latin/digit/punctuation glyph, that no other text draws
      (utils.idcmd_names.live_slots on the given ROM, the JP bytes the mode0
      files keep included), and whose token is safe.  The layout is a function
@@ -191,9 +192,9 @@ def main() -> int:
             slots[identity[c][0]] = (c, True)
     taken = set(slots)
     # 2. canonical: the rest in code-point order (twins last) over the free
-    #    slots, identified renderB cells first, then never-identified ones
-    pool = sorted((s for s in range(224, IN.RENDERB_SLOTS) if s not in taken and poolable(s)),
-                  key=lambda s: (str(s) not in rc, s))
+    #    slots in ascending order, so the table fills one run from the bottom
+    #    and every free cell is left in one run above it (the headroom)
+    pool = sorted(s for s in range(224, IN.RENDERB_SLOTS) if s not in taken and poolable(s))
     todo = [c for c in cjk if c not in identity]
     if len(todo) > len(pool):
         raise SystemExit(f"{len(todo)} characters need a slot, only {len(pool)} free")
