@@ -1,5 +1,5 @@
 {
- "_about": "Character mapping for the game's glyph atlas text encoding. one_byte: char -> 1-byte code (0x00-0xDF; the code IS the glyph slot; 0x01 is reserved as a control code). two_byte_zh: char -> glyph slot for the added Chinese glyphs; encoded as the 2-byte token 0xE0xx/0xExxx with slot = ((hi-0xE0)<<8|lo)+224. jp_slot_chars: decode aid, glyph slot -> char for the original Japanese glyph slots (224-2195). Macro tokens 0xF0xx reference the dictionary tables in the code binary (see docs/TEXT_SYSTEM.md). jp_slot_chars is the identity of each JP-band cell as the JAPANESE ROM draws it, verified against that ROM's own atlas; build/regenerate_gamehanfont_atlas.py --jp keeps every unregistered JP-band cell byte-identical to the JP ROM (gate jp_band_cells), so the label holds on both ROMs. slot_chars_extra: decode-only identities of unregistered ZH-band cells (never encode targets).",
+ "_about": "Character mapping for the game's glyph atlas text encoding. one_byte: char -> 1-byte code (0x00-0xDF; the code IS the glyph slot; 0x01 is reserved as a control code). Two encode tables, one per font path (docs/TEXT_SYSTEM.md §3): the renderA table (stage surfaces: dialogue, briefings, bios, barks, cut-ins draw every slot from the 12x12 atlas) = one_byte + two_byte_zh; the bank table (trampoline surfaces: slots < 2196 draw the renderB 8x16 font) = the renderB one-byte identities a record's JP span proves + the ZH-band (>= 2196) part of two_byte_zh + two_byte_zh_bank. The ZH band is one atlas cell for both paths, so it is stored once. two_byte_zh_bank holds only characters whose renderA slot is a JP-band cell (a mint) and that bank-path text also needs: their ZH-band cell (>= 2196, drawn from the character by build/regenerate_gamehanfont_atlas.py). two_byte_zh: char -> glyph slot for the added Chinese glyphs (renderA table); encoded as the 2-byte token 0xE0xx/0xExxx with slot = ((hi-0xE0)<<8|lo)+224. jp_slot_chars: decode aid, glyph slot -> char for the original Japanese glyph slots (224-2195). Macro tokens 0xF0xx reference the dictionary tables in the code binary (see docs/TEXT_SYSTEM.md). jp_slot_chars is the identity of each JP-band cell as the JAPANESE ROM draws it, verified against that ROM's own atlas; build/regenerate_gamehanfont_atlas.py --jp keeps every unregistered JP-band cell byte-identical to the JP ROM (gate jp_band_cells), so the label holds on both ROMs. slot_chars_extra: decode-only identities of unregistered ZH-band cells (never encode targets).",
  "jp_slot_chars": {
   "10": "（",
   "100": "タ",
@@ -2406,7 +2406,6 @@
   "3381": "昔",
   "3389": "栽",
   "3439": "富",
-  "3496": "暖",
   "3505": "柄",
   "3552": "菜",
   "3573": "锡",
@@ -2746,7 +2745,6 @@
   "交": 2369,
   "亦": 4286,
   "产": 3301,
-  "亨": 806,
   "享": 3302,
   "京": 2288,
   "亮": 2946,
@@ -4941,5 +4939,15 @@
   "惫": 3124,
   "敕": 3133,
   "晋": 3146
+ },
+ "two_byte_zh_bank": {
+  "较": 2769,
+  "泛": 2792,
+  "兄": 3221,
+  "南": 3224,
+  "暖": 3496,
+  "征": 3506,
+  "屡": 3827,
+  "辩": 3986
  }
 }

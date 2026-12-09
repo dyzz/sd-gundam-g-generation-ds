@@ -340,7 +340,8 @@ ZH_BAND = 2196                     # atlas slots >= this are the ZH band
 @lru_cache(maxsize=None)
 def _zh_band(data_dir: Path) -> dict[int, str]:
     cm = json.loads((data_dir / "charmap.json").read_text())
-    return {int(s): ch for ch, s in cm["two_byte_zh"].items() if int(s) >= ZH_BAND}
+    from . import text_codec as tc
+    return {s: ch for ch, s in tc.encode_tables(cm)[1].items()}       # the bank table
 
 
 

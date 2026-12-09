@@ -49,7 +49,10 @@ Two fixed-cell fonts; **rendered width = glyph count × advance** (no proportion
 Japanese glyphs (the JP in-image atlas had exactly 2,196); slots **2196–4319** are the added
 Chinese glyphs. The charmap (char ↔ slot, in the build data) is the single source of truth
 for encoding; slot bitmaps in the ROM are the single source of truth for decoding (see
-`LESSONS_LEARNED.md` D1). Every hanzi that Chinese text encodes (all `two_byte_zh`
+`LESSONS_LEARNED.md` D1). There are two encode tables, one per render path: renderA
+(`two_byte_zh`, any band) and bank (its ZH-band part + `two_byte_zh_bank`), because a
+slot < 2196 is a different glyph on renderB (§3; `utils/text_codec.encode_tables`).
+Every hanzi that Chinese text encodes (all `two_byte_zh` / `two_byte_zh_bank`
 ideographs, JP-band shared cells included) is drawn from **GameHanFont 12px**
 (kiler398/GameHanFont @ `8704b7a`, `glyphs/12px/fullwidth.txt`, SIL OFL 1.1,
 `data/font/OFL-GameHanFont.txt`; its hanzi are Fusion Pixel 12px, `data/font/OFL-FusionPixel.txt`).

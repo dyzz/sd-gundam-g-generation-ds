@@ -51,6 +51,8 @@ def load_identities() -> Ident:
     zhv = dict(jpv)
     for ch, s in cm["two_byte_zh"].items():
         zhv[int(s)] = ch
+    for ch, s in cm.get("two_byte_zh_bank", {}).items():   # bank-table ZH cells
+        zhv[int(s)] = ch
     rb: dict[int, str] = {}
     rc = json.loads((DATA_DIR / "renderb_charset.json").read_text())["slots"]
     for s, info in rc.items():

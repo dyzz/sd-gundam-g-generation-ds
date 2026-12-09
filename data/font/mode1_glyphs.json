@@ -6118,6 +6118,7 @@
     "data/zh/stages/_STG08A.json",
     "data/zh/stages/_STG10A.json",
     "data/zh/stages/_STG11B.json",
+    "data/zh/stages/_STG14B_2.json",
     "data/zh/stages/_STG21B.json",
     "data/zh/stages/_STG22B.json",
     "data/zh/stages/_STGSP3A.json",
@@ -7139,20 +7140,6 @@
    "old_cell_sha256": "0575ecaf8f8925a71eb786e7c23914a3dfc0d457acabd035891bb94b74483cfa",
    "new_cell_sha256": "ab11f946d400298b1f6cf6b4f31059fc03f50d27fddcf8154dd432c45bb7d314",
    "cell_hex": "24240964559595a6a9a6552524a926945525a5a926665595a45aaa24a409652996aa0aa8"
-  },
-  {
-   "char": "亨",
-   "slot": 806,
-   "from_slot": 3677,
-   "old_identity": "魂",
-   "allowed_text_sources": [
-    "data/zh/stages/_STG09.json",
-    "data/zh/stages/_STG10A.json",
-    "data/zh/stages/_STG11A.json"
-   ],
-   "old_cell_sha256": "521007be05120deaa790ec87325014313703f79358befa44288f88508acba6be",
-   "new_cell_sha256": "9165c512ab8c64895037ef729d5eb8dc83af8f5a53454338d46009f468ad2a5e",
-   "cell_hex": "0024005555959aaaa9900009505509a0aa0a545509a86a0a00940200a400402500802a00"
   },
   {
    "char": "泄",
@@ -9730,7 +9717,6 @@
    "from_slot": 3946,
    "old_identity": "誓",
    "allowed_text_sources": [
-    "data/zh/event_text.json",
     "data/zh/files/library/character_bios.json",
     "data/zh/files/library/unit_bios.json",
     "data/zh/placements/briefing_blobs.json",
@@ -10160,6 +10146,7 @@
    "from_slot": 3987,
    "old_identity": "善",
    "allowed_text_sources": [
+    "data/zh/files/library/unit_bios.json",
     "data/zh/stages/_STG15B.json",
     "data/zh/stages/_STG16A.json",
     "data/zh/stages/_STG24A.json",

@@ -24,8 +24,11 @@ and every JP-band cell that Chinese text does not use stay byte-identical):
   mints for hanzi only mode1 text draws.  Each moved character's old ZH cell
   (``from_slot``) keeps its GameHanFont cell in the base atlas.
 
-After composition every ``two_byte_zh`` hanzi slot of the effective atlas holds
-its GameHanFont cell (asserted).  ``gamehanfont_cells.json`` records the
+* the bank table (``two_byte_zh_bank``): the ZH-band cell of each hanzi whose
+  renderA slot is a JP-band mint, drawn from the character.
+
+After composition every ``two_byte_zh`` / ``two_byte_zh_bank`` hanzi slot of
+the effective atlas holds its GameHanFont cell (asserted).  ``gamehanfont_cells.json`` records the
 hashes and the Fusion-fallback characters; ``--check-atlas`` re-verifies the
 committed files without the font sources.
 """
@@ -86,6 +89,13 @@ def registry() -> dict[str, int]:
     return {char: int(slot) for char, slot in raw.items() if is_hanzi(char)}
 
 
+def bank_registry() -> dict[str, int]:
+    """The bank table's own cells (charmap ``two_byte_zh_bank``): the ZH-band
+    cell of a hanzi whose renderA slot is a JP-band mint."""
+    raw = json.loads(CHARMAP_PATH.read_text(encoding="utf-8")).get("two_byte_zh_bank", {})
+    return {char: int(slot) for char, slot in raw.items() if is_hanzi(char)}
+
+
 def jp_atlas(jp_rom: Path) -> bytes:
     """The JAPANESE ROM's own 12x12 atlas (JP band 0..2195)."""
     import ndspy.rom
@@ -97,8 +107,9 @@ def jp_atlas(jp_rom: Path) -> bytes:
 def compose(font: GameHanFont, base: bytes, jp: bytes) -> dict[str, bytes]:
     """Return {repo-relative path: new bytes} for every generated artifact."""
     zh = registry()
+    bank = bank_registry()
     registered = {int(s) for s in json.loads(
-        CHARMAP_PATH.read_text(encoding="utf-8"))["two_byte_zh"].values()}
+        CHARMAP_PATH.read_text(encoding="utf-8"))["two_byte_zh"].values()} | set(bank.values())
     title = json.loads(TITLE_PLAN_PATH.read_text(encoding="utf-8"))
     bio = (json.loads(BIO_PLAN_PATH.read_text(encoding="utf-8"))
            if BIO_PLAN_PATH.exists() else None)
@@ -130,8 +141,13 @@ def compose(font: GameHanFont, base: bytes, jp: bytes) -> dict[str, bytes]:
                 identity[slot] = old
             continue
         identity[slot] = char
+    for char, slot in bank.items():      # the bank table's ZH cells (a vacated
+        if identity.get(slot, char) != char or slot in owned:   # mint cell included)
+            raise ValueError(f"bank-table cell {slot} for {char!r} is owned by "
+                             f"{identity.get(slot)!r}")
+        identity[slot] = char
     if mode1:                            # a moved character's old ZH cell stays its own
-        for m in mode1["mints"]:
+        for m in mode1["mints"]:         # until something re-registers it
             identity.setdefault(int(m["from_slot"]), m["char"])
     for move in title["moves"]:          # a moved character's old ZH cell
         if int(move["from_slot"]) not in mint_slots:
@@ -185,7 +201,8 @@ def compose(font: GameHanFont, base: bytes, jp: bytes) -> dict[str, bytes]:
             mint["cell_hex"] = payload.hex()
         effective = font_atlas.compose_mode1_glyphs(effective, mode1)
 
-    bad = [c for c, s in zh.items() if _cell(effective, s) != font.cell(c)]
+    bad = [c for c, s in list(zh.items()) + list(bank.items())
+           if _cell(effective, s) != font.cell(c)]
     if bad:
         raise ValueError(f"effective atlas hanzi not on GameHanFont: {''.join(bad[:40])}")
 
@@ -200,7 +217,8 @@ def compose(font: GameHanFont, base: bytes, jp: bytes) -> dict[str, bytes]:
         "baseline": {"commit": BASELINE_COMMIT, "atlas_sha256": BASELINE_ATLAS_SHA256},
         "base_atlas_sha256": sha256(new_base),
         "effective_atlas_sha256": sha256(effective),
-        "counts": {"registered_hanzi": len(zh), "fusion_fallback": len(fusion),
+        "counts": {"registered_hanzi": len(zh), "bank_table_hanzi": len(bank),
+                   "fusion_fallback": len(fusion),
                    "base_cells_redrawn": len(identity),
                    "jp_cells_restored": len(restored)},
         "fusion_fallback_chars": "".join(fusion),

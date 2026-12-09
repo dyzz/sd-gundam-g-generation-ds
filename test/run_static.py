@@ -57,6 +57,7 @@ in-game failure the gate protects against.
   id_command_names            ID-command name/summary/detail garbage or coverage loss
   idcmd_name_glyphs           8x12 ID-name glyphs missing / their renderB slots garbling other text
   payload_text_consistency    briefing/dialogue bytes drawing another glyph than the text (辉抽/对柄)
+  charmap_surface_tables      a JP-band mint token in a source the renderB path may draw (南 442 = 亮 there)
   jp_band_cells               an unregistered JP-band atlas cell drawn differently from the JP ROM (946 讐/重)
   zh_prose_registered_glyphs  renderA Chinese prose drawing a hanzi from an unregistered JP cell (传拶/目光短衍)
   name_pointer_band           the 出击/deploy HARD-FREEZE from a unit/pilot name ptr >= 0x02190000
@@ -189,6 +190,7 @@ class Charmap:
         self.jp_slots = {int(k): v for k, v in raw["jp_slot_chars"].items()}
         self.zh_slots = raw["two_byte_zh"]                               # char -> slot
         self.zh_rev = {v: k for k, v in raw["two_byte_zh"].items()}
+        self.zh_rev.update({v: k for k, v in raw.get("two_byte_zh_bank", {}).items()})
         # simplified chars minted into reclaimed JP-band slots (< 2196)
         self.zh_minted_slots = {int(s) for s in raw["two_byte_zh"].values()
                                 if 224 <= int(s) < 2196}
@@ -5511,6 +5513,99 @@ def gate_payload_text_consistency(rep, ctx):
             f"{len(events)} event_text entries draw their text")
 
 
+def _surface_payloads(ctx):
+    """(label, payload, JP reference bytes | None) of every Chinese-intent
+    payload of a data/zh source that is NOT MODE1_ONLY.  A record without a
+    Chinese text field and without a JP reference (sound-mode titles kept as
+    JP bytes by owner ruling) is not Chinese intent; renderB-name registry
+    entries (utils/renderb_names.py) draw the 8x12 name face by design."""
+    from utils import capacity as C
+    from utils import renderb_names as RN
+    from utils.extract import layout as XL
+    skip_ent = RN.skip_entries()
+    out = []
+    zh = REPO / "data/zh"
+    for f in sorted(zh.rglob("*.json")):
+        rel = str(f.relative_to(zh))
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        if C._rel_match(rel, C.MODE1_ONLY) or (isinstance(doc, dict)
+                                                and doc.get("format") == "graphics"):
+            continue
+        if rel == "ui.json":
+            for e in doc["dictionary"]["string_edits"]:
+                raw = bytes.fromhex(e["payload_hex"])
+                at = XL.DICT_TEXT + int(e["offset"], 16)
+                out.append((f"ui.json dictionary@{e['offset']}", raw,
+                            ctx["jp_a9"][at:at + len(raw)]))
+            doc = {k: v for k, v in doc.items() if k != "dictionary"}
+        if f.parent.name == "placements" and f.stem in RN.POOLS:
+            for n, e in enumerate(doc.get("entries", [])):
+                if "payload_hex" in e and (f.stem, n) not in skip_ent:
+                    ref = e.get("old_hex") or e.get("jp_hex")
+                    out.append((f"{rel}@{e.get('offset', n)}", bytes.fromhex(e["payload_hex"]),
+                                bytes.fromhex(ref) if ref else None))
+            continue
+
+        def walk(v):
+            if isinstance(v, dict):
+                ref = v.get("jp_hex") or v.get("old_hex")
+                intent = any(isinstance(v.get(k), str) for k in ("zh", "text", "zh_text"))
+                for k, c in v.items():
+                    if (k.endswith("hex") and k not in ("jp_hex", "old_hex")
+                            and isinstance(c, str) and c and len(c) % 2 == 0
+                            and all(ch in "0123456789abcdefABCDEF" for ch in c)):
+                        if intent or ref:
+                            out.append((rel, bytes.fromhex(c),
+                                        bytes.fromhex(ref) if ref else None))
+                    else:
+                        walk(c)
+            elif isinstance(v, list):
+                for c in v:
+                    walk(c)
+        walk(doc)
+    out += [(label, bytes.fromhex(h), None) for label, h in ctx.get("surface_extra", [])]
+    return out
+
+
+def gate_charmap_surface_tables(rep, ctx):
+    """Two encode tables, one per font path (utils/text_codec.py encode_tables):
+    renderA = two_byte_zh (any band); bank = its ZH-band part + two_byte_zh_bank.
+    Teeth: (1) the tables keep their contract (bank cells ZH-band, hazard-free,
+    owned by one character; only a JP-band renderA character has a bank-only
+    cell); (2) a renderA-only slot (a JP-band registration: a mint or a legacy
+    stage glyph) is drawn by Chinese text only in a utils.capacity MODE1_ONLY
+    source.  Every other source (trampoline banks, the dictionary string edits,
+    unproven pools) is or may be drawn on the renderB path, where that slot
+    number is another glyph (南 = 442 is 亮 there) — such text takes the
+    character's bank-table cell instead.  A token the record's JP bytes
+    already carry is the original renderB glyph, not a mint, and is exempt."""
+    try:
+        cm = text_codec.Charmap()
+    except ValueError as err:
+        rep.add("charmap_surface_tables", False, str(err))
+        return
+    stage_only = {s for s in cm.stage_zh.values() if s < 2196}
+
+    def toks(raw):
+        return {(tok, ln) for _, tok, ln in text_codec.iter_tokens(raw)}
+
+    bad, n = [], 0
+    for label, raw, ref in _surface_payloads(ctx):
+        n += 1
+        keep = toks(ref) if ref else set()
+        for _, tok, ln in text_codec.iter_tokens(raw):
+            if (ln == 2 and 0xE000 <= tok < 0xF000 and tok - 0xDF20 in stage_only
+                    and (tok, ln) not in keep):
+                slot = tok - 0xDF20
+                bad.append(f"{label}: slot {slot} ({cm.slot_to_char.get(slot, '?')})")
+    rep.add("charmap_surface_tables", not bad,
+            f"{len(bad)} renderA-only (JP-band mint) token(s) in Chinese text outside "
+            "mode1 sources: " + "; ".join(bad[:6]) if bad else
+            f"renderA table {len(cm.stage_zh)} / bank table {len(cm.bank_zh)} chars "
+            f"({len(cm.two_byte_zh_bank)} bank-only cells); {n} non-mode1 Chinese "
+            "payloads draw no renderA-only slot")
+
+
 def gate_jp_band_cells(rep, ctx):
     """Every JP-band atlas cell (224..2195) that charmap two_byte_zh does not
     register is byte-identical to the JAPANESE ROM's own cell, so a slot has
@@ -5732,6 +5827,7 @@ GATES = [
     gate_capacity_headroom,
     gate_term_sweeps,
     gate_payload_text_consistency,
+    gate_charmap_surface_tables,
     gate_jp_band_cells,
     gate_zh_prose_registered_glyphs,
     gate_trampoline_latin,
@@ -6155,6 +6251,13 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
         ctx["atlas_override"] = bytes(at)
     expect_fail("an unregistered JP-band cell repainted away from the JP ROM",
                 ["jp_band_cells"], mut_jp_band_repaint)
+
+    def mut_surface_mint(ctx):
+        # the dictionary edit 南西 written with 南's renderA mint (442) instead of
+        # its bank-table cell
+        ctx["surface_extra"] = [("self-test dict", text_codec.encode_slot(442).hex())]
+    expect_fail("a renderA-only mint token in a non-mode1 source",
+                ["charmap_surface_tables"], mut_surface_mint)
 
     def mut_prose_native_cell(ctx):
         # 授 written through the JP label of slot 844, whose cell draws 拶

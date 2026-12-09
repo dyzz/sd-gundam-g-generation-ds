@@ -128,8 +128,8 @@ def _mode0_encode(
     for char in text:
         # Prefer the translated atlas only when it is a trampoline-safe high
         # slot.  This includes the dedicated S/E/D and narrow-paren cells.
-        slot = cm.two_byte_zh.get(char)
-        if slot is not None and slot >= text_codec.ZH_BAND_MIN:
+        slot = cm.bank_zh.get(char)                     # the bank table
+        if slot is not None:
             if cm._token_hazard(slot, allow_low15=True):
                 raise ValueError(f"{label}: hazardous atlas slot {slot} for {char!r}")
             out.extend(text_codec.encode_slot(slot))
@@ -149,8 +149,7 @@ def _mode0_encode(
 
 def _mode0_decode(payload: bytes) -> str:
     cm = text_codec.load_charmap()
-    atlas = {slot: char for char, slot in cm.two_byte_zh.items()
-             if slot >= text_codec.ZH_BAND_MIN}
+    atlas = {slot: char for char, slot in cm.bank_zh.items()}
     renderb = json.loads((DATA / "renderb_charset.json").read_text(encoding="utf-8"))["slots"]
     direct_rev = {value: char for char, value in MODE0_DIRECT.items()}
     out = []

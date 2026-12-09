@@ -135,7 +135,22 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 
 ## Glyph minting / slot registry (charmap + atlas move together)
 
-* `data/charmap.json two_byte_zh` = the ENCODABLE registry; `jp_slot_chars` =
+* **Two encode tables, one per font path** (`utils/text_codec.encode_tables`,
+  `Charmap.stage_zh` / `Charmap.bank_zh`): the **renderA table** = `one_byte` +
+  `two_byte_zh` (stage surfaces: every slot draws the 12x12 atlas, so JP-band
+  mints are legal); the **bank table** = the ZH-band (>= 2196) part of
+  `two_byte_zh` + `two_byte_zh_bank` (trampoline surfaces and every source that
+  is not `utils.capacity.MODE1_ONLY` — the dictionary string edits included —
+  where a slot < 2196 may draw renderB).  The ZH band is one atlas cell for both
+  paths, so it is stored once.  `two_byte_zh_bank` holds only characters whose
+  renderA slot is a JP-band mint and that bank-path text needs (2026-12-09: 南 is
+  442 on renderA — 亮 on renderB — and 3224 on the bank table).  Encode with
+  the surface's table; never borrow the other one, never reword around a
+  missing cell: register it in the table that lacks it (a vacated mint cell is
+  a fine bank-table cell) and rerun the regenerator.  Gate
+  `charmap_surface_tables` enforces the table contract and that no Chinese
+  payload outside MODE1_ONLY draws a renderA-only slot.
+* `data/charmap.json two_byte_zh` = the renderA registry; `jp_slot_chars` =
   the JP ROM's own identity of every JP-band cell, verified against the JP
   bitmaps (coverage denominator — a JP-band slot keeps its truthful JP label even
   when reclaimed); `slot_chars_extra` = ZH-band decode-only identities only
@@ -146,7 +161,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   because a registered character or a recorded mint owns it.  Never repaint a
   JP-band cell by hand (2026-12-08: 95 unrecorded repaints, e.g. 946 讐→重,
   were restored).
-* **A hanzi in Chinese text is encoded ONLY through `two_byte_zh`** (cells the
+* **A hanzi in Chinese text is encoded ONLY through its surface's table** (cells the
   regenerator draws from the character itself).  Never through a native JP-band
   cell: it is a JP glyph (844 draws 拶, not 授), and mints repaint it (1136 = 衍,
   not 浅).  `Charmap.slot_of` returns None for an
@@ -204,7 +219,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 
 `build/build.py` from a clean tree (strict manifest verify; refresh via
 `build/refresh_manifest.py` after intended data changes), then:
-1. `test/run_static.py <rom>` — ALL 72 gates, including the ratchets
+1. `test/run_static.py <rom>` — ALL 73 gates, including the ratchets
    (`translation_coverage`, `unit_weapon_names`, `id_command_names`,
    `bank_onebyte_regression`, `autoload_bank_loader_safety`),
    `pool_trampoline_tokens` (zero JP-band 2-byte
