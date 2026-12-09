@@ -394,13 +394,30 @@ def bank_records(data_dir: Path = DATA_DIR):
                 yield name, rec
 
 
+#: hangar parts (names / captions): plain zh, mode0, compiled like the banks
+HANGAR_FILES = {"b6e.bin": "part_names", "b6f.bin": "part_captions"}
+
+
+def hangar_payloads(data_dir: Path = DATA_DIR):
+    """(file, ZH-band payload) of every translated hangar record."""
+    from . import text_codec as tc
+    for name, stem in sorted(HANGAR_FILES.items()):
+        d = json.loads((data_dir / f"zh/files/hangar/{stem}.json").read_text())
+        for rec in d.get("edits", []) + d.get("entries", []):
+            if "zh" in rec:
+                yield name, tc.encode(rec["zh"], allow_low15=True, surface="bank")
+
+
 def bank_texts(data_dir: Path = DATA_DIR) -> list[str]:
-    """The ZH-band characters of the description banks, one string per record."""
+    """The ZH-band characters of the description banks and the hangar parts,
+    one string per record."""
     zb = _zh_band(data_dir)
     out = []
-    for _name, rec in bank_records(data_dir):
+    raws = [bytes.fromhex(rec["zh_hex"]) for _name, rec in bank_records(data_dir)]
+    raws += [raw for _name, raw in hangar_payloads(data_dir)]
+    for raw in raws:
         chars = []
-        for t in _tokens(bytes.fromhex(rec["zh_hex"])):
+        for t in _tokens(raw):
             if len(t) == 2 and t[0] < 0xF0:
                 slot = int.from_bytes(t, "big") - 0xE000 + 224
                 if slot >= ZH_BAND and slot in zb:

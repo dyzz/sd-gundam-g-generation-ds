@@ -20,6 +20,10 @@ it.  A source is only taken off a path when the repository proves it:
   ``_about`` names the reader and its font mode).  The renderB name targets
   of utils/renderb_names.py are registry text and not scanned at all.
 * ``jp_hex`` fields are JP reference bytes, never written to the ROM.
+* The JP bytes a MODE0_ONLY file keeps (the records an ``edits`` file leaves
+  alone, a ``table`` file's ``jp_off`` entries) are mode0 text too: the
+  renderB scan reads them from the JP ROM (``jp_kept``), so a JP-kept
+  string never loses its renderB glyph to a name-face allocation.
 
 Every other source (JP strings the built image still aims at, the dictionary
 string edits, the other pools) counts on both paths.
@@ -66,6 +70,7 @@ MODE0_ONLY = {
     "files/battle/command_effects.json": "description bank, mode0",
     "files/battle/special_abilities.json": "description bank, mode0",
     "files/battle/special_defenses.json": "description bank, mode0",
+    "files/hangar/": "parts list / caption box (b6e/b6f), trampoline mode0",
 }
 REFERENCE_KEYS = frozenset({"jp_hex"})
 
@@ -181,12 +186,38 @@ def _expanders(arm9: bytes):
     return [tc.make_macro_expander(arm9, L.DICT_SYS), tc.make_macro_expander(arm9, L.DICT_TEXT)]
 
 
-def drawn_slots(arm9: bytes, data_dir: Path = DATA_DIR) -> dict[str, set[int]]:
+def jp_kept(jp_file, data_dir: Path = DATA_DIR):
+    """Yield (label, bytes) of the JP bytes every MODE0_ONLY file keeps:
+    an ``edits`` file minus its edited records, a ``table`` file's
+    ``jp_off``/``jp_len`` entries.  ``jp_file(name)`` returns a JP ROM file."""
+    for f in sorted((data_dir / "zh").rglob("*.json")):
+        rel = str(f.relative_to(data_dir / "zh"))
+        if not _rel_match(rel, MODE0_ONLY):
+            continue
+        doc = json.loads(f.read_text())
+        if doc.get("format") == "edits":
+            jp = bytearray(jp_file(doc["file"]))
+            for rec in doc["edits"]:
+                off = int(rec["offset"], 16)
+                jp[off:off + rec["size"]] = bytes(rec["size"])
+            yield f"{rel} (JP-kept)", bytes(jp)
+        elif doc.get("format") == "table":
+            jp = jp_file(doc["file"])
+            for rec in doc["entries"]:
+                if "jp_off" in rec:
+                    off = int(rec["jp_off"], 16)
+                    yield f"{rel}#{rec['index']} (JP-kept)", jp[off:off + rec["jp_len"]] + b"\0"
+
+
+def drawn_slots(arm9: bytes, data_dir: Path = DATA_DIR, *, jp_file) -> dict[str, set[int]]:
     """Slots drawn per path: {"renderb": mode0 or unknown, "atlas": mode1 or
-    unknown}.  Dictionary macros are expanded (depth 6)."""
+    unknown}.  Dictionary macros are expanded (depth 6).  ``jp_file(name)``
+    reads a JP ROM file (the JP bytes MODE0_ONLY files keep, ``jp_kept``)."""
     ex = _expanders(arm9)
     rb: set[int] = set()
     at: set[int] = set()
+    for _label, raw in jp_kept(jp_file, data_dir):
+        IN._scan(raw, rb, ex)
     for path, _label, raw in sources(data_dir):
         acc: set[int] = set()
         IN._scan(raw, acc, ex)
@@ -200,9 +231,9 @@ def drawn_slots(arm9: bytes, data_dir: Path = DATA_DIR) -> dict[str, set[int]]:
     return {"renderb": rb, "atlas": at}
 
 
-def renderb_live(arm9: bytes, data_dir: Path = DATA_DIR) -> set[int]:
+def renderb_live(arm9: bytes, data_dir: Path = DATA_DIR, *, jp_file) -> set[int]:
     """Slots whose renderB cell some non-registry mode0 (or unproven) text draws."""
-    return drawn_slots(arm9, data_dir)["renderb"]
+    return drawn_slots(arm9, data_dir, jp_file=jp_file)["renderb"]
 
 
 # ---------------------------------------------------------------------------
@@ -226,9 +257,9 @@ def _zh_text_chars(data_dir: Path) -> set[str]:
     return chars
 
 
-def glyph_report(arm9: bytes, jp_arm9: bytes, data_dir: Path = DATA_DIR) -> dict:
+def glyph_report(arm9: bytes, jp_arm9: bytes, data_dir: Path = DATA_DIR, *, jp_file) -> dict:
     from . import font_atlas
-    drawn = drawn_slots(arm9, data_dir)
+    drawn = drawn_slots(arm9, data_dir, jp_file=jp_file)
     reg = IN.registry_slots(data_dir)
     rc = json.loads((data_dir / "renderb_charset.json").read_text())["slots"]
     cm = json.loads((data_dir / "charmap.json").read_text())
@@ -328,8 +359,8 @@ def memory_report(jp_arm9: bytes, data_dir: Path = DATA_DIR) -> dict:
     return out
 
 
-def report(arm9: bytes, jp_arm9: bytes, data_dir: Path = DATA_DIR) -> dict:
-    g = glyph_report(arm9, jp_arm9, data_dir)
+def report(arm9: bytes, jp_arm9: bytes, data_dir: Path = DATA_DIR, *, jp_file) -> dict:
+    g = glyph_report(arm9, jp_arm9, data_dir, jp_file=jp_file)
     return {"glyphs": g, "pools": memory_report(jp_arm9, data_dir)}
 
 
@@ -351,8 +382,8 @@ def main(argv=None):
     ap.add_argument("--jp", required=True, help="original JP ROM")
     a = ap.parse_args(argv)
     arm9 = bytes(ndspy.rom.NintendoDSRom.fromFile(a.rom).arm9)
-    jp = bytes(ndspy.rom.NintendoDSRom.fromFile(a.jp).arm9)
-    rep = report(arm9, jp)
+    jrom = ndspy.rom.NintendoDSRom.fromFile(a.jp)
+    rep = report(arm9, bytes(jrom.arm9), jp_file=jrom.getFileByName)
     for k, v in rep["glyphs"].items():
         if not k.startswith("_"):
             print(f"{k:8s} " + "  ".join(f"{a}={b}" for a, b in v.items()))

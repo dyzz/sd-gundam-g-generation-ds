@@ -185,12 +185,15 @@ BANK_SURFACE_FILES = {"1da.bin", "1db.bin", "1df.bin", "1e0.bin"}
 # encoded with the bank table, so a character without a ZH-band cell (or a
 # renderA one-byte, which would draw its renderB glyph) stops the build.
 # Control bytes are written as escapes ({00}{03} = caption line break).
+# Like the description banks, the result is compiled to the renderB name face.
 MODE0_TEXT_FILES = {"b6e.bin", "b6f.bin"}
+#: every file whose text a mode0 reader draws: compiled to the renderB face
+RENDERB_FILES = BANK_SURFACE_FILES | MODE0_TEXT_FILES
 
 
 def text_surface(file_name: str) -> str:
     """Encode surface of a data file's zh text: "bank" for trampoline readers."""
-    return "bank" if file_name in BANK_SURFACE_FILES | MODE0_TEXT_FILES else "stage"
+    return "bank" if file_name in RENDERB_FILES else "stage"
 
 
 def _record_bytes(rec: dict, surface: str = "stage") -> bytes:
@@ -256,9 +259,10 @@ def _btlline_slot(payload: bytes, size: int, jp_slot: bytes, where: str) -> byte
 
 
 def _renderb_bank(payload: bytes) -> bytes:
-    """Description banks draw in mode0 (renderB): their ZH-band hanzi are
-    compiled to the renderB name face (utils/renderb_names.transcode); the
-    zh_hex in data/zh/files/battle stays the ZH-band source."""
+    """Description banks and hangar parts draw in mode0 (renderB): their
+    ZH-band glyphs are compiled to the renderB name face
+    (utils/renderb_names.transcode); the zh / zh_hex in data/zh stays the
+    ZH-band source."""
     from . import renderb_names
     return renderb_names.transcode(payload)
 
@@ -281,7 +285,7 @@ def _build_edits(table: dict, jp: bytes) -> bytes:
                 "must carry zh_hex (byte-preserving; see BANK_SURFACE_FILES note)")
         where = f"{table['file']} edit @{rec['offset']}"
         payload = _record_bytes(rec, text_surface(table["file"]))
-        if is_bank:
+        if table["file"] in RENDERB_FILES:
             payload = _renderb_bank(payload)
         if table["file"] in BTLLINE_FILES and len(payload) <= rec["size"]:
             payload = _btlline_slot(payload, rec["size"], jp[off:off + rec["size"]], where)
@@ -312,6 +316,8 @@ def _build_table(table: dict, jp: bytes) -> bytes:
     for rec in table["entries"]:
         if "zh" in rec or "zh_hex" in rec:
             payload = _record_bytes(rec, surface)
+            if table["file"] in RENDERB_FILES:
+                payload = _renderb_bank(payload)
         else:
             off = int(rec["jp_off"], 16)
             payload = jp[off:off + int(rec["jp_len"])]

@@ -81,8 +81,9 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   effect banks (`1da/1db/1df/1e0` = `data/zh/files/battle/{ability_cards,
   command_effects,special_abilities,special_defenses}.json`, zh_hex REQUIRED,
   build-enforced), the hangar parts banks (`b6e/b6f` = `data/zh/files/hangar/*`:
-  plain `zh` encoded with the bank table, `utils/data_files.MODE0_TEXT_FILES`;
-  the 10 予備 spares keep their JP bytes via `jp_off`/`jp_len`) and
+  plain `zh` encoded with the bank table and compiled to the renderB face like the
+  description banks, `utils/data_files.MODE0_TEXT_FILES`; the 10 予備 spares keep
+  their JP bytes via `jp_off`/`jp_len`) and
   `data/zh/placements/{resident_caves,ui_names_bank,
   battle_name_pool,post_dict_labels,retired_atlas_labels,atlas_tail_labels}.json`.
   **This includes EVERY name pool / label placement**: unit, weapon, pilot and
@@ -201,12 +202,16 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 * Name glyphs (ID-command names, pilot / unit / weapon names, ID summaries and
   pilot-skill names) are not atlas
   cells: they live in renderB slots owned by `data/font/idname_glyphs.json`
-  (identity reuse or token-scan-proven unused); never hand out one of those
+  (identity reuse, else laid out in code-point order over the token-scan-proven
+  unused slots; the scan counts the JP bytes the mode0 files keep, read from the
+  JP ROM — 2026-12-09: the 予備 caption template lost 説 to an allocation that
+  could not see them); never hand out one of those
   slots to other text.  After editing a name's `zh`, run
   `build/generate_idname_glyphs.py --font MZPXorig.ttf --rom <built> --jp <JP ROM>`
   then `build/encode_renderb_names.py`.  The four description banks
-  (1da/1db/1df/1e0) keep ZH-band hanzi in zh_hex; the build compiles them to the
-  renderB face, so edit them as before and regenerate the glyphs.
+  (1da/1db/1df/1e0) keep ZH-band hanzi in zh_hex and the hangar parts plain zh;
+  the build compiles both to the renderB face, so edit them as before and
+  regenerate the glyphs.
 * Glyph and pool headroom: `python -m utils.capacity <built> --jp <JP ROM>` (gate
   `capacity_headroom`).  A renderB slot is taken only by mode0 text; mode1-only
   sources (`utils/capacity.py` `MODE1_ONLY`) read the atlas cell of the same number.

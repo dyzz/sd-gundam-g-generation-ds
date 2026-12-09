@@ -10,12 +10,14 @@ the repo does not ship the font, only the derived cells and the license).
 For every Chinese character those names use:
   1. a renderB slot whose identity is already that character is reused
      (the cell is redrawn in the same 8x12 face; the character does not change);
-  2. otherwise the character keeps the slot it had in the current registry,
-     if that slot is still unused by any other text;
-  3. otherwise it takes the lowest free slot: renderB slots < 2093 whose
-     identity is not a Latin/digit/punctuation glyph, that no other text draws
-     (utils.idcmd_names.live_slots on the given ROM), that no dialogue-only
-     charmap registration uses, and whose token is safe.
+  2. the rest are laid out canonically, in code-point order (the fullwidth
+     Latin twins last), over the free slots in ascending order (slots with a
+     known renderB identity first): renderB slots whose identity is not a
+     Latin/digit/punctuation glyph, that no other text draws
+     (utils.idcmd_names.live_slots on the given ROM, the JP bytes the mode0
+     files keep included), and whose token is safe.  The layout is a function
+     of the character set alone; the build re-encodes every renderB string
+     from its zh, so a new character only shifts the cells after it.
 
 Cells are drawn the renderB way: the font at 12px, monochrome, ink columns
 1..7 of the 8x16 cell with the 11-row MuzaiPixel hanzi on rows 3..13 (the
@@ -147,7 +149,6 @@ def main() -> int:
     chars = json.loads((data / "zh/characters.json").read_text())
     rc = json.loads((data / "renderb_charset.json").read_text())["slots"]
     cm = json.loads((data / "charmap.json").read_text())
-    old = json.loads(OUT.read_text())["slots"] if OUT.exists() else {}
 
     from utils import gallery_titles as GT
     from utils import renderb_names as RN
@@ -168,7 +169,8 @@ def main() -> int:
         raise SystemExit(f"non-CJK characters without a renderB glyph: {''.join(missing)}")
 
     arm9 = bytes(ndspy.rom.NintendoDSRom.fromFile(str(args.rom)).arm9)
-    live = IN.live_slots(arm9, data)
+    jrom = ndspy.rom.NintendoDSRom.fromFile(str(args.jp))
+    live = IN.live_slots(arm9, data, jp_file=jrom.getFileByName)
 
     identity: dict[str, list[int]] = {}
     for s in sorted(rc, key=int):
@@ -188,24 +190,18 @@ def main() -> int:
         if c in identity:
             slots[identity[c][0]] = (c, True)
     taken = set(slots)
-    rest = [c for c in cjk if c not in identity]
-    keep = {e["char"]: int(s) for s, e in old.items() if not e.get("reuse")}
-    for c in rest:                                  # 2. keep previous slot
-        s = keep.get(c)
-        if s is not None and s not in taken and poolable(s):
-            slots[s] = (c, False)
-            taken.add(s)
-    # 3. identified slots first, then never-identified renderB cells
+    # 2. canonical: the rest in code-point order (twins last) over the free
+    #    slots, identified renderB cells first, then never-identified ones
     pool = sorted((s for s in range(224, IN.RENDERB_SLOTS) if s not in taken and poolable(s)),
                   key=lambda s: (str(s) not in rc, s))
-    todo = [c for c in rest if c not in {v[0] for v in slots.values()}]
+    todo = [c for c in cjk if c not in identity]
     if len(todo) > len(pool):
         raise SystemExit(f"{len(todo)} characters need a slot, only {len(pool)} free")
     for c, s in zip(todo, pool):
         slots[s] = (c, False)
 
     from utils.extract import layout as L
-    jp9 = bytes(ndspy.rom.NintendoDSRom.fromFile(str(args.jp)).arm9)
+    jp9 = bytes(jrom.arm9)
     refit = {}
     for s in sorted(rc, key=int):
         ch = rc[s].get("char")

@@ -1239,3 +1239,18 @@ checked to decode to the same text before and after.
 
 Rule: the table is a function of the sources.  Registering a character means rerunning
 the relayout, never adding a side table or a layer.
+
+### G18. JP bytes a file keeps are still text (the renderB 説→想 collision, 2026-12-09)
+The renderB name-face allocator hands a slot to a new character only when no other
+mode0 text draws it.  Its scan read the encoded `data/zh` sources and the strings the
+arm9 pointer sites reach, but not the JP bytes an `edits` / `table` file keeps as is:
+the 予備 caption template in b6f (and the spare records at the tail of 1e0) draw 説
+through a DICT_SYS macro, so slot 981 looked free and became 想 —「パーツ想明文」.
+`utils/capacity.jp_kept` now feeds the JP-kept bytes of every MODE0_ONLY file (read
+from the JP ROM) into the scan, and the hangar parts, mode0 like the description
+banks, compile to the renderB face instead of drawing 12×12 atlas cells.  The
+allocator itself became canonical (code-point order over the free slots, no
+"keep the previous slot"), so the layout is a function of the sources, as in G17.
+
+Rule: "unused" means unused by every byte the ROM will hold, not by every byte the
+repo rewrote.

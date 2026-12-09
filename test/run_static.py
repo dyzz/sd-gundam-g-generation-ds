@@ -3749,8 +3749,8 @@ def gate_surface_table_isolation(rep, ctx):
     pilot / unit / weapon names, ID-command names and summaries, skill and
     special-defence names, terrain names, the save-list / battle-header stage
     titles, the proven mode0 labels and the 金手指 page -- holds renderB
-    tokens only; (2) the gallery banks and the dev-tree / SE name lists
-    likewise; (3) the 12x12 support cave's two atlas literals (攻 / 全) equal
+    tokens only; (2) the gallery banks, the dev-tree / SE name lists, the
+    four description banks and the hangar parts (b6e/b6f) likewise; (3) the 12x12 support cave's two atlas literals (攻 / 全) equal
     the renderA table's slots for those characters."""
     from utils import renderb_names as RN
     from utils import gallery_titles, system_text
@@ -3805,6 +3805,12 @@ def gate_surface_table_isolation(rep, ctx):
         for k, raw in enumerate(system_text.name_entries(system_text.load_name_table(name))):
             if atlas_slots(raw):
                 bad.append(f"{name}[{k}] draws atlas slot(s) {atlas_slots(raw)[:3]}")
+    # the description banks and the hangar parts (compiled to the renderB face)
+    from utils.data_files import RENDERB_FILES
+    for name in sorted(RENDERB_FILES):
+        raw = ctx["cand_file"](name) or b""
+        if atlas_slots(raw):
+            bad.append(f"{name} draws atlas slot(s) {atlas_slots(raw)[:3]}")
     # the support cave pins 攻 / 全 as Thumb immediates (movs r1,#hi; lsls r1,#6; adds r1,#lo)
     cave = bytes.fromhex(next(e["new_hex"] for e in json.loads(
         (REPO / "data/patches/code_patches.json").read_text())["entries"]
@@ -3821,7 +3827,8 @@ def gate_surface_table_isolation(rep, ctx):
     else:
         rep.add("surface_table_isolation", True,
                 f"{len(ptrs)} mode0 strings + gallery + {len(system_text.RENDERB_FILES)} name lists "
-                "draw renderB only; cave 攻/全 literals match the renderA table")
+                f"+ {len(RENDERB_FILES)} description/hangar banks draw renderB only; "
+                "cave 攻/全 literals match the renderA table")
 
 
 def gate_cutin_offset_table(rep, ctx):
@@ -4035,7 +4042,7 @@ def gate_idcmd_name_glyphs(rep, ctx):
            if e["reuse"] and (rc.get(k) or {}).get("char") != e["char"]]
     if lie:
         fails.append(f"identity-reuse slot(s) whose renderB identity differs: {lie[:5]}")
-    live = IN.live_slots(az)
+    live = IN.live_slots(az, jp_file=ctx["jp_file"])
     clash = sorted(int(k) for k, e in reg.items() if not e["reuse"] and int(k) in live)
     if clash:
         fails.append(f"{len(clash)} allocated name slot(s) also drawn by other text: "
@@ -5446,7 +5453,7 @@ def gate_capacity_headroom(rep, ctx):
     every gated text pool stay at or above ``capacity.HEADROOM`` /
     ``POOL_HEADROOM``.  The thresholds only go up as the capacity plan lands."""
     from utils import capacity as CAP
-    r = CAP.report(ctx["a9"], ctx["jp_a9"])
+    r = CAP.report(ctx["a9"], ctx["jp_a9"], jp_file=ctx["jp_file"])
     bad = CAP.shortfalls(r)
     g = r["glyphs"]
     msg = (f"renderB free {g['renderb']['free']}, ZH band free {g['zh_band']['free']}, "

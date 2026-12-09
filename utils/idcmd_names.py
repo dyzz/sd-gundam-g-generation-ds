@@ -265,12 +265,13 @@ def _walk(obj, fn):
             _walk(v, fn)
 
 
-def live_slots(arm9: bytes, data_dir: Path = DATA_DIR) -> set[int]:
+def live_slots(arm9: bytes, data_dir: Path = DATA_DIR, *, jp_file) -> set[int]:
     """Every renderB slot drawn by mode0 text OTHER than the registry text
     (the ID-command names and the renderB names of utils/renderb_names.py),
     per draw path: a source only a mode1 (12x12 atlas) reader draws does not
     take a renderB cell.  See utils/capacity.py for the classification;
     unproven sources and every string a pointer site of ``arm9`` reaches
-    count, with 0xF0 macros expanded."""
+    count, with 0xF0 macros expanded, and so do the JP bytes the mode0 files
+    keep (``jp_file(name)`` reads a JP ROM file)."""
     from . import capacity
-    return capacity.renderb_live(arm9, data_dir)
+    return capacity.renderb_live(arm9, data_dir, jp_file=jp_file)

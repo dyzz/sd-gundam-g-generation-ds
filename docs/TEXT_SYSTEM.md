@@ -160,7 +160,7 @@ reproduction + shipped-byte analysis; enforced by `bank_onebyte_regression` and
 | barks (`data/zh/files/barks/*`) | renderA-direct | safe |
 | cut-ins (`1dc.bin`) | renderA-direct | safe |
 | library banks (`324/c4b/31e`) | renderA-direct | safe |
-| hangar parts (`b6e/b6f`) | **trampoline** (mode0, DICT_SYS macros; `utils/extract/walkers.parts`) | ZH-band glyphs only; the one one-byte (0x04, renderB `3` in 予備3) is the JP spare's own byte |
+| hangar parts (`b6e/b6f`) | **trampoline** (mode0, DICT_SYS macros; `utils/extract/walkers.parts`) | plain zh encoded with the bank table, compiled at build time to the renderB face (`utils/renderb_names.transcode`, like the description banks); the 予備 spares keep their JP bytes |
 | briefing blobs (`data/zh/placements/briefing_blobs.json`) | renderA-direct | safe (0x09 '…' padding is canonical) |
 | idcmd detail pool (`data/zh/placements/idcmd_detail_pool.json`) | renderA-direct | safe |
 | event text blocks | script/pointer records | n/a (text fields are annotations) |
@@ -269,7 +269,11 @@ The same registry (`data/font/idname_glyphs.json`) also carries the pilot, unit
 and weapon names, the ID-command summaries and the pilot-skill names
 (`utils/renderb_names.py`, §3): the JP original draws all of them in renderB, so
 the translation does too, and one glyph per character serves every source.
-`build/generate_idname_glyphs.py` collects the characters of all sources;
+`build/generate_idname_glyphs.py` collects the characters of all sources (the
+description banks and the hangar parts included); a character whose renderB
+identity is already itself reuses that slot, the rest are laid out in code-point
+order over the free slots — slots no other mode0 text draws, counting the JP bytes
+the mode0 files keep (`utils/capacity.jp_kept`, read from the JP ROM).
 `build/encode_renderb_names.py` then rewrites the payloads.
 
 The JP game draws every ID-command name (the 名台词 title) through the trampoline

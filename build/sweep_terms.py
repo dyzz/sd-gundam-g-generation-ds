@@ -147,10 +147,18 @@ def run(apply: bool, extra_rules: list[dict] | None = None) -> list[str]:
     rules = spec["rules"] + list(extra_rules or [])
     skip = SKIP_KEYS | set(spec["exempt_keys"])
     cm = tc.load_charmap()
+    from utils import renderb_names as RN
+    registry = RN.skip_entries()     # renderB names: payload encoded from text
     left: list[str] = []
     for path, rel, doc in iter_docs(spec):
         changed = [False]
         growth = [0]                 # stage edits: bytes the built file gains
+        # a renderB name's payload_hex is renderB bytes generated from its
+        # text (build/encode_renderb_names.py): the text is checked, the
+        # bytes are not read through the renderA table
+        renderb = ({id(e) for n, e in enumerate(doc.get("entries", []))
+                    if (path.stem, n) in registry}
+                   if path.parent.name == "placements" else set())
 
         def fix_text(s: str, where: str) -> str:
             for r in rules:
@@ -175,7 +183,7 @@ def run(apply: bool, extra_rules: list[dict] | None = None) -> list[str]:
                     w = f"{where}.{k}"
                     if (isinstance(child, str) and k.endswith("hex") and len(child) % 2 == 0
                             and HEXRE.fullmatch(child)):
-                        if k not in PAYLOAD_KEYS:
+                        if k not in PAYLOAD_KEYS or id(v) in renderb:
                             continue
                         raw = bytes.fromhex(child)
                         if rel == "event_text.json":

@@ -2,7 +2,7 @@
  "file": "b6f.bin",
  "what": "Special-part CAPTION bank (the parts-inspect description box). The box renders a fixed 5-line window, so records keep enough trailing blank lines that a caption never bleeds into the next part's box. In-place, size-preserving edits.",
  "format": "edits",
- "note": "captions draw on the trampoline (mode0, DICT_SYS macros): zh is encoded with the bank table; {00}{03} is the caption line break. The spare captions (JP 予備N template) are untouched JP bytes.",
+ "note": "captions draw on the trampoline (mode0, DICT_SYS macros): zh is encoded with the bank table and compiled to the renderB face at build time; {00}{03} is the caption line break. The spare captions (JP 予備N template) are untouched JP bytes.",
  "edits": [
   {
    "offset": "0x0",

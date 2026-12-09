@@ -258,8 +258,9 @@ def plan(cm: dict, built: Path, jp: Path) -> tuple[dict[str, int], list[str]]:
 
     protected = referenced_jp_cells(cm)
     a9 = bytes(ndspy.rom.NintendoDSRom.fromFile(str(built)).arm9)
-    j9 = bytes(ndspy.rom.NintendoDSRom.fromFile(str(jp)).arm9)
-    rep = C.glyph_report(a9, j9, DATA)
+    jrom = ndspy.rom.NintendoDSRom.fromFile(str(jp))
+    j9 = bytes(jrom.arm9)
+    rep = C.glyph_report(a9, j9, DATA, jp_file=jrom.getFileByName)
     held = {s for s in tz.values() if s < ZH}
     cand = sorted(s for s in (rep["_sets"]["jp_free"] | held) - protected if safe(s))
     n = len(only1)

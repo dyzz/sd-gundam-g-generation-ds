@@ -8,7 +8,7 @@
 **本地测试版 · v1.6 + EV / TEAM 补译 + TWiLight 常驻区修复候选（2026-10-03）**<br>
 补齐 9 处 EV 遗漏，以及特殊 TEAM 攻击 43 条有内容记录（34 组不同台词）；保留 6 条纯省略号记录，并统一两处正文人名。<br>
 简报／帮助／关卡标题库迁入退役字库常驻区，移除冲突的高地址自动加载；实际 TWiLight 硬件验收待完成。<br>
-<sub>汉化 ROM sha1 <code>cafccbe2345076a029a3a55e17948f2cfbf7cbfe</code>（30,179,688 字节）</sub>
+<sub>汉化 ROM sha1 <code>d54a78a1256b0e3c478f81b582537459ba2d5c05</code>（30,179,688 字节）</sub>
 
 </div>
 
@@ -239,12 +239,12 @@ python3 -m venv .venv
 本地 EV／TEAM 补译及 TWiLight 内存冲突修复候选的预期输出（尚未实机验收）：
 
 ```
-[build] final ROM sha1 cafccbe2345076a029a3a55e17948f2cfbf7cbfe  (MATCHES the shipped translation)
+[build] final ROM sha1 d54a78a1256b0e3c478f81b582537459ba2d5c05  (MATCHES the shipped translation)
 [build] wrote sd-gundam-g-generation-zh.nds  (30,179,688 bytes)
 ```
 
 追加 `--pad32m 路径` 可同时输出补齐到 32 MiB 的镜像（部分烧录卡要求 2 的幂
-大小；sha1 `bf4492da03223bc164de186560b16ae146187b81`）。
+大小；sha1 `e2971dbfca6a4fd5dd816b9b0ee54ee4eae500c6`）。
 
 输入必须是 sha1 为 `12443b91297a57bcd2ace8da989c26ae635a79fd`（33,554,432
 字节）的日版卡带镜像——构建会校验它以及 `data/manifest.json` 中记录的每个
