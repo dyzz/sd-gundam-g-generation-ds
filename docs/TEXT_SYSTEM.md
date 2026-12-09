@@ -50,10 +50,15 @@ Japanese glyphs (the JP in-image atlas had exactly 2,196); slots **2196–4319**
 Chinese glyphs. The charmap (char ↔ slot, in the build data) is the single source of truth
 for encoding; slot bitmaps in the ROM are the single source of truth for decoding (see
 `LESSONS_LEARNED.md` D1). There are two encode tables, one per render path: renderA
-(`two_byte_zh`, any band) and bank (its ZH-band part + `two_byte_zh_bank`), because a
-slot < 2196 is a different glyph on renderB (§3; `utils/text_codec.encode_tables`).
-Every hanzi that Chinese text encodes (all `two_byte_zh` / `two_byte_zh_bank`
-ideographs, JP-band shared cells included) is drawn from **GameHanFont 12px**
+(`two_byte_zh`, any band) and bank (its ZH-band part), because a slot < 2196 is a
+different glyph on renderB (§3; `utils/text_codec.encode_tables`).
+`two_byte_zh` is one cell per character, laid out canonically by
+`build/relayout_renderA.py` (2026-12-09): the **ZH band** (from 2196) holds every
+character a non-`MODE1_ONLY` source draws plus every non-hanzi, packed without a hole
+(non-hanzi first, then hanzi in code-point order; tokens with low byte 0x00/0x15
+skipped) with the free cells in one run above; the **renderA-only block** (JP band,
+981..2195 today) holds, in code-point order, the hanzi only mode1 sources draw, in
+JP-band cells no text draws as a JP glyph.  Every registered hanzi is drawn from **GameHanFont 12px**
 (kiler398/GameHanFont @ `8704b7a`, `glyphs/12px/fullwidth.txt`, SIL OFL 1.1,
 `data/font/OFL-GameHanFont.txt`; its hanzi are Fusion Pixel 12px, `data/font/OFL-FusionPixel.txt`).
 A hanzi outside its GB2312-1 set (Japanese forms such as 機 議, rare characters such as
@@ -64,23 +69,22 @@ value 1, plus a bottom-right L-shadow (value 2) equal to the stroke dilated one 
 right/down/down-right (rule verified on 2194/2194 original glyphs). Kana, Latin, digits and
 punctuation keep their original-game cells. `build/regenerate_gamehanfont_atlas.py --ghf
 fullwidth.txt --fusion fusion-pixel-12px-proportional-zh_hans.ttf` rewrites the base atlas
-and the payloads of the glyph layers (`stage_title_glyphs.json`, `bio_glyphs.json`,
-`mode1_glyphs.json`) and
+(every registered hanzi cell from the character; non-hanzi cells byte-exact from
+`data/font/nonhanzi_cells.json`; every unregistered JP-band cell = the JP ROM's cell;
+free ZH cells blank) and
 records hashes and the Fusion-fallback list in `data/font/gamehanfont_cells.json`
 (`--check-atlas` re-verifies them without the fonts); the `glyph_style_uniformity` static
 gate enforces the grammar on every slot. Use that generator for any new glyph or the
-weight/baseline mismatch is visible on screen. Encyclopedia-only hanzi live in the bio
-layer: JP-band cells whose tokens no text uses, confined to the bio banks
-(`test/test_bio_glyphs.py`).  The mode1 layer (`mode1_glyphs.json`, 2026-12-07: 548
-hanzi) does the same for every hanzi only mode1 sources draw (stage/EV dialogue,
-briefings, ID details, cut-ins): `build/move_mode1_glyphs.py` moves them out of the ZH
-band, rewriting the token of each `zh_hex` / `payload_hex` in place (stage `script` /
-`gameplay` edits excluded), so the ZH band keeps free slots for trampoline text.
-In `event_text.json` only inline lines are rewritten: a briefing pointer line holds a
-pool-B address, not text (`text_codec.iter_event_lines`; the first M3 run rewrote 14
-of those addresses, gate `briefing_pointer_targets` now pins them).  The vacated
-`from_slot` cells are the ZH band's free cells: a new bank-safe hanzi is registered
-on one of them (`python -m utils.capacity` lists them).
+weight/baseline mismatch is visible on screen.  A new character is registered at a free
+cell, then `build/relayout_renderA.py BUILT.nds --jp JP.nds` re-packs the table and
+re-aims every payload token in text regions only — stage script blocks after a
+`33 02 00 0x` window command / a block end (never bytecode), `event_text.json` inline
+lines (a briefing pointer line holds a pool-B address, not text:
+`text_codec.iter_event_lines`; the 2026-12-07 mode1 move rewrote 14 of those addresses,
+gate `briefing_pointer_targets` now pins them) — asserting every region decodes the same
+before and after.  It replaced the three glyph layers (`stage_title_glyphs`,
+`bio_glyphs`, `mode1_glyphs`, retired 2026-12-09) and the `two_byte_zh_bank` side table;
+`python -m utils.capacity` reports the free cells.
 
 **Render dispatch**: the drawer (`0x02013220`) picks renderA or renderB per string context
 (ctx+0x64 bit0). The renderB glyph fetch routes through the **trampoline** at `0x0211A2A0`

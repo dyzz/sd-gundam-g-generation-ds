@@ -1,7 +1,6 @@
 """Schema and glyph-safety tests for chapter titles and the load screen."""
 from __future__ import annotations
 
-import importlib.util
 import json
 import unittest
 from pathlib import Path
@@ -14,18 +13,7 @@ REPO = Path(__file__).resolve().parent.parent
 TITLE_PATH = REPO / "data/zh/placements/stage_titles.json"
 LABEL_PATH = REPO / "data/zh/placements/post_dict_labels.json"
 SLOT_POOL_PATH = REPO / "data/zh/placements/atlas_tail_labels.json"
-GLYPH_PLAN_PATH = REPO / "data/font/stage_title_glyphs.json"
-ATLAS_PATH = REPO / "data/font/atlas12.bin"
 CODE_PATCH_PATH = REPO / "data/patches/code_patches.json"
-
-
-def load_glyph_helper():
-    path = REPO / "build/apply_stage_title_glyphs.py"
-    spec = importlib.util.spec_from_file_location("stage_title_glyph_helper", path)
-    module = importlib.util.module_from_spec(spec)
-    assert spec.loader is not None
-    spec.loader.exec_module(module)
-    return module
 
 
 def save_slot_strings() -> dict[int, str]:
@@ -257,52 +245,25 @@ class StageTitleTest(unittest.TestCase):
         self.assertEqual(matches[0]["old_hex"], "1021")  # movs r1, #16
         self.assertEqual(matches[0]["new_hex"], "2821")  # movs r1, #40: 16 px 章节 ends at x=56
 
-    def test_base_atlas_composes_to_the_pinned_glyph_plan(self):
-        helper = load_glyph_helper()
-        plan = json.loads(GLYPH_PLAN_PATH.read_text(encoding="utf-8"))
-        helper._verify_charmap(plan)
-        helper._verify_move_scope(plan)
-        helper._verify_preencoded_identity_usage(plan)
-        atlas = ATLAS_PATH.read_bytes()
-        self.assertEqual(helper.sha256(atlas), plan["source_atlas_sha256"])
-        effective = helper.build_target(atlas, plan)
-        self.assertEqual(
-            helper.sha256(effective),
-            plan["target_atlas_sha256"],
-        )
-        self.assertEqual(len(plan["moves"]), 9)
-        self.assertEqual(len(plan["remaps"]), 0)
-        self.assertEqual(len(plan["mints"]), 11)
-        self.assertEqual(len(plan["promotions"]), 0)
-        self.assertEqual(len(plan["native_reuses"]), 1)
-
-    def test_glyph_plan_accepts_disjoint_layers_but_rejects_cell_collisions(self):
-        helper = load_glyph_helper()
-        plan = json.loads(GLYPH_PLAN_PATH.read_text(encoding="utf-8"))
-        atlas = ATLAS_PATH.read_bytes()
-
-        disjoint = bytearray(atlas)
-        disjoint[0] ^= 1
-        composed = helper.build_target(bytes(disjoint), plan)
-        self.assertEqual(composed[0], disjoint[0])
-
-        collision = bytearray(atlas)
-        target = int(plan["moves"][4]["to_slot"])
-        collision[target * helper.CELL_BYTES] ^= 1
-        with self.assertRaisesRegex(ValueError, "target drifted"):
-            helper.build_target(bytes(collision), plan)
-
-    def test_preencoded_identity_check_rejects_the_historical_collision(self):
-        helper = load_glyph_helper()
-        plan = json.loads(GLYPH_PLAN_PATH.read_text(encoding="utf-8"))
-        next(
-            entry for entry in plan["mints"] if entry["char"] == "逅"
-        )["slot"] = 4276
-        with self.assertRaisesRegex(
-            ValueError, r"slot 4276 \('逅'\)"
-        ):
-            helper._verify_preencoded_identity_usage(plan)
-
+    def test_chapter_card_glyphs_are_registered_zh_band_cells(self):
+        # chapter cards are encoded with the renderA table; their hanzi live in
+        # the ZH band (stage_titles is not a mode1-only source), one cell each
+        cm = text_codec.load_charmap()
+        registered = set(cm.two_byte_zh.values())
+        doc = json.loads(TITLE_PATH.read_text(encoding="utf-8"))
+        n = 0
+        for entry in doc["entries"]:
+            raw = bytes.fromhex(entry.get("payload_hex", ""))
+            for _o, tok, ln in text_codec.iter_tokens(raw):
+                if ln == 2 and 0xE000 <= tok < 0xF000:
+                    slot = tok - 0xE000 + 224
+                    n += 1
+                    if slot not in registered:   # a JP symbol cell (−), never a hanzi
+                        self.assertFalse(text_codec._is_cjk_ideograph(
+                            cm.slot_to_char.get(slot, "?")), entry.get("zh"))
+                        continue
+                    self.assertGreaterEqual(slot, L.TRAMPOLINE_SPLIT, entry.get("zh"))
+        self.assertGreater(n, 500)
 
 if __name__ == "__main__":
     unittest.main()

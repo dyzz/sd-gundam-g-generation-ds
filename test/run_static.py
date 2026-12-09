@@ -57,7 +57,7 @@ in-game failure the gate protects against.
   id_command_names            ID-command name/summary/detail garbage or coverage loss
   idcmd_name_glyphs           8x12 ID-name glyphs missing / their renderB slots garbling other text
   payload_text_consistency    briefing/dialogue bytes drawing another glyph than the text (辉抽/对柄)
-  charmap_surface_tables      a JP-band mint token in a source the renderB path may draw (南 442 = 亮 there)
+  charmap_surface_tables      a renderA-only block token in a source the renderB path may draw
   jp_band_cells               an unregistered JP-band atlas cell drawn differently from the JP ROM (946 讐/重)
   zh_prose_registered_glyphs  renderA Chinese prose drawing a hanzi from an unregistered JP cell (传拶/目光短衍)
   name_pointer_band           the 出击/deploy HARD-FREEZE from a unit/pilot name ptr >= 0x02190000
@@ -96,8 +96,6 @@ sys.path.insert(0, str(REPO))
 GOLDEN = TEST_DIR / "golden"
 DEFAULT_JP = REPO / "0098 - SD Gundam G Generation DS (Japan).nds"
 CHARMAP_PATH = REPO / "data" / "charmap.json"
-STAGE_TITLE_GLYPH_PLAN_PATH = REPO / "data" / "font" / "stage_title_glyphs.json"
-BIO_GLYPH_PLAN_PATH = REPO / "data" / "font" / "bio_glyphs.json"
 
 sys.path.insert(0, str(REPO))
 from utils.extract import walkers as extract_walkers  # noqa: E402
@@ -190,7 +188,6 @@ class Charmap:
         self.jp_slots = {int(k): v for k, v in raw["jp_slot_chars"].items()}
         self.zh_slots = raw["two_byte_zh"]                               # char -> slot
         self.zh_rev = {v: k for k, v in raw["two_byte_zh"].items()}
-        self.zh_rev.update({v: k for k, v in raw.get("two_byte_zh_bank", {}).items()})
         # simplified chars minted into reclaimed JP-band slots (< 2196)
         self.zh_minted_slots = {int(s) for s in raw["two_byte_zh"].values()
                                 if 224 <= int(s) < 2196}
@@ -1859,47 +1856,19 @@ def _atlas_bytes(a9: bytes) -> bytes | None:
     return a9[off:off + size]
 
 
-def _stage_title_glyph_identities(plan: dict) -> list[tuple[str, int, str]]:
-    """Return every plan-owned (character, slot, cell hash) identity.
-
-    This deliberately derives the expected hash from the plan's cell payload
-    where one exists.  It therefore protects the whole composable title-glyph
-    layer, rather than naming any one regression character.
-    """
-    identities = []
-    sections = (
-        ("moves", "to_slot", "source_cell_sha256"),
-        ("remaps", "to_slot", None),
-        ("mints", "slot", "new_cell_sha256"),
-        ("promotions", "slot", "source_cell_sha256"),
-    )
-    for section, slot_key, declared_hash_key in sections:
-        for entry in plan.get(section, []):
-            char = entry["char"]
-            payload = bytes.fromhex(entry["cell_hex"])
-            if len(payload) != GLYPH_CELL:
-                raise ValueError(
-                    f"{section} glyph {char!r} has {len(payload)} bytes, "
-                    f"expected {GLYPH_CELL}"
-                )
-            expected_hash = hashlib.sha256(payload).hexdigest()
-            if (declared_hash_key is not None
-                    and entry.get(declared_hash_key) != expected_hash):
-                raise ValueError(
-                    f"{section} glyph {char!r} payload hash does not match "
-                    f"{declared_hash_key}"
-                )
-            identities.append((char, int(entry[slot_key]), expected_hash))
-    for entry in plan.get("native_reuses", []):
-        identities.append(
-            (entry["char"], int(entry["slot"]), entry["cell_sha256"])
-        )
-    return identities
+def _registered_glyph_identities(atlas: bytes) -> list[tuple[str, int, str]]:
+    """(character, slot, cell hash) of every renderA registration
+    (data/charmap.json two_byte_zh, one cell per character since
+    build/relayout_renderA.py), hashed from ``atlas``."""
+    table = json.loads((REPO / "data/charmap.json").read_text(encoding="utf-8"))["two_byte_zh"]
+    return [(char, int(slot), hashlib.sha256(
+                atlas[int(slot) * GLYPH_CELL:(int(slot) + 1) * GLYPH_CELL]).hexdigest())
+            for char, slot in sorted(table.items(), key=lambda kv: kv[1])]
 
 
 def gate_glyph_identity_consistency(rep, ctx):
     """The built ROM must contain the complete canonical composed atlas, and
-    every plan-owned title character must map to its intended live slot.
+    every registered character must draw its own, distinct cell.
 
     Bounds/style checks cannot catch a valid-looking glyph painted into the
     wrong live slot (the class that made 方 render as 邂), so compare semantic
@@ -1917,19 +1886,12 @@ def gate_glyph_identity_consistency(rep, ctx):
             sys.path.insert(0, str(REPO))
         from utils import font_atlas
 
-        plan = json.loads(
-            STAGE_TITLE_GLYPH_PLAN_PATH.read_text(encoding="utf-8")
-        )
-        identities = _stage_title_glyph_identities(plan)
-        if BIO_GLYPH_PLAN_PATH.exists():
-            bio_plan = json.loads(BIO_GLYPH_PLAN_PATH.read_text(encoding="utf-8"))
-            identities += _stage_title_glyph_identities(
-                {"mints": bio_plan["mints"]})
         expected_atlas = font_atlas.load_effective_atlas(REPO / "data")
+        identities = _registered_glyph_identities(expected_atlas)
     except (KeyError, OSError, TypeError, ValueError,
             json.JSONDecodeError) as exc:
         rep.add("glyph_identity_consistency", False,
-                f"invalid stage-title glyph identity plan: {exc}")
+                f"invalid renderA table / atlas: {exc}")
         return
 
     problems = []
@@ -1946,7 +1908,7 @@ def gate_glyph_identity_consistency(rep, ctx):
             if atlas[slot * GLYPH_CELL:(slot + 1) * GLYPH_CELL]
             != expected_atlas[slot * GLYPH_CELL:(slot + 1) * GLYPH_CELL]
         }
-        # Report the semantically named title cells first, then every other
+        # Report the registered characters' cells first, then every other
         # canonical atlas difference.  The gate still compares all 4320 cells.
         owned_slot_order = [slot for _char, slot, _hash in identities]
         mismatched_slots = [
@@ -1991,26 +1953,13 @@ def gate_glyph_identity_consistency(rep, ctx):
             f"({len(duplicate_slots)} duplicate slot(s))"
         )
 
-    owned_chars = set()
-    owned_slots = {}
-    for char, slot, _expected_hash in identities:
-        if char in owned_chars:
-            problems.append(f"glyph plan owns {char!r} more than once")
-            continue
-        owned_chars.add(char)
-        if slot in owned_slots:
-            problems.append(
-                f"glyph plan assigns slot {slot} to both "
-                f"{owned_slots[slot]!r} and {char!r}"
-            )
-            continue
-        owned_slots[slot] = char
-
-        mapped_slot = cm.zh_slots.get(char)
-        if mapped_slot != slot:
-            problems.append(
-                f"{char!r} maps to slot {mapped_slot!r}, expected {slot}"
-            )
+    # one character, one image: two registrations drawing the same cell are
+    # one glyph under two names (a repaint / copy collision)
+    by_cell: dict[str, str] = {}
+    for char, slot, cell_hash in identities:
+        if cell_hash in by_cell and any(ord(c) > 0x2E80 for c in (char, by_cell[cell_hash])):
+            problems.append(f"{char!r} (slot {slot}) draws the same cell as {by_cell[cell_hash]!r}")
+        by_cell.setdefault(cell_hash, char)
 
     if problems:
         rep.add("glyph_identity_consistency", False, "; ".join(problems[:4]))
@@ -2018,8 +1967,8 @@ def gate_glyph_identity_consistency(rep, ctx):
         rep.add(
             "glyph_identity_consistency",
             True,
-            f"{len(atlas) // GLYPH_CELL} canonical composed atlas cells and "
-            f"{len(identities)} plan-owned character identities match; "
+            f"{len(atlas) // GLYPH_CELL} canonical composed atlas cells match; "
+            f"{len(identities)} registered characters draw distinct cells; "
             f"{len(cm.zh_slots)} two-byte ZH slots are unique",
         )
 
@@ -5655,15 +5604,14 @@ def _surface_payloads(ctx):
 
 def gate_charmap_surface_tables(rep, ctx):
     """Two encode tables, one per font path (utils/text_codec.py encode_tables):
-    renderA = two_byte_zh (any band); bank = its ZH-band part + two_byte_zh_bank.
-    Teeth: (1) the tables keep their contract (bank cells ZH-band, hazard-free,
-    owned by one character; only a JP-band renderA character has a bank-only
-    cell); (2) a renderA-only slot (a JP-band registration: a mint or a legacy
-    stage glyph) is drawn by Chinese text only in a utils.capacity MODE1_ONLY
-    source.  Every other source (trampoline banks, the dictionary string edits,
+    renderA = two_byte_zh (any band); bank = its ZH-band part.
+    Teeth: (1) the table keeps its contract (no side table, one cell per
+    character); (2) a renderA-only slot (the JP-band block of hanzi only mode1
+    text draws, build/relayout_renderA.py) is drawn by Chinese text only in a
+    utils.capacity MODE1_ONLY source.  Every other source (trampoline banks, the dictionary string edits,
     unproven pools) is or may be drawn on the renderB path, where that slot
-    number is another glyph (南 = 442 is 亮 there) — such text takes the
-    character's bank-table cell instead.  A token the record's JP bytes
+    number is another glyph (442 is 亮 there) — a character such text draws
+    belongs in the ZH band (rerun the relayout).  A token the record's JP bytes
     already carry is the original renderB glyph, not a mint, and is exempt."""
     try:
         cm = text_codec.Charmap()
@@ -5688,7 +5636,7 @@ def gate_charmap_surface_tables(rep, ctx):
             f"{len(bad)} renderA-only (JP-band mint) token(s) in Chinese text outside "
             "mode1 sources: " + "; ".join(bad[:6]) if bad else
             f"renderA table {len(cm.stage_zh)} / bank table {len(cm.bank_zh)} chars "
-            f"({len(cm.two_byte_zh_bank)} bank-only cells); {n} non-mode1 Chinese "
+            f"({len(cm.stage_zh) - len(cm.bank_zh)} renderA-only block cells); {n} non-mode1 Chinese "
             "payloads draw no renderA-only slot")
 
 
@@ -6135,12 +6083,13 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
     expect_fail("aim a pilot name at a chapter-card (atlas) string: mode0 draws a 12x12 cell",
                 ["surface_table_isolation"],
                 lambda c: mut_a9(c, _pilot0, c["a9"][_card:_card + 4]))
+    _QUAN = json.loads((REPO / "data/charmap.json").read_text(encoding="utf-8"))["two_byte_zh"]["全"]
     expect_fail("move the support cave's 全 literal off the renderA slot",
                 ["surface_table_isolation"],
                 lambda c: mut_a9(c, 0x11C3F0 + bytes.fromhex(next(
                     e["new_hex"] for e in json.loads((REPO / "data/patches/code_patches.json")
                                                      .read_text())["entries"]
-                    if e["file_offset"] == "0x11C3F0")).index(bytes([0x42, 0x21, 0x89, 0x01])) + 4,
+                    if e["file_offset"] == "0x11C3F0")).index(bytes([_QUAN >> 6, 0x21, 0x89, 0x01, _QUAN & 63, 0x31])) + 4,
                                  bytes([0x15, 0x31])))
     expect_fail("point the trampoline Latin cave at the old 12px cells (FAKE0 = 0)",
                 ["trampoline_latin"], lambda c: mut_a9(c, 0x11A38C, bytes(4)))
@@ -6149,7 +6098,7 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
     expect_fail("swap a Latin atlas cell for another glyph (JP provenance)",
                 ["trampoline_latin"],
                 lambda c: mut_a9(c, _atlas_span(c["a9"])[0] + _lat["slot"] * GLYPH_CELL,
-                                 c["a9"][_atlas_span(c["a9"])[0] + 4215 * GLYPH_CELL:][:GLYPH_CELL]))
+                                 c["a9"][_atlas_span(c["a9"])[0] + _QUAN * GLYPH_CELL:][:GLYPH_CELL]))
     expect_fail("re-centre the first trampoline Latin duplicate (shift its ink right)",
                 ["trampoline_latin"],
                 lambda c: mut_a9(c, _tl, bytes(1) + c["a9"][_tl:_tl + trampoline_latin.CELL - 1]))
@@ -6338,7 +6287,7 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
                 ["term_sweeps"], mut_term_rule_split)
 
     def mut_payload_glyph(ctx):
-        # a briefing string whose bytes draw 网 (4048) where the text says 浅
+        # a briefing string whose bytes draw 网 where the text says 浅
         ctx["payload_text_extra"] = [("self-test", "目光短浅", text_codec.encode("目光短网").hex(), False)]
     expect_fail("a payload token that draws another glyph than its text",
                 ["payload_text_consistency"], mut_payload_glyph)
@@ -6353,9 +6302,10 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
                 ["jp_band_cells"], mut_jp_band_repaint)
 
     def mut_surface_mint(ctx):
-        # the dictionary edit 南西 written with 南's renderA mint (442) instead of
-        # its bank-table cell
-        ctx["surface_extra"] = [("self-test dict", text_codec.encode_slot(442).hex())]
+        # a dictionary edit written with a renderA-only (JP-band block) cell:
+        # on the renderB path that number is another glyph
+        block = min(s for s in text_codec.load_charmap().stage_zh.values() if s < 2196)
+        ctx["surface_extra"] = [("self-test dict", text_codec.encode_slot(block).hex())]
     expect_fail("a renderA-only mint token in a non-mode1 source",
                 ["charmap_surface_tables"], mut_surface_mint)
 
@@ -6474,16 +6424,14 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
                 ["glyph_style_uniformity"], mut_glyph)
 
     def mut_glyph_identity(ctx):
-        # Paint one managed title glyph with another managed glyph's valid,
+        # Paint one registered glyph with another registered glyph's valid,
         # style-correct bitmap.  Bounds and raster-style gates still pass; only
         # semantic identity checking can detect this collision class.
-        plan = json.loads(
-            STAGE_TITLE_GLYPH_PLAN_PATH.read_text(encoding="utf-8")
-        )
-        identities = _stage_title_glyph_identities(plan)
-        victim_char, victim_slot, victim_hash = identities[0]
+        from utils import font_atlas
+        identities = _registered_glyph_identities(font_atlas.load_effective_atlas(REPO / "data"))
+        victim_char, victim_slot, victim_hash = identities[-1]
         donor = next(
-            item for item in identities[1:] if item[2] != victim_hash
+            item for item in identities[::-1] if item[2] != victim_hash
         )
         donor_char, donor_slot, _donor_hash = donor
         a = bytearray(ctx["a9"])
@@ -6495,7 +6443,7 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
         )
         ctx["a9"] = bytes(a)
         ctx["glyph_identity_mutation"] = (victim_char, donor_char)
-    expect_fail("paint one managed title glyph with another character's valid bitmap",
+    expect_fail("paint one registered glyph with another character's valid bitmap",
                 ["glyph_identity_consistency"], mut_glyph_identity)
 
     def mut_bark(ctx):

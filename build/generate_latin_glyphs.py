@@ -57,9 +57,6 @@ def main() -> int:
         if int(s) < JP_ATLAS_SLOTS:
             jp_slot.setdefault(c, int(s))
     base = (data / font_atlas.ATLAS_REL).read_bytes()
-    plan = data / font_atlas.TITLE_PLAN_REL
-    if plan.exists():
-        base = font_atlas.compose_title_glyphs(base, json.loads(plan.read_text(encoding="utf-8")))
 
     cells = []
     for slot, ch in trampoline_latin.latin_slots(cm).items():

@@ -47,10 +47,8 @@ index → owning cid/utid; no in-ROM index table exists) and
 | key | mapping | role |
 |---|---|---|
 | `one_byte` | char → code 0x00–0xDF | 1-byte codes; the code IS the glyph slot |
-| `two_byte_zh` | char → preferred atlas slot | the **renderA** encode table: Chinese encoding identities (normally slot ≥ 2196; JP-band mints and a few legacy stage-only glyphs are renderA-only) |
-| `two_byte_zh_bank` | char → slot ≥ 2196 | the **bank** table's own cells: the ZH-band cell of a character whose renderA slot is JP-band, for text that may draw on the renderB path. The bank table = this + the ZH-band part of `two_byte_zh` (`utils/text_codec.encode_tables`) |
+| `two_byte_zh` | char → its one atlas cell | the **renderA** encode table, laid out by `build/relayout_renderA.py`: ZH band (≥ 2196) = every non-mode1 / non-hanzi character, packed in code-point order; JP-band block = hanzi only mode1 sources draw. The **bank** view = its ZH-band part (`utils/text_codec.encode_tables`) |
 | `jp_slot_chars` | slot 224–2195 → char | the JP ROM's own glyph at every JP-band cell, bitmap-verified (decode aid; gate `jp_band_cells` keeps unregistered cells equal to the JP ROM) |
-| `slot_chars_extra` | slot ≥ 2196 → char | decode-only identities of ZH-band cells not in `two_byte_zh`; no JP-band entries (one label per cell) |
 
 ## renderb_charset.json
 
@@ -66,13 +64,11 @@ The 12×12 glyph atlas autoload payload, verbatim: 4,320 slots × 36 bytes (2 bp
 Copied to RAM `0x023027A0` at boot. Slot semantics in `charmap.json`. Every hanzi cell
 Chinese text uses is a GameHanFont 12px raster written by
 `build/regenerate_gamehanfont_atlas.py` (`font/gamehanfont_cells.json` = provenance and
-hashes). Builds compose four layers over it (`utils/font_atlas.load_effective_atlas`):
-`font/stage_title_glyphs.json` (chapter-title moves/mints), `font/bio_glyphs.json`
-(encyclopedia-only mints: `{char, slot, old_identity, allowed_text_sources,
-old_cell_sha256, new_cell_sha256, cell_hex}`), `font/mode1_glyphs.json` (the same
-schema plus `from_slot`: hanzi only mode1 sources draw, moved out of the ZH band by
-`build/move_mode1_glyphs.py`) and `font/latin_glyphs.json`; each cell carries its own
-old/new hash contract.
+hashes); non-hanzi cells (punctuation, Greek, ①…) come byte-exact from
+`font/nonhanzi_cells.json` (`{char, from_slot, cell_hex}`), unregistered JP-band cells
+are the JP ROM's, free ZH cells blank.  Builds compose one layer over it
+(`utils/font_atlas.load_effective_atlas`): `font/latin_glyphs.json`, whose cells carry
+their own old/new hash contract.
 
 ## jp/gallery.json + zh/gallery.json (→ `utils/gallery_titles.py`)
 

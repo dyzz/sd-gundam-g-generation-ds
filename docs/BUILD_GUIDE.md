@@ -149,7 +149,8 @@ The canonical build inputs are **encoded payloads** (`zh_hex` / `payload_hex`); 
 * **New glyphs**: if a character isn't in the atlas, add a 12×12 bitmap to a free slot ≥
   4,320 would require growing the atlas (size is pinned by the autoload list — the build
   computes it) and mapping the char in `data/charmap.json` (`two_byte_zh`). Check first
-  whether the char already exists (`slot_chars_extra` names late-added slots).
+  whether the char already exists in `two_byte_zh`, then rerun
+  `build/relayout_renderA.py` so the table stays packed (AGENTS.md "Glyph minting").
 
 After edits, expect `component hash mismatch` warnings (that's the point); when the new
 state is intended, refresh that component's hash in `data/manifest.json` and re-run the

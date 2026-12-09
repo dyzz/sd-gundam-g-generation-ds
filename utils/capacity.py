@@ -233,7 +233,6 @@ def glyph_report(arm9: bytes, jp_arm9: bytes, data_dir: Path = DATA_DIR) -> dict
     rc = json.loads((data_dir / "renderb_charset.json").read_text())["slots"]
     cm = json.loads((data_dir / "charmap.json").read_text())
     tz = {ch: int(s) for ch, s in cm["two_byte_zh"].items()}
-    tz_bank = {int(s) for s in cm.get("two_byte_zh_bank", {}).values()}
 
     # renderB: a slot the generator may hand to a new registry glyph
     reg_slots = set(reg.values())
@@ -249,7 +248,7 @@ def glyph_report(arm9: bytes, jp_arm9: bytes, data_dir: Path = DATA_DIR) -> dict
 
     # ZH band: atlas slots >= 2196 no registration and no payload uses
     used_chars = _zh_text_chars(data_dir)
-    zh_reg = {s for s in tz.values() if s >= ZH_BAND} | tz_bank
+    zh_reg = {s for s in tz.values() if s >= ZH_BAND}
     extra = {int(s) for s in cm.get("slot_chars_extra", {}) if int(s) >= ZH_BAND}
     zh_all = {s for s in range(ZH_BAND, ATLAS_SLOTS) if _safe_two_byte(s)}
     zh_empty = zh_all - zh_reg - extra - drawn["atlas"]

@@ -144,30 +144,31 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 
 ## Glyph minting / slot registry (charmap + atlas move together)
 
-* **Two encode tables, one per font path** (`utils/text_codec.encode_tables`,
-  `Charmap.stage_zh` / `Charmap.bank_zh`): the **renderA table** = `one_byte` +
-  `two_byte_zh` (stage surfaces: every slot draws the 12x12 atlas, so JP-band
-  mints are legal); the **bank table** = the ZH-band (>= 2196) part of
-  `two_byte_zh` + `two_byte_zh_bank` (trampoline surfaces and every source that
-  is not `utils.capacity.MODE1_ONLY` — the dictionary string edits included —
-  where a slot < 2196 may draw renderB).  The ZH band is one atlas cell for both
-  paths, so it is stored once.  `two_byte_zh_bank` holds only characters whose
-  renderA slot is a JP-band mint and that bank-path text needs (2026-12-09: 南 is
-  442 on renderA — 亮 on renderB — and 3224 on the bank table).  Encode with
-  the surface's table; never borrow the other one, never reword around a
-  missing cell: register it in the table that lacks it (a vacated mint cell is
-  a fine bank-table cell) and rerun the regenerator.  Gate
-  `charmap_surface_tables` enforces the table contract and that no Chinese
-  payload outside MODE1_ONLY draws a renderA-only slot.
-* `data/charmap.json two_byte_zh` = the renderA registry; `jp_slot_chars` =
-  the JP ROM's own identity of every JP-band cell, verified against the JP
-  bitmaps (coverage denominator — a JP-band slot keeps its truthful JP label even
-  when reclaimed); `slot_chars_extra` = ZH-band decode-only identities only
-  (never encode targets until promoted; no JP-band entries — one label per cell).
+* **The renderA table is one cell per character, laid out canonically**
+  (`data/charmap.json two_byte_zh`, `build/relayout_renderA.py`, 2026-12-09):
+  the **ZH band** (>= 2196) holds every character a non-`utils.capacity.MODE1_ONLY`
+  source draws plus every non-hanzi, packed from 2196 with no hole (non-hanzi
+  first, then hanzi in code-point order; hazard slots with token low byte
+  0x00/0x15 skipped), the free cells one run above it; the **renderA-only
+  block** (JP band, 981..2195 today) holds, in code-point order, the hanzi only
+  MODE1_ONLY sources draw, in JP-band cells no text draws as a JP glyph.  No
+  side tables: `two_byte_zh_bank`, `slot_chars_extra` and the glyph layers
+  (`stage_title_glyphs` / `bio_glyphs` / `mode1_glyphs`) are retired.  Two encode
+  views (`utils/text_codec.encode_tables`, `Charmap.stage_zh` / `bank_zh`):
+  renderA = `one_byte` + `two_byte_zh`; bank = its ZH-band part (trampoline
+  surfaces and every source that is not MODE1_ONLY, the dictionary string edits
+  included, where a slot < 2196 may draw renderB).  Encode with the surface's
+  view; never borrow, never reword around a missing cell.  Gates
+  `charmap_surface_tables` (no Chinese payload outside MODE1_ONLY draws a block
+  slot), `glyph_identity_consistency` (every character its own distinct cell)
+  and `test/test_renderA_layout.py` (packing, order, block scope) hold it.
+* `jp_slot_chars` = the JP ROM's own identity of every JP-band cell, verified
+  against the JP bitmaps (coverage denominator — a JP-band slot keeps its
+  truthful JP label even when the block uses it).
 * **Every unregistered JP-band cell (224..2195) of the atlas equals the JP ROM's
   own cell** (gate `jp_band_cells`).  `build/regenerate_gamehanfont_atlas.py`
   requires `--jp <JP ROM>` and restores any drifted cell; a cell may differ only
-  because a registered character or a recorded mint owns it.  Never repaint a
+  because a registered character owns it.  Never repaint a
   JP-band cell by hand (2026-12-08: 95 unrecorded repaints, e.g. 946 讐→重,
   were restored).
 * **A hanzi in Chinese text is encoded ONLY through its surface's table** (cells the
@@ -177,30 +178,23 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   unregistered hanzi and the build stops: register the character, never reword
   around it.  Gate `zh_prose_registered_glyphs` holds committed renderA prose
   (dialogue, briefings, event lines, cut-ins, titles, `{SLOT:n}` in banks) to it.
-* A new hanzi gets a cell by: (1) preferring a **ZH-band (>= 2196)** cell — reclaim a
-  zero-demand registered char or a junk cell (stray kana/latin) whose token is unused
-  in `data/**` hex AND in the built ROM's text surfaces (token-scan of `data/**` hex
-  fields + the built ROM's text surfaces — procedure in docs/LESSONS_LEARNED.md §G);
-  (2) JP-band cells only for chars that will NEVER appear on a trampoline surface
-  (dialogue/bark-only), and their JP tokens must be candidate-ROM token-free;
-  (3) register it and run `build/regenerate_gamehanfont_atlas.py --jp <JP ROM>` (GameHanFont
-  12px, Fusion Pixel fallback, drop-shadow grammar per docs/TEXT_SYSTEM.md), then
-  verify the crop.  Bio-only characters go in `data/font/bio_glyphs.json` (JP-band,
-  token-free, scope-tested).  A hanzi that only `utils.capacity.MODE1_ONLY`
-  sources use can leave the ZH band: `build/move_mode1_glyphs.py BUILT.nds --jp
-  JP.nds` moves every such character into `data/font/mode1_glyphs.json` and
-  rewrites the payloads (scope test `test/test_mode1_glyphs.py`).  The ZH cell a mint
-  vacates (`from_slot`) is free for bank text and may be re-registered by a
-  non-mint character (2026-12-07: 芝 槲 狐 狸 寂 荆 寞 蜂); the regenerator then draws its
-  new owner.  Run it when
-  `python -m utils.capacity` shows the ZH band running low.  A mint takes over its
-  cell's JP identity: when text later needs that JP glyph back (2026-12-07: ヴ, slot
-  342, for the credits' ヴァンガード), retarget the mint to another free cell
-  (`slot`, `old_identity`, `old_cell_sha256`, the charmap entry, the payload tokens,
-  `effective_atlas_sha256`) and confirm with `--check-atlas`.  Terminology and
+* A new hanzi gets a cell by registering it in `two_byte_zh` at a free cell
+  (the first free ZH-band slot; a block hole for a mode1-only character),
+  then `build/relayout_renderA.py <built> --jp <JP ROM>` (re-packs the table
+  and re-aims every payload token, text regions only: stage script blocks after
+  `33 02 00 0x` / a block end, event_text inline lines — never pointer lines —
+  asserting each region decodes the same) and
+  `build/regenerate_gamehanfont_atlas.py --ghf … --fusion … --jp <JP ROM>`
+  (GameHanFont 12px, Fusion Pixel fallback, drop-shadow grammar per
+  docs/TEXT_SYSTEM.md; non-hanzi cells come byte-exact from
+  `data/font/nonhanzi_cells.json`, free ZH cells are blank), then
+  `build/generate_latin_glyphs.py --jp`, the regenerator once more (Latin hash),
+  `build/encode_idcmd_details.py`, `build/encode_renderb_names.py`, and verify
+  the crop.  A character a bank / non-mode1 source starts using moves into the
+  ZH band on the next relayout.  Terminology and
   name-variant rulings live in `data/term_sweeps.json`: `build/sweep_terms.py`
   applies them, gate `term_sweeps` enforces them (docs/TRANSLATION_GUIDE.md §2b).  Non-hanzi cells (e.g. β) are copied from a proven
-  bitmap cell byte-exact.
+  bitmap cell byte-exact into `data/font/nonhanzi_cells.json`.
 * Name glyphs (ID-command names, pilot / unit / weapon names, ID summaries and
   pilot-skill names) are not atlas
   cells: they live in renderB slots owned by `data/font/idname_glyphs.json`

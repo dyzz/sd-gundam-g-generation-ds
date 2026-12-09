@@ -15,10 +15,12 @@ The game stores text as a byte stream over a glyph atlas:
     by the original game as text compression; expanded text is again this codec.
 
 data/charmap.json holds the mapping tables (one_byte, two_byte_zh,
-two_byte_zh_bank, jp_slot_chars).  There are two ENCODE tables, one per font
-path: ``Charmap.stage_zh`` (renderA: every slot draws the 12x12 atlas) and
-``Charmap.bank_zh`` (trampoline: slots < 2196 draw renderB, so only ZH-band
-cells).  ``slot_of(surface=...)`` picks the table; neither borrows from the
+jp_slot_chars).  ``two_byte_zh`` is the renderA table: one 12x12 atlas cell per
+character, laid out by build/relayout_renderA.py (ZH band = every character a
+non-mode1 source draws; a JP-band block = hanzi only mode1 text draws).  There
+are two ENCODE views of it, one per font path: ``Charmap.stage_zh`` (renderA:
+every slot draws the 12x12 atlas) and ``Charmap.bank_zh`` (trampoline: slots
+< 2196 draw renderB, so only its ZH-band cells).  ``slot_of(surface=...)`` picks the table; neither borrows from the
 other.  This module is the ONE place that understands the byte format;
 everything else (stage dialogue, name tables, UI labels) builds on it.
 """
@@ -66,7 +68,6 @@ class Charmap:
         # encode tables
         self.one_byte: dict[str, int] = raw["one_byte"]              # char -> 1-byte code
         self.two_byte_zh: dict[str, int] = raw["two_byte_zh"]        # renderA: char -> slot
-        self.two_byte_zh_bank: dict[str, int] = raw.get("two_byte_zh_bank", {})
         self.stage_zh, self.bank_zh = encode_tables(raw)
         # decode tables
         self.slot_to_char: dict[int, str] = {}
@@ -81,8 +82,6 @@ class Charmap:
             self.slot_to_char[int(slot_s)] = ch
         for ch, slot in self.two_byte_zh.items():
             self.slot_to_char[slot] = ch                             # ZH ROM wins
-        for ch, slot in self.two_byte_zh_bank.items():
-            self.slot_to_char[slot] = ch                             # bank-table ZH cells
         # slot_chars_extra stays decode-only: entries whose identity has been
         # bitmap-verified get PROMOTED into two_byte_zh in data/charmap.json
         # (verification procedure: docs/LESSONS_LEARNED.md §G / AGENTS.md
@@ -96,7 +95,7 @@ class Charmap:
         # 传拶 garble class.  Hanzi never reach this table (see slot_of).
         # A registered cell belongs to its registration, and hanzi are never a
         # fallback target (slot_of), so neither enters the table.
-        registered = set(self.two_byte_zh.values()) | set(self.two_byte_zh_bank.values())
+        registered = set(self.two_byte_zh.values())
         self.jp_char_to_slot: dict[str, int] = {}
         for slot_s, ch in raw["jp_slot_chars"].items():
             slot = int(slot_s)
@@ -139,8 +138,9 @@ class Charmap:
             renderB-meaning byte the JP reader is known to accept.  Otherwise
             only the bank table (``bank_zh``: ZH-band slots >= 2196) is safe;
             JP-band two-byte slots are forbidden.  Returns None when the char
-            has no bank-table cell: register one (``two_byte_zh_bank`` for a
-            JP-band mint, else ``two_byte_zh``), never fall back to the other
+            has no bank-table cell: register it / rerun build/relayout_renderA.py
+            (which moves a block character used by bank text into the ZH
+            band), never fall back to the other
             table (that fallback is exactly the 吉翁海兵→吉翁海無 garble bug).
 
         Any slot whose 2-byte token would carry a forbidden low byte is
@@ -185,26 +185,16 @@ class Charmap:
 def encode_tables(raw: dict) -> tuple[dict[str, int], dict[str, int]]:
     """The two encode tables of a charmap.json document: (renderA, bank).
 
-    renderA = ``two_byte_zh`` (any band).  bank = the ZH-band (>= 2196) part of
-    ``two_byte_zh`` (one atlas cell for both paths) + ``two_byte_zh_bank`` (the
-    ZH-band cell of a character whose renderA slot is a JP-band mint).  Raises
-    on a table that breaks the contract, so no build runs on it."""
+    renderA = ``two_byte_zh`` (any band).  bank = its ZH-band (>= 2196) part
+    (one atlas cell drawn the same on both paths).  Raises on a table that
+    breaks the contract (a side table, a shared cell), so no build runs on it."""
+    if raw.get("two_byte_zh_bank"):
+        raise ValueError("two_byte_zh_bank is retired: a character bank text draws is "
+                         "ZH-band in two_byte_zh (build/relayout_renderA.py)")
     stage = {ch: int(s) for ch, s in raw["two_byte_zh"].items()}
-    extra = {ch: int(s) for ch, s in raw.get("two_byte_zh_bank", {}).items()}
+    if len(set(stage.values())) != len(stage):
+        raise ValueError("two_byte_zh: two characters share one cell")
     bank = {ch: s for ch, s in stage.items() if s >= ZH_BAND_MIN}
-    owner = {s: ch for ch, s in stage.items()}
-    for ch, s in extra.items():
-        if s < ZH_BAND_MIN:
-            raise ValueError(f"two_byte_zh_bank {ch!r}: slot {s} is not ZH-band")
-        if ch not in stage or stage[ch] >= ZH_BAND_MIN:
-            raise ValueError(f"two_byte_zh_bank {ch!r}: only a JP-band renderA "
-                             "registration needs a bank-table cell")
-        if s in owner:
-            raise ValueError(f"two_byte_zh_bank {ch!r}: slot {s} already draws {owner[s]!r}")
-        if Charmap._token_hazard(s, allow_low15=False):
-            raise ValueError(f"two_byte_zh_bank {ch!r}: slot {s} token low byte is unsafe")
-        owner[s] = ch
-        bank[ch] = s
     return stage, bank
 
 

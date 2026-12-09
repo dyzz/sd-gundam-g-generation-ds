@@ -1173,7 +1173,7 @@ pointers were off by one, landing on a string's second byte.
 
 Rule: before rewriting tokens in a payload, split it into its line kinds and
 touch only the text lines (`utils.text_codec.iter_event_lines`; `sweep_terms.py`
-and `move_mode1_glyphs.py` both use it).  Check pointers against what they point
+and `relayout_renderA.py`, which replaced `move_mode1_glyphs.py`, both use it).  Check pointers against what they point
 at, not only that they stay in range: gate `briefing_pointer_targets` requires
 each built pointer to land on a string start (or after its 0x01 pads), and the
 self-test moves one pointer by a byte and expects that gate to go red.
@@ -1216,3 +1216,26 @@ decomp function, and a function-level emulator test calls the patched code
 with JP code as the control. Gate `stage_script_integrity` accepts a
 documented `gameplay` opcode swap only when the operand size stays the same
 (`stage_gameplay_swaps`).
+
+### G17. One cell per character, laid out from usage (the renderA relayout, 2026-12-09)
+
+The atlas registry had grown by accretion: three glyph layers (title moves, bio
+mints, the M3 mode1 move), a `two_byte_zh_bank` side table for characters whose
+renderA cell was a JP-band mint, and decode-only `slot_chars_extra` labels.  The
+same character could own two cells (目 at 4276 and its GameHanFont cell), and mints
+had painted over JP cells that weapon names still drew by slot number (`{SLOT:924}`
+rendered 唐 in 主动炮, `{SLOT:472}` 乐 in 巨炮改).  Each patch was locally right;
+together they hid which cell a token really drew.
+
+`build/relayout_renderA.py` derives the table from usage instead: every character a
+non-mode1 source draws, plus every non-hanzi, goes into one packed ZH run; hanzi only
+mode1 text draws go into one sorted JP-band block of cells no text draws as JP glyphs;
+characters nothing draws are dropped.  The rewrite has to respect where tokens are
+*text*: in stage edits that carry script bytecode only the blocks after a
+`33 02 00 0x` window command count (the first run rewrote a `e8 42` pointer operand
+and the build caught "bakes an absolute pointer"), and the window-command test itself
+must walk tokens (a raw `33 02 00` matched inside `e8 33 02 00`).  Every region is
+checked to decode to the same text before and after.
+
+Rule: the table is a function of the sources.  Registering a character means rerunning
+the relayout, never adding a side table or a layer.

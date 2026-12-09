@@ -213,8 +213,17 @@ def iter_corpus(rom_path: Path):
         doc = json.loads(p.read_text())
         for r in doc.get("entries", []):
             hx = r.get("payload_hex")
-            if hx:
-                yield f"{rel}@{r.get('offset')}", surface, bytes.fromhex(hx), r.get("text", "")
+            if not hx:
+                continue
+            raw = bytes.fromhex(hx)
+            if rel == "data/zh/event_text.json":
+                # a pointer line is a pool-B address (the briefing hook follows
+                # it into briefing_blobs, covered there), never drawn text
+                raw = b"\0".join(raw[s:e] for s, e, ptr in tc.iter_event_lines(raw)
+                                  if ptr is None)
+                if not raw.strip(b"\0"):
+                    continue
+            yield f"{rel}@{r.get('offset')}", surface, raw, r.get("text", "")
     for rel, surface in FILE_JSONS:
         p = REPO / rel
         if not p.exists():

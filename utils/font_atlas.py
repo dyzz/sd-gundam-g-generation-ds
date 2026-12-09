@@ -1,9 +1,10 @@
-"""Deterministic composition for optional glyph layers over the base atlas.
+"""The renderA (12x12) atlas as the build loads it.
 
-The committed ``data/font/atlas12.bin`` stays byte-identical to the shared
-baseline.  Feature-specific glyph plans are applied in memory by every build
-consumer, which lets independently developed branches add disjoint glyphs
-without creating an unavoidable binary merge conflict.
+``data/font/atlas12.bin`` holds one cell per registered character
+(build/regenerate_gamehanfont_atlas.py, from data/charmap.json ``two_byte_zh``
+as laid out by build/relayout_renderA.py).  One layer is composed over it in
+memory: the Latin redraws (``data/font/latin_glyphs.json``), each cell with its
+own old-cell contract.
 """
 from __future__ import annotations
 
@@ -15,9 +16,6 @@ from pathlib import Path
 CELL_BYTES = 36
 ATLAS_SLOTS = 4320
 ATLAS_REL = Path("font/atlas12.bin")
-TITLE_PLAN_REL = Path("font/stage_title_glyphs.json")
-BIO_PLAN_REL = Path("font/bio_glyphs.json")
-MODE1_PLAN_REL = Path("font/mode1_glyphs.json")
 
 
 def sha256(data: bytes) -> str:
@@ -27,15 +25,6 @@ def sha256(data: bytes) -> str:
 def _cell(atlas: bytes | bytearray, slot: int) -> bytes:
     start = slot * CELL_BYTES
     return bytes(atlas[start:start + CELL_BYTES])
-
-
-def _payload(entry: dict, what: str) -> bytes:
-    payload = bytes.fromhex(entry["cell_hex"])
-    if len(payload) != CELL_BYTES:
-        raise ValueError(
-            f"{what} payload has {len(payload)} bytes, expected {CELL_BYTES}"
-        )
-    return payload
 
 
 def _replace_cell(
@@ -60,161 +49,20 @@ def _replace_cell(
     target[start:start + CELL_BYTES] = payload
 
 
-def compose_title_glyphs(source: bytes, plan: dict) -> bytes:
-    """Return ``source`` with the chapter-title glyph layer composed over it.
-
-    Contracts are asserted per touched cell rather than against one whole-file
-    hash.  Therefore an atlas carrying unrelated changes from another branch is
-    accepted, while any true collision in a title-owned cell is rejected.
-    """
-    if len(source) != ATLAS_SLOTS * CELL_BYTES:
-        raise ValueError(
-            f"atlas size {len(source)} != {ATLAS_SLOTS * CELL_BYTES}"
-        )
-
-    target = bytearray(source)
-
-    # Moves are performed before their old ZH cells are reused by mints.
-    for move in plan["moves"]:
-        char = move["char"]
-        from_slot = int(move["from_slot"])
-        to_slot = int(move["to_slot"])
-        payload = _payload(move, f"move {char!r}")
-        if sha256(payload) != move["source_cell_sha256"]:
-            raise ValueError(f"move payload hash drifted for {char!r}")
-        if _cell(target, to_slot) != payload:
-            source_cell = _cell(source, from_slot)
-            if source_cell != payload:
-                raise ValueError(f"move source drifted for {char!r}")
-            _replace_cell(
-                target,
-                slot=to_slot,
-                payload=payload,
-                old_sha256=move["target_old_cell_sha256"],
-                what=f"move {char!r}",
-            )
-
-    for mint in plan["mints"]:
-        char = mint["char"]
-        payload = _payload(mint, f"mint {char!r}")
-        if sha256(payload) != mint["new_cell_sha256"]:
-            raise ValueError(f"mint payload hash drifted for {char!r}")
-        _replace_cell(
-            target,
-            slot=int(mint["slot"]),
-            payload=payload,
-            old_sha256=mint["old_cell_sha256"],
-            what=f"mint {char!r}",
-        )
-
-    for promotion in plan["promotions"]:
-        char = promotion["char"]
-        source_slot = int(promotion["from_slot"])
-        payload = _payload(promotion, f"promotion {char!r}")
-        if sha256(payload) != promotion["source_cell_sha256"]:
-            raise ValueError(f"promotion payload hash drifted for {char!r}")
-        if _cell(target, int(promotion["slot"])) != payload:
-            if _cell(source, source_slot) != payload:
-                raise ValueError(f"promotion source drifted for {char!r}")
-            _replace_cell(
-                target,
-                slot=int(promotion["slot"]),
-                payload=payload,
-                old_sha256=promotion["old_cell_sha256"],
-                what=f"promotion {char!r}",
-            )
-
-    for restore in plan["restores"]:
-        payload = _payload(restore, f"restore slot {restore['slot']}")
-        if sha256(payload) != restore["new_cell_sha256"]:
-            raise ValueError(
-                f"restore payload hash drifted at slot {restore['slot']}"
-            )
-        _replace_cell(
-            target,
-            slot=int(restore["slot"]),
-            payload=payload,
-            old_sha256=restore["old_cell_sha256"],
-            what="restore",
-        )
-
-    for reuse in plan.get("native_reuses", []):
-        slot = int(reuse["slot"])
-        if sha256(_cell(target, slot)) != reuse["cell_sha256"]:
-            raise ValueError(
-                f"native glyph reuse drifted for {reuse['char']!r} "
-                f"at slot {slot}"
-            )
-
-    result = bytes(target)
-    if sha256(source) == plan["source_atlas_sha256"]:
-        result_hash = sha256(result)
-        if result_hash != plan["target_atlas_sha256"]:
-            raise ValueError(
-                "stage-title glyph target atlas hash mismatch: "
-                f"{result_hash} != {plan['target_atlas_sha256']}"
-            )
-    return result
-
-
 def load_effective_atlas(data_dir: Path | str) -> bytes:
-    """Load the base atlas and compose the checked-in layers: chapter-title
-    glyphs, encyclopedia-bio glyphs (``data/font/bio_glyphs.json``), mode1
-    glyph moves (``data/font/mode1_glyphs.json``), then the Latin redraws
-    (``data/font/latin_glyphs.json``)."""
+    """The committed base atlas with the Latin layer composed over it."""
     data_dir = Path(data_dir)
-    source = (data_dir / ATLAS_REL).read_bytes()
-    atlas = source
-    plan_path = data_dir / TITLE_PLAN_REL
-    if plan_path.exists():
-        atlas = compose_title_glyphs(
-            atlas, json.loads(plan_path.read_text(encoding="utf-8")))
-    bio_path = data_dir / BIO_PLAN_REL
-    if bio_path.exists():
-        atlas = compose_bio_glyphs(
-            atlas, json.loads(bio_path.read_text(encoding="utf-8")))
-    mode1_path = data_dir / MODE1_PLAN_REL
-    if mode1_path.exists():
-        atlas = compose_mode1_glyphs(
-            atlas, json.loads(mode1_path.read_text(encoding="utf-8")))
-    latin_path = data_dir / LATIN_PLAN_REL
+    return load_effective_atlas_from((data_dir / ATLAS_REL).read_bytes(), data_dir)
+
+
+def load_effective_atlas_from(atlas: bytes, data_dir: Path | str) -> bytes:
+    if len(atlas) != ATLAS_SLOTS * CELL_BYTES:
+        raise ValueError(f"atlas size {len(atlas)} != {ATLAS_SLOTS * CELL_BYTES}")
+    latin_path = Path(data_dir) / LATIN_PLAN_REL
     if latin_path.exists():
         atlas = compose_latin_glyphs(
             atlas, json.loads(latin_path.read_text(encoding="utf-8")))
     return atlas
-
-
-def compose_bio_glyphs(source: bytes, plan: dict) -> bytes:
-    """Return ``source`` with the encyclopedia-bio glyph layer applied.
-
-    Each mint paints a GameHanFont cell into a JP-band cell whose token no
-    text uses; the character is confined to the renderA-direct bio banks
-    (``allowed_text_sources``, enforced by test/test_bio_glyphs.py)."""
-    target = bytearray(source)
-    for mint in plan["mints"]:
-        char = mint["char"]
-        payload = _payload(mint, f"bio mint {char!r}")
-        if sha256(payload) != mint["new_cell_sha256"]:
-            raise ValueError(f"bio mint payload hash drifted for {char!r}")
-        _replace_cell(target, slot=int(mint["slot"]), payload=payload,
-                      old_sha256=mint["old_cell_sha256"], what=f"bio mint {char!r}")
-    return bytes(target)
-
-
-def compose_mode1_glyphs(source: bytes, plan: dict) -> bytes:
-    """Return ``source`` with the mode1 glyph layer applied: hanzi only
-    renderA-direct (mode1) text draws, moved from their ZH-band ``from_slot``
-    into JP-band cells no built text draws (build/move_mode1_glyphs.py).
-    Same per-cell contracts as the bio layer."""
-    target = bytearray(source)
-    for mint in plan["mints"]:
-        char = mint["char"]
-        payload = _payload(mint, f"mode1 mint {char!r}")
-        if sha256(payload) != mint["new_cell_sha256"]:
-            raise ValueError(f"mode1 mint payload hash drifted for {char!r}")
-        _replace_cell(target, slot=int(mint["slot"]), payload=payload,
-                      old_sha256=mint["old_cell_sha256"], what=f"mode1 mint {char!r}")
-    return bytes(target)
 
 
 # ---------------------------------------------------------------------------

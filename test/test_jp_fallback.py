@@ -56,7 +56,7 @@ class JpFallbackTest(unittest.TestCase):
         self.assertEqual(self.cm.slot_of("授"), tz["授"])   # not 844 (draws 拶)
         self.assertEqual(self.cm.slot_of("浅"), tz["浅"])   # not 1136 (衍 mint)
         self.assertEqual(self.cm.slot_of("勘"), tz["勘"])   # not 511 (draws 勧)
-        self.assertGreaterEqual(tz["授"], 2196)
+        self.assertNotEqual(tz["授"], 844)
 
 
 if __name__ == "__main__":
