@@ -628,22 +628,6 @@
    "cell_hex": "900000505995909a9a5569a6968a299959965655a5a4aa26545525a4aa26545525a8aa2a"
   },
   {
-   "char": "葛",
-   "slot": 309,
-   "from_slot": 2813,
-   "old_identity": "づ",
-   "allowed_text_sources": [
-    "data/zh/event_text.json",
-    "data/zh/stages/_STG13A.json",
-    "data/zh/stages/_STG14A.json",
-    "data/zh/stages/_STG20A.json",
-    "data/zh/stages/_STGX5A.json"
-   ],
-   "old_cell_sha256": "7e9ed897e20fa39b8cc7ad2b41bc25f2a8d5d68f10e5966128c49fdc1156431b",
-   "new_cell_sha256": "be1d65abd08edd70e08a940745cc186c1aa53f8a8d5c7d0f22070fc5a2a13062",
-   "cell_hex": "4042025555956a6aaa545525a4aa26545525a4aa26545595a9a99a6626905495a5a8aa2a"
-  },
-  {
    "char": "剩",
    "slot": 310,
    "from_slot": 2842,
@@ -2153,6 +2137,7 @@
    "from_slot": 3124,
    "old_identity": "窺",
    "allowed_text_sources": [
+    "data/zh/event_text.json",
     "data/zh/files/barks/0.json",
     "data/zh/files/battle/cutin_quotes.json",
     "data/zh/files/library/character_bios.json",
@@ -5266,6 +5251,7 @@
    "from_slot": 3471,
    "old_identity": "橋",
    "allowed_text_sources": [
+    "data/zh/stages/_STG01.json",
     "data/zh/stages/_STG03_1.json",
     "data/zh/stages/_STG03_2.json",
     "data/zh/stages/_STG04A.json",
@@ -8123,6 +8109,8 @@
     "data/zh/files/library/character_bios.json",
     "data/zh/stages/_STG16B.json",
     "data/zh/stages/_STG17A.json",
+    "data/zh/stages/_STG19B_2.json",
+    "data/zh/stages/_STG22B.json",
     "data/zh/stages/_STGSP2A.json"
    ],
    "old_cell_sha256": "3a40012972eeda79261e3cd89bac399e481aedb734dbdd3be93b1e270efe9e01",
@@ -10397,6 +10385,7 @@
    "from_slot": 4014,
    "old_identity": "早",
    "allowed_text_sources": [
+    "data/zh/placements/briefing_blobs.json",
     "data/zh/stages/_STGSP1B.json"
    ],
    "old_cell_sha256": "7e43c4b228c304db62288cef4fe7c1704c8011e6c823df48c0c01b85ab277f9e",
@@ -10746,7 +10735,8 @@
    "old_identity": "妥",
    "allowed_text_sources": [
     "data/zh/files/battle/cutin_quotes.json",
-    "data/zh/files/library/character_bios.json"
+    "data/zh/files/library/character_bios.json",
+    "data/zh/placements/briefing_blobs.json"
    ],
    "old_cell_sha256": "1e8cf8cb56e37d54545ec5904877f4398009d6a4c063d4dadd370307c532d2c3",
    "new_cell_sha256": "bb5c4d2b00eff21c00f11a7223a11aba8ecfeb84bb7cd2c7e1a20840e1ac203f",

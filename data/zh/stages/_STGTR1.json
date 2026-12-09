@@ -1,7 +1,7 @@
 {
  "file": "_STGTR1.bin",
  "source_size": 25772,
- "built_size": 27774,
+ "built_size": 27779,
  "edits": [
   {
    "jp_offset": "0x10d5",
@@ -140,8 +140,8 @@
    "jp_offset": "0x1424",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "{01}{01}近接射击区别",
-   "zh_hex": "15010196b7ace7ccef35e7e5000000000000"
+   "zh_text": "近接与射击的区别",
+   "zh_hex": "1596b7e832ace7cce7b4ef35e7e5000000000000"
   },
   {
    "jp_offset": "0x1436",
@@ -679,8 +679,8 @@
    "jp_offset": "0x2063",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "{01}{01}{01}{01}{01}编成",
-   "zh_hex": "150101010101ec89e8370000000000"
+   "zh_text": "{01}{01}{01}编成与出击",
+   "zh_hex": "15010101ec89e837e832afe7cc0000000000"
   },
   {
    "jp_offset": "0x2072",

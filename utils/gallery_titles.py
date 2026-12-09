@@ -105,7 +105,7 @@ def _roster(kind: str) -> dict[int, dict]:
 MODE0_DIRECT = {
     " ": 0x01,
     "、": 0x7A, "。": 0x7B, "…": 0x7C,
-    "（": 0x7D, "）": 0x7E, "?": 0xD8, "!": 0xD9,
+    "（": 0x7D, "）": 0x7E, "？": 0xD8, "！": 0xD9,
 }
 
 

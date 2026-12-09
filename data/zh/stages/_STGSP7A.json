@@ -1,7 +1,7 @@
 {
  "file": "_STGSP7A.bin",
  "source_size": 57224,
- "built_size": 59552,
+ "built_size": 59566,
  "edits": [
   {
    "jp_offset": "0x1790",
@@ -170,7 +170,7 @@
    "jp_offset": "0x19f8",
    "jp_len": 25,
    "kind": "script",
-   "zh_hex": "153302000115ef3def3de7e8e7e8e7e8e7e8e7e8e7e8ef97ef970000"
+   "zh_hex": "153302000115ef3def3de7e8e7e8e7e8e7e8e7e8e7e8060600ef3be7b6060000"
   },
   {
    "jp_offset": "0x1a11",
@@ -2308,7 +2308,7 @@
    "jp_offset": "0x94ac",
    "jp_len": 36,
    "kind": "script",
-   "zh_hex": "153302000115e7e6e7fae7dfe83eef1cef1d02e7d3e878e846efb6e847e7c7e7c7e8b7ed010000"
+   "zh_hex": "153302000115e7e6e7fae7dfe83ee78fe68402e7d3e878e846efb6e847e7c7e7c7e8b7ed010000"
   },
   {
    "jp_offset": "0x94e8",
@@ -2689,8 +2689,8 @@
    "jp_offset": "0xb5e3",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "调试",
-   "zh_hex": "15e95ce91d0000"
+   "zh_text": "调试·DREAMS",
+   "zh_hex": "15e95ce91d0411eed5ef9fea9c13140000"
   },
   {
    "jp_offset": "0xb60f",

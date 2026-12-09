@@ -1,7 +1,7 @@
 {
  "file": "_STG11SP.bin",
  "source_size": 57808,
- "built_size": 61485,
+ "built_size": 61534,
  "edits": [
   {
    "jp_offset": "0x1780",
@@ -2338,15 +2338,15 @@
    "jp_offset": "0xd663",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "调试",
-   "zh_hex": "15e95ce91d000000000000000000"
+   "zh_text": "调试·DREAMS",
+   "zh_hex": "15e95ce91d0411eed5ef9fea9c1314000000000000000000"
   },
   {
    "jp_offset": "0xd68f",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "开发",
-   "zh_hex": "15e7fae8700000000000000000000000"
+   "zh_text": "开发·VANGUARD",
+   "zh_hex": "15e7fae87004eed8ea9ceed3eed1eed7ea9ceed5110000000000000000000000"
   },
   {
    "jp_offset": "0xd6bb",
@@ -2387,8 +2387,8 @@
    "jp_offset": "0xd873",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "制作协力",
-   "zh_hex": "15e8deef2fe8f6efb000000000000000000000"
+   "zh_text": "制作协力·TOM{01}CREATE",
+   "zh_hex": "15e8deef2fe8f6da04eed6ed1c1301eed0eed5ef9fea9ceed6ef9f00000000000000000000"
   },
   {
    "jp_offset": "0xd8a3",
@@ -2429,8 +2429,8 @@
    "jp_offset": "0xd9c3",
    "jp_len": 14,
    "kind": "dialogue",
-   "zh_text": "制作",
-   "zh_hex": "15e8deef2f000000000000000000"
+   "zh_text": "制作·万代",
+   "zh_hex": "15e8deef2f04e9f8e8e7000000000000000000"
   },
   {
    "jp_offset": "0xda5e",
