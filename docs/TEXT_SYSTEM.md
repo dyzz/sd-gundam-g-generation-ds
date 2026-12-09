@@ -106,7 +106,7 @@ columns for renderA-direct surfaces (dialogue, flat 12 px).  The duplicates exis
 pixel writer `0x02012FE4` also writes empty pixels when ctx+0x64 bit 1 is clear, so
 drawing the shared cell further left could erase the previous glyph's ink.
 `trampoline_latin.layout()` (`slot -> (shift, advance)`) feeds
-`test/render_oracle.py`, `test/run_static.py`, `utils/gallery_titles.py` and the
+`test/render_oracle.py`, `test/run_static.py` and the
 攻略.html JS renderer (`TRAMP_LAT`); gate `trampoline_latin` proves the ROM's cave
 literals, table and cells match it.  The Latin cells themselves are the original game's
 12×12 dialogue-font (renderA) glyphs, copied cell for cell: 1px strokes, caps and
@@ -153,7 +153,7 @@ reproduction + shipped-byte analysis; enforced by `bank_onebyte_regression` and
 | battle effect banks (`1da/1db/1df/1e0`) | **trampoline**, mode0 only (`SkillDesc_Draw`, `StatusScr_Draw*`, `BstgList_DrawIDCmdText`, `BstgS_UnitInfo_Draw*`) | forbidden unless in the record's JP span (zh_hex required by the build). The build compiles every ZH-band hanzi of the zh_hex into the renderB name face (`utils/renderb_names.transcode`: same length, a shorter token's NUL padding goes before its line's own 00); gate `idcmd_name_glyphs` checks no ZH-band glyph is left. Dictionary macros 375 觉悟 and 1000 气度 still expand to ZH-band |
 | resident caves / ui names / battle name pool / post dict labels | **trampoline** | forbidden unless in the record's HEAD payload |
 | **ID-command names** (`characters.json` `ids[].name.zh`, compiled by `utils/idcmd_names.py`) | trampoline, **renderB only** (8px advance, 8×12 name glyphs) | renderB-native punctuation/digits/Latin only (、。…！？『』（）・ー 1 2 3 D I M S); every Chinese character is a registered renderB slot (`data/font/idname_glyphs.json`), never a ZH-band atlas token (§5 ID-command names) |
-| **pilot / unit / weapon names, ID-command summaries, pilot-skill names, special-defence names, mode0 labels** (char-DB +4, master table +0 and weapon sub-records, IDCmdTable +8, skill table `0xFC648` +0, special-defence table `0xE71B0` +0 and its `g_SpDefNames` memcmp table `0x1B60DC`, the labels of `MODE0_LABELS`; `utils/renderb_names.py`; plus the 28 series labels of the profile pages, which `utils/gallery_titles.py` encodes with the same `renderb_names.encode`, and the sound-mode SE names `b74.bin` (`utils/system_text.RENDERB_FILES`); the EV-gallery titles and the 274 character / 239 unit profile-header names stay ZH-band 12×12) | trampoline, **renderB only** — every reader is mode0: the speaker plate (JP `MsgWin_DrawText` inits it in mode0), `Pilot_GetIDCmdText` (ID list, 8 codes), `Pilot_GetSkillNameIfLearned` / `Pilot_GetLearnedSkillName` (配属 ID-ability column, level-up window) | same as ID-command names: registered 8×12 renderB slots + renderB-native Latin/digits/punctuation (ASCII `( ) +` draw as （ ）＋, `-` as the JP dash 338; a summary's `{SLOT:n}` stays native glyph n, e.g. ↑ 2034, % 2022); payloads re-encoded in place by `build/encode_renderb_names.py`, byte-checked by gate `idcmd_name_glyphs`. An entry qualifies only when every pointer site aiming into it is one of these fields; entries another reader also reaches (ui.json ability labels sharing 月光蝶 / 光之翼 / DG细胞, MS-ability and label sites) stay ZH-band |
+| **pilot / unit / weapon names, ID-command summaries, pilot-skill names, special-defence names, mode0 labels** (char-DB +4, master table +0 and weapon sub-records, IDCmdTable +8, skill table `0xFC648` +0, special-defence table `0xE71B0` +0 and its `g_SpDefNames` memcmp table `0x1B60DC`, the labels of `MODE0_LABELS`; `utils/renderb_names.py`; terrain names (`g_TerrainTable` `0xE6D70` +0; the system-text bank ones via `utils/system_text.py`), the save-list / battle-header stage titles (descriptor +0x0C / +0x10: their own strings in `atlas_tail_labels`; the chapter card +0x1C / +0x20 keeps an atlas copy), the 金手指 page labels (`cheat.c`, `TextWork_InitMode0`); plus every gallery string — the 54 EV titles, the 274 character / 239 unit profile-header names and the 28 series labels — which `utils/gallery_titles.py` encodes with the same `renderb_names.encode`, and the dev-tree / SE name lists `b40.bin` / `b74.bin` (`utils/system_text.RENDERB_FILES`)) | trampoline, **renderB only** — every reader is mode0: the speaker plate (JP `MsgWin_DrawText` inits it in mode0), `Pilot_GetIDCmdText` (ID list, 8 codes), `Pilot_GetSkillNameIfLearned` / `Pilot_GetLearnedSkillName` (配属 ID-ability column, level-up window) | same as ID-command names: registered 8×12 renderB slots + renderB-native Latin/digits/punctuation (ASCII `( ) +` draw as （ ）＋, `-` as the JP dash 338; a summary's `{SLOT:n}` stays native glyph n, e.g. ↑ 2034, % 2022); payloads re-encoded in place by `build/encode_renderb_names.py`, byte-checked by gate `idcmd_name_glyphs`. An entry qualifies only when every pointer site aiming into it is one of these fields; entries another reader also reaches (ui.json ability labels sharing 月光蝶 / 光之翼 / DG细胞, MS-ability and label sites) stay ZH-band |
 
 The renderB 8×16 charset (all 224 one-byte slots, kana ordering, the +4/+5 敵-skip
 alignment law, punctuation tail) is catalogued in `data/renderb_charset.json` — decode
@@ -166,6 +166,25 @@ are renderB text, so the former 12×12 plate patches (flag 0x81 + penY+3) are
 gone and the plate shows the same 8px face as every roster and panel.  Gate
 `nameplate_render_path` pins the JP values on both images; a returning 12×12
 flag would draw every renderB name token as an unrelated atlas glyph.
+
+### Two independent code tables (2026-12-09)
+
+Each font path has its own table and no text borrows the other's:
+
+* **renderA table** (`charmap.json` `two_byte_zh` + `one_byte`; the 12×12 atlas):
+  every mode1 reader — dialogue, briefings, event text, barks, cut-ins, bios, ID
+  effect details, the chapter card, `DICT_TEXT` string edits, and the mode1 labels
+  (`retired_atlas_labels`, `atlas_tail_labels` 0–15, `post_dict_labels` 7–23).
+* **renderB table** (`data/renderb_charset.json` + the 8×12 name face of
+  `data/font/idname_glyphs.json`): every mode0 reader — the rows of the table above
+  marked renderB only.  The four description banks keep ZH-band hanzi in `zh_hex` as
+  their editing form; the build compiles them to the name face.
+
+Gate `surface_table_isolation` walks every mode0 table field of the built image (and
+the gallery banks and name lists) and fails if one draws an atlas cell; it also pins
+the support cave's 攻 / 全 atlas literals to the renderA table.  Left on the bank
+table, pending a reader proof: 射击 (`resident_caves` #765), 指挥 (`ui_names_bank`
+#11) and 不按手册来 (`resident_caves` #798).
 
 ## 4. Block/segment grammar (stage dialogue)
 

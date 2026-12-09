@@ -100,6 +100,15 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   `text_codec.encode()` takes `surface=` + `allowed_one_bytes=`; `slot_of(surface=
   "bank")` refuses JP-band registrations; the `bank_onebyte_regression`,
   `pool_trampoline_tokens` and `offline_coverage` gates enforce all of this.
+* **Two independent code tables, one per font path** (2026-12-09, docs/TEXT_SYSTEM.md
+  §3 "Two independent code tables"): mode1 readers encode with the renderA table
+  (atlas), mode0 readers with the renderB table (renderB charset + the 8×12 name face).
+  Every mode0 string — names, summaries, skills, labels, terrain, the save-list /
+  battle-header stage titles, the gallery, the dev-tree / SE lists, the 金手指 page —
+  is encoded by `utils/renderb_names.encode`; a string two readers of different modes
+  share gets one copy per table (the chapter card keeps the atlas copy, the save list
+  its own renderB string).  Gate `surface_table_isolation` fails any mode0 field that
+  draws an atlas cell.
 * **ID-command NAMES are the one all-renderB surface** (docs/TEXT_SYSTEM.md §5):
   `utils/idcmd_names.py` builds them from `characters.json` `ids[].name.zh` into
   the retired-atlas name bank, every Chinese character drawn from a renderB slot
@@ -219,7 +228,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 
 `build/build.py` from a clean tree (strict manifest verify; refresh via
 `build/refresh_manifest.py` after intended data changes), then:
-1. `test/run_static.py <rom>` — ALL 73 gates, including the ratchets
+1. `test/run_static.py <rom>` — ALL 74 gates, including the ratchets
    (`translation_coverage`, `unit_weapon_names`, `id_command_names`,
    `bank_onebyte_regression`, `autoload_bank_loader_safety`),
    `pool_trampoline_tokens` (zero JP-band 2-byte

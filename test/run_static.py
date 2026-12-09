@@ -3789,6 +3789,91 @@ def gate_bank_onebyte_regression(rep, ctx, update=False):
                 "one-byte inventory within baseline on every trampoline surface")
 
 
+def gate_surface_table_isolation(rep, ctx):
+    """Two independent code tables, one per font path (docs/TEXT_SYSTEM.md):
+    the renderA table (12x12 atlas) for mode1 readers and the renderB table
+    (8x16 JP UI font + the 8x12 name face of data/font/idname_glyphs.json)
+    for mode0 readers.  The same slot number is a different glyph in each
+    font, so a mode0 string must never draw an atlas cell (slot >= 2196).
+    Teeth: (1) every string a mode0 table field of the built image reaches --
+    pilot / unit / weapon names, ID-command names and summaries, skill and
+    special-defence names, terrain names, the save-list / battle-header stage
+    titles, the proven mode0 labels and the 金手指 page -- holds renderB
+    tokens only; (2) the gallery banks and the dev-tree / SE name lists
+    likewise; (3) the 12x12 support cave's two atlas literals (攻 / 全) equal
+    the renderA table's slots for those characters."""
+    from utils import renderb_names as RN
+    from utils import gallery_titles, system_text
+    from utils.extract import layout as XL
+    az = ctx["a9"]
+
+    def atlas_slots(raw):
+        return [t - 0xE000 + 224 for _o, t, n in text_codec.iter_tokens(raw)
+                if n == 2 and 0xE000 <= t < 0xF000 and t - 0xE000 + 224 >= text_codec.ZH_BAND_MIN]
+
+    sites = []
+    sites += [XL.CHARDB + k * XL.CHARDB_STRIDE + XL.PILOT_NAME_FIELD for k in range(XL.CHARDB_COUNT)]
+    for u in range((XL.CHARDB - XL.MASTER_TABLE) // XL.MASTER_STRIDE):
+        rec = XL.MASTER_TABLE + u * XL.MASTER_STRIDE
+        sites.append(rec + XL.UNIT_NAME_FIELD)
+        sites += [rec + XL.WEAPON_BLOCK + w * XL.WEAPON_STRIDE for w in range(XL.WEAPONS_PER_UNIT)]
+    for n in range(XL.IDCMD_COUNT):
+        rec = XL.IDCMD_TABLE + n * XL.IDCMD_STRIDE
+        sites += [rec + XL.IDCMD_NAME, rec + XL.IDCMD_SUMMARY]
+    sites += list(range(RN.SKILL_TABLE, RN.SKILL_END, RN.SKILL_STRIDE))
+    sites += list(range(RN.SPDEF_TABLE, RN.SPDEF_END, RN.SPDEF_STRIDE))
+    sites += [RN.TERRAIN_TABLE + k * RN.TERRAIN_STRIDE for k in range(RN.TERRAIN_MAX)]
+    for r in range(XL.STAGE_DESC_N):
+        rec = XL.STAGE_DESC + r * XL.STAGE_DESC_STRIDE
+        sites += [rec + XL.STAGE_DESC_LABEL, rec + XL.STAGE_DESC_TITLE]
+    jp_sites = RN._jp_sites(REPO / "data")
+    sites += [w for w, p in jp_sites.items() if p in RN.MODE0_LABELS]
+    aj = ctx["jp_a9"]
+    ptrs = {}
+    for w in sites:
+        if w + 4 > len(az):
+            continue
+        p = struct.unpack_from("<I", az, w)[0]
+        if (w + 4 <= len(aj) and struct.unpack_from("<I", aj, w)[0] == p
+                and _read_string_any_bank(aj, p) == _read_string_any_bank(az, p)):
+            continue              # untouched JP field (JP bytes, or not a string at all)
+        ptrs[p] = f"site {w:#x}"
+    ptrs.update({p: "金手指 label" for p in RN._cheat_refs(REPO / "data")})
+    bad = []
+    for p, what in sorted(ptrs.items()):
+        raw = _read_string_any_bank(az, p) if p else None
+        if raw and atlas_slots(raw):
+            bad.append(f"{what} -> {p:#x} draws atlas slot(s) {atlas_slots(raw)[:3]}")
+    for name in gallery_titles.GALLERY_FILES:
+        blob = ctx["cand_file"](name) or b""
+        if name in (XL.EV_GALLERY_TITLE_FILE, XL.CHAR_GALLERY_STRING_FILE, XL.UNIT_GALLERY_STRING_FILE):
+            for seg in blob.split(b"\0"):
+                if atlas_slots(seg):
+                    bad.append(f"gallery {name} draws atlas slot(s) {atlas_slots(seg)[:3]}")
+                    break
+    for name in sorted(system_text.RENDERB_FILES):
+        for k, raw in enumerate(system_text.name_entries(system_text.load_name_table(name))):
+            if atlas_slots(raw):
+                bad.append(f"{name}[{k}] draws atlas slot(s) {atlas_slots(raw)[:3]}")
+    # the support cave pins 攻 / 全 as Thumb immediates (movs r1,#hi; lsls r1,#6; adds r1,#lo)
+    cave = bytes.fromhex(next(e["new_hex"] for e in json.loads(
+        (REPO / "data/patches/code_patches.json").read_text())["entries"]
+        if e["file_offset"] == "0x11C3F0"))
+    built_cave = az[0x11C3F0:0x11C3F0 + len(cave)]
+    stage_table = text_codec.load_charmap().stage_zh
+    for ch in "攻全":
+        slot = stage_table.get(ch)
+        pat = bytes([slot >> 6, 0x21, 0x89, 0x01, slot & 0x3F, 0x31]) if slot else b"?"
+        if pat not in built_cave:
+            bad.append(f"support cave atlas literal for {ch!r} != renderA slot {slot}")
+    if bad:
+        rep.add("surface_table_isolation", False, f"{len(bad)} violation(s); first: {bad[0]}")
+    else:
+        rep.add("surface_table_isolation", True,
+                f"{len(ptrs)} mode0 strings + gallery + {len(system_text.RENDERB_FILES)} name lists "
+                "draw renderB only; cave 攻/全 literals match the renderA table")
+
+
 def gate_cutin_offset_table(rep, ctx):
     """The 名台词 pairing gate: every arm9 cut-in quote-table entry must point
     at an actual record start of the rebuilt 1dc.bin quote bank, the sentinel
@@ -5825,6 +5910,7 @@ GATES = [
     gate_weapon_name_width,
     gate_id_command_names,
     gate_idcmd_name_glyphs,
+    gate_surface_table_isolation,
     gate_capacity_headroom,
     gate_term_sweeps,
     gate_payload_text_consistency,
@@ -6043,6 +6129,19 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
     expect_fail("drop the renderB extension-tier routine (slots 2093..2195 read DICT_SYS)",
                 ["idcmd_name_glyphs"],
                 lambda c: mut_a9(c, _ext, c["jp_a9"][_ext:_ext + 24]))
+    from utils.extract import layout as _XL
+    _pilot0 = _XL.CHARDB + 1 * _XL.CHARDB_STRIDE + _XL.PILOT_NAME_FIELD
+    _card = _XL.STAGE_DESC + 3 * _XL.STAGE_DESC_STRIDE + _XL.STAGE_DESC_CARD_TITLE
+    expect_fail("aim a pilot name at a chapter-card (atlas) string: mode0 draws a 12x12 cell",
+                ["surface_table_isolation"],
+                lambda c: mut_a9(c, _pilot0, c["a9"][_card:_card + 4]))
+    expect_fail("move the support cave's 全 literal off the renderA slot",
+                ["surface_table_isolation"],
+                lambda c: mut_a9(c, 0x11C3F0 + bytes.fromhex(next(
+                    e["new_hex"] for e in json.loads((REPO / "data/patches/code_patches.json")
+                                                     .read_text())["entries"]
+                    if e["file_offset"] == "0x11C3F0")).index(bytes([0x42, 0x21, 0x89, 0x01])) + 4,
+                                 bytes([0x15, 0x31])))
     expect_fail("point the trampoline Latin cave at the old 12px cells (FAKE0 = 0)",
                 ["trampoline_latin"], lambda c: mut_a9(c, 0x11A38C, bytes(4)))
     _tl = trampoline_latin.CELLS_RAM - RAM_BASE

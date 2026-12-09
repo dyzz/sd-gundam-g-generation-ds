@@ -74,7 +74,9 @@ evidence AND owner sign-off.
 大师亚洲→亚洲尊者 · 卡洛德→加洛德 · 朱多→捷多 · 萨比尼→扎比涅 ·
 精神感应骨架→精神感应框架 · 先锋女王号→先锋母舰 · 位相变移装甲→相位转移装甲 ·
 此乃/正是月光蝶→这就是月光蝶 · 迪·特里埃尔→D·特里埃尔 · 钱恩→倩恩 ·
-玫红强袭→嫣红强袭 · 杜宾狼→飙狼.
+玫红强袭→嫣红强袭 · 杜宾狼→飙狼 · 蕾茵→玲 (深村玲) · 月之宫殿→冬之宫殿 (冬の宮殿) ·
+盖卡纳姆/万加纳姆→肯加纳姆 (ゲンガナム) · 基迈拉队→奇美拉队 · 泽诺→芝诺 · 星历→正历 ·
+米哈拉→米哈尔 · 红色角马→嘉贝拉·泰特拉 (2026-12-09 audit).
 
 **Machine-readable and gated (2026-12-07):** `data/term_sweeps.json` holds the sweeps
 above plus the name-variant rulings below; `build/sweep_terms.py` applies them (text
