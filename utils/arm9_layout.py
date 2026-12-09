@@ -407,21 +407,22 @@ def _apply_stage_titles(img: _Image, data_dir: Path):
         for record in range(count)
         for field in fields.values()
     }
-    seen_sites: set[int] = set()
-    unique_payloads: set[tuple[int, bytes]] = set()
-    for entry in d["entries"]:
-        key = (entry["view"], entry["domain"])
-        if key not in fields:
-            raise ValueError(f"stage title {entry['id']}: unknown field {key!r}")
-        expected_surface = (
-            "stage" if entry["view"] == "chapter_card" else "bank"
-        )
-        if entry["surface"] != expected_surface:
-            raise ValueError(
-                f"stage title {entry['id']}: surface/view mismatch"
-            )
-        old = _i(entry["old_ptr"])
+    # save-list / battle-header strings (mode0) are renderB name-face entries
+    # of the atlas_tail_labels pool (build/encode_renderb_names.py encodes
+    # them from their text); the chapter-card stream keeps its atlas payloads
+    # in the briefing-bank fragment
+    slot_doc = _load(data_dir, "zh/placements/atlas_tail_labels.json")
+    slot_base = RAM_BASE + _i(slot_doc["file_offset"])
+    slot_strings = {slot_base + _i(e["offset"]): e["text"] for e in slot_doc["entries"]}
+
+    def target_of(entry) -> int:
         target = _i(entry["ptr"])
+        if entry["view"] == "save_slot":
+            if slot_strings.get(target) != entry["zh"]:
+                raise ValueError(
+                    f"stage title {entry['id']}: ptr is not the atlas_tail_labels "
+                    f"string {entry['zh']!r}")
+            return target
         off = _i(entry["offset"])
         payload = bytes.fromhex(entry["payload_hex"])
         if not payload or payload[-1] != 0:
@@ -438,6 +439,26 @@ def _apply_stage_titles(img: _Image, data_dir: Path):
                 f"stage title {entry['id']}: target/bank range mismatch"
             )
         unique_payloads.add((off, payload))
+        return target
+
+    seen_sites: set[int] = set()
+    unique_payloads: set[tuple[int, bytes]] = set()
+    slot_targets: set[int] = set()
+    for entry in d["entries"]:
+        key = (entry["view"], entry["domain"])
+        if key not in fields:
+            raise ValueError(f"stage title {entry['id']}: unknown field {key!r}")
+        expected_surface = (
+            "stage" if entry["view"] == "chapter_card" else "renderb"
+        )
+        if entry["surface"] != expected_surface:
+            raise ValueError(
+                f"stage title {entry['id']}: surface/view mismatch"
+            )
+        old = _i(entry["old_ptr"])
+        target = target_of(entry)
+        if entry["view"] == "save_slot":
+            slot_targets.add(target)
         for site_text in entry["sites"]:
             site = _i(site_text)
             if site in seen_sites:
@@ -467,23 +488,13 @@ def _apply_stage_titles(img: _Image, data_dir: Path):
             raise ValueError(
                 f"stage title {entry['id']}: unsupported extra field {key!r}"
             )
-        if entry["surface"] != "bank":
+        if entry["surface"] != "renderb":
             raise ValueError(
-                f"stage title {entry['id']}: extra pointer is not bank-safe"
+                f"stage title {entry['id']}: extra pointer is not renderB text"
             )
         old = _i(entry["old_ptr"])
-        target = _i(entry["ptr"])
-        off = _i(entry["offset"])
-        payload = bytes.fromhex(entry["payload_hex"])
-        if (off, payload) not in unique_payloads:
-            raise ValueError(
-                f"stage title {entry['id']}: extra pointer does not reuse "
-                "a declared title payload"
-            )
-        if target != bank_ram + off:
-            raise ValueError(
-                f"stage title {entry['id']}: extra target/bank mismatch"
-            )
+        target = target_of(entry)
+        slot_targets.add(target)
         for site_text in entry["sites"]:
             site = _i(site_text)
             if site in seen_sites or site in extra_sites:
@@ -501,6 +512,7 @@ def _apply_stage_titles(img: _Image, data_dir: Path):
     if (
         len(d["entries"]) != counts["entries"]
         or len(unique_payloads) != counts["unique_payloads"]
+        or len(slot_targets) != counts["save_slot_strings"]
         or len(seen_sites) != counts["pointer_sites"]
         or len(d.get("extra_pointer_entries", []))
         != counts.get("extra_pointer_entries", 0)
@@ -575,6 +587,8 @@ def _bank_bytes(data_dir: Path, rel: str) -> tuple[int, bytes]:
         documents.append((fragment_rel, fragment))
     for source_rel, source in documents:
         for e in source["entries"]:
+            if source_rel != rel and "payload_hex" not in e:
+                continue          # a fragment entry whose bytes live elsewhere
             off = _i(e["offset"])
             payload = bytes.fromhex(e["payload_hex"])
             if off + len(payload) > size:

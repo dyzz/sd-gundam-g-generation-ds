@@ -26,7 +26,11 @@ and pointer; the new encoding is never longer (a ZH-band hanzi and a renderB
 hanzi are both two-byte tokens, renderB punctuation and most Latin are one
 byte) and the tail is NUL-padded to the old length.
 
-Also mode0: the special-defence names (``SpDef_GetName``, table 0xE71B0, and
+Also mode0 and encoded here: the terrain names (``g_TerrainTable``; the
+system-text bank ones go through utils/system_text.py), the save-list /
+battle-header stage titles (descriptor +0x0C / +0x10, their own strings in
+atlas_tail_labels -- the chapter card keeps the atlas copy), the 金手指 page
+labels (``CHEAT_PATCH_KEY``), and the special-defence names (``SpDef_GetName``, table 0xE71B0, and
 ``g_SpDefNames`` which the battle scene memcmps over 4 bytes), the labels of
 ``MODE0_LABELS`` and the four description banks (``BANK_FILES``), whose
 ZH-band hanzi the build compiles with ``transcode``.
@@ -49,6 +53,7 @@ from pathlib import Path
 
 from . import idcmd_names as IN
 from .extract import layout as L
+from .extract.system_text import TERRAIN_MAX, TERRAIN_STRIDE, TERRAIN_TABLE  # g_TerrainTable, name at +0
 
 DATA_DIR = IN.DATA_DIR
 RAM_BASE = 0x02000000
@@ -121,7 +126,17 @@ MODE0_LABELS = {
     0x0214ACEB: "ビームS",             # 光束S
     0x0214ACEF: "ビームC",             # 光束C
     0x0214AF06: "セーブデータがありません",  # 没有存档 (0x853DC)
+    # proven 2026-12-09 the same way (JP bytes read ヒット / セッション / ターン
+    # only through renderB + the system dictionary)
+    0x0214AD50: "ヒット",              # 命中 (battle forecast, site 0x5970C)
+    0x0214AE83: "セッション",          # 章节 (battle terrain page, 0x39908 / 0x3B084)
+    0x0214AE8A: "ターン",              # 回 (0x39914 / 0x3B0AC)
+    0x0214B00B: "フリーバトル",        # 自由战斗: save-list / battle-header fallback title
 }
+#: the 金手指 page (data/patches/qol/cheat.c) draws its labels with
+#: TextWork_InitMode0: its compiled string table (``string_refs`` of the cave
+#: entry in data/patches/code_patches.json) is a mode0 label family
+CHEAT_PATCH_KEY = "string_refs"
 #: description banks drawn line by line in mode0 (SkillDesc_Draw, StatusScr_*,
 #: BstgList_DrawIDCmdText, BstgS_UnitInfo_Draw*): their ZH-band hanzi are
 #: compiled to the renderB face at build time (``transcode``)
@@ -132,7 +147,7 @@ SLOT_RE = ESC_RE
 #: families an in-place entry with no zh source may be migrated for: its
 #: placement ``text`` is the source (pilot/unit/weapon names without a zh
 #: string are untranslated placeholders and keep their JP bytes)
-INPLACE_FAMILIES = ("summary", "skill", "label")
+INPLACE_FAMILIES = ("summary", "skill", "label", "title")
 
 
 def _family(site: int, jp_ptr: int | None = None) -> str | None:
@@ -159,6 +174,13 @@ def _family(site: int, jp_ptr: int | None = None) -> str | None:
         return "summary" if r == L.IDCMD_SUMMARY else None
     if SKILL_TABLE <= site < SKILL_END:
         return "skill" if (site - SKILL_TABLE) % SKILL_STRIDE == 0 else None
+    if L.STAGE_DESC <= site < L.STAGE_DESC + L.STAGE_DESC_N * L.STAGE_DESC_STRIDE:
+        # the save-list / battle-header streams (mode0); the chapter-card
+        # fields (+0x1C / +0x20) are mode1 and stay atlas text
+        r = (site - L.STAGE_DESC) % L.STAGE_DESC_STRIDE
+        return "title" if r in (L.STAGE_DESC_LABEL, L.STAGE_DESC_TITLE) else None
+    if TERRAIN_TABLE <= site < TERRAIN_TABLE + TERRAIN_MAX * TERRAIN_STRIDE:
+        return "terrain" if (site - TERRAIN_TABLE) % TERRAIN_STRIDE == 0 else None
     return None
 
 
@@ -240,6 +262,12 @@ def _effective_sites(data_dir: Path) -> dict[int, int]:
     return eff
 
 
+def _cheat_refs(data_dir: Path) -> list[int]:
+    """String addresses the compiled 金手指 page table holds (mode0 labels)."""
+    doc = json.loads((data_dir / "patches/code_patches.json").read_text())
+    return [_i(v) for e in doc["entries"] for v in (e.get(CHEAT_PATCH_KEY) or {}).values()]
+
+
 @lru_cache(maxsize=None)
 def targets(data_dir: Path = DATA_DIR) -> tuple[dict, ...]:
     """Strings to encode in renderB: one record per placement entry.
@@ -272,6 +300,10 @@ def targets(data_dir: Path = DATA_DIR) -> tuple[dict, ...]:
         e = find(ptr)
         if e:
             reach.setdefault(e, []).append((ptr, _family(site, jp.get(site))))
+    for ptr in _cheat_refs(data_dir):
+        e = find(ptr)
+        if e:
+            reach.setdefault(e, []).append((ptr, "label"))
     texts: dict[tuple, str] = {}
     for _fam, zh, ptr, _sites in _sources(data_dir):
         e = find(ptr)

@@ -6,15 +6,12 @@ mode0 font, so all three pairs are repacked and every owned offset is rewritten
 in one pass.  Source identities come from generated ``data/jp/gallery.json``;
 translations contain only the 54 EV labels and 28 unique series labels.  The
 513 roster names are joined at build time by ``char_id``/``utid`` from the
-canonical character/unit mappings.  These strings run through the renderB
-trampoline.  Character and unit names (drawn only in the profile header;
-the lists use the arm9 name pointers) draw in the 12x12 atlas face: ZH-band
-slots, fullwidth brackets narrowed to the proportional ``( )`` cells,
-``gallery_zh`` where the full name exceeds its budget.  The series labels
-draw in the 8x12 renderB name face like every other pilot / unit name
-(utils/renderb_names.encode, 8px per code).  EV titles and roster names use
-high atlas slots (plus a tiny audited direct-control set), and their width
-uses the real 6/8/12px advance policy.
+canonical character/unit mappings.  The gallery reader is mode0 (renderB),
+so every string -- EV titles, profile-header names (the lists use the arm9
+name pointers) and series labels -- is encoded in the 8x12 renderB name face
+like every other pilot / unit name (utils/renderb_names.encode, 8px per
+code); ``gallery_zh`` only where a full name exceeds its budget.  No gallery
+string draws a 12x12 atlas cell.
 """
 from __future__ import annotations
 
@@ -25,7 +22,7 @@ from collections.abc import Mapping
 from functools import lru_cache
 from pathlib import Path
 
-from . import text_codec, trampoline_latin
+from . import text_codec
 from .extract import layout as L
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -37,8 +34,6 @@ GALLERY_FILES = (
     L.UNIT_GALLERY_METADATA_FILE,
     L.UNIT_GALLERY_STRING_FILE,
 )
-# trampoline advances of the ZH-band Latin cells (utils/trampoline_latin.py)
-TRAMPOLINE_SLOT_ADVANCE = trampoline_latin.advances()
 
 
 def _u16(data: bytes, offset: int) -> int:
@@ -102,72 +97,6 @@ def _roster(kind: str) -> dict[int, dict]:
     return result
 
 
-MODE0_DIRECT = {
-    " ": 0x01,
-    "、": 0x7A, "。": 0x7B, "…": 0x7C,
-    "（": 0x7D, "）": 0x7E, "？": 0xD8, "！": 0xD9,
-}
-
-
-def _one_byte_tokens(source_raw: bytes) -> frozenset[int]:
-    """Return only standalone source bytes (never low bytes of 2-byte tokens)."""
-    return frozenset(
-        token for _, token, length in text_codec.iter_tokens(source_raw) if length == 1
-    )
-
-
-def _mode0_encode(
-    text: str,
-    label: str,
-    *,
-    allowed_one_bytes: frozenset[int],
-) -> bytes:
-    """Encode for the real mode0/renderB-trampoline glyph identities."""
-    cm = text_codec.load_charmap()
-    out = bytearray()
-    for char in text:
-        # Prefer the translated atlas only when it is a trampoline-safe high
-        # slot.  This includes the dedicated S/E/D and narrow-paren cells.
-        slot = cm.bank_zh.get(char)                     # the bank table
-        if slot is not None:
-            if cm._token_hazard(slot, allow_low15=True):
-                raise ValueError(f"{label}: hazardous atlas slot {slot} for {char!r}")
-            out.extend(text_codec.encode_slot(slot))
-            continue
-        if char in MODE0_DIRECT:
-            code = MODE0_DIRECT[char]
-            if code not in allowed_one_bytes:
-                raise ValueError(
-                    f"{label}: direct mode0 byte 0x{code:02X} for {char!r} "
-                    "is absent from this record's JP source tokens"
-                )
-            out.append(code)
-            continue
-        raise ValueError(f"{label}: no safe high-slot/direct mode0 glyph for {char!r}")
-    return bytes(out)
-
-
-def _mode0_decode(payload: bytes) -> str:
-    cm = text_codec.load_charmap()
-    atlas = {slot: char for char, slot in cm.bank_zh.items()}
-    renderb = json.loads((DATA / "renderb_charset.json").read_text(encoding="utf-8"))["slots"]
-    direct_rev = {value: char for char, value in MODE0_DIRECT.items()}
-    out = []
-    for _, token, length in text_codec.iter_tokens(payload):
-        slot = (token if length == 1 else
-                token - text_codec.GLYPH_TOKEN_BASE + text_codec.TWO_BYTE_SLOT_OFFSET)
-        if slot >= text_codec.ZH_BAND_MIN:
-            char = atlas.get(slot)
-        elif length == 1 and slot in direct_rev:
-            char = direct_rev[slot]
-        else:
-            char = renderb.get(str(slot), {}).get("char")
-        if char is None:
-            raise ValueError(f"mode0 readback has unidentified slot {slot}")
-        out.append(char)
-    return "".join(out)
-
-
 def _name_display(text: str, *, budget_px: int, label: str) -> bytes:
     """A roster name or series label in the renderB name face: the bytes the
     arm9 name pointers hold (utils/renderb_names.encode), 8px per glyph code."""
@@ -182,52 +111,50 @@ def _name_display(text: str, *, budget_px: int, label: str) -> bytes:
     return payload
 
 
-def _gallery_name_text(row: dict) -> str:
-    """The 12px atlas form of a roster name on the profile header."""
-    return row.get("gallery_zh") or row["zh"].replace("（", "(").replace("）", ")")
+def _gallery_name_text(row: dict, budget_px: int) -> str:
+    """A roster name on the profile header: the canonical ``zh`` in the 8px
+    renderB name face, ``gallery_zh`` only where the full name overflows."""
+    from . import idcmd_names as IN
+    from . import renderb_names as RN
+    text = row["zh"]
+    if 8 * IN.codes(RN.encode(text)) > budget_px and row.get("gallery_zh"):
+        text = row["gallery_zh"]
+    return text
 
 
 def _series_text(row: dict) -> str:
     return row.get("display_zh") or row.get("zh", "")
 
 
+def _ev_text(row: dict) -> str:
+    return row.get("display_zh") or row.get("zh", "")
+
+
 def renderb_texts() -> list[str]:
-    """Every profile-page name and series label (the generator draws their glyphs)."""
-    return [_series_text(r) for r in _zh().get("series", [])]
+    """Every gallery string (EV titles, profile names, series labels): all of
+    them draw in the renderB name face, so the generator registers their glyphs."""
+    out = [_ev_text(r) for r in _zh().get("ev_titles", [])]
+    out += [_series_text(r) for r in _zh().get("series", [])]
+    for kind, section, key in (("character", "characters", "char_id"), ("unit", "units", "utid")):
+        roster = _roster(kind)
+        for identity in _jp()[section]["records"]:
+            row = roster.get(identity[key])
+            if row and row.get("zh"):
+                out.append(row["zh"])
+                if row.get("gallery_zh"):
+                    out.append(row["gallery_zh"])
+    return out
 
 
-def _encoded_display(
-    text: str,
-    *,
-    budget_px: int,
-    label: str,
-    source_raw: bytes,
-) -> bytes:
-    if not text:
-        raise ValueError(f"{label}: empty display text")
-    # These resources use the mode0/renderB-trampoline reader.  Never use the
-    # stage encoder here: its one-byte S/D values are different renderB glyphs
-    # (the historical SEED -> げ/き corruption).  surface="bank" emits the
-    # safe ZH-band atlas slots, including the dedicated S/E/D and parens.
-    allowed_one_bytes = _one_byte_tokens(source_raw)
-    payload = _mode0_encode(text, label, allowed_one_bytes=allowed_one_bytes)
+def _encoded_display(text: str, *, budget_px: int, label: str, source_raw: bytes = b"") -> bytes:
+    """A gallery string in the renderB name face (the mode0 reader's own font,
+    utils/renderb_names.encode): 8px per glyph code, no dictionary macros."""
+    payload = _name_display(text, budget_px=budget_px, label=label)
     units = list(text_codec.iter_tokens(payload))
     if any(length == 1 and token == 0 for _, token, length in units):
         raise ValueError(f"{label}: display text contains a standalone NUL")
     if any(length == 2 and token >= text_codec.MACRO_TOKEN_BASE for _, token, length in units):
         raise ValueError(f"{label}: rebuilt text must not depend on a JP dictionary macro")
-    if _mode0_decode(payload) != text:
-        raise AssertionError(f"{label}: mode0 glyph-identity readback failed")
-    width = 0
-    for _, token, length in units:
-        if length == 1:
-            width += 8             # original renderB direct glyph
-        else:
-            slot = token - text_codec.GLYPH_TOKEN_BASE + text_codec.TWO_BYTE_SLOT_OFFSET
-            width += (TRAMPOLINE_SLOT_ADVANCE.get(slot, 12)
-                      if slot >= text_codec.ZH_BAND_MIN else 8)
-    if width > budget_px:
-        raise ValueError(f"{label}: rendered width {width}px exceeds {budget_px}px")
     return payload
 
 
@@ -305,7 +232,7 @@ def _build_ev(source_bank: bytes, source_catalog: bytes, translations: dict[int,
         expected_source_offset = source_end + 1
 
         row = translations[event_no]
-        display = row.get("display_zh") or row.get("zh", "")
+        display = _ev_text(row)
         payload = _encoded_display(
             display, budget_px=L.EV_GALLERY_TITLE_BUDGET_PX,
             label=f"EV{event_no:02d}",
@@ -405,7 +332,7 @@ def _build_library(
         if roster_id not in roster or not roster[roster_id].get("zh"):
             raise ValueError(f"{metadata_name}: no canonical name for {id_key} {roster_id}")
         name_payload = _encoded_display(
-            _gallery_name_text(roster[roster_id]), budget_px=name_budget,
+            _gallery_name_text(roster[roster_id], name_budget), budget_px=name_budget,
             label=f"{kind} gallery {id_key} {roster_id} name",
             source_raw=name_raw,
         )
@@ -560,13 +487,11 @@ def validate_gallery_data() -> dict[str, int]:
             row = roster.get(identity[key])
             if not row or not row.get("zh"):
                 raise ValueError(f"{kind} gallery lacks runtime name {identity[key]}")
+            budget = (L.CHAR_GALLERY_NAME_BUDGET_PX if kind == "character"
+                      else L.UNIT_GALLERY_NAME_BUDGET_PX)
             _encoded_display(
-                _gallery_name_text(row),
-                budget_px=(
-                    L.CHAR_GALLERY_NAME_BUDGET_PX
-                    if kind == "character"
-                    else L.UNIT_GALLERY_NAME_BUDGET_PX
-                ),
+                _gallery_name_text(row, budget),
+                budget_px=budget,
                 label=f"{kind} gallery {identity[key]} name",
                 source_raw=bytes.fromhex(identity["name_raw_hex"]),
             )

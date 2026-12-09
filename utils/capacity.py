@@ -137,11 +137,14 @@ def sources(data_dir: Path = DATA_DIR):
 def pointer_strings(arm9: bytes, data_dir: Path = DATA_DIR):
     """Yield (label, bytes) of every string a pointer site of the built image
     reaches (data/jp ``ptr_site`` / ``sites``, data/zh ``ptr``), except the
-    ID-name sites and the renderB name targets (registry text)."""
+    ID-name sites, the terrain-name sites (every terrain name is renderB
+    name-face text, utils/system_text.py) and the renderB name targets
+    (registry text)."""
     from . import renderb_names as RN
     skip_ram = RN.skip_ram(data_dir)
     name_sites = {L.IDCMD_TABLE + n * L.IDCMD_STRIDE + L.IDCMD_NAME
                   for n in range(L.IDCMD_COUNT)}
+    name_sites |= {RN.TERRAIN_TABLE + k * RN.TERRAIN_STRIDE for k in range(RN.TERRAIN_MAX)}
 
     def at(ptr: int) -> bytes | None:
         off = ptr - RAM_BASE
@@ -321,7 +324,7 @@ def memory_report(jp_arm9: bytes, data_dir: Path = DATA_DIR) -> dict:
     docs = [brief] + [load("zh/" + rel.removeprefix("zh/"))
                       for rel in brief.get("fragments", [])]
     used = max(IN._i(e["offset"]) + len(bytes.fromhex(e["payload_hex"]))
-               for d in docs for e in d["entries"])
+               for d in docs for e in d["entries"] if "payload_hex" in e)
     out["retired_atlas_briefing"] = (size, size - used)
     return out
 

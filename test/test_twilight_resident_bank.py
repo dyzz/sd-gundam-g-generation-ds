@@ -34,6 +34,7 @@ class TwilightResidentTest(unittest.TestCase):
         docs=[pool]+[json.loads((REPO/'data'/r).read_text()) for r in pool['fragments']]
         for doc in docs:
             for row in doc['entries']:
+                if 'payload_hex' not in row: continue  # save-list title (renderB, atlas_tail_labels)
                 p=0x121000+int(row['offset'],16);raw=bytes.fromhex(row['payload_hex'])
                 a[p:p+len(raw)]=raw
         cls.good=bytes(a)

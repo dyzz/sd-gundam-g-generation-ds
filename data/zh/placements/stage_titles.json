@@ -1,5 +1,5 @@
 {
- "_about": "Reviewed chapter-title translations for both title streams in the 101-record ARM9 stage descriptor table: chapter-card renderA fields (+0x1C/+0x20) and shared save-list/battle-header trampoline fields (+0x0C/+0x10). All save-list chapter-code prefixes retain the stock renderB ASCII identities and use ZH-band glyphs only for localized suffixes, keeping SP/X/TR/FB codes inside the same fixed battle-header field as numeric codes; the two tutorial stages keep the JP chapter code −− (renderB dash 338 here, the JP renderA dash on the chapter card). All strings are NUL-terminated and deduplicated in one resident-bank fragment; every pointer write is source-asserted by the builder. The generic free-battle fallback used by the save/load list shares the same translated payload through three separately declared consumer pointers.",
+ "_about": "Reviewed chapter-title translations for both title streams in the 101-record ARM9 stage descriptor table. The chapter-card fields (+0x1C/+0x20) are drawn by a mode1 reader: renderA atlas payloads, deduplicated in one resident-bank fragment of briefing_blobs.json, every pointer write source-asserted by the builder. The save-list / battle-header fields (+0x0C/+0x10) are drawn by mode0 readers: each points at its own renderB name-face string in placements/atlas_tail_labels.json (save_slot_pool), encoded from its text by build/encode_renderb_names.py exactly like the other mode0 names; chapter codes keep the JP renderB ASCII identities and the tutorials keep the JP dash -- (renderB 338). The two streams share no bytes: a title drawn by both readers has one atlas copy and one renderB copy. The generic free-battle fallback used by the save/load list points at the same renderB 自由战斗 string through three separately declared consumer pointers.",
  "source": {
   "unique_tsv": "title_text_translations.tsv",
   "unique_tsv_sha256": "0434b28f6c52fe6548eace809991f3366b8cd1df90815888280ebc0d85b62ad7",
@@ -49,8 +49,9 @@
   "pointer_sites": 404,
   "extra_pointer_entries": 1,
   "extra_pointer_sites": 3,
-  "unique_payloads": 275,
-  "payload_bytes": 2358
+  "unique_payloads": 157,
+  "payload_bytes": 1376,
+  "save_slot_strings": 156
  },
  "entries": [
   {
@@ -3867,7 +3868,7 @@
    "id": "SLOT_UTXT01876",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169338",
    "sites": [
     "0x17556C",
@@ -3885,16 +3886,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA000",
-   "ptr": "0x0212B000",
-   "payload_hex": "e001e00100"
+   "ptr": "0x0212B637"
   },
   {
    "id": "SLOT_UTXT01878",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169352",
    "sites": [
     "0x17563C"
@@ -3908,16 +3906,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA005",
-   "ptr": "0x0212B005",
-   "payload_hex": "e0010200"
+   "ptr": "0x0212B63C"
   },
   {
    "id": "SLOT_UTXT01879",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216935D",
    "sites": [
     "0x175670"
@@ -3931,16 +3926,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA009",
-   "ptr": "0x0212B009",
-   "payload_hex": "e0010300"
+   "ptr": "0x0212B641"
   },
   {
    "id": "SLOT_UTXT01880",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216936A",
    "sites": [
     "0x1756A4"
@@ -3954,16 +3946,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA00D",
-   "ptr": "0x0212B00D",
-   "payload_hex": "e00104ef5100"
+   "ptr": "0x0212B646"
   },
   {
    "id": "SLOT_UTXT01881",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216937A",
    "sites": [
     "0x1756D8"
@@ -3977,16 +3966,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA013",
-   "ptr": "0x0212B013",
-   "payload_hex": "e00104e7fe00"
+   "ptr": "0x0212B64D"
   },
   {
    "id": "SLOT_UTXT01884",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021693A5",
    "sites": [
     "0x175774"
@@ -4000,16 +3986,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA019",
-   "ptr": "0x0212B019",
-   "payload_hex": "e001e00300"
+   "ptr": "0x0212B654"
   },
   {
    "id": "SLOT_UTXT01885",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021693B6",
    "sites": [
     "0x1757A8"
@@ -4023,16 +4006,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA01E",
-   "ptr": "0x0212B01E",
-   "payload_hex": "e001e00400"
+   "ptr": "0x0212B659"
   },
   {
    "id": "SLOT_UTXT01893",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216942C",
    "sites": [
     "0x175948"
@@ -4046,16 +4026,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA023",
-   "ptr": "0x0212B023",
-   "payload_hex": "e001e00700"
+   "ptr": "0x0212B65E"
   },
   {
    "id": "SLOT_UTXT01877",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169342",
    "sites": [
     "0x175608"
@@ -4069,16 +4046,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA028",
-   "ptr": "0x0212B028",
-   "payload_hex": "e001e00108e01400"
+   "ptr": "0x0212B663"
   },
   {
    "id": "SLOT_UTXT01882",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216938A",
    "sites": [
     "0x17570C"
@@ -4092,16 +4066,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA030",
-   "ptr": "0x0212B030",
-   "payload_hex": "e001e002e00800"
+   "ptr": "0x0212B66C"
   },
   {
    "id": "SLOT_UTXT01883",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169397",
    "sites": [
     "0x175740"
@@ -4115,16 +4086,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA037",
-   "ptr": "0x0212B037",
-   "payload_hex": "e001e002e00900"
+   "ptr": "0x0212B673"
   },
   {
    "id": "SLOT_UTXT01886",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021693C1",
    "sites": [
     "0x1757DC"
@@ -4138,16 +4106,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA03E",
-   "ptr": "0x0212B03E",
-   "payload_hex": "e001e00408e01400"
+   "ptr": "0x0212B67A"
   },
   {
    "id": "SLOT_UTXT01887",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021693D6",
    "sites": [
     "0x175810"
@@ -4161,16 +4126,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA046",
-   "ptr": "0x0212B046",
-   "payload_hex": "e001e005e00800"
+   "ptr": "0x0212B683"
   },
   {
    "id": "SLOT_UTXT01888",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021693E3",
    "sites": [
     "0x175844"
@@ -4184,16 +4146,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA04D",
-   "ptr": "0x0212B04D",
-   "payload_hex": "e001e005e00900"
+   "ptr": "0x0212B68A"
   },
   {
    "id": "SLOT_UTXT01889",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021693F2",
    "sites": [
     "0x175878"
@@ -4207,16 +4166,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA054",
-   "ptr": "0x0212B054",
-   "payload_hex": "e001e00508e01400"
+   "ptr": "0x0212B691"
   },
   {
    "id": "SLOT_UTXT01890",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021693FF",
    "sites": [
     "0x1758AC"
@@ -4230,16 +4186,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA05C",
-   "ptr": "0x0212B05C",
-   "payload_hex": "e001e006e00800"
+   "ptr": "0x0212B69A"
   },
   {
    "id": "SLOT_UTXT01891",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216940E",
    "sites": [
     "0x1758E0"
@@ -4253,16 +4206,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA063",
-   "ptr": "0x0212B063",
-   "payload_hex": "e001e006e00900"
+   "ptr": "0x0212B6A1"
   },
   {
    "id": "SLOT_UTXT01892",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216941D",
    "sites": [
     "0x175914"
@@ -4276,16 +4226,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA06A",
-   "ptr": "0x0212B06A",
-   "payload_hex": "e001e00608e01400"
+   "ptr": "0x0212B6A8"
   },
   {
    "id": "SLOT_UTXT01894",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169439",
    "sites": [
     "0x17597C"
@@ -4299,16 +4246,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA072",
-   "ptr": "0x0212B072",
-   "payload_hex": "e001e00708e01400"
+   "ptr": "0x0212B6B1"
   },
   {
    "id": "SLOT_UTXT01895",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169444",
    "sites": [
     "0x1759B0"
@@ -4322,16 +4266,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA07A",
-   "ptr": "0x0212B07A",
-   "payload_hex": "02e001e00800"
+   "ptr": "0x0212B6BA"
   },
   {
    "id": "SLOT_UTXT01896",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169451",
    "sites": [
     "0x1759E4"
@@ -4345,16 +4286,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA080",
-   "ptr": "0x0212B080",
-   "payload_hex": "02e001e00900"
+   "ptr": "0x0212B6C1"
   },
   {
    "id": "SLOT_UTXT01897",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216945D",
    "sites": [
     "0x175A18"
@@ -4368,16 +4306,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA086",
-   "ptr": "0x0212B086",
-   "payload_hex": "02e00108e01400"
+   "ptr": "0x0212B6C8"
   },
   {
    "id": "SLOT_UTXT01898",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169469",
    "sites": [
     "0x175A4C"
@@ -4391,16 +4326,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA08D",
-   "ptr": "0x0212B08D",
-   "payload_hex": "0202e00800"
+   "ptr": "0x0212B6D1"
   },
   {
    "id": "SLOT_UTXT01899",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169476",
    "sites": [
     "0x175A80"
@@ -4414,16 +4346,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA092",
-   "ptr": "0x0212B092",
-   "payload_hex": "0202e00900"
+   "ptr": "0x0212B6D8"
   },
   {
    "id": "SLOT_UTXT01900",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169481",
    "sites": [
     "0x175AB4"
@@ -4437,16 +4366,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA097",
-   "ptr": "0x0212B097",
-   "payload_hex": "020208e01400"
+   "ptr": "0x0212B6DF"
   },
   {
    "id": "SLOT_UTXT01901",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169490",
    "sites": [
     "0x175AE8"
@@ -4460,16 +4386,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA09D",
-   "ptr": "0x0212B09D",
-   "payload_hex": "0203e00800"
+   "ptr": "0x0212B6E8"
   },
   {
    "id": "SLOT_UTXT01902",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216949B",
    "sites": [
     "0x175B1C"
@@ -4483,16 +4406,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0A2",
-   "ptr": "0x0212B0A2",
-   "payload_hex": "0203e00900"
+   "ptr": "0x0212B6EF"
   },
   {
    "id": "SLOT_UTXT01903",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021694AA",
    "sites": [
     "0x175B50"
@@ -4506,16 +4426,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0A7",
-   "ptr": "0x0212B0A7",
-   "payload_hex": "0204e00800"
+   "ptr": "0x0212B6F6"
   },
   {
    "id": "SLOT_UTXT01904",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021694B5",
    "sites": [
     "0x175B84"
@@ -4529,16 +4446,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0AC",
-   "ptr": "0x0212B0AC",
-   "payload_hex": "0204e00900"
+   "ptr": "0x0212B6FD"
   },
   {
    "id": "SLOT_UTXT01905",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021694C0",
    "sites": [
     "0x175BB8"
@@ -4552,16 +4466,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0B1",
-   "ptr": "0x0212B0B1",
-   "payload_hex": "02e002e00800"
+   "ptr": "0x0212B704"
   },
   {
    "id": "SLOT_UTXT01906",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021694D0",
    "sites": [
     "0x175BEC",
@@ -4577,16 +4488,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0B7",
-   "ptr": "0x0212B0B7",
-   "payload_hex": "02e002e00900"
+   "ptr": "0x0212B70B"
   },
   {
    "id": "SLOT_UTXT01907",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021694DD",
    "sites": [
     "0x175C54"
@@ -4600,16 +4508,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0BD",
-   "ptr": "0x0212B0BD",
-   "payload_hex": "02e003e00800"
+   "ptr": "0x0212B712"
   },
   {
    "id": "SLOT_UTXT01908",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021694F1",
    "sites": [
     "0x175C88"
@@ -4623,16 +4528,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0C3",
-   "ptr": "0x0212B0C3",
-   "payload_hex": "02e003e008e7fe00"
+   "ptr": "0x0212B719"
   },
   {
    "id": "SLOT_UTXT01909",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169505",
    "sites": [
     "0x175CBC"
@@ -4646,16 +4548,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0CB",
-   "ptr": "0x0212B0CB",
-   "payload_hex": "02e003e00900"
+   "ptr": "0x0212B722"
   },
   {
    "id": "SLOT_UTXT01910",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169513",
    "sites": [
     "0x175CF0"
@@ -4669,16 +4568,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0D1",
-   "ptr": "0x0212B0D1",
-   "payload_hex": "02e004e00800"
+   "ptr": "0x0212B729"
   },
   {
    "id": "SLOT_UTXT01911",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169521",
    "sites": [
     "0x175D24"
@@ -4692,16 +4588,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0D7",
-   "ptr": "0x0212B0D7",
-   "payload_hex": "02e004e00900"
+   "ptr": "0x0212B730"
   },
   {
    "id": "SLOT_UTXT01912",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216952D",
    "sites": [
     "0x175D58"
@@ -4715,16 +4608,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0DD",
-   "ptr": "0x0212B0DD",
-   "payload_hex": "02e005e00800"
+   "ptr": "0x0212B737"
   },
   {
    "id": "SLOT_UTXT01913",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169539",
    "sites": [
     "0x175D8C"
@@ -4738,16 +4628,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0E3",
-   "ptr": "0x0212B0E3",
-   "payload_hex": "02e005e00900"
+   "ptr": "0x0212B73E"
   },
   {
    "id": "SLOT_UTXT01914",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169544",
    "sites": [
     "0x175DC0"
@@ -4761,16 +4648,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0E9",
-   "ptr": "0x0212B0E9",
-   "payload_hex": "02e006e00800"
+   "ptr": "0x0212B745"
   },
   {
    "id": "SLOT_UTXT01915",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216954F",
    "sites": [
     "0x175DF4"
@@ -4784,16 +4668,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0EF",
-   "ptr": "0x0212B0EF",
-   "payload_hex": "02e006e00900"
+   "ptr": "0x0212B74C"
   },
   {
    "id": "SLOT_UTXT01916",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216955A",
    "sites": [
     "0x175E28"
@@ -4807,16 +4688,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0F5",
-   "ptr": "0x0212B0F5",
-   "payload_hex": "02e007e00800"
+   "ptr": "0x0212B753"
   },
   {
    "id": "SLOT_UTXT01917",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169567",
    "sites": [
     "0x175E5C"
@@ -4830,16 +4708,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA0FB",
-   "ptr": "0x0212B0FB",
-   "payload_hex": "02e007e009ef5100"
+   "ptr": "0x0212B75A"
   },
   {
    "id": "SLOT_UTXT01918",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169578",
    "sites": [
     "0x175E90"
@@ -4853,16 +4728,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA103",
-   "ptr": "0x0212B103",
-   "payload_hex": "02e007e009e7fe00"
+   "ptr": "0x0212B763"
   },
   {
    "id": "SLOT_UTXT01919",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169584",
    "sites": [
     "0x175EC4"
@@ -4876,16 +4748,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA10B",
-   "ptr": "0x0212B10B",
-   "payload_hex": "03e001e00800"
+   "ptr": "0x0212B76C"
   },
   {
    "id": "SLOT_UTXT01920",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169590",
    "sites": [
     "0x175EF8"
@@ -4899,16 +4768,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA111",
-   "ptr": "0x0212B111",
-   "payload_hex": "03e001e00900"
+   "ptr": "0x0212B773"
   },
   {
    "id": "SLOT_UTXT01921",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216959D",
    "sites": [
     "0x175F2C"
@@ -4922,16 +4788,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA117",
-   "ptr": "0x0212B117",
-   "payload_hex": "0302e00800"
+   "ptr": "0x0212B77A"
   },
   {
    "id": "SLOT_UTXT01922",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695A9",
    "sites": [
     "0x175F60"
@@ -4945,16 +4808,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA11C",
-   "ptr": "0x0212B11C",
-   "payload_hex": "0302e00900"
+   "ptr": "0x0212B781"
   },
   {
    "id": "SLOT_UTXT01923",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695B5",
    "sites": [
     "0x175F94"
@@ -4968,16 +4828,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA121",
-   "ptr": "0x0212B121",
-   "payload_hex": "0303e00800"
+   "ptr": "0x0212B788"
   },
   {
    "id": "SLOT_UTXT01924",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695C0",
    "sites": [
     "0x175FC8"
@@ -4991,16 +4848,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA126",
-   "ptr": "0x0212B126",
-   "payload_hex": "0303e00900"
+   "ptr": "0x0212B78F"
   },
   {
    "id": "SLOT_UTXT01925",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695CB",
    "sites": [
     "0x175FFC"
@@ -5014,16 +4868,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA12B",
-   "ptr": "0x0212B12B",
-   "payload_hex": "0304e00800"
+   "ptr": "0x0212B796"
   },
   {
    "id": "SLOT_UTXT01926",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695D6",
    "sites": [
     "0x176030"
@@ -5037,16 +4888,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA130",
-   "ptr": "0x0212B130",
-   "payload_hex": "0304e00900"
+   "ptr": "0x0212B79D"
   },
   {
    "id": "SLOT_UTXT01927",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695E1",
    "sites": [
     "0x176064"
@@ -5060,16 +4908,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA135",
-   "ptr": "0x0212B135",
-   "payload_hex": "03e002e00800"
+   "ptr": "0x0212B7A4"
   },
   {
    "id": "SLOT_UTXT01928",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695F0",
    "sites": [
     "0x176098"
@@ -5083,16 +4928,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA13B",
-   "ptr": "0x0212B13B",
-   "payload_hex": "03e002e00900"
+   "ptr": "0x0212B7AB"
   },
   {
    "id": "SLOT_UTXT01929",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695FF",
    "sites": [
     "0x1760CC"
@@ -5106,16 +4948,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA141",
-   "ptr": "0x0212B141",
-   "payload_hex": "e01b02ef5100"
+   "ptr": "0x0212B7B2"
   },
   {
    "id": "SLOT_UTXT01930",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169614",
    "sites": [
     "0x176100"
@@ -5129,16 +4968,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA147",
-   "ptr": "0x0212B147",
-   "payload_hex": "e01b02e7fe00"
+   "ptr": "0x0212B7B9"
   },
   {
    "id": "SLOT_UTXT01931",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169629",
    "sites": [
     "0x176134"
@@ -5152,16 +4988,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA14D",
-   "ptr": "0x0212B14D",
-   "payload_hex": "e01b0300"
+   "ptr": "0x0212B7C0"
   },
   {
    "id": "SLOT_UTXT01932",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169633",
    "sites": [
     "0x176168"
@@ -5175,16 +5008,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA151",
-   "ptr": "0x0212B151",
-   "payload_hex": "e01b04e00800"
+   "ptr": "0x0212B7C5"
   },
   {
    "id": "SLOT_UTXT01933",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169640",
    "sites": [
     "0x17619C"
@@ -5198,16 +5028,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA157",
-   "ptr": "0x0212B157",
-   "payload_hex": "e01b04e00900"
+   "ptr": "0x0212B7CC"
   },
   {
    "id": "SLOT_UTXT01934",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216964D",
    "sites": [
     "0x1761D0"
@@ -5221,16 +5048,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA15D",
-   "ptr": "0x0212B15D",
-   "payload_hex": "e01be002e00800"
+   "ptr": "0x0212B7D3"
   },
   {
    "id": "SLOT_UTXT01935",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216965E",
    "sites": [
     "0x176204"
@@ -5244,16 +5068,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA164",
-   "ptr": "0x0212B164",
-   "payload_hex": "e01be002e00900"
+   "ptr": "0x0212B7DA"
   },
   {
    "id": "SLOT_UTXT01936",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169670",
    "sites": [
     "0x176238"
@@ -5267,16 +5088,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA16B",
-   "ptr": "0x0212B16B",
-   "payload_hex": "e01be003e00800"
+   "ptr": "0x0212B7E1"
   },
   {
    "id": "SLOT_UTXT01937",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169680",
    "sites": [
     "0x17626C"
@@ -5290,16 +5108,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA172",
-   "ptr": "0x0212B172",
-   "payload_hex": "e01be003e00900"
+   "ptr": "0x0212B7E8"
   },
   {
    "id": "SLOT_UTXT01938",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169691",
    "sites": [
     "0x1762A0"
@@ -5313,16 +5128,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA179",
-   "ptr": "0x0212B179",
-   "payload_hex": "e01be004e00800"
+   "ptr": "0x0212B7EF"
   },
   {
    "id": "SLOT_UTXT01939",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021696A1",
    "sites": [
     "0x1762D4",
@@ -5338,16 +5150,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA180",
-   "ptr": "0x0212B180",
-   "payload_hex": "e01be004e00900"
+   "ptr": "0x0212B7F6"
   },
   {
    "id": "SLOT_UTXT01940",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021696AE",
    "sites": [
     "0x17633C"
@@ -5361,16 +5170,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA187",
-   "ptr": "0x0212B187",
-   "payload_hex": "e01be00500"
+   "ptr": "0x0212B7FD"
   },
   {
    "id": "SLOT_UTXT01941",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021696CB",
    "sites": [
     "0x176474"
@@ -5384,16 +5190,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA18C",
-   "ptr": "0x0212B18C",
-   "payload_hex": "08e01402e00800"
+   "ptr": "0x0212B802"
   },
   {
    "id": "SLOT_UTXT01942",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021696DA",
    "sites": [
     "0x1764A8"
@@ -5407,16 +5210,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA193",
-   "ptr": "0x0212B193",
-   "payload_hex": "08e01402e00900"
+   "ptr": "0x0212B80B"
   },
   {
    "id": "SLOT_UTXT01943",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021696EA",
    "sites": [
     "0x1764DC"
@@ -5430,16 +5230,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA19A",
-   "ptr": "0x0212B19A",
-   "payload_hex": "08e01403e00800"
+   "ptr": "0x0212B814"
   },
   {
    "id": "SLOT_UTXT01944",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021696FB",
    "sites": [
     "0x176510"
@@ -5453,16 +5250,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA1A1",
-   "ptr": "0x0212B1A1",
-   "payload_hex": "08e01403e00900"
+   "ptr": "0x0212B81D"
   },
   {
    "id": "SLOT_UTXT01945",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216970C",
    "sites": [
     "0x176544"
@@ -5476,16 +5270,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA1A8",
-   "ptr": "0x0212B1A8",
-   "payload_hex": "08e01404e00800"
+   "ptr": "0x0212B826"
   },
   {
    "id": "SLOT_UTXT01946",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216971D",
    "sites": [
     "0x176578"
@@ -5499,16 +5290,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA1AF",
-   "ptr": "0x0212B1AF",
-   "payload_hex": "08e01404e00900"
+   "ptr": "0x0212B82F"
   },
   {
    "id": "SLOT_UTXT01947",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169729",
    "sites": [
     "0x1765AC",
@@ -5526,16 +5314,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA1B6",
-   "ptr": "0x0212B1B6",
-   "payload_hex": "08e014e00200"
+   "ptr": "0x0212B838"
   },
   {
    "id": "SLOT_UTXT01948",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216973A",
    "sites": [
     "0x176648",
@@ -5553,16 +5338,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA1BC",
-   "ptr": "0x0212B1BC",
-   "payload_hex": "08e014e00300"
+   "ptr": "0x0212B83F"
   },
   {
    "id": "SLOT_UTXT01949",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169746",
    "sites": [
     "0x1766E4",
@@ -5580,16 +5362,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA1C2",
-   "ptr": "0x0212B1C2",
-   "payload_hex": "08e014e00400"
+   "ptr": "0x0212B846"
   },
   {
    "id": "SLOT_UTXT01950",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169752",
    "sites": [
     "0x176780",
@@ -5607,16 +5386,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA1C8",
-   "ptr": "0x0212B1C8",
-   "payload_hex": "08e014e00500"
+   "ptr": "0x0212B84D"
   },
   {
    "id": "SLOT_UTXT01951",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169763",
    "sites": [
     "0x176954"
@@ -5630,16 +5406,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA1CE",
-   "ptr": "0x0212B1CE",
-   "payload_hex": "08e014e006e00800"
+   "ptr": "0x0212B854"
   },
   {
    "id": "SLOT_UTXT01952",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169778",
    "sites": [
     "0x176988"
@@ -5653,16 +5426,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA1D6",
-   "ptr": "0x0212B1D6",
-   "payload_hex": "08e014e006e00900"
+   "ptr": "0x0212B85D"
   },
   {
    "id": "SLOT_UTXT01953",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216978E",
    "sites": [
     "0x1769BC"
@@ -5676,16 +5446,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA1DE",
-   "ptr": "0x0212B1DE",
-   "payload_hex": "08e014e0060800"
+   "ptr": "0x0212B866"
   },
   {
    "id": "SLOT_UTXT01954",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021697A4",
    "sites": [
     "0x176370"
@@ -5699,16 +5466,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA1E5",
-   "ptr": "0x0212B1E5",
-   "payload_hex": "e017e0160200"
+   "ptr": "0x0212B86F"
   },
   {
    "id": "SLOT_UTXT01955",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021697B4",
    "sites": [
     "0x1763A4"
@@ -5722,16 +5486,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA1EB",
-   "ptr": "0x0212B1EB",
-   "payload_hex": "e017e0160300"
+   "ptr": "0x0212B876"
   },
   {
    "id": "SLOT_UTXT01956",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021697C4",
    "sites": [
     "0x1763D8"
@@ -5745,16 +5506,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA1F1",
-   "ptr": "0x0212B1F1",
-   "payload_hex": "e017e0160400"
+   "ptr": "0x0212B87D"
   },
   {
    "id": "SLOT_UTXT01957",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021697D4",
    "sites": [
     "0x17640C"
@@ -5764,21 +5522,18 @@
    ],
    "jp": "□□",
    "source_zh": "TU",
-   "zh": "−−",
+   "zh": "--",
    "adjustments": [
     "JP chapter code: TU -> −− (no chapter number)",
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA1F7",
-   "ptr": "0x0212B1F7",
-   "payload_hex": "e072e07200"
+   "ptr": "0x0212B884"
   },
   {
    "id": "SLOT_UTXT01958",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021697E0",
    "sites": [
     "0x176440"
@@ -5788,21 +5543,18 @@
    ],
    "jp": "□□",
    "source_zh": "TL",
-   "zh": "−−",
+   "zh": "--",
    "adjustments": [
     "JP chapter code: TL -> −− (no chapter number)",
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA1FC",
-   "ptr": "0x0212B1FC",
-   "payload_hex": "e072e07200"
+   "ptr": "0x0212B884"
   },
   {
    "id": "SLOT_UTXT01959",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021697EC",
    "sites": [
     "0x17681C"
@@ -5816,16 +5568,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA201",
-   "ptr": "0x0212B201",
-   "payload_hex": "e00ce00900"
+   "ptr": "0x0212B889"
   },
   {
    "id": "SLOT_UTXT01960",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021697F7",
    "sites": [
     "0x176850"
@@ -5839,16 +5588,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA201",
-   "ptr": "0x0212B201",
-   "payload_hex": "e00ce00900"
+   "ptr": "0x0212B889"
   },
   {
    "id": "SLOT_UTXT01961",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169802",
    "sites": [
     "0x176884"
@@ -5862,16 +5608,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA201",
-   "ptr": "0x0212B201",
-   "payload_hex": "e00ce00900"
+   "ptr": "0x0212B889"
   },
   {
    "id": "SLOT_UTXT01962",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216980D",
    "sites": [
     "0x1768B8"
@@ -5885,16 +5628,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA201",
-   "ptr": "0x0212B201",
-   "payload_hex": "e00ce00900"
+   "ptr": "0x0212B889"
   },
   {
    "id": "SLOT_UTXT01963",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169818",
    "sites": [
     "0x1768EC"
@@ -5908,16 +5648,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA201",
-   "ptr": "0x0212B201",
-   "payload_hex": "e00ce00900"
+   "ptr": "0x0212B889"
   },
   {
    "id": "SLOT_UTXT01964",
    "view": "save_slot",
    "domain": "stage_title_prefix",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169823",
    "sites": [
     "0x176920"
@@ -5931,16 +5668,13 @@
    "adjustments": [
     "save-list chapter code uses native renderB identities"
    ],
-   "encoding": "renderb_identity+zh",
-   "offset": "0xA201",
-   "ptr": "0x0212B201",
-   "payload_hex": "e00ce00900"
+   "ptr": "0x0212B889"
   },
   {
    "id": "SLOT_UTXT01980",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169415",
    "sites": [
     "0x1758E4"
@@ -5952,16 +5686,13 @@
    "source_zh": "分歧之路",
    "zh": "分歧之路",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA206",
-   "ptr": "0x0212B206",
-   "payload_hex": "efaee915e7cde8d200"
+   "ptr": "0x0212B88E"
   },
   {
    "id": "SLOT_UTXT02004",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169555",
    "sites": [
     "0x175DF8"
@@ -5973,16 +5704,13 @@
    "source_zh": "拉克丝出击",
    "zh": "拉克丝出击",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA20F",
-   "ptr": "0x0212B20F",
-   "payload_hex": "e7c2e7d5e8a3efbee7cc00"
+   "ptr": "0x0212B897"
   },
   {
    "id": "SLOT_UTXT02010",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695A2",
    "sites": [
     "0x175F30"
@@ -5994,16 +5722,13 @@
    "source_zh": "驰骋宇宙",
    "zh": "驰骋宇宙",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9CB5",
-   "ptr": "0x0212ACB5",
-   "payload_hex": "ee04edf0e8bee8bf00"
+   "ptr": "0x0212B8A2"
   },
   {
    "id": "SLOT_UTXT02018",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169603",
    "sites": [
     "0x1760D0"
@@ -6015,16 +5740,13 @@
    "source_zh": "口袋里的战争",
    "zh": "口袋里的战争",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9CBE",
-   "ptr": "0x0212ACBE",
-   "payload_hex": "eabded04ef31e7b4ef28e85200"
+   "ptr": "0x0212B8AB"
   },
   {
    "id": "SLOT_UTXT02019",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169618",
    "sites": [
     "0x176104"
@@ -6036,16 +5758,13 @@
    "source_zh": "口袋里的战争",
    "zh": "口袋里的战争",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9CBE",
-   "ptr": "0x0212ACBE",
-   "payload_hex": "eabded04ef31e7b4ef28e85200"
+   "ptr": "0x0212B8AB"
   },
   {
    "id": "SLOT_UTXT02022",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169645",
    "sites": [
     "0x1761A0"
@@ -6057,16 +5776,13 @@
    "source_zh": "被创造者",
    "zh": "被创造者",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA21A",
-   "ptr": "0x0212B21A",
-   "payload_hex": "e7f1e893e93eef6e00"
+   "ptr": "0x0212B8B8"
   },
   {
    "id": "SLOT_UTXT02023",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169654",
    "sites": [
     "0x1761D4"
@@ -6078,16 +5794,13 @@
    "source_zh": "独眼高达",
    "zh": "独眼高达",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9CD3",
-   "ptr": "0x0212ACD3",
-   "payload_hex": "e8eee90be812ef2b00"
+   "ptr": "0x0212B8C1"
   },
   {
    "id": "SLOT_UTXT02025",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169677",
    "sites": [
     "0x17623C"
@@ -6099,16 +5812,13 @@
    "source_zh": "月亮升起了吗",
    "zh": "月亮升起了吗",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9CDC",
-   "ptr": "0x0212ACDC",
-   "payload_hex": "e850eaa2ed2be847e7bae80200"
+   "ptr": "0x0212B8CA"
   },
   {
    "id": "SLOT_UTXT02033",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169702",
    "sites": [
     "0x176514"
@@ -6120,16 +5830,13 @@
    "source_zh": "无尽的华尔兹",
    "zh": "无尽的华尔兹",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9CE9",
-   "ptr": "0x0212ACE9",
-   "payload_hex": "e7dce8f2e7b4ed2ce7e1e85600"
+   "ptr": "0x0212B8D7"
   },
   {
    "id": "SLOT_UTXT02040",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216976B",
    "sites": [
     "0x176958"
@@ -6143,16 +5850,13 @@
    "adjustments": [
     "ref terminology: 守护者 -> 预防者"
    ],
-   "encoding": "text_codec",
-   "offset": "0xA223",
-   "ptr": "0x0212B223",
-   "payload_hex": "e7cfe7e5ea2feab6ef8eea5ae968ef6eef8f00"
+   "ptr": "0x0212B8E4"
   },
   {
    "id": "SLOT_UTXT02041",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169780",
    "sites": [
     "0x17698C"
@@ -6166,16 +5870,13 @@
    "adjustments": [
     "save-slot shared 10-cell title budget: omit middle dot"
    ],
-   "encoding": "text_codec",
-   "offset": "0xA236",
-   "ptr": "0x0212B236",
-   "payload_hex": "e7cfe7e5ea2feab6ef8eed16e82ce857e7e1ef8f00"
+   "ptr": "0x0212B8F7"
   },
   {
    "id": "SLOT_UTXT02042",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169795",
    "sites": [
     "0x1769C0"
@@ -6187,16 +5888,13 @@
    "source_zh": "特别演习（高达联合）",
    "zh": "特别演习（高达联合）",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA24B",
-   "ptr": "0x0212B24B",
-   "payload_hex": "e7cfe7e5ea2feab6ef8ee812ef2bef2eefc0ef8f00"
+   "ptr": "0x0212B90C"
   },
   {
    "id": "SLOT_UTXT02048",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021697F1",
    "sites": [
     "0x176820"
@@ -6208,16 +5906,13 @@
    "source_zh": "自由战斗",
    "zh": "自由战斗",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA260",
-   "ptr": "0x0212B260",
-   "payload_hex": "efb5e8a6ef28e7ff00"
+   "ptr": "0x0212B921"
   },
   {
    "id": "SLOT_UTXT02049",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021697FC",
    "sites": [
     "0x176854"
@@ -6229,16 +5924,13 @@
    "source_zh": "自由战斗",
    "zh": "自由战斗",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA260",
-   "ptr": "0x0212B260",
-   "payload_hex": "efb5e8a6ef28e7ff00"
+   "ptr": "0x0212B921"
   },
   {
    "id": "SLOT_UTXT02050",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169807",
    "sites": [
     "0x176888"
@@ -6250,16 +5942,13 @@
    "source_zh": "自由战斗",
    "zh": "自由战斗",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA260",
-   "ptr": "0x0212B260",
-   "payload_hex": "efb5e8a6ef28e7ff00"
+   "ptr": "0x0212B921"
   },
   {
    "id": "SLOT_UTXT02051",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169812",
    "sites": [
     "0x1768BC"
@@ -6271,16 +5960,13 @@
    "source_zh": "自由战斗",
    "zh": "自由战斗",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA260",
-   "ptr": "0x0212B260",
-   "payload_hex": "efb5e8a6ef28e7ff00"
+   "ptr": "0x0212B921"
   },
   {
    "id": "SLOT_UTXT02052",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216981D",
    "sites": [
     "0x1768F0"
@@ -6292,16 +5978,13 @@
    "source_zh": "自由战斗",
    "zh": "自由战斗",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA260",
-   "ptr": "0x0212B260",
-   "payload_hex": "efb5e8a6ef28e7ff00"
+   "ptr": "0x0212B921"
   },
   {
    "id": "SLOT_UTXT02053",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169828",
    "sites": [
     "0x176924"
@@ -6313,16 +5996,13 @@
    "source_zh": "自由战斗",
    "zh": "自由战斗",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA260",
-   "ptr": "0x0212B260",
-   "payload_hex": "efb5e8a6ef28e7ff00"
+   "ptr": "0x0212B921"
   },
   {
    "id": "SLOT_UTXT01965",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216933D",
    "sites": [
     "0x175570",
@@ -6338,16 +6018,13 @@
    "source_zh": "桑吉巴尔级追击",
    "zh": "桑吉巴尔级追击",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9D34",
-   "ptr": "0x0212AD34",
-   "payload_hex": "ea2be7d9e85be7e1eaeee8dde7cc00"
+   "ptr": "0x0212B92A"
   },
   {
    "id": "SLOT_UTXT01966",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216934A",
    "sites": [
     "0x17560C"
@@ -6359,16 +6036,13 @@
    "source_zh": "一年战争的噩梦",
    "zh": "一年战争的噩梦",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA269",
-   "ptr": "0x0212B269",
-   "payload_hex": "efb6e909ef28e852e7b4ed3fea4000"
+   "ptr": "0x0212B939"
   },
   {
    "id": "SLOT_UTXT01967",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169356",
    "sites": [
     "0x175640"
@@ -6380,16 +6054,13 @@
    "source_zh": "宿命的相遇",
    "zh": "宿命的相遇",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9D51",
-   "ptr": "0x0212AD51",
-   "payload_hex": "ec11e853e7b4e8b1ea4300"
+   "ptr": "0x0212B948"
   },
   {
    "id": "SLOT_UTXT01968",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169361",
    "sites": [
     "0x175674"
@@ -6401,16 +6072,13 @@
    "source_zh": "相逢在宇宙",
    "zh": "相逢在宇宙",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9D5C",
-   "ptr": "0x0212AD5C",
-   "payload_hex": "e8b1ed11ef29e8bee8bf00"
+   "ptr": "0x0212B953"
   },
   {
    "id": "SLOT_UTXT01969",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216936F",
    "sites": [
     "0x1756A8"
@@ -6422,16 +6090,13 @@
    "source_zh": "所罗门攻防战(前篇)",
    "zh": "所罗门攻防战(前篇)",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA278",
-   "ptr": "0x0212B278",
-   "payload_hex": "e7fbe7ece90cef67e968ef28ef5cef51ea15efbd00"
+   "ptr": "0x0212B95E"
   },
   {
    "id": "SLOT_UTXT01970",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216937F",
    "sites": [
     "0x1756DC"
@@ -6443,16 +6108,13 @@
    "source_zh": "所罗门攻防战(后篇)",
    "zh": "所罗门攻防战(后篇)",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA28D",
-   "ptr": "0x0212B28D",
-   "payload_hex": "e7fbe7ece90cef67e968ef28ef5ce7feea15efbd00"
+   "ptr": "0x0212B973"
   },
   {
    "id": "SLOT_UTXT01971",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169391",
    "sites": [
     "0x175710"
@@ -6464,16 +6126,13 @@
    "source_zh": "闪耀的宇宙",
    "zh": "闪耀的宇宙",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9D8E",
-   "ptr": "0x0212AD8E",
-   "payload_hex": "ea44eda6e7b4e8bee8bf00"
+   "ptr": "0x0212B988"
   },
   {
    "id": "SLOT_UTXT01972",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216939E",
    "sites": [
     "0x175744"
@@ -6485,16 +6144,13 @@
    "source_zh": "王牌集结！",
    "zh": "王牌集结！",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA2A2",
-   "ptr": "0x0212B2A2",
-   "payload_hex": "e884ec2bea98e868ef9700"
+   "ptr": "0x0212B993"
   },
   {
    "id": "SLOT_UTXT01973",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021693AA",
    "sites": [
     "0x175778"
@@ -6506,16 +6162,13 @@
    "source_zh": "宇宙要塞阿·巴瓦·库",
    "zh": "宇宙要塞阿·巴瓦·库",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA2AD",
-   "ptr": "0x0212B2AD",
-   "payload_hex": "e8bee8bfef2ae950e7d2ef4be85be99fef4be9b300"
+   "ptr": "0x0212B99E"
   },
   {
    "id": "SLOT_UTXT01974",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021693BB",
    "sites": [
     "0x1757AC"
@@ -6529,16 +6182,13 @@
    "adjustments": [
     "save-slot compact wording: 震撼的宇宙 -> 撼动宇宙"
    ],
-   "encoding": "text_codec",
-   "offset": "0xA2C2",
-   "ptr": "0x0212B2C2",
-   "payload_hex": "ee37ef30e8bee8bf00"
+   "ptr": "0x0212B9B3"
   },
   {
    "id": "SLOT_UTXT01975",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021693C9",
    "sites": [
     "0x1757E0"
@@ -6553,16 +6203,13 @@
     "save-slot compact wording: 震撼的宇宙 -> 撼动宇宙",
     "literal visual space -> {01} control cell"
    ],
-   "encoding": "text_codec",
-   "offset": "0xA2CB",
-   "ptr": "0x0212B2CB",
-   "payload_hex": "ee37ef30e8bee8bf01e99befb6ecaa00"
+   "ptr": "0x0212B9BC"
   },
   {
    "id": "SLOT_UTXT01976",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021693DD",
    "sites": [
     "0x175814"
@@ -6574,16 +6221,13 @@
    "source_zh": "激突战域",
    "zh": "激突战域",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9DD2",
-   "ptr": "0x0212ADD2",
-   "payload_hex": "e9b9e8b6ef28eaa700"
+   "ptr": "0x0212B9CC"
   },
   {
    "id": "SLOT_UTXT01977",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021693EA",
    "sites": [
     "0x175848"
@@ -6595,16 +6239,13 @@
    "source_zh": "阿克西斯的残梦",
    "zh": "阿克西斯的残梦",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9DDB",
-   "ptr": "0x0212ADDB",
-   "payload_hex": "e7d2e7d5e7f8e7c8e7b4e97bea4000"
+   "ptr": "0x0212B9D5"
   },
   {
    "id": "SLOT_UTXT01978",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021693FA",
    "sites": [
     "0x17587C"
@@ -6616,16 +6257,13 @@
    "source_zh": "开启的门",
    "zh": "开启的门",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9DEA",
-   "ptr": "0x0212ADEA",
-   "payload_hex": "e7faea3be7b4e90c00"
+   "ptr": "0x0212B9E4"
   },
   {
    "id": "SLOT_UTXT01979",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169406",
    "sites": [
     "0x1758B0"
@@ -6637,16 +6275,13 @@
    "source_zh": "疾驰而过的风暴",
    "zh": "疾驰而过的风暴",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9DF3",
-   "ptr": "0x0212ADF3",
-   "payload_hex": "e815ee04e89cef36e7b4eb75ea4f00"
+   "ptr": "0x0212B9ED"
   },
   {
    "id": "SLOT_UTXT01981",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169425",
    "sites": [
     "0x175918"
@@ -6658,16 +6293,13 @@
    "source_zh": "动摇的世界",
    "zh": "动摇的世界",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E02",
-   "ptr": "0x0212AE02",
-   "payload_hex": "ef30ebcce7b4e83ce8f500"
+   "ptr": "0x0212B9FC"
   },
   {
    "id": "SLOT_UTXT01982",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169431",
    "sites": [
     "0x17594C"
@@ -6679,16 +6311,13 @@
    "source_zh": "黑色高达",
    "zh": "黑色高达",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E0D",
-   "ptr": "0x0212AE0D",
-   "payload_hex": "ef3ee89fe812ef2b00"
+   "ptr": "0x0212BA07"
   },
   {
    "id": "SLOT_UTXT01983",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169441",
    "sites": [
     "0x175980"
@@ -6700,16 +6329,13 @@
    "source_zh": "离别",
    "zh": "离别",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E16",
-   "ptr": "0x0212AE16",
-   "payload_hex": "e901e7e500"
+   "ptr": "0x0212BA10"
   },
   {
    "id": "SLOT_UTXT01984",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169449",
    "sites": [
     "0x1759B4"
@@ -6721,16 +6347,13 @@
    "source_zh": "月球背面",
    "zh": "月球背面",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA2DB",
-   "ptr": "0x0212B2DB",
-   "payload_hex": "e850efd3e9e4e86200"
+   "ptr": "0x0212BA15"
   },
   {
    "id": "SLOT_UTXT01985",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169456",
    "sites": [
     "0x1759E8"
@@ -6742,16 +6365,13 @@
    "source_zh": "黑暗的胎动",
    "zh": "黑暗的胎动",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E23",
-   "ptr": "0x0212AE23",
-   "payload_hex": "ef3eea6ae7b4ed15ef3000"
+   "ptr": "0x0212BA1E"
   },
   {
    "id": "SLOT_UTXT01986",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169463",
    "sites": [
     "0x175A1C"
@@ -6763,16 +6383,13 @@
    "source_zh": "终末之光",
    "zh": "终末之光",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E2E",
-   "ptr": "0x0212AE2E",
-   "payload_hex": "e8e2ec22e7cde83d00"
+   "ptr": "0x0212BA29"
   },
   {
    "id": "SLOT_UTXT01987",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216946E",
    "sites": [
     "0x175A50"
@@ -6784,16 +6401,13 @@
    "source_zh": "哈曼的嘲笑",
    "zh": "哈曼的嘲笑",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E37",
-   "ptr": "0x0212AE37",
-   "payload_hex": "e7e8e874e7b4ed3eea1c00"
+   "ptr": "0x0212BA32"
   },
   {
    "id": "SLOT_UTXT01988",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216947B",
    "sites": [
     "0x175A84"
@@ -6805,16 +6419,13 @@
    "source_zh": "基艾尔与迪安娜",
    "zh": "基艾尔与迪安娜",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E42",
-   "ptr": "0x0212AE42",
-   "payload_hex": "e829e8d6e7e1e832ea11e7fce7ea00"
+   "ptr": "0x0212BA3D"
   },
   {
    "id": "SLOT_UTXT01989",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169487",
    "sites": [
     "0x175AB8"
@@ -6826,16 +6437,13 @@
    "source_zh": "通往未来的路标",
    "zh": "通往未来的路标",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA2E4",
-   "ptr": "0x0212B2E4",
-   "payload_hex": "ef59e911e8b4efcfe7b4e8d2e96f00"
+   "ptr": "0x0212BA4C"
   },
   {
    "id": "SLOT_UTXT01990",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169495",
    "sites": [
     "0x175AEC"
@@ -6847,16 +6455,13 @@
    "source_zh": "燃烧的地球",
    "zh": "燃烧的地球",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA2F3",
-   "ptr": "0x0212B2F3",
-   "payload_hex": "eb93ec29e7b4ef63efd300"
+   "ptr": "0x0212BA5B"
   },
   {
    "id": "SLOT_UTXT01991",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021694A0",
    "sites": [
     "0x175B20"
@@ -6868,16 +6473,13 @@
    "source_zh": "以正义之名",
    "zh": "以正义之名",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E67",
-   "ptr": "0x0212AE67",
-   "payload_hex": "e7f3ef3be8cee7cde8ac00"
+   "ptr": "0x0212BA66"
   },
   {
    "id": "SLOT_UTXT01992",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021694AF",
    "sites": [
     "0x175B54"
@@ -6889,16 +6491,13 @@
    "source_zh": "基艾尔与迪安娜",
    "zh": "基艾尔与迪安娜",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E42",
-   "ptr": "0x0212AE42",
-   "payload_hex": "e829e8d6e7e1e832ea11e7fce7ea00"
+   "ptr": "0x0212BA3D"
   },
   {
    "id": "SLOT_UTXT01993",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021694BA",
    "sites": [
     "0x175B88"
@@ -6910,16 +6509,13 @@
    "source_zh": "决意的炮火",
    "zh": "决意的炮火",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E72",
-   "ptr": "0x0212AE72",
-   "payload_hex": "e8abef3ce7b4e95ae8da00"
+   "ptr": "0x0212BA71"
   },
   {
    "id": "SLOT_UTXT01994",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021694C6",
    "sites": [
     "0x175BBC"
@@ -6931,16 +6527,13 @@
    "source_zh": "越过盐湖",
    "zh": "越过盐湖",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E7D",
-   "ptr": "0x0212AE7D",
-   "payload_hex": "ea57ef36ebbbef1500"
+   "ptr": "0x0212BA7C"
   },
   {
    "id": "SLOT_UTXT01995",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021694D6",
    "sites": [
     "0x175BF0",
@@ -6954,16 +6547,13 @@
    "source_zh": "玻璃王国",
    "zh": "玻璃王国",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA2FE",
-   "ptr": "0x0212B2FE",
-   "payload_hex": "ee15eef7e884efc400"
+   "ptr": "0x0212BA85"
   },
   {
    "id": "SLOT_UTXT01996",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021694E4",
    "sites": [
     "0x175C58"
@@ -6975,16 +6565,13 @@
    "source_zh": "达卡尔的灯火",
    "zh": "达卡尔的灯火",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E8E",
-   "ptr": "0x0212AE8E",
-   "payload_hex": "ef2be801e7e1e7b4ef0de8da00"
+   "ptr": "0x0212BA8E"
   },
   {
    "id": "SLOT_UTXT01997",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021694F8",
    "sites": [
     "0x175C8C"
@@ -6996,16 +6583,13 @@
    "source_zh": "达卡尔的灯火",
    "zh": "达卡尔的灯火",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E8E",
-   "ptr": "0x0212AE8E",
-   "payload_hex": "ef2be801e7e1e7b4ef0de8da00"
+   "ptr": "0x0212BA8E"
   },
   {
    "id": "SLOT_UTXT01998",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216950B",
    "sites": [
     "0x175CC0"
@@ -7017,16 +6601,13 @@
    "source_zh": "月世界之门",
    "zh": "月世界之门",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E9B",
-   "ptr": "0x0212AE9B",
-   "payload_hex": "e850e83ce8f5e7cde90c00"
+   "ptr": "0x0212BA9B"
   },
   {
    "id": "SLOT_UTXT01999",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169519",
    "sites": [
     "0x175CF4"
@@ -7038,16 +6619,13 @@
    "source_zh": "月世界之门",
    "zh": "月世界之门",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E9B",
-   "ptr": "0x0212AE9B",
-   "payload_hex": "e850e83ce8f5e7cde90c00"
+   "ptr": "0x0212BA9B"
   },
   {
    "id": "SLOT_UTXT02000",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169527",
    "sites": [
     "0x175D28"
@@ -7059,16 +6637,13 @@
    "source_zh": "冲击的黑历史",
    "zh": "冲击的黑历史",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9EA6",
-   "ptr": "0x0212AEA6",
-   "payload_hex": "e95ee7cce7b4ef3ee8fbe92500"
+   "ptr": "0x0212BAA6"
   },
   {
    "id": "SLOT_UTXT02001",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169533",
    "sites": [
     "0x175D5C"
@@ -7080,16 +6655,13 @@
    "source_zh": "冲击的黑历史",
    "zh": "冲击的黑历史",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9EA6",
-   "ptr": "0x0212AEA6",
-   "payload_hex": "e95ee7cce7b4ef3ee8fbe92500"
+   "ptr": "0x0212BAA6"
   },
   {
    "id": "SLOT_UTXT02002",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216953F",
    "sites": [
     "0x175D90"
@@ -7101,16 +6673,13 @@
    "source_zh": "宇宙海盗",
    "zh": "宇宙海盗",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9EB3",
-   "ptr": "0x0212AEB3",
-   "payload_hex": "e8bee8bfe91be9f300"
+   "ptr": "0x0212BAB3"
   },
   {
    "id": "SLOT_UTXT02003",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216954A",
    "sites": [
     "0x175DC4"
@@ -7122,16 +6691,13 @@
    "source_zh": "宇宙海盗",
    "zh": "宇宙海盗",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9EB3",
-   "ptr": "0x0212AEB3",
-   "payload_hex": "e8bee8bfe91be9f300"
+   "ptr": "0x0212BAB3"
   },
   {
    "id": "SLOT_UTXT02005",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169560",
    "sites": [
     "0x175E2C"
@@ -7143,16 +6709,13 @@
    "source_zh": "女人们的战场",
    "zh": "女人们的战场",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA307",
-   "ptr": "0x0212B307",
-   "payload_hex": "efadefb2e7bbe7b4ef28e87600"
+   "ptr": "0x0212BABC"
   },
   {
    "id": "SLOT_UTXT02006",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216956E",
    "sites": [
     "0x175E60"
@@ -7164,16 +6727,13 @@
    "source_zh": "螺旋的邂逅",
    "zh": "螺旋的邂逅",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9EC7",
-   "ptr": "0x0212AEC7",
-   "payload_hex": "ef98ec1fe7b4e80fef5d00"
+   "ptr": "0x0212BAC9"
   },
   {
    "id": "SLOT_UTXT02007",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216957F",
    "sites": [
     "0x175E94"
@@ -7185,16 +6745,13 @@
    "source_zh": "开启的门",
    "zh": "开启的门",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9DEA",
-   "ptr": "0x0212ADEA",
-   "payload_hex": "e7faea3be7b4e90c00"
+   "ptr": "0x0212B9E4"
   },
   {
    "id": "SLOT_UTXT02008",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169589",
    "sites": [
     "0x175EC8"
@@ -7206,16 +6763,13 @@
    "source_zh": "生命凋零",
    "zh": "生命凋零",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA314",
-   "ptr": "0x0212B314",
-   "payload_hex": "ef8de853eee5eb7400"
+   "ptr": "0x0212BAD4"
   },
   {
    "id": "SLOT_UTXT02009",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169595",
    "sites": [
     "0x175EFC"
@@ -7227,16 +6781,13 @@
    "source_zh": "混迷的宇宙",
    "zh": "混迷的宇宙",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9EDA",
-   "ptr": "0x0212AEDA",
-   "payload_hex": "ea41eaf7e7b4e8bee8bf00"
+   "ptr": "0x0212BADD"
   },
   {
    "id": "SLOT_UTXT02011",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695AE",
    "sites": [
     "0x175F64"
@@ -7248,16 +6799,13 @@
    "source_zh": "最后的胜利者",
    "zh": "最后的胜利者",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA31D",
-   "ptr": "0x0212B31D",
-   "payload_hex": "e8c5e7fee7b4e8dbe82eef6e00"
+   "ptr": "0x0212BAE8"
   },
   {
    "id": "SLOT_UTXT02012",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695BA",
    "sites": [
     "0x175F98"
@@ -7269,16 +6817,13 @@
    "source_zh": "终末之光",
    "zh": "终末之光",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E2E",
-   "ptr": "0x0212AE2E",
-   "payload_hex": "e8e2ec22e7cde83d00"
+   "ptr": "0x0212BA29"
   },
   {
    "id": "SLOT_UTXT02013",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695C5",
    "sites": [
     "0x175FCC"
@@ -7290,16 +6835,13 @@
    "source_zh": "终末之光",
    "zh": "终末之光",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9E2E",
-   "ptr": "0x0212AE2E",
-   "payload_hex": "e8e2ec22e7cde83d00"
+   "ptr": "0x0212BA29"
   },
   {
    "id": "SLOT_UTXT02014",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695D0",
    "sites": [
     "0x176000"
@@ -7311,16 +6853,13 @@
    "source_zh": "复苏的亡灵",
    "zh": "复苏的亡灵",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9EF1",
-   "ptr": "0x0212AEF1",
-   "payload_hex": "e9eeec8de7b4ebb2eaeb00"
+   "ptr": "0x0212BAF5"
   },
   {
    "id": "SLOT_UTXT02015",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695DB",
    "sites": [
     "0x176034"
@@ -7332,16 +6871,13 @@
    "source_zh": "复苏的亡灵",
    "zh": "复苏的亡灵",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9EF1",
-   "ptr": "0x0212AEF1",
-   "payload_hex": "e9eeec8de7b4ebb2eaeb00"
+   "ptr": "0x0212BAF5"
   },
   {
    "id": "SLOT_UTXT02016",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695E7",
    "sites": [
     "0x176068"
@@ -7353,16 +6889,13 @@
    "source_zh": "未来的路标",
    "zh": "未来的路标",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA32A",
-   "ptr": "0x0212B32A",
-   "payload_hex": "e8b4efcfe7b4e8d2e96f00"
+   "ptr": "0x0212BB00"
   },
   {
    "id": "SLOT_UTXT02017",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021695F6",
    "sites": [
     "0x17609C"
@@ -7374,16 +6907,13 @@
    "source_zh": "未来的路标",
    "zh": "未来的路标",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA32A",
-   "ptr": "0x0212B32A",
-   "payload_hex": "e8b4efcfe7b4e8d2e96f00"
+   "ptr": "0x0212BB00"
   },
   {
    "id": "SLOT_UTXT02020",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216962C",
    "sites": [
     "0x176138"
@@ -7395,16 +6925,13 @@
    "source_zh": "背叛的宇宙",
    "zh": "背叛的宇宙",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9F06",
-   "ptr": "0x0212AF06",
-   "payload_hex": "e9e4ef43e7b4e8bee8bf00"
+   "ptr": "0x0212BB0B"
   },
   {
    "id": "SLOT_UTXT02021",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169638",
    "sites": [
     "0x17616C"
@@ -7416,16 +6943,13 @@
    "source_zh": "宇宙蜻蜓",
    "zh": "宇宙蜻蜓",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9F11",
-   "ptr": "0x0212AF11",
-   "payload_hex": "e8bee8bfed09ed4b00"
+   "ptr": "0x0212BB16"
   },
   {
    "id": "SLOT_UTXT02024",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169665",
    "sites": [
     "0x176208"
@@ -7437,16 +6961,13 @@
    "source_zh": "坠落地球的高达",
    "zh": "坠落地球的高达",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA335",
-   "ptr": "0x0212B335",
-   "payload_hex": "eb53e92aef63efd3e7b4e812ef2b00"
+   "ptr": "0x0212BB1F"
   },
   {
    "id": "SLOT_UTXT02026",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169687",
    "sites": [
     "0x176270"
@@ -7458,16 +6979,13 @@
    "source_zh": "其名东方不败",
    "zh": "其名东方不败",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA344",
-   "ptr": "0x0212B344",
-   "payload_hex": "e8cfe8ace8baefb1e7b5e88f00"
+   "ptr": "0x0212BB2E"
   },
   {
    "id": "SLOT_UTXT02027",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169698",
    "sites": [
     "0x1762A4"
@@ -7479,16 +6997,13 @@
    "source_zh": "然后悲剧终结",
    "zh": "然后悲剧终结",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9F33",
-   "ptr": "0x0212AF33",
-   "payload_hex": "e7efe7fee9dfecb5e8e2e86800"
+   "ptr": "0x0212BB3B"
   },
   {
    "id": "SLOT_UTXT02028",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021696A8",
    "sites": [
     "0x1762D8",
@@ -7502,16 +7017,13 @@
    "source_zh": "宿命之战",
    "zh": "宿命之战",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9F40",
-   "ptr": "0x0212AF40",
-   "payload_hex": "ec11e853e7cdef2800"
+   "ptr": "0x0212BB48"
   },
   {
    "id": "SLOT_UTXT02029",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021696B6",
    "sites": [
     "0x176340"
@@ -7526,16 +7038,13 @@
     "save-slot localized suffix: After -> 后篇",
     "literal visual space -> {01} control cell"
    ],
-   "encoding": "text_codec",
-   "offset": "0xA351",
-   "ptr": "0x0212B351",
-   "payload_hex": "e8eee90be812ef2b01e7feea1500"
+   "ptr": "0x0212BB51"
   },
   {
    "id": "SLOT_UTXT02030",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021696D2",
    "sites": [
     "0x176478"
@@ -7547,16 +7056,13 @@
    "source_zh": "逆袭的夏亚",
    "zh": "逆袭的夏亚",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9F5D",
-   "ptr": "0x0212AF5D",
-   "payload_hex": "eeb4e9aee7b4ef37e7d600"
+   "ptr": "0x0212BB5F"
   },
   {
    "id": "SLOT_UTXT02031",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021696E1",
    "sites": [
     "0x1764AC"
@@ -7568,16 +7074,13 @@
    "source_zh": "第13个星座",
    "zh": "第13个星座",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA35F",
-   "ptr": "0x0212B35F",
-   "payload_hex": "e940eff7ef60e828ef69ebc400"
+   "ptr": "0x0212BB6A"
   },
   {
    "id": "SLOT_UTXT02032",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021696F1",
    "sites": [
     "0x1764E0"
@@ -7589,16 +7092,13 @@
    "source_zh": "来自莫比乌斯之环",
    "zh": "来自莫比乌斯之环",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA36C",
-   "ptr": "0x0212B36C",
-   "payload_hex": "efcfefb5eba0e825e94de7c8e7cdef4700"
+   "ptr": "0x0212BB77"
   },
   {
    "id": "SLOT_UTXT02034",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169713",
    "sites": [
     "0x176548"
@@ -7610,16 +7110,13 @@
    "source_zh": "与可憎的记忆一同",
    "zh": "与可憎的记忆一同",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA37D",
-   "ptr": "0x0212B37D",
-   "payload_hex": "e832e7c4eb34e7b4e996eac6efb6e85d00"
+   "ptr": "0x0212BB88"
   },
   {
    "id": "SLOT_UTXT02035",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169724",
    "sites": [
     "0x17657C"
@@ -7631,16 +7128,13 @@
    "source_zh": "恶魔高达再临",
    "zh": "恶魔高达再临",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9F91",
-   "ptr": "0x0212AF91",
-   "payload_hex": "e7dee8d8e812ef2be80bed1e00"
+   "ptr": "0x0212BB99"
   },
   {
    "id": "SLOT_UTXT02036",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216972F",
    "sites": [
     "0x1765B0",
@@ -7659,16 +7153,13 @@
     "ref punctuation: ， -> 、",
     "save-slot compact punctuation: omit 、"
    ],
-   "encoding": "text_codec",
-   "offset": "0xA38E",
-   "ptr": "0x0212B38E",
-   "payload_hex": "e7b7ef3eea6ae7cde8acefdde7b6efa9ef6900"
+   "ptr": "0x0212BBA6"
   },
   {
    "id": "SLOT_UTXT02037",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169740",
    "sites": [
     "0x17664C",
@@ -7686,16 +7177,13 @@
    "adjustments": [
     "ref terminology: 萨比尼 -> 扎比涅"
    ],
-   "encoding": "text_codec",
-   "offset": "0x9FB0",
-   "ptr": "0x0212AFB0",
-   "payload_hex": "e84be825eacfe7b4ef43e97600"
+   "ptr": "0x0212BBB9"
   },
   {
    "id": "SLOT_UTXT02038",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0216974C",
    "sites": [
     "0x1766E8",
@@ -7711,16 +7199,13 @@
    "source_zh": "燃烧的宇宙",
    "zh": "燃烧的宇宙",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0x9FBD",
-   "ptr": "0x0212AFBD",
-   "payload_hex": "eb93ec29e7b4e8bee8bf00"
+   "ptr": "0x0212BBC6"
   },
   {
    "id": "SLOT_UTXT02039",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x02169758",
    "sites": [
     "0x176784",
@@ -7736,16 +7221,13 @@
    "source_zh": "在人类与继承者之间",
    "zh": "在人类与继承者之间",
    "adjustments": [],
-   "encoding": "text_codec",
-   "offset": "0xA3A1",
-   "ptr": "0x0212B3A1",
-   "payload_hex": "ef29efb2e841e832e9d6ea75ef6ee7cde8fc00"
+   "ptr": "0x0212BBD1"
   },
   {
    "id": "SLOT_UTXT02043",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021697AA",
    "sites": [
     "0x176374"
@@ -7759,16 +7241,13 @@
    "adjustments": [
     "literal visual space -> {01} control cell"
    ],
-   "encoding": "text_codec",
-   "offset": "0xA3B4",
-   "ptr": "0x0212B3B4",
-   "payload_hex": "eaacea7d01eff700"
+   "ptr": "0x0212BBE4"
   },
   {
    "id": "SLOT_UTXT02044",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021697BA",
    "sites": [
     "0x1763A8"
@@ -7782,16 +7261,13 @@
    "adjustments": [
     "literal visual space -> {01} control cell"
    ],
-   "encoding": "text_codec",
-   "offset": "0xA3BC",
-   "ptr": "0x0212B3BC",
-   "payload_hex": "eaacea7d01ef5f00"
+   "ptr": "0x0212BBEC"
   },
   {
    "id": "SLOT_UTXT02045",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021697CA",
    "sites": [
     "0x1763DC"
@@ -7805,16 +7281,13 @@
    "adjustments": [
     "literal visual space -> {01} control cell"
    ],
-   "encoding": "text_codec",
-   "offset": "0xA3C4",
-   "ptr": "0x0212B3C4",
-   "payload_hex": "eaacea7d01ef6000"
+   "ptr": "0x0212BBF4"
   },
   {
    "id": "SLOT_UTXT02046",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021697D9",
    "sites": [
     "0x176410"
@@ -7828,16 +7301,13 @@
    "adjustments": [
     "literal visual space -> {01} control cell"
    ],
-   "encoding": "text_codec",
-   "offset": "0x9FEE",
-   "ptr": "0x0212AFEE",
-   "payload_hex": "e93ce7e301e8bee8bf00"
+   "ptr": "0x0212BBFC"
   },
   {
    "id": "SLOT_UTXT02047",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x021697E5",
    "sites": [
     "0x176444"
@@ -7851,10 +7321,7 @@
    "adjustments": [
     "literal visual space -> {01} control cell"
    ],
-   "encoding": "text_codec",
-   "offset": "0xA3CC",
-   "ptr": "0x0212B3CC",
-   "payload_hex": "e93ce7e301ef63ef4c00"
+   "ptr": "0x0212BC06"
   }
  ],
  "extra_pointer_entries": [
@@ -7862,7 +7329,7 @@
    "id": "LOAD_FREE_BATTLE_FALLBACK",
    "view": "save_slot",
    "domain": "stage_title_stream",
-   "surface": "bank",
+   "surface": "renderb",
    "old_ptr": "0x0214B00B",
    "sites": [
     "0x32550",
@@ -7873,9 +7340,11 @@
    "source_zh": "自由战斗",
    "zh": "自由战斗",
    "adjustments": [],
-   "offset": "0xA260",
-   "ptr": "0x0212B260",
-   "payload_hex": "efb5e8a6ef28e7ff00"
+   "ptr": "0x0212B921"
   }
- ]
+ ],
+ "save_slot_pool": {
+  "pool": "zh/placements/atlas_tail_labels.json",
+  "note": "save-list / battle-header strings (mode0): renderB name-face entries, encoded from their text by build/encode_renderb_names.py"
+ }
 }

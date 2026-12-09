@@ -118,8 +118,16 @@ def _verify_preencoded_identity_usage(plan: dict) -> None:
                     for e in bank["entries"]))
         script_banks.append((lo, lo + size))
     problems = []
+    # renderB name-face strings (utils/renderb_names.py) draw renderB slots,
+    # not atlas cells: their tokens are not atlas identities
+    from utils import renderb_names
+    renderb_entries = renderb_names.skip_entries()
     for path in sorted((REPO / "data/zh").rglob("*.json")):
         document = json.loads(path.read_text(encoding="utf-8"))
+        if path.parent.name == "placements" and path.stem in renderb_names.POOLS:
+            document = dict(document, entries=[
+                e for n, e in enumerate(document["entries"])
+                if (path.stem, n) not in renderb_entries])
 
         def walk(value) -> None:
             if isinstance(value, dict):

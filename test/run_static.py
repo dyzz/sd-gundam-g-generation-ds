@@ -744,7 +744,7 @@ RENDER_A_ADVANCE, RENDER_B_ADVANCE = 12, 8       # fixed-cell advances (12x12 / 
 # digit and % + - ( ) draws a left-bearing duplicate and advances ink width + 2;
 # all other atlas slots keep 12px.  renderA-direct surfaces (stage text, the
 # 0x2BCA6 speaker plate) always 12px.  One source, utils/trampoline_latin.py,
-# feeds this table, test/render_oracle.py, utils/gallery_titles.py and the
+# feeds this table, test/render_oracle.py and the
 # 攻略.html renderer; gate trampoline_latin proves the ROM table matches it.
 TRAMPOLINE_SLOT_ADVANCE = trampoline_latin.advances()
 FREF_MAX_DEPTH = 8
@@ -4344,8 +4344,8 @@ def gate_gallery_titles(rep, ctx):
     """Six coupled gallery resources must equal the guarded writer output.
 
     The writer independently proves source identities, complete 54/28/274/239
-    coverage, immutable catalogue metadata, offset/string readback and true
-    mode0 advance budgets.  This image-level gate additionally prevents build
+    coverage, immutable catalogue metadata, offset/string readback and 8px
+    renderB name-face budgets.  This image-level gate additionally prevents build
     integration from omitting one member of a coupled pair.
     """
     from utils import gallery_titles, text_codec
@@ -4358,18 +4358,17 @@ def gate_gallery_titles(rep, ctx):
     expected = gallery_titles.build_gallery_files(source)
     mismatches = [name for name, blob in expected.items() if ctx["cand_file"](name) != blob]
 
-    seed = gallery_titles._mode0_encode(
-        "SEED", "gallery static SEED probe", allowed_one_bytes=frozenset()
-    )
+    # every gallery string is renderB name-face text: the SEED probe must draw
+    # four renderB slots (no 12x12 atlas cell) and fit 8px per code
+    seed = gallery_titles._encoded_display("SEED", budget_px=48, label="gallery SEED probe")
     seed_slots = [
-        token - 0xE000 + 224 for _, token, length in text_codec.iter_tokens(seed)
-        if length == 2
+        token - 0xE000 + 224 if length == 2 else token
+        for _, token, length in text_codec.iter_tokens(seed)
     ]
-    seed_px = sum(gallery_titles.TRAMPOLINE_SLOT_ADVANCE.get(slot, 12) for slot in seed_slots)
+    seed_px = 8 * len(seed_slots)
     seed_ok = (
-        seed_slots == [4222, 4223, 4223, 4214]
-        and gallery_titles._mode0_decode(seed) == "SEED"
-        and gallery_titles.TRAMPOLINE_SLOT_ADVANCE == TRAMPOLINE_SLOT_ADVANCE
+        len(seed_slots) == 4 and seed_slots[1] == seed_slots[2]
+        and all(s < text_codec.ZH_BAND_MIN for s in seed_slots)
         and seed_px < 48
     )
     ok = not mismatches and seed_ok and counts == {
@@ -4948,6 +4947,8 @@ def gate_autoload_bank_loader_safety(rep, ctx):
                           for rel in pool.get("fragments", [])]
     for doc in documents:
         for entry in doc["entries"]:
+            if "payload_hex" not in entry:
+                continue          # save-list title: renderB string in atlas_tail_labels
             pos = int(entry["offset"], 16)
             raw = bytes.fromhex(entry["payload_hex"])
             if pos < 0 or pos + len(raw) > len(expected):

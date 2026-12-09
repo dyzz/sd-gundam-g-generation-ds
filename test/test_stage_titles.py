@@ -6,17 +6,17 @@ import json
 import unittest
 from pathlib import Path
 
-from utils import text_codec
+from utils import renderb_names, text_codec
 from utils.extract import layout as L
 
 
 REPO = Path(__file__).resolve().parent.parent
 TITLE_PATH = REPO / "data/zh/placements/stage_titles.json"
 LABEL_PATH = REPO / "data/zh/placements/post_dict_labels.json"
+SLOT_POOL_PATH = REPO / "data/zh/placements/atlas_tail_labels.json"
 GLYPH_PLAN_PATH = REPO / "data/font/stage_title_glyphs.json"
 ATLAS_PATH = REPO / "data/font/atlas12.bin"
 CODE_PATCH_PATH = REPO / "data/patches/code_patches.json"
-RENDERB_CHARSET_PATH = REPO / "data/renderb_charset.json"
 
 
 def load_glyph_helper():
@@ -28,25 +28,12 @@ def load_glyph_helper():
     return module
 
 
-def decode_renderb_prefix(payload: bytes) -> str:
-    slots = json.loads(
-        RENDERB_CHARSET_PATH.read_text(encoding="utf-8")
-    )["slots"]
-    output: list[str] = []
-    for offset, token, length in text_codec.iter_tokens(payload):
-        if length == 1:
-            slot = token
-        else:
-            slot = token - 0xE000 + text_codec.TWO_BYTE_SLOT_OFFSET
-        if slot >= text_codec.ZH_BAND_MIN:
-            output.append(
-                text_codec.decode(payload[offset:offset + length])
-            )
-        elif slot == 338:
-            output.append("−")             # the JP chapter-code dash
-        else:
-            output.append(slots[str(slot)]["char"])
-    return "".join(output)
+def save_slot_strings() -> dict[int, str]:
+    """RAM address -> text of every atlas_tail_labels string (the save-list
+    titles' renderB pool)."""
+    doc = json.loads(SLOT_POOL_PATH.read_text(encoding="utf-8"))
+    base = 0x02000000 + int(doc["file_offset"], 0)
+    return {base + int(e["offset"], 0): e["text"] for e in doc["entries"]}
 
 
 class StageTitleTest(unittest.TestCase):
@@ -73,32 +60,11 @@ class StageTitleTest(unittest.TestCase):
         }
         seen: set[int] = set()
         unique_payloads: set[tuple[int, bytes]] = set()
+        slot_strings = save_slot_strings()
         shared_title_cap = document["display_limits"]["shared_save_slot_cap"]
         for entry in document["entries"]:
             key = (entry["view"], entry["domain"])
             self.assertIn(key, fields)
-            payload = bytes.fromhex(entry["payload_hex"])
-            self.assertEqual(payload[-1], 0)
-            expects_renderb_prefix = (
-                entry["view"] == "save_slot"
-                and entry["domain"] == "stage_title_prefix"
-            )
-            is_renderb_prefix = entry["encoding"] == "renderb_identity+zh"
-            self.assertEqual(is_renderb_prefix, expects_renderb_prefix)
-            self.assertEqual(
-                (
-                    decode_renderb_prefix(payload[:-1])
-                    if is_renderb_prefix
-                    else text_codec.decode(payload[:-1])
-                ),
-                entry["zh"],
-            )
-            self.assertEqual(
-                entry["encoding"],
-                "renderb_identity+zh" if is_renderb_prefix else "text_codec",
-            )
-            offset = int(entry["offset"], 0)
-            unique_payloads.add((offset, payload))
             for site_text in entry["sites"]:
                 site = int(site_text, 0)
                 self.assertNotIn(site, seen)
@@ -106,56 +72,44 @@ class StageTitleTest(unittest.TestCase):
                 self.assertIn(record, range(L.STAGE_DESC_N))
                 self.assertEqual(within, fields[key])
                 seen.add(site)
-
-            if entry["view"] == "save_slot":
-                glyphs = 0
-                for offset, token, length in text_codec.iter_tokens(payload[:-1]):
-                    if token == 0x01:
-                        continue
-                    glyphs += 1
-                    slot = (
-                        token
-                        if length == 1
-                        else token - 0xE000 + text_codec.TWO_BYTE_SLOT_OFFSET
-                    )
-                    if is_renderb_prefix:
-                        if slot < text_codec.ZH_BAND_MIN:
-                            self.assertTrue(
-                                decode_renderb_prefix(
-                                    payload[offset:offset + length]
-                                ).isascii() or token == 0xE072,
-                                f"{entry['id']} uses a non-identity renderB token",
-                            )
-                    else:
-                        self.assertEqual(
-                            length,
-                            2,
-                            f"{entry['id']} contains renderB one-byte glyph {token:#x}",
-                        )
-                        self.assertGreaterEqual(
-                            slot,
-                            text_codec.ZH_BAND_MIN,
-                            f"{entry['id']} mixes a renderB JP-band glyph",
-                        )
-                self.assertLessEqual(
-                    glyphs,
-                    shared_title_cap,
-                    f"{entry['id']} exceeds the shared load/battle title budget",
-                )
+            if entry["view"] == "chapter_card":
+                # mode1 chapter card: atlas payload in the briefing fragment
+                self.assertEqual(entry["surface"], "stage")
+                payload = bytes.fromhex(entry["payload_hex"])
+                self.assertEqual(payload[-1], 0)
+                self.assertEqual(text_codec.decode(payload[:-1]), entry["zh"])
+                unique_payloads.add((int(entry["offset"], 0), payload))
+                continue
+            # mode0 save list / battle header: a renderB name-face string of
+            # its own (never the chapter card's atlas bytes)
+            self.assertEqual(entry["surface"], "renderb")
+            self.assertNotIn("payload_hex", entry)
+            self.assertEqual(slot_strings.get(int(entry["ptr"], 0)), entry["zh"])
+            payload = renderb_names.encode(entry["zh"])
+            for _offset, token, length in text_codec.iter_tokens(payload):
+                slot = token if length == 1 else token - 0xE000 + text_codec.TWO_BYTE_SLOT_OFFSET
+                self.assertLess(slot, text_codec.ZH_BAND_MIN,
+                                f"{entry['id']} draws a 12x12 atlas cell")
+            glyphs = sum(1 for _o, token, _n in text_codec.iter_tokens(payload) if token != 0x01)
+            self.assertLessEqual(
+                glyphs,
+                shared_title_cap,
+                f"{entry['id']} exceeds the shared load/battle title budget",
+            )
 
         self.assertEqual(seen, expected_sites)
         self.assertEqual(
             len(unique_payloads), document["counts"]["unique_payloads"]
         )
 
-    def test_free_battle_load_fallback_reuses_the_bank_safe_title(self):
+    def test_free_battle_load_fallback_reuses_the_renderb_title(self):
         document = json.loads(TITLE_PATH.read_text(encoding="utf-8"))
         extras = document["extra_pointer_entries"]
         self.assertEqual(len(extras), 1)
         fallback = extras[0]
         self.assertEqual(fallback["id"], "LOAD_FREE_BATTLE_FALLBACK")
         self.assertEqual(fallback["zh"], "自由战斗")
-        self.assertEqual(fallback["surface"], "bank")
+        self.assertEqual(fallback["surface"], "renderb")
         self.assertEqual(fallback["old_ptr"], "0x0214B00B")
         self.assertEqual(
             {int(site, 0) for site in fallback["sites"]},
@@ -167,11 +121,7 @@ class StageTitleTest(unittest.TestCase):
             if entry["id"] == "SLOT_UTXT02048"
         )
         self.assertEqual(fallback["ptr"], canonical["ptr"])
-        self.assertEqual(fallback["payload_hex"], canonical["payload_hex"])
-        self.assertEqual(
-            text_codec.decode(bytes.fromhex(fallback["payload_hex"])[:-1]),
-            "自由战斗",
-        )
+        self.assertEqual(save_slot_strings()[int(fallback["ptr"], 0)], "自由战斗")
 
     def test_reviewed_corpus_and_only_recorded_slot_compactions_are_pinned(self):
         document = json.loads(TITLE_PATH.read_text(encoding="utf-8"))
@@ -239,23 +189,20 @@ class StageTitleTest(unittest.TestCase):
             "X3A",
             "X7",
             "TR1",
-            "−−",
+            "--",
             "FB",
         ):
             entry = prefixes[text]
-            payload = bytes.fromhex(entry["payload_hex"])[:-1]
-            self.assertEqual(entry["encoding"], "renderb_identity+zh")
-            self.assertEqual(decode_renderb_prefix(payload), text)
-            width = 0
+            payload = renderb_names.encode(entry["zh"])
+            if text == "--":
+                # the JP chapter-code dash, renderB 338
+                self.assertEqual(payload, b"\xe0\x72\xe0\x72")
             for _offset, token, length in text_codec.iter_tokens(payload):
-                slot = (
-                    token
-                    if length == 1
-                    else token - 0xE000 + text_codec.TWO_BYTE_SLOT_OFFSET
-                )
-                width += 8 if slot < text_codec.ZH_BAND_MIN else 12
+                slot = token if length == 1 else token - 0xE000 + text_codec.TWO_BYTE_SLOT_OFFSET
+                if not ("\u4e00" <= text[0] <= "\u9fff"):
+                    self.assertLess(slot, text_codec.ZH_BAND_MIN)
             self.assertLessEqual(
-                width,
+                8 * len(list(text_codec.iter_tokens(payload))),
                 40,
                 f"{text} overlaps the battle title starting at x=96",
             )
@@ -308,7 +255,7 @@ class StageTitleTest(unittest.TestCase):
         ]
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0]["old_hex"], "1021")  # movs r1, #16
-        self.assertEqual(matches[0]["new_hex"], "2021")  # movs r1, #32
+        self.assertEqual(matches[0]["new_hex"], "2821")  # movs r1, #40: 16 px 章节 ends at x=56
 
     def test_base_atlas_composes_to_the_pinned_glyph_plan(self):
         helper = load_glyph_helper()

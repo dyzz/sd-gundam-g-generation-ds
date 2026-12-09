@@ -16,10 +16,9 @@ Two owners:
   verbatim; reconciliation proves it equals the JP source bytes).
 
 Surfaces: conditions and free-battle names are font mode 1 (renderA-direct,
-``stage``); terrain and dev-tree names are font mode 0 trampoline (``bank``):
-two-byte ZH-band tokens only, plus the space byte 0x01 and the renderB comma
-0x7A where the JP record already used them.  SE names (``RENDERB_FILES``) use
-the 8px renderB name face; BGM titles keep their JP bytes (owner ruling
+``stage``); terrain, dev-tree (b40) and SE (b74) names are font mode 0 and
+use the 8px renderB name face (utils/renderb_names.encode), like their JP
+originals; BGM titles keep their JP bytes (owner ruling
 2026-12-06: song titles are not translated).
 """
 from __future__ import annotations
@@ -44,9 +43,9 @@ NAME_FILE_DIR = "zh/files/system"
 #: record used them): space and the ideographic comma.
 BANK_KEEP_BYTES = frozenset({0x01, 0x7A})
 #: name lists drawn, like their JP originals, in the 8px renderB face
-#: (utils/renderb_names.encode): the SE column is 5 codes in 48 px, which
-#: 12px atlas hanzi overflow.
-RENDERB_FILES = frozenset({"b74.bin"})
+#: (utils/renderb_names.encode): the SE column (b74) is 5 codes in 48 px,
+#: which 12px atlas hanzi overflow; the dev-tree names (b40) are mode0 too.
+RENDERB_FILES = frozenset({"b74.bin", "b40.bin"})
 
 
 def _i(value) -> int:
@@ -76,7 +75,11 @@ def one_byte_codes(raw: bytes) -> frozenset[int]:
 def encode(text: str, surface: str, jp_raw: bytes, cm: tc.Charmap) -> bytes:
     if surface == "renderb":
         from . import renderb_names
-        raw = renderb_names.encode(text)
+        # the renderB space is the blank byte 0x01, kept only where the JP
+        # record used it
+        if " " in text and 0x01 not in one_byte_codes(jp_raw):
+            raise ValueError(f"{text!r}: no space byte in the JP record")
+        raw = renderb_names.encode(text.replace(" ", "{01}"))
     elif surface == "bank":
         allowed = one_byte_codes(jp_raw) & BANK_KEEP_BYTES
         # renderB meanings of the kept one-byte codes (the charmap's own 、 is
@@ -97,9 +100,12 @@ def encode(text: str, surface: str, jp_raw: bytes, cm: tc.Charmap) -> bytes:
 
 
 def renderb_texts(data_dir: Path | None = None) -> list[str]:
-    """Translated names of the renderB name lists (glyph-registry sources)."""
-    return [entry["zh"] for name in sorted(RENDERB_FILES)
-            for entry in load_name_table(name, data_dir)["entries"] if "zh" in entry]
+    """Translated mode0 system names -- the renderB name lists and the terrain
+    names (glyph-registry sources)."""
+    out = [entry["zh"].replace(" ", "") for name in sorted(RENDERB_FILES)
+           for entry in load_name_table(name, data_dir)["entries"] if "zh" in entry]
+    mapping = json.loads(((data_dir or DATA_DIR) / "zh/system_text.json").read_text(encoding="utf-8"))
+    return out + [entry["zh"] for entry in mapping["terrain"]]
 
 
 def load_name_table(name: str, data_dir: Path | None = None) -> dict:
@@ -239,7 +245,7 @@ def build_bank(jp_arm9: bytes, mapping: dict, cm: tc.Charmap | None = None) -> d
         seen.add(k)
         site = TERRAIN_TABLE + k * TERRAIN_STRIDE
         old = struct.unpack_from("<I", jp_arm9, site)[0]
-        raw = encode(entry["zh"], "bank", cstr(jp_arm9, old - RAM_BASE), cm)
+        raw = encode(entry["zh"], "renderb", cstr(jp_arm9, old - RAM_BASE), cm)
         if codes(raw) > TERRAIN_CODES:
             raise ValueError(f"terrain {k}: over {TERRAIN_CODES} codes")
         edits.append({"site": site, "old": old, "new": place(raw + b"\0"),
