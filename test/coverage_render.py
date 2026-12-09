@@ -240,7 +240,8 @@ def iter_corpus(rom_path: Path):
                 data = bytes.fromhex(hx)
             elif r.get("zh"):
                 try:
-                    data = tc.encode(r["zh"], allow_low15=True)
+                    data = tc.encode(r["zh"], allow_low15=True,
+                                     surface="bank" if "hangar/" in rel else "stage")
                 except ValueError:
                     continue
             else:

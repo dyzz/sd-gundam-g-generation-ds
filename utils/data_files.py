@@ -180,6 +180,18 @@ def _load_table(relpath: str) -> dict:
 # appliers that obey the renderB rules (see AGENTS.md).
 BANK_SURFACE_FILES = {"1da.bin", "1db.bin", "1df.bin", "1e0.bin"}
 
+# Hangar parts (names b6e, captions b6f) also draw on the trampoline (mode0,
+# DICT_SYS macros; utils/extract/walkers.parts) but carry plain zh text: it is
+# encoded with the bank table, so a character without a ZH-band cell (or a
+# renderA one-byte, which would draw its renderB glyph) stops the build.
+# Control bytes are written as escapes ({00}{03} = caption line break).
+MODE0_TEXT_FILES = {"b6e.bin", "b6f.bin"}
+
+
+def text_surface(file_name: str) -> str:
+    """Encode surface of a data file's zh text: "bank" for trampoline readers."""
+    return "bank" if file_name in BANK_SURFACE_FILES | MODE0_TEXT_FILES else "stage"
+
 
 def _record_bytes(rec: dict, surface: str = "stage") -> bytes:
     """Encoded payload of one JSON record: zh text via the codec, or zh_hex verbatim."""
@@ -268,7 +280,7 @@ def _build_edits(table: dict, jp: bytes) -> bytes:
                 f"{table['file']} edit @{rec['offset']}: trampoline-surface record "
                 "must carry zh_hex (byte-preserving; see BANK_SURFACE_FILES note)")
         where = f"{table['file']} edit @{rec['offset']}"
-        payload = _record_bytes(rec)
+        payload = _record_bytes(rec, text_surface(table["file"]))
         if is_bank:
             payload = _renderb_bank(payload)
         if table["file"] in BTLLINE_FILES and len(payload) <= rec["size"]:
@@ -293,10 +305,17 @@ def _build_cutin_groups(table: dict, jp: bytes) -> bytes:
 
 
 def _build_table(table: dict, jp: bytes) -> bytes:
-    """Fixed-total-size name table rebuilt from scratch at explicit offsets."""
+    """Fixed-total-size name table rebuilt from scratch at explicit offsets.
+    An entry with ``jp_off``/``jp_len`` and no zh keeps its JP bytes verbatim."""
     buf = bytearray(table["total_size"])
+    surface = text_surface(table["file"])
     for rec in table["entries"]:
-        _write_padded(buf, int(rec["offset"], 16), _record_bytes(rec), rec["size"],
+        if "zh" in rec or "zh_hex" in rec:
+            payload = _record_bytes(rec, surface)
+        else:
+            off = int(rec["jp_off"], 16)
+            payload = jp[off:off + int(rec["jp_len"])]
+        _write_padded(buf, int(rec["offset"], 16), payload, rec["size"],
                       f"{table['file']} entry {rec['index']}")
     return bytes(buf)
 

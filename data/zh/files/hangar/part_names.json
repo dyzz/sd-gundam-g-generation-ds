@@ -3,7 +3,7 @@
  "what": "Special-part NAME list (hangar parts inventory): 40 fixed-total-size entries = 15 model-conversion (系変換) parts + 15 special parts + 10 reserve (予備) spares. The whole 416-byte table was repacked when names were re-encoded at full length; entry start offsets are mirrored by a u32 offset table inside the code binary, so the offsets here are part of the data. Names carry a leading {01} blank glyph that anchors the first glyph against the list renderer's top-clip.",
  "format": "table",
  "total_size": 416,
- "note": "jp names are recorded literally: this bank's dictionary macros resolve through a parts-local runtime dictionary, not the code binary's string dictionaries.",
+ "note": "names draw on the trampoline (mode0, DICT_SYS macros; utils/extract/walkers.parts): zh is encoded with the bank table (ZH-band glyphs, control bytes as escapes); jp_off/jp_len entries are copied verbatim from the JP file.",
  "entries": [
   {
    "index": 0,
@@ -15,13 +15,13 @@
    "index": 1,
    "offset": "0xc",
    "size": 12,
-   "zh": "{01}{SLOT:2540}魔系变换"
+   "zh": "{01}大魔系变换"
   },
   {
    "index": 2,
    "offset": "0x18",
    "size": 12,
-   "zh": "{01}勇{SLOT:2531}系变换"
+   "zh": "{01}勇士系变换"
   },
   {
    "index": 3,
@@ -99,31 +99,31 @@
    "index": 15,
    "offset": "0xba",
    "size": 10,
-   "zh": "{01}定制{SLOT:3288}件"
+   "zh": "{01}定制部件"
   },
   {
    "index": 16,
    "offset": "0xc4",
    "size": 10,
-   "zh": "{01}性能{SLOT:3288}件"
+   "zh": "{01}性能部件"
   },
   {
    "index": 17,
    "offset": "0xce",
    "size": 10,
-   "zh": "{01}升级{SLOT:3288}件"
+   "zh": "{01}升级部件"
   },
   {
    "index": 18,
    "offset": "0xd8",
    "size": 14,
-   "zh": "{01}高级性能{SLOT:3288}件"
+   "zh": "{01}高级性能部件"
   },
   {
    "index": 19,
    "offset": "0xe6",
    "size": 10,
-   "zh": "{01}高级{SLOT:3288}件"
+   "zh": "{01}高级部件"
   },
   {
    "index": 20,
@@ -141,7 +141,7 @@
    "index": 22,
    "offset": "0x10a",
    "size": 12,
-   "zh": "{01}{SLOT:2979}物感应器"
+   "zh": "{01}生物感应器"
   },
   {
    "index": 23,
@@ -153,13 +153,13 @@
    "index": 24,
    "offset": "0x124",
    "size": 12,
-   "zh": "{01}{SLOT:2979}物计算机"
+   "zh": "{01}生物计算机"
   },
   {
    "index": 25,
    "offset": "0x130",
    "size": 8,
-   "zh": "{01}{SLOT:2219}{SLOT:2409}场"
+   "zh": "{01}I力场"
   },
   {
    "index": 26,
@@ -171,7 +171,7 @@
    "index": 27,
    "offset": "0x140",
    "size": 16,
-   "zh": "{01}高性能光束{SLOT:2369}装"
+   "zh": "{01}高性能光束兵装"
   },
   {
    "index": 28,
@@ -183,67 +183,87 @@
    "index": 29,
    "offset": "0x15e",
    "size": 12,
-   "zh": "{01}防御{SLOT:3100}单元"
+   "zh": "{01}防御者单元"
   },
   {
    "index": 30,
    "offset": "0x16a",
    "size": 4,
-   "zh": "{F0:1}、"
+   "jp_off": "0x15C",
+   "jp_len": 3,
+   "note": "reserve placeholder (JP 予備N) kept as JP bytes: the 54-byte spare span cannot hold 备用N in ZH-band glyphs (owner ruling 2026-12-09)"
   },
   {
    "index": 31,
    "offset": "0x16e",
    "size": 4,
-   "zh": "{F0:1}。"
+   "jp_off": "0x160",
+   "jp_len": 3,
+   "note": "reserve placeholder (JP 予備N) kept as JP bytes: the 54-byte spare span cannot hold 备用N in ZH-band glyphs (owner ruling 2026-12-09)"
   },
   {
    "index": 32,
    "offset": "0x172",
    "size": 4,
-   "zh": "{F0:1}·"
+   "jp_off": "0x164",
+   "jp_len": 3,
+   "note": "reserve placeholder (JP 予備N) kept as JP bytes: the 54-byte spare span cannot hold 备用N in ZH-band glyphs (owner ruling 2026-12-09)"
   },
   {
    "index": 33,
    "offset": "0x176",
    "size": 6,
-   "zh": "{F0:1}."
+   "jp_off": "0x168",
+   "jp_len": 4,
+   "note": "reserve placeholder (JP 予備N) kept as JP bytes: the 54-byte spare span cannot hold 备用N in ZH-band glyphs (owner ruling 2026-12-09)"
   },
   {
    "index": 34,
    "offset": "0x17c",
    "size": 6,
-   "zh": "{F0:1}{SLOT:227}"
+   "jp_off": "0x170",
+   "jp_len": 4,
+   "note": "reserve placeholder (JP 予備N) kept as JP bytes: the 54-byte spare span cannot hold 备用N in ZH-band glyphs (owner ruling 2026-12-09)"
   },
   {
    "index": 35,
    "offset": "0x182",
    "size": 6,
-   "zh": "{F0:1}{SLOT:228}"
+   "jp_off": "0x178",
+   "jp_len": 4,
+   "note": "reserve placeholder (JP 予備N) kept as JP bytes: the 54-byte spare span cannot hold 备用N in ZH-band glyphs (owner ruling 2026-12-09)"
   },
   {
    "index": 36,
    "offset": "0x188",
    "size": 6,
-   "zh": "{F0:1}{SLOT:229}"
+   "jp_off": "0x180",
+   "jp_len": 4,
+   "note": "reserve placeholder (JP 予備N) kept as JP bytes: the 54-byte spare span cannot hold 备用N in ZH-band glyphs (owner ruling 2026-12-09)"
   },
   {
    "index": 37,
    "offset": "0x18e",
    "size": 6,
-   "zh": "{F0:1}／"
+   "jp_off": "0x188",
+   "jp_len": 4,
+   "note": "reserve placeholder (JP 予備N) kept as JP bytes: the 54-byte spare span cannot hold 备用N in ZH-band glyphs (owner ruling 2026-12-09)"
   },
   {
    "index": 38,
    "offset": "0x194",
    "size": 6,
-   "zh": "{F0:1}{SLOT:230}"
+   "jp_off": "0x190",
+   "jp_len": 4,
+   "note": "reserve placeholder (JP 予備N) kept as JP bytes: the 54-byte spare span cannot hold 备用N in ZH-band glyphs (owner ruling 2026-12-09)"
   },
   {
    "index": 39,
    "offset": "0x19a",
    "size": 6,
-   "zh": "{F0:1}{F0:2773}"
+   "jp_off": "0x198",
+   "jp_len": 4,
+   "note": "reserve placeholder (JP 予備N) kept as JP bytes: the 54-byte spare span cannot hold 备用N in ZH-band glyphs (owner ruling 2026-12-09)"
   }
  ],
  "name_offset_words": [
