@@ -33,6 +33,15 @@ the table at `0x0216B868` (`[+0]` primary, `[+4]` alt):
 | **primary** | `0x021444B4` | system compression macros (pilot-name F-refs among them). ⚠ combat-critical: clobbering it freezes; treat as read-only |
 | **alt** | `0x0212D770` | the canonical *name* store — pilot/unit/faction name macros (e.g. one entry = アムロ) — **and the table the message window expands through**: stage dialogue, barks and cut-ins all reach `MsgWin_DrawText` (`0x0202BC74`), whose body `Text_ParseString` resolves F-refs here. Measure those lines with this table (the older "JP reaches 21 cells" figure came from measuring them with the primary table; with this one the JP maximum is exactly 18). Entries are referenced from data files and code; safe to re-encode entry payloads in place (byte-budgeted) |
 
+**Each dictionary belongs to one font path** (verified on the JP ROM, 2026-12-09): `DICT_SYS`
+entries are renderB-encoded and serve mode0 readers (pilot names expand to アイナ・サハリン,
+battle effects to NT / HP / 50); `DICT_TEXT` entries are renderA-encoded and serve mode1
+readers (mission conditions expand to 敵部隊の撃破, コンペイトウ宙域; the library weapon list to
+ハイパー, in ZH 超级).  Read a macro through the other dictionary and it decodes to noise.
+The extractor (`utils/extract/system_text.py`, walkers) and the pixel oracle
+(`test/render_oracle.py Oracle.expand_for`) both pick it by surface: `bank` → DICT_SYS,
+`stage` → DICT_TEXT.
+
 A macro expands to a glyph sequence (possibly nested). Width and expansion computations must
 expand F-refs recursively or JP lines get mis-measured (see §6).
 
@@ -150,7 +159,8 @@ reproduction + shipped-byte analysis; enforced by `bank_onebyte_regression` and
 | stage dialogue (`data/zh/stages/*`) | renderA-direct | safe (atlas low slots) |
 | barks (`data/zh/files/barks/*`) | renderA-direct | safe |
 | cut-ins (`1dc.bin`) | renderA-direct | safe |
-| library/hangar banks (`324/c4b/31e/b6e/b6f`) | renderA-direct | safe |
+| library banks (`324/c4b/31e`) | renderA-direct | safe |
+| hangar parts (`b6e/b6f`) | **trampoline** (mode0, DICT_SYS macros; `utils/extract/walkers.parts`) | ZH-band glyphs only; the one one-byte (0x04, renderB `3` in 予備3) is the JP spare's own byte |
 | briefing blobs (`data/zh/placements/briefing_blobs.json`) | renderA-direct | safe (0x09 '…' padding is canonical) |
 | idcmd detail pool (`data/zh/placements/idcmd_detail_pool.json`) | renderA-direct | safe |
 | event text blocks | script/pointer records | n/a (text fields are annotations) |

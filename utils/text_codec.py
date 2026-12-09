@@ -125,7 +125,7 @@ class Charmap:
         """Preferred encodable glyph slot for a character, PER SURFACE.
 
         surface="stage"  (renderA-direct: stage dialogue, barks, cut-ins,
-            library/hangar banks): every slot renders from the 12x12 atlas,
+            library banks): every slot renders from the 12x12 atlas,
             so the cheap one-byte codes (atlas slots 0..223) are preferred,
             then ZH slots, then JP slots.
         surface="bank"   (trampoline: data/zh/placements banks, the four battle
@@ -335,8 +335,8 @@ def encode(text: str, charmap: Charmap | None = None,
     """Encode readable text (with {..} escapes as produced by decode()).
 
     surface="stage" for renderA-direct text (dialogue, barks, cut-ins,
-    library/hangar banks); surface="bank" for trampoline surfaces (arena and
-    battle effect banks) where one-byte and JP-band tokens render from the
+    library banks); surface="bank" for trampoline surfaces (arena, battle
+    effect and hangar parts banks) where one-byte and JP-band tokens render from the
     WRONG font — there a one-byte code is only used when its byte value
     occurs in the record's original JP span (`allowed_one_bytes`).  See
     Charmap.slot_of and AGENTS.md.

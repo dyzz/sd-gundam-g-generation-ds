@@ -13,7 +13,10 @@ emulator, so every line of translated text can be verified at scale:
     @0x11A362): every ZH-band Latin letter, digit and % + - ( ) draws a
     left-bearing duplicate cell and advances ink width + 2, everything else
     12px (utils/trampoline_latin.py, read by the cave from the ROM table).
-  * 0xF0xx dictionary macros expand via the arm9 dictionary at 0x1444B4.
+  * 0xF0xx dictionary macros expand through the dictionary of the surface's
+    font path (docs/TEXT_SYSTEM.md §2): renderA-direct ("stage", mode1) via
+    DICT_TEXT 0x12D770, whose entries are renderA-encoded; trampoline ("bank",
+    mode0) via DICT_SYS 0x1444B4, whose entries are renderB-encoded.
 
 The oracle is validated against live-emulator captures by glyph-mask IoU
 (test/test_render_oracle_parity.py); after that single trust anchor, offline
@@ -36,7 +39,8 @@ from utils import font_atlas, text_codec as tc, trampoline_latin  # noqa: E402
 
 ATLAS_PATH = REPO / "data" / "font" / "atlas12.bin"
 RENDERB_RAM = 0x02133F14
-PRIMARY_DICT = 0x1444B4
+PRIMARY_DICT = 0x1444B4          # DICT_SYS: mode0 / renderB-encoded entries
+TEXT_DICT = 0x12D770             # DICT_TEXT: mode1 / renderA-encoded entries
 TRAMPOLINE_SPLIT = 2196
 # trampoline Latin: slot -> (cell shift, advance) (cave routine @0x11A362)
 TRAMPOLINE_LATIN = trampoline_latin.layout()
@@ -61,7 +65,8 @@ class Oracle:
         self.arm9 = _load_arm9(rom_path)
         arm9_ram = 0x02000000
         self.renderb_off = RENDERB_RAM - arm9_ram
-        self.expand = tc.make_macro_expander(self.arm9, PRIMARY_DICT)
+        self.expand_sys = tc.make_macro_expander(self.arm9, PRIMARY_DICT)
+        self.expand_text = tc.make_macro_expander(self.arm9, TEXT_DICT)
         self.cm = tc.load_charmap()
 
     # -- glyph rasters ------------------------------------------------------
@@ -87,6 +92,11 @@ class Oracle:
             rows.append([(v >> (x * 2)) & 3 for x in range(8)])
         return rows
 
+    def expand_for(self, surface: str):
+        """Macro expander of the surface's font path: the trampoline (mode0)
+        reads DICT_SYS, renderA-direct text (mode1) reads DICT_TEXT."""
+        return self.expand_sys if surface == "bank" else self.expand_text
+
     # -- token walk (macro-expanding) ----------------------------------------
     def glyph_stream(self, data: bytes, surface: str, _depth: int = 0):
         """Yield (slot, font) per drawn glyph; font in {'A','B'}.  Controls and
@@ -96,7 +106,7 @@ class Oracle:
             b = data[i]
             if b >= 0xF0 and i + 1 < len(data):
                 idx = ((b << 8) | data[i + 1]) - 0xF000
-                ent = self.expand(idx)
+                ent = self.expand_for(surface)(idx)
                 if ent and _depth < 6:
                     yield from self.glyph_stream(ent, surface, _depth + 1)
                 i += 2

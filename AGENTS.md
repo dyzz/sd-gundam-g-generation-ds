@@ -71,7 +71,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 
 * **renderA-direct surfaces** — every slot renders from the 12x12 atlas; one-byte
   codes 0x20..0xDF are fine (atlas low slots are ZH-patched): stage dialogue, barks,
-  cut-ins, library/hangar banks, `data/zh/placements/briefing_blobs.json`,
+  cut-ins, library banks, `data/zh/placements/briefing_blobs.json`,
   the ID effect details (source `data/zh/idcmd_details.json`, packed by
   `build/encode_idcmd_details.py`) (and `data/zh/event_text.json`
   payloads are script records, not text).

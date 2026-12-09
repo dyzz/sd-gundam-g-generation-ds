@@ -90,8 +90,10 @@ FILE_JSONS = [
     ("data/zh/files/library/character_bios.json", "stage"),
     ("data/zh/files/library/unit_bios.json", "stage"),
     ("data/zh/files/library/weapon_names.json", "stage"),
-    ("data/zh/files/hangar/part_captions.json", "stage"),
-    ("data/zh/files/hangar/part_names.json", "stage"),
+    # hangar parts draw on the trampoline (mode0, DICT_SYS macros):
+    # utils/extract/walkers.parts, JP 予備1..10 decodes only that way
+    ("data/zh/files/hangar/part_captions.json", "bank"),
+    ("data/zh/files/hangar/part_names.json", "bank"),
 ]
 
 

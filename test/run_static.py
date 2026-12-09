@@ -716,8 +716,8 @@ APPEND_TAIL_OFF = 0x1B6DA0                       # relocated payloads append fro
 GLYPH_CELL = 36
 RELOC_MAIN_RAM_LO, RELOC_MAIN_RAM_HI = 0x023027A0, 0x02380000
 
-UI_DICT_OFF = 0x12D770                           # UI dictionary; also the message-window table (dialogue/barks/cut-ins)
-PRIMARY_DICT_OFF = 0x1444B4                      # dialogue dictionary (renderA path)
+UI_DICT_OFF = 0x12D770                           # DICT_TEXT: renderA-encoded, read by mode1 text (dialogue/barks/cut-ins/library)
+PRIMARY_DICT_OFF = 0x1444B4                      # DICT_SYS: renderB-encoded, read by mode0 text (names, battle effects)
 PRIMARY_DICT_BAND = (0x1444B4, 0x14AC34)         # overlaps the UI font glyph array!
 UNIT_ICON_BANK_LO = 0x14BD84                     # 250 unit thumbnails, 24x24 4bpp
 UNIT_ICON_STRIDE = 0x120
@@ -1704,10 +1704,11 @@ def gate_unit_icon_bank_frozen(rep, ctx):
 
 
 def gate_dialogue_dict_frozen(rep, ctx):
-    """The dialogue compression dictionary (0x1444B4) must be byte-identical to the
+    """The system compression dictionary (0x1444B4, DICT_SYS) must be byte-identical to the
     JP source.  Its band physically overlaps the UI font glyph array; writing
     glyphs there once corrupted the dictionary and froze the game at battle entry.
-    Combat dialogue macros expand through it EVERY battle — it is never edited."""
+    Mode0 text (pilot names, battle effects) expands through it EVERY battle — it is
+    never edited."""
     aj, az = ctx["jp_a9"], ctx["a9"]
     cnt = struct.unpack_from("<H", aj, PRIMARY_DICT_OFF)[0] // 2
     dict_len = 0
