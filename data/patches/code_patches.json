@@ -488,6 +488,27 @@
     "ON": "0x0212B609",
     "TITLE": "0x0212B58A"
    }
+  },
+  {
+   "file_offset": "0x11C534",
+   "old_hex": "0200000000000900",
+   "new_hex": "004d7047387c3702",
+   "what": "parts-name base cave (unit-detail parts lines)",
+   "why": "ldr r5,=0x02377C38; bx lr. The hangar part names live in pool A (data/zh/placements/ui_names_bank.json, ledger block hangar_names): the name table 0x16B474 holds wrapping distances from b6e's resident base 0x02377C38. The unit-detail parts lines added the base of their own heap copy of b6e (*(0x021B1E20) + 0x4000) instead; their two base loads call this cave so every reader resolves the same pool A string."
+  },
+  {
+   "file_offset": "0x39DA4",
+   "old_hex": "214d2e68214d7519",
+   "new_hex": "e2f0c6fbc046c046",
+   "what": "unit-detail parts line: name base -> b6e resident base",
+   "why": "ldr r5,=0x021B1E20; ldr r6,[r5]; ldr r5,=0x4000; adds r5,r6,r5 (the heap copy of b6e) becomes bl 0x0211C534 (r5 = 0x02377C38); nop; nop. The name table words are distances from 0x02377C38 to pool A, so the copy's base would read beside the string. r6 is not read again before the epilogue pops it."
+  },
+  {
+   "file_offset": "0x39DCA",
+   "old_hex": "184d2e68184d7519",
+   "new_hex": "e2f0b3fbc046c046",
+   "what": "unit-detail parts line: name base -> b6e resident base",
+   "why": "ldr r5,=0x021B1E20; ldr r6,[r5]; ldr r5,=0x4000; adds r5,r6,r5 (the heap copy of b6e) becomes bl 0x0211C534 (r5 = 0x02377C38); nop; nop. The name table words are distances from 0x02377C38 to pool A, so the copy's base would read beside the string. r6 is not read again before the epilogue pops it."
   }
  ],
  "_paved_ref_allowlist": {

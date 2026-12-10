@@ -72,7 +72,7 @@ compressed tile text, session-number chrome).
 | **ID abilities** | 情報 pages | `1da.bin` (+ arm9 offset table `0x021775C8`), ability names in resident caves | level-learn badges engine-composed |
 | **Special ability/defense text** | unit SPECIAL pages | `1df.bin` (RAM-resident `0x0235992C`) / `1e0.bin` (`0x023594EC`) | offset tables in arm9 |
 | **Command/effect labels** | ID compact boxes | `1db.bin` (ID-command) + `1da.bin` (ID-ability), offset tables `0x0217716C`/`0x021775C8` | numbers are engine-composed from the coeff table |
-| **Parts names/captions** | 編成→一覧→パーツ | `b6e.bin` / `b6f.bin` + arm9 offset tables `0x16B474`/`0x16B518` | 30 real + 10 spare entries |
+| **Parts names/captions** | 編成→一覧→パーツ | `b6e.bin` / `b6f.bin` + arm9 offset tables `0x16B474`/`0x16B518` (ZH: both aimed at pool A) | 30 real + 10 spare entries |
 | **Briefings** (作戦内容) | BackStage operations tab | arm9 briefing table `0x1985A4..0x1A626B`, ZH blobs in the high autoload pool `0x023E7000` | 1,255 records, 2-line viewer |
 | **Encyclopedia** (図鑑 bios/quotes) | collection menus | `324.bin`, `c4b.bin` | note: combat does NOT read these (`31e.bin` is the bark weapon-insert list, read in combat) |
 | **Menus / stat / info labels** | 情報 panels, HUD | arm9 label arena (`0x14AC34..0x14BD84`), other pointer-backed pools, stat table `0x3FC30` | `0x14BD84+` is unit-icon graphics, not string space; some UI is raw tiles instead (below) |

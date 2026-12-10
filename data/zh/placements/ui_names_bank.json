@@ -1,7 +1,7 @@
 {
  "_about": "Autoload string bank copied to RAM 0x02328720 at boot (3rd autoload payload), packed from offset 0. Only [0x02328720, 0x0232C800) survives the stage/work buffers, so `capacity` (0x40E0) caps `size`; `size` is the used length rounded up to a word. Above 0x02190000: never a unit/pilot name (deploy freeze), fine for weapon names, summaries and UI labels. Entries: offset(relative), decoded text, canonical payload; gaps between entries are zero bytes.",
  "ram_base": "0x2328720",
- "size": "0x1F78",
+ "size": "0x2378",
  "capacity": "0x40E0",
  "entries": [
   {
@@ -1105,6 +1105,246 @@
    "offset": "0x1F69",
    "text": "转为眼镜人格",
    "payload_hex": "e47ee058e33de4c6b0e0ec00"
+  },
+  {
+   "offset": "0x1F78",
+   "text": "{01}扎古系变换部件",
+   "payload_hex": "01e1fae532e192e10de221c7e1a200",
+   "source": "hangar/part_names.json#0"
+  },
+  {
+   "offset": "0x1F87",
+   "text": "{01}大魔系变换部件",
+   "payload_hex": "01bae46fe192e10de221c7e1a200",
+   "source": "hangar/part_names.json#1"
+  },
+  {
+   "offset": "0x1F95",
+   "text": "{01}勇士系变换部件",
+   "payload_hex": "01e4a8a1e192e10de221c7e1a200",
+   "source": "hangar/part_names.json#2"
+  },
+  {
+   "offset": "0x1FA3",
+   "text": "{01}艾尔美斯系变换部件",
+   "payload_hex": "01e3cee190e416e24ce192e10de221c7e1a200",
+   "source": "hangar/part_names.json#3"
+  },
+  {
+   "offset": "0x1FB6",
+   "text": "{01}高扎古系变换部件",
+   "payload_hex": "01e1efe1fae532e192e10de221c7e1a200",
+   "source": "hangar/part_names.json#4"
+  },
+  {
+   "offset": "0x1FC7",
+   "text": "{01}精神感应G系变换部件",
+   "payload_hex": "01e2e1e2c2e102e0b5e00de192e10de221c7e1a200",
+   "source": "hangar/part_names.json#5"
+  },
+  {
+   "offset": "0x1FDC",
+   "text": "{01}吉姆系变换部件",
+   "payload_hex": "01e114e173e192e10de221c7e1a200",
+   "source": "hangar/part_names.json#6"
+  },
+  {
+   "offset": "0x1FEB",
+   "text": "{01}高达系变换部件",
+   "payload_hex": "01e1efe490e192e10de221c7e1a200",
+   "source": "hangar/part_names.json#7"
+  },
+  {
+   "offset": "0x1FFA",
+   "text": "{01}试作系变换部件",
+   "payload_hex": "01e435e216e192e10de221c7e1a200",
+   "source": "hangar/part_names.json#8"
+  },
+  {
+   "offset": "0x2009",
+   "text": "{01}R·迪亚斯系变换部件",
+   "payload_hex": "01e016dbe49ae07fe24ce192e10de221c7e1a200",
+   "source": "hangar/part_names.json#9"
+  },
+  {
+   "offset": "0x201D",
+   "text": "{01}大型MA系变换部件",
+   "payload_hex": "01bae18a07e008e192e10de221c7e1a200",
+   "source": "hangar/part_names.json#10"
+  },
+  {
+   "offset": "0x202E",
+   "text": "{01}加撒系变换部件",
+   "payload_hex": "01e0c4e234e192e10de221c7e1a200",
+   "source": "hangar/part_names.json#11"
+  },
+  {
+   "offset": "0x203D",
+   "text": "{01}西罗克系变换部件",
+   "payload_hex": "01e2e5e39be1f3e192e10de221c7e1a200",
+   "source": "hangar/part_names.json#12"
+  },
+  {
+   "offset": "0x204E",
+   "text": "{01}金牛座系变换部件",
+   "payload_hex": "01e177e2fbe205e192e10de221c7e1a200",
+   "source": "hangar/part_names.json#13"
+  },
+  {
+   "offset": "0x205F",
+   "text": "{01}金恩系变换部件",
+   "payload_hex": "01e177e1dae192e10de221c7e1a200",
+   "source": "hangar/part_names.json#14"
+  },
+  {
+   "offset": "0x206E",
+   "text": "{01}定制部件",
+   "payload_hex": "01e386e2d8c7e1a200",
+   "source": "hangar/part_names.json#15"
+  },
+  {
+   "offset": "0x2077",
+   "text": "{01}性能部件",
+   "payload_hex": "01e2dae3dec7e1a200",
+   "source": "hangar/part_names.json#16"
+  },
+  {
+   "offset": "0x2080",
+   "text": "{01}升级部件",
+   "payload_hex": "01e0ffe373c7e1a200",
+   "source": "hangar/part_names.json#17"
+  },
+  {
+   "offset": "0x2089",
+   "text": "{01}高级性能部件",
+   "payload_hex": "01e1efe373e2dae3dec7e1a200",
+   "source": "hangar/part_names.json#18"
+  },
+  {
+   "offset": "0x2096",
+   "text": "{01}高级部件",
+   "payload_hex": "01e1efe373c7e1a200",
+   "source": "hangar/part_names.json#19"
+  },
+  {
+   "offset": "0x209F",
+   "text": "{01}可动骨架",
+   "payload_hex": "01e0c5e0f8e516e27200",
+   "source": "hangar/part_names.json#20"
+  },
+  {
+   "offset": "0x20A9",
+   "text": "{01}精神感应控制器",
+   "payload_hex": "01e2e1e2c2e102e0b5e226e2d8e11c00",
+   "source": "hangar/part_names.json#21"
+  },
+  {
+   "offset": "0x20B9",
+   "text": "{01}生物感应器",
+   "payload_hex": "01b2e43fe102e0b5e11c00",
+   "source": "hangar/part_names.json#22"
+  },
+  {
+   "offset": "0x20C4",
+   "text": "{01}精神感应框架",
+   "payload_hex": "01e2e1e2c2e102e0b5e27be27200",
+   "source": "hangar/part_names.json#23"
+  },
+  {
+   "offset": "0x20D2",
+   "text": "{01}生物计算机",
+   "payload_hex": "01b2e43fe41fe224e26400",
+   "source": "hangar/part_names.json#24"
+  },
+  {
+   "offset": "0x20DD",
+   "text": "{01}I力场",
+   "payload_hex": "0106d5e14200",
+   "source": "hangar/part_names.json#25"
+  },
+  {
+   "offset": "0x20E3",
+   "text": "{01}线控炮",
+   "payload_hex": "01e37ce226e2e700",
+   "source": "hangar/part_names.json#26"
+  },
+  {
+   "offset": "0x20EB",
+   "text": "{01}高性能光束兵装",
+   "payload_hex": "01e1efe2dae3dee1d2e32ac9e31e00",
+   "source": "hangar/part_names.json#27"
+  },
+  {
+   "offset": "0x20FA",
+   "text": "{01}高机动推进器",
+   "payload_hex": "01e1efe264e0f8e2cee496e11c00",
+   "source": "hangar/part_names.json#28"
+  },
+  {
+   "offset": "0x2108",
+   "text": "{01}防御者单元",
+   "payload_hex": "01e46be1cca9e104e1b800",
+   "source": "hangar/part_names.json#29"
+  },
+  {
+   "offset": "0x2113",
+   "text": "b6e JP bytes @0x15C",
+   "payload_hex": "f0010200",
+   "source": "hangar/part_names.json#30"
+  },
+  {
+   "offset": "0x2117",
+   "text": "b6e JP bytes @0x160",
+   "payload_hex": "f0010300",
+   "source": "hangar/part_names.json#31"
+  },
+  {
+   "offset": "0x211B",
+   "text": "b6e JP bytes @0x164",
+   "payload_hex": "f0010400",
+   "source": "hangar/part_names.json#32"
+  },
+  {
+   "offset": "0x211F",
+   "text": "b6e JP bytes @0x168",
+   "payload_hex": "f001e00200",
+   "source": "hangar/part_names.json#33"
+  },
+  {
+   "offset": "0x2124",
+   "text": "b6e JP bytes @0x170",
+   "payload_hex": "f001e00300",
+   "source": "hangar/part_names.json#34"
+  },
+  {
+   "offset": "0x2129",
+   "text": "b6e JP bytes @0x178",
+   "payload_hex": "f001e00400",
+   "source": "hangar/part_names.json#35"
+  },
+  {
+   "offset": "0x212E",
+   "text": "b6e JP bytes @0x180",
+   "payload_hex": "f001e00500",
+   "source": "hangar/part_names.json#36"
+  },
+  {
+   "offset": "0x2133",
+   "text": "b6e JP bytes @0x188",
+   "payload_hex": "f001e00600",
+   "source": "hangar/part_names.json#37"
+  },
+  {
+   "offset": "0x2138",
+   "text": "b6e JP bytes @0x190",
+   "payload_hex": "f001e00700",
+   "source": "hangar/part_names.json#38"
+  },
+  {
+   "offset": "0x213D",
+   "text": "b6e JP bytes @0x198",
+   "payload_hex": "f001fad500",
+   "source": "hangar/part_names.json#39"
   }
  ]
 }

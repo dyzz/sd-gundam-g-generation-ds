@@ -471,8 +471,8 @@ def main() -> int:
     d = _j("zh/files/hangar/part_names.json")
     total = matched = 0
     notes = []
-    # b6e is REBUILT whole (entries repacked at new offsets) — the stable key
-    # is the part INDEX, mirrored by the arm9 offset table names/parts.json patches
+    # every name is a pool A entry the build aims table 0x16B474 at (b6e keeps
+    # its JP bytes) — the stable key is the part INDEX
     for e in d["entries"]:
         total += 1
         if e["index"] in part_idx:
@@ -558,17 +558,6 @@ def main() -> int:
             notes.append(f"didx {didx}: no extracted detail record")
     rep.add("zh/characters detail_offsets", total, matched, notes)
 
-    d = _j("zh/files/hangar/part_names.json")
-    idx = {p["index"] for p in pt}
-    total = matched = 0
-    notes = []
-    for e in d["name_offset_words"]:
-        total += 1
-        if e["index"] in idx:
-            matched += 1
-        else:
-            notes.append(f"part index {e['index']}: not extracted")
-    rep.add("zh part name_offset_words", total, matched, notes)
 
     # ---- 7. pointer-site tables (abilities / ui labels) -------------------------
     pstr = W.pointer_strings(rom)

@@ -495,20 +495,12 @@ def _build_cutin_groups(table: dict, jp: bytes) -> bytes:
     return bytes(out)
 
 
-def _build_table(table: dict, jp: bytes) -> bytes:
-    """Fixed-total-size name table rebuilt from scratch at explicit offsets.
-    An entry with ``jp_off``/``jp_len`` and no zh keeps its JP bytes verbatim."""
-    buf = bytearray(table["total_size"])
-    surface = text_surface(table["file"])
-    for rec in table["entries"]:
-        if "zh" in rec or "zh_hex" in rec:
-            payload = _record_bytes(rec, surface)
-        else:
-            off = int(rec["jp_off"], 16)
-            payload = jp[off:off + int(rec["jp_len"])]
-        _write_padded(buf, int(rec["offset"], 16), payload, rec["size"],
-                      f"{table['file']} entry {rec['index']}")
-    return bytes(buf)
+def _build_name_records(table: dict, jp: bytes) -> bytes:
+    """b6e.bin (format "name_records"): the file keeps its JP bytes; all 40
+    part names (the 予備 spares' JP bytes included) live in pool A
+    (utils/renderb_names.name_layout) and the arm9 table 0x16B474 is aimed
+    there, so no reader looks inside the file (utils/extract/layout.PART_NAME_RAM)."""
+    return jp
 
 
 def bio_record_lengths(table: dict, jp_len_only: bool = True) -> list[int]:
@@ -652,7 +644,7 @@ _BUILDERS = {
     "name_list": _build_name_list,
     "edits": _build_edits,
     "cutin_groups": _build_cutin_groups,
-    "table": _build_table,
+    "name_records": _build_name_records,
     "graphics": _build_graphics,
     "atlas_graphics": _build_atlas_graphics,
     "settings_graphics": _build_settings_graphics,

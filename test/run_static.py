@@ -4256,6 +4256,46 @@ def gate_idcmd_name_glyphs(rep, ctx):
             site = LX5.PART_CAP_OFFTAB + 4 * (k + 1)
             if k not in moved and az[site:site + 4] != ctx["jp_a9"][site:site + 4]:
                 fails.append(f"hangar caption {k}: untranslated part's table word changed")
+    # (5e) hangar part names: all 40 packed into pool A by encode_renderb_names
+    #      (spares as their JP bytes), each <= PART_NAME_WIDTH codes, each built table word reaches exactly its
+    #      record, b6e keeps its JP bytes, and the unit-detail sites call the
+    #      base cave (no reader looks inside b6e)
+    jpr5 = GameROM(ctx["jp_rom_path"])
+    try:
+        want = RN.name_layout(jpr5.file(LX5.PART_NAME_FILE), REPO / "data")
+    except ValueError as e:
+        want = None
+        fails.append(f"hangar part names: {e}")
+    if want is not None:
+        have = [e for _n, e in RN.name_entries(REPO / "data")]
+        if have != want:
+            fails.append("hangar part names: pool A entries are stale "
+                         "(run build/encode_renderb_names.py --jp)")
+        cand = GameROM(ctx["rom_path"])
+        if bytes(cand.file(LX5.PART_NAME_FILE)) != bytes(jpr5.file(LX5.PART_NAME_FILE)):
+            fails.append("hangar part names: b6e.bin differs from the JP file")
+        for e in want:
+            k = int(e["source"].rsplit("#", 1)[1])
+            raw = bytes.fromhex(e["payload_hex"])
+            if sum(1 for _t in RN._tokens(raw[:-1])) > LX5.PART_NAME_WIDTH:
+                fails.append(f"hangar part name {k}: over {LX5.PART_NAME_WIDTH} codes "
+                             "(the parts list cell)")
+            w = struct.unpack_from("<I", az, LX5.PART_NAME_OFFTAB + 4 * k)[0]
+            r = cand.resolve((LX5.PART_NAME_RAM + w) & 0xFFFFFFFF)
+            if r is None or bytes(r[0][r[1]:r[1] + len(raw)]) != raw:
+                fails.append(f"hangar part name {k}: the built table word {w:#x} does not "
+                             f"reach its record")
+        cave_call = {s: az[s:s + 4] for s in LX5.PART_NAME_DETAIL_SITES}
+        for s, ins in cave_call.items():
+            off = LX5.PART_NAME_BASE_CAVE - (s + 4)
+            want_bl = struct.pack("<HH", 0xF000 | ((off >> 12) & 0x7FF),
+                                  0xF800 | ((off >> 1) & 0x7FF))
+            if ins != want_bl:
+                fails.append(f"hangar part names: unit-detail site {s:#x} does not call the "
+                             f"base cave {LX5.PART_NAME_BASE_CAVE:#x}")
+        if az[LX5.PART_NAME_BASE_CAVE + 4:LX5.PART_NAME_BASE_CAVE + 8] != \
+                struct.pack("<I", LX5.PART_NAME_RAM):
+            fails.append("hangar part names: the base cave does not return b6e's RAM base")
     # (5d) effect-bank overflow: the records that do not fit their file are
     #      exactly bank_split's, packed into pool A by encode_renderb_names, and
     #      both built table copies reach every record, moved or not, with

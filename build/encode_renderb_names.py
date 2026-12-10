@@ -112,6 +112,24 @@ def main() -> int:
             doc["entries"] = sorted(keep + want, key=lambda e: int(e["offset"], 16))
             doc["size"] = "0x%X" % size
             path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+    # hangar part names: all 40 in the ledger's pool A block (the build aims
+    # table 0x16B474 at them; the spares carry their JP bytes)
+    doc = json.loads(path.read_text())
+    want = RN.name_layout(jp_rom.file("b6e.bin"), data)
+    have = [e for _n, e in RN.name_entries(data)]
+    lo, reserved = RN.name_block(data)
+    size = max(int(doc["size"], 16), (lo + reserved + 3) & ~3)
+    changed = have != want or int(doc["size"], 16) != size
+    print(f"{RN.CAPTION_POOL}: {len(want)} hangar part names, "
+          f"{sum(len(e['payload_hex']) // 2 for e in want)} B of {reserved}"
+          + (", re-packed" if changed else ""))
+    if changed:
+        stale += 1
+        if not args.check:
+            keep = [e for e in doc["entries"] if e not in have]
+            doc["entries"] = sorted(keep + want, key=lambda e: int(e["offset"], 16))
+            doc["size"] = "0x%X" % size
+            path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
     return 1 if (args.check and stale) else 0
 
 

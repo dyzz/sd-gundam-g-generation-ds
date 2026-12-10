@@ -92,7 +92,10 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   at build time, `utils/data_files.MODE0_TEXT_FILES`; the 10 予備 spares keep
   their JP bytes via `jp_off`/`jp_len`; the b6f captions are full 5-line records
   packed by `build/encode_renderb_names.py` into the ledger's `hangar_captions`
-  block of pool A, the build re-aiming the caption table 0x16B518) and
+  block of pool A, the build re-aiming the caption table 0x16B518; all 40 b6e
+  names likewise live in the ledger's `hangar_names` block, table 0x16B474
+  re-aimed, b6e left JP, the unit-detail reader's heap-copy base re-pointed at
+  the resident one by a code patch, `layout.PART_NAME_RAM`) and
   `data/zh/placements/{resident_caves,ui_names_bank,
   battle_name_pool,post_dict_labels,retired_atlas_labels,atlas_tail_labels}.json`.
   **This includes EVERY name pool / label placement**: unit, weapon, pilot and

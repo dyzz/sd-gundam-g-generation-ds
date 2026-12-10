@@ -493,6 +493,49 @@ def caption_layout(data_dir: Path = DATA_DIR) -> list[dict]:
     return out
 
 
+NAME_SOURCE = "hangar/part_names.json"
+NAME_FIX = "hangar_names"
+
+
+def name_block(data_dir: Path = DATA_DIR) -> tuple[int, int]:
+    """(offset, reserved bytes) of the ledger's part-name block in pool A."""
+    return _ledger_block(NAME_FIX, data_dir)
+
+
+def name_layout(jp_b6e: bytes, data_dir: Path = DATA_DIR) -> list[dict]:
+    """The pool A entries of all 40 part names, packed in part order from the
+    block start, each ended by its NUL: a translated name is ``encode_bank(zh)``,
+    a 予備 spare its JP bytes (``jp_off``/``jp_len`` of b6e).  The build aims
+    every word of table 0x16B474 here, so no reader looks inside b6e
+    (utils/extract/layout.PART_NAME_RAM)."""
+    lo, reserved = name_block(data_dir)
+    d = json.loads((data_dir / f"zh/files/{NAME_SOURCE}").read_text())
+    out, off = [], lo
+    for rec in sorted(d["entries"], key=lambda r: r["index"]):
+        if "zh" in rec:
+            raw, text = encode_bank(rec["zh"], data_dir), rec["zh"]
+        else:
+            o = int(rec["jp_off"], 16)
+            raw = jp_b6e[o:o + rec["jp_len"]]
+            text = f"b6e JP bytes @{rec['jp_off']}"
+        if 0 in raw:
+            raise ValueError(f"part name #{rec['index']}: a NUL inside the name")
+        raw += b"\0"
+        out.append({"offset": "0x%X" % off, "text": text, "payload_hex": raw.hex(),
+                    "source": f"{NAME_SOURCE}#{rec['index']}"})
+        off += len(raw)
+    if off > lo + reserved:
+        raise ValueError(f"part names need {off - lo} B > the ledger block's {reserved} B")
+    return out
+
+
+def name_entries(data_dir: Path = DATA_DIR) -> list[tuple[int, dict]]:
+    """(index, entry) of the committed part-name entries of pool A."""
+    d = json.loads((data_dir / f"zh/placements/{CAPTION_POOL}.json").read_text())
+    return [(n, e) for n, e in enumerate(d["entries"])
+            if str(e.get("source", "")).startswith(NAME_SOURCE + "#")]
+
+
 def caption_entries(data_dir: Path = DATA_DIR) -> list[tuple[int, dict]]:
     """(index, entry) of the committed caption entries of pool A."""
     d = json.loads((data_dir / f"zh/placements/{CAPTION_POOL}.json").read_text())
@@ -608,8 +651,9 @@ def skip_ram(data_dir: Path = DATA_DIR) -> frozenset[int]:
 
 def skip_entries(data_dir: Path = DATA_DIR) -> frozenset[tuple[str, int]]:
     """Placement entries whose payload is renderB text encoded from a zh
-    source: the pointer-reached names, the hangar captions and the
-    effect-bank overflow records."""
+    source: the pointer-reached names, the hangar captions and part names
+    and the effect-bank overflow records."""
     return frozenset([(t["pool"], t["index"]) for t in targets(data_dir)]
                      + [(CAPTION_POOL, n) for n, _e in caption_entries(data_dir)]
+                     + [(CAPTION_POOL, n) for n, _e in name_entries(data_dir)]
                      + [(CAPTION_POOL, n) for n, _e in bank_overflow_entries(data_dir)])

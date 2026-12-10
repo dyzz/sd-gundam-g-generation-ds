@@ -132,7 +132,7 @@ Chinese name — on nameplates (10 codes), in dialogue, barks, briefings and bio
 德托洛夫·科塞尔, 卡库利康·卡库拉, 米莉亚莉亚·哈乌, 阿迪纳瓦·帕拉亚,
 奥尔加·萨布纳克, 夏尼·安德拉斯, 诺里斯·帕卡德. Kept by the same ruling:
 S高达 (スペリオルガンダム), TP装甲 in bios, EV回顾 (イベント鑑賞 title + menu),
-石破LOVELOVE天惊拳. Staff credits carry roles, personal names and companies.
+石破LOVELOVE天惊拳. Staff credits carry roles, personal names and companies. Hangar part names end in 部件 (系変換パーツ → 系变换部件); where the parts list cell (11 codes) forces it, the JP's own abbreviation is kept, never a new one: サイコG → 精神感应G, R・ディアス → R·迪亚斯.
 
 **Burst-variant pilot names (OWNER RULING 2026-07-18; glyph part superseded
 2026-12-06):** keep the full JP-faithful forms — 阿斯兰（SEED）, 基拉（SEED）,

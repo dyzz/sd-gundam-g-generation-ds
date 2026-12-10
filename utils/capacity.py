@@ -21,7 +21,7 @@ it.  A source is only taken off a path when the repository proves it:
   of utils/renderb_names.py are registry text and not scanned at all.
 * ``jp_hex`` fields are JP reference bytes, never written to the ROM.
 * The JP bytes a MODE0_ONLY file keeps (the records an ``edits`` file leaves
-  alone, a ``table`` file's ``jp_off`` entries) are mode0 text too: the
+  alone, a ``name_records`` file's ``jp_off`` entries) are mode0 text too: the
   renderB scan reads them from the JP ROM (``jp_kept``), so a JP-kept
   string never loses its renderB glyph to a name-face allocation.
 
@@ -276,8 +276,8 @@ def _expanders(arm9: bytes):
 
 def jp_kept(jp_file, data_dir: Path = DATA_DIR):
     """Yield (label, bytes) of the JP bytes every MODE0_ONLY file keeps:
-    an ``edits`` file minus its edited records, a ``table`` file's
-    ``jp_off``/``jp_len`` entries.  ``jp_file(name)`` returns a JP ROM file."""
+    an ``edits`` file minus its edited records, a ``name_records`` file's
+    ``jp_off``/``jp_len`` entries (b6e's spares, copied to pool A).  ``jp_file(name)`` returns a JP ROM file."""
     for f in sorted((data_dir / "zh").rglob("*.json")):
         rel = str(f.relative_to(data_dir / "zh"))
         if not _rel_match(rel, MODE0_ONLY):
@@ -289,7 +289,7 @@ def jp_kept(jp_file, data_dir: Path = DATA_DIR):
                 off = int(rec["offset"], 16)
                 jp[off:off + rec["size"]] = bytes(rec["size"])
             yield f"{rel} (JP-kept)", bytes(jp)
-        elif doc.get("format") == "table":
+        elif doc.get("format") == "name_records":
             jp = jp_file(doc["file"])
             for rec in doc["entries"]:
                 if "jp_off" in rec:

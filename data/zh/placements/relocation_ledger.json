@@ -8749,6 +8749,18 @@
     }
    ],
    "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "hangar_names",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "source": "zh/files/hangar/part_names.json",
+   "offset": "0x1F78",
+   "ram": "0x0232A698",
+   "bytes": 1024,
+   "reserved": 1024,
+   "vacated": [],
+   "note": "Hangar part names (parts 0..39, the 予備 spares as their JP bytes), full length: b6e is boot-loaded into a fixed 0x1A0-byte buffer at 0x02377C38 (b6f's follows at 0x02377DD8) and its 416 JP bytes are full, so every name moves to this block and the name table (arm9 0x16B474) is re-aimed (each reader adds the word to 0x02377C38, wrapping; the unit-detail parts lines, which add their own heap copy's base, are re-pointed by the code patch at 0x39DA4 / 0x39DCA). Packed by build/encode_renderb_names.py --jp (utils/renderb_names.name_layout)."
   }
  ]
 }

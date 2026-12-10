@@ -974,7 +974,8 @@ def _bios_section(jp: GameROM, zh: GameROM, kind: str, names: dict) -> list[dict
 def _parts_section(jp: GameROM, zh: GameROM) -> list[dict]:
     """改造部件: part NAME (b6e) paired 1:1 with its CAPTION (b6f) by index.
     Both sides read the record layout the RESPECTIVE ROM's offset table
-    declares (the ZH build repacked b6e and patched the arm9 table).  JP names
+    declares (the ZH build moves names and captions to pool A and re-aims
+    both arm9 tables).  JP names
     AND captions index a parts-local runtime dict the image does not carry, so
     macro-bearing JP fields are dropped (never expanded through the dialogue
     dict); JP captions are omitted.  Names and captions are run through
@@ -999,7 +1000,12 @@ def _parts_section(jp: GameROM, zh: GameROM) -> list[dict]:
         if _has_macro(jb):
             jb = b""
         jb = _strip_line_bullets(jb)
-        zb = _strip_line_bullets(_rd(zfe, zp["name"]))
+        if "ram" in zp["name"]:         # a translated build's names live in pool A
+            buf, o = zh.resolve(int(zp["name"]["ram"], 16))
+            zraw = bytes(buf[o:o + zp["name"]["size"]])
+        else:
+            zraw = _rd(zfe, zp["name"])
+        zb = _strip_line_bullets(zraw)
         nzt = decode_text(zh, zb, "stage", zh.expand, True) if zb else ""
         core = nzt.replace("\u25bc", "").strip("\u3000 \u3001\u3002\u30fb\u00b7.:\uff1a")
         for _ph in ("\u4e88\u5099", "\u9884\u5907", "\u6b20\u756a"):

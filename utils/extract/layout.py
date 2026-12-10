@@ -193,6 +193,21 @@ PART_CAP_FILE_MAX = 0x02378568 - PART_CAP_RAM
 PART_CAPTION_LINES = 5
 PART_CAPTION_WIDTH = 10
 PART_REAL = 30                  # parts 0..29; 30..39 are the JP 予備 spares
+#: the name getter (0x0200F910) returns table[part] (PART_NAME_OFFTAB); every
+#: caller adds a base with a wrapping 32-bit add.  Six add PART_NAME_RAM, where
+#: b6e is boot-loaded into a 0x1A0-byte buffer (b6f's follows at PART_CAP_RAM);
+#: the unit-detail parts lines (0x02039D94 / 0x02039DBA) load their own copy
+#: to *(0x021B1E20) + 0x4000 and add that base at PART_NAME_DETAIL_SITES.  A
+#: translated build moves every name to pool A (word = (ram - PART_NAME_RAM)
+#: mod 2**32) and re-points those two sites at PART_NAME_BASE_CAVE, which
+#: returns PART_NAME_RAM in r5, so every reader resolves the same string and
+#: b6e keeps its JP bytes.  The parts list cell shows PART_NAME_WIDTH codes
+#: (the leading {01} blank + 10 glyphs of 8px, x 17..96; live 2026-12-10, the
+#: JP maximum too): a longer name runs over the cell frame and scrollbar.
+PART_NAME_WIDTH = 11
+PART_NAME_RAM = 0x02377C38
+PART_NAME_DETAIL_SITES = (0x39DA4, 0x39DCA)
+PART_NAME_BASE_CAVE = 0x11C534
 PART_NAME_FILE, PART_CAP_FILE = "b6e.bin", "b6f.bin"
 
 # EV / character / unit gallery title resources (mode0/renderB trampoline).

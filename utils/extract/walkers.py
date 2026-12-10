@@ -673,8 +673,28 @@ def parts(rom: GameROM) -> list[dict]:
     yields the true text (e.g. ザク系変換パーツ / ジュピトリス製MS); the earlier
     ``stage``/DICT_TEXT decode produced garble and the false belief that a
     "parts-local runtime dictionary" existed outside the ROM."""
-    nd, nrecs = _offtab_records(rom, L.PART_NAME_OFFTAB, L.PART_NAME_FILE,
-                                L.PART_COUNT + 1)
+    nd = rom.file(L.PART_NAME_FILE)
+    nwords = [u32(rom.arm9, L.PART_NAME_OFFTAB + 4 * k) for k in range(L.PART_COUNT)]
+    name_moved = {}
+    if all(w <= len(nd) for w in nwords):
+        _nd, nrecs = _offtab_records(rom, L.PART_NAME_OFFTAB, L.PART_NAME_FILE,
+                                     L.PART_COUNT + 1)
+    else:
+        # a translated build moves the names to pool A (layout.PART_NAME_RAM):
+        # word k is the wrapping distance from b6e's RAM base
+        infile = sorted({w for w in nwords if w <= len(nd)} | {len(nd)})
+        nrecs = []
+        for k in range(L.PART_COUNT - 1):
+            w = nwords[k]
+            if w < len(nd):
+                nrecs.append((k, w, min(x for x in infile if x > w)))
+                continue
+            ram = (L.PART_NAME_RAM + w) & 0xFFFFFFFF
+            r = rom.resolve(ram)
+            if r is None:
+                continue
+            buf, o = r
+            name_moved[k] = (_hex(ram), bytes(buf[o:buf.index(b"\0", o)]))
     # b6f: word k+1 is part k's caption (word 0 is not an offset, word 41 the
     # end).  A translated build moves captions out of the file (pool A): the
     # getter adds the word to the file's RAM base, wrapping, so a word past the
@@ -698,12 +718,20 @@ def parts(rom: GameROM) -> list[dict]:
             end = buf.index(b"\x00\x03", end) + 2
         moved[k] = (_hex((L.PART_CAP_RAM + w) & 0xFFFFFFFF), bytes(buf[o:end]))
     out = []
-    for k, o0, o1 in nrecs:
-        name_raw = _strip_pad(nd[o0:o1])
-        item = {"index": k,
-                "name": {"file": L.PART_NAME_FILE, "off": _hex(o0), "size": o1 - o0,
-                         "len": len(name_raw),
-                         "text": decode_text(rom, name_raw, "bank", rom.expand_sys)}}
+    names = {k: ("file", o0, o1) for k, o0, o1 in nrecs}
+    names.update({k: ("ram",) + v for k, v in name_moved.items()})
+    for k in sorted(names):
+        how = names[k]
+        if how[0] == "file":
+            _f, o0, o1 = how
+            name_raw = _strip_pad(nd[o0:o1])
+            name = {"file": L.PART_NAME_FILE, "off": _hex(o0), "size": o1 - o0,
+                    "len": len(name_raw)}
+        else:
+            _r, ram, name_raw = how
+            name = {"ram": ram, "size": len(name_raw) + 1, "len": len(name_raw)}
+        name["text"] = decode_text(rom, name_raw, "bank", rom.expand_sys)
+        item = {"index": k, "name": name}
         if k in crec_by_k:
             c0, c1 = crec_by_k[k]
             cap_raw = _strip_pad(cd[c0:c1])

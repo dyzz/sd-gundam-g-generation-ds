@@ -216,15 +216,23 @@ def _apply_sites(img: _Image, entries: list, what: str):
 
 
 def _apply_parts(img: _Image, data_dir: Path):
-    d = _load(data_dir, "zh/files/hangar/part_names.json")
-    for e in d["name_offset_words"]:
-        img.put_u32(L.PART_NAME_OFFTAB + e["index"] * 4, _i(e["offset"]),
-                    f"parts name offset {e['index']}")
-    # captions: each translated record is a pool A entry; the getter adds the
-    # word to b6f's RAM base (wrapping), so the word is the distance there
+    # names: all 40 are pool A entries; every reader adds the word to b6e's
+    # RAM base (the unit-detail copy is re-pointed there by the code patch at
+    # layout.PART_NAME_DETAIL_SITES), wrapping, so the word is the distance
     from . import renderb_names as RN
     pool = _load(data_dir, f"zh/placements/{RN.CAPTION_POOL}.json")
     base = _i(pool["ram_base"])
+    names = RN.name_entries(data_dir)
+    if sorted(int(e["source"].rsplit("#", 1)[1]) for _n, e in names) != list(range(L.PART_COUNT - 1)):
+        raise ValueError("hangar part names: pool A must hold exactly parts 0..39")
+    for _n, e in names:
+        k = int(e["source"].rsplit("#", 1)[1])
+        word = (base + _i(e["offset"]) - L.PART_NAME_RAM) & 0xFFFFFFFF
+        site = L.PART_NAME_OFFTAB + k * 4
+        img.put_u32(site, word, f"parts name {k}",
+                    expect_old=struct.unpack_from("<I", img.jp, site)[0])
+    # captions: each translated record is a pool A entry; the getter adds the
+    # word to b6f's RAM base (wrapping), so the word is the distance there
     for _n, e in RN.caption_entries(data_dir):
         k = int(e["source"].rsplit("#", 1)[1])
         if not 0 <= k < L.PART_REAL:
