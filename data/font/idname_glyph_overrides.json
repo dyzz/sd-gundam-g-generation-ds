@@ -1,6 +1,0 @@
-{
- "_about": "Hand-drawn 7x11 ink masks ('#' = ink, rows 3..13 / columns 1..7 of the 8x16 renderB cell, shadow added one row below as usual) that replace the MuzaiPixel 12px rendering for characters whose font glyph does not read at this size. build/generate_idname_glyphs.py applies them; the registry marks such cells \"hand\": true.",
- "glyphs": {
-  "强": ["##.####", ".#.#..#", ".#.####", "##...#.", "#..####", "#..#.##", "##.####", ".#...#.", ".#...##", ".#.####", "##....."]
- }
-}

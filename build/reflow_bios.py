@@ -5,12 +5,14 @@ A bio record is authored as plain text: an optional opening quote (character
 bios: 「…」) and one or more pages of prose.  The viewer draws 18 cells per
 line (17 on the quote's indented continuations) and 6 lines per page, with
 explicit breaks ({00}· continuation, {00}·{01} indented quote continuation,
-{00}々 page break, {00}{01} end; docs/TEXT_SYSTEM.md).  ``layout`` gives each
-block exactly as many lines as a greedy fill-then-wrap (the count gate
-bio_line_geometry ratchets against) and, within that count, picks the breaks by
-dynamic programming: sentence ends first, then 、, short lines penalised; a line
-never starts with 、。！？…）』」· and never ends on 「『（.  A page whose text needs more
-than 6 lines is split at its last sentence end that fits.
+{00}々 page break, {00}{01} end; docs/TEXT_SYSTEM.md).  ``layout`` keeps each
+block at exactly as many lines as a greedy fill-then-wrap at the full width (the
+count gate bio_line_geometry ratchets against) and fills every line of the
+record to one common width, the narrowest that keeps those counts (owner,
+2026-12-10: within a bio every line as wide as the others; bios may differ), so
+only a block's last line is shorter; a line never starts with 、。！？…）』」· and
+never ends on 「『（.  A page whose text needs more than 6 lines is split at its
+last sentence end that fits.
 
     python build/reflow_bios.py check  draft.json     # report layout + glyph problems
     python build/reflow_bios.py apply  draft.json     # write drafts into the bio banks
@@ -62,54 +64,10 @@ def _greedy(text: str, lim: int, extra_backoff: bool) -> list[str]:
     return lines
 
 
-def _break_cost(chars: list[str], i: int, length: int, lim: int) -> float:
-    """Cost of ending a (non-final) line after chars[i-1]."""
-    c = chars[i - 1]
-    if c in SENTENCE_END or (c in CLOSERS and i > 1 and chars[i - 2] in SENTENCE_END | {"…"}):
-        cost = 0.0
-    elif c == "、":
-        cost = 1.0
-    elif c in CLOSERS or c == "…":
-        cost = 1.5
-    else:
-        # a break inside a phrase on a short line (捷多成长到极 / 限的…) reads as a
-        # broken line: past 2 cells of slack it costs more than a second
-        # mid-phrase break, so such a line is never traded for a sentence end
-        # further on
-        cost = 4.0 + max(0, lim - length - 2) ** 2
-    return cost + 0.15 * (lim - length)
-
-
 def fill(text: str, lim: int) -> list[str]:
-    """As few lines as a greedy fill-then-wrap (gate bio_line_geometry), broken
-    preferably at sentence ends, then at 、, and never before a no-start mark or
-    after an opener; falls back to the greedy lines when no such break set exists."""
-    base = _greedy(text, lim, False)
-    chars, n, want = list(text), len(text), len(base)
-    if n == 0:
-        return []
-    inf = float("inf")
-    best = [[inf] * (want + 1) for _ in range(n + 1)]
-    back = [[0] * (want + 1) for _ in range(n + 1)]
-    best[0][0] = 0.0
-    for k in range(1, want + 1):
-        for i in range(1, n + 1):
-            if i < n and (chars[i] in NO_START or chars[i - 1] in NO_END):
-                continue
-            for j in range(max(0, i - lim), i):
-                if best[j][k - 1] == inf:
-                    continue
-                cost = best[j][k - 1] + (0.0 if i == n else _break_cost(chars, i, i - j, lim))
-                if cost < best[i][k]:
-                    best[i][k], back[i][k] = cost, j
-    if best[n][want] == inf:
-        return base
-    lines, i = [], n
-    for k in range(want, 0, -1):
-        j = back[i][k]
-        lines.append(text[j:i])
-        i = j
-    return lines[::-1]
+    """Greedy fill-then-wrap at ``lim`` cells: a line never starts with a no-start
+    mark and never ends on an opener."""
+    return _greedy(text, lim, True) if text else []
 
 
 def _split_page(prose: str, room: int) -> tuple[str, str]:
@@ -124,24 +82,75 @@ def _split_page(prose: str, room: int) -> tuple[str, str]:
     return prose[:best], prose[best:]
 
 
-def page_lines(quote: str | None, pages: list[str]) -> list[list[tuple[str, bool]]]:
-    """Lines (text, indented) per displayed page."""
+def _blocks(quote: str | None, pages: list[str]) -> list[tuple[str | None, list[str]]]:
+    """Per displayed page: (quote or None, prose blocks) as laid out at the full
+    width (the page split and every block's line count)."""
     out = []
     queue = list(pages)
     first = True
     while queue:
         prose = queue.pop(0)
-        lines: list[tuple[str, bool]] = []
-        if first and quote:
-            q = fill(quote, QUOTE_LINE)
-            lines += [(q[0], False)] + [(ln, True) for ln in q[1:]]
+        q = quote if first and quote else None
         first = False
-        body = fill(prose, LINE) if prose else []
-        if len(lines) + len(body) > PAGE_LINES:
-            head, rest = _split_page(prose, PAGE_LINES - len(lines))
-            body = fill(head, LINE)
+        used = len(fill(q, QUOTE_LINE)) if q else 0
+        if used + len(fill(prose, LINE)) > PAGE_LINES:
+            prose, rest = _split_page(prose, PAGE_LINES - used)
             queue.insert(0, rest)
-        out.append(lines + [(ln, False) for ln in body])
+        out.append((q, prose))
+    return out
+
+
+ALNUM = re.compile(r"[0-9A-Za-z０-９Ａ-Ｚａ-ｚ]")
+
+
+def _hard_ok(lines: list[str]) -> bool:
+    """No line starts with a no-start mark or ends on an opener."""
+    return all(a and b and b[0] not in NO_START and a[-1] not in NO_END
+               for a, b in zip(lines, lines[1:]))
+
+
+def _splits(lines: list[str]) -> int:
+    """Breaks that split a run of Latin letters / digits (ZZ, MS, 0079)."""
+    return sum(1 for a, b in zip(lines, lines[1:])
+               if ALNUM.match(a[-1]) and ALNUM.match(b[0]))
+
+
+def _even_width(texts: list[str], full: int) -> int:
+    """The width every line of the record is filled to: of the widths that keep
+    every text at its full-width line count (so pages do not change), the one
+    splitting the fewest Latin/digit runs, then the narrowest.  Every line is
+    then as wide as the others (only each block's last line is shorter), so no
+    short line sits inside a paragraph."""
+    texts = [t for t in texts if t]
+    if not texts:
+        return full
+    want = [len(fill(t, full)) for t in texts]
+    best = None
+    for w in range(1, full + 1):
+        laid = [fill(t, w) for t in texts]
+        if [len(x) for x in laid] != want or not all(_hard_ok(x) for x in laid):
+            continue
+        key = (sum(_splits(x) for x in laid), w)
+        if best is None or key < best:
+            best = key
+    return best[1] if best else full
+
+
+def page_lines(quote: str | None, pages: list[str]) -> list[list[tuple[str, bool]]]:
+    """Lines (text, indented) per displayed page.  The prose of one record is
+    filled to one common width, its quote to one width of its own (each the
+    narrowest that keeps the full-width line counts, so pages do not change)."""
+    blocks = _blocks(quote, pages)
+    width = _even_width([p for _, p in blocks], LINE)
+    qwidth = _even_width([quote] if quote else [], QUOTE_LINE)
+    out = []
+    for q, prose in blocks:
+        lines: list[tuple[str, bool]] = []
+        if q:
+            ql = fill(q, qwidth)
+            lines += [(ql[0], False)] + [(ln, True) for ln in ql[1:]]
+        lines += [(ln, False) for ln in fill(prose, width)]
+        out.append(lines)
     return out
 
 

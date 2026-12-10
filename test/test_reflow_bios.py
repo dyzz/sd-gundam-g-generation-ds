@@ -14,12 +14,19 @@ import reflow_bios as R  # noqa: E402
 
 
 class ReflowBiosTest(unittest.TestCase):
-    def test_line_count_matches_greedy_and_prefers_sentence_ends(self):
-        text = "甲乙丙丁戊己庚辛。" + "子丑寅卯辰巳午未申酉戌亥甲乙。"
-        lines = R.fill(text, 18)
-        self.assertEqual(len(lines), len(R._greedy(text, 18, False)))
-        self.assertEqual(lines[0], "甲乙丙丁戊己庚辛。")
-        self.assertTrue(all(len(ln) <= 18 for ln in lines))
+    def test_record_lines_share_one_width(self):
+        # 37 cells: 18/18/1 at full width; the narrowest width keeping 3 lines
+        # gives 13/13/11 (owner, 2026-12-10: every line of a bio equally wide)
+        page = "甲" * 36 + "。"
+        [shown] = R.page_lines(None, [page])
+        self.assertEqual(len(shown), len(R.fill(page, 18)))
+        self.assertEqual([len(t) for t, _ in shown], [13, 13, 11])
+
+    def test_no_break_inside_latin_run_when_avoidable(self):
+        page = "一" * 14 + "ZZ" + "二" * 14 + "。"
+        [shown] = R.page_lines(None, [page])
+        for (a, _), (b, _) in zip(shown, shown[1:]):
+            self.assertFalse(R.ALNUM.match(a[-1]) and R.ALNUM.match(b[0]), (a, b))
 
     def test_no_line_starts_with_closing_mark(self):
         text = "一" * 18 + "。」" + "二" * 5
