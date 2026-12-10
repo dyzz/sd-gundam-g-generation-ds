@@ -474,11 +474,7 @@ CAPTION_FIX = "hangar_captions"
 
 def caption_block(data_dir: Path = DATA_DIR) -> tuple[int, int]:
     """(offset, reserved bytes) of the ledger's caption block in pool A."""
-    led = json.loads((data_dir / "zh/placements/relocation_ledger.json").read_text())
-    a = [x for x in led["allocations"] if x.get("fix") == CAPTION_FIX]
-    if len(a) != 1:
-        raise ValueError(f"ledger: {len(a)} {CAPTION_FIX} allocations (want 1)")
-    return _i(a[0]["offset"]), int(a[0]["reserved"])
+    return _ledger_block(CAPTION_FIX, data_dir)
 
 
 def caption_layout(data_dir: Path = DATA_DIR) -> list[dict]:
@@ -502,6 +498,74 @@ def caption_entries(data_dir: Path = DATA_DIR) -> list[tuple[int, dict]]:
     d = json.loads((data_dir / f"zh/placements/{CAPTION_POOL}.json").read_text())
     return [(n, e) for n, e in enumerate(d["entries"])
             if str(e.get("source", "")).startswith(CAPTION_SOURCE + "#")]
+
+
+# ---------------------------------------------------------------------------
+# effect-bank overflow: records that do not fit their file, packed into the
+# ledger's block of pool A (utils/data_files.bank_split picks them)
+# ---------------------------------------------------------------------------
+BANK_OVERFLOW_FIX = "effect_bank_overflow"
+BANK_SOURCE_DIR = "battle/"
+
+
+def _ledger_block(fix: str, data_dir: Path) -> tuple[int, int]:
+    led = json.loads((data_dir / "zh/placements/relocation_ledger.json").read_text())
+    a = [x for x in led["allocations"] if x.get("fix") == fix]
+    if len(a) != 1:
+        raise ValueError(f"ledger: {len(a)} {fix} allocations (want 1)")
+    return _i(a[0]["offset"]), int(a[0]["reserved"])
+
+
+def bank_overflow_block(data_dir: Path = DATA_DIR) -> tuple[int, int]:
+    """(offset, reserved bytes) of the ledger's effect-bank overflow block in pool A."""
+    return _ledger_block(BANK_OVERFLOW_FIX, data_dir)
+
+
+def bank_overflow_layout(jp_file, jp_arm9: bytes, data_dir: Path = DATA_DIR) -> list[dict]:
+    """The pool A entries of every effect-bank record that leaves its file,
+    packed 4-aligned from the block start, banks in file-name order, records
+    in index order: offset, text (an annotation), payload_hex (the record in
+    the JP grammar, ``data_files.bank_records``), source ``battle/<stem>.json#k``.
+    A zero word follows the last record (inside the pool's ``size``)."""
+    from . import data_files as DF
+
+    lo, reserved = bank_overflow_block(data_dir)
+    out, off = [], lo
+    for name, stem in sorted(BANK_FILES.items()):
+        table = json.loads((data_dir / f"zh/files/battle/{stem}.json").read_text())
+        jp = jp_file(name)
+        recs, tail = DF.bank_records(table, jp, jp_arm9)
+        for k in sorted(DF.bank_split(recs, tail, len(jp))):
+            out.append({"offset": "0x%X" % off, "text": f"{name} record {k}",
+                        "payload_hex": recs[k].hex(),
+                        "source": f"{BANK_SOURCE_DIR}{stem}.json#{k}"})
+            off += len(recs[k]) + (-len(recs[k]) % 4)
+    # + one zero word: the last record's end, for readers of the bytes
+    # (walkers.effect_bank_records; the pool's tail past ``size`` is not zero)
+    if off + 4 > lo + reserved:
+        raise ValueError(f"effect-bank overflow needs {off + 4 - lo} B > the ledger block's {reserved} B")
+    return out
+
+
+def bank_overflow_entries(data_dir: Path = DATA_DIR) -> list[tuple[int, dict]]:
+    """(index, entry) of the committed effect-bank overflow entries of pool A."""
+    d = json.loads((data_dir / f"zh/placements/{CAPTION_POOL}.json").read_text())
+    stems = {f"{BANK_SOURCE_DIR}{stem}.json#" for stem in BANK_FILES.values()}
+    return [(n, e) for n, e in enumerate(d["entries"])
+            if str(e.get("source", "")).split("#")[0] + "#" in stems]
+
+
+def bank_overflow_moved(data_dir: Path = DATA_DIR) -> dict[str, dict[int, tuple[int, bytes]]]:
+    """file -> {record index: (RAM address, payload)} of the committed overflow entries."""
+    pool = json.loads((data_dir / f"zh/placements/{CAPTION_POOL}.json").read_text())
+    base = _i(pool["ram_base"])
+    by_stem = {stem: name for name, stem in BANK_FILES.items()}
+    out: dict[str, dict[int, tuple[int, bytes]]] = {name: {} for name in BANK_FILES}
+    for _n, e in bank_overflow_entries(data_dir):
+        src, k = e["source"].rsplit("#", 1)
+        name = by_stem[src[len(BANK_SOURCE_DIR):-len(".json")]]
+        out[name][int(k)] = (base + _i(e["offset"]), bytes.fromhex(e["payload_hex"]))
+    return out
 
 
 def native_bytes(text: str, data_dir: Path = DATA_DIR) -> bytes:
@@ -544,6 +608,8 @@ def skip_ram(data_dir: Path = DATA_DIR) -> frozenset[int]:
 
 def skip_entries(data_dir: Path = DATA_DIR) -> frozenset[tuple[str, int]]:
     """Placement entries whose payload is renderB text encoded from a zh
-    source: the pointer-reached names and the hangar captions."""
+    source: the pointer-reached names, the hangar captions and the
+    effect-bank overflow records."""
     return frozenset([(t["pool"], t["index"]) for t in targets(data_dir)]
-                     + [(CAPTION_POOL, n) for n, _e in caption_entries(data_dir)])
+                     + [(CAPTION_POOL, n) for n, _e in caption_entries(data_dir)]
+                     + [(CAPTION_POOL, n) for n, _e in bank_overflow_entries(data_dir)])

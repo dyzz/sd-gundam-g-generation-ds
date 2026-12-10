@@ -50,7 +50,7 @@ six coupled gallery resources:
 | `1dd.bin` | 804 | battle-voice barks |
 | `1de.bin` | 33,984 | battle-voice barks |
 | `c4f.bin` | 1,448 | battle-voice barks |
-| `1da.bin` | 4,044 | ID-**ability** effect cards (in place; offset table in arm9) |
+| `1da.bin` | 4,044 | ID-**ability** effect cards (packed; two offset-table copies in arm9, overflow records in pool A) |
 | `1db.bin` | 9,220 | ID-**command** effect labels (in-place; offset table in arm9) |
 | `1dc.bin` | 23,944 → **27,852** | combat **cut-in famous lines** (名台詞; grown +3,908 B; each record keeps its JP `00 05 <face>` header, arm9 offset table rewritten) |
 | `1df.bin` | 3,344 | special-**ability** name records (RAM-resident from boot @ `0x0235992C`) |

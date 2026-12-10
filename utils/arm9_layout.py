@@ -269,19 +269,32 @@ def _apply_cutin_offsets(img: _Image, data_dir: Path):
 def _apply_effect_bank_offsets(img: _Image, data_dir: Path, jp_file):
     """Both arm9 offset-table copies of each packed effect bank, derived from
     the same bank_layout the file builder uses (the cut-in lesson: a table is
-    never maintained by hand)."""
+    never maintained by hand).  A record that does not fit its file is a pool A
+    entry (renderb_names.bank_overflow_layout); its word in each copy is the
+    distance from that copy's reader base (layout.EFFECT_BANK_BASES)."""
     from . import data_files
+    from . import renderb_names as RN
 
+    overflow = RN.bank_overflow_moved(data_dir)
     for name in sorted(data_files.BANK_SURFACE_FILES):
         if jp_file is None:
             raise ValueError("build_arm9: the packed effect banks need the JP data files")
         jp = jp_file(name)
         table = _load(data_dir, "zh/files/" + data_files.DATA_FILE_TABLES[name])
-        _, offsets = data_files.bank_layout(table, jp, img.jp)
-        for tab in L.EFFECT_BANK_OFFTABS[name]:
+        moved = overflow[name]
+        recs, _tail = data_files.bank_records(table, jp, img.jp)
+        for k, (_ram, payload) in moved.items():
+            if payload != recs[k]:
+                raise ValueError(f"{name} record {k}: its pool A entry is stale "
+                                 f"(run build/encode_renderb_names.py --jp <JP ROM>)")
+        _, offsets = data_files.bank_layout(table, jp, img.jp,
+                                            {k: ram for k, (ram, _p) in moved.items()})
+        for tab, base in zip(L.EFFECT_BANK_OFFTABS[name], L.EFFECT_BANK_BASES[name]):
             for k, off in enumerate(offsets):
                 site = tab + 4 + 4 * k
-                img.put_u32(site, off, f"{name} record offset {k}",
+                # a moved record: the reader adds the word to its base (wrapping)
+                word = (off[1] - base) & 0xFFFFFFFF if isinstance(off, tuple) else off
+                img.put_u32(site, word, f"{name} record offset {k}",
                             expect_old=struct.unpack_from("<I", img.jp, site)[0])
 
 

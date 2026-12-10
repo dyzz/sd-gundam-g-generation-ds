@@ -302,17 +302,14 @@ def _canonical_record(rec: bytes) -> bytes:
     return bytes(out)
 
 
-def bank_layout(table: dict, jp: bytes, jp_arm9: bytes) -> tuple[bytes, list[int]]:
-    """Packed effect bank (1da/1db/1df/1e0) and its record offsets + end sentinel.
+def bank_records(table: dict, jp: bytes, jp_arm9: bytes) -> tuple[list[bytes], bytes]:
+    """Every record of effect bank ``table`` (1da/1db/1df/1e0) in the JP's own
+    grammar, plus the JP bytes past the last record.
 
     Every edit lies inside one JP record (the arm9 offset tables give the
     records).  A payload up to its JP ``size`` is written in place, 0x00-padded
     as before; a longer one grows its record.  Each record is then brought to
-    the JP grammar (``_canonical_record``) and the records are concatenated on
-    4-byte boundaries, followed by the JP bytes past the last record; the file
-    keeps its JP size (the loaders place the banks back to back).  The same
-    function feeds the builder and utils.arm9_layout's table writer, so the two
-    table copies always match the bytes."""
+    the JP grammar (``_canonical_record``)."""
     from .extract.walkers import effect_bank_offsets
 
     name = table["file"]
@@ -332,8 +329,7 @@ def bank_layout(table: dict, jp: bytes, jp_arm9: bytes) -> tuple[bytes, list[int
             buf[off:off + size] = payload + b"\0" * (size - len(payload))
         else:
             grown[off] = (payload, size)
-    out = bytearray()
-    offsets = []
+    recs = []
     for a, b in zip(bounds, bounds[1:]):
         rec, pos = bytearray(), a
         for off in sorted(o for o in grown if a <= o < b):
@@ -341,11 +337,64 @@ def bank_layout(table: dict, jp: bytes, jp_arm9: bytes) -> tuple[bytes, list[int
             rec += buf[pos:off] + payload
             pos = off + size
         rec += buf[pos:b]
+        recs.append(_canonical_record(bytes(rec)))
+    return recs, jp[bounds[-1]:]
+
+
+def _pad4(n: int) -> int:
+    return n + (-n % 4)
+
+
+def bank_split(recs: list[bytes], tail: bytes, jp_len: int) -> set[int]:
+    """Records that leave the file: none while the packed bank fits its JP
+    size (the loaders place the four banks back to back in fixed slots, and
+    1e0/1df are boot-resident); otherwise the longest records, longest first
+    (ties: higher index), until the rest fits.  They live in pool A
+    (utils/renderb_names.bank_overflow_layout) and both arm9 table copies aim
+    there through their reader's constant base (layout.EFFECT_BANK_BASES)."""
+    total = sum(_pad4(len(r)) for r in recs) + len(tail)
+    moved: set[int] = set()
+    for k in sorted(range(len(recs)), key=lambda i: (-len(recs[i]), -i)):
+        if total <= jp_len:
+            break
+        moved.add(k)
+        total -= _pad4(len(recs[k]))
+    if total > jp_len:
+        raise ValueError(f"packed bank {total} B exceeds its JP size {jp_len} B")
+    return moved
+
+
+def bank_layout(table: dict, jp: bytes, jp_arm9: bytes,
+                moved: dict[int, int] | None = None) -> tuple[bytes, list]:
+    """Packed effect bank and its record offsets + end sentinel.
+
+    The records (``bank_records``) are concatenated on 4-byte boundaries,
+    followed by the JP bytes past the last record; the file keeps its JP size.
+    ``moved`` maps a record index to its pool A RAM address (the committed
+    entries utils/renderb_names.bank_overflow_layout packs; None = the split,
+    addresses not needed, as for the file builder); such a record is not in the file and its offset is
+    ``("ram", address)`` — utils.arm9_layout turns it into a per-copy word.
+    The same function feeds the builder and the table writer, so the two
+    table copies always match the bytes."""
+    name = table["file"]
+    recs, tail = bank_records(table, jp, jp_arm9)
+    want = bank_split(recs, tail, len(jp))
+    if moved is None:
+        moved = {k: None for k in want}
+    if want != set(moved):
+        raise ValueError(f"{name}: pool A overflow records {sorted(moved)} differ from the "
+                         f"split {sorted(want)}")
+    out = bytearray()
+    offsets: list = []
+    for k, rec in enumerate(recs):
+        if k in moved:
+            offsets.append(("ram", moved[k]))
+            continue
         offsets.append(len(out))
-        out += _canonical_record(bytes(rec))
+        out += rec
         out += b"\0" * (-len(out) % 4)
     offsets.append(len(out))
-    out += jp[bounds[-1]:]
+    out += tail
     if len(out) > len(jp):
         raise ValueError(f"{name}: packed bank {len(out)} B exceeds its JP size {len(jp)} B")
     return bytes(out) + b"\0" * (len(jp) - len(out)), offsets

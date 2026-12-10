@@ -872,10 +872,8 @@ BIO_OFFTAB_WINDOWS = ((0x191B9E, 0x191B9E + 28 * 2, "1dd bark u16 offtab + senti
 # NT对应机" duplicate + phantom-effect class).  JP topology: 2 stops per 1df
 # record, 3 per 1e0 record.  Each line is drawn via 0x02012EFC with a 26-glyph
 # budget into the box (26 renderB tiles = 208px, the widest JP line).
-EFFECT_OFFTAB_A, EFFECT_OFFTAB_D = 0x1781A4, 0x178134
 EFFECT_ABILITY_FILE, EFFECT_DEFENSE_FILE = "1df.bin", "1e0.bin"
 EFFECT_STOPS_ABILITY, EFFECT_STOPS_DEFENSE = 2, 3
-EFFECT_OFFTAB_D_WORDS = (EFFECT_OFFTAB_A - EFFECT_OFFTAB_D) // 4
 EFFECT_LINE_GLYPH_BUDGET = 26
 EFFECT_LINE_PX_BUDGET = 208
 
@@ -4258,6 +4256,35 @@ def gate_idcmd_name_glyphs(rep, ctx):
             site = LX5.PART_CAP_OFFTAB + 4 * (k + 1)
             if k not in moved and az[site:site + 4] != ctx["jp_a9"][site:site + 4]:
                 fails.append(f"hangar caption {k}: untranslated part's table word changed")
+    # (5d) effect-bank overflow: the records that do not fit their file are
+    #      exactly bank_split's, packed into pool A by encode_renderb_names, and
+    #      both built table copies reach every record, moved or not, with
+    #      the bytes bank_records gives (walkers.effect_bank_records)
+    from utils import data_files as DF5
+    from utils.extract.walkers import effect_bank_records
+    jpr, cand = GameROM(ctx["jp_rom_path"]), GameROM(ctx["rom_path"])
+    try:
+        want = RN.bank_overflow_layout(jpr.file, jpr.arm9, REPO / "data")
+    except ValueError as e:
+        want = None
+        fails.append(f"effect-bank overflow: {e}")
+    if want is not None:
+        if [e for _n, e in RN.bank_overflow_entries(REPO / "data")] != want:
+            fails.append("effect-bank overflow: pool A entries are stale "
+                         "(run build/encode_renderb_names.py --jp <JP ROM>)")
+        try:
+            built = effect_bank_records(cand)
+        except ValueError as e:
+            built = None
+            fails.append(f"effect-bank tables: {e}")
+        for name in sorted(DF5.BANK_SURFACE_FILES) if built else ():
+            table = json.loads((REPO / "data/zh/files" / DF5.DATA_FILE_TABLES[name]).read_text())
+            recs, _tail = DF5.bank_records(table, jpr.file(name), jpr.arm9)
+            bad = [k for k, (r, b) in enumerate(zip(recs, built[name]))
+                   if b.rstrip(b"\x00") != r.rstrip(b"\x00")]
+            if bad or len(built[name]) != len(recs):
+                fails.append(f"{name}: built records {bad[:6]} differ from the source "
+                             f"through the arm9 tables")
     # (6) BtlScene_SpDefLabelIndex memcmps the first 4 bytes of a mecha's
     # special-defence name against g_SpDefNames[18]: every mecha must find the
     # label it finds in the JP game
@@ -4808,28 +4835,6 @@ def gate_name_pointer_band(rep, ctx):
 # =============================================================================
 # effect-bank stop topology (1df/1e0) — the record-bleed / duplicate-line class
 # =============================================================================
-def _bank_offtab_records(a9: bytes, offtab: int, data: bytes, count_hint: int):
-    """Port of the extractor's offset-table walk (utils/extract/walkers.py):
-    index 0 may be a non-offset word (the +1 the game's own readers use)."""
-    first = 1 if (struct.unpack_from("<I", a9, offtab)[0]
-                  > struct.unpack_from("<I", a9, offtab + 4)[0]) else 0
-    vals = []
-    for k in range(first, count_hint):
-        if offtab + 4 * k + 4 > len(a9):
-            break
-        v = struct.unpack_from("<I", a9, offtab + 4 * k)[0]
-        if v > len(data):
-            break
-        vals.append(v)
-    recs = []
-    for k in range(len(vals) - 1):
-        o0, o1 = vals[k], vals[k + 1]
-        if o1 <= o0:
-            o1 = len(data)
-        recs.append((k, o0, o1))
-    return recs
-
-
 def _bank_line_slots(seg: bytes, a9: bytes, exp_sys):
     """Decode one drawn line of a trampoline bank record into (slot, is_atlas)
     glyphs, expanding DICT_SYS macros the way the drawer's decoder does."""
@@ -4871,28 +4876,25 @@ def gate_effect_line_stops(rep, ctx):
     exp_j = _fref_off_expander(aj, PRIMARY_DICT_OFF)
     exp_z = _fref_off_expander(az, PRIMARY_DICT_OFF)
     problems, nrec, nlines = [], 0, 0
-    for fname, offtab, need, hint in (
-            (EFFECT_ABILITY_FILE, EFFECT_OFFTAB_A, EFFECT_STOPS_ABILITY, 512),
-            (EFFECT_DEFENSE_FILE, EFFECT_OFFTAB_D, EFFECT_STOPS_DEFENSE,
-             EFFECT_OFFTAB_D_WORDS)):
-        dz = ctx["cand_file"](fname)
-        dj = ctx["jp_file"](fname)
-        if dz is None or dj is None:
-            problems.append(f"{fname}: missing from ROM")
-            continue
-        for k, o0, o1 in _bank_offtab_records(az, offtab, dz, hint):
+    # every record as the game reads it: both arm9 table copies, each word
+    # added to its reader's base (records the build moved to pool A included)
+    from utils.extract.gamerom import GameROM
+    from utils.extract.walkers import effect_bank_records
+    try:
+        zall = effect_bank_records(GameROM(ctx["rom_path"]))
+        jall = effect_bank_records(GameROM(ctx["jp_rom_path"]))
+    except ValueError as e:
+        rep.add("effect_line_stops", False, f"effect-bank tables: {e}")
+        return
+    for fname, need in ((EFFECT_ABILITY_FILE, EFFECT_STOPS_ABILITY),
+                        (EFFECT_DEFENSE_FILE, EFFECT_STOPS_DEFENSE)):
+        for k, (zrec, jrec) in enumerate(zip(zall[fname], jall[fname])):
             nrec += 1
-            zrec = dz[o0:o1]
-            # JP record span via the JP offtab (same table geometry)
-            jrecs = {kk: (a, b) for kk, a, b in
-                     _bank_offtab_records(aj, offtab, dj, hint)}
-            ja, jb = jrecs.get(k, (o0, o1))
-            jrec = dj[ja:jb]
             stops_z = zrec.count(b"\x00\x03")
             stops_j = jrec.count(b"\x00\x03")
             if stops_z < min(stops_j, need):
                 problems.append(
-                    f"{fname} rec#{k} [{o0:#x},{o1:#x}): {stops_z} `00 03` stop(s) "
+                    f"{fname} rec#{k}: {stops_z} `00 03` stop(s) "
                     f"< required {min(stops_j, need)} (JP has {stops_j}) — the drawer "
                     f"bleeds into the next record")
             if zrec == jrec:
@@ -4913,22 +4915,13 @@ def gate_effect_line_stops(rep, ctx):
     # record, found through BOTH arm9 table copies, keeps at least JP's stops
     # (2026-12-10: an in-place {00} trim shifted 可用NT武器 one byte into the
     # previous 1da record, so six records opened mid-token)
-    from utils.extract.walkers import effect_bank_offsets
     nall = 0
     for fname in ("1da.bin", "1db.bin", "1df.bin", "1e0.bin"):
-        dz, dj = ctx["cand_file"](fname), ctx["jp_file"](fname)
-        try:
-            oz = effect_bank_offsets(az, fname, len(dz))
-            oj = effect_bank_offsets(aj, fname, len(dj))
-        except ValueError as e:
-            problems.append(str(e))
-            continue
-        for k in range(len(oj) - 1):
+        for k, (zrec, jrec) in enumerate(zip(zall[fname], jall[fname])):
             nall += 1
-            sz = dz[oz[k]:oz[k + 1]].count(b"\x00\x03")
-            sj = dj[oj[k]:oj[k + 1]].count(b"\x00\x03")
+            sz, sj = zrec.count(b"\x00\x03"), jrec.count(b"\x00\x03")
             if sz < sj:
-                problems.append(f"{fname} rec#{k} @{oz[k]:#x}: {sz} `00 03` stop(s) < JP's {sj}")
+                problems.append(f"{fname} rec#{k}: {sz} `00 03` stop(s) < JP's {sj}")
     if problems:
         rep.add("effect_line_stops", False,
                 f"{len(problems)} effect-bank record defect(s): " + "; ".join(problems[:8]))

@@ -121,6 +121,23 @@ EFFECT_BANK_OFFTABS = {
     "1e0.bin": (0x176D0C, 0x178134),
 }
 EFFECT_BANK_RECORDS = {"1da.bin": 127, "1db.bin": 256, "1df.bin": 249, "1e0.bin": 26}
+# Each table copy's reader adds the word to a CONSTANT base (same order as
+# EFFECT_BANK_OFFTABS: status screen, in-battle info screen).  The status
+# screen loads the four banks back to back into the bank-E scratch
+# *0x021B1E20 = 0x06880000 (1e0 +4, 1df +0x444, 1db +0x1154, 1da +0x3558, a live
+# buffer from +0x4524); in battle 1e0/1df are boot-resident at 0x023594EC /
+# 0x0235992C, 1db reads *0x021B1E20 + 0x20000 and 1da *0x021B1E28 = 0x06418000
+# (the two pointer words are never stored to; the 1da 0x06418000 copy is also
+# the 编成 / 列表 ID-ability card, live-checked 2026-12-10).  Getters 0x02037794 / 0x02048804
+# (1db), 0x02037BBC / 0x02055BC8 (1df), 0x02037CB4 / 0x02055CA0 (1e0), 0x0203EACC /
+# 0x02055788 (1da) return ONE start word (no length), so a record that does not
+# fit its file slot lives in pool A, each copy's word = (RAM - base) mod 2**32.
+EFFECT_BANK_BASES = {
+    "1da.bin": (0x06883558, 0x06418000),
+    "1db.bin": (0x06881154, 0x068A0000),
+    "1df.bin": (0x06880444, 0x0235992C),
+    "1e0.bin": (0x06880004, 0x023594EC),
+}
 
 # ---------------------------------------------------------------------------
 # barks (battle voice lines)

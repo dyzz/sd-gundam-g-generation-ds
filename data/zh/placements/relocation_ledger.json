@@ -7888,6 +7888,18 @@
    "reserved": 2048,
    "vacated": [],
    "note": "Hangar part captions (parts 0..29), full 5-line text: b6f is boot-loaded into a fixed 0x790-byte buffer at 0x02377DD8 (the next buffer starts at 0x02378568), so the records move to this block of pool A and the caption table (arm9 0x16B518) is re-aimed (getter 0x0200F900 adds the word to 0x02377DD8, wrapping). Packed by build/encode_renderb_names.py (utils/renderb_names.caption_layout)."
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "effect_bank_overflow",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "source": "zh/files/battle/{ability_cards,command_effects,special_abilities,special_defenses}.json",
+   "offset": "0xEC4",
+   "ram": "0x023295E4",
+   "bytes": 4096,
+   "reserved": 4096,
+   "vacated": [],
+   "note": "Effect-bank records (1da/1db/1df/1e0) that do not fit their file at full length: the status screen loads the four banks back to back into fixed slots of the bank-E scratch (1e0 +4, 1df +0x444, 1db +0x1154, 1da +0x3558, a live buffer from +0x4524) and 1e0/1df are boot-resident in battle, so no file may outgrow its JP size. utils/data_files.bank_split moves the longest records here (utils/renderb_names.bank_overflow_layout, packed by build/encode_renderb_names.py --jp) and the build aims both arm9 table copies at them through each reader's constant base (utils/extract/layout.EFFECT_BANK_BASES; the getters return one start word, wrapping add)."
   }
  ]
 }

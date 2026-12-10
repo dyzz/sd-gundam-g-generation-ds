@@ -237,6 +237,61 @@ def effect_bank_offsets(arm9: bytes, fname: str, file_len: int) -> list[int]:
     return copies[0]
 
 
+def _effect_locations(rom: GameROM, fname: str) -> list[tuple[str, int]]:
+    """Where each record of effect bank ``fname`` (plus the end sentinel)
+    starts, as its readers compute it: word + the reader's constant base
+    (layout.EFFECT_BANK_BASES), per arm9 table copy.  ``("file", offset)``
+    inside the file's load slot, else ``("ram", address)`` (a record the build
+    moved to pool A).  Both copies must name the same place."""
+    n = L.EFFECT_BANK_RECORDS[fname] + 1
+    size = len(rom.file(fname))
+    copies = []
+    for tab, base in zip(L.EFFECT_BANK_OFFTABS[fname], L.EFFECT_BANK_BASES[fname]):
+        locs = []
+        for k in range(n):
+            addr = (base + u32(rom.arm9, tab + 4 + 4 * k)) & 0xFFFFFFFF
+            locs.append(("file", addr - base) if base <= addr <= base + size else ("ram", addr))
+        copies.append(locs)
+    if copies[0] != copies[1]:
+        raise ValueError(f"{fname}: the two offset-table copies name different records")
+    if copies[0][-1][0] != "file":
+        raise ValueError(f"{fname}: end sentinel outside the file")
+    return copies[0]
+
+
+def effect_bank_records(rom: GameROM) -> dict[str, list[bytes]]:
+    """Every record of the four effect banks (1da/1db/1df/1e0) as the game
+    reads it.  An in-file record runs to the start of the next in-file record
+    (the end sentinel for the last); a moved record runs to the next moved
+    record start of any bank, else to the first zero word after it (the
+    build packs them 4-aligned in pool A)."""
+    locs = {f: _effect_locations(rom, f) for f in sorted(L.EFFECT_BANK_RECORDS)}
+    ram_starts = sorted({a for ls in locs.values() for kind, a in ls if kind == "ram"})
+    out = {}
+    for fname, ls in locs.items():
+        data = rom.file(fname)
+        recs = []
+        for k, (kind, a) in enumerate(ls[:-1]):
+            if kind == "file":
+                end = next(b for kk, b in ls[k + 1:] if kk == "file")
+                recs.append(data[a:max(a, end)])
+                continue
+            r = rom.resolve(a)
+            if r is None:
+                raise ValueError(f"{fname} rec#{k}: {a:#x} is not mapped")
+            buf, off = r
+            nxt = next((b for b in ram_starts if b > a), None)
+            if nxt is not None and nxt - a <= 0x400:
+                end = off + (nxt - a)
+            else:
+                end = off + 4
+                while end < len(buf) and any(buf[end:end + 4]):
+                    end += 4
+            recs.append(bytes(buf[off:end]))
+        out[fname] = recs
+    return out
+
+
 def bark_offsets(arm9: bytes, fname: str, file_len: int) -> list[int]:
     """Record offsets of bark file ``fname`` plus the end sentinel (== file
     length), from its arm9 table (layout.BARK_OFFTABS)."""
@@ -282,21 +337,27 @@ def _offtab_records(rom: GameROM, offtab: int, fname: str, count_hint: int = 512
 
 def special_records(rom: GameROM) -> dict:
     """Global 1df (special-ability) / 1e0 (special-defense) records with their
-    00 03-delimited display segments."""
+    00 03-delimited display segments, read through both arm9 table copies
+    (effect_bank_records: a record the build moved to pool A reads from RAM,
+    ``start`` / ``end`` then RAM addresses)."""
     out = {}
-    for key, offtab, fname, cap in (
-            ("ability", L.OFFTAB_A, L.SPECIAL_ABILITY_FILE, 512),
-            ("defense", L.OFFTAB_D, L.SPECIAL_DEFENSE_FILE, L.OFFTAB_D_WORDS)):
-        data, recs = _offtab_records(rom, offtab, fname, count_hint=cap)
+    banks = effect_bank_records(rom)
+    for key, fname in (("ability", L.SPECIAL_ABILITY_FILE),
+                       ("defense", L.SPECIAL_DEFENSE_FILE)):
         items = []
-        for k, o0, o1 in recs:
+        locs = _effect_locations(rom, fname)
+        for k, rec in enumerate(banks[fname]):
             segs = []
-            for part in data[o0:o1].split(b"\x00\x03"):
+            for part in rec.split(b"\x00\x03"):
                 part = part.strip(b"\x00")
                 if part:
                     segs.append(decode_text(rom, part, "bank", rom.expand_sys))
-            items.append({"index": k, "start": _hex(o0), "end": _hex(o1),
-                          "segments": segs})
+            kind, o0 = locs[k]
+            item = {"index": k, "start": _hex(o0), "end": _hex(o0 + len(rec)),
+                    "segments": segs}
+            if kind == "ram":
+                item["ram"] = True        # a record the build moved to pool A
+            items.append(item)
         out[key] = items
     return out
 

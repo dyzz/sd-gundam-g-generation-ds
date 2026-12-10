@@ -83,7 +83,11 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   text in the notation of `utils/renderb_names.encode_bank`, `zh_hex` its
   encoding and the build input — never a renderA token; the banks are PACKED: an
   edit lies inside one JP record and may outgrow its run, the build rewrites both
-  arm9 offset-table copies, `utils/data_files.bank_layout`), the hangar parts banks
+  arm9 offset-table copies, `utils/data_files.bank_layout`; no file outgrows its
+  JP size (fixed back-to-back load slots), so the longest records move to the
+  ledger's `effect_bank_overflow` block of pool A, packed by
+  `build/encode_renderb_names.py --jp`, each table word then the distance from
+  its reader's base `layout.EFFECT_BANK_BASES`), the hangar parts banks
   (`b6e/b6f` = `data/zh/files/hangar/*`: `zh` only, the same renderB text, encoded
   at build time, `utils/data_files.MODE0_TEXT_FILES`; the 10 予備 spares keep
   their JP bytes via `jp_off`/`jp_len`; the b6f captions are full 5-line records
@@ -217,7 +221,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   docs/TEXT_SYSTEM.md; non-hanzi cells come byte-exact from
   `data/font/nonhanzi_cells.json`, free ZH cells are blank), then
   `build/generate_latin_glyphs.py --jp`, the regenerator once more (Latin hash),
-  `build/encode_idcmd_details.py`, `build/encode_renderb_names.py`, and verify
+  `build/encode_idcmd_details.py`, `build/encode_renderb_names.py --jp <JP ROM>`, and verify
   the crop.  A character a bank / non-mode1 source starts using moves into the
   ZH band on the next relayout.  Terminology and
   name-variant rulings live in `data/term_sweeps.json`: `build/sweep_terms.py`
@@ -235,7 +239,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   macros included: 反応 → 反应) is redrawn through `utils/idcmd_names.VARIANTS`
   (docs/TEXT_SYSTEM.md §5 "Variants"), never by editing the read-only macro.  After editing a name's `zh`, run
   `build/generate_idname_glyphs.py --font MZPXorig.ttf --rom <built> --jp <JP ROM>`
-  then `build/encode_renderb_names.py`.  The four description banks
+  then `build/encode_renderb_names.py --jp <JP ROM>`.  The four description banks
   (1da/1db/1df/1e0) and the hangar parts are renderB text too: edit their `zh`
   (name-face hanzi, native kana / Latin / digits, `{00}{03}` line break,
   `{F0:n}` DICT_SYS macro, `{NN}` / `{SLOT:n}` a native renderB glyph), then run

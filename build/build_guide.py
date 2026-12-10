@@ -812,18 +812,19 @@ def build_gamedata(jp: GameROM, zh: GameROM) -> dict:
     jspec = W.special_records(jp)
     zspec = W.special_records(zh)
 
+    # records as the game reads them (a moved record lives in pool A)
+    bank_recs = {id(jp): W.effect_bank_records(jp), id(zh): W.effect_bank_records(zh)}
+
     def _seg_bytes(rom: GameROM, fname: str, recmap, index, limit=3):
-        for r in recmap:
-            if r["index"] == index:
-                data_f = rom.file(fname)
-                o0, o1 = int(r["start"], 16), int(r["end"], 16)
-                segs = []
-                for part in data_f[o0:o1].split(b"\x00\x03"):
-                    part = part.strip(b"\x00")
-                    if part:
-                        segs.append(part)
-                return segs[:limit]
-        return []
+        recs = bank_recs[id(rom)][fname]
+        if not 0 <= index < len(recs):
+            return []
+        segs = []
+        for part in recs[index].split(b"\x00\x03"):
+            part = part.strip(b"\x00")
+            if part:
+                segs.append(part)
+        return segs[:limit]
 
     units = []
     for utid in sorted(zu):

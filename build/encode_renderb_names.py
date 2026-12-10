@@ -8,7 +8,11 @@ regenerate it first with build/generate_idname_glyphs.py) + NUL padding to
 the old length, and the entry's ``text`` becomes the name.  Idempotent; run
 build/refresh_manifest.py afterwards.
 
-    python build/encode_renderb_names.py [--check]
+    python build/encode_renderb_names.py --jp <JP ROM> [--check]
+
+The effect-bank records that outgrow their file are packed into the ledger's
+``effect_bank_overflow`` block of pool A (utils/renderb_names.bank_overflow_layout);
+that step reads the JP banks and tables from ``--jp``.
 """
 from __future__ import annotations
 
@@ -26,6 +30,7 @@ from utils import renderb_names as RN  # noqa: E402
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--check", action="store_true", help="report stale entries, write nothing")
+    ap.add_argument("--jp", required=True, type=Path, help="JP ROM (effect-bank records)")
     args = ap.parse_args()
     data = REPO / "data"
     by_pool: dict[str, list[dict]] = {}
@@ -86,6 +91,27 @@ def main() -> int:
         if changed and not args.check:
             indent = 1 if raw.startswith('{\n "') else 2
             path.write_text(json.dumps(doc, ensure_ascii=False, indent=indent) + "\n")
+    # effect-bank overflow: records that outgrow their file go to pool A (the
+    # build aims both arm9 table copies at them); needs the zh_hex above
+    from utils.extract.gamerom import GameROM
+    jp_rom = GameROM(args.jp)
+    path = data / f"zh/placements/{RN.CAPTION_POOL}.json"
+    doc = json.loads(path.read_text())
+    want = RN.bank_overflow_layout(jp_rom.file, jp_rom.arm9, data)
+    have = [e for _n, e in RN.bank_overflow_entries(data)]
+    lo, reserved = RN.bank_overflow_block(data)
+    used = max([int(e["offset"], 16) + len(e["payload_hex"]) // 2 for e in want], default=lo)
+    size = max(int(doc["size"], 16), ((used + 3) & ~3) + 4)     # + the zero end word
+    changed = have != want or int(doc["size"], 16) != size
+    print(f"{RN.CAPTION_POOL}: {len(want)} effect-bank overflow records, {used - lo} B of {reserved}"
+          + (", re-packed" if changed else ""))
+    if changed:
+        stale += 1
+        if not args.check:
+            keep = [e for e in doc["entries"] if e not in have]
+            doc["entries"] = sorted(keep + want, key=lambda e: int(e["offset"], 16))
+            doc["size"] = "0x%X" % size
+            path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
     return 1 if (args.check and stale) else 0
 
 
