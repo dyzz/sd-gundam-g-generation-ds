@@ -1,7 +1,7 @@
 {
  "file": "_STG01.bin",
  "source_size": 41784,
- "built_size": 45300,
+ "built_size": 45340,
  "edits": [
   {
    "jp_offset": "0x1251",
@@ -1183,8 +1183,8 @@
    "jp_offset": "0x2d2e",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "EX零……啊、不、瑟蕾因少尉的话……",
-   "zh_hex": "15e7c7e7d9ec630909e41702e7f102eae3eba4e8ede954e951eafae6fc09090000000000"
+   "zh_text": "EX零……啊、不、{00}瑟蕾因·伊克斯贝利少尉的话……",
+   "zh_hex": "15e7c7e7d9ec630909e41702e7f10200eae3eba4e8ed04e374e85dea18ebdfe884e954e951eafae6fc09090000000000"
   },
   {
    "jp_offset": "0x2d4d",
@@ -1316,8 +1316,8 @@
    "jp_offset": "0x307c",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "啊、EX零……{00}啊、不、是瑟蕾因少尉对吧",
-   "zh_hex": "15e41702e7c7e7d9ec63090900e41702e7f102ea27eae3eba4e8ede954e951e94ce8d4000000000000"
+   "zh_text": "啊、EX零……{00}啊、不、是瑟蕾因·伊克斯贝利少尉对吧",
+   "zh_hex": "15e41702e7c7e7d9ec63090900e41702e7f102ea27eae3eba4e8ed04e374e85dea18ebdfe884e954e951e94ce8d4000000000000"
   },
   {
    "jp_offset": "0x309c",
@@ -2184,15 +2184,15 @@
    "jp_offset": "0x9866",
    "jp_len": 37,
    "kind": "dialogue",
-   "zh_text": "游戏本身仍可继续、{00}之后也希望你能玩下去",
-   "zh_hex": "15eaaae9c1ea3cebf4e36de8c3eb52eb530200e806e8cee80ae971ea37e842eb75e604e7f0e8b200000000"
+   "zh_text": "游戏本身仍可继续、{00}之后也希望你能尽情玩下去",
+   "zh_hex": "15eaaae9c1ea3cebf4e36de8c3eb52eb530200e806e8cee80ae971ea37e842eb75e95ce9b6e604e7f0e8b200000000"
   },
   {
    "jp_offset": "0x988b",
    "jp_len": 39,
    "kind": "dialogue",
-   "zh_text": "此外、为一路玩到最后的你、{00}还准备了特别关卡",
-   "zh_hex": "15ea72e91802e7fee7ecebf2e604e886ea33e8ceeafae8420200ec0be874e914e80eeacce885e863e8a700000000000000"
+   "zh_text": "此外、为将本路线玩到最后的你、{00}还准备了特别关卡",
+   "zh_hex": "15ea72e91802e7fee950d2ebf2eb4ae604e886ea33e8ceeafae8420200ec0be874e914e80eeacce885e863e8a700000000000000"
   },
   {
    "jp_offset": "0x98b2",
@@ -2261,8 +2261,8 @@
    "jp_offset": "0x9a37",
    "jp_len": 36,
    "kind": "dialogue",
-   "zh_text": "为将这条线玩到最后的你、还准备了新的{00}关卡哦",
-   "zh_hex": "15e7fee950ec0cea47eb4ae604e886ea33e8ceeafae84202ec0be874e914e80eea19eafa00e863e8a7e40d00000000000000"
+   "zh_text": "为将这条路线玩到最后的你、{00}还准备了新的关卡哦",
+   "zh_hex": "15e7fee950ec0cea47ebf2eb4ae604e886ea33e8ceeafae8420200ec0be874e914e80eea19eafae863e8a7e40d00000000000000"
   },
   {
    "jp_offset": "0x9a5b",
@@ -2345,8 +2345,8 @@
    "jp_offset": "0x9be5",
    "jp_len": 36,
    "kind": "dialogue",
-   "zh_text": "游戏本身仍可继续、{00}之后也希望你能玩下去",
-   "zh_hex": "15eaaae9c1ea3cebf4e36de8c3eb52eb530200e806e8cee80ae971ea37e842eb75e604e7f0e8b20000000000"
+   "zh_text": "游戏本身仍可继续、{00}之后也希望你能尽情玩下去",
+   "zh_hex": "15eaaae9c1ea3cebf4e36de8c3eb52eb530200e806e8cee80ae971ea37e842eb75e95ce9b6e604e7f0e8b20000000000"
   },
   {
    "jp_offset": "0x9c09",
@@ -2359,8 +2359,8 @@
    "jp_offset": "0x9c34",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "与隆德·贝尔、预防者进行联合演习",
-   "zh_hex": "15e7f2ec59e99f04ebdfe95502ec77ec4dadec0d9feb6ba0eab1e80b00000000000000000000000000"
+   "zh_text": "还能与隆德·贝尔、预防者进行联合演习",
+   "zh_hex": "15ec0beb75e7f2ec59e99f04ebdfe95502ec77ec4dadec0d9feb6ba0eab1e80b00000000000000000000000000"
   },
   {
    "jp_offset": "0x9c52",

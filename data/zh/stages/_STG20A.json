@@ -1,7 +1,7 @@
 {
  "file": "_STG20A.bin",
  "source_size": 72052,
- "built_size": 76650,
+ "built_size": 76732,
  "edits": [
   {
    "jp_offset": "0x1780",
@@ -252,8 +252,8 @@
    "jp_offset": "0x1e27",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "果然、我和你是势不两立的、西罗克！",
-   "zh_hex": "15ea4eeac002e9c3e8dce842ea27e897e7f1e351eb2deafa02ebbceb5ce85de7e8000000"
+   "zh_text": "果然、我和你是势不两立的、{00}帕普提马斯·西罗克！",
+   "zh_hex": "15ea4eeac002e9c3e8dce842ea27e897e7f1e351eb2deafa0200e972ea2be9f2ec7eea1804ebbceb5ce85de7e8000000"
   },
   {
    "jp_offset": "0x1e43",
@@ -294,8 +294,8 @@
    "jp_offset": "0x1f18",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "对手不过是格雷米、常规战力便已足够！",
-   "zh_hex": "15e94caee7f1ec06ea27ea5bec64eb3b02b3ebc0e9c5dae847e96ce72ce44806000000000000000000"
+   "zh_text": "对手不过是格雷米·托托、{00}常规战力便已足够！",
+   "zh_hex": "15e94caee7f1ec06ea27ea5bec64eb3b04e9cde9cd0200b3ebc0e9c5dae847e96ce72ce44806000000000000000000"
   },
   {
    "jp_offset": "0x1f59",
@@ -518,8 +518,8 @@
    "jp_offset": "0x24da",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "MS部队立即出击！前去支援拉克丝！！",
-   "zh_hex": "15e7cfe7d4ec2bec4ceb2de8abe87ae87be7e8e88ae8b2e9ffe9f4e9dae85de7f7e7e8e7e80000000000"
+   "zh_text": "MS部队立即出击！{00}前去支援拉克丝·克莱因！！",
+   "zh_hex": "15e7cfe7d4ec2bec4ceb2de8abe87ae87be7e800bae8b2e9ffe9f4e9dae85de7f704e85deb98e8ede7e8e7e80000000000"
   },
   {
    "jp_offset": "0x2500",
@@ -539,8 +539,8 @@
    "jp_offset": "0x2558",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "似乎正与拉克丝一同平息事态",
-   "zh_hex": "15e37de356ea71e7f2e9dae85de7f787e8cce97be9b0a9e9a800000000000000000000"
+   "zh_text": "似乎正与拉克丝·克莱因一同平息事态",
+   "zh_hex": "15e37de356ea71e7f2e9dae85de7f704e85deb98e8ed87e8cce97be9b0a9e9a800000000000000000000"
   },
   {
    "jp_offset": "0x258e",
@@ -1785,8 +1785,8 @@
    "jp_offset": "0x4280",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "从木星归来的新人类、西罗克吗……",
-   "zh_hex": "15e821ea39ea26e991ea48eafaea19e81deb3c02ebbceb5ce85de8d109090000000000"
+   "zh_text": "从木星归来的新人类、{00}帕普提马斯·西罗克吗……",
+   "zh_hex": "15e821ea39ea26e991ea48eafaea19e81deb3c0200e972ea2be9f2ec7eea1804ebbceb5ce85de8d109090000000000"
   },
   {
    "jp_offset": "0x4296",
@@ -2191,8 +2191,8 @@
    "jp_offset": "0x4bf3",
    "jp_len": 35,
    "kind": "dialogue",
-   "zh_text": "堂堂扎夫特的克鲁泽、{00}竟会如此轻易投降？",
-   "zh_hex": "15e907e907e9cbe91deacceafae85dec8bea930200e656e831e928ea72ebfbea25e9d3ec540500000000"
+   "zh_text": "堂堂扎夫特的劳·鲁·克鲁泽、{00}竟会如此轻易投降？",
+   "zh_hex": "15e907e907e9cbe91deacceafae89604ec8b04e85dec8bea930200e656e831e928ea72ebfbea25e9d3ec540500000000"
   },
   {
    "jp_offset": "0x4c16",
@@ -2282,8 +2282,8 @@
    "jp_offset": "0x4e21",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "不仅败给了奥古、{00}竟连蕾柯亚也失去了……！",
-   "zh_hex": "15e7f1e81febe1eb4fe80ee925e8be0200e656ec0feba4ea53e814e80ae91ee8b2e80e09090600000000"
+   "zh_text": "不仅败给了奥古、{00}竟连蕾柯亚·朗德也失去了……！",
+   "zh_hex": "15e7f1e81febe1eb4fe80ee925e8be0200e656ec0feba4ea53e81404ea36e99fe80ae91ee8b2e80e09090600000000"
   },
   {
    "jp_offset": "0x4e68",
@@ -2317,8 +2317,8 @@
    "jp_offset": "0x4ef9",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "比起蕾柯亚那种人、{00}深爱着您的可是我呀……",
-   "zh_hex": "15ea80ebeceba4ea53e814ec27eb21b40200eaa5eac5e629e4d8eafae8c3ea278be3f8090900000000000000"
+   "zh_text": "比起蕾柯亚·朗德那种人、{00}深爱着您的可是我呀……",
+   "zh_hex": "15ea80ebeceba4ea53e81404ea36e99fec27eb21b40200eaa5eac5e629e4d8eafae8c3ea278be3f8090900000000000000"
   },
   {
    "jp_offset": "0x4f3e",
@@ -2506,8 +2506,8 @@
    "jp_offset": "0x53ac",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "提坦斯似乎正在雅金方向集结",
-   "zh_hex": "15e9f2e8ffea18e37de356ea71e8f5ec60ec37d09dec61eb4e0000000000"
+   "zh_text": "提坦斯似乎正在雅金·杜维方向集结",
+   "zh_hex": "15e9f2e8ffea18e37de356ea71e8f5ec60ec3704ea45eb55d09dec61eb4e0000000000"
   },
   {
    "jp_offset": "0x53dd",
@@ -2737,8 +2737,8 @@
    "jp_offset": "0x58f5",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "凭回归军的战力、{00}应该能压制到一定程度……",
-   "zh_hex": "15e8788ce991e86deafae9c5da0200e981ebd4eb75e8b0e887e88687e941eb26e98509090000000000"
+   "zh_text": "凭迪安娜回归军的战力、{00}应该能压制到一定程度……",
+   "zh_hex": "15e878ec10e93ce9318ce991e86deafae9c5da0200e981ebd4eb75e8b0e887e88687e941eb26e98509090000000000"
   },
   {
    "jp_offset": "0x592d",
@@ -3557,8 +3557,8 @@
    "jp_offset": "0x10afb",
    "jp_len": 36,
    "kind": "dialogue",
-   "zh_text": "为玩到最后的你、还准备了全新的关卡哦",
-   "zh_hex": "15e7fee604e886ea33e8ceeafae84202ec0be874e914e80ee85fea19eafae863e8a7e40d0000000000000000"
+   "zh_text": "为将这条路线玩到最后的你、{00}还准备了全新的关卡哦",
+   "zh_hex": "15e7fee950ec0cea47ebf2eb4ae604e886ea33e8ceeafae8420200ec0be874e914e80ee85fea19eafae863e8a7e40d0000000000000000"
   },
   {
    "jp_offset": "0x10b1f",

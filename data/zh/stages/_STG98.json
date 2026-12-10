@@ -1,7 +1,7 @@
 {
  "file": "_STG98.bin",
  "source_size": 74136,
- "built_size": 76532,
+ "built_size": 76679,
  "edits": [
   {
    "jp_offset": "0x1727",
@@ -259,8 +259,8 @@
    "jp_offset": "0x1db6",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "那结果就是金卡拉姆暴走吗！阿格里帕！",
-   "zh_hex": "15ec27eb4eea4ee959ea27ec37e8a7e9dae92cea30ebebe8d106ec51ea5bec33e972060000"
+   "zh_text": "那结果就是基姆·金卡拉姆的暴走吗！{00}阿格里帕·曼特纳！",
+   "zh_hex": "15ec27eb4eea4ee959ea27e905e92c04ec37e8a7e9dae92ceafaea30ebebe8d10600ec51ea5bec33e97204ea32eacceb48060000"
   },
   {
    "jp_offset": "0x1dcf",
@@ -308,8 +308,8 @@
    "jp_offset": "0x1f40",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "不好！哈利、拦住他！",
-   "zh_hex": "15e7f1e92706e8dee88402e51fe83be823060000"
+   "zh_text": "不好！哈利、拦住阿格里帕！！",
+   "zh_hex": "15e7f1e92706e8dee88402e51fe83bec51ea5bec33e97206060000"
   },
   {
    "jp_offset": "0x1f5b",
@@ -623,8 +623,8 @@
    "jp_offset": "0x5d02",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "宇宙世纪后地球文明崩坏……",
-   "zh_hex": "15e93ae940e7f4eb46e8cebf95ea0fea24e494e8fb09090000"
+   "zh_text": "据说发生在宇宙世纪之后的{00}地球文明崩坏……",
+   "zh_hex": "15e9e9ebd7e8b8b6e8f5e93ae940e7f4eb46e806e8ceeafa00bf95ea0fea24e494e8fb09090000"
   },
   {
    "jp_offset": "0x5d22",
@@ -1218,8 +1218,8 @@
    "jp_offset": "0x752f",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "我们月之民也愿作为良邻、全力相助",
-   "zh_hex": "15e9c3e827ea34e806ea82e80ae4e9e841e7feeb84e75f02e85fe88feb03e8940000"
+   "zh_text": "我们月之民今后也愿作为良邻、全力相助",
+   "zh_hex": "15e9c3e827ea34e806ea82a2e8cee80ae4e9e841e7feeb84e75f02e85fe88feb03e8940000"
   },
   {
    "jp_offset": "0x7572",
@@ -1379,8 +1379,8 @@
    "jp_offset": "0x7d4f",
    "jp_len": 12,
    "kind": "dialogue",
-   "zh_text": "……迪安娜陛下",
-   "zh_hex": "150909ec10e93ce931e779e7f00000"
+   "zh_text": "……迪安娜·索雷尔陛下",
+   "zh_hex": "150909ec10e93ce93104eb42ec64e955e779e7f00000"
   },
   {
    "jp_offset": "0x7d80",
@@ -1617,8 +1617,8 @@
    "jp_offset": "0x8ad8",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "托比亚、你们俩都保重",
-   "zh_hex": "15e9cdea80e81402e842e827e38cec2ce849ec340000"
+   "zh_text": "托比亚、贝尔纳黛特、你们都要保重哦",
+   "zh_hex": "15e9cdea80e81402ebdfe955eb48ec94eacc02e842e827ec2cebbde849ec34e40d0000"
   },
   {
    "jp_offset": "0x8b13",
@@ -1946,8 +1946,8 @@
    "jp_offset": "0x956d",
    "jp_len": 42,
    "kind": "dialogue",
-   "zh_text": "『联邦与月政府、正着手筹建统一政府的{00}机构……』",
-   "zh_hex": "150ceb6bec28e7f2ea34ea05e98302ea71e629e9cae65fe4aceb51e7ecea05e983eafa00ea3fea4c09090d0000"
+   "zh_text": "『联邦政府与月政府之间、正在推进的{00}统一政府筹备机构的设立……』",
+   "zh_hex": "150ceb6bec28ea05e983e7f2ea34ea05e983e806ec4b02ea71e8f5e9efec0deafa00eb5187ea05e983e65fe914ea3fea4ceafaebceeb2d09090d0000"
   },
   {
    "jp_offset": "0x95dc",
@@ -3197,8 +3197,8 @@
    "jp_offset": "0xc740",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "军队……变成和平时代的组织",
-   "zh_hex": "15e86dec4c0909e8bae9c2e8dce97bea22e824eafae672e6730000"
+   "zh_text": "军队……要变成与和平时代相称的组织",
+   "zh_hex": "15e86dec4c0909ebbde8bae9c2e7f2e8dce97bea22e824eb03e64aeafae672e6730000"
   },
   {
    "jp_offset": "0xc785",
@@ -3281,8 +3281,8 @@
    "jp_offset": "0xc9c9",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "汤合您口味吗？",
-   "zh_hex": "15e5a6e8cae4d8e8bde3fee8d1050000"
+   "zh_text": "今天的汤、合您口味吗？",
+   "zh_hex": "15a2e91beafae5a602e8cae4d8e8bde3fee8d1050000"
   },
   {
    "jp_offset": "0xc9ff",
@@ -4030,8 +4030,8 @@
    "jp_offset": "0xf5f6",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "有你在、我才得救",
-   "zh_hex": "15ea35e842e8f502e9c3e4fae99cea080000"
+   "zh_text": "说实话、有你在、我才得救了",
+   "zh_hex": "15ebd7e943e6fc02ea35e842e8f5028be4fae99cea08e80e0000"
   },
   {
    "jp_offset": "0xf612",
@@ -4072,8 +4072,8 @@
    "jp_offset": "0xf762",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "艾因决战之地",
-   "zh_hex": "15eb86e8ede872e9c5e806e8f70000"
+   "zh_text": "这是和艾因最后交战的地方",
+   "zh_hex": "15ec0cea27e8dceb86e8edea33e8cee365e9c5eafabfd00000"
   },
   {
    "jp_offset": "0xf7a0",
@@ -4184,8 +4184,8 @@
    "jp_offset": "0xfa8a",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "我们奥布、赞同迪安娜女王！",
-   "zh_hex": "15e9c3e827e925e96f02ebe8e8ccec10e93ce931e926ead7e7e80000"
+   "zh_text": "我们奥布、赞同迪安娜女王的想法！",
+   "zh_hex": "15e9c3e827e925e96f02ebe8e8ccec10e93ce931e926ead7eafae4e4ea8fe7e80000"
   },
   {
    "jp_offset": "0xfac5",
@@ -4226,8 +4226,8 @@
    "jp_offset": "0xfbf9",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "夏亚也好、戴肯也好、都不需要了",
-   "zh_hex": "15e917e814e80ae92702e9c6eb6de80ae92702ec2ce7f1ec65ebbde80e0000"
+   "zh_text": "夏亚·阿兹纳布尔也好、{00}吉翁·戴肯也好、都已经不需要了……",
+   "zh_hex": "15e917e81404ec51e869eb48e96fe955e80ae9270200e8cbeb6104e9c6eb6de80ae92702ec2ce96ceb4de7f1ec65ebbde80e09090000"
   },
   {
    "jp_offset": "0xfc1c",
@@ -4555,8 +4555,8 @@
    "jp_offset": "0x10543",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "舰长的心意、我其实早就察觉到了",
-   "zh_hex": "15eb81ec46eafae9a0e9ba02e9c3e866e943e558e959e94bebc2e886e80e0000"
+   "zh_text": "汉肯舰长的心意、我其实早就察觉到了",
+   "zh_hex": "15ea87eb6deb81ec46eafae9a0e9ba02e9c3e866e943e558e959e94bebc2e886e80e0000"
   },
   {
    "jp_offset": "0x1058d",
@@ -4758,8 +4758,8 @@
    "jp_offset": "0x10ac3",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "还剩2条",
-   "zh_hex": "15ec0be3c40fea470000"
+   "zh_text": "还剩2条路线",
+   "zh_hex": "15ec0be3c40fea47ebf2eb4a0000"
   },
   {
    "jp_offset": "0x10ad2",
@@ -4772,8 +4772,8 @@
    "jp_offset": "0x10b08",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "还剩1条",
-   "zh_hex": "15ec0be3c40eea470000"
+   "zh_text": "还剩1条路线",
+   "zh_hex": "15ec0be3c40eea47ebf2eb4a0000"
   },
   {
    "jp_offset": "0x10b1d",

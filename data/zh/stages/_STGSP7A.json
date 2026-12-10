@@ -1,7 +1,7 @@
 {
  "file": "_STGSP7A.bin",
  "source_size": 57224,
- "built_size": 60553,
+ "built_size": 60581,
  "edits": [
   {
    "jp_offset": "0x1790",
@@ -62,8 +62,8 @@
    "jp_offset": "0x1844",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "目标！木星总统杜加奇！",
-   "zh_hex": "15d5ea5506d4b5e9aceb51ea45e891e921060000"
+   "zh_text": "目标！木星帝国总统！{00}克拉克斯杜加奇！！",
+   "zh_hex": "15d5ea5506d4b5e974a1e9aceb510600e85de9dae85dea18ea45e891e92106060000"
   },
   {
    "jp_offset": "0x185a",
@@ -240,8 +240,8 @@
    "jp_offset": "0x1b2c",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "趁机攻杜加奇！",
-   "zh_hex": "15e72bea3f9eea45e891e921060000"
+   "zh_text": "趁此期间、大家去对付杜加奇！！",
+   "zh_hex": "15e72bea72ea38ec4b02bee946e8b2e94ce36fea45e891e92106060000"
   },
   {
    "jp_offset": "0x1b49",

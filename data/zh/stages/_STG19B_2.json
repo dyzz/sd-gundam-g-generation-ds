@@ -1,7 +1,7 @@
 {
  "file": "_STG19B_2.bin",
  "source_size": 32024,
- "built_size": 35541,
+ "built_size": 35590,
  "edits": [
   {
    "jp_offset": "0x110b",
@@ -161,8 +161,8 @@
    "jp_offset": "0x14e8",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "穆、就是你了！！",
-   "zh_hex": "15eb2802e959ea27e842e80ee7e8e7e80000"
+   "zh_text": "穆·拉·弗拉加、就是你了！！",
+   "zh_hex": "15eb2804e9da04e98ce9dae89102e959ea27e842e80ee7e8e7e80000"
   },
   {
    "jp_offset": "0x151d",
@@ -399,8 +399,8 @@
    "jp_offset": "0x1a6e",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "一无所知、还真是种幸福啊！穆！",
-   "zh_hex": "15e7ecea1fe9c8eb0a02ec0beb06ea27eb21e49eeb1ce417e7e8eb28e7e8000000000000"
+   "zh_text": "一无所知、还真是种幸福啊！{00}穆·拉·弗拉加！",
+   "zh_hex": "15e7ecea1fe9c8eb0a02ec0beb06ea27eb21e49eeb1ce417e7e800eb2804e9da04e98ce9dae891e7e8000000000000"
   },
   {
    "jp_offset": "0x1aa7",
@@ -553,15 +553,15 @@
    "jp_offset": "0x1dca",
    "jp_len": 36,
    "kind": "dialogue",
-   "zh_text": "而那揭幕之时、穆！将由你的死{00}来装点！！",
-   "zh_hex": "15eb68ec27e538e49de806ea2202eb2806e950eaeae842eafaa700d9ebbaeabd060600000000000000000000"
+   "zh_text": "而那揭幕之时、穆·拉·弗拉加！{00}将由你的死来装点！！",
+   "zh_hex": "15eb68ec27e538e49de806ea2202eb2804e9da04e98ce9dae8910600e950eaeae842eafaa7d9ebbaeabd060600000000000000000000"
   },
   {
    "jp_offset": "0x1e20",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "来吧、第二回合开始！穆！",
-   "zh_hex": "15ea48e8d402eb33e811e8ece8cae988e92de7e8eb28e7e8000000000000"
+   "zh_text": "来吧、第二回合开始！{00}穆·拉·弗拉加！",
+   "zh_hex": "15ea48e8d402eb33e811e8ece8cae988e92de7e800eb2804e9da04e98ce9dae891e7e8000000000000"
   },
   {
    "jp_offset": "0x1e4b",
@@ -1757,8 +1757,8 @@
    "jp_offset": "0x7204",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "因为特列斯带着大半的地面战力、{00}上了宇宙啊",
-   "zh_hex": "15e8ede7feeacce87fea18e49ce629e91ae8a2eafae8f7ec6ee9c5e88f0200e7efe80ee93ae940e417000000"
+   "zh_text": "因为特列斯·克休里那达带着大半的{00}地面战力上了宇宙啊",
+   "zh_hex": "15e8ede7feeacce87fea1804e85de377ec33ec27ec05e49ce629bee8a2eafa00bfec6ee9c5dae7efe80ee93ae940e417000000"
   },
   {
    "jp_offset": "0x7221",

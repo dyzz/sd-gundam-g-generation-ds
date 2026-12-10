@@ -1,7 +1,7 @@
 {
  "file": "_STG11SP.bin",
  "source_size": 57808,
- "built_size": 62554,
+ "built_size": 62565,
  "edits": [
   {
    "jp_offset": "0x1780",
@@ -2401,8 +2401,8 @@
    "jp_offset": "0xd8ef",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "制作协力",
-   "zh_hex": "15e887e841e3d6e88f0000000000000000000000"
+   "zh_text": "制作协力{00}{01}{00}冈崎{01}昭行",
+   "zh_hex": "15e887e841e3d6e88f000100e3aae96501e55f9f0000000000000000000000"
   },
   {
    "jp_offset": "0xd91f",

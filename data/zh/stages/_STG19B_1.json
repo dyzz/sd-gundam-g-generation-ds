@@ -1,7 +1,7 @@
 {
  "file": "_STG19B_1.bin",
  "source_size": 33732,
- "built_size": 35338,
+ "built_size": 35355,
  "edits": [
   {
    "jp_offset": "0x1472",
@@ -1025,8 +1025,8 @@
    "jp_offset": "0x2e24",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "比起担心我、不如去担心穆吧？",
-   "zh_hex": "15ea80ebece512e9a08b02e7f1e928e8b2e512e9a0eb28e8d405000000"
+   "zh_text": "比起担心我、{00}不如去担心穆·拉·弗拉加的安危吧？",
+   "zh_hex": "15ea80ebece512e9a08b0200e7f1e928e8b2e512e9a0eb2804e9da04e98ce9dae891eafae93ce8aae8d405000000"
   },
   {
    "jp_offset": "0x2e4d",

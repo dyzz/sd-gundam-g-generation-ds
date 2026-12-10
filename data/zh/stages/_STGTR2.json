@@ -1,7 +1,7 @@
 {
  "file": "_STGTR2.bin",
  "source_size": 25340,
- "built_size": 25999,
+ "built_size": 26025,
  "edits": [
   {
    "jp_offset": "0x1152",
@@ -343,8 +343,8 @@
    "jp_offset": "0x1904",
    "jp_len": 40,
    "kind": "dialogue",
-   "zh_text": "对方HP越低、包围越多、成功率就越高",
-   "zh_hex": "15e94cea1ae7cae7d2ebeee83a02e89be8efebeee91902e9c2e890ead5e959ebeeec860000"
+   "zh_text": "对方HP越低、周围包围的单位越多、{00}成功率就越高",
+   "zh_hex": "15e94cea1ae7cae7d2ebeee83a02e8d8e8efe89be8efeafae8a4e839ebeee9190200e9c2e890ead5e959ebeeec860000"
   },
   {
    "jp_offset": "0x1940",
@@ -413,8 +413,8 @@
    "jp_offset": "0x1a81",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "用这些去捕获！",
-   "zh_hex": "15eae8ec0ce816e8b2e9e6eb9ae7e80000"
+   "zh_text": "就用这里的这些家伙、捕获看看吧！",
+   "zh_hex": "15e959d8ec0cec33eafaec0ce816e946e83002cfeb9aeb05eb05e8d4e7e80000"
   },
   {
    "jp_offset": "0x1ab8",

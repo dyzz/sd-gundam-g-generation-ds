@@ -1,7 +1,7 @@
 {
  "file": "_STG22B.bin",
  "source_size": 65456,
- "built_size": 70357,
+ "built_size": 70364,
  "edits": [
   {
    "jp_offset": "0x1752",
@@ -3276,8 +3276,8 @@
    "jp_offset": "0xed24",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "……与隆德·贝尔、预防者进行联合演习",
-   "zh_hex": "150909e7f2ec59e99f04ebdfe95502ec77ec4dadec0d9feb6ba0eab1e80b0000000000000000000000"
+   "zh_text": "……还可以与隆德·贝尔、{00}预防者进行联合演习",
+   "zh_hex": "150909ec0be8c3e826e7f2ec59e99f04ebdfe9550200ec77ec4dadec0d9feb6ba0eab1e80b0000000000000000000000"
   },
   {
    "jp_offset": "0xed42",

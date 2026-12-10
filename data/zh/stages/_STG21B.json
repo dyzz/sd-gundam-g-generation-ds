@@ -1,7 +1,7 @@
 {
  "file": "_STG21B.bin",
  "source_size": 71024,
- "built_size": 75973,
+ "built_size": 75980,
  "edits": [
   {
    "jp_offset": "0x1930",
@@ -3325,8 +3325,8 @@
    "jp_offset": "0x10c94",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "与隆德·贝尔、以及预防者进行联合演习",
-   "zh_hex": "15e7f2ec59e99f04ebdfe95502e826e8b4ec77ec4dadec0d9feb6ba0eab1e80b000000000000000000"
+   "zh_text": "还可以与隆德·贝尔、以及预防者{00}进行联合演习",
+   "zh_hex": "15ec0be8c3e826e7f2ec59e99f04ebdfe95502e826e8b4ec77ec4dad00ec0d9feb6ba0eab1e80b000000000000000000"
   },
   {
    "jp_offset": "0x10cb2",

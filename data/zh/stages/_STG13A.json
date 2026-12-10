@@ -1,7 +1,7 @@
 {
  "file": "_STG13A.bin",
  "source_size": 59480,
- "built_size": 65317,
+ "built_size": 65321,
  "edits": [
   {
    "jp_offset": "0x1354",
@@ -357,8 +357,8 @@
    "jp_offset": "0x1cd9",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "如今因故、暂时托身于格温的民兵之中",
-   "zh_hex": "15e928e820e8ede54c02e564ea22e9cdebf4e812ea5beaa8eafaea82e865e806e7f90000000000"
+   "zh_text": "如今因故、{00}暂时托身于格温阁下的民兵之中",
+   "zh_hex": "15e928e820e8ede54c0200e564ea22e9cdebf4e812ea5beaa8e77489eafaea82e865e806e7f90000000000"
   },
   {
    "jp_offset": "0x1d15",
