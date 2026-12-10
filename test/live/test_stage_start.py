@@ -15,9 +15,10 @@ dialogue and reaches the deploy/battle map without freezing.
 
 Because booting + navigating to each stage the honest way (clear every prior
 session) is impossible, this test WARPS into stages with an in-RAM cheat driven
-by the instrumented melonDS build's file hooks (/tmp/melon_poke writes ARM9 RAM
-every frame; /tmp/melon_dump snapshots ARM9 RAM).  See "THE STAGE-WARP CHEAT"
-below.  A run is only PASS for a stage if it ACTUALLY REACHED the battle/deploy
+through the harness backend: emu.poke() re-writes ARM9 RAM every frame and
+emu.ram_dump() snapshots it (the instrumented Xvfb build's /tmp/melon_poke and
+/tmp/melon_dump file hooks, or mds-runner's write_mem / read_mem).  See "THE
+STAGE-WARP CHEAT" below.  A run is only PASS for a stage if it ACTUALLY REACHED the battle/deploy
 map (never a pass on timeout alone — LESSONS E6/F1).
 
 THE STAGE-WARP CHEAT (how it was found, and why it is exactly this)
@@ -92,15 +93,12 @@ from __future__ import annotations
 import argparse
 import struct
 import sys
-import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness as hz
 
-# ---- ARM9-RAM cheat hooks (instrumented melonDS build) ----------------------
-POKE_PATH = Path("/tmp/melon_poke")
-DUMP_PATH = Path("/tmp/melon_dump")
+# ARM9-RAM cheats go through the backend: emu.poke / emu.poke_stop / emu.ram_dump
 
 # ---- stage descriptor table (arm9 static) -----------------------------------
 DESC_KEY_BASE = 0x0217555C      # record[i] key byte @ this + i*0x34
@@ -109,40 +107,6 @@ DESC_COUNT = 101
 CARD_BIAS = 2995                # card FAT pos = halfword@(record+0x30) - CARD_BIAS
 STAGE_ID_ADDR = 0x0227CC48      # save's current-stage id (halfword)
 STAGE_BUF = 0x0232C800          # the _STG load buffer base
-
-
-def hooks_available() -> bool:
-    """True when the melonDS binary carries the poke+dump RAM hooks."""
-    try:
-        blob = Path(hz.MELONDS_BIN).read_bytes()
-        return b"/tmp/melon_poke" in blob and b"/tmp/melon_dump" in blob
-    except Exception:
-        return False
-
-
-def poke_write(lines: list[str]) -> None:
-    """Force ARM9 RAM every frame: each line is "<hexaddr> <hexval> <size>"."""
-    POKE_PATH.write_text("\n".join(lines) + "\n")
-
-
-def poke_stop() -> None:
-    try:
-        POKE_PATH.unlink()
-    except FileNotFoundError:
-        pass
-
-
-def ram_dump(addr: int, length: int, out: Path, tries: int = 140) -> bytes:
-    """One-shot ARM9-RAM snapshot via the dump hook; returns the bytes."""
-    out = Path(out)
-    if out.exists():
-        out.unlink()
-    DUMP_PATH.write_text(f"{addr:x} {length:x} {out}\n")
-    for _ in range(tries):
-        time.sleep(0.1)
-        if out.exists() and out.stat().st_size >= length:
-            return out.read_bytes()
-    return out.read_bytes() if out.exists() else b""
 
 
 # =============================================================================
@@ -259,7 +223,7 @@ def nav_to_load_popup(emu: hz.Emulator, out: Path) -> bool:
 def load_into_backstage(emu: hz.Emulator, settle: float = 9.0) -> None:
     """From the ロードする popup, confirm the load and wait for BackStage."""
     emu.key("A", hold_ms=250, pause=4.0)
-    time.sleep(settle)
+    emu.wait(settle)
 
 
 def press_shingeki(emu: hz.Emulator) -> None:
@@ -335,7 +299,7 @@ def grind_stage(emu: hz.Emulator, out: Path, tag: str, steps: int,
         g = hz.load_gray(p)
         # ally-JOIN choice box → take option 2 (matches harness.grind_to_deploy)
         if not joined and hz.template_mae(g, join_tmpl, join_box) < 11.0:
-            time.sleep(0.5)
+            emu.wait(0.5)
             emu.key("DOWN", hold_ms=140, pause=0.5)
             emu.key("A", hold_ms=250, pause=0.6)
             joined = True
@@ -467,12 +431,6 @@ def main() -> int:
         print(f"save fixture not found: {sav}", file=sys.stderr)
         return 2
 
-    # environment gate (not a ROM verdict): need the inject + poke/dump hooks
-    if not hz.inject_available() or not hooks_available():
-        print("  [ENV ] melonDS lacks the input/poke/dump hooks — this test needs "
-              "the instrumented build (exit 3).", flush=True)
-        return 3
-
     sm = StageMap(rom)
     stages = resolve_stage_list(sm, a.stages)   # list of (record_index, label)
     if not stages:
@@ -481,6 +439,11 @@ def main() -> int:
 
     display = a.display if a.display is not None else hz.pick_display()
     emu = hz.Emulator(display)
+    # environment gate (not a ROM verdict): need the input + poke/dump hooks
+    if not emu.input_hooks_available() or not emu.ram_hooks_available():
+        print("  [ENV ] melonDS lacks the input/poke/dump hooks — this test needs "
+              "the instrumented build or mds-runner (exit 3).", flush=True)
+        return 3
     out = emu.workdir / "stage_start"
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.png"):
@@ -518,22 +481,22 @@ def main() -> int:
         # stage warp reloads this exact moment (the pre-BackStage transition).
         nav_to_load_popup(emu, out)
         emu.save_state(8)
-        time.sleep(1.5)
+        emu.wait(1.5)
 
         # determine the descriptor record the save's current id matches, by one
         # natural load (so the redirect is robust to which slot/save is used).
         load_into_backstage(emu)
-        cur = ram_dump(STAGE_ID_ADDR, 0x2, out / "curid.bin")
+        cur = emu.ram_dump(STAGE_ID_ADDR, 0x2, out / "curid.bin")
         cur_id = int.from_bytes(cur[:2], "little") if len(cur) >= 2 else 0x2d
         try:
             idx_cur = sm.index_for_key(cur_id)
         except ValueError:
             idx_cur = sm.index_for_key(0x2d)
-        nat = sm.identify(ram_dump(STAGE_BUF, 0x1800, out / "natbuf.bin"))
+        nat = sm.identify(emu.ram_dump(STAGE_BUF, 0x1800, out / "natbuf.bin"))
         hz.log(f"save current-stage id 0x{cur_id:02x} -> descriptor rec {idx_cur} "
                f"(natural preview {nat[0]} {nat[1]:.2f})")
         emu.load_state(8)
-        time.sleep(2.5)
+        emu.wait(2.5)
 
         for idx_t, label in stages:
             tag = f"r{idx_t:03d}"
@@ -547,32 +510,32 @@ def main() -> int:
             name, frac = "?", 0.0
             for attempt in range(2):
                 emu.load_state(8)
-                time.sleep(2.5)
-                poke_write(sm.redirect_poke(idx_cur, idx_t))
-                time.sleep(0.4)
+                emu.wait(2.5)
+                emu.poke(sm.redirect_poke(idx_cur, idx_t))
+                emu.wait(0.4)
                 load_into_backstage(emu)
-                name, frac = sm.identify(ram_dump(STAGE_BUF, 0x1800, out / f"{tag}_bs.bin"))
+                name, frac = sm.identify(emu.ram_dump(STAGE_BUF, 0x1800, out / f"{tag}_bs.bin"))
                 if name == card and frac > 0.98:
                     landed = True
                     break
                 hz.log(f"[{tag}] warp attempt {attempt} landed {name} {frac:.2f} "
                        f"(want card {card}); retrying")
             if not landed:
-                poke_stop()
+                emu.poke_stop()
                 record(stage, "WARP-FAIL",
                        f"redirect to rec{idx_t} did not land card {card} "
                        f"(buffer {name} {frac:.2f}) — harness flake")
                 continue
 
             # --- release the redirect and enter the stage via 進撃 ------------
-            poke_stop()
-            time.sleep(0.4)
+            emu.poke_stop()
+            emu.wait(0.4)
             press_shingeki(emu)
             verdict, step, worst, black = grind_stage(emu, out, tag, a.steps,
                                                       a.still_frames)
 
             # identify the `_STG` the battle actually runs (the card's session)
-            battle = sm.identify(ram_dump(STAGE_BUF, 0x1800, out / f"{tag}_battle.bin"))
+            battle = sm.identify(emu.ram_dump(STAGE_BUF, 0x1800, out / f"{tag}_battle.bin"))
             played = battle[0][:-4] if battle[0].endswith(".bin") else battle[0]
             emu.shot(out / f"{tag}_final.png")
 
@@ -614,7 +577,7 @@ def main() -> int:
         if a.keep:
             hz.log(f"--keep: emulator left on display :{display}")
         else:
-            poke_stop()
+            emu.poke_stop()
             emu.kill()
 
     # ---- summary + verdict ----------------------------------------------------

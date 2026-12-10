@@ -42,7 +42,6 @@ from __future__ import annotations
 
 import argparse
 import sys
-import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -61,9 +60,12 @@ PROFILE_UPPER_MIN = 160
 PROFILE_UPPER_MAX = 280
 PROFILE_LIST_INK_MIN = 3500
 PROFILE_LIST_INK_MAX = 6500
+# header-title ink of the translated italic titles (data/zh/italic_titles.json
+# 43a 人物资料 = 117, 442 机体资料 = 128; recalibrated 2026-12-10 — the July
+# windows were measured on the JP-length titles, replaced 2026-12-06)
 PROFILE_HEADER_INK = {
-    "character": (215, 270),
-    "unit": (150, 210),
+    "character": (108, 122),
+    "unit": (124, 140),
 }
 PROFILE_LOWER_MIN = 100
 
@@ -237,7 +239,7 @@ def capture_system_tree(
     emu.key("UP", pause=0.7)
     emu.key("A", pause=10.0)
     emu.key("A", count=18, pause=0.5)
-    time.sleep(10.0)
+    emu.wait(10.0)
 
     # The A-mash leaves the BackStage root with the 作戦 submenu OPEN and the
     # cursor on 作戦内容 (a DOWN×2+A from here lands on the 索敵 confirm, NOT

@@ -2,11 +2,23 @@
 # -*- coding: utf-8 -*-
 """harness.py — shared melonDS emulator harness for the live test tier.
 
-Runs melonDS headlessly under Xvfb + fluxbox, drives it with synthesized
-keyboard/mouse input (xte / xdotool), and captures window screenshots
-(ImageMagick `import`).  Every live test builds on this module.
+Two backends behind one interface (`Emulator(display)` picks; override with
+SDGLIVE_BACKEND=xvfb|mds):
 
-Environment (installed once per machine; see test/README.md):
+  * xvfb (`XvfbEmulator`) — melonDS headless under Xvfb + fluxbox, driven with
+    synthesized keyboard/mouse input (xte / xdotool) or the instrumented
+    build's file hooks, window captures with ImageMagick `import`.  Real time.
+  * mds (`MdsEmulator`) — `mds-runner`, a headless melonDS 1.1 with a JSON-RPC
+    API (sibling checkout `../sdgundam-melonds-runner`, override with
+    MDS_RUNNER_BIN).  Frame-stepped: `emu.wait(s)` runs s*60 frames, so a run
+    is deterministic and far faster than real time; no X needed (macOS).
+    Frames are padded to the Xvfb window geometry below.
+
+Tests wait with `emu.wait()` / read the clock with `emu.now()` — never
+`time.sleep()` — so both backends advance the game the same way.  Every live
+test builds on this module.
+
+Environment for the xvfb backend (installed once per machine; see test/README.md):
   * melonDS 1.1 built from source           -> /usr/local/bin/melonDS
     (override with the MELONDS_BIN environment variable)
   * Xvfb, fluxbox, xdotool, xautomation (xte), imagemagick (import)
@@ -105,6 +117,7 @@ MELON_KEYMAP = {"A": 88, "B": 90, "Select": 32, "Start": 16777220,
 
 # window crops (left, top, right, bottom) in the 256x403 melonDS window
 WHOLE_WINDOW = (0, 0, 256, 403)
+SCREENS = (0, 19, 256, 403)             # both DS screens, without the menu bar
 TOP_SCREEN = (0, 19, 256, 211)
 BOTTOM_SCREEN = (0, 211, 256, 403)
 DIALOGUE_TEXT = (0, 348, 256, 396)      # the two rendered ADV dialogue lines
@@ -276,7 +289,7 @@ def kill_display(display: int) -> None:
 # =============================================================================
 # the emulator session
 # =============================================================================
-class Emulator:
+class XvfbEmulator:
     """One headless melonDS session on a private X display."""
 
     def __init__(self, display: int, workdir: Path | None = None):
@@ -415,6 +428,277 @@ class Emulator:
     def load_state(self, slot: int = 8):
         self.key(f"F{slot}", pause=1.6)
 
+    # -- emulated time + RAM hooks (the interface MdsEmulator shares) -----------------
+    def wait(self, seconds: float):
+        """Let the game run `seconds` (wall clock: melonDS runs in real time)."""
+        time.sleep(seconds)
+
+    def now(self) -> float:
+        return time.time()
+
+    def input_hooks_available(self) -> bool:
+        return inject_available()
+
+    def ram_hooks_available(self) -> bool:
+        try:
+            blob = Path(MELONDS_BIN).read_bytes()
+            return b"/tmp/melon_poke" in blob and b"/tmp/melon_dump" in blob
+        except Exception:
+            return False
+
+    def poke(self, lines: list[str]):
+        """Force ARM9 RAM every frame: each line is "<hexaddr> <hexval> <size>"."""
+        POKE_PATH.write_text("\n".join(lines) + "\n")
+
+    def poke_stop(self):
+        try:
+            POKE_PATH.unlink()
+        except FileNotFoundError:
+            pass
+
+    def ram_dump(self, addr: int, length: int, out: Path, tries: int = 140) -> bytes:
+        """One-shot ARM9-RAM snapshot via the dump hook; returns the bytes."""
+        out = Path(out)
+        if out.exists():
+            out.unlink()
+        DUMP_PATH.write_text(f"{addr:x} {length:x} {out}\n")
+        for _ in range(tries):
+            time.sleep(0.1)
+            if out.exists() and out.stat().st_size >= length:
+                return out.read_bytes()
+        return out.read_bytes() if out.exists() else b""
+
+    def arm9_pc(self) -> int | None:
+        """No direct register access here (test_combat_cutin attaches gdb)."""
+        return None
+
+    def speed_fps(self) -> int | None:
+        """Emulated fps from the melonDS window title ("[60/60] …")."""
+        name = subprocess.run(["xdotool", "getwindowname", str(self.state["wid"])],
+                              env=self.env, capture_output=True, text=True).stdout.strip()
+        m = re.match(r"\[(\d+)/(\d+)\]", name)
+        return int(m.group(1)) if m else 0
+
+
+# ARM9-RAM cheat hooks of the instrumented Xvfb melonDS build
+POKE_PATH = Path("/tmp/melon_poke")
+DUMP_PATH = Path("/tmp/melon_dump")
+
+
+# =============================================================================
+# mds-runner backend (macOS / no X): headless melonDS 1.1 with a JSON-RPC API
+# =============================================================================
+MDS_RUNNER_BIN = os.environ.get(
+    "MDS_RUNNER_BIN",
+    str(TEST_DIR.parent.parent / "sdgundam-melonds-runner" / "build" / "mds-runner"))
+FPS = 60
+MENU_BAR_H = 19            # the Xvfb window's menu bar; mds frames are padded to match
+
+# harness DS button names -> runner keys
+_MDS_KEY = {"A": "a", "B": "b", "X": "x", "Y": "y", "L": "l", "R": "r",
+            "START": "start", "SELECT": "select",
+            "UP": "up", "DOWN": "down", "LEFT": "left", "RIGHT": "right"}
+
+
+def backend() -> str:
+    """'xvfb' (the Linux harness) or 'mds' (mds-runner).  SDGLIVE_BACKEND wins;
+    otherwise Xvfb + melonDS when installed, else mds-runner when built."""
+    b = os.environ.get("SDGLIVE_BACKEND")
+    if b:
+        return b
+    if shutil.which("Xvfb") and Path(MELONDS_BIN).exists():
+        return "xvfb"
+    return "mds" if Path(MDS_RUNNER_BIN).exists() else "xvfb"
+
+
+class MdsEmulator:
+    """One headless mds-runner session.  Same interface as XvfbEmulator, but the
+    emulator only advances when told to: every pause/wait runs that many frames
+    (60 per second), so a run is deterministic and much faster than real time.
+    Screenshots are padded to the 256x403 Xvfb window geometry (19-row menu bar)
+    so every crop constant and golden image in this module applies unchanged."""
+
+    def __init__(self, display: int, workdir: Path | None = None):
+        self.display = display
+        self.workdir = Path(workdir) if workdir else Path(f"/tmp/sdglive_{display}")
+        self.proc: subprocess.Popen | None = None
+        self.sock = None
+        self.file = None
+        self._id = 0
+        self.frame = 0
+        self.pokes: list[tuple[int, bytes]] = []
+
+    # -- JSON-RPC ------------------------------------------------------------------
+    def call(self, method: str, **params):
+        self._id += 1
+        self.file.write((json.dumps({"jsonrpc": "2.0", "id": self._id, "method": method,
+                                     "params": params}) + "\n").encode())
+        self.file.flush()
+        while True:
+            line = self.file.readline()
+            if not line:
+                raise RuntimeError("mds-runner closed the connection")
+            msg = json.loads(line)
+            if "id" not in msg:                  # notification (breakpoint stop)
+                if msg.get("method") == "stopped":
+                    self.call("continue")
+                continue
+            if msg["id"] != self._id:
+                continue
+            if "error" in msg:
+                raise RuntimeError(f"mds-runner {method}: {msg['error'].get('message')}")
+            return msg["result"]
+
+    # -- lifecycle -------------------------------------------------------------------
+    def launch(self, rom: Path, sav: Path | None = None, timeout: float = 20.0):
+        import socket
+        self.kill()
+        self.workdir.mkdir(parents=True, exist_ok=True)
+        run_rom = self.workdir / "run.nds"
+        shutil.copy(rom, run_rom)
+        args = [MDS_RUNNER_BIN, "--rom", str(run_rom)]
+        run_sav = run_rom.with_suffix(".sav")
+        if run_sav.exists():
+            run_sav.unlink()
+        if sav:                                  # the runner writes the save back: use a copy
+            shutil.copy(sav, run_sav)
+            args += ["--save", str(run_sav)]
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        args += ["--port", str(port)]
+        log(f"launching mds-runner ({Path(rom).name}"
+            + (f", save={Path(sav).name}" if sav else "") + f", port {port})")
+        self.proc = subprocess.Popen(args, stdout=subprocess.DEVNULL,
+                                     stderr=open(self.workdir / "mds-runner.log", "wb"))
+        deadline = time.time() + timeout
+        while True:
+            try:
+                self.sock = socket.create_connection(("127.0.0.1", port))
+                break
+            except OSError:
+                if self.proc.poll() is not None or time.time() > deadline:
+                    raise RuntimeError("mds-runner did not come up (see mds-runner.log)")
+                time.sleep(0.1)
+        self.sock.settimeout(600)
+        self.file = self.sock.makefile("rwb")
+        self.frame = 0
+        self.pokes = []
+
+    def kill(self):
+        if self.file is not None:
+            try:
+                self.call("quit")
+            except Exception:
+                pass
+            for h in (self.file, self.sock):
+                try:
+                    h.close()
+                except Exception:
+                    pass
+            self.file = self.sock = None
+        if self.proc is not None:
+            try:
+                self.proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+            self.proc = None
+
+    # -- time ------------------------------------------------------------------------
+    def _frames(self, n: int):
+        n = max(0, int(n))
+        if self.pokes:                           # re-force the pokes before every frame
+            for _ in range(n):
+                for addr, data in self.pokes:
+                    self.call("write_mem", addr=addr, hex=data.hex())
+                self.call("run_frames", n=1)
+        elif n:
+            self.call("run_frames", n=n)
+        self.frame += n
+
+    def wait(self, seconds: float):
+        self._frames(round(seconds * FPS))
+
+    def now(self) -> float:
+        return self.frame / FPS
+
+    # -- input -----------------------------------------------------------------------
+    def key(self, name: str, hold_ms: int = 140, pause: float = 0.5, count: int = 1):
+        k = _MDS_KEY.get(name.upper())
+        if k is None:
+            raise ValueError(f"mds backend: no DS button for key {name!r}")
+        for _ in range(count):
+            self.call("set_keys", keys=[k])
+            self._frames(max(1, round(hold_ms * FPS / 1000)))
+            self.call("set_keys", keys=[])
+            self._frames(round(pause * FPS))
+
+    def tap(self, x: int, y: int, hold_ms: int = 250, pause: float = 0.6):
+        """Touch a WINDOW-coordinate point (bottom DS screen starts at y=211)."""
+        self.call("touch", x=max(0, min(255, int(x))), y=max(0, min(191, int(y) - 211)))
+        self._frames(max(1, round(hold_ms * FPS / 1000)))
+        self.call("release_touch")
+        self._frames(round(pause * FPS))
+
+    # -- capture -----------------------------------------------------------------------
+    def shot(self, path: Path, retries: int = 1) -> bool:
+        from PIL import Image
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        raw = path.with_name(path.stem + ".screens.png")
+        self.call("screenshot", path=str(raw.resolve()))
+        win = Image.new("RGB", (256, 192 * 2 + MENU_BAR_H))
+        win.paste(Image.open(raw).convert("RGB"), (0, MENU_BAR_H))
+        win.save(path)
+        raw.unlink()
+        return True
+
+    # -- savestates ----------------------------------------------------------------------
+    def _state_path(self, slot: int) -> Path:
+        return (self.workdir / f"state{slot}.mst").resolve()
+
+    def save_state(self, slot: int = 8):
+        self.call("save_state", path=str(self._state_path(slot)))
+
+    def load_state(self, slot: int = 8):
+        self.call("load_state", path=str(self._state_path(slot)))
+
+    # -- RAM / registers -------------------------------------------------------------------
+    def input_hooks_available(self) -> bool:
+        return True
+
+    def ram_hooks_available(self) -> bool:
+        return True
+
+    def poke(self, lines: list[str]):
+        """Force ARM9 RAM before every frame: each line is "<hexaddr> <hexval> <size>"."""
+        self.pokes = []
+        for ln in lines:
+            a, v, n = ln.split()
+            self.pokes.append((int(a, 16), int(v, 16).to_bytes(int(n), "little")))
+
+    def poke_stop(self):
+        self.pokes = []
+
+    def ram_dump(self, addr: int, length: int, out: Path, tries: int = 0) -> bytes:
+        data = bytes.fromhex(self.call("read_mem", addr=addr, len=length)["hex"])
+        Path(out).write_bytes(data)
+        return data
+
+    def arm9_pc(self) -> int | None:
+        return int(self.call("regs", cpu=9)["r15"], 16)
+
+    def speed_fps(self) -> int | None:
+        """Not meaningful: the runner is frame-stepped, not real time."""
+        return None
+
+
+def Emulator(display: int, workdir: Path | None = None):
+    """The live-test emulator session for this machine (see backend())."""
+    if backend() == "mds":
+        return MdsEmulator(display, workdir)
+    return XvfbEmulator(display, workdir)
+
 
 # =============================================================================
 # image helpers (Pillow + numpy, imported lazily)
@@ -493,7 +777,7 @@ INTRO_CRAWL_S = 34         # New Game -> intro crawl -> first ADV scene
 def boot_to_title(emu: Emulator, rom: Path, sav: Path | None = None):
     emu.launch(rom, sav=sav)
     log(f"waiting ~{TITLE_WAIT_S}s for the title screen …")
-    time.sleep(TITLE_WAIT_S)
+    emu.wait(TITLE_WAIT_S)
 
 
 def menu_state(frame) -> str:
@@ -571,7 +855,7 @@ def start_new_game(emu: Emulator, out: Path | None = None):
     else:
         emu.key("A", hold_ms=250, pause=2.0)
     log(f"New Game confirmed; waiting ~{INTRO_CRAWL_S}s intro crawl …")
-    time.sleep(INTRO_CRAWL_S)
+    emu.wait(INTRO_CRAWL_S)
 
 
 def grind_to_deploy(emu: Emulator, out: Path, max_steps: int = 120,
@@ -589,7 +873,7 @@ def grind_to_deploy(emu: Emulator, out: Path, max_steps: int = 120,
         emu.shot(p)
         g = load_gray(p)
         if not joined and template_mae(g, tmpl, box) < 11.0:
-            time.sleep(0.6)
+            emu.wait(0.6)
             if join_second_option:
                 emu.key("DOWN", pause=0.5)
             emu.key("A", pause=0.6)

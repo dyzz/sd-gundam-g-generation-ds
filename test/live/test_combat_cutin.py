@@ -18,8 +18,8 @@ freeze with two oracles:
 
   frame-identity   an 18s screenshot burst with periodic A taps; combat always
                    animates, so a still run >= --min-still seconds == hang.
-  gdb PC           when melonDS's gdb stub is enabled (harness configures ports
-                   3333/3334), the ARM9 PC is sampled: parked at the BIOS abort
+  ARM9 PC          read from the mds-runner backend, or through melonDS's gdb
+                   stub (xvfb backend; the harness configures ports 3333/3334): parked at the BIOS abort
                    spin 0xFFFF0104 (or the filesystem/memcpy abort cluster)
                    == frozen.  Skipped gracefully if the stub is busy.
 
@@ -40,7 +40,6 @@ import argparse
 import json
 import subprocess
 import sys
-import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -104,13 +103,17 @@ def gdb_pc(port, workdir):
     return None
 
 
-def gdb_frozen(port, workdir, samples=3):
+def gdb_frozen(emu, port, workdir, samples=3):
+    """Sample the ARM9 PC: straight from the backend when it exposes registers
+    (mds-runner), else through melonDS's gdb stub."""
     seen = []
     for _ in range(samples):
-        pc = gdb_pc(port, workdir)
+        pc = emu.arm9_pc()
+        if pc is None:
+            pc = gdb_pc(port, workdir)
         if pc is not None:
             seen.append(pc)
-        time.sleep(0.6)
+        emu.wait(0.6)
     if not seen:
         return None, seen
     froz = all(pc == BIOS_ABORT_SPIN or FS_ABORT_CLUSTER[0] <= pc < FS_ABORT_CLUSTER[1]
@@ -120,15 +123,16 @@ def gdb_frozen(port, workdir, samples=3):
 
 def burst(emu, outdir, dur_s, tap_every=6):
     outdir.mkdir(parents=True, exist_ok=True)
-    t0 = time.time()
+    t0 = emu.now()
     i = 0
     ts = []
-    while time.time() - t0 < dur_s:
+    while emu.now() - t0 < dur_s:
         emu.shot(outdir / f"b_{i:04d}.png", retries=1)
-        ts.append(time.time() - t0)
+        ts.append(emu.now() - t0)
         i += 1
         if tap_every and i % tap_every == 0:
             emu.key("A", pause=0.0)
+        emu.wait(0.1)      # the capture cadence (a frame-stepped backend needs the advance)
     return ts
 
 
@@ -164,7 +168,8 @@ def main():
         print(f"ROM not found: {rom}", file=sys.stderr)
         return 2
     display = a.display if a.display is not None else hz.pick_display()
-    hz.ensure_config(gdb_ports=(a.gdb_port, a.gdb_port + 1))
+    if hz.backend() == "xvfb":
+        hz.ensure_config(gdb_ports=(a.gdb_port, a.gdb_port + 1))
     emu = hz.Emulator(display)
     out = emu.workdir / "combat_cutin"
     out.mkdir(parents=True, exist_ok=True)
@@ -179,7 +184,7 @@ def main():
             return 3
         emu.key("A", hold_ms=250, pause=2.0)   # confirm はじめから on the menu
         hz.log(f"New Game confirmed; waiting ~{hz.INTRO_CRAWL_S}s intro crawl …")
-        time.sleep(hz.INTRO_CRAWL_S)
+        emu.wait(hz.INTRO_CRAWL_S)
         deploy = hz.grind_to_deploy(emu, out, tag="g")
         if deploy is None:
             print("could not reach the deploy map (navigation flake) — rerun", file=sys.stderr)
@@ -192,7 +197,7 @@ def main():
         frame_frozen = span >= a.min_still and nfr >= 8
         print(f"[frame-identity] longest still run {nfr} frames / {span:.1f}s "
               f"(>= {a.min_still}s == FREEZE)", flush=True)
-        pc_res, seen = gdb_frozen(a.gdb_port, out)
+        pc_res, seen = gdb_frozen(emu, a.gdb_port, out)
         if seen:
             print(f"[gdb] ARM9 PC samples: {' '.join(f'{p:08x}' for p in seen)} "
                   f"({'FROZEN' if pc_res else 'advancing'})", flush=True)

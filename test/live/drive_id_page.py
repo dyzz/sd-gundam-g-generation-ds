@@ -5,34 +5,23 @@ into the ID COMMAND / ID ABILITY panels, screenshotting every step.
     .venv/bin/python test/live/drive_id_page.py <rom.nds> --out DIR \
         [--script "D,A,A,R,..."]
 
-Keys map to harness key names (inject hook): A/B/X/Y/L/R/U/D/LEFT/RIGHT/
+Keys are harness key names: A/B/X/Y/L/R/U/D/LEFT/RIGHT/
 START/SELECT. Screenshots land in --out as step_###.png.
 """
 from __future__ import annotations
 
 import argparse
 import sys
-import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness as hz
 
-KEY = {"A": "x", "B": "z", "X": "s", "Y": "a", "L": "q", "R": "w",
-       "U": "Up", "D": "Down", "LEFT": "Left", "RIGHT": "Right",
-       "START": "Return", "SELECT": "shift"}
-MASK = {"A": 0x1, "B": 0x2, "SELECT": 0x4, "START": 0x8, "R": 0x10, "L": 0x20,
-        "U": 0x40, "D": 0x80, "RIGHT": 0x100, "LEFT": 0x200, "X": 0x400, "Y": 0x800}
+ALIAS = {"U": "UP", "D": "DOWN"}
 
 
 def press(emu, name, hold=0.15, settle=0.7):
-    if hz.inject_available():
-        hz._inject_write(MASK[name])
-        time.sleep(hold)
-        hz._inject_clear()
-    else:
-        emu.key(KEY[name])
-    time.sleep(settle)
+    emu.key(ALIAS.get(name, name), hold_ms=int(hold * 1000), pause=settle)
 
 
 def main() -> int:
@@ -57,23 +46,16 @@ def main() -> int:
         steps = [s.strip().upper() for s in args.script.split(",") if s.strip()]
         for i, s in enumerate(steps, 1):
             if s.startswith("WAIT"):
-                time.sleep(float(s[4:] or 2))
-            elif s.startswith("TAP:"):
+                emu.wait(float(s[4:] or 2))
+            elif s.startswith("TAP:"):          # bottom-screen DS coordinates
                 _, x, y = s.split(":")
-                if hz.inject_available():
-                    hz._inject_write(0, 1, int(x), int(y))
-                    time.sleep(0.15)
-                    hz._inject_clear()
-                else:
-                    emu.tap(int(x), int(y))
-                time.sleep(0.8)
+                emu.tap(int(x), int(y) + 211, hold_ms=150, pause=0.8)
             else:
                 press(emu, s)
             emu.shot(out / f"step_{i:03d}_{s.replace(':','_')}.png")
         return 0
     finally:
         emu.kill()
-        hz.kill_display(display)
 
 
 if __name__ == "__main__":

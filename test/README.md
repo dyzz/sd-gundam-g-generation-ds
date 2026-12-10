@@ -7,9 +7,9 @@ tier before shipping; run the VLM tier when render surfaces changed.
 tier      entry                                   runtime   needs
 -------   -------------------------------------  --------  -----------------------------
 static    test/run_static.py <rom>                ~4 s      python venv (ndspy) only
-live      test/live/test_*.py <rom>               1–25 min  Xvfb, fluxbox, xdotool,
-                                                            xautomation, imagemagick,
-                                                            melonDS (see below)
+live      test/live/test_*.py <rom>               1–25 min  Xvfb + melonDS (Linux), or
+                                                            mds-runner (any OS, see
+                                                            below; ~10 s–few min)
 vlm       test/vlm/vlm_judge.py prepare/verdict   minutes   Pillow + a vision judge
                                                             (model or human)
 ```
@@ -77,10 +77,24 @@ to go RED, then runs the translation gates on the JP ROM and requires them RED
 ## 2. Live tier — `test/live/`
 
 Every test is standalone with `--help`; shared plumbing in
-`test/live/harness.py` (Xvfb + fluxbox + melonDS, held-key input via xte,
-window-relative touch via xdotool, `import` window captures, melonDS config
-bootstrap: generate-then-patch `~/.config/melonDS/melonDS.toml` — DirectBoot,
-JIT off, software renderer, the 12-button keyboard map, optional gdb stub).
+`test/live/harness.py`, which has two backends behind one `Emulator` interface
+(auto-picked; force with `SDGLIVE_BACKEND=xvfb|mds`):
+
+* **xvfb** — Xvfb + fluxbox + melonDS, held-key input via xte or the
+  instrumented build's `/tmp/melon_inject` hook, window-relative touch via
+  xdotool, `import` window captures, melonDS config bootstrap:
+  generate-then-patch `~/.config/melonDS/melonDS.toml` — DirectBoot, JIT off,
+  software renderer, the 12-button keyboard map, optional gdb stub.  Real time.
+* **mds** — `mds-runner`, a headless melonDS 1.1 with a JSON-RPC API (the
+  sibling checkout `../sdgundam-melonds-runner/build/mds-runner`; override with
+  `MDS_RUNNER_BIN`).  No X needed (macOS).  Frame-stepped: `emu.wait(s)` runs
+  `s*60` frames, so runs are deterministic and several times faster than real
+  time; RAM pokes/dumps and the ARM9 PC go through the API.  Frames are padded
+  with the 19-row menu bar so every crop and golden matches the xvfb window.
+
+Tests advance the game only through `emu.key / emu.tap / emu.wait` and read
+time with `emu.now()` — a `time.sleep()` in a test does nothing on the mds
+backend.
 
 ```bash
 # no-input render smoke (~1 min) — title renders, matches golden, emu at speed
@@ -137,9 +151,10 @@ freeze — the per-file failure the static `stage_script_integrity` gate models
 data-aborts one stage's opening flow into the BIOS spin at `0xFFFF0104`).
 
 It cannot reach late stages the honest way (clear every prior session), so it
-WARPS with a RAM cheat via the instrumented melonDS build's hooks
-(`/tmp/melon_poke` forces ARM9 RAM every frame; `/tmp/melon_dump` snapshots it —
-the same build that carries `/tmp/melon_inject`).  The cheat is a **stage
+WARPS with a RAM cheat through the backend (`emu.poke` forces ARM9 RAM every
+frame, `emu.ram_dump` snapshots it: the instrumented xvfb build's
+`/tmp/melon_poke` / `/tmp/melon_dump` hooks, or mds-runner's
+`write_mem` / `read_mem`).  The cheat is a **stage
 descriptor redirect**:
 
 * Boot `test/fixtures/newgame_plus.sav`, Continue → data-load slot 2 (a
@@ -167,8 +182,8 @@ continuous A presses AND the map never reached — the hard-freeze signature),
 or **WARP-FAIL** (the redirect flaked — not a ROM verdict).  `--stages` takes a
 `_STG` name list or a preset (`smoke` default, `routes`, `sp`, `x`, `all`); the
 warp/dump hooks are single global `/tmp` files so stages run sequentially in one
-booted session (no parallel displays).  Needs the instrumented melonDS (else
-exit 3, like the input preflight).
+booted session (no parallel displays).  Needs the instrumented melonDS or
+mds-runner (else exit 3, like the input preflight).
 
 ### The input preflight (exit 3)
 
@@ -214,7 +229,10 @@ An unjudged/missing screen is FAIL, never skip (reproduce-then-gate).
 
 * **Python**: the repo venv (`.venv/bin/python`) with `ndspy`, `Pillow`,
   `numpy` (all tiers).
-* **X/automation** (live tier):
+* **mds backend** (live tier, any OS): build `sdgundam-melonds-runner` next to
+  this repo (`scripts/bootstrap.sh && cmake -S . -B build -G Ninja && cmake
+  --build build`); the harness finds `../sdgundam-melonds-runner/build/mds-runner`.
+* **X/automation** (live tier, xvfb backend):
   `apt install xvfb fluxbox xdotool xautomation imagemagick x11-utils gdb-multiarch`
 * **melonDS 1.1** at `/usr/local/bin/melonDS` (override: `MELONDS_BIN`).
   Build from source (Ubuntu 22.04, needs Qt6):

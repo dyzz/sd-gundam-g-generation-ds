@@ -27,11 +27,8 @@ See test_boot_smoke.py.
 from __future__ import annotations
 
 import argparse
-import re
 import shutil
-import subprocess
 import sys
-import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -71,7 +68,7 @@ def main():
             emu.shot(p)
             g = hz.load_gray(p)
             frames.append((p, g, hz.mean_luma(g), hz.luma_std(g)))
-            time.sleep(1.5)
+            emu.wait(1.5)
         good = [(p, g, l, s) for (p, g, l, s) in frames if 18.0 <= l <= 248.0 and s > 9.0]
         check("boot_title", bool(good),
               "title rendered " + (f"(best luma {max(good, key=lambda x: x[3])[2]:.1f}, "
@@ -85,17 +82,16 @@ def main():
             check("golden_title", False, "missing test/golden/title.png (run --update-golden)")
         else:
             gold = hz.load_gray(g_title)
-            mae = min(hz.region_mae(gold, g, hz.WHOLE_WINDOW) for _, g, _, _ in frames)
+            # the two DS screens only: the menu bar is the emulator's, not the ROM's
+            mae = min(hz.region_mae(gold, g, hz.SCREENS) for _, g, _, _ in frames)
             check("golden_title", mae <= GOLDEN_TITLE_THRESH,
                   f"min title MAE {mae:.2f} (<= {GOLDEN_TITLE_THRESH}; fade-timed frames vary, min over set)")
         deltas = [hz.frame_delta(frames[i][1], frames[i + 1][1]) for i in range(len(frames) - 1)]
-        name = subprocess.run(["xdotool", "getwindowname", str(emu.state["wid"])],
-                              env=emu.env, capture_output=True, text=True).stdout.strip()
-        m = re.match(r"\[(\d+)/(\d+)\]", name)
-        fps_ok = bool(m) and int(m.group(1)) >= 55
+        fps = emu.speed_fps()        # None: frame-stepped backend, speed is not a property
+        fps_ok = fps is None or fps >= 55
         check("emulation_runs", max(deltas) > 1.0 and fps_ok,
-              f"max frame delta {max(deltas):.2f} (>1.0 = animating); window title {name!r} "
-              f"(want [60/60]-ish)")
+              f"max frame delta {max(deltas):.2f} (>1.0 = animating); emulated fps "
+              f"{'n/a (frame-stepped)' if fps is None else fps} (want 60-ish)")
     finally:
         emu.kill()
 

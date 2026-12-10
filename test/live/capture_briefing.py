@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import sys
-import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -32,19 +31,18 @@ def main() -> int:
             print("FAIL: no main menu")
             return 1
         # New Game -> intro -> ADV -> briefing; screenshot every A press
-        emu.key("Return", count=2)          # confirm into new game
-        time.sleep(30)                       # intro crawl
+        emu.key("START", count=2)           # confirm into new game
+        emu.wait(30)                         # intro crawl
         for i in range(args.presses):
-            emu.key("x" if hz.inject_available() else "Return")  # A button
+            emu.key("A")
             if i % 2 == 0:
                 emu.shot(out / f"adv_{i:03d}.png")
-            time.sleep(0.8)
+            emu.wait(0.8)
         emu.shot(out / "final.png")
         print(f"captured {args.presses//2+1} frames -> {out}")
         return 0
     finally:
         emu.kill()
-        hz.kill_display(display)
 
 
 if __name__ == "__main__":

@@ -32,7 +32,6 @@ from __future__ import annotations
 
 import argparse
 import sys
-import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -68,7 +67,7 @@ def main():
             return 3
         emu.key("A", hold_ms=250, pause=2.0)   # confirm はじめから on the menu
         hz.log(f"New Game confirmed; waiting ~{hz.INTRO_CRAWL_S}s intro crawl …")
-        time.sleep(hz.INTRO_CRAWL_S)
+        emu.wait(hz.INTRO_CRAWL_S)
     except Exception as e:
         print(f"harness failure during boot: {e}", file=sys.stderr)
         emu.kill()
@@ -90,7 +89,7 @@ def main():
                 continue
             g = hz.load_gray(p)
             if not joined and hz.template_mae(g, tmpl, choice_box) < 11.0:
-                time.sleep(0.5)
+                emu.wait(0.5)
                 emu.key("DOWN", pause=0.5)
                 emu.key("A", pause=0.6)
                 joined = True

@@ -42,7 +42,6 @@ from __future__ import annotations
 import argparse
 import shutil
 import sys
-import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -126,7 +125,7 @@ def main():
             g = hz.load_gray(p)
             cands.append((p, hz.mean_luma(g), hz.luma_std(g)))
             if i < 2:
-                time.sleep(1.5)
+                emu.wait(1.5)
         good = [(p, l, s) for (p, l, s) in cands if 18.0 <= l <= 248.0 and s > 9.0]
         if good:
             best = max(good, key=lambda x: x[2])
@@ -151,7 +150,7 @@ def main():
         # はじめから highlighted; A confirms it (touch taps are unreliable here)
         emu.key("A", hold_ms=250, pause=2.0)
         hz.log(f"New Game confirmed; waiting ~{hz.INTRO_CRAWL_S}s intro crawl …")
-        time.sleep(hz.INTRO_CRAWL_S)
+        emu.wait(hz.INTRO_CRAWL_S)
         frames = []
         for i in range(8):
             emu.key("A", pause=0.75)
