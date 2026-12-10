@@ -122,6 +122,11 @@
    "what": "backstage stage-progression threshold immediates (owner gameplay tweak)"
   },
   {
+   "lo": "0x0378D2",
+   "hi": "0x0378D4",
+   "what": "learn-level digits one cell left (map status screen ID page): 等级 9习得 instead of 等级 9得 (code_patches.json)"
+  },
+  {
    "lo": "0x039DA4",
    "hi": "0x039DAC",
    "what": "unit-detail parts line 1: name base -> bl parts-name base cave 0x11C534 (b6e resident base; names in pool A)"
@@ -135,6 +140,21 @@
    "lo": "0x03AEB0",
    "hi": "0x03AEB2",
    "what": "battle terrain-page 章节 label x-coordinate 16->32 (joins the unchanged chapter number at x=56)"
+  },
+  {
+   "lo": "0x03EBC4",
+   "hi": "0x03EBC6",
+   "what": "learn-level digits one cell left (map sub-screen ID ability page): 等级 9习得 instead of 等级 9得 (code_patches.json)"
+  },
+  {
+   "lo": "0x03FC66",
+   "hi": "0x03FC68",
+   "what": "learn-level digits one cell left (map 情报 page ID ABILITY rows): 等级 9习得 instead of 等级 9得 (code_patches.json)"
+  },
+  {
+   "lo": "0x03FD5A",
+   "hi": "0x03FD5C",
+   "what": "learn-level digits one cell left (map 情报 page ID COMMAND rows): 等级 9习得 instead of 等级 9得 (code_patches.json)"
   },
   {
    "lo": "0x0416F2",
@@ -155,6 +175,11 @@
    "lo": "0x042302",
    "hi": "0x042304",
    "what": "配属 four-carrier BG1 frame-template copy width 14->32 tiles (Eternal six-slot outlines)"
+  },
+  {
+   "lo": "0x0489B8",
+   "hi": "0x0489BA",
+   "what": "learn-level digits one cell left (BackStage 配属 ID commands): 等级 9习得 instead of 等级 9得 (code_patches.json)"
   },
   {
    "lo": "0x04A340",
@@ -192,14 +217,39 @@
    "what": "設定: exit Fade_OutType(2) call -> Qol_ConfigExit (clears the hint layer)"
   },
   {
+   "lo": "0x054204",
+   "hi": "0x054206",
+   "what": "learn-level digits one cell left (BackStage pilot page ID ABILITY rows): 等级 9习得 instead of 等级 9得 (code_patches.json)"
+  },
+  {
+   "lo": "0x054486",
+   "hi": "0x054488",
+   "what": "learn-level digits one cell left (BackStage pilot page ID COMMAND rows): 等级 9习得 instead of 等级 9得 (code_patches.json)"
+  },
+  {
    "lo": "0x054DBC",
    "hi": "0x054DD6",
    "what": "Pilot_GetIDCmdNameLen body: count glyph codes (a byte >= 0xE0 opens a two-byte token) instead of bytes"
   },
   {
+   "lo": "0x05584C",
+   "hi": "0x05584E",
+   "what": "learn-level digits one cell left (BackStage ID ability page): 等级 9习得 instead of 等级 9得 (code_patches.json)"
+  },
+  {
+   "lo": "0x056904",
+   "hi": "0x056906",
+   "what": "learn-level digits one cell left (BackStage panel ID ABILITY rows): 等级 9习得 instead of 等级 9得 (code_patches.json)"
+  },
+  {
    "lo": "0x05693C",
    "hi": "0x056940",
    "what": "配属 right-ability BG char-tile base 0x29F->0x2AB (partition from three left ID-title rows)"
+  },
+  {
+   "lo": "0x056B38",
+   "hi": "0x056B3A",
+   "what": "learn-level digits one cell left (BackStage panel ID COMMAND rows): 等级 9习得 instead of 等级 9得 (code_patches.json)"
   },
   {
    "lo": "0x05E428",

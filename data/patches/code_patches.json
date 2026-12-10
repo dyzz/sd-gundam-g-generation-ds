@@ -509,6 +509,76 @@
    "new_hex": "e2f0b3fbc046c046",
    "what": "unit-detail parts line: name base -> b6e resident base",
    "why": "ldr r5,=0x021B1E20; ldr r6,[r5]; ldr r5,=0x4000; adds r5,r6,r5 (the heap copy of b6e) becomes bl 0x0211C534 (r5 = 0x02377C38); nop; nop. The name table words are distances from 0x02377C38 to pool A, so the copy's base would read beside the string. r6 is not read again before the epilogue pops it."
+  },
+  {
+   "file_offset": "0x378D2",
+   "old_hex": "921d",
+   "new_hex": "521d",
+   "what": "learn-level digits one cell left: StatusScr_DrawIDCmds 0x020377D0 (map status screen, ID command page)",
+   "why": "add r2, r2, #6 -> #5: StatusScr_DrawNumberTo right edge dx = i*10+6 -> i*10+5. g_StrLearnLevel 0x0214AE2C is drawn at the row's first cell and the learn level is drawn on top of it, right-aligned in 2 digit cells ending 4 cells later (cells +3/+4). The JP prefix レベル fills cells 0-2; the ZH prefix 等级 fills only 0-1, so the units digit covered 习 of 等级{01}{01}习得 (owner report: 等级  9得). Moving the digits one cell left (+2/+3, the template's two blank cells) gives 等级 9习得 / 等级15习得. Same right-aligned 1x2-cell digits; every caller of the label is listed (10 literal sites)."
+  },
+  {
+   "file_offset": "0x3EBC4",
+   "old_hex": "721d",
+   "new_hex": "321d",
+   "what": "learn-level digits one cell left: map sub-screen page 2 0x0203EAD8 (ID abilities)",
+   "why": "add r2, r6, #5 -> #4: SubDetail_DrawNumber right column i*10+5 -> i*10+4. g_StrLearnLevel 0x0214AE2C is drawn at the row's first cell and the learn level is drawn on top of it, right-aligned in 2 digit cells ending 4 cells later (cells +3/+4). The JP prefix レベル fills cells 0-2; the ZH prefix 等级 fills only 0-1, so the units digit covered 习 of 等级{01}{01}习得 (owner report: 等级  9得). Moving the digits one cell left (+2/+3, the template's two blank cells) gives 等级 9习得 / 等级15习得. Same right-aligned 1x2-cell digits; every caller of the label is listed (10 literal sites)."
+  },
+  {
+   "file_offset": "0x3FC66",
+   "old_hex": "0722",
+   "new_hex": "0622",
+   "what": "learn-level digits one cell left: map sub-screen page 0 0x0203F610 (ID ability rows)",
+   "why": "mov r2, #7 -> #6: SubDetail_DrawNumber right column 7 -> 6. g_StrLearnLevel 0x0214AE2C is drawn at the row's first cell and the learn level is drawn on top of it, right-aligned in 2 digit cells ending 4 cells later (cells +3/+4). The JP prefix レベル fills cells 0-2; the ZH prefix 等级 fills only 0-1, so the units digit covered 习 of 等级{01}{01}习得 (owner report: 等级  9得). Moving the digits one cell left (+2/+3, the template's two blank cells) gives 等级 9习得 / 等级15习得. Same right-aligned 1x2-cell digits; every caller of the label is listed (10 literal sites)."
+  },
+  {
+   "file_offset": "0x3FD5A",
+   "old_hex": "0722",
+   "new_hex": "0622",
+   "what": "learn-level digits one cell left: map sub-screen page 0 0x0203F610 (ID command rows)",
+   "why": "mov r2, #7 -> #6: SubDetail_DrawNumber right column 7 -> 6. g_StrLearnLevel 0x0214AE2C is drawn at the row's first cell and the learn level is drawn on top of it, right-aligned in 2 digit cells ending 4 cells later (cells +3/+4). The JP prefix レベル fills cells 0-2; the ZH prefix 等级 fills only 0-1, so the units digit covered 习 of 等级{01}{01}习得 (owner report: 等级  9得). Moving the digits one cell left (+2/+3, the template's two blank cells) gives 等级 9习得 / 等级15习得. Same right-aligned 1x2-cell digits; every caller of the label is listed (10 literal sites)."
+  },
+  {
+   "file_offset": "0x489B8",
+   "old_hex": "731d",
+   "new_hex": "331d",
+   "what": "learn-level digits one cell left: BackStage 配属 ID commands 0x02048864",
+   "why": "add r3, r6, #5 -> #4: Bstg_DrawNumber6 right column i*10+5 -> i*10+4. g_StrLearnLevel 0x0214AE2C is drawn at the row's first cell and the learn level is drawn on top of it, right-aligned in 2 digit cells ending 4 cells later (cells +3/+4). The JP prefix レベル fills cells 0-2; the ZH prefix 等级 fills only 0-1, so the units digit covered 习 of 等级{01}{01}习得 (owner report: 等级  9得). Moving the digits one cell left (+2/+3, the template's two blank cells) gives 等级 9习得 / 等级15习得. Same right-aligned 1x2-cell digits; every caller of the label is listed (10 literal sites)."
+  },
+  {
+   "file_offset": "0x54204",
+   "old_hex": "1922",
+   "new_hex": "1822",
+   "what": "learn-level digits one cell left: BackStage pilot page ID ABILITY rows 0x02054158",
+   "why": "mov r2, #0x19 -> #0x18: SubChara_DrawNumber6 right column 0x19 -> 0x18. g_StrLearnLevel 0x0214AE2C is drawn at the row's first cell and the learn level is drawn on top of it, right-aligned in 2 digit cells ending 4 cells later (cells +3/+4). The JP prefix レベル fills cells 0-2; the ZH prefix 等级 fills only 0-1, so the units digit covered 习 of 等级{01}{01}习得 (owner report: 等级  9得). Moving the digits one cell left (+2/+3, the template's two blank cells) gives 等级 9习得 / 等级15习得. Same right-aligned 1x2-cell digits; every caller of the label is listed (10 literal sites)."
+  },
+  {
+   "file_offset": "0x54486",
+   "old_hex": "0722",
+   "new_hex": "0622",
+   "what": "learn-level digits one cell left: BackStage pilot page ID COMMAND rows 0x02054248",
+   "why": "mov r2, #7 -> #6: SubChara_DrawNumber6 right column 7 -> 6. g_StrLearnLevel 0x0214AE2C is drawn at the row's first cell and the learn level is drawn on top of it, right-aligned in 2 digit cells ending 4 cells later (cells +3/+4). The JP prefix レベル fills cells 0-2; the ZH prefix 等级 fills only 0-1, so the units digit covered 习 of 等级{01}{01}习得 (owner report: 等级  9得). Moving the digits one cell left (+2/+3, the template's two blank cells) gives 等级 9习得 / 等级15习得. Same right-aligned 1x2-cell digits; every caller of the label is listed (10 literal sites)."
+  },
+  {
+   "file_offset": "0x5584C",
+   "old_hex": "721d",
+   "new_hex": "321d",
+   "what": "learn-level digits one cell left: BackStage ID ability page 0x02055794",
+   "why": "add r2, r6, #5 -> #4: SubDraw_Number6d right column i*10+5 -> i*10+4. g_StrLearnLevel 0x0214AE2C is drawn at the row's first cell and the learn level is drawn on top of it, right-aligned in 2 digit cells ending 4 cells later (cells +3/+4). The JP prefix レベル fills cells 0-2; the ZH prefix 等级 fills only 0-1, so the units digit covered 习 of 等级{01}{01}习得 (owner report: 等级  9得). Moving the digits one cell left (+2/+3, the template's two blank cells) gives 等级 9习得 / 等级15习得. Same right-aligned 1x2-cell digits; every caller of the label is listed (10 literal sites)."
+  },
+  {
+   "file_offset": "0x56904",
+   "old_hex": "1922",
+   "new_hex": "1822",
+   "what": "learn-level digits one cell left: BackStage panel ID ABILITY rows 0x02056858",
+   "why": "mov r2, #0x19 -> #0x18: SubDraw_Number6d right column 0x19 -> 0x18. g_StrLearnLevel 0x0214AE2C is drawn at the row's first cell and the learn level is drawn on top of it, right-aligned in 2 digit cells ending 4 cells later (cells +3/+4). The JP prefix レベル fills cells 0-2; the ZH prefix 等级 fills only 0-1, so the units digit covered 习 of 等级{01}{01}习得 (owner report: 等级  9得). Moving the digits one cell left (+2/+3, the template's two blank cells) gives 等级 9习得 / 等级15习得. Same right-aligned 1x2-cell digits; every caller of the label is listed (10 literal sites)."
+  },
+  {
+   "file_offset": "0x56B38",
+   "old_hex": "0722",
+   "new_hex": "0622",
+   "what": "learn-level digits one cell left: BackStage panel ID COMMAND rows 0x02056948",
+   "why": "mov r2, #7 -> #6: SubDraw_Number6d right column 7 -> 6. g_StrLearnLevel 0x0214AE2C is drawn at the row's first cell and the learn level is drawn on top of it, right-aligned in 2 digit cells ending 4 cells later (cells +3/+4). The JP prefix レベル fills cells 0-2; the ZH prefix 等级 fills only 0-1, so the units digit covered 习 of 等级{01}{01}习得 (owner report: 等级  9得). Moving the digits one cell left (+2/+3, the template's two blank cells) gives 等级 9习得 / 等级15习得. Same right-aligned 1x2-cell digits; every caller of the label is listed (10 literal sites)."
   }
  ],
  "_paved_ref_allowlist": {
