@@ -72,7 +72,11 @@ def _break_cost(chars: list[str], i: int, length: int, lim: int) -> float:
     elif c in CLOSERS or c == "…":
         cost = 1.5
     else:
-        cost = 4.0
+        # a break inside a phrase on a short line (捷多成长到极 / 限的…) reads as a
+        # broken line: past 2 cells of slack it costs more than a second
+        # mid-phrase break, so such a line is never traded for a sentence end
+        # further on
+        cost = 4.0 + max(0, lim - length - 2) ** 2
     return cost + 0.15 * (lim - length)
 
 
