@@ -105,8 +105,10 @@ class ObjBank:
     def compose(self, cell: Cell, box: tuple[int, int, int, int], tiles: bytes | bytearray | None = None):
         """Nibble image of ``cell`` inside ``box`` (x0, y0, x1, y1; sprite
         coordinates), per pixel the (tile, y, x) of the topmost OAM tile
-        covering it (None where no non-blank tile covers it) and that OAM's
-        palette bank.  Earlier OAM entries are drawn on top."""
+        covering it (None where no tile covers it, or only a blank tile 0) and
+        that OAM's palette bank.  Earlier OAM entries are drawn on top.  Tile 0
+        counts when it is not blank: the game copies it like any other tile
+        (SpriteS_CopyTilesBoundary), and 4d5.bin's first drawing starts there."""
         tiles = self.data if tiles is None else tiles
         x0, y0, x1, y1 = box
         image = [[0] * (x1 - x0) for _ in range(y1 - y0)]
@@ -116,7 +118,8 @@ class ObjBank:
             tw = o.w // 8
             for j in range(tw * (o.h // 8)):
                 t = cell.slots[o.slot + j]
-                if not 0 < t < self.tile_count:
+                if not 0 <= t < self.tile_count or (t == 0 and not any(
+                        tiles[self.gfx_off:self.gfx_off + 32])):
                     continue
                 for yy in range(8):
                     for xx in range(8):

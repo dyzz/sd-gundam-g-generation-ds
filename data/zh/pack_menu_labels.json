@@ -142,6 +142,16 @@
     {"part": 24, "jp": "ABCマント", "zh": "ABC披风", "background": "marker", "clear": [2, 4, 38, 14], "face_rows": [3, 4, 5, 6, 7, 8, 9, 9, 9, 9],
      "draw": [{"x": 5, "y": 5, "mask": [".##..###...###..#..#....#####.", "#..#.#..#.#....#######..#...#.", "#..#.###..#.....##.#.#..##.##.", "####.#..#.#.....#####...#.#.#.", "#..#.#..#.#....####.#...##.##.", "#..#.###...###..##.#....#...#.", "...............##.#.##.#....##"]}]}
    ]
+  },
+  "214.bin": {
+   "what": "Long-range defence screen (BtlLongRangeDef, main screen): the 散開 / 維持 answer buttons (parts 28-30 / 31-33 = Pack_GetScreen 0x1A-0x1C / 0x1D-0x1F: allowed, selected, greyed; the three are palette variants of the same tiles). Only 開 and 維 differ from Chinese: 散开 / 维持, on the JP 12px grid (x 11 / 27).",
+   "first_part": 28, "last_part": 33, "palette_indices": {"stroke": 15, "shadow": 2},
+   "background_parts": {"face": [28, 31]},
+   "labels": [
+    {"part": 28, "jp": "散開", "zh": "散开", "background": "face", "clear": [26, 2, 40, 14], "draw": [["开", 27, 2]]},
+    {"part": 31, "jp": "維持", "zh": "维持", "background": "face", "clear": [10, 2, 24, 14], "draw": [["维", 11, 2]]}
+   ],
+   "icons": {}
   }
  }
 }
