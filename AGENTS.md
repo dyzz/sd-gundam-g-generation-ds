@@ -225,7 +225,9 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   and the free cells one run above it — gate `idcmd_name_glyphs` (4b); the scan counts the JP bytes the mode0 files keep, read from the
   JP ROM — 2026-12-09: the 予備 caption template lost 説 to an allocation that
   could not see them); never hand out one of those
-  slots to other text.  After editing a name's `zh`, run
+  slots to other text.  A JP-form slot whose every use should read Chinese (DICT_SYS
+  macros included: 反応 → 反应) is redrawn through `utils/idcmd_names.VARIANTS`
+  (docs/TEXT_SYSTEM.md §5 "Variants"), never by editing the read-only macro.  After editing a name's `zh`, run
   `build/generate_idname_glyphs.py --font MZPXorig.ttf --rom <built> --jp <JP ROM>`
   then `build/encode_renderb_names.py`.  The four description banks
   (1da/1db/1df/1e0) and the hangar parts are renderB text too: edit their `zh`

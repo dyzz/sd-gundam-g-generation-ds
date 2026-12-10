@@ -53,6 +53,12 @@ NAME_CODES_MIN = 15
 #: characters drawn with another renderB glyph of the same look (ASCII parens
 #: and plus are the JP names' fullwidth （ ） ＋)
 ALIASES = {"·": "・", "—": "ー", "(": "（", ")": "）", "+": "＋"}
+#: simplified characters that take over the renderB slot of their Japanese form:
+#: the slot is redrawn as the simplified character in the name face, so every
+#: mode0 string that draws it (including the read-only DICT_SYS macros the
+#: battle-effect banks call, e.g. 反応 -> 反应) shows the Chinese form.  The
+#: character is registered whether or not a zh string spells it.
+VARIANTS = {"应": "応"}
 #: characters pinned to one renderB slot: the JP names write the hyphen of
 #: Ex-S / ファッツ-00 with the dash at 338, not the kana ー at 220
 NATIVE_PINS = {"-": 338}

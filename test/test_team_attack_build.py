@@ -44,7 +44,7 @@ def main() -> int:
     fragments = json.loads((REPO / "data/zh/ev_extra_text.json").read_text())
     result = build_team_bank(jp.arm9, mapping, fragments)
     assert result["ram"] == 0x0211C600
-    assert len(result["bytes"]) == 1692
+    assert len(result["bytes"]) == 1688
     assert len(result["bytes"]) % 4 == 0
     assert result["records"] == 49 and len(result["edits"]) == 15
     by_offset = {int(e["offset"], 16): e for e in mapping["entries"]}

@@ -156,7 +156,7 @@ def main() -> int:
     from utils import system_text as ST
     sources = (list(IN.names(chars).values()) + RN.texts(data) + RN.bank_texts(data)
                + [RN.plain(t) for t in GT.renderb_texts()] + ST.renderb_texts(data))
-    need = sorted({IN.ALIASES.get(c, c) for t in sources for c in t})
+    need = sorted({IN.ALIASES.get(c, c) for t in sources for c in t} | set(IN.VARIANTS))
     native = IN.native_slots(data)
     # a fullwidth Latin letter whose halfwidth form is native gets its own slot
     # with the halfwidth glyph: a twin that draws the same but encodes apart
@@ -190,12 +190,14 @@ def main() -> int:
     for c in cjk:                                   # 1. identity reuse
         if c in identity:
             slots[identity[c][0]] = (c, True)
+        elif IN.VARIANTS.get(c) in identity:        # the JP-form slot, redrawn
+            slots[identity[IN.VARIANTS[c]][0]] = (c, True)
     taken = set(slots)
     # 2. canonical: the rest in code-point order (twins last) over the free
     #    slots in ascending order, so the table fills one run from the bottom
     #    and every free cell is left in one run above it (the headroom)
     pool = sorted(s for s in range(224, IN.RENDERB_SLOTS) if s not in taken and poolable(s))
-    todo = [c for c in cjk if c not in identity]
+    todo = [c for c in cjk if c not in identity and IN.VARIANTS.get(c) not in identity]
     if len(todo) > len(pool):
         raise SystemExit(f"{len(todo)} characters need a slot, only {len(pool)} free")
     for c, s in zip(todo, pool):
@@ -231,6 +233,8 @@ def main() -> int:
         if m is None:
             raise SystemExit(f"{c!r} is not in {args.font.name}")
         out[str(s)] = {"char": c, "reuse": reuse, "cell": renderb_cell(m).hex()}
+        if reuse and rc[str(s)].get("char") != c:
+            out[str(s)]["variant_of"] = rc[str(s)]["char"]
     doc = {
         "_about": ("renderB name glyphs for the ID-command names (utils/idcmd_names.py) and "
                    "the renderB names, summaries, labels and description banks "

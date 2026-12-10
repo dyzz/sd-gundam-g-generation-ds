@@ -339,6 +339,13 @@ The translation keeps that design:
   the renderB grammar.  Regenerate with
   `build/generate_idname_glyphs.py --font MZPXorig.ttf --rom <built ROM> --jp <JP ROM>` after a name
   edit adds a character (it keeps existing slots).
+* **Variants** — `utils/idcmd_names.VARIANTS` maps a simplified character to the JP
+  form whose renderB slot it takes over (`应` ← `応`, slot 405): the cell is redrawn as
+  the simplified character and recorded `reuse: true, variant_of: 応`, so every mode0
+  string that draws the slot — including the read-only `DICT_SYS` macros the
+  battle-effect banks call (反応 → 反应) — shows the Chinese form.  A variant is
+  registered whether or not a zh string spells it; gate `idcmd_name_glyphs` accepts
+  exactly these declared identity changes.
 * **Encoding** — registered characters encode as their slot; punctuation, digits and
   Latin letters as the renderB-native glyph; `·` draws with renderB `・` and `—` with
   renderB `ー` (the JP lines use ーー).  No ZH-band atlas token appears in a name, so

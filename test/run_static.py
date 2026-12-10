@@ -4025,7 +4025,8 @@ def gate_trampoline_latin(rep, ctx):
 def gate_idcmd_name_glyphs(rep, ctx):
     """ID-command names draw in the 8x12 renderB name face (utils/idcmd_names.py,
     data/font/idname_glyphs.json).  Teeth: (1) every registered cell is in the
-    ROM's renderB font and every identity-reuse slot really is that character;
+    ROM's renderB font and every identity-reuse slot really is that character
+    (or its Japanese form listed in IN.VARIANTS);
     (2) no OTHER text draws an allocated (non-identity) slot — its old renderB
     glyph is gone, so that text would garble; (3) every translated name in
     data/zh/characters.json is exactly what its IDCmdTable pointer reaches;
@@ -4041,7 +4042,9 @@ def gate_idcmd_name_glyphs(rep, ctx):
     if bad:
         fails.append(f"{len(bad)} registered cell(s) missing from renderB, e.g. slot {bad[0]}")
     lie = [int(k) for k, e in reg.items()
-           if e["reuse"] and (rc.get(k) or {}).get("char") != e["char"]]
+           if e["reuse"] and (rc.get(k) or {}).get("char") != e["char"]
+           and not ((rc.get(k) or {}).get("char") == e.get("variant_of")
+                    == IN.VARIANTS.get(e["char"]))]
     if lie:
         fails.append(f"identity-reuse slot(s) whose renderB identity differs: {lie[:5]}")
     live = IN.live_slots(az, jp_file=ctx["jp_file"])

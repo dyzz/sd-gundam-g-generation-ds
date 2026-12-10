@@ -7653,8 +7653,8 @@
    "pool": "retired_atlas_ev_team",
    "offset": "0x3b8",
    "ram": "0x211c9b8",
-   "bytes": 141,
-   "reserved": 141,
+   "bytes": 140,
+   "reserved": 140,
    "vacated": [],
    "source_offsets": [
     "0x16a94c",
@@ -7668,8 +7668,8 @@
    "date": "2026-10-02",
    "fix": "ev_team_v16_local",
    "pool": "retired_atlas_ev_team",
-   "offset": "0x448",
-   "ram": "0x211ca48",
+   "offset": "0x444",
+   "ram": "0x211ca44",
    "bytes": 129,
    "reserved": 129,
    "vacated": [],
@@ -7680,14 +7680,14 @@
     "0x16aa08"
    ],
    "combination": 8,
-   "file_offset": "0x11ca48"
+   "file_offset": "0x11ca44"
   },
   {
    "date": "2026-10-02",
    "fix": "ev_team_v16_local",
    "pool": "retired_atlas_ev_team",
-   "offset": "0x4cc",
-   "ram": "0x211cacc",
+   "offset": "0x4c8",
+   "ram": "0x211cac8",
    "bytes": 106,
    "reserved": 106,
    "vacated": [],
@@ -7697,14 +7697,14 @@
     "0x16aa5a"
    ],
    "combination": 9,
-   "file_offset": "0x11cacc"
+   "file_offset": "0x11cac8"
   },
   {
    "date": "2026-10-02",
    "fix": "ev_team_v16_local",
    "pool": "retired_atlas_ev_team",
-   "offset": "0x538",
-   "ram": "0x211cb38",
+   "offset": "0x534",
+   "ram": "0x211cb34",
    "bytes": 182,
    "reserved": 182,
    "vacated": [],
@@ -7715,14 +7715,14 @@
     "0x16aaf2"
    ],
    "combination": 10,
-   "file_offset": "0x11cb38"
+   "file_offset": "0x11cb34"
   },
   {
    "date": "2026-10-02",
    "fix": "ev_team_v16_local",
    "pool": "retired_atlas_ev_team",
-   "offset": "0x5f0",
-   "ram": "0x211cbf0",
+   "offset": "0x5ec",
+   "ram": "0x211cbec",
    "bytes": 114,
    "reserved": 114,
    "vacated": [],
@@ -7732,14 +7732,14 @@
     "0x16ab4f"
    ],
    "combination": 11,
-   "file_offset": "0x11cbf0"
+   "file_offset": "0x11cbec"
   },
   {
    "date": "2026-10-02",
    "fix": "ev_team_v16_local",
    "pool": "retired_atlas_ev_team",
-   "offset": "0x664",
-   "ram": "0x211cc64",
+   "offset": "0x660",
+   "ram": "0x211cc60",
    "bytes": 54,
    "reserved": 54,
    "vacated": [],
@@ -7749,7 +7749,7 @@
     "0x16abe0"
    ],
    "combination": 13,
-   "file_offset": "0x11cc64"
+   "file_offset": "0x11cc60"
   },
   {
    "date": "2026-10-03",
@@ -7773,8 +7773,8 @@
    "offset": "0x0",
    "file_offset": "0x11cd80",
    "ram": "0x0211CD80",
-   "bytes": 2120,
-   "reserved": 2120,
+   "bytes": 2124,
+   "reserved": 2124,
    "vacated": [],
    "note": "Win/lose condition and terrain-name bank (utils/system_text.py) in the retired original atlas, between the EV/TEAM bank (ends 0x0211CC9A) and the briefing bank (0x02121000)."
   },
