@@ -12,7 +12,7 @@ This repository is a **Japanese → Simplified-Chinese fan translation** of it: 
 data-driven rebuild that reproduces the shipped translated ROM byte-identically from the
 Japanese ROM plus translation data. The owner of the project is the product owner and
 play-tester; every text surface below was translated except a small owner-approved exempt
-list (start screen, stage-name banners, staff-credit proper nouns, the squad sub-menu's
+list (start screen, stage-name banners, the squad sub-menu's
 compressed tile text, session-number chrome).
 
 ## 2. Game structure (what an agent needs to navigate/test it)
@@ -107,7 +107,7 @@ in encyclopedia data files — edit the pool the screen actually reads.
 
 ## 5. Owner-approved exemptions & conventions (summary)
 
-Kept Japanese: start screen & stage-name banner art, staff-credit studio/person names,
+Kept Japanese: start screen & stage-name banner art,
 squad sub-menu (tile codec), two
 scream onomatopoeia, dev-only debug strings. Everything else is Simplified Chinese with
 mainland-convention terminology (see `TRANSLATION_GUIDE.md`): 高达 for Gundam, 吉翁 for

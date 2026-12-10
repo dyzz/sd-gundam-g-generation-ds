@@ -707,6 +707,11 @@ done" is not a state the gates accept.
   dialogue edits. Credits now show translated roles (staff personal names dropped, as the
   earlier role cards already did), studio names in Latin; headers are full ZH. Treat every
   allowlist entry as a debt to re-check after each capacity breakthrough.
+* **2026-12-10 owner ruling:** credits carry role + personal name + company (SUNRISE /
+  TWO FIVE in Latin), Japanese kanji names in simplified forms, kana given names kept
+  (さとみ / さなえ, Dragon铃木).  Three JP cells were mislabelled in `jp_slot_chars` and only
+  the credits draw them: 1978 滋 (was 濫), 2190 毅 (was 犠, the real 犠 is 577), 2193 俣
+  (was 倶) — 堀口 滋, 福本 毅, 武士俣 尚也.
 
 ### D8. Empty-segment separators are load-bearing (the NT对应机/NT对应机 bleed)
 * **Believed:** when a re-encoded special-ability/defense record (`1df`/`1e0`) had fewer
