@@ -332,15 +332,17 @@ def main() -> int:
 
     eff_runs = {int(r["off"], 16) for r in W.command_effects(rom)}
     f1db = rom.file("1db.bin")
+    eff_bounds = W.effect_bank_offsets(rom.arm9, "1db.bin", len(f1db))
+    eff_recs = list(zip(eff_bounds, eff_bounds[1:]))
     d = _j("zh/files/battle/command_effects.json")
     total = matched = 0
     notes = []
     for e in d["edits"]:
         total += 1
-        if _bank_match("1db", f1db, e, eff_runs, []):
+        if _bank_match("1db", f1db, e, eff_runs, eff_recs):
             matched += 1
         else:
-            notes.append(f"1db@{e['offset']}: no matching run")
+            notes.append(f"1db@{e['offset']}: outside runs/records")
     rep.add("command_effects (1db)", total, matched, notes)
 
     specials = W.special_records(rom)

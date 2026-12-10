@@ -220,6 +220,23 @@ def cutin_records(rom: GameROM) -> list[dict]:
 # ---------------------------------------------------------------------------
 # special abilities / defenses (1df / 1e0 global records + per-unit linkage)
 # ---------------------------------------------------------------------------
+def effect_bank_offsets(arm9: bytes, fname: str, file_len: int) -> list[int]:
+    """Record offsets of effect bank ``fname`` (1da/1db/1df/1e0) plus the
+    end sentinel, read from its two arm9 table copies (which must agree)."""
+    n = L.EFFECT_BANK_RECORDS[fname] + 1
+    copies = []
+    for tab in L.EFFECT_BANK_OFFTABS[fname]:
+        words = [u32(arm9, tab + 4 + 4 * k) for k in range(n)]
+        if words[0] != 0 or any(b < a for a, b in zip(words, words[1:])) \
+                or words[-1] > file_len:
+            raise ValueError(f"{fname}: offset table {tab:#x} is not a monotonic "
+                             f"run of {n} offsets inside the file")
+        copies.append(words)
+    if copies[0] != copies[1]:
+        raise ValueError(f"{fname}: the two offset-table copies disagree")
+    return copies[0]
+
+
 def _offtab_records(rom: GameROM, offtab: int, fname: str, count_hint: int = 512):
     """Records of a bank addressed by a u32 offset table in arm9 (monotonic,
     ending at/before the file size).

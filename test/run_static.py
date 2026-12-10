@@ -4778,13 +4778,34 @@ def gate_effect_line_stops(rep, ctx):
                         f"{fname} rec#{k}: line {len(slots)} glyphs / {w}px exceeds the "
                         f"drawer budget ({EFFECT_LINE_GLYPH_BUDGET} glyphs / "
                         f"{EFFECT_LINE_PX_BUDGET}px)")
+    # every effect bank (1da/1db too): the packed build moves records, so each
+    # record, found through BOTH arm9 table copies, keeps at least JP's stops
+    # (2026-12-10: an in-place {00} trim shifted 可用NT武器 one byte into the
+    # previous 1da record, so six records opened mid-token)
+    from utils.extract.walkers import effect_bank_offsets
+    nall = 0
+    for fname in ("1da.bin", "1db.bin", "1df.bin", "1e0.bin"):
+        dz, dj = ctx["cand_file"](fname), ctx["jp_file"](fname)
+        try:
+            oz = effect_bank_offsets(az, fname, len(dz))
+            oj = effect_bank_offsets(aj, fname, len(dj))
+        except ValueError as e:
+            problems.append(str(e))
+            continue
+        for k in range(len(oj) - 1):
+            nall += 1
+            sz = dz[oz[k]:oz[k + 1]].count(b"\x00\x03")
+            sj = dj[oj[k]:oj[k + 1]].count(b"\x00\x03")
+            if sz < sj:
+                problems.append(f"{fname} rec#{k} @{oz[k]:#x}: {sz} `00 03` stop(s) < JP's {sj}")
     if problems:
         rep.add("effect_line_stops", False,
-                f"{len(problems)} special-box record defect(s): " + "; ".join(problems[:8]))
+                f"{len(problems)} effect-bank record defect(s): " + "; ".join(problems[:8]))
     else:
         rep.add("effect_line_stops", True,
                 f"{nrec} special ability/defense records keep the drawer's stop topology; "
-                f"{nlines} re-encoded lines within 26 glyphs / 208px")
+                f"{nlines} re-encoded lines within 26 glyphs / 208px; all {nall} "
+                f"1da/1db/1df/1e0 records keep JP's stops through both table copies")
 
 
 # =============================================================================

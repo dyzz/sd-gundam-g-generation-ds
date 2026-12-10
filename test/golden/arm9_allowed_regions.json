@@ -312,11 +312,6 @@
    "what": "cut-in quote offset table incl. the file-size sentinel (grown records repointed)"
   },
   {
-   "lo": "0x1775C8",
-   "hi": "0x177670",
-   "what": "ability-text bank offset-table words (relocated ability text blocks)"
-  },
-  {
    "lo": "0x177E80",
    "hi": "0x177EAC",
    "what": "free-battle stage-name (44a.bin) offset-table words: ten string offsets + file size (rebuilt translated name list; count word unchanged)"
@@ -325,11 +320,6 @@
    "lo": "0x177EE0",
    "hi": "0x177F20",
    "what": "development-tree system-name (b40.bin) offset-table words: fifteen string offsets + file size (rebuilt translated name list; count word unchanged)"
-  },
-  {
-   "lo": "0x178278",
-   "hi": "0x17827C",
-   "what": "special-ability name-offset word (points one name into reclaimed dead space)"
   },
   {
    "lo": "0x186C77",
@@ -425,6 +415,46 @@
    "lo": "0x1B6128",
    "hi": "0x1B6DA0",
    "what": "tail tables between the panel tables and the appended payload (pointer repoints)"
+  },
+  {
+   "lo": "0x1775CC",
+   "hi": "0x1777CC",
+   "what": "1da.bin record-offset table copy 1 (packed effect bank, utils/data_files.bank_layout)"
+  },
+  {
+   "lo": "0x177F34",
+   "hi": "0x178134",
+   "what": "1da.bin record-offset table copy 2 (packed effect bank, utils/data_files.bank_layout)"
+  },
+  {
+   "lo": "0x17716C",
+   "hi": "0x177570",
+   "what": "1db.bin record-offset table copy 1 (packed effect bank, utils/data_files.bank_layout)"
+  },
+  {
+   "lo": "0x177960",
+   "hi": "0x177D64",
+   "what": "1db.bin record-offset table copy 2 (packed effect bank, utils/data_files.bank_layout)"
+  },
+  {
+   "lo": "0x176D80",
+   "hi": "0x177168",
+   "what": "1df.bin record-offset table copy 1 (packed effect bank, utils/data_files.bank_layout)"
+  },
+  {
+   "lo": "0x1781A8",
+   "hi": "0x178590",
+   "what": "1df.bin record-offset table copy 2 (packed effect bank, utils/data_files.bank_layout)"
+  },
+  {
+   "lo": "0x176D10",
+   "hi": "0x176D7C",
+   "what": "1e0.bin record-offset table copy 1 (packed effect bank, utils/data_files.bank_layout)"
+  },
+  {
+   "lo": "0x178138",
+   "hi": "0x1781A4",
+   "what": "1e0.bin record-offset table copy 2 (packed effect bank, utils/data_files.bank_layout)"
   }
  ],
  "forbidden": [

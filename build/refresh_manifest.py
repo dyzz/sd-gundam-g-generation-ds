@@ -39,7 +39,9 @@ def main():
     comps = manifest['components']
     changed = []
 
-    a9 = arm9_layout.build_arm9(bytes(game.arm9), verify=False)
+    jp_arm9 = bytes(game.arm9)
+    a9 = arm9_layout.build_arm9(jp_arm9, verify=False,
+                                jp_file=lambda n: rom.get_file(game, n))
     if comps.get('arm9') != sha1(a9):
         comps['arm9'] = sha1(a9)
         changed.append('arm9')
@@ -55,7 +57,7 @@ def main():
 
     for name in sorted(data_files.DATA_FILE_TABLES):
         jp = rom.get_file(game, name)
-        built = data_files.build_data_file(name, jp, verify=False)
+        built = data_files.build_data_file(name, jp, verify=False, jp_arm9=jp_arm9)
         if comps.get(name) != sha1(built):
             comps[name] = sha1(built)
             changed.append(name)

@@ -56,9 +56,9 @@ def main() -> int:
         for rec in doc["edits"]:
             if "zh_hex" not in rec:
                 continue
+            # a record may outgrow its JP run: the build repacks the bank
+            # (utils/data_files.bank_layout) and fails if the file overflows
             new = RN.encode_bank(rec["zh"], data)
-            if len(new) > rec["size"]:
-                raise SystemExit(f"{name}@{rec['offset']}: {len(new)} B > its {rec['size']}-byte slot")
             if new.hex() != rec["zh_hex"]:
                 changed += 1
                 rec["zh_hex"] = new.hex()

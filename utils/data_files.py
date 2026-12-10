@@ -9,7 +9,10 @@ Their translation data lives under ``data/zh/files/`` in seven JSON layouts:
   * ``edits``         — in-place rewrites of a fixed-layout text bank: each edit
                         re-encodes ``zh`` (utils.text_codec) at ``offset`` and
                         0x00-pads it to the original run's ``size``; the file
-                        keeps its JP length.
+                        keeps its JP length.  The four effect banks
+                        (1da/1db/1df/1e0) are packed instead (``bank_layout``):
+                        an edit may outgrow its run, records are repacked and
+                        the arm9 offset tables rewritten.
   * ``cutin_groups``  — full rebuild of the battle cut-in quote bank: the file is
                         the concatenation of all records, each ``header`` +
                         encoded ``zh`` + terminator ``00 03 00 01`` + zero padding
@@ -270,16 +273,92 @@ def _write_padded(buf: bytearray, offset: int, payload: bytes, size: int, where:
     buf[offset:offset + size] = payload + b"\x00" * (size - len(payload))
 
 
-def _build_edits(table: dict, jp: bytes) -> bytes:
-    """In-place text-bank rewrite."""
+def _canonical_record(rec: bytes) -> bytes:
+    """An effect-bank record in the JP's own grammar: a line ends ``00 03``, so a
+    zero run in front of a ``03`` carries one zero (in-place payloads padded it
+    to their slot), and the record keeps one trailing zero at most.  The
+    drawers find line k by scanning for the k-th ``00 03`` and draw a line up to
+    its first ``00``, so the rendering is unchanged (a 2-byte token never has a
+    0x00 low byte)."""
+    out = bytearray()
+    i = 0
+    while i < len(rec):
+        b = rec[i]
+        if b >= 0xE0 and i + 1 < len(rec):
+            out += rec[i:i + 2]
+            i += 2
+            continue
+        if b == 0:
+            j = i
+            while j < len(rec) and rec[j] == 0:
+                j += 1
+            keep = 1 if j == len(rec) or rec[j] == 0x03 else j - i
+            out += b"\0" * keep
+            i = j
+            continue
+        out.append(b)
+        i += 1
+    return bytes(out)
+
+
+def bank_layout(table: dict, jp: bytes, jp_arm9: bytes) -> tuple[bytes, list[int]]:
+    """Packed effect bank (1da/1db/1df/1e0) and its record offsets + end sentinel.
+
+    Every edit lies inside one JP record (the arm9 offset tables give the
+    records).  A payload up to its JP ``size`` is written in place, 0x00-padded
+    as before; a longer one grows its record.  Each record is then brought to
+    the JP grammar (``_canonical_record``) and the records are concatenated on
+    4-byte boundaries, followed by the JP bytes past the last record; the file
+    keeps its JP size (the loaders place the banks back to back).  The same
+    function feeds the builder and utils.arm9_layout's table writer, so the two
+    table copies always match the bytes."""
+    from .extract.walkers import effect_bank_offsets
+
+    name = table["file"]
+    bounds = effect_bank_offsets(jp_arm9, name, len(jp))
     buf = bytearray(jp)
-    is_bank = table["file"] in BANK_SURFACE_FILES
+    grown: dict[int, tuple[bytes, int]] = {}
+    for rec in table["edits"]:
+        off, size = int(rec["offset"], 16), rec["size"]
+        where = f"{name} edit @{rec['offset']}"
+        if "zh_hex" not in rec:
+            raise ValueError(f"{where}: trampoline-surface record must carry zh_hex")
+        k = max(i for i, b in enumerate(bounds[:-1]) if b <= off)
+        if off + size > bounds[k + 1]:
+            raise ValueError(f"{where}: edit spans the JP record end {bounds[k + 1]:#x}")
+        payload = _record_bytes(rec, "renderb")
+        if len(payload) <= size:
+            buf[off:off + size] = payload + b"\0" * (size - len(payload))
+        else:
+            grown[off] = (payload, size)
+    out = bytearray()
+    offsets = []
+    for a, b in zip(bounds, bounds[1:]):
+        rec, pos = bytearray(), a
+        for off in sorted(o for o in grown if a <= o < b):
+            payload, size = grown[off]
+            rec += buf[pos:off] + payload
+            pos = off + size
+        rec += buf[pos:b]
+        offsets.append(len(out))
+        out += _canonical_record(bytes(rec))
+        out += b"\0" * (-len(out) % 4)
+    offsets.append(len(out))
+    out += jp[bounds[-1]:]
+    if len(out) > len(jp):
+        raise ValueError(f"{name}: packed bank {len(out)} B exceeds its JP size {len(jp)} B")
+    return bytes(out) + b"\0" * (len(jp) - len(out)), offsets
+
+
+def _build_edits(table: dict, jp: bytes, jp_arm9: bytes | None = None) -> bytes:
+    """In-place text-bank rewrite (effect banks: packed, see bank_layout)."""
+    if table["file"] in BANK_SURFACE_FILES:
+        if jp_arm9 is None:
+            raise ValueError(f"{table['file']}: the packed effect bank needs the JP arm9")
+        return bank_layout(table, jp, jp_arm9)[0]
+    buf = bytearray(jp)
     for rec in table["edits"]:
         off = int(rec["offset"], 16)
-        if is_bank and "zh_hex" not in rec:
-            raise ValueError(
-                f"{table['file']} edit @{rec['offset']}: trampoline-surface record "
-                "must carry zh_hex (see BANK_SURFACE_FILES note)")
         where = f"{table['file']} edit @{rec['offset']}"
         payload = _record_bytes(rec, text_surface(table["file"]))
         if table["file"] in BTLLINE_FILES and len(payload) <= rec["size"]:
@@ -438,7 +517,8 @@ def _expected_sha1(name: str) -> str | None:
     return manifest.get("components", {}).get(name)
 
 
-def build_data_file(name: str, jp_bytes: bytes, verify: bool = True) -> bytes:
+def build_data_file(name: str, jp_bytes: bytes, verify: bool = True,
+                    jp_arm9: bytes | None = None) -> bytes:
     """Rebuild translated data file ``name`` from its Japanese original bytes.
 
     Deterministic and self-checking: the result is asserted against the
@@ -451,7 +531,10 @@ def build_data_file(name: str, jp_bytes: bytes, verify: bool = True) -> bytes:
     table = _load_table(relpath)
     if table["file"] != name:
         raise ValueError(f"{relpath} rebuilds {table['file']!r}, not {name!r}")
-    out = _BUILDERS[table["format"]](table, jp_bytes)
+    if name in BANK_SURFACE_FILES:
+        out = _build_edits(table, jp_bytes, jp_arm9)
+    else:
+        out = _BUILDERS[table["format"]](table, jp_bytes)
     if verify:
         want = _expected_sha1(name)
         got = hashlib.sha1(out).hexdigest()

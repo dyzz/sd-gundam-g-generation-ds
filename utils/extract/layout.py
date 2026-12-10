@@ -106,9 +106,21 @@ SPECIAL_DEFENSE_FILE = "1e0.bin"
 # ---------------------------------------------------------------------------
 ABILITY_CARD_OFFTAB = 0x1775C8   # count(u32=129) + u32[129] record offsets -> 1da.bin
 ABILITY_CARD_FILE = "1da.bin"
-COMMAND_EFFECT_FILE = "1db.bin"  # fixed layout, records read at precomputed
-                                 # offsets (no discovered index table; text runs
-                                 # are enumerated by the tokenizer)
+COMMAND_EFFECT_FILE = "1db.bin"  # records via the offset tables below (the
+                                 # dump still lists its text runs by tokenizer)
+
+# Every effect bank is addressed by TWO arm9 copies of a count-prefixed u32
+# offset table, one per reader (status screen / in-battle info screen); the
+# first RECORDS+1 words after the count run monotonic from 0 and end on the
+# last record's end (the words after them are unrelated data).  The build
+# repacks the banks (utils/data_files.bank_layout) and rewrites both copies.
+EFFECT_BANK_OFFTABS = {
+    "1da.bin": (0x1775C8, 0x177F30),
+    "1db.bin": (0x177168, 0x17795C),
+    "1df.bin": (0x176D7C, 0x1781A4),
+    "1e0.bin": (0x176D0C, 0x178134),
+}
+EFFECT_BANK_RECORDS = {"1da.bin": 127, "1db.bin": 256, "1df.bin": 249, "1e0.bin": 26}
 
 # ---------------------------------------------------------------------------
 # barks (battle voice lines)

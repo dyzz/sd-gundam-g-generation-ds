@@ -253,6 +253,25 @@ def _apply_cutin_offsets(img: _Image, data_dir: Path):
     img.put_u32(L.CUTIN_RESOURCE_SIZE_WORD, pos, "cut-in resource size")
 
 
+def _apply_effect_bank_offsets(img: _Image, data_dir: Path, jp_file):
+    """Both arm9 offset-table copies of each packed effect bank, derived from
+    the same bank_layout the file builder uses (the cut-in lesson: a table is
+    never maintained by hand)."""
+    from . import data_files
+
+    for name in sorted(data_files.BANK_SURFACE_FILES):
+        if jp_file is None:
+            raise ValueError("build_arm9: the packed effect banks need the JP data files")
+        jp = jp_file(name)
+        table = _load(data_dir, "zh/files/" + data_files.DATA_FILE_TABLES[name])
+        _, offsets = data_files.bank_layout(table, jp, img.jp)
+        for tab in L.EFFECT_BANK_OFFTABS[name]:
+            for k, off in enumerate(offsets):
+                site = tab + 4 + 4 * k
+                img.put_u32(site, off, f"{name} record offset {k}",
+                            expect_old=struct.unpack_from("<I", img.jp, site)[0])
+
+
 def _apply_bio_offsets(img: _Image, data_dir: Path):
     """Write both encyclopedia bio offset tables DERIVED from the bio banks.
 
@@ -628,7 +647,7 @@ def _validate_input(jp: bytes):
 
 
 def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
-               verify: bool = True) -> bytes:
+               verify: bool = True, jp_file=None) -> bytes:
     """Assemble the translated code binary from the original Japanese one.
 
     Parameters
@@ -656,6 +675,7 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     _apply_parts(img, data_dir)
     _apply_cutin_offsets(img, data_dir)
     _apply_bio_offsets(img, data_dir)
+    _apply_effect_bank_offsets(img, data_dir, jp_file)
     _apply_ui(img, data_dir)
     _apply_placements(img, data_dir)
     _apply_event_blocks(img, data_dir)
