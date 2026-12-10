@@ -1,6 +1,6 @@
 {
  "file": "478.bin",
- "what": "In-combat force-HUD faction-table BG tiles (engine-B BG, char base 0, raw 4bpp): 戦艦/自軍/友軍/敵軍 repainted to 战舰/自军/友军/敌军; 战舰 is drawn without the stock dark drop-shadow, while the three faction rows retain a rebuilt 1 px right/down shadow.",
+ "what": "In-combat force-HUD faction-table BG tiles (engine-B BG, char base 0, raw 4bpp): 戦艦/自軍/友軍/敵軍 repainted to 战舰/我军/友军/敌军 (owner ruling 2026-12-10 自军→我军: 我 is the runtime-atlas cell at x 144, one pixel right of 友/敌, because tile 0x1A left of it is shared with the blank fourth row); 战舰 is drawn without the stock dark drop-shadow, while the three faction rows retain a rebuilt 1 px right/down shadow.",
  "format": "graphics",
  "regions": [
   {
@@ -16,16 +16,28 @@
    "zh_hex": "243333f32433f3ff2433f3332433f3332433f3332433f3ff243333332433333333333ff3ff333f3ff333f333f333f3f3f3333ffffff333f33333333333333333f3ff3f3f333f3f3f33ff3f3f333f3ff3333f3f3ff3f3ff3333333333333333333f3f33333f3f33333f333333f3f33333f3f33333f3ff33333333333333333333"
   },
   {
+   "offset": "0x97c",
+   "size": 20,
+   "jp_hex": "33f33233332f3233ffffffff2f2222f22f3333f3",
+   "zh_hex": "ffff2ff3222f22f3332f33f3ffffffff222f22f2"
+  },
+  {
    "offset": "0x990",
    "size": 64,
    "jp_hex": "55555555222222223333333333f3ffff33f322223223ffff3233f2223233f3ff555555552222222233333333ffffff322f22f232ffff2f322ff22233ffff3233",
-   "zh_hex": "55555555222222223333333333f3ffff33f3222232f332f33223ffff3233222f555555552222222233333333ffffff322222f2323233f332ffff2f3222222233"
+   "zh_hex": "555555552222222233333333f2f2ffff22ff222232f232f3ff2fffff2222222f555555552222222233333333ffffff322222f2323233f332ffff2f3222222233"
+  },
+  {
+   "offset": "0xa30",
+   "size": 28,
+   "jp_hex": "ffffffff2f2222f2ffffffff2f2222f22f3333f3ffffffff22222222",
+   "zh_hex": "332f33f333ff2ff3ff2f2223222f33f3332f332ff32fff2223222232"
   },
   {
    "offset": "0xa50",
    "size": 64,
    "jp_hex": "3233f3223233f3ff3233232232f3ffff322322223233333332333333333333332ff23233ffff32332f223233ffffff322f2222322f3333332233333333333333",
-   "zh_hex": "3233f3223233ffff3233222232f3ffff322322223233333332333333333333332f333333ffff2f332f222233ffffff322f2222322f3333332233333333333333"
+   "zh_hex": "f232f322f232ffff2f3222222fffffff2f2f2222f222333323323333333333332f333333ffff2f332f222233ffffff322f2222322f3333332233333333333333"
   },
   {
    "offset": "0xaf0",

@@ -3,11 +3,12 @@
  "what": "OBJ-bank banner and label sprites (battle phase banners, turn banner, hit/critical pop-ups, defeat banner, development-tree hint). build/generate_obj_labels.py redraws only the characters that differ from Chinese, inside the JP drawing's own tiles, styled from the JP pixels (per-row fill / outline / shadow indices).",
  "files": {
   "4a2.bin": {
-   "what": "Phase banners 自軍/敵軍/友軍/第三軍 攻撃開始 → 自军/敌军/友军/第三军 攻击开始 (攻撃開始 tiles are shared by all four).",
-   "style": {"outline": [3], "shadow": [1, 2], "shadow_offset": [1, 1], "shadow_dither": true, "outline_diagonal": true},
+   "what": "Phase banners 自軍/敵軍/友軍/第三軍 攻撃開始 → 我军/敌军/友军/第三军 攻击开始 (攻撃開始 tiles are shared by all four; 自军 → 我军 per owner ruling 2026-12-10).",
+   "style": {"smooth_fill": true, "clear_strays": true, "outline": [3], "shadow": [1, 2], "shadow_offset": [1, 1], "shadow_dither": true, "outline_diagonal": true},
    "glyphs": [
     {"jp": "撃", "zh": "击", "anim": 0, "cell": 12, "box": [0, -13, 25, 19], "core": [1, -11, 24, 17], "keep_edge": [0, 0], "embolden": 0.02, "threshold": 0.5},
     {"jp": "開", "zh": "开", "anim": 0, "cell": 12, "box": [25, -13, 51, 19], "keep_edge": [0, 1], "embolden": 0.02, "threshold": 0.5},
+    {"jp": "自", "zh": "我", "anim": 0, "cell": 12, "box": [-103, -13, -72, 19], "keep_edge": [0, 1], "embolden": 0.02, "threshold": 0.5},
     {"jp": "軍", "zh": "军", "anim": 0, "cell": 12, "box": [-72, -13, -43, 19], "keep_edge": [1, 0], "embolden": 0.02, "threshold": 0.5},
     {"jp": "敵", "zh": "敌", "anim": 1, "cell": 12, "box": [-103, -13, -72, 19], "keep_edge": [0, 1], "embolden": 0.02, "threshold": 0.5},
     {"jp": "軍", "zh": "军", "anim": 1, "cell": 12, "box": [-72, -13, -43, 19], "core": [-71, -10, -44, 17], "keep_edge": [1, 0], "embolden": 0.02, "threshold": 0.5},
@@ -17,7 +18,7 @@
   },
   "4a1.bin": {
    "what": "Turn banner ターン → 回合 (italic; the 64x32 sprite has blank slots at x -20..-13 above and below the middle band, so the two characters sit either side of that gap).",
-   "style": {"outline": [3], "shadow": [1, 2], "shadow_offset": [1, 1], "shadow_dither": true, "outline_diagonal": true},
+   "style": {"smooth_fill": true, "outline": [3], "shadow": [1, 2], "shadow_offset": [1, 1], "shadow_dither": true, "outline_diagonal": true},
    "glyphs": [
     {"jp": "ター", "zh": "回", "anim": 0, "cell": 7, "box": [-52, -31, -20, 1], "core": [-43, -21, -22, -3], "embolden": 0, "threshold": 0.5, "shear": 0.15},
     {"jp": "ーン", "zh": "合", "anim": 0, "cell": 7, "box": [-20, -31, 12, 1], "core": [-12, -21, 10, -3], "embolden": 0, "threshold": 0.5, "shear": 0.15}

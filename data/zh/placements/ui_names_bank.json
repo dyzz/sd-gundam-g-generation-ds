@@ -151,8 +151,8 @@
   },
   {
    "offset": "0x11F",
-   "text": "自军战斗力上升",
-   "payload_hex": "a7e0d2e1f7e6a4d5aee0ff00000000"
+   "text": "我军战斗力上升",
+   "payload_hex": "87e0d2e1f7e6a4d5aee0ff00000000"
   },
   {
    "offset": "0x12E",
@@ -201,8 +201,8 @@
   },
   {
    "offset": "0x1AD",
-   "text": "自军{SLOT:238}{SLOT:244}回复",
-   "payload_hex": "a7e0d2e00ee01488e162000000"
+   "text": "我军{SLOT:238}{SLOT:244}回复",
+   "payload_hex": "87e0d2e00ee01488e162000000"
   },
   {
    "offset": "0x1BA",
@@ -451,8 +451,8 @@
   },
   {
    "offset": "0x44F",
-   "text": "自军S{SLOT:244}&反应{SLOT:2034}",
-   "payload_hex": "a7e0d208e014e073e3fee0b5e712000000"
+   "text": "我军S{SLOT:244}&反应{SLOT:2034}",
+   "payload_hex": "87e0d208e014e073e3fee0b5e712000000"
   },
   {
    "offset": "0x460",
@@ -521,8 +521,8 @@
   },
   {
    "offset": "0x51B",
-   "text": "自军{SLOT:238}{SLOT:244}完全回复",
-   "payload_hex": "a7e0d2e00ee014e183b788e16200000000"
+   "text": "我军{SLOT:238}{SLOT:244}完全回复",
+   "payload_hex": "87e0d2e00ee014e183b788e16200000000"
   },
   {
    "offset": "0x52C",
@@ -536,8 +536,8 @@
   },
   {
    "offset": "0x560",
-   "text": "自军S{SLOT:244}完全回复",
-   "payload_hex": "a7e0d208e014e183b788e1620000000000"
+   "text": "我军S{SLOT:244}完全回复",
+   "payload_hex": "87e0d208e014e183b788e1620000000000"
   },
   {
    "offset": "0x571",
@@ -897,7 +897,7 @@
   {
    "offset": "0x1180",
    "text": "1db.bin record 106",
-   "payload_hex": "e18ce555e6f8a7e0d2b7e1220003e242e390e6f802889c0003e486bcdb88c5db9ae0e80003e071fb5de70601e31ee1e8e071030003f170e071fb5d000300",
+   "payload_hex": "e18ce555e6f887e0d2b7e1220003e242e390e6f802889c0003e486bcdb88c5db9ae0e80003e071fb5de70601e31ee1e8e071030003f170e071fb5d000300",
    "source": "battle/command_effects.json#106"
   },
   {

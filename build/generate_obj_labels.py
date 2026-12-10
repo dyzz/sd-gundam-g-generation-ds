@@ -95,6 +95,23 @@ def row_modes(image, values: set[int]) -> dict[int, int]:
     return modes
 
 
+def smooth_fills(modes: dict[int, int]) -> dict[int, int]:
+    """The fill gradient without single-row dips: a JP row whose most common
+    fill is the dark bevel under the horizontal strokes above it (自軍 row 6 ->
+    index 8 between rows of 14) is not part of the gradient, and the redrawn
+    glyph painted with it showed a dark line across 军.  A row darker than both
+    neighbours takes the darker neighbour; a top row darker than the row below
+    it (JP outline row, the redrawn glyph reaches it) takes that row's fill."""
+    ys = sorted(modes)
+    out = dict(modes)
+    for a, y, b in zip(ys, ys[1:], ys[2:]):
+        if modes[y] < modes[a] and modes[y] < modes[b]:
+            out[y] = min(modes[a], modes[b])
+    if len(ys) > 1 and modes[ys[0]] < modes[ys[1]]:
+        out[ys[0]] = out[ys[1]]
+    return out
+
+
 def nearest(modes: dict[int, int], y: int, default: int) -> int:
     if y in modes:
         return modes[y]
@@ -115,6 +132,8 @@ def paint(bank: ObjBank, tiles: bytearray, entry: dict, g: dict, font: Path,
     background = int(style.get("background", 0))
     fill_set = set(range(1, 16)) - outline_set - shadow_set - {background}
     fills = row_modes(image, fill_set)
+    if style.get("smooth_fill"):
+        fills = smooth_fills(fills)
     outlines = row_modes(image, outline_set)
     shadows = row_modes(image, shadow_set)
 
@@ -235,6 +254,68 @@ def paint_canvas(canvas: list[list[int]], entry: dict, label: dict) -> None:
                 canvas[y + dy][x + dx] = shadow
 
 
+def clear_strays(bank: ObjBank, tiles: bytearray, entry: dict, written: dict) -> int:
+    """Blank the JP outline/shadow pixels a redraw leaves behind: the JP glyph's
+    outline reaches a pixel or two past the box (撃's left edge beside 攻, 敵's
+    right shadow), and keep_edge keeps the box's edge columns.  With the JP
+    stroke gone they stand alone and read as burrs.  A pixel within 3 px of a
+    glyph box goes to 0 when it is outline or shadow with no fill (outline: no
+    fill or outline for shadow) within 2 px, repeated until nothing changes.  A
+    tile pixel is left alone if blanking it would touch fill in any drawing that
+    shows the tile.  Returns the number of tile pixels blanked."""
+    style = entry.get("style", {})
+    outline_set, shadow_set = set(style.get("outline", [])), set(style.get("shadow", []))
+    background = int(style.get("background", 0))
+    fill_set = set(range(1, 16)) - outline_set - shadow_set - {background}
+    by_cell: dict = {}
+    for g in entry["glyphs"]:
+        by_cell.setdefault((g["anim"], g["cell"]), []).append(g["box"])
+    keep: set = set()
+    blanked: set = set()
+    while True:
+        todo = {}
+        for (ai, ci), boxes in by_cell.items():
+            cell = bank.anims[ai][ci]
+            full = bank.cell_box(cell)
+            image, owner, _ = bank.compose(cell, full, tiles)
+            H, W = len(image), len(image[0])
+
+            def near(x, y, values):
+                return any(image[yy][xx] in values
+                           for yy in range(max(0, y - 2), min(H, y + 3))
+                           for xx in range(max(0, x - 2), min(W, x + 3)))
+            for x0, y0, x1, y1 in boxes:
+                for y in range(max(0, y0 - full[1] - 3), min(H, y1 - full[1] + 3)):
+                    for x in range(max(0, x0 - full[0] - 3), min(W, x1 - full[0] + 3)):
+                        v, o = image[y][x], owner[y][x]
+                        if o is None or o in keep:
+                            continue
+                        if (v in outline_set and not near(x, y, fill_set)) or \
+                                (v in shadow_set and not near(x, y, fill_set | outline_set)):
+                            todo[o] = v
+        if not todo:
+            return len(blanked)
+        before = bytes(tiles)
+        for t, yy, xx in todo:
+            set_pixel(tiles, bank.gfx_off, t, yy, xx, background)
+        for ai, ci, box, a, b, banks in changed_drawings(bank, before, bytes(tiles)):
+            _, owner, _ = bank.compose(bank.anims[ai][ci], box, before)
+            for y, row in enumerate(b):
+                for x, v in enumerate(row):
+                    if v == a[y][x]:
+                        continue
+                    touch = any(a[yy][xx] in fill_set
+                                for yy in range(max(0, y - 1), min(len(a), y + 2))
+                                for xx in range(max(0, x - 1), min(len(row), x + 2)))
+                    if touch:
+                        keep.add(owner[y][x])
+        for o in todo:
+            if o in keep:
+                set_pixel(tiles, bank.gfx_off, *o, todo[o])
+            else:
+                blanked.add(o)
+
+
 def changed_drawings(bank: ObjBank, before: bytes, after: bytes):
     out = []
     for ai, cells in enumerate(bank.anims):
@@ -296,6 +377,8 @@ def main() -> int:
             info = paint(bank, tiles, entry, g, args.font, atlas, slots, written)
             print(f"  {name} {g['jp']} → {g['zh']} (anim {g['anim']}): core {info['core']}, "
                   f"tiles {info['tiles']}")
+        if entry.get("style", {}).get("clear_strays"):
+            print(f"  {name}: {clear_strays(bank, tiles, entry, written)} stray JP pixel(s) blanked")
         zh = bytes(tiles)
         for ai, ci, box, a, b, banks in changed_drawings(bank, jp, zh):
             sheets.append((name, ai, ci, bank, a, b, banks))
