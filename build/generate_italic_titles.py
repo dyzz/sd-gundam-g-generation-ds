@@ -125,7 +125,15 @@ def ramp(canvas, box, bg, rows):
         out.append(value)
         last = value
     first = next(v for v in out if v is not None)
-    return [first if v is None else v for v in out]
+    out = [first if v is None else v for v in out]
+    # A row darker than both neighbours is a sampling artefact, not part of the
+    # gradient: the JP row held mostly the anti-aliased lower edges of the
+    # horizontal strokes above it (SEモード row 4 -> index 5), and the Chinese
+    # strokes painted with it showed a dark line across the title.
+    for i in range(1, len(out) - 1):
+        if out[i] < out[i - 1] and out[i] < out[i + 1]:
+            out[i] = min(out[i - 1], out[i + 1])
+    return out
 
 
 def paint_title(canvas, title: dict, font_path: Path, cfg: dict) -> dict:
