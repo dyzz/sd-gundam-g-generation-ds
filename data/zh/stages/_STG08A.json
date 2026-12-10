@@ -1,7 +1,7 @@
 {
  "file": "_STG08A.bin",
  "source_size": 54800,
- "built_size": 59114,
+ "built_size": 59132,
  "edits": [
   {
    "jp_offset": "0x1705",
@@ -1197,15 +1197,15 @@
    "jp_offset": "0xacd2",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "如今已改名为绿洲、{00}成了提坦斯的一大据点……",
-   "zh_hex": "15e928e820e96cea02e8cde7feeb56ea970200e9c2e80ee9f2e8ffea18eafae7ece91ae9e9eabd090900000000000000"
+   "zh_text": "如今已改名为青色绿洲、{00}成了提坦斯的一大据点……",
+   "zh_hex": "15e928e820e96cea02e8cde7fee785eb85eb56ea970200e9c2e80ee9f2e8ffea18eafae7ece91ae9e9eabd090900000000000000"
   },
   {
    "jp_offset": "0xad0a",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "再过不久、就将进入绿洲的警戒线了。",
-   "zh_hex": "15e86cec06e7f1e35502e959e950ec0de85eeb56ea97eafaebc7e4f3eb4ae80e0300000000"
+   "zh_text": "再过不久、就将进入青色绿洲的{00}警戒线了。",
+   "zh_hex": "15e86cec06e7f1e35502e959e950ec0de85ee785eb85eb56ea97eafa00ebc7e4f3eb4ae80e0300000000"
   },
   {
    "jp_offset": "0xad3f",
@@ -1603,8 +1603,8 @@
    "jp_offset": "0xb642",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "……阿伽玛、已抵达绿洲的警戒线上。",
-   "zh_hex": "150909ec51e837ead802e96ce9d8ec05eb56ea97eafaebc7e4f3eb4ae7ef030000000000"
+   "zh_text": "……阿伽玛、已抵达青色绿洲的{00}警戒线上。",
+   "zh_hex": "150909ec51e837ead802e96ce9d8ec05e785eb85eb56ea97eafa00ebc7e4f3eb4ae7ef030000000000"
   },
   {
    "jp_offset": "0xb678",
@@ -1792,8 +1792,8 @@
    "jp_offset": "0xbb8c",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "欢迎来到绿洲、布莱特中佐。",
-   "zh_hex": "15e58fe749d9e886eb56ea9702e96feb98eaccc0a3030000000000000000"
+   "zh_text": "欢迎来到青色绿洲、布莱特中佐。",
+   "zh_hex": "15e58fe749d9e886e785eb85eb56ea9702e96feb98eaccc0a3030000000000000000"
   },
   {
    "jp_offset": "0xbbb9",
