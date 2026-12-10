@@ -212,6 +212,11 @@
    "what": "ability learn-level getter bounds check (suppresses out-of-table garbage)"
   },
   {
+   "lo": "0x09A1DC",
+   "hi": "0x09A1E0",
+   "what": "1dd bark loader literal: load buffer + return base re-aimed at the ledger 1dd buffer 0x0211BDFC"
+  },
+  {
    "lo": "0x0A0400",
    "hi": "0x0A0404",
    "what": "memcpy veneer literal repoint (wild-source guard trampoline)"
@@ -292,9 +297,24 @@
    "what": "UI-dictionary base pointer (decoder table entry 1)"
   },
   {
+   "lo": "0x16BCD4",
+   "hi": "0x16BCDC",
+   "what": "resource-size words of 0.bin / 1.bin (grown bark banks)"
+  },
+  {
    "lo": "0x16C444",
    "hi": "0x16C448",
    "what": "cut-in quote resource size word (grown quote bank)"
+  },
+  {
+   "lo": "0x16C448",
+   "hi": "0x16C450",
+   "what": "resource-size words of 1dd.bin / 1de.bin (grown bark banks)"
+  },
+  {
+   "lo": "0x16C94C",
+   "hi": "0x16C950",
+   "what": "resource-size word of 31e.bin (bark weapon-insert names, built index + names)"
   },
   {
    "lo": "0x16C964",
@@ -305,6 +325,11 @@
    "lo": "0x16EE00",
    "hi": "0x16EE04",
    "what": "unit bio resource size word (grown c4b.bin bank; mirrors the cut-in size word)"
+  },
+  {
+   "lo": "0x16EE10",
+   "hi": "0x16EE14",
+   "what": "resource-size word of c4f.bin (grown bark bank)"
   },
   {
    "lo": "0x16EEA8",
@@ -320,6 +345,26 @@
    "lo": "0x177EE0",
    "hi": "0x177F20",
    "what": "development-tree system-name (b40.bin) offset-table words: fifteen string offsets + file size (rebuilt translated name list; count word unchanged)"
+  },
+  {
+   "lo": "0x1788D8",
+   "hi": "0x1789A8",
+   "what": "bark c4f.bin record offset table (grown records repacked)"
+  },
+  {
+   "lo": "0x178BFC",
+   "hi": "0x178DA0",
+   "what": "bark 1.bin record offset table (grown records repacked)"
+  },
+  {
+   "lo": "0x179D7C",
+   "hi": "0x17AFC4",
+   "what": "bark 1de.bin record offset table (grown records repacked)"
+  },
+  {
+   "lo": "0x17C8C8",
+   "hi": "0x183B3C",
+   "what": "bark 0.bin record offset table (build repacks grown records, utils/data_files.bark_layout)"
   },
   {
    "lo": "0x186C77",

@@ -57,6 +57,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import struct
 from functools import lru_cache
 from pathlib import Path
 
@@ -561,6 +562,35 @@ def _build_name_list(table: dict, jp: bytes) -> bytes:
     return system_text.build_name_file(table, jp)[0]
 
 
+def _build_weapon_list(table: dict, jp: bytes) -> bytes:
+    """31e.bin (format "weapon_list"): the u16 index (one name offset per weapon
+    id, JP's id -> JP-name mapping kept), then every distinct name 00-terminated
+    in JP order, the file padded to 4 bytes.  Names grow freely up to the
+    reader's buffer (layout.WEAPON_LIST_FILE_MAX)."""
+    from .extract import layout as LX
+    from .extract.walkers import weapon_list_index
+    index = weapon_list_index(jp)
+    zh = {int(r["offset"], 16): _record_bytes(r, text_surface(table["file"]))
+          for r in table["records"]}
+    missing = sorted(set(index) - set(zh))
+    if missing:
+        raise ValueError(f"31e: no zh record for JP name offset(s) {[hex(o) for o in missing]}")
+    head = 2 * len(index)
+    names, where = bytearray(), {}
+    for off in sorted(set(index)):
+        payload = zh[off]
+        if not payload or b"\0" in payload:
+            raise ValueError(f"31e@0x{off:X}: name must be non-empty with no 00 byte")
+        where[off] = head + len(names)
+        names += payload + b"\0"
+    out = bytearray(struct.pack(f"<{len(index)}H", *(where[o] for o in index)))
+    out += names
+    out += b"\0" * (-len(out) % 4)
+    if len(out) > LX.WEAPON_LIST_FILE_MAX:
+        raise ValueError(f"31e: {len(out)} B exceeds its 0x{LX.WEAPON_LIST_FILE_MAX:X}-byte load buffer")
+    return bytes(out)
+
+
 _BUILDERS = {
     "name_list": _build_name_list,
     "edits": _build_edits,
@@ -571,6 +601,7 @@ _BUILDERS = {
     "settings_graphics": _build_settings_graphics,
     "save_load_graphics": _build_save_load_graphics,
     "bio_bank": _build_bio_bank,
+    "weapon_list": _build_weapon_list,
 }
 
 

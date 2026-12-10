@@ -170,7 +170,7 @@ reproduction + shipped-byte analysis; enforced by `bank_onebyte_regression` and
 | stage dialogue (`data/zh/stages/*`) | renderA-direct | safe (atlas low slots) |
 | barks (`data/zh/files/barks/*`) | renderA-direct | safe |
 | cut-ins (`1dc.bin`) | renderA-direct | safe |
-| library banks (`324/c4b/31e`) | renderA-direct | safe |
+| library banks (`324/c4b`), bark weapon names (`31e`) | renderA-direct | safe |
 | hangar parts (`b6e/b6f`) | **trampoline** (mode0, DICT_SYS macros; `utils/extract/walkers.parts`) | renderB only: `zh` is renderB text (`utils/renderb_names.encode_bank`), encoded at build time; the 予備 spares keep their JP bytes |
 | briefing blobs (`data/zh/placements/briefing_blobs.json`) | renderA-direct | safe (0x09 '…' padding is canonical) |
 | idcmd detail pool (`data/zh/placements/idcmd_detail_pool.json`) | renderA-direct | safe |
@@ -255,11 +255,14 @@ Each sub-line is introduced by a `05 .. 00 06 ..` sub-header; the gap between a 
 terminator and the next sub-header is **all-0x00 in the original**. The live renderer does
 not skip stray bytes there: a single non-zero gap byte makes it fold the next header's
 `0x05` into a bogus 2-byte token and the following sub-line renders as JP-atlas garble.
-Edits are size-locked in place; decode/verify per sub-line (header → its `00 03 00 0X`),
-because a record's byte budget can span several sub-lines.
+An edit that fits its JP run is written in place; a longer one grows its record, and the build
+repacks the file through its arm9 offset table (`utils/data_files.bark_layout`; record < 256 B,
+the readers' buffers in `utils/extract/layout.BARK_*`). Decode/verify per sub-line (header → its
+`00 03 00 0X`); gates `battle_voice_structure` / `bark_framing` / `bark_lines` pair JP and ZH
+records through each ROM's own table.
 
 Inside a sub-line `BtlLine_Next` reads `00 03` as a row break and `00 04` as **insert the
-current weapon's name** (31e.bin via `g_BtlWeaponNameIdx`): `[W]！/やっちゃえ！！` is
+current weapon's name** (31e.bin via `g_BtlWeaponNameIdx`; the names are the battle weapon-name translations, `data/zh/files/library/weapon_names.json`, format `weapon_list`): `[W]！/やっちゃえ！！` is
 `00 04 06 00 03 …`. A translation must keep every JP `00 04` (161 lines once lost it and
 showed a bare 「！上啊！！」; gate `bark_lines`) and the row breaks that keep each row
 within 18 codes. In the zh text the insert is `{00}·` and the break `{00}。`.

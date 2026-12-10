@@ -67,7 +67,7 @@ MODE1_ONLY = {
     "files/library/character_bios.json": "encyclopedia biographies",
     "files/library/unit_bios.json": "encyclopedia biographies",
     "files/system/44a.json": "FreeBattle_DrawStageNames, font mode 1",
-    "files/library/weapon_names.json": "encyclopedia weapon list (31e, renderA-direct)",
+    "files/library/weapon_names.json": "bark weapon-insert names (31e, renderA-direct)",
     "team_attack.json": "special TEAM attack dialogue (stage-surface bank)",
     "ui.json": "DICT_TEXT string edits (the mode1 dictionary); labels are annotations",
 }

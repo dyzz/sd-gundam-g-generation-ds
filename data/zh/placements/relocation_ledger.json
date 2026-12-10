@@ -7859,10 +7859,23 @@
    "offset": "0x0",
    "file_offset": "0x11b0a0",
    "ram": "0x0211B0A0",
-   "bytes": 4444,
-   "reserved": 4444,
+   "bytes": 3420,
+   "reserved": 3420,
    "vacated": [],
    "note": "ID-command effect-detail overflow pool (utils/idcmd_details.py), the rest of hole A of the retired original atlas after the renderB extension tier, up to the engine-A clamp cave (0x0211C1FC). Records are reached only through the detail offset table (base 0x020F9048 + u32). The 25 details formerly in resident_caves moved here or into the original pool; their resident entries were dropped."
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "bark_1dd_load_buffer",
+   "pool": "bark_1dd_buffer",
+   "source": "zh/files/barks/1dd.json",
+   "offset": "0x0",
+   "file_offset": "0x11bdfc",
+   "ram": "0x0211BDFC",
+   "bytes": 1024,
+   "reserved": 1024,
+   "vacated": [],
+   "note": "Load buffer of the special-trigger bark bank 1dd.bin: the loader 0x0209A0AC reads the whole file to its literal (file 0x9A1DC, JP 0x02340000, a shared battle scratch whose bytes past JP's 804 are not proven free) and returns that base + the record offset; the literal is re-aimed here so the bank may grow to 1 KB. Last 1 KB of the ID-detail overflow pool (hole A of the retired atlas, no reader); runtime-written, image bytes unchanged."
   }
  ]
 }

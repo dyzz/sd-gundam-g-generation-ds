@@ -158,7 +158,7 @@ The cut-in quote offset table is NOT data: it is derived at build time from
 The story/briefing `0x15…00 00` blocks embedded in arm9: `{offset, length, zh,
 payload_hex}`, byte-length-locked. Keys pair with `data/jp/event_text.json`.
 After the `0x15` each line is either inline text ending in `00`, or a pointer
-line `[u32 address][0x01 pads]00` whose address (RAM `0x02121000..0x0212A8FC`,
+line `[u32 address][0x01 pads]00` whose address (RAM `0x02121000..0x0212B3D8`,
 resident pool B = `placements/briefing_blobs.json`) holds the text; the briefing
 hook (cave `0x18F480`, literals at arm9 `0x18F4C4`) recognises a pointer line by
 its first u32 falling in that range. `utils.text_codec.iter_event_lines` splits
@@ -213,7 +213,8 @@ offsets into arm9, or bank-relative for the autoload banks):
 
 | layout | used by | model |
 |---|---|---|
-| `edits` | bark banks `0/1/1dd/1de/c4f`, `1db`, `1df`, `1e0`, `31e`, `b6f`, `1da` | in-place runs: re-encode `zh` at `offset`, 0x00-pad to `size`. The mode0 files (`1da` `1db` `1df` `1e0`, `b6e` `b6f`) are renderB text: `zh` in the notation of `utils/renderb_names.encode_bank`; the four description banks also commit its encoding as `zh_hex` (build input, refreshed by `build/encode_renderb_names.py`) |
+| `edits` | bark banks `0/1/1dd/1de/c4f`, `1db`, `1df`, `1e0`, `b6f`, `1da` | runs: re-encode `zh` at `offset`, 0x00-pad to `size`; the bark banks and the four description banks lay records out through their arm9 offset tables, so an edit longer than `size` grows its record (`utils/data_files.bark_layout` / `bank_layout`, tables rewritten at build time). The mode0 files (`1da` `1db` `1df` `1e0`, `b6e` `b6f`) are renderB text: `zh` in the notation of `utils/renderb_names.encode_bank`; the four description banks also commit its encoding as `zh_hex` (build input, refreshed by `build/encode_renderb_names.py`) |
+| `weapon_list` | `31e` | one record per JP name offset (`offset`, `zh`): the build writes the u16 index (JP's weapon-id → name mapping) and the 00-terminated names packed after it, padded to 4 bytes, plus the resource-size word |
 | `cutin_groups` | `1dc` | whole-file rebuild: per record `header` + encoded `zh` + terminator `00 03 00 01` + 4-byte alignment padding; the arm9 offset table is derived from this file at build time |
 | `table` | `b6e` | fixed-total-size name table rebuilt from entries at explicit offsets; `name_offset_words` patches the mirroring arm9 table; an entry with `jp_off`/`jp_len` and no `zh` keeps its JP bytes (the 10 予備 spares) |
 | `bio_bank` | `324`, `c4b` | fixed-total-size encyclopedia banks rebuilt from encoded biographies at explicit record offsets |

@@ -860,7 +860,8 @@ RES_ID_TABLE = (0x1B1FA8, 0x1B3BA8)
 # bio offset tables (rebuilt by the build) and JP data/code-ptr tables (incl.
 # the stage-script handler table @0x192C58 and the roster map) — only the bio
 # offtab windows may differ from JP.
-BIO_OFFTAB_WINDOWS = ((0x191BDC, 0x191BDC + 240 * 4, "unit bio offtab + sentinel"),
+BIO_OFFTAB_WINDOWS = ((0x191B9E, 0x191B9E + 28 * 2, "1dd bark u16 offtab + sentinel"),
+                      (0x191BDC, 0x191BDC + 240 * 4, "unit bio offtab + sentinel"),
                       (0x191FA0, 0x191FA0 + 275 * 4, "char bio offtab + sentinel"))
 
 # Special-ability (1df) / special-defense (1e0) banks: record offset tables in
@@ -2710,13 +2711,41 @@ def gate_battle_voice_structure(rep, ctx):
         word = struct.unpack_from("<I", ctx["a9"], LX.FILE_SIZE_TABLE + 4 * int(fn[:-4], 16))[0]
         if word != len(oz):
             problems.append(f"{fn}: resource-size word {word:#x} != file length {len(oz):#x}")
+    lit = struct.unpack_from("<I", ctx["a9"], LX.BARK_1DD_LOAD_LITERAL)[0]
+    if lit != LX.BARK_1DD_BUFFER[0]:
+        problems.append(f"1dd: loader literal {lit:#x} is not its 1 KB buffer "
+                        f"{LX.BARK_1DD_BUFFER[0]:#x}")
+    # 31e: the 00 04 insert's weapon names — the build writes the u16 index
+    from utils.extract.walkers import weapon_list_index
+    wj, wz = ctx["jp_file"](LX.WEAPON_LIST_FILE), ctx["cand_file"](LX.WEAPON_LIST_FILE)
+    ij, iz = weapon_list_index(wj), weapon_list_index(wz)
+    head = 2 * len(iz)
+    if len(iz) != len(ij):
+        problems.append(f"31e: {len(iz)} index entries, JP has {len(ij)}")
+    else:
+        bad = [k for k, o in enumerate(iz)
+               if not (head <= o < len(wz)) or wz[o] == 0 or (o > head and wz[o - 1] != 0)]
+        share = {}
+        for a, b in zip(ij, iz):
+            share.setdefault(a, set()).add(b)
+        split = [hex(a) for a, bs in share.items() if len(bs) > 1]
+        if bad:
+            problems.append(f"31e: index entries {bad[:6]} do not point at a name start")
+        if split:
+            problems.append(f"31e: JP names {split[:4]} split over several ZH names")
+    if len(wz) > LX.WEAPON_LIST_FILE_MAX:
+        problems.append(f"31e: {len(wz)} B exceeds its {LX.WEAPON_LIST_FILE_MAX} B load buffer")
+    word = struct.unpack_from("<I", ctx["a9"], LX.FILE_SIZE_TABLE + 4 * 0x31E)[0]
+    if word != len(wz):
+        problems.append(f"31e: resource-size word {word:#x} != file length {len(wz):#x}")
     if problems:
         rep.add("battle_voice_structure", False, "; ".join(problems[:6]))
     else:
         rep.add("battle_voice_structure", True,
                 f"{len(BATTLE_VOICE_FILES)} battle-voice files: {checked} records keep JP's "
                 f"sub-headers / ends / prefixes through their offset tables ({grown} grown, "
-                f"all within their readers' limits; size words == file lengths)")
+                f"all within their readers' limits; size words == file lengths); 31e's "
+                f"{len(iz)}-entry weapon index points at name starts")
 
 
 def gate_bark_framing(rep, ctx):
@@ -2799,9 +2828,14 @@ def gate_bark_lines(rep, ctx):
     MsgWin clamp (a row with a weapon insert leaves room for the name: at most
     max(4, JP) other codes).  Sub-lines pair in order inside each record (the
     text after each 00 06 sub-header), records through the offset tables."""
+    from utils.extract.walkers import weapon_list_index
     expand_z = text_codec.make_macro_expander(ctx["a9"], UI_DICT_OFF)
     expand_j = text_codec.make_macro_expander(ctx["jp_a9"], UI_DICT_OFF)
     lost, wide, nsub = [], [], 0
+    # the widest weapon name the 00 04 insert can draw (31e, codes)
+    wz = ctx["cand_file"]("31e.bin")
+    name_w = max(_bark_rows(wz[o:wz.index(b"\0", o)] + b"\0\x01", 0, expand_z)[0][0]
+                 for o in set(weapon_list_index(wz)))
     for fn in BATTLE_VOICE_FILES:
         if ctx["jp_file"](fn) is None or ctx["cand_file"](fn) is None:
             continue
@@ -2820,7 +2854,7 @@ def gate_bark_lines(rep, ctx):
                 jw = max([c for c, w in rj if w] or [0])
                 for c, w in rz:
                     lim = max(BARK_WEAPON_ROW_SLACK, jw) if w else BARK_ROW_CODES
-                    if c > lim:
+                    if c > lim or (w and c + w * name_w > BARK_ROW_CODES):
                         wide.append(f"{fn}@0x{zo + hz:X} ({c}{'+W' if w else ''} > {lim})")
     if lost or wide:
         rep.add("bark_lines", False,
@@ -2831,7 +2865,7 @@ def gate_bark_lines(rep, ctx):
     else:
         rep.add("bark_lines", True,
                 f"{nsub} bark sub-lines: every JP weapon insert kept, every row within "
-                f"the 18-code MsgWin clamp")
+                f"the 18-code MsgWin clamp (with the widest weapon name, {name_w} codes)")
 
 
 def _decode_block_text(payload: bytes, cm: Charmap):
@@ -5884,27 +5918,13 @@ def gate_zh_prose_registered_glyphs(rep, ctx):
             n += 1
             scan(f"stage_titles {e['id']}", bytes.fromhex(e["payload_hex"]))
     # text-encoded banks: literal hanzi go through the encoder (registry-only);
-    # an explicit {SLOT:n} bypasses it.  31e @0x0 is the bank's index-like
-    # header (see weapon_names.json "note"), kept byte-exact, not prose.
+    # an explicit {SLOT:n} bypasses it.
     for rel in ("files/library/character_bios.json", "files/library/unit_bios.json",
                 "files/library/weapon_names.json", *(f"files/barks/{p.name}" for p in
                                                       sorted((zh / "files/barks").glob("*.json")))):
         doc = json.loads((zh / rel).read_text())
         for rec in doc.get("records", []) + doc.get("edits", []):
             if not isinstance(rec.get("zh"), str) or "zh_hex" in rec:
-                continue
-            if rel.endswith("weapon_names.json") and rec.get("offset") == "0x0":
-                # the header bytes are the JP file's own; the names after it
-                # are prose: a native hanzi token there differs from the JP byte
-                from utils import data_files
-                raw = data_files._record_bytes(rec, data_files.text_surface(doc["file"]))
-                jp = ctx["jp_file"](doc["file"])
-                n += 1
-                for o, tok, ln in text_codec.iter_tokens(raw):
-                    if (ln == 2 and 0xE000 <= tok < 0xF000 and native_hanzi(tok - 0xDF20)
-                            and raw[o:o + 2] != jp[o:o + 2]):
-                        bad.append(f"{rel}@0x0+{o:#x}: slot {tok - 0xDF20} "
-                                   f"({cm.slot_to_char[tok - 0xDF20]})")
                 continue
             n += 1
             for m in re.finditer(r"\{SLOT:(\d+)\}", rec["zh"]):

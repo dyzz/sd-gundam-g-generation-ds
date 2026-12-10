@@ -397,7 +397,7 @@ def rendered_width(data: bytes, advance: int, expander=None, _depth: int = 0) ->
 #: fixup then skips the source to its NUL.  The four bounds are u32 literals at
 #: BRIEFING_HOOK_LITERALS (source lo, source hi, pointer lo, pointer hi).
 BRIEFING_SOURCE_RANGE = (0x021985A4, 0x021ACE30)
-BRIEFING_POINTER_RANGE = (0x02121000, 0x0212A8FC)
+BRIEFING_POINTER_RANGE = (0x02121000, 0x0212B3D8)      # pool B, whole
 BRIEFING_HOOK_LITERALS = 0x18F4C4          # arm9 file offset
 #: The EV03 decoder entry cave (code_patches 0x11CD00) resolves exactly these
 #: four inline pointers into the EV-extra bank (data/zh/ev_extra_text.json,

@@ -292,6 +292,22 @@ def _apply_bark_offsets(img: _Image, data_dir: Path, jp_file):
                 struct.pack_into(fmt, img.buf, site, off)
         size_word = L.FILE_SIZE_TABLE + 4 * int(name[:-4], 16)
         img.put_u32(size_word, len(data), f"{name} resource size", expect_old=len(jp))
+    # 1dd loads whole to one literal (also its records' return base): its own buffer
+    img.put_u32(L.BARK_1DD_LOAD_LITERAL, L.BARK_1DD_BUFFER[0], "1dd load buffer",
+                expect_old=0x02340000)
+
+
+def _apply_weapon_list_size(img: _Image, data_dir: Path, jp_file):
+    """31e.bin's resource-size word (the bark weapon-insert loader reads the
+    file whole by it): the built weapon list's length."""
+    from . import data_files
+
+    name = L.WEAPON_LIST_FILE
+    jp = jp_file(name)
+    table = _load(data_dir, "zh/files/" + data_files.DATA_FILE_TABLES[name])
+    data = data_files._build_weapon_list(table, jp)
+    img.put_u32(L.FILE_SIZE_TABLE + 4 * int(name[:-4], 16), len(data),
+                f"{name} resource size", expect_old=len(jp))
 
 
 def _apply_bio_offsets(img: _Image, data_dir: Path):
@@ -699,6 +715,7 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     _apply_bio_offsets(img, data_dir)
     _apply_effect_bank_offsets(img, data_dir, jp_file)
     _apply_bark_offsets(img, data_dir, jp_file)
+    _apply_weapon_list_size(img, data_dir, jp_file)
     _apply_ui(img, data_dir)
     _apply_placements(img, data_dir)
     _apply_event_blocks(img, data_dir)

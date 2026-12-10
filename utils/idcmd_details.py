@@ -10,7 +10,7 @@ Source of truth: ``data/zh/idcmd_details.json`` (``details[].zh`` per didx,
 record and lays them out, in didx order with identical texts shared, first in
 the original pool (file 0xF9449..0xFC650, placement ``idcmd_detail_pool``)
 and then in the overflow pool in hole A of the retired JP atlas (file
-0x11B0A0..0x11C1FC, placement ``idcmd_detail_overflow``, ledger pool
+0x11B0A0..0x11BDFC, placement ``idcmd_detail_overflow``, ledger pool
 ``OVERFLOW_POOL``).  ``build/encode_idcmd_details.py`` writes both placements
 and ``characters.json`` ``detail_offsets``; gate ``idcmd_detail_integrity``
 checks the built records against this source.
@@ -28,7 +28,8 @@ SOURCE_REL = "zh/idcmd_details.json"
 RAM_BASE = 0x02000000
 DETAIL_BASE = L.DETAIL_OFFTAB                 # file offset the u32 offsets count from
 PRIMARY = (0xF9449, 0xFC650)                  # file span of the original pool
-OVERFLOW = (0x11B0A0, 0x11C1FC)               # hole A tail (retired JP atlas)
+OVERFLOW = (0x11B0A0, 0x11BDFC)               # hole A tail (retired JP atlas); the last
+#                                               1 KB up to 0x11C1FC is the 1dd bark load buffer
 OVERFLOW_POOL = "retired_atlas_idcmd_details"
 PRIMARY_REL = "zh/placements/idcmd_detail_pool.json"
 OVERFLOW_REL = "zh/placements/idcmd_detail_overflow.json"

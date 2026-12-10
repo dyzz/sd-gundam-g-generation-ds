@@ -574,22 +574,28 @@ def bios(rom: GameROM, kind: str) -> list[dict]:
     return out
 
 
+def weapon_list_index(data: bytes) -> list[int]:
+    """31e.bin's u16 index: name offsets, one per weapon id (the bark ``00 04``
+    insert reads ``index[id]``, BtlLine_Next 0x02065820).  The first word is
+    also the end of the index (the first name follows it)."""
+    n = u16(data, 0) // 2
+    return [u16(data, 2 * i) for i in range(n)]
+
+
 def weapon_list(rom: GameROM) -> list[dict]:
-    """31e.bin — the encyclopedia weapon-name list (00-separated names).  The
-    file opens with a glyph-priming/index blob (a systematic kana/kanji table,
-    not a real name) that draws out-of-atlas slots (>= 2196); mark it
-    reachable:False like the stage/event walkers so downstream (gates, the
-    phase-2 exporter) skips it while the dump stays honest."""
+    """31e.bin — the weapon names the battle-voice ``00 04`` insert draws
+    (renderA, mode1): a u16 index (``weapon_list_index``), then 00-terminated
+    names.  One entry per distinct name offset, with the weapon ids that
+    point at it."""
     data = rom.file(L.WEAPON_LIST_FILE)
+    ids: dict[int, list[int]] = {}
+    for i, off in enumerate(weapon_list_index(data)):
+        ids.setdefault(off, []).append(i)
     out = []
-    for s, ln in text_runs(data):
-        run = data[s:s + ln]
-        entry = {"off": _hex(s), "len": ln,
-                 "text": decode_text(rom, run, "stage", rom.expand)}
-        if any(slot >= L.TRAMPOLINE_SPLIT
-               for slot, _ in glyph_stream(rom, run, "stage")):
-            entry["reachable"] = False
-        out.append(entry)
+    for off in sorted(ids):
+        ln = data.index(b"\0", off) - off
+        out.append({"off": _hex(off), "len": ln, "ids": ids[off],
+                    "text": decode_text(rom, data[off:off + ln], "stage", rom.expand)})
     return out
 
 

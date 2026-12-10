@@ -26,7 +26,7 @@ OVERFLOW_ABOUT = (
     "pool (idcmd_detail_pool.json), packed by build/encode_idcmd_details.py from "
     "data/zh/idcmd_details.json and reached through the detail offset table "
     "(characters.json detail_offsets). Hole A of the retired original 12x12 atlas "
-    "(file 0x11B0A0..0x11C1FC, after the renderB extension tier), ledger pool "
+    "(file 0x11B0A0..0x11BDFC, after the renderB extension tier), ledger pool "
     "retired_atlas_idcmd_details. Surface: stage (mode1 detail panel).")
 
 

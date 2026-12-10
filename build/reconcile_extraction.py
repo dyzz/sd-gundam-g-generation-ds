@@ -424,12 +424,15 @@ def main() -> int:
     d = _j("zh/files/library/weapon_names.json")
     total = matched = 0
     notes = []
-    for e in d["edits"]:
+    for e in d["records"]:
         total += 1
         if int(e["offset"], 16) in wl:
             matched += 1
         else:
             notes.append(f"31e@{e['offset']}: not a name start")
+    for off in sorted(wl - {int(e["offset"], 16) for e in d["records"]}):
+        total += 1
+        notes.append(f"31e@0x{off:X}: JP name without a zh record")
     rep.add("weapon_names (31e)", total, matched, notes)
 
     # Gallery title translations are intentionally normalized: data/zh carries

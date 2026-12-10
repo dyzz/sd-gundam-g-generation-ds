@@ -55,7 +55,7 @@ six coupled gallery resources:
 | `1dc.bin` | 23,944 → **27,852** | combat **cut-in famous lines** (名台詞; grown +3,908 B; each record keeps its JP `00 05 <face>` header, arm9 offset table rewritten) |
 | `1df.bin` | 3,344 | special-**ability** name records (RAM-resident from boot @ `0x0235992C`) |
 | `1e0.bin` | 1,088 | special-**defense** descriptions (RAM base `0x023594EC`) |
-| `31e.bin` | 2,432 | weapon-name encyclopedia copy (⚠ NOT read in battle — battle reads arm9 pools) |
+| `31e.bin` | 2,432 | weapon names of the battle-voice `00 04` insert (u16 index + names; read whole into BtlLine_Next's 0x1000-byte stack buffer — the battle nameplates read arm9 pools) |
 | `324.bin` | 58,272 | character/unit encyclopedia (図鑑) biography text |
 | `c4b.bin` | 42,252 | encyclopedia (図鑑) text sibling of `324.bin` (dict-compressed JP → all-atlas ZH re-encode) |
 | `388.bin` | 832 | captain-badge BG tiles (format id 0x000A, 4bpp raw tiles — graphics, not text) |

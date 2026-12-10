@@ -130,15 +130,19 @@ BARK_FILES = ("0.bin", "1.bin", "1dd.bin", "1de.bin", "c4f.bin")
 # the last offset the file length (u16 for 1dd).  Readers take a record's length
 # as (tab[i+1]-tab[i]) & 0xFF, so a record (padding included) stays under 256 B.
 # 0 / 1de / 1 read ONE record by offset (0/1de into the 0x400-byte file scratch
-# at 0x0239F590); c4f loads whole to 0x023BF800 and copies a record to
-# 0x023BFFA8, which ARM7 code bounds at 0x023C0000; 1dd loads whole into the
-# battle-scene buffer at 0x02340000 (not proven larger than JP).  The build
+# at 0x0239F590; 1 into the whole-file load buffer *0x021B1E28, which also takes
+# all of 1da.bin, 4044 B, 0x020556B0); c4f loads whole to 0x023BF800 and copies a record to
+# 0x023BFFA8, which ARM7 code bounds at 0x023C0000; 1dd loads whole to the
+# literal BARK_1DD_LOAD_LITERAL (JP: the shared battle scratch 0x02340000, not
+# proven free past JP's 804 B), re-aimed at the ledger's 1 KB 1dd buffer.  The build
 # repacks a file whose record grows (utils/data_files.bark_layout) and rewrites
 # its table and its resource-size word.
 BARK_OFFTABS = {"0.bin": (0x17C8C4, 4), "1.bin": (0x178BF8, 4), "1de.bin": (0x179D78, 4),
                 "c4f.bin": (0x1788D4, 4), "1dd.bin": (0x191B9C, 2)}
-BARK_RECORD_MAX = {"0.bin": 252, "1de.bin": 252, "1.bin": 168, "c4f.bin": 88, "1dd.bin": 252}
-BARK_FILE_MAX = {"c4f.bin": 0x023BFFA8 - 0x023BF800, "1dd.bin": 0x324}
+BARK_RECORD_MAX = {"0.bin": 252, "1de.bin": 252, "1.bin": 252, "c4f.bin": 88, "1dd.bin": 252}
+BARK_1DD_LOAD_LITERAL = 0x9A1DC          # file offset; loader 0x0209A0AC, also its return base
+BARK_1DD_BUFFER = (0x0211BDFC, 0x400)    # ledger pool bark_1dd_buffer
+BARK_FILE_MAX = {"c4f.bin": 0x023BFFA8 - 0x023BF800, "1dd.bin": BARK_1DD_BUFFER[1]}
 FILE_SIZE_TABLE = 0x16BCD4       # u32 resource size per file id (the hex file name)
 # record grammar: 00 05 <voiceset u16> 00 06 <char_id u16> <text runs...>
 # terminated 00 03 00 01 (sub-lines separated by 00 03 / 00 04 page controls)
@@ -155,7 +159,9 @@ CHAR_BIO_FILE, UNIT_BIO_FILE = "324.bin", "c4b.bin"
 # bank's byte length, alongside the offset-table sentinels
 CHAR_BIO_SIZE_WORD = 0x16C964    # u32 == len(324.bin)
 UNIT_BIO_SIZE_WORD = 0x16EE00    # u32 == len(c4b.bin)
-WEAPON_LIST_FILE = "31e.bin"     # encyclopedia weapon-name list (00-separated)
+WEAPON_LIST_FILE = "31e.bin"     # bark weapon-insert names: u16 index + 00-terminated names
+#: 31e is read whole into BtlLine_Next's 0x1000-byte stack buffer (sp+4, frame 0x1004)
+WEAPON_LIST_FILE_MAX = 0x1000
 PART_NAME_OFFTAB = 0x16B474      # u32[41] -> b6e.bin (40 parts + sentinel)
 PART_CAP_OFFTAB = 0x16B518      # u32[41] -> b6f.bin
 PART_COUNT = 41

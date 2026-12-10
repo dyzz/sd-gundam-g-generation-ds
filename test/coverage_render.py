@@ -233,7 +233,8 @@ def iter_corpus(rom_path: Path):
         if not p.exists():
             continue
         doc = json.loads(p.read_text())
-        recs = doc.get("edits") or doc.get("groups") or doc.get("entries") or []
+        recs = (doc.get("edits") or doc.get("records") or doc.get("groups")
+                or doc.get("entries") or [])
         for r in recs:
             if not isinstance(r, dict):
                 continue

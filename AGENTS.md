@@ -132,8 +132,10 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   exactly that (a 4-byte address read as glyph tokens), silently redirecting 14 briefing
   lines into the wrong string (2026-12-07; restored from 3e19ff2^).  Every tool that edits
   event payloads goes through `iter_event_lines`; gate `briefing_pointer_targets` checks
-  every built pointer lands on a string start (or after its 0x01 pads).  Pool B is full
-  (~55 B of holes): an entry's blobs are contiguous, so a rewrite must fit its own span.
+  every built pointer lands on a string start (or after its 0x01 pads).  The pointer
+  window covers all of pool B (0x02121000..0x0212B3D8): an entry that outgrows its span
+  moves to the pool's free tail and its pointer line is re-aimed (address bytes never
+  0x00 / 0x15).
 * Never emit 2-byte tokens with low byte 0x00; 0x15-low only outside stage scripts.
 * Digits/`+`/`%` on trampoline surfaces: use the ZH-band atlas glyphs
   (`+`=4158 `2`=4159 `0`=2680 `4`=2939 `%`=3001 …), NOT renderB digit bytes, or they
