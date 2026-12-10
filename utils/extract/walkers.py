@@ -237,6 +237,19 @@ def effect_bank_offsets(arm9: bytes, fname: str, file_len: int) -> list[int]:
     return copies[0]
 
 
+def bark_offsets(arm9: bytes, fname: str, file_len: int) -> list[int]:
+    """Record offsets of bark file ``fname`` plus the end sentinel (== file
+    length), from its arm9 table (layout.BARK_OFFTABS)."""
+    tab, width = L.BARK_OFFTABS[fname]
+    rd = u32 if width == 4 else u16
+    count = rd(arm9, tab)
+    words = [rd(arm9, tab + width * (1 + k)) for k in range(count - 1)]
+    if words[0] != 0 or words[-1] != file_len or any(b < a for a, b in zip(words, words[1:])):
+        raise ValueError(f"{fname}: offset table {tab:#x} is not a monotonic run "
+                         f"0..{file_len:#x}")
+    return words
+
+
 def _offtab_records(rom: GameROM, offtab: int, fname: str, count_hint: int = 512):
     """Records of a bank addressed by a u32 offset table in arm9 (monotonic,
     ending at/before the file size).

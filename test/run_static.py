@@ -2620,75 +2620,129 @@ def gate_dialogue_row_codes(rep, ctx):
                 f"{checked} dialogue blocks: both rows within the 18-code MsgWin clamp")
 
 
-def _bv_headers_terms(oj: bytes):
-    """All battle-voice sub-headers `05 ?? ?? 00 06 ?? ??` and terminators
-    `00 03 00 0X` in the JP file (byte positions)."""
-    n = len(oj)
-    hdrs = [i for i in range(n - 7) if oj[i] == 5 and oj[i + 3] == 0 and oj[i + 4] == 6]
-    terms = [i for i in range(n - 4)
-             if oj[i] == 0 and oj[i + 1] == 3 and oj[i + 2] == 0 and oj[i + 3] in (1, 2)]
-    return hdrs, terms
+def _bark_record_pairs(ctx, fn):
+    """(k, jp_off, jp_record, zh_off, zh_record) of bark file ``fn``, each record
+    found through its OWN ROM's arm9 offset table (the build repacks a file whose
+    record grows, utils/data_files.bark_layout)."""
+    from utils.extract.walkers import bark_offsets
+    oj, oz = ctx["jp_file"](fn), ctx["cand_file"](fn)
+    bj = bark_offsets(ctx["jp_a9"], fn, len(oj))
+    bz = bark_offsets(ctx["a9"], fn, len(oz))
+    if len(bj) != len(bz):
+        raise ValueError(f"{fn}: {len(bz) - 1} records in the table, JP has {len(bj) - 1}")
+    for k in range(len(bj) - 1):
+        yield k, bj[k], oj[bj[k]:bj[k + 1]], bz[k], oz[bz[k]:bz[k + 1]]
+
+
+def _bark_tokens(rec: bytes):
+    """BtlLine_Next's token walk: (pos, op or None, raw) — a 00 takes the next byte
+    as its op (00 05 / 00 06 carry a u16 operand), 0xE0+ opens a 2-byte glyph."""
+    i, n = 0, len(rec)
+    while i < n:
+        if rec[i] == 0:
+            op = rec[i + 1] if i + 1 < n else 0
+            w = 4 if op in (5, 6) else 2
+            yield i, op, rec[i:i + w]
+        else:
+            w = 2 if rec[i] >= 0xE0 else 1
+            yield i, None, rec[i:i + w]
+        i += w
+
+
+def _bark_skeleton(rec: bytes):
+    """(ops, gaps, prefix): the sub-headers (00 05 / 00 06 with operand) and ends
+    (00 01 / 00 02) in order; per end, the bytes up to the next sub-header; the
+    bytes before the first op."""
+    ops, gaps, prefix, gap = [], [], None, None
+    for pos, op, raw in _bark_tokens(rec):
+        if op is not None and prefix is None:
+            prefix = rec[:pos]
+        if op in (5, 6):
+            if gap is not None:
+                gaps.append(bytes(gap))
+                gap = None
+            ops.append(raw)
+        elif op in (1, 2):
+            if gap is not None:
+                gaps.append(bytes(gap))
+            ops.append(raw)
+            gap = bytearray()
+        elif gap is not None:
+            gap += raw
+    if gap is not None:
+        gaps.append(bytes(gap))
+    return ops, gaps, prefix if prefix is not None else rec
 
 
 def gate_battle_voice_structure(rep, ctx):
-    """Battle-voice (bark) files may only change their sub-line TEXT.  The record
-    structure — every `05 .. 00 06 ..` sub-header, every `00 03 00 0X` terminator,
-    the pre-record head region, and the file length — must be byte-identical to
-    the JP source; broken framing crashes or garbles combat voice playback."""
-    problems = []
-    checked = 0
+    """Battle-voice (bark) files may only change their sub-line TEXT.  Paired record
+    by record through each ROM's own arm9 offset table, every record keeps JP's
+    skeleton — the sub-headers (00 05 / 00 06 with their operands) and ends
+    (00 01 / 00 02) in order, and the bytes before its first op — and stays inside
+    its reader's limits (u8 record length, c4f record buffer / whole-file loads,
+    layout.BARK_RECORD_MAX / BARK_FILE_MAX); the file's resource-size word is its
+    length.  Broken framing crashes or garbles combat voice playback."""
+    from utils.extract import layout as LX
+    problems, checked, grown = [], 0, 0
     for fn in BATTLE_VOICE_FILES:
-        oj, oz = ctx["jp_file"](fn), ctx["cand_file"](fn)
-        if oj is None or oz is None:
+        oz = ctx["cand_file"](fn)
+        if oz is None or ctx["jp_file"](fn) is None:
             problems.append(f"{fn}: missing")
             continue
-        if len(oj) != len(oz):
-            problems.append(f"{fn}: length {len(oz)} != JP {len(oj)} (record framing changed)")
+        try:
+            pairs = list(_bark_record_pairs(ctx, fn))
+        except ValueError as e:
+            problems.append(str(e))
             continue
-        hdrs, terms = _bv_headers_terms(oj)
-        checked += len(hdrs)
-        hbad = [i for i in hdrs if oz[i:i + 7] != oj[i:i + 7]]
-        tbad = [i for i in terms if oz[i:i + 4] != oj[i:i + 4]]
-        h0 = hdrs[0] if hdrs else len(oj)
-        headdiff = sum(1 for i in range(h0) if oj[i] != oz[i])
-        if hbad:
-            problems.append(f"{fn}: {len(hbad)} sub-header(s) clobbered (first @0x{hbad[0]:X})")
-        if tbad:
-            problems.append(f"{fn}: {len(tbad)} record terminator(s) clobbered (first @0x{tbad[0]:X})")
-        if headdiff:
-            problems.append(f"{fn}: {headdiff} byte(s) changed in the pre-record head region")
+        bad = []
+        for k, jo, jr, zo, zr in pairs:
+            checked += 1
+            grown += len(zr) > len(jr)
+            sj, sz = _bark_skeleton(jr), _bark_skeleton(zr)
+            if sz[0] != sj[0] or sz[2] != sj[2]:
+                bad.append(f"rec#{k}@0x{zo:X} skeleton")
+            if len(zr) > max(len(jr), LX.BARK_RECORD_MAX[fn]):
+                bad.append(f"rec#{k}@0x{zo:X} {len(zr)} B > {LX.BARK_RECORD_MAX[fn]} B")
+        if bad:
+            problems.append(f"{fn}: {len(bad)} record(s) broken (" + ", ".join(bad[:3]) + ")")
+        if len(oz) > LX.BARK_FILE_MAX.get(fn, 1 << 30):
+            problems.append(f"{fn}: {len(oz)} B exceeds its load buffer {LX.BARK_FILE_MAX[fn]} B")
+        word = struct.unpack_from("<I", ctx["a9"], LX.FILE_SIZE_TABLE + 4 * int(fn[:-4], 16))[0]
+        if word != len(oz):
+            problems.append(f"{fn}: resource-size word {word:#x} != file length {len(oz):#x}")
     if problems:
         rep.add("battle_voice_structure", False, "; ".join(problems[:6]))
     else:
         rep.add("battle_voice_structure", True,
-                f"{len(BATTLE_VOICE_FILES)} battle-voice files: {checked} sub-headers + all "
-                f"terminators + head regions byte-identical to JP (text runs free to change)")
+                f"{len(BATTLE_VOICE_FILES)} battle-voice files: {checked} records keep JP's "
+                f"sub-headers / ends / prefixes through their offset tables ({grown} grown, "
+                f"all within their readers' limits; size words == file lengths)")
 
 
 def gate_bark_framing(rep, ctx):
-    """Between a bark sub-line terminator and the next sub-header the JP file is
-    ZERO padding.  A single stray non-zero byte there makes the live renderer fold
-    the next sub-header into a bogus 2-byte token and render the following
-    sub-line as garble.  The JP framing gives exact gap positions (0 false
-    positives)."""
+    """Between a bark sub-line end (00 01 / 00 02) and the next sub-header the JP
+    file is ZERO padding.  A single stray non-zero byte there makes the live
+    renderer fold the next sub-header into a bogus 2-byte token and render the
+    following sub-line as garble.  Paired record by record through the offset
+    tables, every gap JP keeps all-zero must stay all-zero."""
     hits = []
     for fn in BATTLE_VOICE_FILES:
-        oj, oz = ctx["jp_file"](fn), ctx["cand_file"](fn)
-        if oj is None or oz is None or len(oj) != len(oz):
+        if ctx["jp_file"](fn) is None or ctx["cand_file"](fn) is None:
             continue
-        n = len(oj)
-        _, terms = _bv_headers_terms(oj)
-        for t in terms:
-            j = t + 4
-            while j < n and oj[j] == 0:
-                if oz[j] != 0:
-                    hits.append((fn, j))
-                j += 1
+        try:
+            pairs = list(_bark_record_pairs(ctx, fn))
+        except ValueError:
+            continue                    # battle_voice_structure reports it
+        for k, jo, jr, zo, zr in pairs:
+            gj, gz = _bark_skeleton(jr)[1], _bark_skeleton(zr)[1]
+            for g_j, g_z in zip(gj, gz):
+                if not any(g_j) and any(g_z):
+                    hits.append((fn, zo))
     if hits:
         fn0, o0 = hits[0]
         rep.add("bark_framing", False,
-                f"{len(hits)} stray byte(s) in bark inter-sub-line gaps (e.g. {fn0}@0x{o0:X}) "
-                f"— garbles the following bark line in combat")
+                f"{len(hits)} stray byte(s) in bark inter-sub-line gaps (e.g. {fn0} record "
+                f"@0x{o0:X}) — garbles the following bark line in combat")
     else:
         rep.add("bark_framing", True, "all bark inter-sub-line gaps still zero (no garble strays)")
 
@@ -2743,27 +2797,31 @@ def gate_bark_lines(rep, ctx):
     """Every bark sub-line keeps the JP weapon-name inserts (00 04: a translation
     that drops it shows a bare 「！上啊！！」), and no row exceeds the 18-code
     MsgWin clamp (a row with a weapon insert leaves room for the name: at most
-    max(4, JP) other codes)."""
+    max(4, JP) other codes).  Sub-lines pair in order inside each record (the
+    text after each 00 06 sub-header), records through the offset tables."""
     expand_z = text_codec.make_macro_expander(ctx["a9"], UI_DICT_OFF)
     expand_j = text_codec.make_macro_expander(ctx["jp_a9"], UI_DICT_OFF)
     lost, wide, nsub = [], [], 0
     for fn in BATTLE_VOICE_FILES:
-        oj, oz = ctx["jp_file"](fn), ctx["cand_file"](fn)
-        if oj is None or oz is None or len(oj) != len(oz):
+        if ctx["jp_file"](fn) is None or ctx["cand_file"](fn) is None:
             continue
-        hdrs, _ = _bv_headers_terms(oj)
-        for h in hdrs:
-            if h == 0 or oj[h - 1] != 0:
-                continue
-            nsub += 1
-            rj, rz = _bark_rows(oj, h + 7, expand_j), _bark_rows(oz, h + 7, expand_z)
-            if sum(w for _, w in rz) != sum(w for _, w in rj):
-                lost.append(f"{fn}@0x{h + 7:X}")
-            jw = max([c for c, w in rj if w] or [0])
-            for c, w in rz:
-                lim = max(BARK_WEAPON_ROW_SLACK, jw) if w else BARK_ROW_CODES
-                if c > lim:
-                    wide.append(f"{fn}@0x{h + 7:X} ({c}{'+W' if w else ''} > {lim})")
+        try:
+            pairs = list(_bark_record_pairs(ctx, fn))
+        except ValueError:
+            continue                    # battle_voice_structure reports it
+        for k, jo, jr, zo, zr in pairs:
+            sj = [p + 4 for p, op, _ in _bark_tokens(jr) if op == 6]
+            sz = [p + 4 for p, op, _ in _bark_tokens(zr) if op == 6]
+            for hj, hz in zip(sj, sz):
+                nsub += 1
+                rj, rz = _bark_rows(jr, hj, expand_j), _bark_rows(zr, hz, expand_z)
+                if sum(w for _, w in rz) != sum(w for _, w in rj):
+                    lost.append(f"{fn}@0x{zo + hz:X}")
+                jw = max([c for c, w in rj if w] or [0])
+                for c, w in rz:
+                    lim = max(BARK_WEAPON_ROW_SLACK, jw) if w else BARK_ROW_CODES
+                    if c > lim:
+                        wide.append(f"{fn}@0x{zo + hz:X} ({c}{'+W' if w else ''} > {lim})")
     if lost or wide:
         rep.add("bark_lines", False,
                 (f"{len(lost)} sub-line(s) lost a JP weapon insert 00 04 (e.g. "
@@ -6567,13 +6625,14 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
 
     def mut_bark(ctx):
         real = ctx["cand_file"]
-        jp0 = ctx["jp_file"]("0.bin")
-        _, terms = _bv_headers_terms(jp0)
         gap_off = None
-        for t in terms:
-            j = t + 4
-            if j < len(jp0) and jp0[j] == 0:
-                gap_off = j
+        for _k, _jo, _jr, zo, zr in _bark_record_pairs(ctx, "0.bin"):
+            for pos, op, raw in _bark_tokens(zr):
+                if op in (1, 2) and zr[pos + 2:pos + 3] == b"\0" and any(
+                        o in (5, 6) for p2, o, _r in _bark_tokens(zr) if p2 > pos):
+                    gap_off = zo + pos + 2      # a zero gap before the next sub-header
+                    break
+            if gap_off is not None:
                 break
 
         def cand_file(name, _real=real, _off=gap_off):

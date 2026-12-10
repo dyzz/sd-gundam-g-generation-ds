@@ -126,6 +126,20 @@ EFFECT_BANK_RECORDS = {"1da.bin": 127, "1db.bin": 256, "1df.bin": 249, "1e0.bin"
 # barks (battle voice lines)
 # ---------------------------------------------------------------------------
 BARK_FILES = ("0.bin", "1.bin", "1dd.bin", "1de.bin", "c4f.bin")
+# Each bark file is addressed by one arm9 offset table [count][count-1 offsets],
+# the last offset the file length (u16 for 1dd).  Readers take a record's length
+# as (tab[i+1]-tab[i]) & 0xFF, so a record (padding included) stays under 256 B.
+# 0 / 1de / 1 read ONE record by offset (0/1de into the 0x400-byte file scratch
+# at 0x0239F590); c4f loads whole to 0x023BF800 and copies a record to
+# 0x023BFFA8, which ARM7 code bounds at 0x023C0000; 1dd loads whole into the
+# battle-scene buffer at 0x02340000 (not proven larger than JP).  The build
+# repacks a file whose record grows (utils/data_files.bark_layout) and rewrites
+# its table and its resource-size word.
+BARK_OFFTABS = {"0.bin": (0x17C8C4, 4), "1.bin": (0x178BF8, 4), "1de.bin": (0x179D78, 4),
+                "c4f.bin": (0x1788D4, 4), "1dd.bin": (0x191B9C, 2)}
+BARK_RECORD_MAX = {"0.bin": 252, "1de.bin": 252, "1.bin": 168, "c4f.bin": 88, "1dd.bin": 252}
+BARK_FILE_MAX = {"c4f.bin": 0x023BFFA8 - 0x023BF800, "1dd.bin": 0x324}
+FILE_SIZE_TABLE = 0x16BCD4       # u32 resource size per file id (the hex file name)
 # record grammar: 00 05 <voiceset u16> 00 06 <char_id u16> <text runs...>
 # terminated 00 03 00 01 (sub-lines separated by 00 03 / 00 04 page controls)
 

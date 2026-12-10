@@ -350,19 +350,82 @@ def bank_layout(table: dict, jp: bytes, jp_arm9: bytes) -> tuple[bytes, list[int
     return bytes(out) + b"\0" * (len(jp) - len(out)), offsets
 
 
+BARK_FILES = {"0.bin", "1.bin", "1dd.bin", "1de.bin", "c4f.bin"}
+
+
+def bark_layout(table: dict, jp: bytes, jp_arm9: bytes) -> tuple[bytes, list[int]]:
+    """Bark file and its record offsets + end sentinel.
+
+    An edit up to its JP ``size`` is written in place exactly as before
+    (0x00-padded, BtlLine-realigned); a longer one grows its record: the
+    payload replaces the slot (it ends on a token boundary, so the JP 00 03
+    after it stays an op), the record's zero tail after its terminator is
+    re-padded to 4 bytes and the records after it move.  With no grown edit
+    the file is the in-place rewrite, byte for byte.  The builder and
+    utils.arm9_layout's table writer share this function."""
+    from .extract import layout as L
+    from .extract.walkers import bark_offsets
+
+    name = table["file"]
+    bounds = bark_offsets(jp_arm9, name, len(jp))
+    buf = bytearray(jp)
+    grown: dict[int, tuple[bytes, int]] = {}
+    for rec in table["edits"]:
+        off, size = int(rec["offset"], 16), rec["size"]
+        where = f"{name} edit @{rec['offset']}"
+        payload = _record_bytes(rec, text_surface(name))
+        if len(payload) > size:
+            grown[off] = (payload, size)
+            continue
+        if name in BTLLINE_FILES:
+            payload = _btlline_slot(payload, size, jp[off:off + size], where)
+        _write_padded(buf, off, payload, size, where)
+    if not grown:
+        return bytes(buf), bounds
+    out = bytearray()
+    offsets = []
+    for a, b in zip(bounds, bounds[1:]):
+        hits = sorted(o for o in grown if a <= o < b)
+        if hits:
+            rec, pos = bytearray(), a
+            for off in hits:
+                payload, size = grown[off]
+                if off + size > b:
+                    raise ValueError(f"{name} edit @{off:#x}: spans the JP record end {b:#x}")
+                rec += buf[pos:off] + payload
+                pos = off + size
+            rec += buf[pos:b]
+            rec = bytearray(bytes(rec).rstrip(b"\0"))
+            if rec[-2:] not in (b"\x00\x01", b"\x00\x02"):
+                raise ValueError(f"{name} record @{a:#x}: grown record lost its terminator")
+            rec += b"\0" * (-len(rec) % 4)
+        else:
+            rec = buf[a:b]
+        if len(rec) > L.BARK_RECORD_MAX[name]:
+            raise ValueError(f"{name} record @{a:#x}: {len(rec)} B exceeds its reader's "
+                             f"{L.BARK_RECORD_MAX[name]} B")
+        offsets.append(len(out))
+        out += rec
+    offsets.append(len(out))
+    if len(out) > L.BARK_FILE_MAX.get(name, 1 << 30):
+        raise ValueError(f"{name}: {len(out)} B exceeds its load buffer "
+                         f"({L.BARK_FILE_MAX[name]} B)")
+    return bytes(out), offsets
+
+
 def _build_edits(table: dict, jp: bytes, jp_arm9: bytes | None = None) -> bytes:
-    """In-place text-bank rewrite (effect banks: packed, see bank_layout)."""
-    if table["file"] in BANK_SURFACE_FILES:
+    """In-place text-bank rewrite (effect banks: packed, see bank_layout;
+    barks: records may grow, see bark_layout)."""
+    if table["file"] in BANK_SURFACE_FILES | BARK_FILES:
         if jp_arm9 is None:
-            raise ValueError(f"{table['file']}: the packed effect bank needs the JP arm9")
-        return bank_layout(table, jp, jp_arm9)[0]
+            raise ValueError(f"{table['file']}: the record layout needs the JP arm9")
+        layout = bank_layout if table["file"] in BANK_SURFACE_FILES else bark_layout
+        return layout(table, jp, jp_arm9)[0]
     buf = bytearray(jp)
     for rec in table["edits"]:
         off = int(rec["offset"], 16)
         where = f"{table['file']} edit @{rec['offset']}"
         payload = _record_bytes(rec, text_surface(table["file"]))
-        if table["file"] in BTLLINE_FILES and len(payload) <= rec["size"]:
-            payload = _btlline_slot(payload, rec["size"], jp[off:off + rec["size"]], where)
         _write_padded(buf, off, payload, rec["size"], where)
     if "append" in table:
         # bytes past a bank's JP end land in whatever the loader's buffer holds
@@ -531,7 +594,7 @@ def build_data_file(name: str, jp_bytes: bytes, verify: bool = True,
     table = _load_table(relpath)
     if table["file"] != name:
         raise ValueError(f"{relpath} rebuilds {table['file']!r}, not {name!r}")
-    if name in BANK_SURFACE_FILES:
+    if name in BANK_SURFACE_FILES | BARK_FILES:
         out = _build_edits(table, jp_bytes, jp_arm9)
     else:
         out = _BUILDERS[table["format"]](table, jp_bytes)

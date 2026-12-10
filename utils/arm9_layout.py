@@ -272,6 +272,28 @@ def _apply_effect_bank_offsets(img: _Image, data_dir: Path, jp_file):
                             expect_old=struct.unpack_from("<I", img.jp, site)[0])
 
 
+def _apply_bark_offsets(img: _Image, data_dir: Path, jp_file):
+    """Each bark file's arm9 offset table and resource-size word, derived from
+    the same bark_layout the file builder uses (unchanged words when no record
+    of the file grows)."""
+    from . import data_files
+
+    if jp_file is None:
+        raise ValueError("build_arm9: the bark layout needs the JP data files")
+    for name, (tab, width) in sorted(L.BARK_OFFTABS.items()):
+        jp = jp_file(name)
+        table = _load(data_dir, "zh/files/" + data_files.DATA_FILE_TABLES[name])
+        data, offsets = data_files.bark_layout(table, jp, img.jp)
+        fmt = "<I" if width == 4 else "<H"
+        for k, off in enumerate(offsets):
+            site = tab + width * (1 + k)
+            old = struct.unpack_from(fmt, img.jp, site)[0]
+            if old != off:
+                struct.pack_into(fmt, img.buf, site, off)
+        size_word = L.FILE_SIZE_TABLE + 4 * int(name[:-4], 16)
+        img.put_u32(size_word, len(data), f"{name} resource size", expect_old=len(jp))
+
+
 def _apply_bio_offsets(img: _Image, data_dir: Path):
     """Write both encyclopedia bio offset tables DERIVED from the bio banks.
 
@@ -676,6 +698,7 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     _apply_cutin_offsets(img, data_dir)
     _apply_bio_offsets(img, data_dir)
     _apply_effect_bank_offsets(img, data_dir, jp_file)
+    _apply_bark_offsets(img, data_dir, jp_file)
     _apply_ui(img, data_dir)
     _apply_placements(img, data_dir)
     _apply_event_blocks(img, data_dir)
