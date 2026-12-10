@@ -3,7 +3,7 @@
  "what": "Special-part NAME list (hangar parts inventory): 40 fixed-total-size entries = 15 model-conversion (系変換) parts + 15 special parts + 10 reserve (予備) spares. The whole 416-byte table was repacked when names were re-encoded at full length; entry start offsets are mirrored by a u32 offset table inside the code binary, so the offsets here are part of the data. Names carry a leading {01} blank glyph that anchors the first glyph against the list renderer's top-clip.",
  "format": "table",
  "total_size": 416,
- "note": "names draw on the trampoline (mode0, DICT_SYS macros; utils/extract/walkers.parts): zh is encoded with the bank table (ZH-band glyphs, control bytes as escapes) and compiled to the renderB face at build time; jp_off/jp_len entries are copied verbatim from the JP file.",
+ "note": "names draw on the trampoline (mode0, DICT_SYS macros; utils/extract/walkers.parts): zh is renderB text, encoded at build time with utils/renderb_names.encode_bank (name-face hanzi, native Latin / digits, control bytes as escapes); jp_off/jp_len entries are copied verbatim from the JP file.",
  "entries": [
   {
    "index": 0,

@@ -1265,10 +1265,40 @@ Those lines mixed two typefaces, and every such cell was a hole the block had to
 around.  The 133 dictionary tokens and the weapon names now draw registered cells
 (`zh_prose_registered_glyphs` covers both; a dictionary segment equal to the JP entry
 stays JP-kept), the block is anchored at 2195 under the ZH band (1033..2195, 62 holes:
-hazard slots and pointer-site / header / renderB-number pins), and the renderB
+hazard slots and pointer-site / header / renderB-number pins; G20 removes the phantom
+ones), and the renderB
 allocator fills free slots in ascending order, so its 525 free cells are one run above
 the allocation.  Fixing the dictionary also freed the renderB cells its macro
 expansions had pinned (free 470 → 525).
 
 Rule: a hanzi in Chinese text has one cell, its registered one, even where a JP cell
 "looks the same"; layout holes are evidence of text that still draws something else.
+
+### G20. An annotation is not a use, and a renderB source must not be renderA bytes (2026-12-10)
+A review of the two-table split found the tables separate on screen but not in the
+books.  (1) `relayout_renderA.usage` counted every string field, so the `text` of a
+renderB name entry, a ui.json label or a gallery title pinned its hanzi in the ZH
+band: 342 ZH-band hanzi had no trampoline byte behind them (only 116 hanzi do), and
+17 characters were registered for renderB names alone.  (2) The description banks
+and the hangar parts were renderB on screen but ZH-band atlas tokens in the
+repository, compiled at build time, so every character of theirs needed a renderA
+cell first and their renderB numbers read as renderA cells to the layout.  (3)
+`utils/capacity` counted `old_hex` reference bytes, whole stage scripts (bytecode read
+as tokens) and every pointer string on both tables, and expanded every macro through
+both dictionaries; 20 of the block's 62 holes were such phantoms.  (4) The four EV03
+pointer lines of event_text.json aim at the EV-extra bank, outside the briefing
+pointer range, so `iter_event_lines` read their address bytes as text: a gate then
+"corrected" their annotations to 動D、 and the unit test that knew better was not part
+of the gate suite.
+
+Now: uses carry a role (mode1 / painter cell / trampoline) and annotations and renderB
+text carry none; bank and hangar `zh` is renderB text with its own encoder
+(`encode_bank`, bytes identical to the former compile); capacity paths follow the
+proven reader; the EV03 pointers are pointer lines; gate `unit_tests` runs
+`test/test_*.py`.  Result: block holes 62 → 33 (8 hazard, 25 JP glyphs still drawn),
+renderB free 525 → 569, ZH band free 931 → 948, JP band free 717 → 770.  A mode1-only
+hanzi may live in either band, so the 996 of them in the ZH band stay: moving them
+would add no capacity (the block's side has 770 free cells).
+
+Rule: count a character where a reader draws it, in that reader's table; text kept
+for people (annotations) and bytes kept for reference are neither.

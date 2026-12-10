@@ -63,14 +63,22 @@ for encoding; slot bitmaps in the ROM are the single source of truth for decodin
 different glyph on renderB (§3; `utils/text_codec.encode_tables`).
 `two_byte_zh` is one cell per character, laid out canonically by
 `build/relayout_renderA.py` (2026-12-09): the **ZH band** (from 2196) holds every
-character a non-`MODE1_ONLY` source draws plus every non-hanzi, packed without a hole
-(non-hanzi first, then hanzi in code-point order; tokens with low byte 0x00/0x15
-skipped) with the free cells in one run above; the **renderA-only block** (JP band,
-1033..2195 today) holds, in code-point order, the hanzi only mode1 sources draw, in
-the highest JP-band cells no text draws as a JP glyph: it ends at 2195 right under the
-ZH band, so the whole table is one run (block + ZH band), with its two headrooms at
-its two ends (free ZH cells above, free JP-band cells below).  The block's only holes
-are hazard slots and cells original JP text still draws.  Every registered hanzi is drawn from **GameHanFont 12px**
+character a trampoline reader draws and every non-hanzi (172 today), plus the
+mode1-only hanzi that already live there (996), packed without a hole (non-hanzi
+first, then hanzi in code-point order; tokens with low byte 0x00/0x15 skipped) with
+the free cells in one run above; the **renderA-only block** (JP band, 1062..2195
+today) holds, in code-point order, hanzi only mode1 readers draw, in the highest
+JP-band cells no text draws as a JP glyph: it ends at 2195 right under the ZH band, so
+the whole table is one run (block + ZH band), with its two headrooms at its two ends
+(free ZH cells above, free JP-band cells below).  The two bands draw the same on the
+mode1 path, so a mode1-only hanzi keeps the band it is in; only a new trampoline use
+moves a character (into the ZH band).  The block's only holes (33) are hazard slots
+and cells original JP text still draws.  A *use* of the table is a mode1 string or
+token, a painter's label or a ZH-band token of a label pool
+(`relayout_renderA.usage`); an annotation beside a `payload_hex` and every renderB
+string (names, gallery, description banks, hangar parts, name lists) is none, and a
+character without a use is unregistered (2026-12-10: 17 characters only renderB names
+used).  Every registered hanzi is drawn from **GameHanFont 12px**
 (kiler398/GameHanFont @ `8704b7a`, `glyphs/12px/fullwidth.txt`, SIL OFL 1.1,
 `data/font/OFL-GameHanFont.txt`; its hanzi are Fusion Pixel 12px, `data/font/OFL-FusionPixel.txt`).
 A hanzi outside its GB2312-1 set (Japanese forms such as 機 議, rare characters such as
@@ -163,11 +171,11 @@ reproduction + shipped-byte analysis; enforced by `bank_onebyte_regression` and
 | barks (`data/zh/files/barks/*`) | renderA-direct | safe |
 | cut-ins (`1dc.bin`) | renderA-direct | safe |
 | library banks (`324/c4b/31e`) | renderA-direct | safe |
-| hangar parts (`b6e/b6f`) | **trampoline** (mode0, DICT_SYS macros; `utils/extract/walkers.parts`) | plain zh encoded with the bank table, compiled at build time to the renderB face (`utils/renderb_names.transcode`, like the description banks); the 予備 spares keep their JP bytes |
+| hangar parts (`b6e/b6f`) | **trampoline** (mode0, DICT_SYS macros; `utils/extract/walkers.parts`) | renderB only: `zh` is renderB text (`utils/renderb_names.encode_bank`), encoded at build time; the 予備 spares keep their JP bytes |
 | briefing blobs (`data/zh/placements/briefing_blobs.json`) | renderA-direct | safe (0x09 '…' padding is canonical) |
 | idcmd detail pool (`data/zh/placements/idcmd_detail_pool.json`) | renderA-direct | safe |
 | event text blocks | script/pointer records | n/a (text fields are annotations) |
-| battle effect banks (`1da/1db/1df/1e0`) | **trampoline**, mode0 only (`SkillDesc_Draw`, `StatusScr_Draw*`, `BstgList_DrawIDCmdText`, `BstgS_UnitInfo_Draw*`) | forbidden unless in the record's JP span (zh_hex required by the build). The build compiles every ZH-band hanzi of the zh_hex into the renderB name face (`utils/renderb_names.transcode`: same length, a shorter token's NUL padding goes before its line's own 00); gate `idcmd_name_glyphs` checks no ZH-band glyph is left. Dictionary macros 375 觉悟 and 1000 气度 still expand to ZH-band |
+| battle effect banks (`1da/1db/1df/1e0`) | **trampoline**, mode0 only (`SkillDesc_Draw`, `StatusScr_Draw*`, `BstgList_DrawIDCmdText`, `BstgS_UnitInfo_Draw*`) | renderB only: `zh` is renderB text in the notation of `utils/renderb_names.encode_bank` (name-face hanzi, native kana / Latin / digits, `{00}{03}` line break, `{NN}` / `{SLOT:n}` a native glyph the encoder does not pick) and `zh_hex` is its encoding, written verbatim (a `{00}` before a line break is padding the reader skips); gate `idcmd_name_glyphs` checks `encode_bank(zh) == zh_hex` and that no ZH-band glyph is left. Dictionary macros 375 觉悟 and 1000 气度 still expand to ZH-band |
 | resident caves / ui names / battle name pool / post dict labels | **trampoline** | forbidden unless in the record's HEAD payload |
 | **ID-command names** (`characters.json` `ids[].name.zh`, compiled by `utils/idcmd_names.py`) | trampoline, **renderB only** (8px advance, 8×12 name glyphs) | renderB-native punctuation/digits/Latin only (、。…！？『』（）・ー 1 2 3 D I M S); every Chinese character is a registered renderB slot (`data/font/idname_glyphs.json`), never a ZH-band atlas token (§5 ID-command names) |
 | **pilot / unit / weapon names, ID-command summaries, pilot-skill names, special-defence names, mode0 labels** (char-DB +4, master table +0 and weapon sub-records, IDCmdTable +8, skill table `0xFC648` +0, special-defence table `0xE71B0` +0 and its `g_SpDefNames` memcmp table `0x1B60DC`, the labels of `MODE0_LABELS`; `utils/renderb_names.py`; terrain names (`g_TerrainTable` `0xE6D70` +0; the system-text bank ones via `utils/system_text.py`), the save-list / battle-header stage titles (descriptor +0x0C / +0x10: their own strings in `atlas_tail_labels`; the chapter card +0x1C / +0x20 keeps an atlas copy), the 金手指 page labels (`cheat.c`, `TextWork_InitMode0`); plus every gallery string — the 54 EV titles, the 274 character / 239 unit profile-header names and the 28 series labels — which `utils/gallery_titles.py` encodes with the same `renderb_names.encode`, and the dev-tree / SE name lists `b40.bin` / `b74.bin` (`utils/system_text.RENDERB_FILES`)) | trampoline, **renderB only** — every reader is mode0: the speaker plate (JP `MsgWin_DrawText` inits it in mode0), `Pilot_GetIDCmdText` (ID list, 8 codes), `Pilot_GetSkillNameIfLearned` / `Pilot_GetLearnedSkillName` (配属 ID-ability column, level-up window) | same as ID-command names: registered 8×12 renderB slots + renderB-native Latin/digits/punctuation (ASCII `( ) +` draw as （ ）＋, `-` as the JP dash 338; a summary's `{SLOT:n}` stays native glyph n, e.g. ↑ 2034, % 2022); payloads re-encoded in place by `build/encode_renderb_names.py`, byte-checked by gate `idcmd_name_glyphs`. An entry qualifies only when every pointer site aiming into it is one of these fields; entries another reader also reaches (ui.json ability labels sharing 月光蝶 / 光之翼 / DG细胞, MS-ability and label sites) stay ZH-band |
@@ -194,8 +202,17 @@ Each font path has its own table and no text borrows the other's:
   (`retired_atlas_labels`, `atlas_tail_labels` 0–15, `post_dict_labels` 7–23).
 * **renderB table** (`data/renderb_charset.json` + the 8×12 name face of
   `data/font/idname_glyphs.json`): every mode0 reader — the rows of the table above
-  marked renderB only.  The four description banks keep ZH-band hanzi in `zh_hex` as
-  their editing form; the build compiles them to the name face.
+  marked renderB only, the four description banks and the hangar parts included:
+  their sources are renderB text (`encode_bank`), no longer ZH-band tokens compiled
+  at build time (2026-12-10).
+
+The accounting follows the same split (`utils/capacity.py`): a source or a pointer
+string counts on one table once its reader is proven (`MODE1_ONLY`, `MODE0_ONLY`, the
+mode0 families of `renderb_names._family`, a stage-title record's own `surface`), a
+macro expands through its path's dictionary only, a stage script is scanned inside its
+text blocks only, and `jp_hex` / `old_hex` reference bytes are not text.  What still
+counts on both: the label pools' non-name entries and JP strings reached through a
+field no reader of which is proven.
 
 Gate `surface_table_isolation` walks every mode0 table field of the built image (and
 the gallery banks and name lists) and fails if one draws an atlas cell; it also pins

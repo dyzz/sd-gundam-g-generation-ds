@@ -62,6 +62,7 @@ in-game failure the gate protects against.
   zh_prose_registered_glyphs  renderA Chinese prose drawing a hanzi from an unregistered JP cell (传拶/目光短衍)
   name_pointer_band           the 出击/deploy HARD-FREEZE from a unit/pilot name ptr >= 0x02190000
   effect_line_stops           special-box record bleed (duplicate/phantom ability lines)
+  unit_tests                  a test/test_*.py unit test failing (they are not ROM gates, so nothing else runs them)
   bio_line_geometry           half-empty library bio boxes (JP-inherited premature breaks)
   placement_span_safety       strings planted on live zero-valued tables (the 暴击-vanish bug)
   autoload_bank_loader_safety pool B overlapping the nds-bootstrap FNT/FAT cache (TWiLight #26)
@@ -3657,7 +3658,10 @@ def gate_bank_onebyte_regression(rep, ctx, update=False):
     the set of one-byte text tokens (0x20..0xDF) a record may contain: any NEW
     one-byte value on these surfaces fails the build.  Baseline:
     test/golden/bank_onebyte_baseline.json (captured from a repaired state
-    whose one-byte inventory equals the JP/original-patch proven bytes)."""
+    whose one-byte inventory equals the JP/original-patch proven bytes).
+    The four description banks are not listed: they are renderB text encoded
+    from their zh by utils/renderb_names.encode_bank, which picks every glyph
+    by character (gate idcmd_name_glyphs (5b) holds zh == bytes)."""
     repo = Path(__file__).resolve().parent.parent
     surfaces = {
         "data/zh/placements/battle_name_pool.json": ("entries", "payload_hex", "offset"),
@@ -3668,10 +3672,6 @@ def gate_bank_onebyte_regression(rep, ctx, update=False):
         "data/zh/placements/ui_names_bank.json": ("entries", "payload_hex", "offset"),
         "data/zh/placements/retired_atlas_labels.json": ("entries", "payload_hex", "offset"),
         "data/zh/placements/atlas_tail_labels.json": ("entries", "payload_hex", "offset"),
-        "data/zh/files/battle/ability_cards.json": ("edits", "zh_hex", "offset"),
-        "data/zh/files/battle/command_effects.json": ("edits", "zh_hex", "offset"),
-        "data/zh/files/battle/special_abilities.json": ("edits", "zh_hex", "offset"),
-        "data/zh/files/battle/special_defenses.json": ("edits", "zh_hex", "offset"),
     }
 
     def one_bytes(hexs: str, script=False) -> list[int]:
@@ -4107,6 +4107,23 @@ def gate_idcmd_name_glyphs(rep, ctx):
                 i += 1
         if left:
             fails.append(f"{name}: {left} ZH-band (12x12) glyph token(s) left in a mode0 bank")
+    # (5b) their sources are renderB text: a description-bank zh encodes to
+    #      exactly its committed zh_hex, a hangar zh encodes at all
+    stale = []
+    for name, rec in RN.bank_records(REPO / "data"):
+        try:
+            if RN.encode_bank(rec.get("zh", "")).hex() != rec["zh_hex"]:
+                stale.append(f"{name}@{rec['offset']}")
+        except ValueError as e:
+            stale.append(f"{name}@{rec['offset']} ({e})")
+    for name, rec in RN.hangar_records(REPO / "data"):
+        try:
+            RN.encode_bank(rec["zh"])
+        except ValueError as e:
+            stale.append(f"{name}@{rec['offset']} ({e})")
+    if stale:
+        fails.append(f"{len(stale)} mode0 bank record(s) whose zh is not the renderB text of its "
+                     f"bytes (run build/encode_renderb_names.py), e.g. {stale[0]}")
     # (6) BtlScene_SpDefLabelIndex memcmps the first 4 bytes of a mecha's
     # special-defence name against g_SpDefNames[18]: every mecha must find the
     # label it finds in the JP game
@@ -4370,6 +4387,31 @@ def gate_zh_reconciliation(rep, ctx):
         fails = [ln.strip() for ln in r.stdout.splitlines() if ln.lstrip().startswith("FAIL")]
         rep.add("zh_reconciliation", False,
                 fails[0] if fails else r.stderr[-160:])
+
+
+def gate_unit_tests(rep, ctx):
+    """The repository's unit tests (test/test_*.py: layout of the two code
+    tables, EV replay annotations, graphics round-trips ...) check the data
+    tree, not a ROM, so no ROM gate runs them: commit e4ba34d rewrote four
+    event_text annotations and test_ev_replay stayed red unnoticed.  Runs once
+    per process (the self-test replays the suite on other ROMs)."""
+    global _UNIT_TESTS
+    if _UNIT_TESTS is None:
+        import os
+        import subprocess
+        r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "test",
+                            "-p", "test_*.py"], cwd=REPO, capture_output=True, text=True,
+                           env={**os.environ, "PYTHONPATH": str(REPO)})
+        lines = [ln for ln in r.stderr.strip().splitlines() if ln.strip()]
+        ran = next((ln for ln in reversed(lines) if ln.startswith("Ran ")), "no tests ran")
+        heads = [ln for ln in lines if ln.startswith(("FAIL:", "ERROR:"))]
+        _UNIT_TESTS = (r.returncode == 0,
+                       ran if r.returncode == 0 else f"{ran}; {len(heads)} failing: "
+                       + "; ".join(heads[:3]))
+    rep.add("unit_tests", *_UNIT_TESTS)
+
+
+_UNIT_TESTS = None
 
 
 def gate_special_team_dialogue(rep, ctx):
@@ -5512,7 +5554,8 @@ def gate_payload_text_consistency(rep, ctx):
     right, the bytes drew 抽 / 柄 / 网, and every text-level check passed).
     event_text.json is covered line by line: an inline line decodes in place,
     a pointer line through the pool-B briefing string it points at; the
-    annotation lists the lines joined by " / "."""
+    annotation lists the lines joined by " / ".  The four EV03 pointer lines
+    (text_codec.EV03_POINTERS) resolve into data/zh/ev_extra_text.json."""
     cm = text_codec.load_charmap()
     records = []
     blobs = json.loads((REPO / "data/zh/placements/briefing_blobs.json").read_text())
@@ -5533,9 +5576,13 @@ def gate_payload_text_consistency(rep, ctx):
     records += ctx.get("payload_text_extra", [])
     bad = []
     import bisect
-    pool = {int(e["offset"], 16): bytes.fromhex(e["payload_hex"]) for e in blobs["entries"]}
-    starts = sorted(pool)
     base = text_codec.BRIEFING_POINTER_RANGE[0]
+    pool = {int(e["offset"], 16): bytes.fromhex(e["payload_hex"]) for e in blobs["entries"]}
+    # the four EV03 pointer lines resolve into the EV-extra bank
+    extra = json.loads((REPO / "data/zh/ev_extra_text.json").read_text())
+    pool.update({int(extra["ram_base"], 16) + int(e["offset"], 16) - base:
+                 bytes.fromhex(e["payload_hex"]) for e in extra["entries"]})
+    starts = sorted(pool)
     events = json.loads((REPO / "data/zh/event_text.json").read_text())["entries"]
     for e in events + ctx.get("event_text_extra", []):
         raw = bytes.fromhex(e["payload_hex"])
@@ -5547,7 +5594,10 @@ def gate_payload_text_consistency(rep, ctx):
             at = ptr - base
             i = bisect.bisect_right(starts, at) - 1
             blob = pool[starts[i]] if i >= 0 else b""
-            drawn.append(text_codec.decode(blob[at - starts[i]:], cm) if i >= 0 else "?")
+            blob = blob[at - starts[i]:] if i >= 0 else b""
+            nul = next((o for o, t, ln in text_codec.iter_tokens(blob) if ln == 1 and t == 0),
+                       len(blob))
+            drawn.append(text_codec.decode(blob[:nul], cm) if blob else "?")
         got = " / ".join(_payload_text_canon(x, cm) for x in drawn)
         want = " / ".join(_payload_text_canon(x, cm) for x in e["zh"].split(" / "))
         if got != want:
@@ -5585,14 +5635,9 @@ def _surface_payloads(ctx):
         doc = json.loads(f.read_text(encoding="utf-8"))
         if C._rel_match(rel, C.MODE1_ONLY) or (isinstance(doc, dict)
                                                 and doc.get("format") == "graphics"):
-            continue
-        if rel == "ui.json":
-            for e in doc["dictionary"]["string_edits"]:
-                raw = bytes.fromhex(e["payload_hex"])
-                at = XL.DICT_TEXT + int(e["offset"], 16)
-                out.append((f"ui.json dictionary@{e['offset']}", raw,
-                            ctx["jp_a9"][at:at + len(raw)]))
-            doc = {k: v for k, v in doc.items() if k != "dictionary"}
+            continue                  # ui.json: its hex is the DICT_TEXT (mode1) edits
+        if isinstance(doc, dict) and doc.get("file") in RN.BANK_FILES:
+            continue                  # renderB text: its tokens are renderB slots
         if f.parent.name == "placements" and f.stem in RN.POOLS:
             for n, e in enumerate(doc.get("entries", [])):
                 if "payload_hex" in e and (f.stem, n) not in skip_ent:
@@ -5603,6 +5648,8 @@ def _surface_payloads(ctx):
 
         def walk(v):
             if isinstance(v, dict):
+                if rel == C.STAGE_TITLES and v.get("surface") == "stage":
+                    return            # the chapter card: a mode1 reader
                 ref = v.get("jp_hex") or v.get("old_hex")
                 intent = any(isinstance(v.get(k), str) for k in ("zh", "text", "zh_text"))
                 for k, c in v.items():
@@ -5628,8 +5675,8 @@ def gate_charmap_surface_tables(rep, ctx):
     Teeth: (1) the table keeps its contract (no side table, one cell per
     character); (2) a renderA-only slot (the JP-band block of hanzi only mode1
     text draws, build/relayout_renderA.py) is drawn by Chinese text only in a
-    utils.capacity MODE1_ONLY source.  Every other source (trampoline banks, the dictionary string edits,
-    unproven pools) is or may be drawn on the renderB path, where that slot
+    utils.capacity MODE1_ONLY source or a chapter-card record.  Every other
+    source (the label pools) is or may be drawn on the renderB path, where that slot
     number is another glyph (442 is 亮 there) — a character such text draws
     belongs in the ZH band (rerun the relayout).  A token the record's JP bytes
     already carry is the original renderB glyph, not a mint, and is exempt."""
@@ -5934,6 +5981,7 @@ GATES = [
     gate_extraction_fresh,
     gate_zh_reconciliation,
     gate_special_team_dialogue,
+    gate_unit_tests,
 ]
 RATCHET_GATES = {gate_translation_coverage, gate_unit_weapon_names, gate_id_command_names,
                  gate_bank_onebyte_regression}

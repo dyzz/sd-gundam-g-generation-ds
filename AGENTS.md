@@ -79,10 +79,11 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   whose charset DIFFERS (atlas 206=兵, renderB 206=無; full table:
   `data/renderb_charset.json`, identified with word-level proof): the four battle
   effect banks (`1da/1db/1df/1e0` = `data/zh/files/battle/{ability_cards,
-  command_effects,special_abilities,special_defenses}.json`, zh_hex REQUIRED,
-  build-enforced), the hangar parts banks (`b6e/b6f` = `data/zh/files/hangar/*`:
-  plain `zh` encoded with the bank table and compiled to the renderB face like the
-  description banks, `utils/data_files.MODE0_TEXT_FILES`; the 10 予備 spares keep
+  command_effects,special_abilities,special_defenses}.json`: `zh` is renderB
+  text in the notation of `utils/renderb_names.encode_bank`, `zh_hex` its
+  encoding and the build input — never a renderA token), the hangar parts banks
+  (`b6e/b6f` = `data/zh/files/hangar/*`: `zh` only, the same renderB text, encoded
+  at build time, `utils/data_files.MODE0_TEXT_FILES`; the 10 予備 spares keep
   their JP bytes via `jp_off`/`jp_len`) and
   `data/zh/placements/{resident_caves,ui_names_bank,
   battle_name_pool,post_dict_labels,retired_atlas_labels,atlas_tail_labels}.json`.
@@ -150,16 +151,25 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 
 * **The renderA table is one cell per character, laid out canonically**
   (`data/charmap.json two_byte_zh`, `build/relayout_renderA.py`, 2026-12-09):
-  the **ZH band** (>= 2196) holds every character a non-`utils.capacity.MODE1_ONLY`
-  source draws plus every non-hanzi, packed from 2196 with no hole (non-hanzi
-  first, then hanzi in code-point order; hazard slots with token low byte
-  0x00/0x15 skipped), the free cells one run above it; the **renderA-only
-  block** (JP band, 1033..2195 today) holds, in code-point order, the hanzi only
-  MODE1_ONLY sources draw, in the highest JP-band cells no text draws as a JP
-  glyph: it ends at 2195 right under the ZH band, so the table is one run, and
-  its headroom (the free JP-band cells) lies below it.  Its only holes are
-  hazard slots and cells original JP text still draws (pointer-site strings,
-  the weapon list header, renderB numbers in the description banks).  No
+  the **ZH band** (>= 2196) holds every character a trampoline reader draws
+  (172 today: the non-hanzi, the unproven label pools, the support cave's 攻 /
+  全) plus the mode1-only hanzi that already live there, packed from 2196 with
+  no hole (non-hanzi first, then hanzi in code-point order; hazard slots with
+  token low byte 0x00/0x15 skipped), the free cells one run above it; the
+  **renderA-only block** (JP band, 1062..2195 today) holds, in code-point
+  order, hanzi only mode1 readers draw, in the highest JP-band cells no text
+  draws as a JP glyph: it ends at 2195 right under the ZH band, so the table is
+  one run, and its headroom (the free JP-band cells) lies below it.  A
+  mode1-only hanzi draws the same from either band, so a re-layout keeps it
+  where it is and moves a character only when a new trampoline use forces it
+  into the ZH band.  The block's only holes (33) are hazard slots and cells
+  original JP text still draws (mode1 pointer-site strings, the weapon list
+  header, JP kanji a DICT_TEXT entry keeps).  What counts as a use
+  (`relayout_renderA.usage`): a mode1 string or token, a painter's label, a
+  ZH-band token of a label pool — never an annotation (`text` / `zh` beside a
+  `payload_hex`, ui.json labels) and never renderB text (names, gallery,
+  description banks, hangar parts, name lists); a character with no use is
+  unregistered (test_renderA_layout).  No
   side tables: `two_byte_zh_bank`, `slot_chars_extra` and the glyph layers
   (`stage_title_glyphs` / `bio_glyphs` / `mode1_glyphs`) are retired.  Two encode
   views (`utils/text_codec.encode_tables`, `Charmap.stage_zh` / `bank_zh`):
@@ -218,9 +228,11 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   slots to other text.  After editing a name's `zh`, run
   `build/generate_idname_glyphs.py --font MZPXorig.ttf --rom <built> --jp <JP ROM>`
   then `build/encode_renderb_names.py`.  The four description banks
-  (1da/1db/1df/1e0) keep ZH-band hanzi in zh_hex and the hangar parts plain zh;
-  the build compiles both to the renderB face, so edit them as before and
-  regenerate the glyphs.
+  (1da/1db/1df/1e0) and the hangar parts are renderB text too: edit their `zh`
+  (name-face hanzi, native kana / Latin / digits, `{00}{03}` line break,
+  `{F0:n}` DICT_SYS macro, `{NN}` / `{SLOT:n}` a native renderB glyph), then run
+  the same two tools (the second refreshes the banks' `zh_hex`; gate
+  `idcmd_name_glyphs` (5b) holds `encode_bank(zh) == zh_hex`).
 * Glyph and pool headroom: `python -m utils.capacity <built> --jp <JP ROM>` (gate
   `capacity_headroom`).  A renderB slot is taken only by mode0 text; mode1-only
   sources (`utils/capacity.py` `MODE1_ONLY`) read the atlas cell of the same number.
@@ -239,7 +251,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 
 `build/build.py` from a clean tree (strict manifest verify; refresh via
 `build/refresh_manifest.py` after intended data changes), then:
-1. `test/run_static.py <rom>` — ALL 74 gates, including the ratchets
+1. `test/run_static.py <rom>` — ALL 75 gates (the last, `unit_tests`, runs `test/test_*.py`), including the ratchets
    (`translation_coverage`, `unit_weapon_names`, `id_command_names`,
    `bank_onebyte_regression`, `autoload_bank_loader_safety`),
    `pool_trampoline_tokens` (zero JP-band 2-byte

@@ -399,20 +399,25 @@ def rendered_width(data: bytes, advance: int, expander=None, _depth: int = 0) ->
 BRIEFING_SOURCE_RANGE = (0x021985A4, 0x021ACE30)
 BRIEFING_POINTER_RANGE = (0x02121000, 0x0212A8FC)
 BRIEFING_HOOK_LITERALS = 0x18F4C4          # arm9 file offset
+#: The EV03 decoder entry cave (code_patches 0x11CD00) resolves exactly these
+#: four inline pointers into the EV-extra bank (data/zh/ev_extra_text.json,
+#: RAM 0x0211C600) before the briefing hook sees the line.
+EV03_POINTERS = frozenset({0x0211C601, 0x0211C607, 0x0211C616, 0x0211C61C})
 
 
 def iter_event_lines(raw: bytes):
     """(start, end, pointer|None) for each line of a ``0x15 … 00 00`` event block
     payload (data/zh/event_text.json), read the way the briefing hook reads it:
-    a line that opens with a pool-B address is a pointer line (its bytes up to
-    the NUL are the address plus 0x01 padding, never text); any other line is
-    inline text ending at its token-aware NUL.  ``end`` indexes that NUL."""
+    a line that opens with a pool-B address (or one of the four EV03
+    pointers) is a pointer line (its bytes up to the NUL are the address plus
+    0x01 padding, never text); any other line is inline text ending at its
+    token-aware NUL.  ``end`` indexes that NUL."""
     import struct
     lo, hi = BRIEFING_POINTER_RANGE
     pos = 1 if raw[:1] == b"\x15" else 0
     while pos < len(raw) and raw[pos] != 0:
         ptr = struct.unpack_from("<I", raw, pos)[0] if pos + 4 <= len(raw) else 0
-        if lo <= ptr < hi:
+        if lo <= ptr < hi or ptr in EV03_POINTERS:
             end = raw.index(0, pos + 4)
             yield pos, end, ptr
         else:

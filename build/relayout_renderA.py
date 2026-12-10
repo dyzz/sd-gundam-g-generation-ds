@@ -64,12 +64,25 @@ ZH = L.TRAMPOLINE_SPLIT                      # 2196
 SLOTS = C.ATLAS_SLOTS                        # 4320
 NOTE_KEYS = {"_about", "what", "why", "note", "vacated", "src"}
 LEDGER = "placements/relocation_ledger.json"
-#: mode0 name lists: renderB bytes / JP bytes, never atlas tokens
-MODE0_LISTS = {"files/system/1ea.json", "files/system/b74.json", "files/system/b40.json"}
-#: sources whose text is renderB-registry text (utils/renderb_names), not atlas
-RENDERB_TEXT = {"characters.json", "units.json"}
+#: sources whose text is renderB text (utils/renderb_names, utils/gallery_titles,
+#: utils/system_text RENDERB_FILES): no byte of theirs is a renderA token.
+#: Every utils.capacity.MODE0_ONLY source (name lists, description banks,
+#: hangar parts) is one too.
+RENDERB_TEXT = {"characters.json", "units.json", "gallery.json"}
+#: sources whose strings only annotate bytes committed elsewhere (a placement
+#: ``payload_hex``, a renderB name target): their hex is scanned, their text
+#: is not a use
+ANNOTATED = {"ui.json", "placements/stage_titles.json"} | {f"placements/{p}.json" for p in RN.POOLS}
 #: sources that feed only mode1 pools (idcmd_details -> idcmd_detail_* pools)
 MODE1_FEEDS = {"idcmd_details.json"}
+#: BG / OBJ label painters: they copy a character's 12x12 cell into tile art
+#: at build time, so the character needs a cell (either band), not a token
+PAINTERS = {"battle_system_menu.json", "map_command_menu.json", "pack_menu_labels.json",
+            "italic_titles.json", "obj_labels.json"}
+#: system_text.json by section: win / lose conditions are mode1 (g_CondTexts),
+#: terrain names are renderB text
+SYSTEM_TEXT = "system_text.json"
+SYSTEM_TEXT_ROLE = {"conditions": "mode1", "terrain": None}
 SUPPORT_CAVE = "0x11C3F0"
 SUPPORT_CAVE_CHARS = "攻全"
 HANZI = re.compile(r"[㐀-鿿豈-﫿]")
@@ -85,6 +98,18 @@ def safe(slot: int) -> bool:
 
 def mode1(rel: str) -> bool:
     return C._rel_match(rel, C.MODE1_ONLY)
+
+
+def renderb(rel: str) -> bool:
+    return rel in RENDERB_TEXT or C._rel_match(rel, C.MODE0_ONLY)
+
+
+def mode1_field(rel: str, o) -> bool:
+    """Is the hex field of object ``o`` drawn by mode1 readers only?  A source
+    of utils.capacity.MODE1_ONLY, or a chapter-card record of stage_titles
+    (``surface`` "stage")."""
+    return mode1(rel) or (rel == C.STAGE_TITLES and isinstance(o, dict)
+                          and o.get("surface") == "stage")
 
 
 # ---------------------------------------------------------------------------
@@ -139,25 +164,47 @@ def is_target(rel, loc, skip):
 # plan
 # ---------------------------------------------------------------------------
 
-def usage(cm: dict) -> dict[str, set[str]]:
+def text_role(rel: str, doc) -> list[tuple[str, str]]:
+    """(text, role) of every string of ``doc`` that is a use of the renderA
+    table.  Roles: "mode1" (a mode1 reader draws it), "cell" (a painter copies
+    the cell), "shared" (a trampoline reader may draw it: ZH band).  renderB
+    text and annotations are no use at all."""
+    if renderb(rel) or rel in ANNOTATED:
+        return []
+    if rel == SYSTEM_TEXT:
+        out = []
+        for key, role in SYSTEM_TEXT_ROLE.items():
+            if role:
+                out += [(o[k], role) for o, k in text_fields(doc[key])]
+        return out
+    role = ("mode1" if mode1(rel) or rel in MODE1_FEEDS else
+            "cell" if rel in PAINTERS else "shared")
+    return [(o[k], role) for o, k in text_fields(doc)]
+
+
+def usage(cm: dict) -> dict[str, set[tuple[str, str]]]:
+    """{character: {(source, role)}} over data/zh: the strings of ``text_role``
+    and every renderA token of a writable hex field (a ZH-band token anywhere,
+    a JP-band registration in a mode1 field).  A use whose role is "shared"
+    keeps the character in the ZH band."""
     tz = {c: int(s) for c, s in cm["two_byte_zh"].items()}
     s2c = {s: c for c, s in tz.items()}
     s2c.update({int(s): c for c, s in cm.get("two_byte_zh_bank", {}).items()})
     chars = set(tz)
-    use: dict[str, set[str]] = {c: set() for c in chars}
+    use: dict[str, set[tuple[str, str]]] = {c: set() for c in chars}
+    for c in SUPPORT_CAVE_CHARS:           # Thumb literals of code patch 0x11C3F0
+        if c in use:
+            use[c].add((f"code_patches {SUPPORT_CAVE}", "shared"))
     skip = RN.skip_entries()
     for rel, p in documents():
-        if rel in RENDERB_TEXT:
-            continue
         doc = json.loads(p.read_text(encoding="utf-8"))
-        for o, k in text_fields(doc):
-            v = o[k]
+        for v, role in text_role(rel, doc):
             for c in set(v) & chars:
-                use[c].add(rel)
+                use[c].add((rel, role))
             for m in re.findall(r"\{SLOT:(\d+)\}", v):
-                if int(m) in s2c and (int(m) >= ZH or mode1(rel)):
-                    use[s2c[int(m)]].add(rel)
-        if rel in MODE0_LISTS:
+                if int(m) in s2c and (int(m) >= ZH or role == "mode1"):
+                    use[s2c[int(m)]].add((rel, role))
+        if renderb(rel):
             continue
         for loc, o, k in hex_fields(rel, doc):
             if is_target(rel, loc, skip):
@@ -166,12 +213,17 @@ def usage(cm: dict) -> dict[str, set[str]]:
                 raw = bytes.fromhex(o[k])
             except ValueError:
                 continue
+            m1 = mode1_field(rel, o)
             for a, b in regions_of(rel, o, raw):
                 for _o, t, n in tc.iter_tokens(raw[a:b]):
                     s = t - 0xE000 + 224
-                    if n == 2 and 0xE000 <= t < 0xF000 and s in s2c and (s >= ZH or mode1(rel)):
-                        use[s2c[s]].add(rel)
+                    if n == 2 and 0xE000 <= t < 0xF000 and s in s2c and (s >= ZH or m1):
+                        use[s2c[s]].add((rel, "mode1" if m1 else "shared"))
     return use
+
+
+def shared(uses) -> bool:
+    return any(role == "shared" for _rel, role in uses)
 
 
 def promotions(cm: dict) -> dict[str, set[str]]:
@@ -183,7 +235,7 @@ def promotions(cm: dict) -> dict[str, set[str]]:
              if int(s) >= ZH and c not in tz and is_hanzi(c)}
     out: dict[str, set[str]] = {}
     for rel, p in documents():
-        if rel in MODE0_LISTS or rel in RENDERB_TEXT:
+        if renderb(rel):
             continue
         doc = json.loads(p.read_text(encoding="utf-8"))
         for _loc, o, k in hex_fields(rel, doc):
@@ -209,17 +261,16 @@ def referenced_jp_cells(cm: dict) -> set[int]:
     skip = RN.skip_entries()
     out: set[int] = set()
     for rel, p in documents():
-        # renderB-only text: a JP-band number there is a renderB cell.  The
-        # description banks are kept: their committed zh_hex is read by the
-        # surface gates as one table, so the block takes none of their numbers.
-        if rel in RENDERB_TEXT or rel in MODE0_LISTS:
+        # renderB text: a JP-band number there is a renderB cell
+        if renderb(rel):
             continue
-        own = mode1(rel)
         doc = json.loads(p.read_text(encoding="utf-8"))
         if rel.startswith("placements/") and isinstance(doc.get("entries"), list):
             doc = {**doc, "entries": [e for n, e in enumerate(doc["entries"])
                                       if (rel[len("placements/"):-len(".json")], n) not in skip]}
-        for o, k in text_fields(doc):
+        # an annotation's escape describes bytes the hex scan below reads
+        for o, k in ([] if rel in ANNOTATED else text_fields(doc)):
+            own = mode1_field(rel, o)
             for m in re.findall(r"\{SLOT:(\d+)\}", o[k]):
                 n = int(m)
                 if n < ZH and not (own and n in tz):
@@ -229,6 +280,7 @@ def referenced_jp_cells(cm: dict) -> set[int]:
                 raw = bytes.fromhex(o[k])
             except ValueError:
                 continue
+            own = mode1_field(rel, o)
             for a, b in regions_of(rel, o, raw):
                 for _o, t, n in tc.iter_tokens(raw[a:b]):
                     s = t - 0xE000 + 224
@@ -245,14 +297,18 @@ def plan(cm: dict, built: Path, jp: Path) -> tuple[dict[str, int], list[str]]:
     tz = {c: int(s) for c, s in cm["two_byte_zh"].items()}
     use = usage(cm)
     for c, rels in promote.items():
-        use[c] |= rels
+        use[c] |= {(r, "shared") for r in rels}
     unused = sorted(c for c in tz if not use[c])
     live = [c for c in tz if use[c]]
-    only1 = sorted(c for c in live if is_hanzi(c)
-                   and all(mode1(r) or r in MODE1_FEEDS for r in use[c]))
-    shared = [c for c in live if c not in set(only1)]
-    order = sorted((c for c in shared if not is_hanzi(c)), key=ord) + \
-        sorted((c for c in shared if is_hanzi(c)), key=ord)
+    # a hanzi no trampoline reader draws may live in either band (the two
+    # bands of the renderA table draw the same on the mode1 path): it keeps
+    # the band it is in, so a re-layout moves a character only when a new use
+    # forces it into the ZH band
+    only1 = sorted(c for c in live if is_hanzi(c) and not shared(use[c]) and 0 <= tz[c] < ZH)
+    block_set = set(only1)
+    rest = [c for c in live if c not in block_set]
+    order = sorted((c for c in rest if not is_hanzi(c)), key=ord) + \
+        sorted((c for c in rest if is_hanzi(c)), key=ord)
     zh_slots = [s for s in range(ZH, SLOTS) if safe(s)]
     if len(order) > len(zh_slots):
         raise SystemExit(f"{len(order)} shared characters exceed the ZH band ({len(zh_slots)})")
@@ -275,6 +331,9 @@ def plan(cm: dict, built: Path, jp: Path) -> tuple[dict[str, int], list[str]]:
     for c in SUPPORT_CAVE_CHARS:
         if new[c] < ZH:
             raise SystemExit(f"{c!r} (support cave literal) left the ZH band")
+    drawn = sum(1 for c in order if shared(use[c]) or not is_hanzi(c))
+    print(f"ZH band: {drawn} characters a trampoline reader draws (or non-hanzi), "
+          f"{len(order) - drawn} mode1-only hanzi")
     print(f"ZH band: {len(order)} chars at {ZH}..{zh_slots[len(order) - 1]} "
           f"({len(zh_slots) - len(order)} free above); renderA-only block: {n} chars at "
           f"{block[0] if block else '-'}..{block[-1] if block else '-'}; "
@@ -337,50 +396,14 @@ class Remap:
         return re.sub(r"\{SLOT:(\d+)\}", sub, text)
 
 
-def has_window_command(text: bytes) -> bool:
-    """Token-aware: does this stream (read from a text start) hold the
-    dialogue-window command ``33 02 00``?  A glyph token whose low byte is
-    0x33 followed by the ``02 00`` control is text, not bytecode."""
-    toks = list(tc.iter_tokens(text))
-    return any(n == 1 and t == 0x33 and text[o + 1:o + 3] == b"\x02\x00" for o, t, n in toks)
-
-
-def script_regions(raw: bytes) -> list[tuple[int, int]]:
-    """Text blocks inside a stage edit that also carries bytecode: the payload
-    after a 0x15 opener that follows the dialogue-window command
-    ``33 02 00 01|02|03``, a block end ``00 00`` or the edit start, up to its
-    token-aware 00 00.  A candidate whose payload holds bytecode
-    (``33 02 00``) or opens with 0x00 is a table / operand, not text (a
-    "dialogue" edit can start at a lexical 0x15 inside an event table whose
-    bytes include stage pointers)."""
-    out, i = [], 0
-    while True:
-        i = raw.find(b"\x15", i)
-        if i < 0:
-            return out
-        opener = (i == 0 or raw[i - 2:i] == b"\0\0"
-                  or (i >= 4 and raw[i - 4:i - 1] == b"\x33\x02\x00" and raw[i - 1] in (1, 2, 3)))
-        if opener:
-            end = tc.find_terminator(raw, i + 1)
-            end = len(raw) if end < 0 else end
-            if end > i + 1 and raw[i + 1] != 0 and not has_window_command(raw[i + 1:end]):
-                out.append((i + 1, end))
-                i = end
-                continue
-        i += 1
-
-
-def regions_of(rel: str, o: dict, raw: bytes) -> list[tuple[int, int]]:
-    if rel == "event_text.json":
-        return [(s, e) for s, e, ptr in tc.iter_event_lines(raw) if ptr is None]
-    if rel.startswith("stages/") and (o.get("kind") != "dialogue" or has_window_command(raw)):
-        return script_regions(raw)
-    return [(0, len(raw))]
+has_window_command = C.has_window_command
+script_regions = C.script_regions
+regions_of = C.regions_of
 
 
 def rewrite_hex(rel: str, loc, o: dict, k: str, rm: Remap, old_cm, new_cm) -> bool:
     raw = bytes.fromhex(o[k])
-    m1 = mode1(rel)
+    m1 = mode1_field(rel, o)
     where = f"{rel}{list(loc)}.{k}"
     regions = regions_of(rel, o, raw)
     out = bytearray(raw)
@@ -415,7 +438,7 @@ def rewrite_sources(cm: dict, new: dict[str, int], dry: bool) -> None:
     skip = RN.skip_entries()
     files = 0
     for rel, p in documents():
-        if rel in MODE0_LISTS or rel in RENDERB_TEXT:
+        if renderb(rel):
             continue
         doc = json.loads(p.read_text(encoding="utf-8"))
         changed = False
@@ -424,7 +447,7 @@ def rewrite_sources(cm: dict, new: dict[str, int], dry: bool) -> None:
                 continue
             changed |= rewrite_hex(rel, loc, o, k, rm, old_cm, new_cm)
         for o, k in list(text_fields(doc)):
-            v = rm.escapes(o[k], mode1(rel), rel)
+            v = rm.escapes(o[k], mode1_field(rel, o), rel)
             if v != o[k]:
                 o[k] = v
                 changed = True

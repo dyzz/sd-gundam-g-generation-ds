@@ -170,36 +170,42 @@ def _load_table(relpath: str) -> dict:
     return json.loads((FILES_DIR / relpath).read_text(encoding="utf-8"))
 
 
-# Trampoline (renderB-dispatch) text banks: the in-battle effect/command card
-# readers render one-byte codes and JP-band slots from the 8x16 JP UI font,
-# NOT the CJK atlas (atlas slot 206 = 兵, renderB 206 = 無).  Their zh strings
-# are byte-preserving NOTATION (e.g. '見'/'.' stand for renderB-meaning
-# bytes), so re-encoding them through the charmap is ambiguous by design.
-# These records therefore carry their proven bytes as zh_hex (verbatim build
-# input; zh is documentation) — enforced here.  Edits go through validating
-# appliers that obey the renderB rules (see AGENTS.md).
+# Mode0 text banks: the in-battle effect / command card readers and the hangar
+# parts list draw every code from the 8x16 renderB font, never the 12x12 atlas
+# (atlas slot 206 = 兵, renderB 206 = 無).  Their zh strings are renderB text
+# in the notation of utils/renderb_names.encode_bank: a hanzi is its name-face
+# glyph (data/font/idname_glyphs.json), kana / Latin / digits the native
+# renderB glyph, {00} {03} the line framing, {F0:n} a DICT_SYS macro.  No
+# record passes through the renderA table (data/charmap.json).
+#
+# A description-bank record (fixed layout, read at precomputed offsets) also
+# commits its bytes as zh_hex, the verbatim build input; gate
+# idcmd_name_glyphs holds encode_bank(zh) == zh_hex and
+# build/encode_renderb_names.py refreshes zh_hex after a zh edit.
 BANK_SURFACE_FILES = {"1da.bin", "1db.bin", "1df.bin", "1e0.bin"}
 
-# Hangar parts (names b6e, captions b6f) also draw on the trampoline (mode0,
-# DICT_SYS macros; utils/extract/walkers.parts) but carry plain zh text: it is
-# encoded with the bank table, so a character without a ZH-band cell (or a
-# renderA one-byte, which would draw its renderB glyph) stops the build.
-# Control bytes are written as escapes ({00}{03} = caption line break).
-# Like the description banks, the result is compiled to the renderB name face.
+# Hangar parts (names b6e, captions b6f; utils/extract/walkers.parts) carry zh
+# only and are encoded at build time.  The spare records (JP 予備N) keep
+# their JP bytes.
 MODE0_TEXT_FILES = {"b6e.bin", "b6f.bin"}
-#: every file whose text a mode0 reader draws: compiled to the renderB face
+#: every file whose text a mode0 reader draws: renderB text
 RENDERB_FILES = BANK_SURFACE_FILES | MODE0_TEXT_FILES
 
 
 def text_surface(file_name: str) -> str:
-    """Encode surface of a data file's zh text: "bank" for trampoline readers."""
-    return "bank" if file_name in RENDERB_FILES else "stage"
+    """Code table of a data file's zh text: "renderb" for mode0 readers
+    (utils/renderb_names.encode_bank), "stage" for the renderA table."""
+    return "renderb" if file_name in RENDERB_FILES else "stage"
 
 
 def _record_bytes(rec: dict, surface: str = "stage") -> bytes:
-    """Encoded payload of one JSON record: zh text via the codec, or zh_hex verbatim."""
+    """Encoded payload of one JSON record: zh_hex verbatim, else zh text
+    through its surface's own table."""
     if "zh_hex" in rec:
         return bytes.fromhex(rec["zh_hex"])
+    if surface == "renderb":
+        from . import renderb_names
+        return renderb_names.encode_bank(rec["zh"])
     # flat text banks tolerate 0x15-low glyph tokens (no stage-script framing)
     return text_codec.encode(rec["zh"], allow_low15=True, surface=surface)
 
@@ -258,15 +264,6 @@ def _btlline_slot(payload: bytes, size: int, jp_slot: bytes, where: str) -> byte
     return bytes(out)
 
 
-def _renderb_bank(payload: bytes) -> bytes:
-    """Description banks and hangar parts draw in mode0 (renderB): their
-    ZH-band glyphs are compiled to the renderB name face
-    (utils/renderb_names.transcode); the zh / zh_hex in data/zh stays the
-    ZH-band source."""
-    from . import renderb_names
-    return renderb_names.transcode(payload)
-
-
 def _write_padded(buf: bytearray, offset: int, payload: bytes, size: int, where: str):
     if len(payload) > size:
         raise ValueError(f"{where}: encoded payload {len(payload)} B exceeds its {size}-byte slot")
@@ -282,11 +279,9 @@ def _build_edits(table: dict, jp: bytes) -> bytes:
         if is_bank and "zh_hex" not in rec:
             raise ValueError(
                 f"{table['file']} edit @{rec['offset']}: trampoline-surface record "
-                "must carry zh_hex (byte-preserving; see BANK_SURFACE_FILES note)")
+                "must carry zh_hex (see BANK_SURFACE_FILES note)")
         where = f"{table['file']} edit @{rec['offset']}"
         payload = _record_bytes(rec, text_surface(table["file"]))
-        if table["file"] in RENDERB_FILES:
-            payload = _renderb_bank(payload)
         if table["file"] in BTLLINE_FILES and len(payload) <= rec["size"]:
             payload = _btlline_slot(payload, rec["size"], jp[off:off + rec["size"]], where)
         _write_padded(buf, off, payload, rec["size"], where)
@@ -316,8 +311,6 @@ def _build_table(table: dict, jp: bytes) -> bytes:
     for rec in table["entries"]:
         if "zh" in rec or "zh_hex" in rec:
             payload = _record_bytes(rec, surface)
-            if table["file"] in RENDERB_FILES:
-                payload = _renderb_bank(payload)
         else:
             off = int(rec["jp_off"], 16)
             payload = jp[off:off + int(rec["jp_len"])]

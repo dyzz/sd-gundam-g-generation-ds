@@ -16,7 +16,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
-from build.reconcile_extraction import (  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "build"))
+from reconcile_extraction import (  # noqa: E402  (``build`` alone can resolve to build/build.py)
     _independent_special_team_universe, special_team_reconciliation_rows,
 )
 from utils.extract import layout as L  # noqa: E402

@@ -25,8 +25,15 @@ it.  A source is only taken off a path when the repository proves it:
   renderB scan reads them from the JP ROM (``jp_kept``), so a JP-kept
   string never loses its renderB glyph to a name-face allocation.
 
-Every other source (JP strings the built image still aims at, the dictionary
-string edits, the other pools) counts on both paths.
+* A pointer string is mode0 when the table field / label that reaches it is
+  one of the mode0 families of utils/renderb_names.py (``_family``).
+* A stage script is scanned inside its text blocks only (``regions_of``): its
+  bytecode is not text.
+* A dictionary macro expands through its path's own dictionary: DICT_SYS on
+  mode0, DICT_TEXT on mode1 (docs/TEXT_SYSTEM.md).
+
+Every other source (JP strings the built image still aims at through a field
+no reader of which is proven, the label pools) counts on both paths.
 
 ``report`` totals the three glyph spaces and the byte headroom of every text
 pool; gate ``capacity_headroom`` (test/run_static.py) holds them at or above
@@ -60,6 +67,9 @@ MODE1_ONLY = {
     "files/library/character_bios.json": "encyclopedia biographies",
     "files/library/unit_bios.json": "encyclopedia biographies",
     "files/system/44a.json": "FreeBattle_DrawStageNames, font mode 1",
+    "files/library/weapon_names.json": "encyclopedia weapon list (31e, renderA-direct)",
+    "team_attack.json": "special TEAM attack dialogue (stage-surface bank)",
+    "ui.json": "DICT_TEXT string edits (the mode1 dictionary); labels are annotations",
 }
 #: data/zh sources drawn only by mode0 (renderB) readers
 MODE0_ONLY = {
@@ -72,7 +82,10 @@ MODE0_ONLY = {
     "files/battle/special_defenses.json": "description bank, mode0",
     "files/hangar/": "parts list / caption box (b6e/b6f), trampoline mode0",
 }
-REFERENCE_KEYS = frozenset({"jp_hex"})
+#: hex fields that are reference bytes (the JP original / the bytes an edit
+#: replaced), never written to the ROM
+REFERENCE_PREFIXES = ("jp", "old")
+STAGE_TITLES = "placements/stage_titles.json"
 
 #: minimum headroom; gate ``capacity_headroom`` fails below it.  Raised as
 #: each step of the capacity plan lands (never lowered to fit a change).
@@ -95,13 +108,57 @@ def _rel_match(rel: str, table: dict) -> bool:
 
 
 def _is_hex(k: str, v) -> bool:
-    return (isinstance(v, str) and k.endswith("hex") and k not in REFERENCE_KEYS
+    return (isinstance(v, str) and k.endswith("hex") and not k.startswith(REFERENCE_PREFIXES)
             and len(v) % 2 == 0 and all(c in "0123456789abcdefABCDEF" for c in v))
 
 
 def _pool_base(doc: dict) -> int:
     from . import renderb_names as RN
     return RN._pool_base(doc)
+
+
+def has_window_command(text: bytes) -> bool:
+    """Token-aware: does this stream (read from a text start) hold the
+    dialogue-window command ``33 02 00``?  A glyph token whose low byte is
+    0x33 followed by the ``02 00`` control is text, not bytecode."""
+    toks = list(tc.iter_tokens(text))
+    return any(n == 1 and t == 0x33 and text[o + 1:o + 3] == b"\x02\x00" for o, t, n in toks)
+
+
+def script_regions(raw: bytes) -> list[tuple[int, int]]:
+    """Text blocks inside a stage edit that also carries bytecode: the payload
+    after a 0x15 opener that follows the dialogue-window command
+    ``33 02 00 01|02|03``, a block end ``00 00`` or the edit start, up to its
+    token-aware 00 00.  A candidate whose payload holds bytecode
+    (``33 02 00``) or opens with 0x00 is a table / operand, not text (a
+    "dialogue" edit can start at a lexical 0x15 inside an event table whose
+    bytes include stage pointers)."""
+    out, i = [], 0
+    while True:
+        i = raw.find(b"\x15", i)
+        if i < 0:
+            return out
+        opener = (i == 0 or raw[i - 2:i] == b"\0\0"
+                  or (i >= 4 and raw[i - 4:i - 1] == b"\x33\x02\x00" and raw[i - 1] in (1, 2, 3)))
+        if opener:
+            end = tc.find_terminator(raw, i + 1)
+            end = len(raw) if end < 0 else end
+            if end > i + 1 and raw[i + 1] != 0 and not has_window_command(raw[i + 1:end]):
+                out.append((i + 1, end))
+                i = end
+                continue
+        i += 1
+
+
+def regions_of(rel: str, o: dict, raw: bytes) -> list[tuple[int, int]]:
+    """(start, end) of the text inside one writable hex field of source
+    ``rel`` (``o``: the object that holds it): event_text pointer lines and
+    stage bytecode are not text."""
+    if rel == "event_text.json":
+        return [(s, e) for s, e, ptr in tc.iter_event_lines(raw) if ptr is None]
+    if rel.startswith("stages/") and (o.get("kind") != "dialogue" or has_window_command(raw)):
+        return script_regions(raw)
+    return [(0, len(raw))]
 
 
 def sources(data_dir: Path = DATA_DIR):
@@ -115,6 +172,13 @@ def sources(data_dir: Path = DATA_DIR):
         if isinstance(doc, dict) and doc.get("format") == "graphics":
             continue  # raw tile bytes, never drawn as text
         path = "1" if _rel_match(rel, MODE1_ONLY) else "0" if _rel_match(rel, MODE0_ONLY) else "?"
+        if doc.get("file") in RN.BANK_FILES or doc.get("file") in RN.HANGAR_FILES:
+            # renderB text: its registry glyphs are not "other text"; only its
+            # native renderB glyphs, escapes and macros hold their cells
+            for rec in doc.get("edits", []) + doc.get("entries", []):
+                if isinstance(rec.get("zh"), str):
+                    yield "0", f"{rel}@{rec['offset']}", RN.native_bytes(rec["zh"], data_dir)
+            continue
         if f.parent.name == "placements" and f.stem in RN.POOLS:
             for n, e in enumerate(doc["entries"]):
                 if "payload_hex" not in e:
@@ -128,23 +192,27 @@ def sources(data_dir: Path = DATA_DIR):
         def fn(o):
             for k, v in o.items():
                 if _is_hex(k, v):
-                    found.append(bytes.fromhex(v))
+                    found.append((o, bytes.fromhex(v)))
         IN._walk(doc, fn)
-        for raw in found:
-            if rel == "event_text.json":     # pointer lines are pool-B addresses, not tokens
-                for s, e, ptr in tc.iter_event_lines(raw):
-                    if ptr is None:
-                        yield path, rel, raw[s:e] + b"\x00"
-                continue
-            yield path, rel, raw
+        for o, raw in found:
+            # a stage-title record names its own reader: the chapter card
+            # (surface "stage") is mode1 text
+            own = "1" if rel == STAGE_TITLES and o.get("surface") == "stage" else path
+            regions = regions_of(rel, o, raw)
+            if regions == [(0, len(raw))]:
+                yield own, rel, raw
+            else:        # pointer lines / bytecode are not tokens
+                for s, e in regions:
+                    yield own, rel, raw[s:e] + b"\x00"
 
 
 def pointer_strings(arm9: bytes, data_dir: Path = DATA_DIR):
-    """Yield (label, bytes) of every string a pointer site of the built image
-    reaches (data/jp ``ptr_site`` / ``sites``, data/zh ``ptr``), except the
-    ID-name sites, the terrain-name sites (every terrain name is renderB
+    """Yield (label, bytes, path) of every string a pointer site of the built
+    image reaches (data/jp ``ptr_site`` / ``sites``, data/zh ``ptr``), except
+    the ID-name sites, the terrain-name sites (every terrain name is renderB
     name-face text, utils/system_text.py) and the renderB name targets
-    (registry text)."""
+    (registry text).  ``path`` is "0" when every site that reaches the string
+    is a mode0 table field / label (``renderb_names._family``), else "?"."""
     from . import renderb_names as RN
     skip_ram = RN.skip_ram(data_dir)
     name_sites = {L.IDCMD_TABLE + n * L.IDCMD_STRIDE + L.IDCMD_NAME
@@ -155,16 +223,26 @@ def pointer_strings(arm9: bytes, data_dir: Path = DATA_DIR):
         off = ptr - RAM_BASE
         if ptr in skip_ram or not 0 <= off < len(arm9):
             return None
+        if IN.BANK_RAM <= ptr < IN.BANK_LIMIT:
+            return None               # the ID-name bank: registry text (utils/idcmd_names)
         try:
             return IN._cstr(arm9, off) or None
         except IndexError:
             return None
 
+    jp_ptr = RN._jp_sites(data_dir)
+
+    def site_path(ws) -> str:
+        return "0" if ws and all(RN._family(w, jp_ptr.get(w)) for w in ws) else "?"
+
     out = []
     for f in sorted((data_dir / "zh").rglob("*.json")):
         def zh_ptr(o):
             if isinstance(o.get("ptr"), str):
-                out.append(("zh ptr", at(IN._i(o["ptr"]))))
+                ws = [IN._i(w) for w in (o.get("sites") or []) if isinstance(w, str)]
+                if isinstance(o.get("ptr_site"), str):
+                    ws.append(IN._i(o["ptr_site"]))
+                out.append(("zh ptr", at(IN._i(o["ptr"])), site_path(ws)))
         IN._walk(json.loads(f.read_text()), zh_ptr)
     for f in sorted((data_dir / "jp").rglob("*.json")):
         def sites(o):
@@ -175,14 +253,23 @@ def pointer_strings(arm9: bytes, data_dir: Path = DATA_DIR):
                 ws += [IN._i(s) for s in o["sites"] if isinstance(s, str)]
             for w in ws:
                 if w not in name_sites and 0 <= w <= len(arm9) - 4:
-                    out.append((f"jp site {w:#x}", at(struct.unpack_from("<I", arm9, w)[0])))
+                    out.append((f"jp site {w:#x}", at(struct.unpack_from("<I", arm9, w)[0]),
+                                site_path([w])))
         IN._walk(json.loads(f.read_text()), sites)
-    for label, raw in out:
+    # one string reached through several sites: mode0 only if all of them are
+    paths: dict[bytes, str] = {}
+    for _label, raw, path in out:
         if raw:
-            yield label, raw
+            paths[raw] = "?" if "?" in (path, paths.get(raw, path)) else "0"
+    seen = set()
+    for label, raw, _path in out:
+        if raw and raw not in seen:
+            seen.add(raw)
+            yield label, raw, paths[raw]
 
 
 def _expanders(arm9: bytes):
+    """[DICT_SYS (mode0), DICT_TEXT (mode1)] macro expanders."""
     return [tc.make_macro_expander(arm9, L.DICT_SYS), tc.make_macro_expander(arm9, L.DICT_TEXT)]
 
 
@@ -213,22 +300,25 @@ def drawn_slots(arm9: bytes, data_dir: Path = DATA_DIR, *, jp_file) -> dict[str,
     """Slots drawn per path: {"renderb": mode0 or unknown, "atlas": mode1 or
     unknown}.  Dictionary macros are expanded (depth 6).  ``jp_file(name)``
     reads a JP ROM file (the JP bytes MODE0_ONLY files keep, ``jp_kept``)."""
-    ex = _expanders(arm9)
+    sys_ex, text_ex = _expanders(arm9)
     rb: set[int] = set()
     at: set[int] = set()
+
+    def scan(raw: bytes, path: str):
+        if path != "1":          # mode0: DICT_SYS macros
+            IN._scan(raw, rb, [sys_ex])
+        if path != "0":          # mode1: DICT_TEXT macros
+            IN._scan(raw, at, [text_ex])
+
     for _label, raw in jp_kept(jp_file, data_dir):
-        IN._scan(raw, rb, ex)
+        scan(raw, "0")
     for path, _label, raw in sources(data_dir):
-        acc: set[int] = set()
-        IN._scan(raw, acc, ex)
-        if path != "1":
-            rb |= acc
-        if path != "0":
-            at |= acc
-    for _label, raw in pointer_strings(arm9, data_dir):
-        IN._scan(raw, rb, ex)
-        IN._scan(raw, at, ex)
-    return {"renderb": rb, "atlas": at}
+        scan(raw, path)
+    for _label, raw, path in pointer_strings(arm9, data_dir):
+        scan(raw, path)
+    # a ZH-band slot is an atlas cell on the mode0 path too (the trampoline)
+    at |= {s for s in rb if s >= ZH_BAND}
+    return {"renderb": {s for s in rb if s < ZH_BAND}, "atlas": at}
 
 
 def renderb_live(arm9: bytes, data_dir: Path = DATA_DIR, *, jp_file) -> set[int]:

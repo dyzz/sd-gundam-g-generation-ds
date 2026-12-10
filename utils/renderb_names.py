@@ -132,6 +132,14 @@ MODE0_LABELS = {
     0x0214AE83: "セッション",          # 章节 (battle terrain page, 0x39908 / 0x3B084)
     0x0214AE8A: "ターン",              # 回 (0x39914 / 0x3B0AC)
     0x0214B00B: "フリーバトル",        # 自由战斗: save-list / battle-header fallback title
+    # proven 2026-12-10 the same way: untranslated JP signs that read as a
+    # sign only through renderB (the atlas reads 蚊 / 狗 / 雁 / 侯坑 /
+    # ッビ<<配置>)
+    0x0214AD85: "：",                  # sites 0x39E1C, 0x853F8
+    0x0214AD8E: "×",                   # 0x38B20, 0x3DC98, 0x40780, 0x49114, 0x5676C, 0x5783C
+    0x0214AD91: "%",                   # 0x3DC9C, 0x40784, 0x532AC, 0x56768, 0x57838
+    0x0214AE8D: "○○",                # 0x37AD0, 0x56774
+    0x0214B468: "ビューイベント",      # 0x80AB4 (ビュー + DICT_SYS イベント)
 }
 #: the 金手指 page (data/patches/qol/cheat.c) draws its labels with
 #: TextWork_InitMode0: its compiled string table (``string_refs`` of the cave
@@ -337,11 +345,12 @@ def texts(data_dir: Path = DATA_DIR) -> list[str]:
     return [plain(t["text"]) for t in targets(data_dir)]
 
 
-def encode(text: str, data_dir: Path = DATA_DIR) -> bytes:
+def encode(text: str, data_dir: Path = DATA_DIR, *, controls: bool = False) -> bytes:
     """renderB bytes of ``text``.  Escapes: ``{SLOT:n}`` native renderB glyph n
     (the JP-band Latin and the ↑ / % the summaries keep verbatim), ``{F0:n}``
     UI-dictionary macro n, ``{NN}`` raw byte NN (the 0x01 blank cells of
-    レベル  で習得)."""
+    レベル  で習得).  ``controls``: a record of a description bank / hangar
+    list, where ``{00}`` / ``{03}`` (line framing) are written too."""
     out, pos = bytearray(), 0
     for m in ESC_RE.finditer(text):
         out += IN.encode(text[pos:m.start()], data_dir)
@@ -353,7 +362,7 @@ def encode(text: str, data_dir: Path = DATA_DIR) -> bytes:
         elif mac is not None:
             out += (0xF000 + int(mac)).to_bytes(2, "big")
         else:
-            if int(raw, 16) in (0, 0x03) or int(raw, 16) >= 0xE0:
+            if (int(raw, 16) in (0, 0x03) and not controls) or int(raw, 16) >= 0xE0:
                 raise ValueError(f"{text!r}: {{{raw}}} is not a plain byte")
             out.append(int(raw, 16))
         pos = m.end()
@@ -363,18 +372,70 @@ def encode(text: str, data_dir: Path = DATA_DIR) -> bytes:
 
 
 # ---------------------------------------------------------------------------
-# description banks (1da / 1db / 1df / 1e0): build-time transcode
+# description banks (1da / 1db / 1df / 1e0) and hangar parts (b6e / b6f)
 # ---------------------------------------------------------------------------
+# Every reader of these files draws in mode0, so their records are renderB
+# text like every name: ``zh`` is written in the renderB notation of
+# ``encode(controls=True)`` and never passes through the 12x12 atlas table.
+# A description-bank record also commits its bytes (``zh_hex``, what the
+# build writes; gate ``idcmd_name_glyphs`` holds ``encode_bank(zh) == zh_hex``
+# and build/encode_renderb_names.py refreshes it); a hangar record is
+# encoded at build time.
 
 ZH_BAND = 2196                     # atlas slots >= this are the ZH band
+#: hangar parts (names / captions): plain zh, mode0
+HANGAR_FILES = {"b6e.bin": "part_names", "b6f.bin": "part_captions"}
+
+
+def encode_bank(text: str, data_dir: Path = DATA_DIR) -> bytes:
+    """renderB bytes of one bank / hangar record (``{00}`` ``{03}`` allowed)."""
+    return encode(text, data_dir, controls=True)
 
 
 @lru_cache(maxsize=None)
-def _zh_band(data_dir: Path) -> dict[int, str]:
-    cm = json.loads((data_dir / "charmap.json").read_text())
-    from . import text_codec as tc
-    return {s: ch for ch, s in tc.encode_tables(cm)[1].items()}       # the bank table
+def _decode_tables(data_dir: Path) -> tuple[dict[int, str], dict[int, str]]:
+    rc = json.loads((data_dir / "renderb_charset.json").read_text())["slots"]
+    one = {int(s): e["char"] for s, e in rc.items()
+           if isinstance(e, dict) and e.get("char") and len(e["char"]) == 1}
+    reg = {s: ch for ch, s in IN.registry_slots(data_dir).items()}
+    return one, reg
 
+
+def decode_bank(raw: bytes, data_dir: Path = DATA_DIR) -> str:
+    """The notation ``encode_bank`` turns back into exactly ``raw``: a
+    character where its renderB glyph is the one the encoder picks, an escape
+    everywhere else (``{00}`` NUL, ``{03}`` the line-break operand)."""
+    native, reg = _decode_tables(data_dir)
+    out, prev = [], b"\0"
+    for t in _tokens(raw):
+        if t == b"\x03" and prev == b"\0":
+            # the line break 00 03 (a record can open with the 03 of the 00
+            # that closes the slot before it); elsewhere 0x03 is the digit 2
+            out.append("{03}")
+            prev = t
+            continue
+        prev = t
+        if len(t) == 2 and t[0] >= 0xF0:
+            out.append("{F0:%d}" % (int.from_bytes(t, "big") - 0xF000))
+            continue
+        slot = t[0] if len(t) == 1 else int.from_bytes(t, "big") - 0xE000 + 224
+        ch = reg.get(slot) or native.get(slot)
+        ok = False
+        if ch and ch not in "{}":
+            try:
+                ok = IN.encode(ch, data_dir) == t
+            except ValueError:
+                ok = False
+        if ok:
+            out.append(ch)
+        elif len(t) == 1:
+            out.append("{%02X}" % slot)
+        else:
+            out.append("{SLOT:%d}" % slot)
+    text = "".join(out)
+    if encode_bank(text, data_dir) != raw:
+        raise ValueError(f"{raw.hex()}: no renderB notation round-trips")
+    return text
 
 
 def _tokens(raw: bytes):
@@ -386,78 +447,44 @@ def _tokens(raw: bytes):
 
 
 def bank_records(data_dir: Path = DATA_DIR):
-    """(file, record) of every description-bank record with zh_hex."""
+    """(file, record) of every description-bank record."""
     for name, stem in sorted(BANK_FILES.items()):
         d = json.loads((data_dir / f"zh/files/battle/{stem}.json").read_text())
-        for rec in d["edits"] + ([d["append"]] if "append" in d else []):
+        for rec in d["edits"]:
             if "zh_hex" in rec:
                 yield name, rec
 
 
-#: hangar parts (names / captions): plain zh, mode0, compiled like the banks
-HANGAR_FILES = {"b6e.bin": "part_names", "b6f.bin": "part_captions"}
-
-
-def hangar_payloads(data_dir: Path = DATA_DIR):
-    """(file, ZH-band payload) of every translated hangar record."""
-    from . import text_codec as tc
+def hangar_records(data_dir: Path = DATA_DIR):
+    """(file, record) of every translated hangar record."""
     for name, stem in sorted(HANGAR_FILES.items()):
         d = json.loads((data_dir / f"zh/files/hangar/{stem}.json").read_text())
         for rec in d.get("edits", []) + d.get("entries", []):
             if "zh" in rec:
-                yield name, tc.encode(rec["zh"], allow_low15=True, surface="bank")
+                yield name, rec
+
+
+def native_bytes(text: str, data_dir: Path = DATA_DIR) -> bytes:
+    """The bytes of bank / hangar record ``text`` that are NOT registry
+    glyphs: escapes, macros and native renderB characters.  They are what the
+    live-slot scan counts (utils.capacity): a registry glyph is laid out by
+    build/generate_idname_glyphs.py and must not pin its own cell."""
+    reg = IN.registry_slots(data_dir)
+    out, pos = [], 0
+    for m in ESC_RE.finditer(text):
+        out.append("".join(c for c in text[pos:m.start()]
+                           if IN.ALIASES.get(c, c) not in reg and not IN.is_cjk(c)))
+        out.append(m.group(0))
+        pos = m.end()
+    out.append("".join(c for c in text[pos:] if IN.ALIASES.get(c, c) not in reg and not IN.is_cjk(c)))
+    return encode_bank("".join(out), data_dir)
 
 
 def bank_texts(data_dir: Path = DATA_DIR) -> list[str]:
-    """The ZH-band characters of the description banks and the hangar parts,
-    one string per record."""
-    zb = _zh_band(data_dir)
-    out = []
-    raws = [bytes.fromhex(rec["zh_hex"]) for _name, rec in bank_records(data_dir)]
-    raws += [raw for _name, raw in hangar_payloads(data_dir)]
-    for raw in raws:
-        chars = []
-        for t in _tokens(raw):
-            if len(t) == 2 and t[0] < 0xF0:
-                slot = int.from_bytes(t, "big") - 0xE000 + 224
-                if slot >= ZH_BAND and slot in zb:
-                    chars.append(zb[slot])
-        out.append("".join(chars))
-    return out
-
-
-def transcode(raw: bytes, data_dir: Path = DATA_DIR) -> bytes:
-    """``raw`` with every ZH-band (12x12 atlas) glyph token replaced by the
-    renderB token of the same character: a registry hanzi, or the native
-    glyph of a Latin letter / digit / sign.  Everything else (renderB
-    one-byte glyphs, JP-band tokens, dictionary macros, the 00 03 line
-    breaks) is kept.  Same length: a token that shrinks (a one-byte renderB
-    glyph) leaves its NUL padding at the end of its line, before the line's
-    own 00, so every line break keeps its offset."""
-    zb = _zh_band(data_dir)
-    reg, nat = IN.registry_slots(data_dir), IN.native_slots(data_dir)
-    out, debt = bytearray(), 0
-    for t in _tokens(raw):
-        if t == b"\0":
-            out += bytes(debt)
-            debt = 0
-        elif len(t) == 2 and t[0] < 0xF0:
-            slot = int.from_bytes(t, "big") - 0xE000 + 224
-            ch = zb.get(slot) if slot >= ZH_BAND else None
-            if ch is not None:
-                ch = IN.ALIASES.get(ch, ch)
-                new = (IN.token(reg[ch]) if ch in reg else
-                       IN.token(nat[ch]) if not IN.is_cjk(ch) and ch in nat else None)
-                if new is None:
-                    raise ValueError(f"{ch!r} has no renderB glyph "
-                                     "(run build/generate_idname_glyphs.py)")
-                debt += len(t) - len(new)
-                t = new
-        out += t
-    out += bytes(debt)
-    if len(out) != len(raw):
-        raise AssertionError("transcode changed the length")
-    return bytes(out)
+    """The registry characters of the description banks and the hangar parts,
+    one string per record (glyph-registry sources)."""
+    return [plain(rec["zh"]) for _name, rec in
+            list(bank_records(data_dir)) + list(hangar_records(data_dir))]
 
 
 def payload(old_hex: str, rec: dict, data_dir: Path = DATA_DIR) -> str:

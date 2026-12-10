@@ -2,12 +2,15 @@
 """The renderA code table is one cell per character, laid out canonically
 (build/relayout_renderA.py, docs/TEXT_SYSTEM.md §3).
 
-* ZH band (>= 2196): every non-mode1 / non-hanzi character, packed from 2196
-  with no hole (hazard slots skipped), non-hanzi first, then hanzi in
+* ZH band (>= 2196): every character a trampoline reader draws and every
+  non-hanzi, plus the mode1-only hanzi that already live there, packed from
+  2196 with no hole (hazard slots skipped), non-hanzi first, then hanzi in
   code-point order; the free cells are one run above it.
-* renderA-only block (JP band): hanzi only utils.capacity.MODE1_ONLY sources
-  draw, in code-point order, ending right under the ZH band (its free cells
-  below it); the bank table never hands one out.
+* renderA-only block (JP band): hanzi only mode1 readers draw, in code-point
+  order, ending right under the ZH band (its free cells below it); the bank
+  table never hands one out.
+* Every registered character has a use (relayout_renderA.usage): a renderB
+  string or an annotation is none.
 """
 from __future__ import annotations
 
@@ -57,9 +60,17 @@ class RenderALayoutTest(unittest.TestCase):
         self.assertEqual(chars, sorted(chars, key=ord))
         self.assertTrue(all(R.safe(s) and s >= 224 for s, _ in block))
         use = R.usage(self.raw)
-        leak = {c: sorted(r for r in use[c] if not (R.mode1(r) or r in R.MODE1_FEEDS))
-                for c in chars}
+        leak = {c: sorted(rel for rel, role in use[c] if role == "shared") for c in chars}
         self.assertEqual({c: r for c, r in leak.items() if r}, {})
+
+    def test_every_registered_character_is_used(self):
+        # an annotation or a renderB string is no use of the renderA table
+        use = R.usage(self.raw)
+        self.assertEqual(sorted(c for c in self.table if not use[c]), [])
+
+    def test_zh_band_holds_every_trampoline_drawn_character(self):
+        use = R.usage(self.raw)
+        self.assertEqual([c for c in self.table if R.shared(use[c]) and self.table[c] < ZH], [])
 
     def test_bank_surface_refuses_block_characters(self):
         for c, s in self.table.items():

@@ -16,8 +16,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
 * Input: the Japanese cartridge dump, sha1 `12443b91297a57bcd2ace8da989c26ae635a79fd`.
-* Output: `sd-gundam-g-generation-zh.nds`, 30,364,008 B, sha1
-  `2dffa43c8678d36d06786a031279282b021c9241`; with `--pad32m` also the 32 MiB 0xFF-padded
+* Output: `sd-gundam-g-generation-zh.nds`, 30,179,688 B, sha1
+  `259bad92afc1f73f98828ca3ccf5e2ec7660130d` (`data/manifest.json` is the reference); with `--pad32m` also the 32 MiB 0xFF-padded
   image (sha1 `2c3a16410f7de0cf80f1121a0bc1e4a3d099277f`). (`data/manifest.json` is the
   authoritative record of all three hashes.)
 * The build is a **single deterministic pass** (~5 s). Every component is verified against
@@ -27,7 +27,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 Then verify:
 
 ```bash
-.venv/bin/python test/run_static.py sd-gundam-g-generation-zh.nds          # static gates (50)
+.venv/bin/python test/run_static.py sd-gundam-g-generation-zh.nds          # static gates (75)
 .venv/bin/python test/live/test_boot_render.py sd-gundam-g-generation-zh.nds  # emulator boot
 ```
 

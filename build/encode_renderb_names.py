@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Re-encode the renderB name payloads (names, ID summaries, skill names).
+"""Re-encode the renderB name payloads (names, ID summaries, skill names) and
+the description banks' ``zh_hex`` (the renderB encoding of their ``zh``).
 
 utils/renderb_names.py lists the placement entries; each payload becomes
 prefix + the renderB encoding of the name (data/font/idname_glyphs.json,
@@ -46,6 +47,26 @@ def main() -> int:
         print(f"{pool}: {len(recs)} renderB names, {changed} re-encoded")
         if changed and not args.check:
             path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+    # description banks: zh_hex is the renderB encoding of zh
+    for name, stem in sorted(RN.BANK_FILES.items()):
+        path = data / f"zh/files/battle/{stem}.json"
+        raw = path.read_text()
+        doc = json.loads(raw)
+        changed = 0
+        for rec in doc["edits"]:
+            if "zh_hex" not in rec:
+                continue
+            new = RN.encode_bank(rec["zh"], data)
+            if len(new) > rec["size"]:
+                raise SystemExit(f"{name}@{rec['offset']}: {len(new)} B > its {rec['size']}-byte slot")
+            if new.hex() != rec["zh_hex"]:
+                changed += 1
+                rec["zh_hex"] = new.hex()
+        stale += changed
+        print(f"{name}: {len(doc['edits'])} description records, {changed} re-encoded")
+        if changed and not args.check:
+            indent = 1 if raw.startswith('{\n "') else 2
+            path.write_text(json.dumps(doc, ensure_ascii=False, indent=indent) + "\n")
     return 1 if (args.check and stale) else 0
 
 

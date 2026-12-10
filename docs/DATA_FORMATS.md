@@ -213,7 +213,7 @@ offsets into arm9, or bank-relative for the autoload banks):
 
 | layout | used by | model |
 |---|---|---|
-| `edits` | bark banks `0/1/1dd/1de/c4f`, `1db`, `1df`, `1e0`, `31e`, `b6f`, `1da` | in-place runs: re-encode `zh` at `offset`, 0x00-pad to `size`; optional `append` block (grown `1da`) |
+| `edits` | bark banks `0/1/1dd/1de/c4f`, `1db`, `1df`, `1e0`, `31e`, `b6f`, `1da` | in-place runs: re-encode `zh` at `offset`, 0x00-pad to `size`. The mode0 files (`1da` `1db` `1df` `1e0`, `b6e` `b6f`) are renderB text: `zh` in the notation of `utils/renderb_names.encode_bank`; the four description banks also commit its encoding as `zh_hex` (build input, refreshed by `build/encode_renderb_names.py`) |
 | `cutin_groups` | `1dc` | whole-file rebuild: per record `header` + encoded `zh` + terminator `00 03 00 01` + 4-byte alignment padding; the arm9 offset table is derived from this file at build time |
 | `table` | `b6e` | fixed-total-size name table rebuilt from entries at explicit offsets; `name_offset_words` patches the mirroring arm9 table; an entry with `jp_off`/`jp_len` and no `zh` keeps its JP bytes (the 10 予備 spares) |
 | `bio_bank` | `324`, `c4b` | fixed-total-size encyclopedia banks rebuilt from encoded biographies at explicit record offsets |

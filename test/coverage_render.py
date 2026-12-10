@@ -40,7 +40,7 @@ sys.path.insert(0, str(REPO / "test"))
 from render_oracle import Oracle, TRAMPOLINE_SPLIT  # noqa: E402
 from utils import text_codec as tc  # noqa: E402
 from utils.data_files import RENDERB_FILES  # noqa: E402
-from utils.renderb_names import transcode  # noqa: E402
+from utils.renderb_names import encode_bank  # noqa: E402
 from utils.extract import walkers  # noqa: E402
 from utils.extract import layout as L  # noqa: E402
 from utils.extract.gamerom import GameROM  # noqa: E402
@@ -242,14 +242,12 @@ def iter_corpus(rom_path: Path):
                 data = bytes.fromhex(hx)
             elif r.get("zh"):
                 try:
-                    data = tc.encode(r["zh"], allow_low15=True,
-                                     surface="bank" if "hangar/" in rel else "stage")
+                    data = (encode_bank(r["zh"]) if doc.get("file") in RENDERB_FILES
+                            else tc.encode(r["zh"], allow_low15=True, surface="stage"))
                 except ValueError:
                     continue
             else:
                 continue
-            if doc.get("file") in RENDERB_FILES:
-                data = transcode(data)      # what the build writes: the renderB face
             yield f"{rel}@{r.get('offset', r.get('id'))}", surface, data, r.get("zh", "")
     # stage dialogue: zh_hex per block
     for p in sorted((REPO / "data/zh/stages").glob("*.json")):
