@@ -1,7 +1,7 @@
 {
  "file": "_STG21B.bin",
  "source_size": 71024,
- "built_size": 75966,
+ "built_size": 75973,
  "edits": [
   {
    "jp_offset": "0x1930",
@@ -2310,8 +2310,8 @@
    "jp_offset": "0x595a",
    "jp_len": 34,
    "kind": "dialogue",
-   "zh_text": "……可你要明白、就算这么说、如今的他{00}也听不进去",
-   "zh_hex": "150909e8b7e83eeb7fea02eac502e945eafeebcae802eb9902e914e81deac7e81f00e808e3ece7f1ebcbe8a8000000000000"
+   "zh_text": "……可就算跟他说『请你理解』、{00}如今的他也听不进去",
+   "zh_hex": "150909e8b7e945eafeebb2e81feb990ceb9ae83ee604eb860d0200e914a2eac7e81fe808e3ece7f1ebcbe8a8000000000000"
   },
   {
    "jp_offset": "0x597c",
@@ -2394,8 +2394,8 @@
    "jp_offset": "0xee9f",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "创世纪、展开集光反射镜",
-   "zh_hex": "15e87ae7f4eb0e02e94ce96fec1ce856e8adacebfd000000"
+   "zh_text": "创世纪α、展开集光反射镜",
+   "zh_hex": "15e87ae7f4eb0ee7e202e94ce96fec1ce856e8adacebfd000000"
   },
   {
    "jp_offset": "0xefbc",
@@ -2408,8 +2408,8 @@
    "jp_offset": "0xeff3",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "NJC启动、连接弹夹",
-   "zh_hex": "15e7d0e7cce7c5e8c8e88a02ebcde9cfe976e447000000"
+   "zh_text": "N干扰消除器启动、连接弹夹",
+   "zh_hex": "15e7d0e961e9b2ea75ec10e8d9e8c8e88a02ebcdb7e976e447000000"
   },
   {
    "jp_offset": "0xf0ec",

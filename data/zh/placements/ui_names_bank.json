@@ -22,37 +22,37 @@
   {
    "offset": "0xF",
    "text": "导弹舱",
-   "payload_hex": "e18ce1bce3c900"
+   "payload_hex": "e18de1bde3ca00"
   },
   {
    "offset": "0x16",
    "text": "鲸鱼",
-   "payload_hex": "e516e51300"
+   "payload_hex": "e517e51400"
   },
   {
    "offset": "0x1B",
    "text": "热能鞭",
-   "payload_hex": "e2e9e3dee4f500"
+   "payload_hex": "e2ebe3dee4f700"
   },
   {
    "offset": "0x22",
    "text": "神之斩",
-   "payload_hex": "e2c2e06fe24c00"
+   "payload_hex": "e2c2e06fe24e00"
   },
   {
    "offset": "0x29",
    "text": "热能扇",
-   "payload_hex": "e2e9e3dee1fa00"
+   "payload_hex": "e2ebe3dee1fb00"
   },
   {
    "offset": "0x30",
    "text": "多佛炮",
-   "payload_hex": "e338e0b2e2e400"
+   "payload_hex": "e338e0b2e2e600"
   },
   {
    "offset": "0x37",
    "text": "有线爪",
-   "payload_hex": "e4aae377e2ed00"
+   "payload_hex": "e4aae379e2ef00"
   },
   {
    "offset": "0x3E",
@@ -77,27 +77,27 @@
   {
    "offset": "0x60",
    "text": "战斗力上升",
-   "payload_hex": "e1f8e6a4d5aee0ff000000"
+   "payload_hex": "e1f9e6a4d5aee0ff000000"
   },
   {
    "offset": "0x6B",
    "text": "全队完全回复",
-   "payload_hex": "b7e4d3e182b788e15e00000000"
+   "payload_hex": "b7e4d4e183b788e16200000000"
   },
   {
    "offset": "0x78",
    "text": "回避&反应上升",
-   "payload_hex": "88c5e073e3fee1b2aee0ff00000000"
+   "payload_hex": "88c5e073e3fee1b3aee0ff00000000"
   },
   {
    "offset": "0x87",
    "text": "完全回避",
-   "payload_hex": "e182b788c500000000"
+   "payload_hex": "e183b788c500000000"
   },
   {
    "offset": "0x90",
    "text": "威力{SLOT:2034}＋完全回避",
-   "payload_hex": "e088d5e712e071e182b788c50000000000"
+   "payload_hex": "e088d5e712e071e183b788c50000000000"
   },
   {
    "offset": "0xA1",
@@ -117,22 +117,22 @@
   {
    "offset": "0xC6",
    "text": "特殊防御无效",
-   "payload_hex": "e3c3e25ae46be1cce24fe23f00"
+   "payload_hex": "e3c3e25ae46be1cce250e24100"
   },
   {
    "offset": "0xD3",
    "text": "特防无效＋暴击",
-   "payload_hex": "e3c3e46be24fe23fe071e467e0e800"
+   "payload_hex": "e3c3e46be250e241e071e467e0e800"
   },
   {
    "offset": "0xE2",
    "text": "{SLOT:238}{SLOT:244}回复{SLOT:227}{SLOT:225}{SLOT:2022}",
-   "payload_hex": "e00ee01488e15ee003e001e7060000"
+   "payload_hex": "e00ee01488e162e003e001e7060000"
   },
   {
    "offset": "0xF1",
    "text": "敌战斗力减少",
-   "payload_hex": "e241e1f8e6a4d5e0e0ad000000"
+   "payload_hex": "e245e1f9e6a4d5e0e0ad000000"
   },
   {
    "offset": "0xFE",
@@ -142,7 +142,7 @@
   {
    "offset": "0x107",
    "text": "反应上升",
-   "payload_hex": "e3fee1b2aee0ff0000"
+   "payload_hex": "e3fee1b3aee0ff0000"
   },
   {
    "offset": "0x110",
@@ -152,7 +152,7 @@
   {
    "offset": "0x11F",
    "text": "自军战斗力上升",
-   "payload_hex": "a7e0d2e1f8e6a4d5aee0ff00000000"
+   "payload_hex": "a7e0d2e1f9e6a4d5aee0ff00000000"
   },
   {
    "offset": "0x12E",
@@ -162,47 +162,47 @@
   {
    "offset": "0x13D",
    "text": "捕获率上升",
-   "payload_hex": "cae3e8e4ccaee0ff000000"
+   "payload_hex": "cae3e9e4ccaee0ff000000"
   },
   {
    "offset": "0x148",
    "text": "敌命中减少",
-   "payload_hex": "e241e486bce0e0ad000000"
+   "payload_hex": "e245e486bce0e0ad000000"
   },
   {
    "offset": "0x153",
    "text": "敌防御力减少",
-   "payload_hex": "e241e46be1ccd5e0e0ad000000"
+   "payload_hex": "e245e46be1ccd5e0e0ad000000"
   },
   {
    "offset": "0x160",
    "text": "指挥范围装甲{SLOT:2034}",
-   "payload_hex": "e236e220e3d0e13be31ee1e8e71200"
+   "payload_hex": "e236e221e3d3e13be31ee1e8e71200"
   },
   {
    "offset": "0x16F",
    "text": "指挥范围回避{SLOT:2034}",
-   "payload_hex": "e236e220e3d0e13b88c5e712000000"
+   "payload_hex": "e236e221e3d3e13b88c5e712000000"
   },
   {
    "offset": "0x17E",
    "text": "指挥范围{SLOT:238}{SLOT:244}回复",
-   "payload_hex": "e236e220e3d0e13be00ee01488e15e0000"
+   "payload_hex": "e236e221e3d3e13be00ee01488e1620000"
   },
   {
    "offset": "0x18F",
    "text": "指挥范围攻击力{SLOT:2034}",
-   "payload_hex": "e236e220e3d0e13b9ae0e8d5e712000000"
+   "payload_hex": "e236e221e3d3e13b9ae0e8d5e712000000"
   },
   {
    "offset": "0x1A0",
    "text": "全队防御力{SLOT:2034}",
-   "payload_hex": "b7e4d3e46be1ccd5e712000000"
+   "payload_hex": "b7e4d4e46be1ccd5e712000000"
   },
   {
    "offset": "0x1AD",
    "text": "自军{SLOT:238}{SLOT:244}回复",
-   "payload_hex": "a7e0d2e00ee01488e15e000000"
+   "payload_hex": "a7e0d2e00ee01488e162000000"
   },
   {
    "offset": "0x1BA",
@@ -212,7 +212,7 @@
   {
    "offset": "0x1C3",
    "text": "全队命中上升",
-   "payload_hex": "b7e4d3e486bcaee0ff00000000"
+   "payload_hex": "b7e4d4e486bcaee0ff00000000"
   },
   {
    "offset": "0x1D0",
@@ -222,7 +222,7 @@
   {
    "offset": "0x1DF",
    "text": "攻击{SLOT:2034}＋散开封印",
-   "payload_hex": "9ae0e8e712e071a0e1b5e436e095000000"
+   "payload_hex": "9ae0e8e712e071a0e1b6e436e095000000"
   },
   {
    "offset": "0x1F0",
@@ -232,22 +232,22 @@
   {
    "offset": "0x1F5",
    "text": "威力{SLOT:2034}＋散开封印",
-   "payload_hex": "e088d5e712e071a0e1b5e436e095000000"
+   "payload_hex": "e088d5e712e071a0e1b6e436e095000000"
   },
   {
    "offset": "0x206",
    "text": "暴击＋完全回避",
-   "payload_hex": "e467e0e8e071e182b788c500000000"
+   "payload_hex": "e467e0e8e071e183b788c500000000"
   },
   {
    "offset": "0x215",
    "text": "全队回避上升",
-   "payload_hex": "b7e4d388c5aee0ff0000000000"
+   "payload_hex": "b7e4d488c5aee0ff0000000000"
   },
   {
    "offset": "0x222",
    "text": "全队{SLOT:238}{SLOT:244}回复",
-   "payload_hex": "b7e4d3e00ee01488e15e000000"
+   "payload_hex": "b7e4d4e00ee01488e162000000"
   },
   {
    "offset": "0x22F",
@@ -257,27 +257,27 @@
   {
    "offset": "0x23E",
    "text": "{SLOT:238}{SLOT:244}完全回复",
-   "payload_hex": "e00ee014e182b788e15e000000"
+   "payload_hex": "e00ee014e183b788e162000000"
   },
   {
    "offset": "0x24B",
    "text": "战斗{SLOT:2034}＋先制攻击",
-   "payload_hex": "e1f8e6a4e712e071b4e2d89ae0e8000000"
+   "payload_hex": "e1f9e6a4e712e071b4e2d89ae0e8000000"
   },
   {
    "offset": "0x25C",
    "text": "暴击＋装甲无效",
-   "payload_hex": "e467e0e8e071e31ee1e8e24fe23f00"
+   "payload_hex": "e467e0e8e071e31ee1e8e250e24100"
   },
   {
    "offset": "0x26B",
    "text": "掩护友军",
-   "payload_hex": "e22de20de4a9e0d200"
+   "payload_hex": "e22fe20ee4a9e0d200"
   },
   {
    "offset": "0x274",
    "text": "卫星展开",
-   "payload_hex": "e106b1e395e1b50000"
+   "payload_hex": "e106b1e395e1b60000"
   },
   {
    "offset": "0x27D",
@@ -287,12 +287,12 @@
   {
    "offset": "0x28A",
    "text": "芙蕾的守护",
-   "payload_hex": "e3cde3fae38ee259e20d00"
+   "payload_hex": "e3cee3fbe38ee259e20e00"
   },
   {
    "offset": "0x295",
    "text": "暴击＋散开封印",
-   "payload_hex": "e467e0e8e071a0e1b5e436e0950000"
+   "payload_hex": "e467e0e8e071a0e1b6e436e0950000"
   },
   {
    "offset": "0x2A4",
@@ -302,17 +302,17 @@
   {
    "offset": "0x2AD",
    "text": "全队战斗力{SLOT:2034}",
-   "payload_hex": "b7e4d3e1f8e6a4d5e712000000"
+   "payload_hex": "b7e4d4e1f9e6a4d5e712000000"
   },
   {
    "offset": "0x2BA",
    "text": "战斗力大幅上升",
-   "payload_hex": "e1f8e6a4d5bae43aaee0ff00000000"
+   "payload_hex": "e1f9e6a4d5bae43aaee0ff00000000"
   },
   {
    "offset": "0x2C9",
    "text": "敌威力减少",
-   "payload_hex": "e241e088d5e0e0ad000000"
+   "payload_hex": "e245e088d5e0e0ad000000"
   },
   {
    "offset": "0x2D4",
@@ -327,12 +327,12 @@
   {
    "offset": "0x2F0",
    "text": "威力{SLOT:2034}＋装甲无效",
-   "payload_hex": "e088d5e712e071e31ee1e8e24fe23f0000"
+   "payload_hex": "e088d5e712e071e31ee1e8e250e2410000"
   },
   {
    "offset": "0x301",
    "text": "威力{SLOT:2034}＋特防无效",
-   "payload_hex": "e088d5e712e071e3c3e46be24fe23f0000"
+   "payload_hex": "e088d5e712e071e3c3e46be250e2410000"
   },
   {
    "offset": "0x312",
@@ -342,7 +342,7 @@
   {
    "offset": "0x321",
    "text": "攻击{SLOT:2034}＋装甲无效",
-   "payload_hex": "9ae0e8e712e071e31ee1e8e24fe23f0000"
+   "payload_hex": "9ae0e8e712e071e31ee1e8e250e2410000"
   },
   {
    "offset": "0x332",
@@ -352,7 +352,7 @@
   {
    "offset": "0x343",
    "text": "击破＋散开封印",
-   "payload_hex": "e0e8c2e071a0e1b5e436e095000000"
+   "payload_hex": "e0e8c2e071a0e1b6e436e095000000"
   },
   {
    "offset": "0x352",
@@ -362,22 +362,22 @@
   {
    "offset": "0x35D",
    "text": "伤害减轻",
-   "payload_hex": "e0a4e0e4e0e0e48100"
+   "payload_hex": "e0a4e0e4e0e0e48200"
   },
   {
    "offset": "0x366",
    "text": "攻击{SLOT:2034}＋特防无效",
-   "payload_hex": "9ae0e8e712e071e3c3e46be24fe23f0000"
+   "payload_hex": "9ae0e8e712e071e3c3e46be250e2410000"
   },
   {
    "offset": "0x377",
    "text": "敌攻击力减少",
-   "payload_hex": "e2419ae0e8d5e0e0ad00000000"
+   "payload_hex": "e2459ae0e8d5e0e0ad00000000"
   },
   {
    "offset": "0x384",
    "text": "全队攻击力{SLOT:2034}",
-   "payload_hex": "b7e4d39ae0e8d5e71200000000"
+   "payload_hex": "b7e4d49ae0e8d5e71200000000"
   },
   {
    "offset": "0x391",
@@ -387,7 +387,7 @@
   {
    "offset": "0x3A2",
    "text": "敌反应减少",
-   "payload_hex": "e241e3fee1b2e0e0ad0000"
+   "payload_hex": "e245e3fee1b3e0e0ad0000"
   },
   {
    "offset": "0x3AD",
@@ -412,7 +412,7 @@
   {
    "offset": "0x3E5",
    "text": "攻击{SLOT:2034}＋完全回避",
-   "payload_hex": "9ae0e8e712e071e182b788c50000000000"
+   "payload_hex": "9ae0e8e712e071e183b788c50000000000"
   },
   {
    "offset": "0x3F6",
@@ -422,67 +422,67 @@
   {
    "offset": "0x407",
    "text": "全队S{SLOT:244}回复",
-   "payload_hex": "b7e4d308e01488e15e00000000"
+   "payload_hex": "b7e4d408e01488e16200000000"
   },
   {
    "offset": "0x414",
    "text": "强制散开",
-   "payload_hex": "e1bde2d8a0e1b50000"
+   "payload_hex": "e1bee2d8a0e1b60000"
   },
   {
    "offset": "0x41D",
    "text": "散开封印",
-   "payload_hex": "a0e1b5e436e0950000"
+   "payload_hex": "a0e1b6e436e0950000"
   },
   {
    "offset": "0x426",
    "text": "指挥范围防御力{SLOT:2034}",
-   "payload_hex": "e236e220e3d0e13be46be1ccd5e7120000"
+   "payload_hex": "e236e221e3d3e13be46be1ccd5e7120000"
   },
   {
    "offset": "0x437",
    "text": "反应&威力上升",
-   "payload_hex": "e3fee1b2e073e088d5aee0ff000000"
+   "payload_hex": "e3fee1b3e073e088d5aee0ff000000"
   },
   {
    "offset": "0x446",
    "text": "微波接收",
-   "payload_hex": "e1c8e3e2b3e23e0000"
+   "payload_hex": "e1c9e3e2b3e23f0000"
   },
   {
    "offset": "0x44F",
    "text": "自军S{SLOT:244}&反应{SLOT:2034}",
-   "payload_hex": "a7e0d208e014e073e3fee1b2e712000000"
+   "payload_hex": "a7e0d208e014e073e3fee1b3e712000000"
   },
   {
    "offset": "0x460",
    "text": "指挥范围战斗力{SLOT:2034}",
-   "payload_hex": "e236e220e3d0e13be1f8e6a4d5e7120000"
+   "payload_hex": "e236e221e3d3e13be1f9e6a4d5e7120000"
   },
   {
    "offset": "0x471",
    "text": "明镜止水之境",
-   "payload_hex": "e487e4c1e238e2cfe06fe15d00"
+   "payload_hex": "e487e4c2e238e2cfe06fe15d00"
   },
   {
    "offset": "0x47E",
    "text": "舍身攻击",
-   "payload_hex": "e3c0e2c49ae0e80000"
+   "payload_hex": "e3c6e2c49ae0e80000"
   },
   {
    "offset": "0x487",
    "text": "命中{SLOT:2034}＋散开封印",
-   "payload_hex": "e486bce712e071a0e1b5e436e095000000"
+   "payload_hex": "e486bce712e071a0e1b6e436e095000000"
   },
   {
    "offset": "0x498",
    "text": "ID封＋完全回避",
-   "payload_hex": "0605e436e071e182b788c5000000000000"
+   "payload_hex": "0605e436e071e183b788c5000000000000"
   },
   {
    "offset": "0x4A9",
    "text": "ID封＋战斗力{SLOT:2034}",
-   "payload_hex": "0605e436e071e1f8e6a4d5e71200000000"
+   "payload_hex": "0605e436e071e1f9e6a4d5e71200000000"
   },
   {
    "offset": "0x4BA",
@@ -502,12 +502,12 @@
   {
    "offset": "0x4E1",
    "text": "全队威力上升",
-   "payload_hex": "b7e4d3e088d5aee0ff00000000"
+   "payload_hex": "b7e4d4e088d5aee0ff00000000"
   },
   {
    "offset": "0x4EE",
    "text": "敌回避减少",
-   "payload_hex": "e24188c5e0e0ad00000000"
+   "payload_hex": "e24588c5e0e0ad00000000"
   },
   {
    "offset": "0x4F9",
@@ -517,67 +517,67 @@
   {
    "offset": "0x50A",
    "text": "威力{SLOT:2034}＋防御无效",
-   "payload_hex": "e088d5e712e071e46be1cce24fe23f0000"
+   "payload_hex": "e088d5e712e071e46be1cce250e2410000"
   },
   {
    "offset": "0x51B",
    "text": "自军{SLOT:238}{SLOT:244}完全回复",
-   "payload_hex": "a7e0d2e00ee014e182b788e15e00000000"
+   "payload_hex": "a7e0d2e00ee014e183b788e16200000000"
   },
   {
    "offset": "0x52C",
    "text": "散开ID行动封印",
-   "payload_hex": "a0e1b506059be0f8e436e0950000000000"
+   "payload_hex": "a0e1b606059be0f8e436e0950000000000"
   },
   {
    "offset": "0x53D",
    "text": "圣女人格",
-   "payload_hex": "e13eacb0e0ec000000"
+   "payload_hex": "e13facb0e0ec000000"
   },
   {
    "offset": "0x546",
    "text": "攻击{SLOT:2034}&装甲无效",
-   "payload_hex": "9ae0e8e712e073e31ee1e8e24fe23f0000"
+   "payload_hex": "9ae0e8e712e073e31ee1e8e250e2410000"
   },
   {
    "offset": "0x557",
    "text": "眼镜人格",
-   "payload_hex": "e339e4c1b0e0ec0000"
+   "payload_hex": "e33ae4c2b0e0ec0000"
   },
   {
    "offset": "0x560",
    "text": "自军S{SLOT:244}完全回复",
-   "payload_hex": "a7e0d208e014e182b788e15e0000000000"
+   "payload_hex": "a7e0d208e014e183b788e1620000000000"
   },
   {
    "offset": "0x571",
    "text": "敌防御减少",
-   "payload_hex": "e241e46be1cce0e0ad0000"
+   "payload_hex": "e245e46be1cce0e0ad0000"
   },
   {
    "offset": "0x57C",
    "text": "威力{SLOT:2034}&散开封印",
-   "payload_hex": "e088d5e712e073a0e1b5e436e095000000"
+   "payload_hex": "e088d5e712e073a0e1b6e436e095000000"
   },
   {
    "offset": "0x58D",
    "text": "指挥范围命中{SLOT:2034}",
-   "payload_hex": "e236e220e3d0e13be486bce7120000"
+   "payload_hex": "e236e221e3d3e13be486bce7120000"
   },
   {
    "offset": "0x59C",
    "text": "威力{SLOT:2034}&特防无效",
-   "payload_hex": "e088d5e712e073e3c3e46be24fe23f0000"
+   "payload_hex": "e088d5e712e073e3c3e46be250e2410000"
   },
   {
    "offset": "0x5AD",
    "text": "暴击＋特防无效",
-   "payload_hex": "e467e0e8e071e3c3e46be24fe23f00"
+   "payload_hex": "e467e0e8e071e3c3e46be250e24100"
   },
   {
    "offset": "0x5BC",
    "text": "散开&移动封印",
-   "payload_hex": "a0e1b5e073e08de0f8e436e0950000"
+   "payload_hex": "a0e1b6e073e08de0f8e436e0950000"
   },
   {
    "offset": "0x5CB",
@@ -612,7 +612,7 @@
   {
    "offset": "0x61B",
    "text": "命中{SLOT:2034}&散开封印",
-   "payload_hex": "e486bce712e073a0e1b5e436e095000000"
+   "payload_hex": "e486bce712e073a0e1b6e436e095000000"
   },
   {
    "offset": "0x62C",
@@ -622,7 +622,7 @@
   {
    "offset": "0x63B",
    "text": "命中{SLOT:2034}＋特防无效",
-   "payload_hex": "e486bce712e071e3c3e46be24fe23f0000"
+   "payload_hex": "e486bce712e071e3c3e46be250e2410000"
   },
   {
    "offset": "0x64C",
@@ -632,7 +632,7 @@
   {
    "offset": "0x651",
    "text": "防御无效完全回避",
-   "payload_hex": "e46be1cce24fe23fe182b788c500000000"
+   "payload_hex": "e46be1cce250e241e183b788c500000000"
   },
   {
    "offset": "0x662",
@@ -647,22 +647,22 @@
   {
    "offset": "0x682",
    "text": "{SLOT:238}{SLOT:244}回复&防御{SLOT:2034}",
-   "payload_hex": "e00ee01488e15ee073e46be1cce7120000"
+   "payload_hex": "e00ee01488e162e073e46be1cce7120000"
   },
   {
    "offset": "0x693",
    "text": "指挥范围威力{SLOT:2034}",
-   "payload_hex": "e236e220e3d0e13be088d5e7120000"
+   "payload_hex": "e236e221e3d3e13be088d5e7120000"
   },
   {
    "offset": "0x6A2",
    "text": "{SLOT:238}{SLOT:244}回复2{SLOT:227}{SLOT:2022}",
-   "payload_hex": "e00ee01488e15e03e003e706000000"
+   "payload_hex": "e00ee01488e16203e003e706000000"
   },
   {
    "offset": "0x6B1",
    "text": "命中{SLOT:2034}&装甲无效",
-   "payload_hex": "e486bce712e073e31ee1e8e24fe23f0000"
+   "payload_hex": "e486bce712e073e31ee1e8e250e2410000"
   }
  ]
 }

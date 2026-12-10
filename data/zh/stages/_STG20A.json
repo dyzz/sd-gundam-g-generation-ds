@@ -1,7 +1,7 @@
 {
  "file": "_STG20A.bin",
  "source_size": 72052,
- "built_size": 76621,
+ "built_size": 76635,
  "edits": [
   {
    "jp_offset": "0x1780",
@@ -21,8 +21,8 @@
    "jp_offset": "0x186b",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "难道说、那些家伙竟拥有NJC……",
-   "zh_hex": "15ec19ebdeeb9902ebe3e813e932e82ce654e51bea12e7d0e022e7c50909000000"
+   "zh_text": "难道说、那些家伙竟拥有{00}中子干扰消除器……",
+   "zh_hex": "15ec19ebdeeb9902ebe3e813e932e82ce654e51bea1200c0e921e961e9b2ea75ec10e8d90909000000"
   },
   {
    "jp_offset": "0x189e",
@@ -70,8 +70,8 @@
    "jp_offset": "0x1986",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "哎呀……真不愧是NJC呢",
-   "zh_hex": "15e404e3f20909ead2e7f1e4e3ea05e7d0e7cce7c5e3f7000000"
+   "zh_text": "哎呀……真不愧是中子干扰消除器呢",
+   "zh_hex": "15e404e3f20909ead2e7f1e4e3ea05c0e921e961e9b2ea75ec10e8d9e3f7000000"
   },
   {
    "jp_offset": "0x199e",
@@ -224,8 +224,8 @@
    "jp_offset": "0x1d47",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "……住口！愚蠢的是你、西罗克！！",
-   "zh_hex": "150909e837e8b2e7e8e99fe6dfeac7ea05e83e02eb7eeb23e857e7e8e7e8000000"
+   "zh_text": "……可笑！愚蠢的是你、西罗克！！",
+   "zh_hex": "150909e8b7eaf906e99fe6dfeac7ea05e83e02eb7eeb23e857e7e8e7e8000000"
   },
   {
    "jp_offset": "0x1d5d",

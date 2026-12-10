@@ -1,7 +1,7 @@
 {
  "file": "_STG13B.bin",
  "source_size": 44300,
- "built_size": 47971,
+ "built_size": 47967,
  "edits": [
   {
    "jp_offset": "0x14aa",
@@ -56,8 +56,8 @@
    "jp_offset": "0x15db",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "我们很快就要与登陆部队交火了！",
-   "zh_hex": "15e9a7e823e4b5e4bee945eb7fe7f2eac4ec0debe7ec06e35dea84e80ce7e800000000"
+   "zh_text": "马上就要与登陆部队交火了！",
+   "zh_hex": "15ec38b2e945eb7fe7f2eac4ec0dccec06e35dea84e80c0600000000"
   },
   {
    "jp_offset": "0x15f0",
@@ -343,8 +343,8 @@
    "jp_offset": "0x1d06",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "你大概是不会懂的、毕竟那是个早被废弃{00}的代号",
-   "zh_hex": "15e83ee906ea3fea05e7f1e82de4ebeac702e599e654ebe3ea05e7f8e555eb79e96be97000eac7e820e8bb00000000"
+   "zh_text": "你大概是不会懂的、正因如此、{00}那才是被废弃的代号",
+   "zh_hex": "15e83ee906ea3fea05e7f1e82de4ebeac702ea47e8dee914ea480200ebe3e4f5ea05eb79e96be970eac7e820e8bb00000000"
   },
   {
    "jp_offset": "0x1d22",

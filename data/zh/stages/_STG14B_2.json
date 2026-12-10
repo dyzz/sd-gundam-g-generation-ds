@@ -1,7 +1,7 @@
 {
  "file": "_STG14B_2.bin",
  "source_size": 54984,
- "built_size": 58391,
+ "built_size": 58418,
  "edits": [
   {
    "jp_offset": "0x176d",
@@ -118,7 +118,7 @@
    "jp_offset": "0x1a1e",
    "jp_len": 17,
    "kind": "script",
-   "zh_hex": "153302000115e7f102e7f1e8b7eb3c0909e7e8e7e8ebca02ebcae4c0e802e82d0909e7e800e7e80000"
+   "zh_hex": "153302000115e7f102e7f1e8b7eb3c0909060600ebca02ebcae4c0e802e82d090906060000"
   },
   {
    "jp_offset": "0x1a5e",
@@ -137,7 +137,7 @@
    "jp_offset": "0x1a75",
    "jp_len": 38,
    "kind": "script",
-   "zh_hex": "153302000115e7fce362e802e7f1eaffebc4e905e34eebe8e7f1eb34e9b4eb8fe987ebc9eb17e9a7e41100e7e80000"
+   "zh_hex": "153302000115e7fce362e802e7f1eaffebc4e905e34e0200ebe8e7f1eb34e9b4eb8fe987ebc9eb178be411060000"
   },
   {
    "jp_offset": "0x1a9f",
@@ -1134,8 +1134,8 @@
    "jp_offset": "0x86e1",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "你是被恶魔高达的力量迷住了吗！{00}东方不败！",
-   "zh_hex": "15e83eea05eb79e996ec43ec40ebc3eac7daebf1ebcfe837e80ce8c40600e7f6d0e7f1eba306000000000000"
+   "zh_text": "你是被恶魔高达的力量迷住了吗！{00}东方不败·亚洲尊者！",
+   "zh_hex": "15e83eea05eb79e996ec43ec40ebc3eac7daebf1ebcfe837e80ce8c40600e7f6d0e7f1eba304e812ea6be93ead06000000000000"
   },
   {
    "jp_offset": "0x8707",
@@ -1160,15 +1160,15 @@
    "jp_offset": "0x8786",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "正合我意！东方不败！！",
-   "zh_hex": "15ea47e8bee9a7e99ee7e8e7f6e9f7e7f1eba3e7e8e7e80000"
+   "zh_text": "正合我意！东方不败·亚洲尊者！！",
+   "zh_hex": "15ea47a08be99e06e7f6d0e7f1eba304e812ea6be93ead06060000"
   },
   {
    "jp_offset": "0x87c2",
    "jp_len": 34,
    "kind": "dialogue",
-   "zh_text": "东方不败！！这一回、定要让你把企图全{00}招出来！",
-   "zh_hex": "15e7f6d0e7f1eba30606ebca878c02e92deb7feb8de83ee9b4e36be8e2bb00e519afd9060000000000000000000000"
+   "zh_text": "东方不败·亚洲尊者！！{00}这一回、定要让你把企图全招出来！",
+   "zh_hex": "15e7f6d0e7f1eba304e812ea6be93ead060600ebca878c02e92deb7feb8de83ee9b4e36be8e2bbe519afd9060000000000000000000000"
   },
   {
    "jp_offset": "0x87e4",
@@ -1206,7 +1206,7 @@
    "jp_offset": "0x886a",
    "jp_len": 45,
    "kind": "script",
-   "zh_hex": "15330200010691001330123302000106430013d8103302000115e362e802e7e805ebcaeaf1e654ea05e362e802e99ee4c402e7f6e9f7e7f1eba3e7e800e7e80000"
+   "zh_hex": "15330200010691001330123302000106430013d8103302000115e362e802060500ebcaeaf1e654ea05e362e802e99ea602e7f6d0e7f1eba306060000"
   },
   {
    "jp_offset": "0x88a2",
@@ -1282,7 +1282,7 @@
    "jp_offset": "0x89f6",
    "jp_len": 70,
    "kind": "script",
-   "zh_hex": "1533020001068d001330123302000106400013d8103302000106030006400013f51033020002158be7f6d0e7f1eba3090900eb18ec26e7fca8e58deb2fe9a9060000"
+   "zh_hex": "1533020001068d001330123302000106400013d8103302000106030006400013f51033020002158be7f6d0e7f1eba304e812ea6be93ead090900eb18ec26e7fca8e58deb2fe9a9060000"
   },
   {
    "jp_offset": "0x8a3c",
@@ -1295,8 +1295,8 @@
    "jp_offset": "0x8a77",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "东方不败……难道您是……",
-   "zh_hex": "15e7f6d0e7f1eba30909ec19ebdee4d3ea050909000000"
+   "zh_text": "东方不败·亚洲尊者……难道您是……",
+   "zh_hex": "15e7f6d0e7f1eba304e812ea6be93ead0909ec19ebdee4d3ea050909000000"
   },
   {
    "jp_offset": "0x8abf",
@@ -1407,7 +1407,7 @@
    "jp_offset": "0x8c6d",
    "jp_len": 29,
    "kind": "script",
-   "zh_hex": "153302000115e7f6e9f7e7f1eba30909e83eebcae7f8e81b02eaf1e654e4df09090000"
+   "zh_hex": "153302000115e7f6d0e7f1eba304e812ea6be93ead090900e83eebcae7f8b402eaf1e654e4df09090000"
   },
   {
    "jp_offset": "0x8cba",
@@ -1546,7 +1546,7 @@
    "jp_offset": "0x8fb8",
    "jp_len": 43,
    "kind": "script",
-   "zh_hex": "153302000106c70013301233020001065f0013d8103302000115e83eea050909e9ade909ea9beac7e81b02e7fce83ae82de872eaa9e8e6ebcaebee00e7e8050000"
+   "zh_hex": "153302000106c70013301233020001065f0013d8103302000115e83eea050909e9ade909ea9beac7b40200e7fc8ae82dafeaa9e8e6ebcaebee06050000"
   },
   {
    "jp_offset": "0x8fee",

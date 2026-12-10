@@ -1,7 +1,7 @@
 {
  "file": "_STG24A.bin",
  "source_size": 50712,
- "built_size": 52472,
+ "built_size": 52473,
  "edits": [
   {
    "jp_offset": "0x1765",
@@ -1505,8 +1505,8 @@
    "jp_offset": "0xa129",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "『你、自称为我』",
-   "zh_hex": "150ce83e02eb43e648e7fce9a70d0000000000"
+   "zh_text": "『你、自称「我」』",
+   "zh_hex": "150ce83e02abe648e7e68be7e70d0000000000"
   },
   {
    "jp_offset": "0xa13c",
@@ -1526,8 +1526,8 @@
    "jp_offset": "0xa164",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "『却说起了我』",
-   "zh_hex": "150ce3d8eb99ebade80ce9a70d000000"
+   "zh_text": "『却自称「我」』",
+   "zh_hex": "150ce3d8abe648e7e68be7e70d000000"
   },
   {
    "jp_offset": "0xa19c",
@@ -1736,8 +1736,8 @@
    "jp_offset": "0xa72b",
    "jp_len": 38,
    "kind": "dialogue",
-   "zh_text": "你们将作为联邦部队隆德·贝尔、{00}担负维持和平的任务",
-   "zh_hex": "15e83ee823e93ce83de7fceb32ebe4ebe7ec06ec13e984e7e1eba1e9410200e50eeba2eb1ce9c1e8cee962eac7e826e889000000"
+   "zh_text": "你们将作为联邦外围部队隆德·贝尔、{00}担负维持和平的任务",
+   "zh_hex": "15e83ee823e93ce83de7fceb32d1e904e8e0ccec06ec13e98404eba1e9410200e50eeba2eb1ce9c1e8cee962eac7e826e889000000"
   },
   {
    "jp_offset": "0xa789",

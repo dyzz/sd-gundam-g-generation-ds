@@ -1,7 +1,7 @@
 {
  "file": "_STGSP7A.bin",
  "source_size": 57224,
- "built_size": 59566,
+ "built_size": 59524,
  "edits": [
   {
    "jp_offset": "0x1790",
@@ -37,7 +37,7 @@
    "jp_offset": "0x17e7",
    "jp_len": 26,
    "kind": "script",
-   "zh_hex": "153302000115e957eb5eea9beb48ebffe7e8ea5ae992e8bbeac7ec1febc3e9c8e529e87ee9e7e735e80c00e7e8e7e80000"
+   "zh_hex": "153302000115e957eb5eea9beb48ebff0600ea5ae992e8bbeac7ec1febc3cfe529e87ee9e7e735e80c06060000"
   },
   {
    "jp_offset": "0x1801",
@@ -234,7 +234,7 @@
    "jp_offset": "0x1b0d",
    "jp_len": 31,
    "kind": "script",
-   "zh_hex": "1533020001150909e957eb5eea9beb48ebffe7e8ebe3e932e82ce945e35deb17e9a7ea24e938e36800e7e8e7e80000"
+   "zh_hex": "1533020001150909e957eb5eea9beb48ebff0600ebe3e932e82ce945e35deb178bd9e938e36806060000"
   },
   {
    "jp_offset": "0x1b2c",
@@ -341,7 +341,7 @@
    "jp_offset": "0x1d22",
    "jp_len": 45,
    "kind": "script",
-   "zh_hex": "15330200010601000643001399153302000215ea17ea04e867ebcae95ee932e82ce7e8e7e8e9b4e83ee823e859ebe8e633e7f8e661eadc00e7e80000"
+   "zh_hex": "15330200010601000643001399153302000215d4b5e867ebcae95ee932e82c060600e9b4e83ee823bbebe8e633e7f8e661eadc060000"
   },
   {
    "jp_offset": "0x1e6b",
@@ -377,7 +377,7 @@
    "jp_offset": "0x1f28",
    "jp_len": 33,
    "kind": "script",
-   "zh_hex": "153302000115ebcaea31eac7e9a9e9ef02e9a7eb18e7f1eb3ce866eb8de925eb1aeb1be7f0e8a8e80c00e7e8e7e80000"
+   "zh_hex": "153302000115ebcaea31eac7e9a9e9ef02008beb18e7f1eb3ce866eb8de925eb1aeb1b89e8a8e80c06060000"
   },
   {
    "jp_offset": "0x1f50",
@@ -570,7 +570,7 @@
    "jp_offset": "0x7405",
    "jp_len": 27,
    "kind": "script",
-   "zh_hex": "153302000115e36202e362e802e9e3e873e7e805e87ee969ea05e81ee409e851e9aeea24eac7090009e7e8050000"
+   "zh_hex": "153302000115e36202e362e8029ee873060500e87ee969ea05e81ee409e851e9aed9eac7090906050000"
   },
   {
    "jp_offset": "0x743c",
@@ -582,7 +582,7 @@
    "jp_offset": "0x743d",
    "jp_len": 28,
    "kind": "script",
-   "zh_hex": "153302000115ea0502ea05ea17ea04e867e7e8ea17ea04e867eaf4ea8fe8aee88ae80ce9e3e8730900090000"
+   "zh_hex": "153302000115ea0502ea05d4b5e8670600d4b5e867eaf4ea8fe8aee88ae80c9ee87309090000"
   },
   {
    "jp_offset": "0x74f7",
@@ -601,7 +601,7 @@
    "jp_offset": "0x751d",
    "jp_len": 30,
    "kind": "script",
-   "zh_hex": "153302000115e98402ea21e888e90de774e7f0e7e8e7e8ebcae87ee969ea05e4c0e802e8dde80ee7e800050000"
+   "zh_hex": "153302000115ea2102ea21e888e90de77489060600ebcae87ee969ea05e4c0e8028ca906050000"
   },
   {
    "jp_offset": "0x7550",
@@ -784,8 +784,8 @@
    "jp_offset": "0x77ee",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "『为这片宇宙、带来全新的格局！！』",
-   "zh_hex": "150ce7fcebcae5ece926e92c02e497ea24e859e9f6eac7ea34e949e7e8e7e80d0000"
+   "zh_text": "『为这片宇宙、带来全新的秩序！！』",
+   "zh_hex": "150ce7fcebcae5ece926e92c02e497d9bbe9f6eac7eaece4a0e7e8e7e80d0000"
   },
   {
    "jp_offset": "0x780e",
@@ -1031,7 +1031,7 @@
    "jp_offset": "0x7c55",
    "jp_len": 24,
    "kind": "script",
-   "zh_hex": "153302000115e8cbe8cbe8cb0909e98402ea21e888e90de906e81be81f09090000"
+   "zh_hex": "153302000115e8cbe8cbe8cb0909ea2102ea21e888e90dbeb4e81f09090000"
   },
   {
    "jp_offset": "0x7c77",
@@ -1082,8 +1082,8 @@
    "jp_offset": "0x7d55",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "我并不认同支配",
-   "zh_hex": "158be964e7f1eb8be8c0e9e0ebe9000000"
+   "zh_text": "她并不认为支配是正确的",
+   "zh_hex": "15e44ee964e7f1eb8be7fce9e0ebe9ea05ea47eadaeac7000000"
   },
   {
    "jp_offset": "0x7d67",
@@ -1378,7 +1378,7 @@
    "jp_offset": "0x8233",
    "jp_len": 26,
    "kind": "script",
-   "zh_hex": "153302000115e83eeac7ebf0e98502e808e87ee90be80ce7e8e857e9bce857e9f5e7e1ea21e888e90d00e7e80000"
+   "zh_hex": "153302000115e83eeac7ebf0e98502e808e87ee90be80c0600e857e9bce857e9f504ea21e888e90d060000"
   },
   {
    "jp_offset": "0x8262",
@@ -1591,7 +1591,7 @@
    "jp_offset": "0x8579",
    "jp_len": 29,
    "kind": "script",
-   "zh_hex": "153302000115e362e802e81beb04eac7ead2ea47ea18ea24e7e805e362e802e8e7eaaee9fceab6e6f500e7e8050000"
+   "zh_hex": "153302000115e362e802b4eb04eac7ead2ea47ea18d9060500e362e802bf95e9fcd8e6f506050000"
   },
   {
    "jp_offset": "0x8596",
@@ -2836,7 +2836,7 @@
    "jp_offset": "0xc03d",
    "jp_len": 30,
    "kind": "script",
-   "zh_hex": "15330200010601000616001399153302000215e97302e973e80509090000"
+   "zh_hex": "15330200010601000616001399153302000215e86f02e86f09090000"
   },
   {
    "jp_offset": "0xc098",

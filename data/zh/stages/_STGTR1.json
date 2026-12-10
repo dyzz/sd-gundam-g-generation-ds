@@ -1,7 +1,7 @@
 {
  "file": "_STGTR1.bin",
  "source_size": 25772,
- "built_size": 27779,
+ "built_size": 27783,
  "edits": [
   {
    "jp_offset": "0x10d5",
@@ -350,8 +350,8 @@
    "jp_offset": "0x195a",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "这个『……行吗！？』、有着提升伤害{00}和命中的效果！",
-   "zh_hex": "15ebcae7f80c09099fe8c406050d02ea12e627e9d3e898e82fe93100e8cee8cdc0eac7e9e6ea2a060000000000000000000000000000000000"
+   "zh_text": "这个『……能拿下吗！？』、{00}有着提升伤害和命中的效果！",
+   "zh_hex": "15ebcae7f80c0909eb3ce52289e8c406050d0200ea12e627e9d3e898e82fe931e8cee8cdc0eac7e9e6ea2a060000000000000000000000000000000000"
   },
   {
    "jp_offset": "0x19a0",
@@ -546,8 +546,8 @@
    "jp_offset": "0x1d59",
    "jp_len": 14,
    "kind": "dialogue",
-   "zh_text": "这家伙……能行吗！？",
-   "zh_hex": "15ebcae932e82c0909eb3ceb75e8c4e7e805000000000000"
+   "zh_text": "这家伙……能拿下吗！？",
+   "zh_hex": "15ebcae932e82c0909eb3ce52289e8c40605000000000000"
   },
   {
    "jp_offset": "0x1d8f",
