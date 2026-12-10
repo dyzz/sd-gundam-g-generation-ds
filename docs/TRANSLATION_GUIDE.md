@@ -103,7 +103,10 @@ each checked against the JP of every hit):** 蓝色宇宙→蓝色波斯菊 (ブ
 蕾蒂·安大佐→蕾蒂·安特佐 (OZ 特佐) · 穆少佐→弗拉加少佐 (where the JP says フラガ少佐;
 ムウ stays 穆) · ∀系统→倒A系统 (JP katakana システム·ターンA, not the ∀ glyph) ·
 冯·西蒂/冯城→冯市 · 米斯尔托→槲寄生 · 生体头脑→生体脑 · 刺激性气体→催泪瓦斯 ·
-闪电伯爵→闪电男爵 · 罗兰·瑟阿克→罗兰·赛亚克 · 奥德穆拉→奥多姆拉 · 赤色彗星→红色彗星.
+罗兰·瑟阿克→罗兰·赛亚克 · 奥德穆拉→奥多姆拉 · 赤色彗星→红色彗星.
+Owner ruling 2026-12-10: the worksheets' 闪电伯爵→闪电男爵 was NOT kept as a global sweep —
+ライトニング·バロン is 闪电男爵, ライトニング·カウント (his title after promotion to 特佐) is
+闪电伯爵 (STG14B / 14B_2, cut-in cid 116, the second title in bio 85).
 The worksheets' 希罗·唯 was NOT adopted: the owner ruling below keeps 希罗·尤尔, and
 `term_sweeps.json` now enforces it (希罗·唯 / 希罗·尤伊 → 希罗·尤尔).  ID-command names
 whose JP is a span of a cut-in line were realigned with the cut-in (idn 185 就来展现一次奇迹吧！,
