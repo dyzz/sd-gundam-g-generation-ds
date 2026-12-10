@@ -8761,6 +8761,46 @@
    "reserved": 1024,
    "vacated": [],
    "note": "Hangar part names (parts 0..39, the 予備 spares as their JP bytes), full length: b6e is boot-loaded into a fixed 0x1A0-byte buffer at 0x02377C38 (b6f's follows at 0x02377DD8) and its 416 JP bytes are full, so every name moves to this block and the name table (arm9 0x16B474) is re-aimed (each reader adds the word to 0x02377C38, wrapping; the unit-detail parts lines, which add their own heap copy's base, are re-pointed by the code patch at 0x39DA4 / 0x39DCA). Packed by build/encode_renderb_names.py --jp (utils/renderb_names.name_layout)."
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "weapon_full_names_8px",
+   "text": "帕尔杜斯3连装诱导弹",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x2379",
+   "ram": "0x232AA99",
+   "bytes": 20,
+   "reserved": 20,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x93AB",
+     "span": 10,
+     "ram": "0x218F3AB",
+     "text": "3连诱导弹"
+    }
+   ],
+   "note": "full weapon name restored (the 96px pre-battle row measured per 8px renderB glyph); the old entry is retired in place"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "weapon_full_names_8px",
+   "text": "双联超高初速防盾炮",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x238E",
+   "ram": "0x232AAAE",
+   "bytes": 19,
+   "reserved": 19,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0xA11A",
+     "span": 15,
+     "ram": "0x219011A",
+     "text": "超高初速防盾炮"
+    }
+   ],
+   "note": "full weapon name restored (the 96px pre-battle row measured per 8px renderB glyph); the old entry is retired in place"
   }
  ]
 }

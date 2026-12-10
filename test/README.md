@@ -60,7 +60,7 @@ Exit 0 iff every gate passes.  One line on what each gate protects against:
 | `field_width_budgets` | any translated ID-command title with a 12px (atlas/macro) code or more than max(15, JP) codes — the game truncates titles by code count, so all-8px titles fit every row incl. the 64px pre-battle current-ID row — or display pointers landing in runtime-heap windows (render live garbage) |
 | `label_render_consistency` | pilot-skill labels all in the 8px renderB face (no 12px "floating" glyph) |
 | `unit_weapon_names` | unit/weapon name garbage (out-of-atlas tokens) or translated-count regression |
-| `weapon_name_width` | any real-unit weapon name exceeding the exact 96px pre-battle current-weapon row |
+| `weapon_name_width` | any real-unit weapon name exceeding the exact 96px pre-battle current-weapon row, measured per glyph (8px renderB name codes, 12px ZH-band cells) |
 | `id_command_names` | ID-command name/summary/detail garbage, squad records reverting to Japanese, coverage regression |
 | `idcmd_name_glyphs` | 8×12 ID-name glyphs missing from renderB, a reused slot whose identity differs, other text drawing an allocated name slot, or a built name differing from `characters.json` |
 | `capacity_headroom` | free renderB cells (mode0), free ZH-band / JP-band atlas cells (mode1) or a gated text pool's byte tail below `utils/capacity.py` `HEADROOM` / `POOL_HEADROOM` |

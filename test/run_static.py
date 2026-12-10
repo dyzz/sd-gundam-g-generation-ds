@@ -3543,12 +3543,15 @@ def gate_unit_weapon_names(rep, ctx, update=False):
 
 def gate_weapon_name_width(rep, ctx):
     """Every real unit weapon can become the selected/current weapon rendered
-    by 0x0207EEFE -> 0x02012F58.  That renderA-direct path uses DTCM context
-    0x027C3308 with stride8=12 (96px), height=2 and map 0x0620E800.  A ninth
-    12px glyph crosses the row and historically corrupted the following battle
-    graphics: 强夺高达 slot 0's 108px 双联超高初速防盾炮 then black-screened before
-    combat.  Scan only utid 0..675: at utid 676 the same raw stride has already
-    entered the char-DB, where pilot names would be misclassified as weapons."""
+    by 0x0207EEFE -> 0x02012F58.  That path plots through the trampoline
+    rasterizer (0x02012FE6) into DTCM context 0x027C3308 with stride8=12
+    (96px), height=2 and map 0x0620E800: renderB slots (< the ZH band, every
+    name glyph since 2026-12-05) advance 8px, ZH-band atlas cells 12px.  A
+    glyph crossing the row historically corrupted the following battle
+    graphics (2026-07-26: 强夺高达 slot 0's 双联超高初速防盾炮 in 12px cells =
+    108px black-screened before combat; in 8px name glyphs it is 72px).  Scan
+    only utid 0..675: at utid 676 the same raw stride has already entered the
+    char-DB, where pilot names would be misclassified as weapons."""
     a9 = ctx["a9"]
     cm = ctx["cm"]
     atlas_n = ctx["atlas_slots"]
@@ -3583,7 +3586,7 @@ def gate_weapon_name_width(rep, ctx):
     for p, entry in names.items():
         if entry["issues"]:
             continue  # unit_weapon_names owns malformed/out-of-atlas diagnostics
-        width = len(entry["slots"]) * RENDER_A_ADVANCE
+        width = _slots_width([(sl, sl >= ZH_SLOT_MIN) for sl in entry["slots"]])
         if width == WEAPON_NAME_BUDGET_PX:
             exact += 1
         elif width > WEAPON_NAME_BUDGET_PX:

@@ -1,7 +1,7 @@
 {
  "_about": "Autoload string bank copied to RAM 0x02328720 at boot (3rd autoload payload), packed from offset 0. Only [0x02328720, 0x0232C800) survives the stage/work buffers, so `capacity` (0x40E0) caps `size`; `size` is the used length rounded up to a word. Above 0x02190000: never a unit/pilot name (deploy freeze), fine for weapon names, summaries and UI labels. Entries: offset(relative), decoded text, canonical payload; gaps between entries are zero bytes.",
  "ram_base": "0x2328720",
- "size": "0x2378",
+ "size": "0x23A4",
  "capacity": "0x40E0",
  "entries": [
   {
@@ -1345,6 +1345,16 @@
    "text": "b6e JP bytes @0x198",
    "payload_hex": "f001fad500",
    "source": "hangar/part_names.json#39"
+  },
+  {
+   "offset": "0x2379",
+   "text": "帕尔杜斯3连装诱导弹",
+   "payload_hex": "e1a7e190e269e24c04e499e31ee43de18de1bc00"
+  },
+  {
+   "offset": "0x238E",
+   "text": "双联超高初速防盾炮",
+   "payload_hex": "e5dee3ace378e1efe284e32de46be280e2e700"
   }
  ]
 }
