@@ -1015,7 +1015,13 @@ def _parts_section(jp: GameROM, zh: GameROM) -> list[dict]:
             # strip the per-line page-control skeleton (00 03 …) the text VM
             # consumes before the blitter — otherwise every wrapped line draws a
             # spurious 。 and the trailing 00 03 pad rows render as empty ▼ lines
-            czb = _strip_line_bullets(_rd(zfc, zp["caption"]))
+            cap = zp["caption"]
+            if "ram" in cap:            # a translated caption lives in pool A
+                buf, o = zh.resolve(int(cap["ram"], 16))
+                craw = bytes(buf[o:o + cap["size"]])
+            else:
+                craw = _rd(zfc, cap)
+            czb = _strip_line_bullets(craw)
             it["cap"] = {"zt": decode_text(zh, czb, "stage", zh.expand, True) if czb else "",
                          "jt": "",
                          "zb": pack_glyphs(zh, czb, "stage", zh.expand, True) if czb else "",

@@ -249,7 +249,7 @@ def iter_corpus(rom_path: Path):
                     continue
             else:
                 continue
-            yield f"{rel}@{r.get('offset', r.get('id'))}", surface, data, r.get("zh", "")
+            yield f"{rel}@{r.get('offset', r.get('id', r.get('index')))}", surface, data, r.get("zh", "")
     # stage dialogue: zh_hex per block
     for p in sorted((REPO / "data/zh/stages").glob("*.json")):
         doc = json.loads(p.read_text())

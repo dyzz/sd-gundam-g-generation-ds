@@ -459,9 +459,49 @@ def hangar_records(data_dir: Path = DATA_DIR):
     """(file, record) of every translated hangar record."""
     for name, stem in sorted(HANGAR_FILES.items()):
         d = json.loads((data_dir / f"zh/files/hangar/{stem}.json").read_text())
-        for rec in d.get("edits", []) + d.get("entries", []):
+        for rec in d.get("edits", []) + d.get("entries", []) + d.get("records", []):
             if "zh" in rec:
                 yield name, rec
+
+
+# ---------------------------------------------------------------------------
+# hangar captions: packed into the ledger's block of pool A
+# ---------------------------------------------------------------------------
+CAPTION_POOL = "ui_names_bank"
+CAPTION_SOURCE = "hangar/part_captions.json"
+CAPTION_FIX = "hangar_captions"
+
+
+def caption_block(data_dir: Path = DATA_DIR) -> tuple[int, int]:
+    """(offset, reserved bytes) of the ledger's caption block in pool A."""
+    led = json.loads((data_dir / "zh/placements/relocation_ledger.json").read_text())
+    a = [x for x in led["allocations"] if x.get("fix") == CAPTION_FIX]
+    if len(a) != 1:
+        raise ValueError(f"ledger: {len(a)} {CAPTION_FIX} allocations (want 1)")
+    return _i(a[0]["offset"]), int(a[0]["reserved"])
+
+
+def caption_layout(data_dir: Path = DATA_DIR) -> list[dict]:
+    """The pool A entries of every translated caption, packed in part order
+    from the block start: offset, text (the zh), payload_hex, source."""
+    lo, reserved = caption_block(data_dir)
+    d = json.loads((data_dir / f"zh/files/{CAPTION_SOURCE}").read_text())
+    out, off = [], lo
+    for rec in sorted(d["records"], key=lambda r: r["index"]):
+        raw = encode_bank(rec["zh"], data_dir)
+        out.append({"offset": "0x%X" % off, "text": rec["zh"], "payload_hex": raw.hex(),
+                    "source": f"{CAPTION_SOURCE}#{rec['index']}"})
+        off += len(raw)
+    if off > lo + reserved:
+        raise ValueError(f"hangar captions need {off - lo} B > the ledger block's {reserved} B")
+    return out
+
+
+def caption_entries(data_dir: Path = DATA_DIR) -> list[tuple[int, dict]]:
+    """(index, entry) of the committed caption entries of pool A."""
+    d = json.loads((data_dir / f"zh/placements/{CAPTION_POOL}.json").read_text())
+    return [(n, e) for n, e in enumerate(d["entries"])
+            if str(e.get("source", "")).startswith(CAPTION_SOURCE + "#")]
 
 
 def native_bytes(text: str, data_dir: Path = DATA_DIR) -> bytes:
@@ -503,4 +543,7 @@ def skip_ram(data_dir: Path = DATA_DIR) -> frozenset[int]:
 
 
 def skip_entries(data_dir: Path = DATA_DIR) -> frozenset[tuple[str, int]]:
-    return frozenset((t["pool"], t["index"]) for t in targets(data_dir))
+    """Placement entries whose payload is renderB text encoded from a zh
+    source: the pointer-reached names and the hangar captions."""
+    return frozenset([(t["pool"], t["index"]) for t in targets(data_dir)]
+                     + [(CAPTION_POOL, n) for n, _e in caption_entries(data_dir)])

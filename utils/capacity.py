@@ -175,9 +175,10 @@ def sources(data_dir: Path = DATA_DIR):
         if doc.get("file") in RN.BANK_FILES or doc.get("file") in RN.HANGAR_FILES:
             # renderB text: its registry glyphs are not "other text"; only its
             # native renderB glyphs, escapes and macros hold their cells
-            for rec in doc.get("edits", []) + doc.get("entries", []):
+            for rec in doc.get("edits", []) + doc.get("entries", []) + doc.get("records", []):
                 if isinstance(rec.get("zh"), str):
-                    yield "0", f"{rel}@{rec['offset']}", RN.native_bytes(rec["zh"], data_dir)
+                    at = rec["offset"] if "offset" in rec else f"#{rec['index']}"
+                    yield "0", f"{rel}@{at}", RN.native_bytes(rec["zh"], data_dir)
             continue
         if f.parent.name == "placements" and f.stem in RN.POOLS:
             for n, e in enumerate(doc["entries"]):

@@ -220,6 +220,19 @@ def _apply_parts(img: _Image, data_dir: Path):
     for e in d["name_offset_words"]:
         img.put_u32(L.PART_NAME_OFFTAB + e["index"] * 4, _i(e["offset"]),
                     f"parts name offset {e['index']}")
+    # captions: each translated record is a pool A entry; the getter adds the
+    # word to b6f's RAM base (wrapping), so the word is the distance there
+    from . import renderb_names as RN
+    pool = _load(data_dir, f"zh/placements/{RN.CAPTION_POOL}.json")
+    base = _i(pool["ram_base"])
+    for _n, e in RN.caption_entries(data_dir):
+        k = int(e["source"].rsplit("#", 1)[1])
+        if not 0 <= k < L.PART_REAL:
+            raise ValueError(f"hangar caption #{k}: not a real part")
+        word = (base + _i(e["offset"]) - L.PART_CAP_RAM) & 0xFFFFFFFF
+        site = L.PART_CAP_OFFTAB + (k + 1) * 4
+        img.put_u32(site, word, f"parts caption {k}",
+                    expect_old=struct.unpack_from("<I", img.jp, site)[0])
 
 
 def _apply_cutin_offsets(img: _Image, data_dir: Path):

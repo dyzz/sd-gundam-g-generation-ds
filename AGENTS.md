@@ -86,7 +86,9 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   arm9 offset-table copies, `utils/data_files.bank_layout`), the hangar parts banks
   (`b6e/b6f` = `data/zh/files/hangar/*`: `zh` only, the same renderB text, encoded
   at build time, `utils/data_files.MODE0_TEXT_FILES`; the 10 予備 spares keep
-  their JP bytes via `jp_off`/`jp_len`) and
+  their JP bytes via `jp_off`/`jp_len`; the b6f captions are full 5-line records
+  packed by `build/encode_renderb_names.py` into the ledger's `hangar_captions`
+  block of pool A, the build re-aiming the caption table 0x16B518) and
   `data/zh/placements/{resident_caves,ui_names_bank,
   battle_name_pool,post_dict_labels,retired_atlas_labels,atlas_tail_labels}.json`.
   **This includes EVERY name pool / label placement**: unit, weapon, pilot and

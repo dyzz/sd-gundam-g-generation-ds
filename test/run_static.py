@@ -4215,10 +4215,49 @@ def gate_idcmd_name_glyphs(rep, ctx):
         try:
             RN.encode_bank(rec["zh"])
         except ValueError as e:
-            stale.append(f"{name}@{rec['offset']} ({e})")
+            stale.append(f"{name}@{rec.get('offset', rec.get('index'))} ({e})")
     if stale:
         fails.append(f"{len(stale)} mode0 bank record(s) whose zh is not the renderB text of its "
                      f"bytes (run build/encode_renderb_names.py), e.g. {stale[0]}")
+    # (5c) hangar captions: packed into pool A by encode_renderb_names, each
+    #      the drawer's 5 lines of <= 10 codes, and the built caption table
+    #      aims every translated part at exactly its record (spares keep JP)
+    from utils.extract.gamerom import GameROM
+    from utils.extract import layout as LX5
+    try:
+        want = RN.caption_layout(REPO / "data")
+    except ValueError as e:
+        want = None
+        fails.append(f"hangar captions: {e}")
+    if want is not None:
+        have = [e for _n, e in RN.caption_entries(REPO / "data")]
+        if have != want:
+            fails.append("hangar captions: pool A entries are stale "
+                         "(run build/encode_renderb_names.py)")
+        cand = GameROM(ctx["rom_path"])
+        moved = set()
+        for e in want:
+            k = int(e["source"].rsplit("#", 1)[1])
+            moved.add(k)
+            raw = bytes.fromhex(e["payload_hex"])
+            lines = raw.split(b"\x00\x03")
+            if raw.count(b"\x00\x03") != LX5.PART_CAPTION_LINES or lines[-1]:
+                fails.append(f"hangar caption {k}: not {LX5.PART_CAPTION_LINES} lines "
+                             f"each ended by 00 03")
+            wide = [ln for ln in lines
+                    if sum(1 for _t in RN._tokens(ln.replace(b"\x00", b"")))
+                    > LX5.PART_CAPTION_WIDTH]
+            if wide:
+                fails.append(f"hangar caption {k}: a line over {LX5.PART_CAPTION_WIDTH} codes")
+            w = struct.unpack_from("<I", az, LX5.PART_CAP_OFFTAB + 4 * (k + 1))[0]
+            r = cand.resolve((LX5.PART_CAP_RAM + w) & 0xFFFFFFFF)
+            if r is None or bytes(r[0][r[1]:r[1] + len(raw)]) != raw:
+                fails.append(f"hangar caption {k}: the built table word {w:#x} does not "
+                             f"reach its record")
+        for k in range(LX5.PART_COUNT - 1):
+            site = LX5.PART_CAP_OFFTAB + 4 * (k + 1)
+            if k not in moved and az[site:site + 4] != ctx["jp_a9"][site:site + 4]:
+                fails.append(f"hangar caption {k}: untranslated part's table word changed")
     # (6) BtlScene_SpDefLabelIndex memcmps the first 4 bytes of a mecha's
     # special-defence name against g_SpDefNames[18]: every mecha must find the
     # label it finds in the JP game

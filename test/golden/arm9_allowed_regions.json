@@ -292,6 +292,11 @@
    "what": "parts-name offset table (parts list repacked with longer names)"
   },
   {
+   "lo": "0x16B51C",
+   "hi": "0x16B594",
+   "what": "parts-caption offset table words of parts 0..29 (translated captions re-aimed into pool A; the getter adds the word to 0x02377DD8, wrapping)"
+  },
+  {
    "lo": "0x16B86C",
    "hi": "0x16B870",
    "what": "UI-dictionary base pointer (decoder table entry 1)"

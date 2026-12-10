@@ -171,7 +171,7 @@ reproduction + shipped-byte analysis; enforced by `bank_onebyte_regression` and
 | barks (`data/zh/files/barks/*`) | renderA-direct | safe |
 | cut-ins (`1dc.bin`) | renderA-direct | safe |
 | library banks (`324/c4b`), bark weapon names (`31e`) | renderA-direct | safe |
-| hangar parts (`b6e/b6f`) | **trampoline** (mode0, DICT_SYS macros; `utils/extract/walkers.parts`) | renderB only: `zh` is renderB text (`utils/renderb_names.encode_bank`), encoded at build time; the 予備 spares keep their JP bytes |
+| hangar parts (`b6e/b6f`) | **trampoline** (mode0, DICT_SYS macros; `utils/extract/walkers.parts`) | renderB only: `zh` is renderB text (`utils/renderb_names.encode_bank`), encoded at build time; the 予備 spares keep their JP bytes. Captions (5 lines × ≤10 codes) do not fit b6f's fixed 0x790-byte boot buffer: `build/encode_renderb_names.py` packs them into the ledger's `hangar_captions` block of pool A (`utils/renderb_names.caption_layout`) and the build re-aims table 0x16B518 (getter 0x0200F900 returns 0x02377DD8 + word, wrapping); gate `idcmd_name_glyphs` (5c) |
 | briefing blobs (`data/zh/placements/briefing_blobs.json`) | renderA-direct | safe (0x09 '…' padding is canonical) |
 | idcmd detail pool (`data/zh/placements/idcmd_detail_pool.json`) | renderA-direct | safe |
 | event text blocks | script/pointer records | n/a (text fields are annotations) |

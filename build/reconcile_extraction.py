@@ -468,7 +468,6 @@ def main() -> int:
 
     pt = W.parts(rom)
     part_idx = {p["index"] for p in pt}
-    cap_offs = {int(p["caption"]["off"], 16) for p in pt if "caption" in p}
     d = _j("zh/files/hangar/part_names.json")
     total = matched = 0
     notes = []
@@ -482,19 +481,17 @@ def main() -> int:
             notes.append(f"b6e entry {e['index']}: no extracted part")
     rep.add("part_names (b6e)", total, matched, notes)
     d = _j("zh/files/hangar/part_captions.json")
-    f_b6f = rom.file("b6f.bin")
+    # captions are keyed by part index (the build moves them to pool A and
+    # re-aims the arm9 caption table): every record must be a captioned part
+    cap_idx = {p["index"] for p in pt if "caption" in p}
     total = matched = 0
     notes = []
-    for e in d["edits"]:
+    for e in d["records"]:
         total += 1
-        off = int(e["offset"], 16)
-        # some caption edits open one byte early, on the record's leading
-        # page-control byte (00/01/03/04) — same containment idea as banks
-        if off in cap_offs or (off + 1 in cap_offs
-                               and f_b6f[off] in (0x00, 0x01, 0x03, 0x04)):
+        if e["index"] in cap_idx:
             matched += 1
         else:
-            notes.append(f"b6f@{e['offset']}: not a caption record")
+            notes.append(f"b6f record {e['index']}: no extracted caption")
     rep.add("part_captions (b6f)", total, matched, notes)
 
     # ---- 6. name tables --------------------------------------------------------

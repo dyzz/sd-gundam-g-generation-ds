@@ -614,9 +614,28 @@ def parts(rom: GameROM) -> list[dict]:
     "parts-local runtime dictionary" existed outside the ROM."""
     nd, nrecs = _offtab_records(rom, L.PART_NAME_OFFTAB, L.PART_NAME_FILE,
                                 L.PART_COUNT + 1)
-    cd, crecs = _offtab_records(rom, L.PART_CAP_OFFTAB, L.PART_CAP_FILE,
-                                L.PART_COUNT + 1)
-    crec_by_k = {k: (o0, o1) for k, o0, o1 in crecs}
+    # b6f: word k+1 is part k's caption (word 0 is not an offset, word 41 the
+    # end).  A translated build moves captions out of the file (pool A): the
+    # getter adds the word to the file's RAM base, wrapping, so a word past the
+    # file is read where the drawer reads it; an in-file record ends at the
+    # next in-file offset above it
+    cd = rom.file(L.PART_CAP_FILE)
+    words = [u32(rom.arm9, L.PART_CAP_OFFTAB + 4 * (k + 1)) for k in range(L.PART_COUNT)]
+    infile = sorted({w for w in words if w <= len(cd)} | {len(cd)})
+    crec_by_k, moved = {}, {}
+    for k in range(L.PART_COUNT - 1):
+        w = words[k]
+        if w < len(cd):
+            crec_by_k[k] = (w, min(x for x in infile if x > w))
+            continue
+        r = rom.resolve((L.PART_CAP_RAM + w) & 0xFFFFFFFF)
+        if r is None:
+            continue
+        buf, o = r
+        end = o
+        for _ in range(L.PART_CAPTION_LINES):
+            end = buf.index(b"\x00\x03", end) + 2
+        moved[k] = (_hex((L.PART_CAP_RAM + w) & 0xFFFFFFFF), bytes(buf[o:end]))
     out = []
     for k, o0, o1 in nrecs:
         name_raw = _strip_pad(nd[o0:o1])
@@ -629,6 +648,10 @@ def parts(rom: GameROM) -> list[dict]:
             cap_raw = _strip_pad(cd[c0:c1])
             item["caption"] = {"file": L.PART_CAP_FILE, "off": _hex(c0),
                                "size": c1 - c0, "len": len(cap_raw),
+                               "text": decode_text(rom, cap_raw, "bank", rom.expand_sys)}
+        elif k in moved:
+            ram, cap_raw = moved[k]
+            item["caption"] = {"ram": ram, "size": len(cap_raw), "len": len(cap_raw),
                                "text": decode_text(rom, cap_raw, "bank", rom.expand_sys)}
         out.append(item)
     return out

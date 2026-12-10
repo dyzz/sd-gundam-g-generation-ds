@@ -591,7 +591,15 @@ def _build_weapon_list(table: dict, jp: bytes) -> bytes:
     return bytes(out)
 
 
+def _build_caption_records(table: dict, jp: bytes) -> bytes:
+    """b6f.bin (format "caption_records"): the file keeps its JP bytes (the
+    予備 spares still read them); every translated caption lives in pool A
+    (utils/renderb_names.caption_layout) and the arm9 table is re-aimed there."""
+    return jp
+
+
 _BUILDERS = {
+    "caption_records": _build_caption_records,
     "name_list": _build_name_list,
     "edits": _build_edits,
     "cutin_groups": _build_cutin_groups,

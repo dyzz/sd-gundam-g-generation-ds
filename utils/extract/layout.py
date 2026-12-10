@@ -165,6 +165,17 @@ WEAPON_LIST_FILE_MAX = 0x1000
 PART_NAME_OFFTAB = 0x16B474      # u32[41] -> b6e.bin (40 parts + sentinel)
 PART_CAP_OFFTAB = 0x16B518      # u32[41] -> b6f.bin
 PART_COUNT = 41
+#: the caption getter (0x0200F900, sole caller 0x02049A8E) returns
+#: PART_CAP_RAM + table[part + 1] with a wrapping add: b6f is boot-loaded
+#: there into a 0x790-byte buffer (the next one starts at 0x02378568), so a
+#: translated caption lives in pool A and its word is (ram - PART_CAP_RAM) mod 2**32.
+#: The drawer copies PART_CAPTION_LINES lines, each ended by 00 03, and draws
+#: each at most PART_CAPTION_WIDTH codes wide (the 80px strip).
+PART_CAP_RAM = 0x02377DD8
+PART_CAP_FILE_MAX = 0x02378568 - PART_CAP_RAM
+PART_CAPTION_LINES = 5
+PART_CAPTION_WIDTH = 10
+PART_REAL = 30                  # parts 0..29; 30..39 are the JP 予備 spares
 PART_NAME_FILE, PART_CAP_FILE = "b6e.bin", "b6f.bin"
 
 # EV / character / unit gallery title resources (mode0/renderB trampoline).

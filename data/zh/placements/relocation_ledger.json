@@ -7876,6 +7876,18 @@
    "reserved": 1024,
    "vacated": [],
    "note": "Load buffer of the special-trigger bark bank 1dd.bin: the loader 0x0209A0AC reads the whole file to its literal (file 0x9A1DC, JP 0x02340000, a shared battle scratch whose bytes past JP's 804 are not proven free) and returns that base + the record offset; the literal is re-aimed here so the bank may grow to 1 KB. Last 1 KB of the ID-detail overflow pool (hole A of the retired atlas, no reader); runtime-written, image bytes unchanged."
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "hangar_captions",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "source": "zh/files/hangar/part_captions.json",
+   "offset": "0x6C4",
+   "ram": "0x02328DE4",
+   "bytes": 2048,
+   "reserved": 2048,
+   "vacated": [],
+   "note": "Hangar part captions (parts 0..29), full 5-line text: b6f is boot-loaded into a fixed 0x790-byte buffer at 0x02377DD8 (the next buffer starts at 0x02378568), so the records move to this block of pool A and the caption table (arm9 0x16B518) is re-aimed (getter 0x0200F900 adds the word to 0x02377DD8, wrapping). Packed by build/encode_renderb_names.py (utils/renderb_names.caption_layout)."
   }
  ]
 }

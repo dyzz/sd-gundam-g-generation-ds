@@ -47,6 +47,25 @@ def main() -> int:
         print(f"{pool}: {len(recs)} renderB names, {changed} re-encoded")
         if changed and not args.check:
             path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+    # hangar captions: packed into the ledger's pool A block (the build re-aims
+    # the caption table at them)
+    path = data / f"zh/placements/{RN.CAPTION_POOL}.json"
+    doc = json.loads(path.read_text())
+    want = RN.caption_layout(data)
+    have = [e for e in doc["entries"] if str(e.get("source", "")).startswith(RN.CAPTION_SOURCE + "#")]
+    lo, reserved = RN.caption_block(data)
+    size = max(int(doc["size"], 16), (lo + reserved + 3) & ~3)
+    changed = have != want or int(doc["size"], 16) != size
+    print(f"{RN.CAPTION_POOL}: {len(want)} hangar captions, "
+          f"{sum(len(e['payload_hex']) // 2 for e in want)} B of {reserved}"
+          + (", re-packed" if changed else ""))
+    if changed:
+        stale += 1
+        if not args.check:
+            keep = [e for e in doc["entries"] if e not in have]
+            doc["entries"] = sorted(keep + want, key=lambda e: int(e["offset"], 16))
+            doc["size"] = "0x%X" % size
+            path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
     # description banks: zh_hex is the renderB encoding of zh
     for name, stem in sorted(RN.BANK_FILES.items()):
         path = data / f"zh/files/battle/{stem}.json"
