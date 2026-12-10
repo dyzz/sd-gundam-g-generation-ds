@@ -255,9 +255,9 @@
    ]
   },
   {
-   "zh": "进行补给·出售·改造等操作",
+   "zh": "进行机体的补给·出售·改造等操作",
    "old_ptr": "0x214B132",
-   "ptr": "0x0212AA38",
+   "ptr": "0x0212B177",
    "sites": [
     "0x1B5084"
    ]
@@ -1316,9 +1316,9 @@
    ]
   },
   {
-   "zh": "精神感应共振",
+   "zh": "精神感应框架共振",
    "old_ptr": "0x20B9361",
-   "ptr": "0x218F6D7",
+   "ptr": "0x232A608",
    "sites": [
     "0xFCDA8",
     "0xFD4C8",
@@ -1639,9 +1639,9 @@
    ]
   },
   {
-   "zh": "指挥3",
+   "zh": "指挥能力3",
    "old_ptr": "0x20B9375",
-   "ptr": "0x20B78A6",
+   "ptr": "0x232A5FC",
    "sites": [
     "0xFD008",
     "0xFF888",
@@ -1660,9 +1660,9 @@
    ]
   },
   {
-   "zh": "指挥1",
+   "zh": "指挥能力1",
    "old_ptr": "0x20B93BC",
-   "ptr": "0x219000C",
+   "ptr": "0x232A5E4",
    "sites": [
     "0xFDE48",
     "0xFFAC8",
@@ -1685,9 +1685,9 @@
    ]
   },
   {
-   "zh": "指挥2",
+   "zh": "指挥能力2",
    "old_ptr": "0x20B943B",
-   "ptr": "0x20B7EE1",
+   "ptr": "0x232A5F0",
    "sites": [
     "0x100DE8",
     "0x101088",
@@ -1956,17 +1956,17 @@
    {
     "offset": "0x2002",
     "zh": "伤害",
-    "payload_hex": "e831e93b"
+    "payload_hex": "e831e93c"
    },
    {
     "offset": "0x2088",
     "zh": "提坦斯",
-    "payload_hex": "e9e2e8f7ea05"
+    "payload_hex": "e9e3e8f8ea06"
    },
    {
     "offset": "0x20E7",
     "zh": "哈曼",
-    "payload_hex": "e8d7ea1f"
+    "payload_hex": "e8d8ea20"
    },
    {
     "offset": "0x214C",
@@ -1976,102 +1976,102 @@
    {
     "offset": "0x21B7",
     "zh": "型{00}",
-    "payload_hex": "e8f800"
+    "payload_hex": "e8f900"
    },
    {
     "offset": "0x21CB",
     "zh": "失败",
-    "payload_hex": "e914ebc1"
+    "payload_hex": "e916ebc2"
    },
    {
     "offset": "0x222E",
     "zh": "实行",
-    "payload_hex": "e9399f"
+    "payload_hex": "e93a9f"
    },
    {
     "offset": "0x227E",
     "zh": "机师{00}",
-    "payload_hex": "ea2ce96400"
+    "payload_hex": "ea2de96500"
    },
    {
     "offset": "0x22D8",
     "zh": "确{00}",
-    "payload_hex": "eaf300"
+    "payload_hex": "eaf400"
    },
    {
     "offset": "0x22F6",
     "zh": "捷多",
-    "payload_hex": "e9dae90f"
+    "payload_hex": "e9dbe910"
    },
    {
     "offset": "0x233A",
     "zh": "妨碍",
-    "payload_hex": "e920eaf4"
+    "payload_hex": "e921eaf5"
    },
    {
     "offset": "0x234B",
     "zh": "指挥",
-    "payload_hex": "e9d0e9d3"
+    "payload_hex": "e9d1e9d4"
    },
    {
     "offset": "0x235D",
     "zh": "和平",
-    "payload_hex": "e8d5e96f"
+    "payload_hex": "e8d6e970"
    },
    {
     "offset": "0x2362",
     "zh": "反击",
-    "payload_hex": "e8b1e876"
+    "payload_hex": "e8b2e876"
    },
    {
     "offset": "0x237F",
     "zh": "黑历史",
-    "payload_hex": "ec6fe8a9e8bf"
+    "payload_hex": "ec70e8aae8c0"
    },
    {
     "offset": "0x23E0",
     "zh": "危险",
-    "payload_hex": "e8a5ec36"
+    "payload_hex": "e8a5ec37"
    },
    {
     "offset": "0x240F",
     "zh": "系统",
-    "payload_hex": "eb22eb33"
+    "payload_hex": "eb23eb34"
    },
    {
     "offset": "0x2486",
     "zh": "强化",
-    "payload_hex": "e984e897"
+    "payload_hex": "e985e897"
    },
    {
     "offset": "0x24A3",
     "zh": "现在",
-    "payload_hex": "eabfe8ee"
+    "payload_hex": "eac0e8ef"
    },
    {
     "offset": "0x24B0",
     "zh": "不败",
-    "payload_hex": "e7f1ebc1"
+    "payload_hex": "e7f1ebc2"
    },
    {
     "offset": "0x24C2",
     "zh": "状况",
-    "payload_hex": "eab3e86e"
+    "payload_hex": "eab4e86e"
    },
    {
     "offset": "0x24F0",
     "zh": "情报",
-    "payload_hex": "e9a7e9c6"
+    "payload_hex": "e9a8e9c7"
    },
    {
     "offset": "0x2561",
     "zh": "反应",
-    "payload_hex": "e8b1e975"
+    "payload_hex": "e8b2e976"
    },
    {
     "offset": "0x2584",
     "zh": "觉悟",
-    "payload_hex": "eba2e9a5"
+    "payload_hex": "eba3e9a6"
    },
    {
     "offset": "0x25BF",
@@ -2081,22 +2081,22 @@
    {
     "offset": "0x25E9",
     "zh": "自然人{00}",
-    "payload_hex": "abeaa5b400"
+    "payload_hex": "abeaa6b400"
    },
    {
     "offset": "0x2607",
     "zh": "了结",
-    "payload_hex": "e80deb30"
+    "payload_hex": "e80deb31"
    },
    {
     "offset": "0x260C",
     "zh": "程度",
-    "payload_hex": "eb08e979"
+    "payload_hex": "eb09e97a"
    },
    {
     "offset": "0x26C4",
     "zh": "确认",
-    "payload_hex": "eaf3eba9"
+    "payload_hex": "eaf4ebaa"
    },
    {
     "offset": "0x277B",
@@ -2106,127 +2106,127 @@
    {
     "offset": "0x2780",
     "zh": "问题",
-    "payload_hex": "ec29ec57"
+    "payload_hex": "ec2aec58"
    },
    {
     "offset": "0x27BF",
     "zh": "指令",
-    "payload_hex": "e9d0e823"
+    "payload_hex": "e9d1e823"
    },
    {
     "offset": "0x282D",
     "zh": "先锋母舰{00}",
-    "payload_hex": "b8ec1eea66eb6200"
+    "payload_hex": "b8ec1fea67eb6300"
    },
    {
     "offset": "0x2872",
     "zh": "过去",
-    "payload_hex": "ebe5e8ac"
+    "payload_hex": "ebe6e8ad"
    },
    {
     "offset": "0x2892",
     "zh": "目标",
-    "payload_hex": "d5ea41"
+    "payload_hex": "d5ea42"
    },
    {
     "offset": "0x28A3",
     "zh": "量产",
-    "payload_hex": "ec16e817"
+    "payload_hex": "ec17e817"
    },
    {
     "offset": "0x28CA",
     "zh": "明白",
-    "payload_hex": "ea11eadd"
+    "payload_hex": "ea12eade"
    },
    {
     "offset": "0x28CF",
     "zh": "进路",
-    "payload_hex": "ebecebd2"
+    "payload_hex": "ebedebd3"
    },
    {
     "offset": "0x28EE",
     "zh": "场所{00}状态",
-    "payload_hex": "e8f0e9b800eab3e99a"
+    "payload_hex": "e8f1e9b900eab4e99b"
    },
    {
     "offset": "0x2923",
     "zh": "防卫",
-    "payload_hex": "ec2ce8a3"
+    "payload_hex": "ec2de8a3"
    },
    {
     "offset": "0x2997",
     "zh": "细胞",
-    "payload_hex": "eb2deb53"
+    "payload_hex": "eb2eeb54"
    },
    {
     "offset": "0x29C3",
     "zh": "导弹",
-    "payload_hex": "e943e983"
+    "payload_hex": "e944e984"
    },
    {
     "offset": "0x29DE",
     "zh": "归还",
-    "payload_hex": "e985ebea"
+    "payload_hex": "e986ebeb"
    },
    {
     "offset": "0x29FD",
     "zh": "离脱",
-    "payload_hex": "eafeeb5a"
+    "payload_hex": "eaffeb5b"
    },
    {
     "offset": "0x2A84",
     "zh": "试作",
-    "payload_hex": "ebb2e83f"
+    "payload_hex": "ebb3e83f"
    },
    {
     "offset": "0x2B10",
     "zh": "结果",
-    "payload_hex": "eb30ea3a"
+    "payload_hex": "eb31ea3b"
    },
    {
     "offset": "0x2B30",
     "zh": "立场",
-    "payload_hex": "eb0fe8f0"
+    "payload_hex": "eb10e8f1"
    },
    {
     "offset": "0x2B5C",
     "zh": "记忆",
-    "payload_hex": "ebade994"
+    "payload_hex": "ebaee995"
    },
    {
     "offset": "0x2BC2",
     "zh": "请求",
-    "payload_hex": "ebb8e5a2"
+    "payload_hex": "ebb9e5a2"
    },
    {
     "offset": "0x2BDC",
     "zh": "支援",
-    "payload_hex": "e9efe9e4"
+    "payload_hex": "e9f0e9e5"
    },
    {
     "offset": "0x2C0F",
     "zh": "现状",
-    "payload_hex": "eabfeab3"
+    "payload_hex": "eac0eab4"
    },
    {
     "offset": "0x2D2A",
     "zh": "败北",
-    "payload_hex": "ebc1e898"
+    "payload_hex": "ebc2e898"
    },
    {
     "offset": "0x2D59",
     "zh": "研究所{00}仕掛け",
-    "payload_hex": "eaf1eb0be9b800e27ae1141f"
+    "payload_hex": "eaf2eb0ce9b900e27ae1141f"
    },
    {
     "offset": "0x2DAC",
     "zh": "第二",
-    "payload_hex": "eb14e810"
+    "payload_hex": "eb16e810"
    },
    {
     "offset": "0x2DB8",
     "zh": "放弃",
-    "payload_hex": "e9f3e97d"
+    "payload_hex": "e9f4e97e"
    },
    {
     "offset": "0x2E19",
@@ -2236,147 +2236,147 @@
    {
     "offset": "0x2E2D",
     "zh": "屏障{00}",
-    "payload_hex": "e955ec3b00"
+    "payload_hex": "e956ec3c00"
    },
    {
     "offset": "0x2E3B",
     "zh": "确保",
-    "payload_hex": "eaf3e846"
+    "payload_hex": "eaf4e846"
    },
    {
     "offset": "0x2E86",
     "zh": "搭载",
-    "payload_hex": "e9e5ebdc"
+    "payload_hex": "e9e6ebdd"
    },
    {
     "offset": "0x2E8B",
     "zh": "背负",
-    "payload_hex": "eb50ebc0"
+    "payload_hex": "eb51ebc1"
    },
    {
     "offset": "0x2F17",
     "zh": "结束",
-    "payload_hex": "eb30ea32"
+    "payload_hex": "eb31ea33"
    },
    {
     "offset": "0x2F20",
     "zh": "选择",
-    "payload_hex": "ebf8e9cd"
+    "payload_hex": "ebf9e9ce"
    },
    {
     "offset": "0x2F25",
     "zh": "全员",
-    "payload_hex": "bbe8d0"
+    "payload_hex": "bbe8d1"
    },
    {
     "offset": "0x2F47",
     "zh": "超级",
-    "payload_hex": "ebcdeb27"
+    "payload_hex": "ebceeb28"
    },
    {
     "offset": "0x2F62",
     "zh": "进攻",
-    "payload_hex": "ebec9e"
+    "payload_hex": "ebed9e"
    },
    {
     "offset": "0x2F66",
     "zh": "正规",
-    "payload_hex": "ea5aeba0"
+    "payload_hex": "ea5beba1"
    },
    {
     "offset": "0x2F73",
     "zh": "撤收",
-    "payload_hex": "e9ebe9f0"
+    "payload_hex": "e9ece9f1"
    },
    {
     "offset": "0x2FD0",
     "zh": "历史",
-    "payload_hex": "e8a9e8bf"
+    "payload_hex": "e8aae8c0"
    },
    {
     "offset": "0x3003",
     "zh": "回收",
-    "payload_hex": "8ce9f0"
+    "payload_hex": "8ce9f1"
    },
    {
     "offset": "0x3018",
     "zh": "再度",
-    "payload_hex": "e868e979"
+    "payload_hex": "e868e97a"
    },
    {
     "offset": "0x30A5",
     "zh": "实验",
-    "payload_hex": "e939ec61"
+    "payload_hex": "e93aec62"
    },
    {
     "offset": "0x30DB",
     "zh": "荣光",
-    "payload_hex": "eb74e858"
+    "payload_hex": "eb75e858"
    },
    {
     "offset": "0x3137",
     "zh": "援护",
-    "payload_hex": "e9e4e9c5"
+    "payload_hex": "e9e5e9c6"
    },
    {
     "offset": "0x313F",
     "zh": "经验",
-    "payload_hex": "eb2fec61"
+    "payload_hex": "eb30ec62"
    },
    {
     "offset": "0x3144",
     "zh": "计划",
-    "payload_hex": "eba8e3bc"
+    "payload_hex": "eba9e3bc"
    },
    {
     "offset": "0x31AA",
     "zh": "态势",
-    "payload_hex": "e99ae892"
+    "payload_hex": "e99be892"
    },
    {
     "offset": "0x31AF",
     "zh": "调整",
-    "payload_hex": "ebbce9fc"
+    "payload_hex": "ebbde9fd"
    },
    {
     "offset": "0x31BD",
     "zh": "变更",
-    "payload_hex": "e8b4ea1e"
+    "payload_hex": "e8b5ea1f"
    },
    {
     "offset": "0x31C2",
     "zh": "编成",
-    "payload_hex": "eb38e9b3"
+    "payload_hex": "eb39e9b4"
    },
    {
     "offset": "0x3217",
     "zh": "护卫",
-    "payload_hex": "e9c5e8a3"
+    "payload_hex": "e9c6e8a3"
    },
    {
     "offset": "0x3276",
     "zh": "演习",
-    "payload_hex": "ea97e80a"
+    "payload_hex": "ea98e80a"
    },
    {
     "offset": "0x3284",
     "zh": "瞄准{00}上が",
-    "payload_hex": "eaece86f00b21c"
+    "payload_hex": "eaede86f00b21c"
    },
    {
     "offset": "0x32E5",
     "zh": "出现",
-    "payload_hex": "afeabf"
+    "payload_hex": "afeac0"
    },
    {
     "offset": "0x32EE",
     "zh": "性格",
-    "payload_hex": "e99dea46"
+    "payload_hex": "e99eea47"
    },
    {
     "offset": "0x332A",
     "zh": "能量{00}",
-    "payload_hex": "eb56ec1600"
+    "payload_hex": "eb57ec1700"
    },
    {
     "offset": "0x3364",
@@ -2386,7 +2386,7 @@
    {
     "offset": "0x3369",
     "zh": "实际",
-    "payload_hex": "e939ec31"
+    "payload_hex": "e93aec32"
    },
    {
     "offset": "0x337A",
@@ -2396,32 +2396,32 @@
    {
     "offset": "0x33EF",
     "zh": "运命",
-    "payload_hex": "ebe7e8d4"
+    "payload_hex": "ebe8e8d5"
    },
    {
     "offset": "0x340D",
     "zh": "前进",
-    "payload_hex": "baebec"
+    "payload_hex": "baebed"
    },
    {
     "offset": "0x3461",
     "zh": "指{00}{00}{00}",
-    "payload_hex": "e9d0000000"
+    "payload_hex": "e9d1000000"
    },
    {
     "offset": "0x347E",
     "zh": "效果",
-    "payload_hex": "e9f5ea3a"
+    "payload_hex": "e9f6ea3b"
    },
    {
     "offset": "0x34AB",
     "zh": "白狼",
-    "payload_hex": "eaddeab8"
+    "payload_hex": "eadeeab9"
    },
    {
     "offset": "0x3598",
     "zh": "假面",
-    "payload_hex": "e84eec4c"
+    "payload_hex": "e84eec4d"
    },
    {
     "offset": "0x359D",
@@ -2431,82 +2431,82 @@
    {
     "offset": "0x35AB",
     "zh": "关系",
-    "payload_hex": "e85feb22"
+    "payload_hex": "e85feb23"
    },
    {
     "offset": "0x35B0",
     "zh": "兄弟",
-    "payload_hex": "e855e981"
+    "payload_hex": "e855e982"
    },
    {
     "offset": "0x35B5",
     "zh": "结构",
-    "payload_hex": "eb30ea38"
+    "payload_hex": "eb31ea39"
    },
    {
     "offset": "0x35D6",
     "zh": "增援",
-    "payload_hex": "e905e9e4"
+    "payload_hex": "e906e9e5"
    },
    {
     "offset": "0x35DB",
     "zh": "知识",
-    "payload_hex": "eaeeebb1"
+    "payload_hex": "eaefebb2"
    },
    {
     "offset": "0x35E0",
     "zh": "登场",
-    "payload_hex": "eadce8f0"
+    "payload_hex": "eadde8f1"
    },
    {
     "offset": "0x35E9",
     "zh": "补充",
-    "payload_hex": "eb94e856"
+    "payload_hex": "eb95e856"
    },
    {
     "offset": "0x35FB",
     "zh": "激光",
-    "payload_hex": "ea99e858"
+    "payload_hex": "ea9ae858"
    },
    {
     "offset": "0x3644",
     "zh": "决起",
-    "payload_hex": "e86debcc"
+    "payload_hex": "e86debcd"
    },
    {
     "offset": "0x3649",
     "zh": "研究",
-    "payload_hex": "eaf1eb0b"
+    "payload_hex": "eaf2eb0c"
    },
    {
     "offset": "0x3663",
     "zh": "沉默",
-    "payload_hex": "ea72ec70"
+    "payload_hex": "ea73ec71"
    },
    {
     "offset": "0x3679",
     "zh": "优良",
-    "payload_hex": "e82deb65"
+    "payload_hex": "e82deb66"
    },
    {
     "offset": "0x367E",
     "zh": "和平",
-    "payload_hex": "e8d5e96f"
+    "payload_hex": "e8d6e970"
    },
    {
     "offset": "0x36A1",
     "zh": "机{00}",
-    "payload_hex": "ea2c00"
+    "payload_hex": "ea2d00"
    },
    {
     "offset": "0x36E7",
     "zh": "确信",
-    "payload_hex": "eaf3e847"
+    "payload_hex": "eaf4e847"
    },
    {
     "offset": "0x36FE",
     "zh": "决定",
-    "payload_hex": "e86de937"
+    "payload_hex": "e86de938"
    },
    {
     "offset": "0x371B",
@@ -2516,52 +2516,52 @@
    {
     "offset": "0x37C3",
     "zh": "影响",
-    "payload_hex": "e988e8d8"
+    "payload_hex": "e989e8d9"
    },
    {
     "offset": "0x37D0",
     "zh": "活跃",
-    "payload_hex": "ea80ebd0"
+    "payload_hex": "ea81ebd1"
    },
    {
     "offset": "0x37EB",
     "zh": "证据",
-    "payload_hex": "ebafe9d9"
+    "payload_hex": "ebb0e9da"
    },
    {
     "offset": "0x3830",
     "zh": "复数",
-    "payload_hex": "e90ce9fb"
+    "payload_hex": "e90de9fc"
    },
    {
     "offset": "0x389E",
     "zh": "永远",
-    "payload_hex": "ea6debed"
+    "payload_hex": "ea6eebee"
    },
    {
     "offset": "0x38CE",
     "zh": "状态",
-    "payload_hex": "eab3e99a"
+    "payload_hex": "eab4e99b"
    },
    {
     "offset": "0x38D8",
     "zh": "特征",
-    "payload_hex": "eab1e98b"
+    "payload_hex": "eab2e98c"
    },
    {
     "offset": "0x395D",
     "zh": "复兴",
-    "payload_hex": "e90ce860"
+    "payload_hex": "e90de860"
    },
    {
     "offset": "0x39A1",
     "zh": "失策",
-    "payload_hex": "e914e65e"
+    "payload_hex": "e916e65e"
    },
    {
     "offset": "0x39C1",
     "zh": "容身处{00}好都合",
-    "payload_hex": "e93debd4e90a00e218e46da0"
+    "payload_hex": "e93eebd5e90b00e218e46da0"
    },
    {
     "offset": "0x3A08",
@@ -2571,137 +2571,137 @@
    {
     "offset": "0x3A0C",
     "zh": "觉醒",
-    "payload_hex": "eba2ec10"
+    "payload_hex": "eba3ec11"
    },
    {
     "offset": "0x3A18",
     "zh": "归投",
-    "payload_hex": "e985e9c3"
+    "payload_hex": "e986e9c4"
    },
    {
     "offset": "0x3B23",
     "zh": "据点",
-    "payload_hex": "e9d9eaa2"
+    "payload_hex": "e9daeaa3"
    },
    {
     "offset": "0x3B4A",
     "zh": "进化",
-    "payload_hex": "ebece897"
+    "payload_hex": "ebede897"
    },
    {
     "offset": "0x3BD5",
     "zh": "格纳",
-    "payload_hex": "ea46eb2a"
+    "payload_hex": "ea47eb2b"
    },
    {
     "offset": "0x3BF6",
     "zh": "资格",
-    "payload_hex": "ebc6ea46"
+    "payload_hex": "ebc7ea47"
    },
    {
     "offset": "0x3C16",
     "zh": "世纪",
-    "payload_hex": "e7f4eb28"
+    "payload_hex": "e7f4eb29"
    },
    {
     "offset": "0x3C41",
     "zh": "优秀",
-    "payload_hex": "e82deaff"
+    "payload_hex": "e82deb01"
    },
    {
     "offset": "0x3C4A",
     "zh": "预{00}",
-    "payload_hex": "ec5500"
+    "payload_hex": "ec5600"
    },
    {
     "offset": "0x3CD4",
     "zh": "紧急",
-    "payload_hex": "eb25e99c"
+    "payload_hex": "eb26e99d"
    },
    {
     "offset": "0x3D2B",
     "zh": "同调",
-    "payload_hex": "e8c6ebbc"
+    "payload_hex": "e8c7ebbd"
    },
    {
     "offset": "0x3D88",
     "zh": "未确认",
-    "payload_hex": "ea27eaf3eba9"
+    "payload_hex": "ea28eaf4ebaa"
    },
    {
     "offset": "0x3DF7",
     "zh": "结局",
-    "payload_hex": "eb30e953"
+    "payload_hex": "eb31e954"
    },
    {
     "offset": "0x3E03",
     "zh": "姿势",
-    "payload_hex": "e926e892"
+    "payload_hex": "e927e892"
    },
    {
     "offset": "0x3E38",
     "zh": "态度",
-    "payload_hex": "e99ae979"
+    "payload_hex": "e99be97a"
    },
    {
     "offset": "0x3E46",
     "zh": "弹数",
-    "payload_hex": "e983e9fb"
+    "payload_hex": "e984e9fc"
    },
    {
     "offset": "0x3E61",
     "zh": "保护",
-    "payload_hex": "e846e9c5"
+    "payload_hex": "e846e9c6"
    },
    {
     "offset": "0x3E97",
     "zh": "级{00}",
-    "payload_hex": "eb2700"
+    "payload_hex": "eb2800"
    },
    {
     "offset": "0x3EB2",
     "zh": "盾牌",
-    "payload_hex": "eae8eaab"
+    "payload_hex": "eae9eaac"
    },
    {
     "offset": "0x3EE7",
     "zh": "无",
-    "payload_hex": "ea0c"
+    "payload_hex": "ea0d"
    },
    {
     "offset": "0x3F17",
     "zh": "可变",
-    "payload_hex": "e8bde8b4"
+    "payload_hex": "e8bee8b5"
    },
    {
     "offset": "0x3F2F",
     "zh": "权利",
-    "payload_hex": "ea2ee87f"
+    "payload_hex": "ea2fe87f"
    },
    {
     "offset": "0x3F97",
     "zh": "有效",
-    "payload_hex": "ea22e9f5"
+    "payload_hex": "ea23e9f6"
    },
    {
     "offset": "0x4072",
     "zh": "决断",
-    "payload_hex": "e86dea04"
+    "payload_hex": "e86dea05"
    },
    {
     "offset": "0x407A",
     "zh": "光荣",
-    "payload_hex": "e858eb74"
+    "payload_hex": "e858eb75"
    },
    {
     "offset": "0x40C8",
     "zh": "转进",
-    "payload_hex": "ebd7ebec"
+    "payload_hex": "ebd8ebed"
    },
    {
     "offset": "0x40E7",
     "zh": "保留",
-    "payload_hex": "e846ead6"
+    "payload_hex": "e846ead7"
    },
    {
     "offset": "0x4126",
@@ -2711,17 +2711,17 @@
    {
     "offset": "0x417F",
     "zh": "火箭",
-    "payload_hex": "ea9aeb1b"
+    "payload_hex": "ea9beb1c"
    },
    {
     "offset": "0x41ED",
     "zh": "共振",
-    "payload_hex": "e85ee9d4"
+    "payload_hex": "e85ee9d5"
    },
    {
     "offset": "0x4232",
     "zh": "纯粹",
-    "payload_hex": "eb29eb20"
+    "payload_hex": "eb2aeb21"
    },
    {
     "offset": "0x4273",
@@ -2731,27 +2731,27 @@
    {
     "offset": "0x42E0",
     "zh": "炮{00}{00}{00}",
-    "payload_hex": "eaa0000000"
+    "payload_hex": "eaa1000000"
    },
    {
     "offset": "0x4351",
     "zh": "认命",
-    "payload_hex": "eba9e8d4"
+    "payload_hex": "ebaae8d5"
    },
    {
     "offset": "0x4374",
     "zh": "构成",
-    "payload_hex": "ea38e9b3"
+    "payload_hex": "ea39e9b4"
    },
    {
     "offset": "0x439A",
     "zh": "证明",
-    "payload_hex": "ebafea11"
+    "payload_hex": "ebb0ea12"
    },
    {
     "offset": "0x43A7",
     "zh": "推进",
-    "payload_hex": "e9dfebec"
+    "payload_hex": "e9e0ebed"
    },
    {
     "offset": "0x4406",
@@ -2761,112 +2761,112 @@
    {
     "offset": "0x4419",
     "zh": "民众",
-    "payload_hex": "ea6be82c"
+    "payload_hex": "ea6ce82c"
    },
    {
     "offset": "0x4422",
     "zh": "明镜",
-    "payload_hex": "ea11ec23"
+    "payload_hex": "ea12ec24"
    },
    {
     "offset": "0x451F",
     "zh": "圈内",
-    "payload_hex": "e8ebe866"
+    "payload_hex": "e8ece866"
    },
    {
     "offset": "0x4560",
     "zh": "消费",
-    "payload_hex": "ea8bebc4"
+    "payload_hex": "ea8cebc5"
    },
    {
     "offset": "0x4575",
     "zh": "安心",
-    "payload_hex": "e932e992"
+    "payload_hex": "e933e993"
    },
    {
     "offset": "0x45B8",
     "zh": "暖{00}",
-    "payload_hex": "ea1b00"
+    "payload_hex": "ea1c00"
    },
    {
     "offset": "0x45C4",
     "zh": "调查",
-    "payload_hex": "ebbcea3e"
+    "payload_hex": "ebbdea3f"
    },
    {
     "offset": "0x45CE",
     "zh": "胆量",
-    "payload_hex": "eb4fec16"
+    "payload_hex": "eb50ec17"
    },
    {
     "offset": "0x45D8",
     "zh": "讨伐",
-    "payload_hex": "ebaae82b"
+    "payload_hex": "ebabe82b"
    },
    {
     "offset": "0x45F4",
     "zh": "飞行",
-    "payload_hex": "ec5a9f"
+    "payload_hex": "ec5b9f"
    },
    {
     "offset": "0x4605",
     "zh": "武门",
-    "payload_hex": "ea5dec26"
+    "payload_hex": "ea5eec27"
    },
    {
     "offset": "0x4611",
     "zh": "复归",
-    "payload_hex": "e90ce985"
+    "payload_hex": "e90de986"
    },
    {
     "offset": "0x4616",
     "zh": "变化",
-    "payload_hex": "e8b4e897"
+    "payload_hex": "e8b5e897"
    },
    {
     "offset": "0x4628",
     "zh": "问答",
-    "payload_hex": "ec29eb17"
+    "payload_hex": "ec2aeb18"
    },
    {
     "offset": "0x4774",
     "zh": "应答",
-    "payload_hex": "e975eb17"
+    "payload_hex": "e976eb18"
    },
    {
     "offset": "0x477E",
     "zh": "共同",
-    "payload_hex": "e85ee8c6"
+    "payload_hex": "e85ee8c7"
    },
    {
     "offset": "0x47AC",
     "zh": "再编",
-    "payload_hex": "e868eb38"
+    "payload_hex": "e868eb39"
    },
    {
     "offset": "0x47B5",
     "zh": "最强",
-    "payload_hex": "ea20e984"
+    "payload_hex": "ea21e985"
    },
    {
     "offset": "0x47BA",
     "zh": "赞成",
-    "payload_hex": "ebc8e9b3"
+    "payload_hex": "ebc9e9b4"
    },
    {
     "offset": "0x47BF",
     "zh": "残留",
-    "payload_hex": "ea61ead6"
+    "payload_hex": "ea62ead7"
    },
    {
     "offset": "0x47ED",
     "zh": "正确",
-    "payload_hex": "ea5aeaf3"
+    "payload_hex": "ea5beaf4"
    },
    {
     "offset": "0x4806",
     "zh": "头脑",
-    "payload_hex": "e916eb58"
+    "payload_hex": "e917eb59"
    },
    {
     "offset": "0x4810",
@@ -2876,62 +2876,62 @@
    {
     "offset": "0x482B",
     "zh": "多余",
-    "payload_hex": "e90fe83d"
+    "payload_hex": "e910e83d"
    },
    {
     "offset": "0x4951",
     "zh": "顾虑",
-    "payload_hex": "ec53eb88"
+    "payload_hex": "ec54eb89"
    },
    {
     "offset": "0x495E",
     "zh": "样子",
-    "payload_hex": "ea43e92b"
+    "payload_hex": "ea44e92c"
    },
    {
     "offset": "0x497A",
     "zh": "兴趣",
-    "payload_hex": "e860ebcf"
+    "payload_hex": "e860ebd0"
    },
    {
     "offset": "0x49AC",
     "zh": "实态",
-    "payload_hex": "e939e99a"
+    "payload_hex": "e93ae99b"
    },
    {
     "offset": "0x49CD",
     "zh": "变心",
-    "payload_hex": "e8b4e992"
+    "payload_hex": "e8b5e993"
    },
    {
     "offset": "0x49DF",
     "zh": "惩处",
-    "payload_hex": "e4e1e90a"
+    "payload_hex": "e4e1e90b"
    },
    {
     "offset": "0x4A03",
     "zh": "续行",
-    "payload_hex": "eb359f"
+    "payload_hex": "eb369f"
    },
    {
     "offset": "0x4A47",
     "zh": "通用",
-    "payload_hex": "ebfbd8"
+    "payload_hex": "ebfcd8"
    },
    {
     "offset": "0x4A66",
     "zh": "保证",
-    "payload_hex": "e846ebaf"
+    "payload_hex": "e846ebb0"
    },
    {
     "offset": "0x4A8D",
     "zh": "药物",
-    "payload_hex": "eb75eaaf"
+    "payload_hex": "eb76eab0"
    },
    {
     "offset": "0x4A9B",
     "zh": "诱导",
-    "payload_hex": "ebb6e943"
+    "payload_hex": "ebb7e944"
    },
    {
     "offset": "0x4BCD",
@@ -2941,117 +2941,117 @@
    {
     "offset": "0x4BF4",
     "zh": "确实",
-    "payload_hex": "eaf3e939"
+    "payload_hex": "eaf4e93a"
    },
    {
     "offset": "0x4C1C",
     "zh": "缺陷",
-    "payload_hex": "eb3bec37"
+    "payload_hex": "eb3cec38"
    },
    {
     "offset": "0x4C3B",
     "zh": "口实",
-    "payload_hex": "e8b7e939"
+    "payload_hex": "e8b8e93a"
    },
    {
     "offset": "0x4C52",
     "zh": "细{00}",
-    "payload_hex": "eb2d00"
+    "payload_hex": "eb2e00"
    },
    {
     "offset": "0x4C64",
     "zh": "姐妹",
-    "payload_hex": "e925e921"
+    "payload_hex": "e926e922"
    },
    {
     "offset": "0x4C76",
     "zh": "实权",
-    "payload_hex": "e939ea2e"
+    "payload_hex": "e93aea2f"
    },
    {
     "offset": "0x4CBE",
     "zh": "倒戈",
-    "payload_hex": "e84ae9b1"
+    "payload_hex": "e84ae9b2"
    },
    {
     "offset": "0x4CCC",
     "zh": "屡教",
-    "payload_hex": "e958e9f9"
+    "payload_hex": "e959e9fa"
    },
    {
     "offset": "0x4D25",
     "zh": "调和",
-    "payload_hex": "ebbce8d5"
+    "payload_hex": "ebbde8d6"
    },
    {
     "offset": "0x4D33",
     "zh": "彻底",
-    "payload_hex": "e989e976"
+    "payload_hex": "e98ae977"
    },
    {
     "offset": "0x4D64",
     "zh": "评价",
-    "payload_hex": "ebb0e827"
+    "payload_hex": "ebb1e827"
    },
    {
     "offset": "0x4D69",
     "zh": "不调",
-    "payload_hex": "e7f1ebbc"
+    "payload_hex": "e7f1ebbd"
    },
    {
     "offset": "0x4FD2",
     "zh": "规模",
-    "payload_hex": "eba0ea53"
+    "payload_hex": "eba1ea54"
    },
    {
     "offset": "0x4FDB",
     "zh": "强袭",
-    "payload_hex": "e984eb98"
+    "payload_hex": "e985eb99"
    },
    {
     "offset": "0x4FE5",
     "zh": "绝密",
-    "payload_hex": "eb32e940"
+    "payload_hex": "eb33e941"
    },
    {
     "offset": "0x4FFD",
     "zh": "决心",
-    "payload_hex": "e86de992"
+    "payload_hex": "e86de993"
    },
    {
     "offset": "0x5002",
     "zh": "结末",
-    "payload_hex": "eb30ea28"
+    "payload_hex": "eb31ea29"
    },
    {
     "offset": "0x502C",
     "zh": "失态",
-    "payload_hex": "e914e99a"
+    "payload_hex": "e916e99b"
    },
    {
     "offset": "0x5063",
     "zh": "精锐",
-    "payload_hex": "eb21ec1f"
+    "payload_hex": "eb22ec20"
    },
    {
     "offset": "0x507A",
     "zh": "增加",
-    "payload_hex": "e905e88c"
+    "payload_hex": "e906e88c"
    },
    {
     "offset": "0x50C9",
     "zh": "变革",
-    "payload_hex": "e8b4ec4d"
+    "payload_hex": "e8b5ec4e"
    },
    {
     "offset": "0x50CE",
     "zh": "补给",
-    "payload_hex": "eb94eb31"
+    "payload_hex": "eb95eb32"
    },
    {
     "offset": "0x50D3",
     "zh": "补修",
-    "payload_hex": "eb94e848"
+    "payload_hex": "eb95e848"
    },
    {
     "offset": "0x5191",
@@ -3061,12 +3061,12 @@
    {
     "offset": "0x526D",
     "zh": "过酷",
-    "payload_hex": "ebe5ec0e"
+    "payload_hex": "ebe6ec0f"
    },
    {
     "offset": "0x5288",
     "zh": "完败",
-    "payload_hex": "e933ebc1"
+    "payload_hex": "e934ebc2"
    },
    {
     "offset": "0x529E",
@@ -3076,12 +3076,12 @@
    {
     "offset": "0x52B2",
     "zh": "强{00}",
-    "payload_hex": "e98400"
+    "payload_hex": "e98500"
    },
    {
     "offset": "0x5314",
     "zh": "执务",
-    "payload_hex": "e9bee88d"
+    "payload_hex": "e9bfe88d"
    },
    {
     "offset": "0x534F",
@@ -3091,42 +3091,42 @@
    {
     "offset": "0x537D",
     "zh": "退场",
-    "payload_hex": "ebf3e8f0"
+    "payload_hex": "ebf4e8f1"
    },
    {
     "offset": "0x538C",
     "zh": "智慧",
-    "payload_hex": "ea1ae9af"
+    "payload_hex": "ea1be9b0"
    },
    {
     "offset": "0x5402",
     "zh": "必杀",
-    "payload_hex": "e993ea2d"
+    "payload_hex": "e994ea2e"
    },
    {
     "offset": "0x5419",
     "zh": "负荷",
-    "payload_hex": "ebc0eb76"
+    "payload_hex": "ebc1eb77"
    },
    {
     "offset": "0x5426",
     "zh": "分离",
-    "payload_hex": "cdeafe"
+    "payload_hex": "cdeaff"
    },
    {
     "offset": "0x54AE",
     "zh": "正念场",
-    "payload_hex": "ea5ae998e8f0"
+    "payload_hex": "ea5be999e8f1"
    },
    {
     "offset": "0x563D",
     "zh": "应急",
-    "payload_hex": "e975e99c"
+    "payload_hex": "e976e99d"
    },
    {
     "offset": "0x568A",
     "zh": "确证",
-    "payload_hex": "eaf3ebaf"
+    "payload_hex": "eaf4ebb0"
    },
    {
     "offset": "0x56A2",
@@ -3136,32 +3136,32 @@
    {
     "offset": "0x56A6",
     "zh": "感觉",
-    "payload_hex": "e9adeba2"
+    "payload_hex": "e9aeeba3"
    },
    {
     "offset": "0x56CA",
     "zh": "伪名",
-    "payload_hex": "e833e8c7"
+    "payload_hex": "e833e8c8"
    },
    {
     "offset": "0x56E7",
     "zh": "虚势",
-    "payload_hex": "eb89e892"
+    "payload_hex": "eb8ae892"
    },
    {
     "offset": "0x5729",
     "zh": "经过",
-    "payload_hex": "eb2febe5"
+    "payload_hex": "eb30ebe6"
    },
    {
     "offset": "0x572E",
     "zh": "经由",
-    "payload_hex": "eb2feacf"
+    "payload_hex": "eb30ead0"
    },
    {
     "offset": "0x573C",
     "zh": "决议",
-    "payload_hex": "e86debac"
+    "payload_hex": "e86debad"
    },
    {
     "offset": "0x5741",
@@ -3171,62 +3171,62 @@
    {
     "offset": "0x574B",
     "zh": "血涂",
-    "payload_hex": "eb92ea89"
+    "payload_hex": "eb93ea8a"
    },
    {
     "offset": "0x5755",
     "zh": "权限",
-    "payload_hex": "ea2eec34"
+    "payload_hex": "ea2fec35"
    },
    {
     "offset": "0x575A",
     "zh": "牵制",
-    "payload_hex": "eab0e882"
+    "payload_hex": "eab1e882"
    },
    {
     "offset": "0x5787",
     "zh": "势均",
-    "payload_hex": "e892e8f1"
+    "payload_hex": "e892e8f2"
    },
    {
     "offset": "0x57A2",
     "zh": "误解",
-    "payload_hex": "ebb5eba4"
+    "payload_hex": "ebb6eba5"
    },
    {
     "offset": "0x57A7",
     "zh": "候补",
-    "payload_hex": "e84beb94"
+    "payload_hex": "e84beb95"
    },
    {
     "offset": "0x57F4",
     "zh": "赞同",
-    "payload_hex": "ebc8e8c6"
+    "payload_hex": "ebc9e8c7"
    },
    {
     "offset": "0x5819",
     "zh": "资源",
-    "payload_hex": "ebc6ea94"
+    "payload_hex": "ebc7ea95"
    },
    {
     "offset": "0x5832",
     "zh": "识别",
-    "payload_hex": "ebb1e880"
+    "payload_hex": "ebb2e880"
    },
    {
     "offset": "0x586E",
     "zh": "顺利",
-    "payload_hex": "ec52e87f"
+    "payload_hex": "ec53e87f"
    },
    {
     "offset": "0x587D",
     "zh": "笑容",
-    "payload_hex": "eb13e93d"
+    "payload_hex": "eb14e93e"
    },
    {
     "offset": "0x5895",
     "zh": "申请",
-    "payload_hex": "ead1ebb8"
+    "payload_hex": "ead2ebb9"
    },
    {
     "offset": "0x58B3",
@@ -3236,12 +3236,12 @@
    {
     "offset": "0x58E4",
     "zh": "全弹",
-    "payload_hex": "bbe983"
+    "payload_hex": "bbe984"
    },
    {
     "offset": "0x595A",
     "zh": "敕命",
-    "payload_hex": "e9f8e8d4"
+    "payload_hex": "e9f9e8d5"
    },
    {
     "offset": "0x5992",
@@ -3251,12 +3251,12 @@
    {
     "offset": "0x5997",
     "zh": "二流",
-    "payload_hex": "e810ea82"
+    "payload_hex": "e810ea83"
    },
    {
     "offset": "0x599C",
     "zh": "废弃",
-    "payload_hex": "e978e97d"
+    "payload_hex": "e979e97e"
    },
    {
     "offset": "0x59B6",
@@ -3266,7 +3266,7 @@
    {
     "offset": "0x59BA",
     "zh": "表现",
-    "payload_hex": "eb95eabf"
+    "payload_hex": "eb96eac0"
    },
    {
     "offset": "0x59BF",
@@ -3276,112 +3276,112 @@
    {
     "offset": "0x59C7",
     "zh": "武运",
-    "payload_hex": "ea5debe7"
+    "payload_hex": "ea5eebe8"
    },
    {
     "offset": "0x59CC",
     "zh": "封锁",
-    "payload_hex": "e944ec1d"
+    "payload_hex": "e945ec1e"
    },
    {
     "offset": "0x59D1",
     "zh": "复兴",
-    "payload_hex": "e90ce860"
+    "payload_hex": "e90de860"
    },
    {
     "offset": "0x59F5",
     "zh": "返还",
-    "payload_hex": "ebe9ebea"
+    "payload_hex": "ebeaebeb"
    },
    {
     "offset": "0x59FA",
     "zh": "回答",
-    "payload_hex": "e8e5eb17"
+    "payload_hex": "e8e6eb18"
    },
    {
     "offset": "0x59FF",
     "zh": "辩护",
-    "payload_hex": "ebe2e9c5"
+    "payload_hex": "ebe3e9c6"
    },
    {
     "offset": "0x5A3C",
     "zh": "忧虑",
-    "payload_hex": "e997eb88"
+    "payload_hex": "e998eb89"
    },
    {
     "offset": "0x5A45",
     "zh": "有线",
-    "payload_hex": "ea22eb2c"
+    "payload_hex": "ea23eb2d"
    },
    {
     "offset": "0x5A57",
     "zh": "容认",
-    "payload_hex": "e93deba9"
+    "payload_hex": "e93eebaa"
    },
    {
     "offset": "0x5A65",
     "zh": "同意",
-    "payload_hex": "e8c6e9ab"
+    "payload_hex": "e8c7e9ac"
    },
    {
     "offset": "0x5DDE",
     "zh": "闪光{00}",
-    "payload_hex": "ec27e85800"
+    "payload_hex": "ec28e85800"
    },
    {
     "offset": "0x5F02",
     "zh": "疑问",
-    "payload_hex": "ead9ec29"
+    "payload_hex": "eadaec2a"
    },
    {
     "offset": "0x5F0F",
     "zh": "激进",
-    "payload_hex": "ea99ebec"
+    "payload_hex": "ea9aebed"
    },
    {
     "offset": "0x5F2E",
     "zh": "威{00}",
-    "payload_hex": "e92700"
+    "payload_hex": "e92800"
    },
    {
     "offset": "0x5F3B",
     "zh": "苦难",
-    "payload_hex": "eb6dec3d"
+    "payload_hex": "eb6eec3e"
    },
    {
     "offset": "0x5F70",
     "zh": "考虑",
-    "payload_hex": "eb47eb88"
+    "payload_hex": "eb48eb89"
    },
    {
     "offset": "0x5F8E",
     "zh": "采掘",
-    "payload_hex": "ec11e9dc"
+    "payload_hex": "ec12e9dd"
    },
    {
     "offset": "0x5FB9",
     "zh": "实感",
-    "payload_hex": "e939e9ad"
+    "payload_hex": "e93ae9ae"
    },
    {
     "offset": "0x5FEA",
     "zh": "象征",
-    "payload_hex": "ebbde98b"
+    "payload_hex": "ebbee98c"
    },
    {
     "offset": "0x5FF4",
     "zh": "举止",
-    "payload_hex": "e801ea59"
+    "payload_hex": "e801ea5a"
    },
    {
     "offset": "0x6074",
     "zh": "电子",
-    "payload_hex": "ead2e92b"
+    "payload_hex": "ead3e92c"
    },
    {
     "offset": "0x608B",
     "zh": "软弱",
-    "payload_hex": "ebd9e982"
+    "payload_hex": "ebdae983"
    },
    {
     "offset": "0x6094",
@@ -3391,7 +3391,7 @@
    {
     "offset": "0x60B4",
     "zh": "反转",
-    "payload_hex": "e8b1ebd7"
+    "payload_hex": "e8b2ebd8"
    },
    {
     "offset": "0x60D1",
@@ -3401,22 +3401,22 @@
    {
     "offset": "0x60FC",
     "zh": "妨害",
-    "payload_hex": "e920e93b"
+    "payload_hex": "e921e93c"
    },
    {
     "offset": "0x6308",
     "zh": "月{00}",
-    "payload_hex": "ea2100"
+    "payload_hex": "ea2200"
    },
    {
     "offset": "0x63FC",
     "zh": "奇袭",
-    "payload_hex": "e918eb98"
+    "payload_hex": "e919eb99"
    },
    {
     "offset": "0x640A",
     "zh": "逆转",
-    "payload_hex": "ebf7ebd7"
+    "payload_hex": "ebf8ebd8"
    },
    {
     "offset": "0x643C",
@@ -3426,77 +3426,77 @@
    {
     "offset": "0x6445",
     "zh": "嫌疑",
-    "payload_hex": "e929ead9"
+    "payload_hex": "e92aeada"
    },
    {
     "offset": "0x64B1",
     "zh": "试验",
-    "payload_hex": "ebb2ec61"
+    "payload_hex": "ebb3ec62"
    },
    {
     "offset": "0x6501",
     "zh": "晋升",
-    "payload_hex": "ea17e89c"
+    "payload_hex": "ea18e89c"
    },
    {
     "offset": "0x651B",
     "zh": "新锐",
-    "payload_hex": "ea06ec1f"
+    "payload_hex": "ea07ec20"
    },
    {
     "offset": "0x65C1",
     "zh": "踏实",
-    "payload_hex": "ebd3e939"
+    "payload_hex": "ebd4e93a"
    },
    {
     "offset": "0x65ED",
     "zh": "铁锤",
-    "payload_hex": "ec1aec21"
+    "payload_hex": "ec1bec22"
    },
    {
     "offset": "0x65F2",
     "zh": "转换",
-    "payload_hex": "ebd7e9d8"
+    "payload_hex": "ebd8e9d9"
    },
    {
     "offset": "0x6624",
     "zh": "西南",
-    "payload_hex": "eb9ce8a0"
+    "payload_hex": "eb9de8a0"
    },
    {
     "offset": "0x6629",
     "zh": "难航",
-    "payload_hex": "ec3deb61"
+    "payload_hex": "ec3eeb62"
    },
    {
     "offset": "0x662E",
     "zh": "二日",
-    "payload_hex": "e810ea0d"
+    "payload_hex": "e810ea0e"
    },
    {
     "offset": "0x664F",
     "zh": "比较",
-    "payload_hex": "ea69ebdd"
+    "payload_hex": "ea6aebde"
    },
    {
     "offset": "0x6654",
     "zh": "疲惫",
-    "payload_hex": "eadae9a9"
+    "payload_hex": "eadbe9aa"
    },
    {
     "offset": "0x6667",
     "zh": "不和",
-    "payload_hex": "e7f1e8d5"
+    "payload_hex": "e7f1e8d6"
    },
    {
     "offset": "0x667D",
     "zh": "平稳",
-    "payload_hex": "e96feb09"
+    "payload_hex": "e970eb0a"
    },
    {
     "offset": "0x6686",
     "zh": "母亲",
-    "payload_hex": "ea66e81b"
+    "payload_hex": "ea67e81b"
    },
    {
     "offset": "0x66AA",
@@ -3511,22 +3511,22 @@
    {
     "offset": "0x66F0",
     "zh": "留守",
-    "payload_hex": "ead6e931"
+    "payload_hex": "ead7e932"
    },
    {
     "offset": "0x670C",
     "zh": "试手{00}",
-    "payload_hex": "ebb2ae00"
+    "payload_hex": "ebb3ae00"
    },
    {
     "offset": "0x678C",
     "zh": "吉翁",
-    "payload_hex": "e8c5eb42"
+    "payload_hex": "e8c6eb43"
    },
    {
     "offset": "0x6792",
     "zh": "联邦",
-    "payload_hex": "eb4cec07"
+    "payload_hex": "eb4dec08"
    }
   ]
  },

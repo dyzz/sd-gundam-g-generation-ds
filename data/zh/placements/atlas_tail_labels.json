@@ -6,82 +6,82 @@
   {
    "offset": "0x0",
    "text": "机体数量超过{01}{01}{01}台{01}{01}{01}{01}{01}{01}{01}{01}不出售机体便无法出击",
-   "payload_hex": "ea2ce83be9fbec16ebcdebe5010101e8be0101010101010101e7f1e875e8dcea2ce83be845ea0cea77e875e87600"
+   "payload_hex": "ea2de83be9fcec17ebceebe6010101e8bf0101010101010101e7f1e875e8ddea2de83be845ea0dea78e875e87600"
   },
   {
    "offset": "0x2E",
    "text": "格斗",
-   "payload_hex": "ea46e9fe00"
+   "payload_hex": "ea47e9ff00"
   },
   {
    "offset": "0x33",
    "text": "初始SP",
-   "payload_hex": "e87ee924e7d4e7d200"
+   "payload_hex": "e87ee925e7d4e7d200"
   },
   {
    "offset": "0x3C",
    "text": "持有",
-   "payload_hex": "e9cfea2200"
+   "payload_hex": "e9d0ea2300"
   },
   {
    "offset": "0x41",
    "text": "破损",
-   "payload_hex": "eaf2e9d700"
+   "payload_hex": "eaf3e9d800"
   },
   {
    "offset": "0x46",
    "text": "强化费用",
-   "payload_hex": "e984e897ebc4eacd00"
+   "payload_hex": "e985e897ebc5eace00"
   },
   {
    "offset": "0x4F",
    "text": "尚未搭载任何机体{01}{01}{01}{01}{01}{01}要直接出击吗",
-   "payload_hex": "e94dea27e9e5ebdce828e83cea2ce83b010101010101eb9deae6e9dde875e876e8ca00"
+   "payload_hex": "e94eea28e9e6ebdde828e83cea2de83b010101010101eb9eeae7e9dee875e876e8cb00"
   },
   {
    "offset": "0x72",
    "text": "{01}{01}侦察周边区域",
-   "payload_hex": "0101e843e941e8d1ebe3e899e8fb00"
+   "payload_hex": "0101e843e942e8d2ebe4e899e8fc00"
   },
   {
    "offset": "0x81",
    "text": "攻击",
-   "payload_hex": "e9f2e87600"
+   "payload_hex": "e9f3e87600"
   },
   {
    "offset": "0x86",
    "text": "对象",
-   "payload_hex": "e942ebbd00"
+   "payload_hex": "e943ebbe00"
   },
   {
    "offset": "0x8B",
    "text": "击破",
-   "payload_hex": "e876eaf200"
+   "payload_hex": "e876eaf300"
   },
   {
    "offset": "0x90",
    "text": "战舰",
-   "payload_hex": "e9b6eb6200"
+   "payload_hex": "e9b7eb6300"
   },
   {
    "offset": "0x95",
    "text": "达成率",
-   "payload_hex": "ebe4e9b3eaba00"
+   "payload_hex": "ebe5e9b4eabb00"
   },
   {
    "offset": "0x9C",
    "text": "合计",
-   "payload_hex": "e8c4eba800"
+   "payload_hex": "e8c5eba900"
   },
   {
    "offset": "0xA1",
    "text": "索敌·宇宙",
-   "payload_hex": "eb24e9f6e7e1e930e93600"
+   "payload_hex": "eb25e9f7e7e1e931e93700"
   },
   {
    "offset": "0xAC",
    "text": "索敌·地上",
-   "payload_hex": "eb24e9f6e7e1e8efe7ef00"
+   "payload_hex": "eb25e9f7e7e1e8f0e7ef00"
   },
   {
    "offset": "0xB7",
@@ -96,7 +96,7 @@
   {
    "offset": "0xC1",
    "text": "待机",
-   "payload_hex": "e340e26100"
+   "payload_hex": "e340e26400"
   },
   {
    "offset": "0xC6",
@@ -126,27 +126,27 @@
   {
    "offset": "0xF7",
    "text": "捕获UP",
-   "payload_hex": "cae3e6e018e0140000"
+   "payload_hex": "cae3eee018e0140000"
   },
   {
    "offset": "0x100",
    "text": "启动UP",
-   "payload_hex": "e119e0f6e018e01400"
+   "payload_hex": "e11be0f8e018e01400"
   },
   {
    "offset": "0x109",
    "text": "移动＋1",
-   "payload_hex": "e08de0f6e071020000"
+   "payload_hex": "e08de0f8e071020000"
   },
   {
    "offset": "0x112",
    "text": "移动封印",
-   "payload_hex": "e08de0f6e436e09500"
+   "payload_hex": "e08de0f8e436e09500"
   },
   {
    "offset": "0x11B",
    "text": "对象",
-   "payload_hex": "e189e55500"
+   "payload_hex": "e18ce55500"
   },
   {
    "offset": "0x120",
@@ -171,7 +171,7 @@
   {
    "offset": "0x138",
    "text": "飞行",
-   "payload_hex": "e5049b0000"
+   "payload_hex": "e50a9b0000"
   },
   {
    "offset": "0x13D",
@@ -181,12 +181,12 @@
   {
    "offset": "0x142",
    "text": "水陆",
-   "payload_hex": "e2cfe4d700"
+   "payload_hex": "e2cfe4df00"
   },
   {
    "offset": "0x147",
    "text": "无法更换装备",
-   "payload_hex": "e24be45fe1e3e21ee31ee15c00"
+   "payload_hex": "e24ee45fe1e3e221e31ee15e00"
   },
   {
    "offset": "0x154",
@@ -216,37 +216,37 @@
   {
    "offset": "0x179",
    "text": "儿童",
-   "payload_hex": "e0c3e35c00"
+   "payload_hex": "e0c6e36400"
   },
   {
    "offset": "0x17E",
    "text": "已习得！",
-   "payload_hex": "e19ee079e3c2d90000"
+   "payload_hex": "e1a3e079e3c2d90000"
   },
   {
    "offset": "0x187",
    "text": "已强化！",
-   "payload_hex": "e19ee1bce0c1d90000"
+   "payload_hex": "e1a3e1bde0c1d90000"
   },
   {
    "offset": "0x190",
    "text": "散开",
-   "payload_hex": "a0e1b40000"
+   "payload_hex": "a0e1b50000"
   },
   {
    "offset": "0x195",
    "text": "维持",
-   "payload_hex": "e385e24200"
+   "payload_hex": "e391e24200"
   },
   {
    "offset": "0x19A",
    "text": "没有可选项目",
-   "payload_hex": "e2a8e4aae0c5e498e4f7d00000"
+   "payload_hex": "e2b0e4aae0c5e49fe4fdd00000"
   },
   {
    "offset": "0x1A7",
    "text": "莱汀与夏亚",
-   "payload_hex": "e3e4e29ae4b2e162e07f00"
+   "payload_hex": "e3e9e2a2e4b2e163e07f00"
   },
   {
    "offset": "0x1B2",
@@ -257,13 +257,13 @@
   {
    "offset": "0x1B9",
    "text": "SELECT键打开金手指",
-   "payload_hex": "08e00be011e00be00ae017e4bce33be1b4e177aae236000000",
+   "payload_hex": "08e00be011e00be00ae017e4c3e33be1b5e177aae236000000",
    "cheat_page": "HINT"
   },
   {
    "offset": "0x1D2",
    "text": "补给点保持最大",
-   "payload_hex": "e409e37ce398e452e242e207ba0000",
+   "payload_hex": "e410e385e398e452e242e207ba0000",
    "cheat_page": "L0"
   },
   {
@@ -275,43 +275,43 @@
   {
    "offset": "0x1F0",
    "text": "我方SP不减",
-   "payload_hex": "87cb08e014e426e0dc00000000",
+   "payload_hex": "87cb08e014e426e0e000000000",
    "cheat_page": "L2"
   },
   {
    "offset": "0x1FD",
    "text": "我方无限行动",
-   "payload_hex": "87cbe24be1c19be0f600000000",
+   "payload_hex": "87cbe24ee1c19be0f800000000",
    "cheat_page": "L3"
   },
   {
    "offset": "0x20A",
    "text": "经验值倍率",
-   "payload_hex": "e379e50ee0bbe3ece4cc00",
+   "payload_hex": "e382e513e0bce3ece4cc00",
    "cheat_page": "L4"
   },
   {
    "offset": "0x215",
    "text": "补给点收入倍率",
-   "payload_hex": "e409e37ce398e23be3d5e3ece4cc00",
+   "payload_hex": "e410e385e398e23de3d5e3ece4cc00",
    "cheat_page": "L5"
   },
   {
    "offset": "0x224",
    "text": "捕获必定成功",
-   "payload_hex": "cae3e6e41be386e2dbe1d40000",
+   "payload_hex": "cae3eee41be386e2dbe1d40000",
    "cheat_page": "L6"
   },
   {
    "offset": "0x231",
    "text": "开",
-   "payload_hex": "e1b400",
+   "payload_hex": "e1b500",
    "cheat_page": "ON"
   },
   {
    "offset": "0x234",
    "text": "关",
-   "payload_hex": "e0c800",
+   "payload_hex": "e0c900",
    "cheat_page": "OFF"
   },
   {
@@ -341,13 +341,13 @@
   {
    "offset": "0x24B",
    "text": "B键返回",
-   "payload_hex": "e009e4bce450880000",
+   "payload_hex": "e009e4c3e450880000",
    "cheat_page": "FOOT"
   },
   {
    "offset": "0x254",
    "text": "存档时保存",
-   "payload_hex": "e333e27ae24ce452e33300",
+   "payload_hex": "e333e27ee24fe452e33300",
    "cheat_page": "FOOT2"
   },
   {
@@ -373,7 +373,7 @@
   {
    "offset": "0x275",
    "text": "03后",
-   "payload_hex": "e00104e1140000"
+   "payload_hex": "e00104e1160000"
   },
   {
    "offset": "0x27C",
@@ -513,7 +513,7 @@
   {
    "offset": "0x341",
    "text": "15A后",
-   "payload_hex": "02e003e008e1140000"
+   "payload_hex": "02e003e008e1160000"
   },
   {
    "offset": "0x34A",
@@ -563,7 +563,7 @@
   {
    "offset": "0x38B",
    "text": "19B后",
-   "payload_hex": "02e007e009e1140000"
+   "payload_hex": "02e007e009e1160000"
   },
   {
    "offset": "0x394",
@@ -623,7 +623,7 @@
   {
    "offset": "0x3E1",
    "text": "X1后",
-   "payload_hex": "e01b02e1140000"
+   "payload_hex": "e01b02e1160000"
   },
   {
    "offset": "0x3E8",
@@ -768,72 +768,72 @@
   {
    "offset": "0x4B6",
    "text": "分歧之路",
-   "payload_hex": "c8e28de06fe4ee0000"
+   "payload_hex": "c8e291e06fe4ee0000"
   },
   {
    "offset": "0x4BF",
    "text": "拉克丝出击",
-   "payload_hex": "e20ee1f3e037abe0e70000"
+   "payload_hex": "e210e1f3e037abe0e80000"
   },
   {
    "offset": "0x4CA",
    "text": "驰骋宇宙",
-   "payload_hex": "e509e50de09de36a00"
+   "payload_hex": "e50ee512e09de36a00"
   },
   {
    "offset": "0x4D3",
    "text": "口袋里的战争",
-   "payload_hex": "e1d7e40be4ace38ee1f2e31a00"
+   "payload_hex": "e1d7e413e4b4e38ee1f7e31a00"
   },
   {
    "offset": "0x4E0",
    "text": "被创造者",
-   "payload_hex": "e411e0ebe326a90000"
+   "payload_hex": "e411e0eee326a90000"
   },
   {
    "offset": "0x4E9",
    "text": "独眼高达",
-   "payload_hex": "e3c5e335e1efe48800"
+   "payload_hex": "e3c5e33de1efe49000"
   },
   {
    "offset": "0x4F2",
    "text": "月亮升起了吗",
-   "payload_hex": "e1a1e08ee0fee12ee4d5e11600"
+   "payload_hex": "e1a1e08ee0ffe12ee4d5e11700"
   },
   {
    "offset": "0x4FF",
    "text": "无尽的华尔兹",
-   "payload_hex": "e24be2cae38ee0ffe18ee0cf00"
+   "payload_hex": "e24ee2cae38ee103e190e0d000"
   },
   {
    "offset": "0x50C",
    "text": "特别演习（预防者）",
-   "payload_hex": "e3c3e0eee62de0797de4fee46ba97e00000000"
+   "payload_hex": "e3c3e0efe62de0797de504e46ba97e00000000"
   },
   {
    "offset": "0x51F",
    "text": "特别演习（隆德贝尔）",
-   "payload_hex": "e3c3e0eee62de0797de4dce1c8e446e18e7e000000"
+   "payload_hex": "e3c3e0efe62de0797de4e4e1c9e44fe1907e000000"
   },
   {
    "offset": "0x534",
    "text": "特别演习（高达联合）",
-   "payload_hex": "e3c3e0eee62de0797de1efe488e3a09c7e00000000"
+   "payload_hex": "e3c3e0efe62de0797de1efe490e3ac9c7e00000000"
   },
   {
    "offset": "0x549",
    "text": "自由战斗",
-   "payload_hex": "a7e4abe1f2e6a40000"
+   "payload_hex": "a7e4abe1f7e6a40000"
   },
   {
    "offset": "0x552",
    "text": "桑吉巴尔级追击",
-   "payload_hex": "e279e113e1a3e18ee36ee380e0e700"
+   "payload_hex": "e27ce114e1a4e190e373e380e0e800"
   },
   {
    "offset": "0x561",
    "text": "一年战争的噩梦",
-   "payload_hex": "83e3dbe1f2e31ae38ee138e27c0000"
+   "payload_hex": "83e3dbe1f7e31ae38ee139e2810000"
   },
   {
    "offset": "0x570",
@@ -843,77 +843,77 @@
   {
    "offset": "0x57B",
    "text": "相逢在宇宙",
-   "payload_hex": "e31be49ce212e09de36a00"
+   "payload_hex": "e31be4a2e212e09de36a00"
   },
   {
    "offset": "0x586",
    "text": "所罗门攻防战(前篇)",
-   "payload_hex": "e285e391e4c29ae46be1f27db6e3637e0000000000"
+   "payload_hex": "e285e39be4cb9ae46be1f77db6e36d7e0000000000"
   },
   {
    "offset": "0x59B",
    "text": "所罗门攻防战(后篇)",
-   "payload_hex": "e285e391e4c29ae46be1f27de114e3637e00000000"
+   "payload_hex": "e285e39be4cb9ae46be1f77de116e36d7e00000000"
   },
   {
    "offset": "0x5B0",
    "text": "闪耀的宇宙",
-   "payload_hex": "e4c3e39ce38ee09de36a00"
+   "payload_hex": "e4d2e3a8e38ee09de36a00"
   },
   {
    "offset": "0x5BB",
    "text": "王牌集结！",
-   "payload_hex": "e0b7e5f4e26de37ad90000"
+   "payload_hex": "e0b7e5f4e26de383d90000"
   },
   {
    "offset": "0x5C6",
    "text": "宇宙要塞阿·巴瓦·库",
-   "payload_hex": "e09de36ae4bbe209e4d6dbe1a3e0fbdbe1ae000000"
+   "payload_hex": "e09de36ae4bbe209e4dedbe1a4e0fbdbe1b2000000"
   },
   {
    "offset": "0x5DB",
    "text": "撼动宇宙",
-   "payload_hex": "e234e0f6e09de36a00"
+   "payload_hex": "e23ce0f8e09de36a00"
   },
   {
    "offset": "0x5E4",
    "text": "撼动宇宙{01}另一侧",
-   "payload_hex": "e234e0f6e09de36a01e10f83e0b40000"
+   "payload_hex": "e23ce0f8e09de36a01e11083e0b60000"
   },
   {
    "offset": "0x5F4",
    "text": "激突战域",
-   "payload_hex": "e19ae3c7e1f2e09100"
+   "payload_hex": "e19ae3c7e1f7e09100"
   },
   {
    "offset": "0x5FD",
    "text": "阿克西斯的残梦",
-   "payload_hex": "e4d6e1f3e2e5e24ae38ee227e27c00"
+   "payload_hex": "e4dee1f3e2e5e24ce38ee227e28100"
   },
   {
    "offset": "0x60C",
    "text": "开启的门",
-   "payload_hex": "e1b4e119e38ee4c200"
+   "payload_hex": "e1b5e11be38ee4cb00"
   },
   {
    "offset": "0x615",
    "text": "疾驰而过的风暴",
-   "payload_hex": "e325e509e39ee48ae38ee502e46700"
+   "payload_hex": "e331e50ee3a9e491e38ee508e46700"
   },
   {
    "offset": "0x624",
    "text": "动摇的世界",
-   "payload_hex": "e0f6e226e38ee2d5e0df00"
+   "payload_hex": "e0f8e22de38ee2d5e0df00"
   },
   {
    "offset": "0x62F",
    "text": "黑色高达",
-   "payload_hex": "e51ce2b1e1efe48800"
+   "payload_hex": "e522e2b1e1efe49000"
   },
   {
    "offset": "0x638",
    "text": "离别",
-   "payload_hex": "e34ce0ee00"
+   "payload_hex": "e351e0ef00"
   },
   {
    "offset": "0x63D",
@@ -923,32 +923,32 @@
   {
    "offset": "0x646",
    "text": "黑暗的胎动",
-   "payload_hex": "e51ce082e38ee741e0f600"
+   "payload_hex": "e522e082e38ee741e0f800"
   },
   {
    "offset": "0x651",
    "text": "终末之光",
-   "payload_hex": "e377e475e06fe1d200"
+   "payload_hex": "e37fe475e06fe1d200"
   },
   {
    "offset": "0x65A",
    "text": "哈曼的嘲笑",
-   "payload_hex": "e129e254e38ee749e2a000"
+   "payload_hex": "e12ae25ce38ee749e2a000"
   },
   {
    "offset": "0x665",
    "text": "基艾尔与迪安娜",
-   "payload_hex": "e11de3c8e18ee4b2e495e081e17600"
+   "payload_hex": "e11de3cee190e4b2e49ae081e17800"
   },
   {
    "offset": "0x674",
    "text": "通往未来的路标",
-   "payload_hex": "bee1c0e47ad4e38ee4eee272000000"
+   "payload_hex": "bee1c2e47ad4e38ee4eee278000000"
   },
   {
    "offset": "0x683",
    "text": "燃烧的地球",
-   "payload_hex": "e3dde2e2e38ebb91000000"
+   "payload_hex": "e3dde2ebe38ebb91000000"
   },
   {
    "offset": "0x68E",
@@ -958,42 +958,42 @@
   {
    "offset": "0x699",
    "text": "决意的炮火",
-   "payload_hex": "e0d4e089e38ee2d7e0cd00"
+   "payload_hex": "e0dae089e38ee2e7e0cd00"
   },
   {
    "offset": "0x6A4",
    "text": "越过盐湖",
-   "payload_hex": "e0a9e48ae32ee1c700"
+   "payload_hex": "e0a9e491e335e1c700"
   },
   {
    "offset": "0x6AD",
    "text": "玻璃王国",
-   "payload_hex": "e30ee31ce0b79d0000"
+   "payload_hex": "e314e329e0b79d0000"
   },
   {
    "offset": "0x6B6",
    "text": "达卡尔的灯火",
-   "payload_hex": "e488e104e18ee38ee3b2e0cd00"
+   "payload_hex": "e490e105e190e38ee3b2e0cd00"
   },
   {
    "offset": "0x6C3",
    "text": "月世界之门",
-   "payload_hex": "e1a1e2d5e0dfe06fe4c200"
+   "payload_hex": "e1a1e2d5e0dfe06fe4cb00"
   },
   {
    "offset": "0x6CE",
    "text": "冲击的黑历史",
-   "payload_hex": "e0d3e0e7e38ee51ce107e22c00"
+   "payload_hex": "e0d4e0e8e38ee522e108e22c00"
   },
   {
    "offset": "0x6DB",
    "text": "宇宙海盗",
-   "payload_hex": "e09de36ae0dee33200"
+   "payload_hex": "e09de36ae0dee33a00"
   },
   {
    "offset": "0x6E4",
    "text": "女人们的战场",
-   "payload_hex": "acb0e09ae38ee1f2e141000000"
+   "payload_hex": "acb0e09ae38ee1f7e142000000"
   },
   {
    "offset": "0x6F1",
@@ -1003,7 +1003,7 @@
   {
    "offset": "0x6FC",
    "text": "生命凋零",
-   "payload_hex": "b2e486e0dbe4e50000"
+   "payload_hex": "b2e486e0dce4ef0000"
   },
   {
    "offset": "0x705",
@@ -1013,57 +1013,57 @@
   {
    "offset": "0x710",
    "text": "最后的胜利者",
-   "payload_hex": "e207e114e38ee3b1e4c7a90000"
+   "payload_hex": "e207e116e38ee3bae4c7a90000"
   },
   {
    "offset": "0x71D",
    "text": "复苏的亡灵",
-   "payload_hex": "e15ee3cde38ee463e2d300"
+   "payload_hex": "e162e3d8e38ee463e2e400"
   },
   {
    "offset": "0x728",
    "text": "未来的路标",
-   "payload_hex": "e47ad4e38ee4eee2720000"
+   "payload_hex": "e47ad4e38ee4eee2780000"
   },
   {
    "offset": "0x733",
    "text": "背叛的宇宙",
-   "payload_hex": "e3eae10de38ee09de36a00"
+   "payload_hex": "e3eae10ee38ee09de36a00"
   },
   {
    "offset": "0x73E",
    "text": "宇宙蜻蜓",
-   "payload_hex": "e09de36ae74ce40400"
+   "payload_hex": "e09de36ae74ce40b00"
   },
   {
    "offset": "0x747",
    "text": "坠落地球的高达",
-   "payload_hex": "e14ce4c4bb91e38ee1efe488000000"
+   "payload_hex": "e14de4c4bb91e38ee1efe490000000"
   },
   {
    "offset": "0x756",
    "text": "其名东方不败",
-   "payload_hex": "e0cbe485e034cbe426e4490000"
+   "payload_hex": "e0cee485e034cbe426e4530000"
   },
   {
    "offset": "0x763",
    "text": "然后悲剧终结",
-   "payload_hex": "e309e114e40ae0f3e377e37a00"
+   "payload_hex": "e309e116e40ae0f4e37fe38300"
   },
   {
    "offset": "0x770",
    "text": "宿命之战",
-   "payload_hex": "e276e486e06fe1f200"
+   "payload_hex": "e276e486e06fe1f700"
   },
   {
    "offset": "0x779",
    "text": "独眼高达{01}后篇",
-   "payload_hex": "e3c5e335e1efe48801e114e36300"
+   "payload_hex": "e3c5e33de1efe49001e116e36d00"
   },
   {
    "offset": "0x787",
    "text": "逆袭的夏亚",
-   "payload_hex": "e140e40ce38ee162e07f00"
+   "payload_hex": "e140e414e38ee163e07f00"
   },
   {
    "offset": "0x792",
@@ -1073,37 +1073,37 @@
   {
    "offset": "0x79F",
    "text": "来自莫比乌斯之环",
-   "payload_hex": "d4a7e3e0e40de070e24ae06fe306000000"
+   "payload_hex": "d4a7e3e8e40de070e24ce06fe310000000"
   },
   {
    "offset": "0x7B0",
    "text": "与可憎的记忆一同",
-   "payload_hex": "e4b2e0c5e324e38ee41fe1c983e3bc0000"
+   "payload_hex": "e4b2e0c5e324e38ee427e1ca83e3bc0000"
   },
   {
    "offset": "0x7C1",
    "text": "恶魔高达再临",
-   "payload_hex": "e1dae46fe1efe488e206e05600"
+   "payload_hex": "e1dce46fe1efe490e206e05600"
   },
   {
    "offset": "0x7CE",
    "text": "那黑暗之名乃是木星",
-   "payload_hex": "e4a1e51ce082e06fe485e06ae24fcfb1000000"
+   "payload_hex": "e4a7e522e082e06fe485e06ae253cfb1000000"
   },
   {
    "offset": "0x7E1",
    "text": "扎比涅的叛乱",
-   "payload_hex": "e1f9e40de2c0e38ee10de4c500"
+   "payload_hex": "e1fae40de2c9e38ee10ee4c500"
   },
   {
    "offset": "0x7EE",
    "text": "燃烧的宇宙",
-   "payload_hex": "e3dde2e2e38ee09de36a00"
+   "payload_hex": "e3dde2ebe38ee09de36a00"
   },
   {
    "offset": "0x7F9",
    "text": "在人类与继承者之间",
-   "payload_hex": "e212b0e364e4b2e382e295a9e06fe4c9000000"
+   "payload_hex": "e212b0e36ee4b2e38fe295a9e06fe4d4000000"
   },
   {
    "offset": "0x80C",
@@ -1123,12 +1123,12 @@
   {
    "offset": "0x824",
    "text": "索敌{01}宇宙",
-   "payload_hex": "e21ae23d01e09de36a00"
+   "payload_hex": "e21ae23f01e09de36a00"
   },
   {
    "offset": "0x82E",
    "text": "索敌{01}地上",
-   "payload_hex": "e21ae23d01bbae000000"
+   "payload_hex": "e21ae23f01bbae000000"
   }
  ]
 }

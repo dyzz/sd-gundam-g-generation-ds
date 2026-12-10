@@ -1,7 +1,7 @@
 {
  "file": "_STGSP7A.bin",
  "source_size": 57224,
- "built_size": 59524,
+ "built_size": 59547,
  "edits": [
   {
    "jp_offset": "0x1790",
@@ -13,7 +13,7 @@
    "jp_offset": "0x1791",
    "jp_len": 19,
    "kind": "script",
-   "zh_hex": "153302000115ea26ea13e86902e97ce924eb93e88ee80de7e8e7e80000"
+   "zh_hex": "153302000115ea27ea14e86902e97de925eb94e88ee80de7e8e7e80000"
   },
   {
    "jp_offset": "0x17c0",
@@ -25,7 +25,7 @@
    "jp_offset": "0x17c1",
    "jp_len": 16,
    "kind": "script",
-   "zh_hex": "153302000115e9f6ea29ec2beadfe837eb3fe3fde7e8050000"
+   "zh_hex": "153302000115e9f7ea2aec2ceae0e837eb40e3fde7e8050000"
   },
   {
    "jp_offset": "0x17e6",
@@ -37,14 +37,14 @@
    "jp_offset": "0x17e7",
    "jp_len": 26,
    "kind": "script",
-   "zh_hex": "153302000115e963eb79eab1eb62ec250600ea6de99fe8c1eadfec43ebe4cfe52ce881e9f6e735e80d06060000"
+   "zh_hex": "153302000115e964eb7aeab2eb63ec260600ea6ee9a0e8c2eae0ec44ebe5cfe52ce881e9f7e735e80d06060000"
   },
   {
    "jp_offset": "0x1801",
    "jp_len": 21,
    "kind": "dialogue",
    "zh_text": "就在地球轨道上！果然不出我们所料！！",
-   "zh_hex": "15e94fe8eebf95ebd6ec01b206ea3aeaa5e7f1af8be825e9b8e9ff060600000000000000000000"
+   "zh_hex": "15e950e8efbf95ebd7ec02b206ea3beaa6e7f1af8be825e9b9ea01060600000000000000000000"
   },
   {
    "jp_offset": "0x182b",
@@ -56,21 +56,21 @@
    "jp_offset": "0x182c",
    "jp_len": 24,
    "kind": "script",
-   "zh_hex": "153302000115e91ee7e8ec38e991e7e1ebbfe94b02e85beb62e875e876e7e8e7e80000"
+   "zh_hex": "153302000115e91fe7e8ec39e992e7e1ebc0e94c02e85beb63e875e876e7e8e7e80000"
   },
   {
    "jp_offset": "0x1844",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "目标！木星总统杜加奇！",
-   "zh_hex": "15d5ea4106d4b5e99eeb33ea31e88ce918060000"
+   "zh_hex": "15d5ea4206d4b5e99feb34ea32e88ce919060000"
   },
   {
    "jp_offset": "0x185a",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "全体人员、立即进入战斗态势！！",
-   "zh_hex": "15e85be83be81ce8d002eb0fe8a6ebece85ae9b6e9fee99ae892e7e8e7e80000"
+   "zh_hex": "15e85be83be81ce8d102eb10e8a6ebede85ae9b7e9ffe99be892e7e8e7e80000"
   },
   {
    "jp_offset": "0x18b5",
@@ -82,21 +82,21 @@
    "jp_offset": "0x18b6",
    "jp_len": 30,
    "kind": "script",
-   "zh_hex": "153302000115eafbe4170909e91fea3ae4d8e986eaeae92de8ee09090000"
+   "zh_hex": "153302000115eafce4170909e920ea3be4d8e987eaebe92ee8ef09090000"
   },
   {
    "jp_offset": "0x18d4",
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "这场胜负、就由我们人类亲手来了断",
-   "zh_hex": "15ebebe8f0eb52ebc002e94feacfe9b4e825e81ceb1ee81be9baea34e80dea040000"
+   "zh_hex": "15ebece8f1eb53ebc102e950ead0e9b5e825e81ceb1fe81be9bbea35e80dea050000"
   },
   {
    "jp_offset": "0x18e7",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "所以、还请您千万不要出手……",
-   "zh_hex": "15e9b8e82402ebeaebb8e4d8e89be7ede7f1eb9de875e9ba09090000"
+   "zh_hex": "15e9b9e82402ebebebb9e4d8e89be7ede7f1eb9ee875e9bb09090000"
   },
   {
    "jp_offset": "0x1910",
@@ -108,7 +108,7 @@
    "jp_offset": "0x1911",
    "jp_len": 24,
    "kind": "script",
-   "zh_hex": "153302000115e506e881e80de7e8ea14ea26ea13e968e8e9e869eadfea29ec2be7e8e7e80000"
+   "zh_hex": "153302000115e506e881e80de7e8ea16ea27ea14e969e8eae869eae0ea2aec2ce7e8e7e80000"
   },
   {
    "jp_offset": "0x1948",
@@ -120,7 +120,7 @@
    "jp_offset": "0x1949",
    "jp_len": 14,
    "kind": "script",
-   "zh_hex": "153302000115ea31e88ce918e99eeb33e7e8e7e80000"
+   "zh_hex": "153302000115ea32e88ce919e99feb34e7e8e7e80000"
   },
   {
    "jp_offset": "0x196c",
@@ -132,21 +132,21 @@
    "jp_offset": "0x196d",
    "jp_len": 17,
    "kind": "script",
-   "zh_hex": "153302000115e40f0909ea3aeaa5ebeaea14ea34e80de8ca0000"
+   "zh_hex": "153302000115e40f0909ea3beaa6ebebea16ea35e80de8cb0000"
   },
   {
    "jp_offset": "0x197e",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "海盗、再加上隆德·贝尔……{00}真是一群碍眼的家伙",
-   "zh_hex": "15ea88eae402e868e88ce7efec38e991e7e1ebbfe94b090900eaeaea14e7ece68beaf4eaebeadfe93ce82e0000"
+   "zh_hex": "15ea89eae502e868e88ce7efec39e992e7e1ebc0e94c090900eaebea16e7ece68beaf5eaeceae0e93de82e0000"
   },
   {
    "jp_offset": "0x1997",
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "不过……",
-   "zh_hex": "15e7f1ebe509090000"
+   "zh_hex": "15e7f1ebe609090000"
   },
   {
    "jp_offset": "0x19bd",
@@ -158,7 +158,7 @@
    "jp_offset": "0x19be",
    "jp_len": 19,
    "kind": "script",
-   "zh_hex": "153302000115e8dbe7e8ebebea14e83ceb16eadfe8aae74ce9ade7e8e7e80000"
+   "zh_hex": "153302000115e8dce7e8ebecea16e83ceb17eae0e8abe74ce9aee7e8e7e80000"
   },
   {
    "jp_offset": "0x19f7",
@@ -170,28 +170,28 @@
    "jp_offset": "0x19f8",
    "jp_len": 25,
    "kind": "script",
-   "zh_hex": "153302000115e8d2e8d2e8d7e8d7e8d7e8d7e8d7e8d7060600ea5aea14060000"
+   "zh_hex": "153302000115e8d3e8d3e8d8e8d8e8d8e8d8e8d8e8d8060600ea5bea16060000"
   },
   {
    "jp_offset": "0x1a11",
    "jp_len": 36,
    "kind": "dialogue",
    "zh_text": "我的人格、早已舍弃肉体、转写进了生体{00}组件之中！",
-   "zh_hex": "15e9b4eadfe81cea4602e558e960eb5fe97de698e83b02ebd7e3acebece80deacce83b00e672e826e805e7f9e7e80000"
+   "zh_hex": "15e9b5eae0e81cea4702e558e961eb60e97ee698e83b02ebd8e3acebede80deacde83b00e672e826e805e7f9e7e80000"
   },
   {
    "jp_offset": "0x1a35",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "也就是说、这每一架迪比尼达多、都是{00}杜加奇总统本人！",
-   "zh_hex": "15e809e94fea14ebb702ebebea6787ea3cebefea69e951ebe4e90f02ec0bea1400ea31e88ce918e99eeb33d2b406000000000000"
+   "zh_hex": "15e809e950ea16ebb802ebecea6887ea3debf0ea6ae952ebe5e91002ec0cea1600ea32e88ce919e99feb34d2b406000000000000"
   },
   {
    "jp_offset": "0x1a4d",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "凭你们的力量、拦得住全部的杜加奇{00}吗！？",
-   "zh_hex": "15e873e840e825eadfdaec1602e51fe98ee839bbcceadfea31e88ce91800e8ca0605000000000000"
+   "zh_hex": "15e873e840e825eae0daec1702e51fe98fe839bbcceae0ea32e88ce91900e8cb0605000000000000"
   },
   {
    "jp_offset": "0x1a89",
@@ -203,14 +203,14 @@
    "jp_offset": "0x1a8a",
    "jp_len": 14,
    "kind": "script",
-   "zh_hex": "153302000115e8db0909e7e8e7e80000"
+   "zh_hex": "153302000115e8dc0909e7e8e7e80000"
   },
   {
    "jp_offset": "0x1a98",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "隆德·贝尔队、全机！{00}向木星军发起攻击！",
-   "zh_hex": "15ec38e99104ebbfe94bec2b02bbea2c06009dd4b5e869e8b2ebcc9ee8760600000000000000000000"
+   "zh_hex": "15ec39e99204ebc0e94cec2c02bbea2d06009dd4b5e869e8b3ebcd9ee8760600000000000000000000"
   },
   {
    "jp_offset": "0x1ad5",
@@ -222,7 +222,7 @@
    "jp_offset": "0x1ad6",
    "jp_len": 23,
    "kind": "script",
-   "zh_hex": "153302000115e41be7e8e8bde9a3eadfec38e991e7e1ebbfe94b0909e7e8e7e80000"
+   "zh_hex": "153302000115e41be7e8e8bee9a4eae0ec39e992e7e1ebc0e94c0909e7e8e7e80000"
   },
   {
    "jp_offset": "0x1b0c",
@@ -234,14 +234,14 @@
    "jp_offset": "0x1b0d",
    "jp_len": 31,
    "kind": "script",
-   "zh_hex": "1533020001150909e963eb79eab1eb62ec250600ec06e93ce82ee94fe365eb318bd9e942e36f06060000"
+   "zh_hex": "1533020001150909e964eb7aeab2eb63ec260600ec07e93de82ee950e365eb328bd9e943e36f06060000"
   },
   {
    "jp_offset": "0x1b2c",
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "趁机攻杜加奇！",
-   "zh_hex": "15e72bea2c9eea31e88ce918060000"
+   "zh_hex": "15e72bea2d9eea32e88ce919060000"
   },
   {
    "jp_offset": "0x1b49",
@@ -253,7 +253,7 @@
    "jp_offset": "0x1b4a",
    "jp_len": 32,
    "kind": "script",
-   "zh_hex": "15330200010601000653001399153302000215ea11eadd02ec17e874e979e7e1eb2ae806e7e8e7e80000"
+   "zh_hex": "15330200010601000653001399153302000215ea12eade02ec18e874e97ae7e1eb2be806e7e8e7e80000"
   },
   {
    "jp_offset": "0x1b89",
@@ -265,14 +265,14 @@
    "jp_offset": "0x1b8a",
    "jp_len": 19,
    "kind": "script",
-   "zh_hex": "153302000115ea34e8cd02e9f3ec5cebe5ea3402e9bbea69ea8ae7e8e7e80000"
+   "zh_hex": "153302000115ea35e8ce02e9f4ec5debe6ea3502e9bcea6aea8be7e8e7e80000"
   },
   {
    "jp_offset": "0x1b9d",
    "jp_len": 26,
    "kind": "dialogue",
    "zh_text": "隆德·贝尔的人、我一根指头都不会让你{00}碰！！",
-   "zh_hex": "15ec38e991e7e1ebbfe94beadfe81c02e9b4e7ecea45e9d0e916ec0be7f1e82febabe84000e63ae7e8e7e80000"
+   "zh_hex": "15ec39e992e7e1ebc0e94ceae0e81c02e9b5e7ecea46e9d1e917ec0ce7f1e82febace84000e63ae7e8e7e80000"
   },
   {
    "jp_offset": "0x1bd6",
@@ -284,21 +284,21 @@
    "jp_offset": "0x1bd7",
    "jp_len": 28,
    "kind": "script",
-   "zh_hex": "153302000115e8c3ea2c0200eae6e8b3ea31e88ce918d2bc060000"
+   "zh_hex": "153302000115e8c4ea2d0200eae7e8b4ea32e88ce919d2bc060000"
   },
   {
    "jp_offset": "0x1bf3",
    "jp_len": 35,
    "kind": "dialogue",
    "zh_text": "只要打倒克拉克斯·杜加奇、木星军失去{00}主心骨就会瓦解！！",
-   "zh_hex": "15e8baeb9de9bce84ae859e9cae859ea0504ea31e88ce91802d4b5e869e914e8ac00e7fee992ec63e94fe82feacbeba4060600000000000000"
+   "zh_hex": "15e8bbeb9ee9bde84ae859e9cbe859ea0604ea32e88ce91902d4b5e869e916e8ad00e7fee993ec64e950e82feacceba5060600000000000000"
   },
   {
    "jp_offset": "0x1c16",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "进攻别停下、一刻也别松懈！！！",
-   "zh_hex": "15ebece9f2e880e393e7f002e7ece3bfe809e880ea36e4f1e7e8e7e8e7e80000"
+   "zh_hex": "15ebede9f3e880e393e7f002e7ece3bfe809e880ea37e4f1e7e8e7e8e7e80000"
   },
   {
    "jp_offset": "0x1c45",
@@ -310,7 +310,7 @@
    "jp_offset": "0x1c46",
    "jp_len": 24,
    "kind": "script",
-   "zh_hex": "153302000115e85beb6202e8c9ea26ea13e869e7ece7b2e97cea9ae7e8e7e80000"
+   "zh_hex": "153302000115e85beb6302e8caea27ea14e869e7ece7b2e97dea9be7e8e7e80000"
   },
   {
    "jp_offset": "0x1ce4",
@@ -322,14 +322,14 @@
    "jp_offset": "0x1ce5",
    "jp_len": 18,
    "kind": "script",
-   "zh_hex": "153302000115ebebec12ea14ea06ea0dea29ea62ea6be8efe7e80000"
+   "zh_hex": "153302000115ebecec13ea16ea07ea0eea2aea63ea6ce8f0e7e80000"
   },
   {
    "jp_offset": "0x1cf7",
    "jp_len": 21,
    "kind": "dialogue",
    "zh_text": "联邦军、听得到吗！？我们前来支援了！",
-   "zh_hex": "15eb4cec07e86902e3f2e98ee881e8cae7e805e9b4e825e885ea34e9efe9e4e80de7e80000"
+   "zh_hex": "15eb4dec08e86902e3f2e98fe881e8cbe7e805e9b5e825e885ea35e9f0e9e5e80de7e80000"
   },
   {
    "jp_offset": "0x1d21",
@@ -341,7 +341,7 @@
    "jp_offset": "0x1d22",
    "jp_len": 45,
    "kind": "script",
-   "zh_hex": "15330200010601000643001399153302000215d4b5e869ebebe96ae93ce82e060600e9c2e840e825bbec0be635e7f8e663eaf5060000"
+   "zh_hex": "15330200010601000643001399153302000215d4b5e869ebece96be93de82e060600e9c3e840e825bbec0ce635e7f8e663eaf6060000"
   },
   {
    "jp_offset": "0x1e6b",
@@ -353,7 +353,7 @@
    "jp_offset": "0x1e6c",
    "jp_len": 27,
    "kind": "script",
-   "zh_hex": "153302000115e880ebf3e67fe7e8e527e839ea26ea13e869eadfe9f2e876e7e80000"
+   "zh_hex": "153302000115e880ebf4e67fe7e8e527e839ea27ea14e869eae0e9f3e876e7e80000"
   },
   {
    "jp_offset": "0x1e9c",
@@ -365,7 +365,7 @@
    "jp_offset": "0x1e9d",
    "jp_len": 31,
    "kind": "script",
-   "zh_hex": "153302000115e9b4e825e809e880eb80e8c8e7e8e525e875eab1e88dec0aec2beadfec63e59fea34e7e80000"
+   "zh_hex": "153302000115e9b5e825e809e880eb81e8c9e7e8e525e875eab2e88dec0bec2ceae0ec64e59fea35e7e80000"
   },
   {
    "jp_offset": "0x1f27",
@@ -377,14 +377,14 @@
    "jp_offset": "0x1f28",
    "jp_len": 33,
    "kind": "script",
-   "zh_hex": "153302000115ebebea43eadfe9b6e9fe02008beb32e7f1eb56e868ebabe92feb34eb3589e8ace80d06060000"
+   "zh_hex": "153302000115ebecea44eae0e9b7e9ff02008beb33e7f1eb57e868ebace930eb35eb3689e8ade80d06060000"
   },
   {
    "jp_offset": "0x1f50",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "罗恩格林炮、开火！！",
-   "zh_hex": "15eb3de9a1ea46ea39eaa002e97cea9ae7e8e7e80000"
+   "zh_hex": "15eb3ee9a2ea47ea3aeaa102e97dea9be7e8e7e80000"
   },
   {
    "jp_offset": "0x1faa",
@@ -396,7 +396,7 @@
    "jp_offset": "0x1fab",
    "jp_len": 29,
    "kind": "script",
-   "zh_hex": "153302000115e7fde80dea62ea6be8efeadfe8d5e96fe7e8e952e9a7e8efe9b6e9fee8cde7e80000"
+   "zh_hex": "153302000115e7fde80dea63ea6ce8f0eae0e8d6e970e7e8e953e9a8e8f0e9b7e9ffe8cee7e80000"
   },
   {
    "jp_offset": "0x1fdd",
@@ -408,14 +408,14 @@
    "jp_offset": "0x1fde",
    "jp_len": 14,
    "kind": "script",
-   "zh_hex": "1533020001150909e828e88d02ea11eadd0000"
+   "zh_hex": "1533020001150909e828e88d02ea12eade0000"
   },
   {
    "jp_offset": "0x1fec",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "接下来、清除木星军！",
-   "zh_hex": "15e9dde7f0ea3402e5c2ec35ea26ea13e869e7e80000"
+   "zh_hex": "15e9dee7f0ea3502e5c2ec36ea27ea14e869e7e80000"
   },
   {
    "jp_offset": "0x2071",
@@ -427,14 +427,14 @@
    "jp_offset": "0x2072",
    "jp_len": 22,
    "kind": "script",
-   "zh_hex": "153302000115e805e8c8eadfe80f02e7f1eacde8aceb1ae7e80000"
+   "zh_hex": "153302000115e805e8c9eae0e80f02e7f1eacee8adeb1be7e80000"
   },
   {
    "jp_offset": "0x2088",
    "jp_len": 21,
    "kind": "dialogue",
    "zh_text": "把所有MS都装上、送往宇宙！",
-   "zh_hex": "15e9c2e9b8ea22e7cfe7d4ec0beb9ae7ef02e74ee98ae930e936e7e80000"
+   "zh_hex": "15e9c3e9b9ea23e7cfe7d4ec0ceb9be7ef02e74ee98be931e937e7e80000"
   },
   {
    "jp_offset": "0x20f5",
@@ -446,7 +446,7 @@
    "jp_offset": "0x20f6",
    "jp_len": 26,
    "kind": "script",
-   "zh_hex": "153302000115e91ee7e8e85bea2c02e8c9ea26ea13e869eb0ee876e7e8e7e80000"
+   "zh_hex": "153302000115e91fe7e8e85bea2d02e8caea27ea14e869eb0fe876e7e8e7e80000"
   },
   {
    "jp_offset": "0x2168",
@@ -458,14 +458,14 @@
    "jp_offset": "0x2169",
    "jp_len": 18,
    "kind": "script",
-   "zh_hex": "153302000115eae9e629e9b4e8cd0909eaeaeacf0000"
+   "zh_hex": "153302000115eaeae629e9b5e8ce0909eaebead00000"
   },
   {
    "jp_offset": "0x217b",
    "jp_len": 31,
    "kind": "dialogue",
    "zh_text": "我绝不会再让别的孩子、遭遇和你一样的{00}命运……！！",
-   "zh_hex": "15e9b4eb32e7f1e82fe868ebabe880eadfe46ae92b02e75bebffe8d5e840e7ecea43eadf00e8d4ebe70909e7e8e7e80000"
+   "zh_hex": "15e9b5eb33e7f1e82fe868ebace880eae0e46ae92c02e75bec01e8d6e840e7ecea44eae000e8d5ebe80909e7e8e7e80000"
   },
   {
    "jp_offset": "0x21e4",
@@ -477,7 +477,7 @@
    "jp_offset": "0x21e5",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "153302000115ec0602ec06ea14e369e8030909e7e8050000"
+   "zh_hex": "153302000115ec0702ec07ea16e369e8030909e7e8050000"
   },
   {
    "jp_offset": "0x2202",
@@ -489,7 +489,7 @@
    "jp_offset": "0x2203",
    "jp_len": 31,
    "kind": "script",
-   "zh_hex": "15330200010601000653001399153302000215ec3dec01ebb702ea14ea44e943e983e8cae7e8050000"
+   "zh_hex": "15330200010601000653001399153302000215ec3eec02ebb802ea16ea45e944e984e8cbe7e8050000"
   },
   {
    "jp_offset": "0x2241",
@@ -501,28 +501,28 @@
    "jp_offset": "0x2242",
    "jp_len": 22,
    "kind": "script",
-   "zh_hex": "1533020001150cec38e991e7e1ebbfe94bec2b02e3f2e98ee881e8ca050d0000"
+   "zh_hex": "1533020001150cec39e992e7e1ebc0e94cec2c02e3f2e98fe881e8cb050d0000"
   },
   {
    "jp_offset": "0x2258",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "『这里是殖民地驻留舰队』",
-   "zh_hex": "150cebebec12ea14ea62ea6be8efe79bead6eb62ec2b0d0000"
+   "zh_hex": "150cebecec13ea16ea63ea6ce8f0e79bead7eb63ec2c0d0000"
   },
   {
    "jp_offset": "0x2264",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "『木星军刚刚提出投降！』",
-   "zh_hex": "150cea26ea13e869e87ce87ce9e2e875e9c3ec33e7e80d0000"
+   "zh_hex": "150cea27ea14e869e87ce87ce9e3e875e9c4ec34e7e80d0000"
   },
   {
    "jp_offset": "0x2280",
    "jp_len": 20,
    "kind": "dialogue",
    "zh_text": "『与木星军的战斗、已经结束了！』",
-   "zh_hex": "150ce7f2ea26ea13e869eadfe9b6e9fe02e960eb2feb30ea32e80de7e80d0000"
+   "zh_hex": "150ce7f2ea27ea14e869eae0e9b7e9ff02e961eb30eb31ea33e80de7e80d0000"
   },
   {
    "jp_offset": "0x22e9",
@@ -534,7 +534,7 @@
    "jp_offset": "0x22ea",
    "jp_len": 14,
    "kind": "script",
-   "zh_hex": "153302000115e963eb79eab1eb62ec2509090000"
+   "zh_hex": "153302000115e964eb7aeab2eb63ec2609090000"
   },
   {
    "jp_offset": "0x2306",
@@ -546,7 +546,7 @@
    "jp_offset": "0x2307",
    "jp_len": 34,
    "kind": "script",
-   "zh_hex": "15330200010601000653001399153302000215eae9ea34e960eb2feb30ea32e80d0909e94fea5b0000"
+   "zh_hex": "15330200010601000653001399153302000215eaeaea35e961eb30eb31ea33e80d0909e950ea5c0000"
   },
   {
    "jp_offset": "0x6af4",
@@ -558,7 +558,7 @@
    "jp_offset": "0x6af5",
    "jp_len": 31,
    "kind": "script",
-   "zh_hex": "1533020001150909e7f1e91ee7e8ebebe6b9eb62eb9dea14eb97e876ea6502ec06e8bde94f090009e7e80000"
+   "zh_hex": "1533020001150909e7f1e91fe7e8ebece6b9eb63eb9eea16eb98e876ea6602ec07e8bee950090009e7e80000"
   },
   {
    "jp_offset": "0x7404",
@@ -570,7 +570,7 @@
    "jp_offset": "0x7405",
    "jp_len": 27,
    "kind": "script",
-   "zh_hex": "153302000115e36902e369e8039ee876060500e881e976ea14e81fe40ee853e9bcd9eadf090906050000"
+   "zh_hex": "153302000115e36902e369e8039ee876060500e881e977ea16e81fe40ee853e9bdd9eae0090906050000"
   },
   {
    "jp_offset": "0x743c",
@@ -582,14 +582,14 @@
    "jp_offset": "0x743d",
    "jp_len": 28,
    "kind": "script",
-   "zh_hex": "153302000115ea1402ea14d4b5e8690600d4b5e869eb0eeaa5e8b2e88ee80d9ee87609090000"
+   "zh_hex": "153302000115ea1602ea16d4b5e8690600d4b5e869eb0feaa6e8b3e88ee80d9ee87609090000"
   },
   {
    "jp_offset": "0x74f7",
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "这、这是核弹！？怎么可能！！",
-   "zh_hex": "15ebeb02ebebea14ea44e983e7e805e4c5e803e8bdeb56e7e8e7e80000"
+   "zh_hex": "15ebec02ebecea16ea45e984e7e805e4c5e803e8beeb57e7e8e7e80000"
   },
   {
    "jp_offset": "0x751c",
@@ -601,7 +601,7 @@
    "jp_offset": "0x751d",
    "jp_len": 30,
    "kind": "script",
-   "zh_hex": "153302000115ea3102ea31e88ce918e77489060600ebebe881e976ea14e4c5e8038ca906050000"
+   "zh_hex": "153302000115ea3202ea32e88ce919e77489060600ebece881e977ea16e4c5e8038ca906050000"
   },
   {
    "jp_offset": "0x7550",
@@ -613,7 +613,7 @@
    "jp_offset": "0x7551",
    "jp_len": 40,
    "kind": "script",
-   "zh_hex": "153302000115e91fe840e9b8eb9e0909e9b4e960eb2fe8b2e88ee80de9b6e80e02e942e9baea5a00ea14e840e825e8efeac4eb4cec070000"
+   "zh_hex": "153302000115e920e840e9b9eb9f0909e9b5e961eb30e8b3e88ee80de9b7e80e02e943e9bbea5b00ea16e840e825e8f0eac5eb4dec080000"
   },
   {
    "jp_offset": "0x758e",
@@ -625,14 +625,14 @@
    "jp_offset": "0x758f",
    "jp_len": 36,
    "kind": "script",
-   "zh_hex": "153302000115e840ebebe93ce82e06e9c2bf0095eb4cd1c4e369e803e80d06060000"
+   "zh_hex": "153302000115e840ebece93de82e06e9c3bf0095eb4dd1c4e369e803e80d06060000"
   },
   {
    "jp_offset": "0x75b3",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "竟敢无视南极条约发动核攻击！别以为这{00}事能就这么算了！！",
-   "zh_hex": "15e656e54fea0ceba1e8a0ea37ea33e66ee8b2e88eea44e9f2e876e7e8e880e824e7fdebeb00e80feb56e94febebe803eb19e80de7e8e7e80000"
+   "zh_hex": "15e656e54fea0deba2e8a0ea38ea34e66ee8b3e88eea45e9f3e876e7e8e880e824e7fdebec00e80feb57e950ebece803eb1ae80de7e8e7e80000"
   },
   {
    "jp_offset": "0x75e4",
@@ -644,21 +644,21 @@
    "jp_offset": "0x75e5",
    "jp_len": 18,
    "kind": "script",
-   "zh_hex": "153302000115e8d2e8d20909e8d2e8d2e8d20000"
+   "zh_hex": "153302000115e8d3e8d30909e8d3e8d3e8d30000"
   },
   {
    "jp_offset": "0x75f7",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "什么条约、不过是你们地球人擅自定下的{00}玩意儿……",
-   "zh_hex": "15e369e803ea33e66e02e7f1ebe5ea14e840e825e8efeac4e81ce548eb5de937e7f0eadf00e604e9abe85309090000"
+   "zh_hex": "15e369e803ea34e66e02e7f1ebe6ea16e840e825e8f0eac5e81ce548eb5ee938e7f0eae000e604e9ace85309090000"
   },
   {
    "jp_offset": "0x7614",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "压根没想遵守",
-   "zh_hex": "15e8aaea45ea75e4e4e75ce9310000"
+   "zh_hex": "15e8abea46ea76e4e4e75ce9320000"
   },
   {
    "jp_offset": "0x7639",
@@ -682,28 +682,28 @@
    "jp_offset": "0x765f",
    "jp_len": 32,
    "kind": "script",
-   "zh_hex": "153302000115e87ce4fae840e91ee851ebb7ebe502ebebe80fea75e93309090000"
+   "zh_hex": "153302000115e87ce4fae840e91fe851ebb8ebe602ebece80fea76e93409090000"
   },
   {
    "jp_offset": "0x767f",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "我等亦然",
-   "zh_hex": "15e9b4eb16e366eaa50000"
+   "zh_hex": "15e9b5eb17e366eaa60000"
   },
   {
    "jp_offset": "0x768b",
    "jp_len": 20,
    "kind": "dialogue",
    "zh_text": "48小时后、我等……",
-   "zh_hex": "15e7bde7c1e949ea0fe8c802e9b4eb1609090000"
+   "zh_hex": "15e7bde7c1e94aea10e8c902e9b5eb1709090000"
   },
   {
    "jp_offset": "0x769f",
    "jp_len": 18,
    "kind": "dialogue",
    "zh_text": "……便将对地球发动核攻击",
-   "zh_hex": "150909e845e946e942e8efeac4e8b2e88eea44e9f2e8760000"
+   "zh_hex": "150909e845e947e943e8f0eac5e8b3e88eea45e9f3e8760000"
   },
   {
    "jp_offset": "0x76c4",
@@ -715,77 +715,77 @@
    "jp_offset": "0x76c5",
    "jp_len": 32,
    "kind": "script",
-   "zh_hex": "153302000106030006800013991533020002150ce3f2e91ee80d02e8e9ea6be825e7e8e7e80d0000"
+   "zh_hex": "153302000106030006800013991533020002150ce3f2e91fe80d02e8eaea6ce825e7e8e7e80d0000"
   },
   {
    "jp_offset": "0x76e5",
    "jp_len": 40,
    "kind": "dialogue",
    "zh_text": "『我们必须根除联邦这群盘据地球的{00}寄生虫！』",
-   "zh_hex": "150c8be825e993e789ea45ec35eb4cd1ebebe68be61fe9d9bf95eadf00e477b6eb8a060d0000000000000000"
+   "zh_hex": "150c8be825e994e789ea46ec36eb4dd1ebece68be61fe9dabf95eae000e477b6eb8b060d0000000000000000"
   },
   {
    "jp_offset": "0x770d",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "『为此、我们要亲手污染这片母亲般的{00}大地！』",
-   "zh_hex": "150ce7fdea5b028be825eb9de81baee5a5e57cebebe5eeea66e81be6b5eadf00bebf060d00000000000000"
+   "zh_hex": "150ce7fdea5c028be825eb9ee81baee5a5e57cebece5eeea67e81be6b5eae000bebf060d00000000000000"
   },
   {
    "jp_offset": "0x772a",
    "jp_len": 33,
    "kind": "dialogue",
    "zh_text": "『此战将令地表六成归于死灭！』",
-   "zh_hex": "150cea5be9b6e946e823e8efeb95e3a6e9b3e985e811ea5fea9be7e80d0000"
+   "zh_hex": "150cea5ce9b7e947e823e8f0eb96e3a6e9b4e986e811ea60ea9ce7e80d0000"
   },
   {
    "jp_offset": "0x774b",
    "jp_len": 34,
    "kind": "dialogue",
    "zh_text": "『可是！想不伤及地球就驱逐联邦、如今{00}已不可能了！』",
-   "zh_hex": "150ce8bdea14e7e8e4e4e7f1e831e8aee8efeac4e94fe79ae751eb4cec0702e91fe81e00e960e7f1e8bdeb56e80de7e80d0000"
+   "zh_hex": "150ce8beea16e7e8e4e4e7f1e831e8afe8f0eac5e950e79ae751eb4dec0802e920e81e00e961e7f1e8beeb57e80de7e80d0000"
   },
   {
    "jp_offset": "0x776d",
    "jp_len": 43,
    "kind": "dialogue",
    "zh_text": "『只要他们在、{00}宇宙之民便无缘自然之恩！』",
-   "zh_hex": "150ce8baeb9de821e825e8ee0200e930e936e805ea6be845ea0ce67deb5deaa5e805e9a1e7e80d0000"
+   "zh_hex": "150ce8bbeb9ee821e825e8ef0200e931e937e805ea6ce845ea0de67deb5eeaa6e805e9a2e7e80d0000"
   },
   {
    "jp_offset": "0x7798",
    "jp_len": 13,
    "kind": "dialogue",
    "zh_text": "『……是虚无！！』",
-   "zh_hex": "150c0909ea14eb89ea0ce7e8e7e80d0000"
+   "zh_hex": "150c0909ea16eb8aea0de7e8e7e80d0000"
   },
   {
    "jp_offset": "0x77a5",
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "『发怒吧、国民们！！』",
-   "zh_hex": "150ce8b2e99be8cd02e8e9ea6be825e7e8e7e80d0000"
+   "zh_hex": "150ce8b3e99ce8ce02e8eaea6ce825e7e8e7e80d0000"
   },
   {
    "jp_offset": "0x77b4",
    "jp_len": 33,
    "kind": "dialogue",
    "zh_text": "『这场大破坏皆因联邦无能！！』",
-   "zh_hex": "150cebebe8f0e910eaf2e8f3e61be8e6eb4cec07ea0ceb56e7e8e7e80d0000"
+   "zh_hex": "150cebece8f1e911eaf3e8f4e61be8e7eb4dec08ea0deb57e7e8e7e80d0000"
   },
   {
    "jp_offset": "0x77d5",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "『化怒为力！然后……！』",
-   "zh_hex": "150ce897e99be7fde88ae7e8eaa5e8c80909e7e80d0000"
+   "zh_hex": "150ce897e99ce7fde88ae7e8eaa6e8c90909e7e80d0000"
   },
   {
    "jp_offset": "0x77ee",
    "jp_len": 18,
    "kind": "dialogue",
    "zh_text": "『为这片宇宙、带来全新的秩序！！』",
-   "zh_hex": "150ce7fdebebe5eee930e93602e49cd9bbea06eadfeb06e4a5e7e8e7e80d0000"
+   "zh_hex": "150ce7fdebece5eee931e93702e49cd9bbea07eae0eb07e4a5e7e8e7e80d0000"
   },
   {
    "jp_offset": "0x780e",
@@ -797,7 +797,7 @@
    "jp_offset": "0x780f",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "153302000115ea31e88ce918e7ede48be7e8e7e80000"
+   "zh_hex": "153302000115ea32e88ce919e7ede48be7e8e7e80000"
   },
   {
    "jp_offset": "0x7822",
@@ -809,7 +809,7 @@
    "jp_offset": "0x7823",
    "jp_len": 62,
    "kind": "script",
-   "zh_hex": "153302000106010013251a3302000106bc0113d4163302000106b000137c153302000106010006b0001399153302000215ea26ea13e7ede48be7e8e7e80000"
+   "zh_hex": "153302000106010013251a3302000106bc0113d4163302000106b000137c153302000106010006b0001399153302000215ea27ea14e7ede48be7e8e7e80000"
   },
   {
    "jp_offset": "0x7880",
@@ -821,7 +821,7 @@
    "jp_offset": "0x7881",
    "jp_len": 41,
    "kind": "script",
-   "zh_hex": "153302000106b100137c153302000106010006b1001399153302000215e9c2e8efeac402e917e881e9b4e825e9bae7f9ea34e7e8e7e80000"
+   "zh_hex": "153302000106b100137c153302000106010006b1001399153302000215e9c3e8f0eac502e918e881e9b5e825e9bbe7f9ea35e7e8e7e80000"
   },
   {
    "jp_offset": "0x78bc",
@@ -833,14 +833,14 @@
    "jp_offset": "0x78bd",
    "jp_len": 21,
    "kind": "script",
-   "zh_hex": "153302000115ebebea14e9b4e850ea4bec0be625e629eadfe7ece3bf09090000"
+   "zh_hex": "153302000115ebecea16e9b5e850ea4cec0ce625e629eae0e7ece3bf09090000"
   },
   {
    "jp_offset": "0x78d2",
    "jp_len": 26,
    "kind": "dialogue",
    "zh_text": "岂能让你们这种货色横加阻挠！！",
-   "zh_hex": "15e48ceb56ebabe840e825ebebeb03e717eb66e58de88cec2fe526060600000000"
+   "zh_hex": "15e48ceb57ebace840e825ebeceb04e717eb67e58de88cec30e526060600000000"
   },
   {
    "jp_offset": "0x790c",
@@ -852,7 +852,7 @@
    "jp_offset": "0x790d",
    "jp_len": 12,
    "kind": "script",
-   "zh_hex": "153302000115e9bbea69ea8ae7e8050000"
+   "zh_hex": "153302000115e9bcea6aea8be7e8050000"
   },
   {
    "jp_offset": "0x792c",
@@ -864,21 +864,21 @@
    "jp_offset": "0x792d",
    "jp_len": 22,
    "kind": "script",
-   "zh_hex": "153302000115ec0be4cbe840e82502ebbfe9cae910e81ce4530909e7e80000"
+   "zh_hex": "153302000115ec0ce4cbe840e82502ebc0e9cbe911e81ce4530909e7e80000"
   },
   {
    "jp_offset": "0x794d",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "引贝拉大人误入迷途之罪……",
-   "zh_hex": "15e97febbfe9cae910e81cebb5e85aebf0ebf9e805e68409090000"
+   "zh_hex": "15e980ebc0e9cbe911e81cebb6e85aebf1ebfae805e68409090000"
   },
   {
    "jp_offset": "0x796f",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "拿命来偿还！！",
-   "zh_hex": "15e525e8d4d9e397ebea06060000000000"
+   "zh_hex": "15e525e8d5d9e397ebeb06060000000000"
   },
   {
    "jp_offset": "0x79ac",
@@ -890,7 +890,7 @@
    "jp_offset": "0x79ad",
    "jp_len": 42,
    "kind": "script",
-   "zh_hex": "153302000106030006dc001399153302000206190006dc001355163302000215e377e4e4e98ee753e7e8e7e80000"
+   "zh_hex": "153302000106030006dc001399153302000206190006dc001355163302000215e377e4e4e98fe753e7e8e7e80000"
   },
   {
    "jp_offset": "0x7a00",
@@ -914,7 +914,7 @@
    "jp_offset": "0x7a39",
    "jp_len": 24,
    "kind": "script",
-   "zh_hex": "153302000115e840eadfe942e9ba02e94fea14e9b4e7e80000"
+   "zh_hex": "153302000115e840eae0e943e9bb02e950ea16e9b5e7e80000"
   },
   {
    "jp_offset": "0x7a66",
@@ -926,7 +926,7 @@
    "jp_offset": "0x7a67",
    "jp_len": 12,
    "kind": "script",
-   "zh_hex": "153302000115ec17e874e979e7e8e7e80000"
+   "zh_hex": "153302000115ec18e874e97ae7e8e7e80000"
   },
   {
    "jp_offset": "0x7a81",
@@ -938,7 +938,7 @@
    "jp_offset": "0x7a82",
    "jp_len": 31,
    "kind": "script",
-   "zh_hex": "153302000106010006dc001399153302000215e355eb16e80d0909ebbfe9ca0000"
+   "zh_hex": "153302000106010006dc001399153302000215e355eb17e80d0909ebc0e9cb0000"
   },
   {
    "jp_offset": "0x7ac0",
@@ -950,7 +950,7 @@
    "jp_offset": "0x7ac1",
    "jp_len": 18,
    "kind": "script",
-   "zh_hex": "153302000115ec1702ec17e874e9790909ea14e840e7e8050000"
+   "zh_hex": "153302000115ec1802ec18e874e97a0909ea16e840e7e8050000"
   },
   {
    "jp_offset": "0x7af4",
@@ -962,28 +962,28 @@
    "jp_offset": "0x7af5",
    "jp_len": 16,
    "kind": "script",
-   "zh_hex": "153302000115e8d7e8d7e8d7e8d7e7e8e7e80000"
+   "zh_hex": "153302000115e8d8e8d8e8d8e8d8e7e8e7e80000"
   },
   {
    "jp_offset": "0x7b0f",
    "jp_len": 10,
    "kind": "dialogue",
    "zh_text": "哈哈哈",
-   "zh_hex": "15e8d7e8d7e8d70000"
+   "zh_hex": "15e8d8e8d8e8d80000"
   },
   {
    "jp_offset": "0x7b23",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "你怎么会在这里？你不是已经死了吗？",
-   "zh_hex": "15e840e4c5e803e82fe8eeebebec1205e840e7f1ea14e960eb2fea5fe80de8ca050000"
+   "zh_hex": "15e840e4c5e803e82fe8efebecec1305e840e7f1ea16e961eb30ea60e80de8cb050000"
   },
   {
    "jp_offset": "0x7b46",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "这可不行啊！死掉的家伙、怎么能跑出来{00}呢！！",
-   "zh_hex": "15ebebe8bde7f1eb93e417e7e8ea5fe9dbeadfe93ce82e02e4c5e803eb56e72ee875ea3400e3fde7e8e7e80000"
+   "zh_hex": "15ebece8bee7f1eb94e417e7e8ea60e9dceae0e93de82e02e4c5e803eb57e72ee875ea3500e3fde7e8e7e80000"
   },
   {
    "jp_offset": "0x7b8c",
@@ -995,7 +995,7 @@
    "jp_offset": "0x7b8d",
    "jp_len": 35,
    "kind": "script",
-   "zh_hex": "153302000115e7f1eb93e41702ec17e874e979e7e8e7e8e840e993e789eb31e9b4ea5fe750e80de4fa00eb93e417e7e8e7e80000"
+   "zh_hex": "153302000115e7f1eb94e41702ec18e874e97ae7e8e7e8e840e994e789eb32e9b5ea60e750e80de4fa00eb94e417e7e8e7e80000"
   },
   {
    "jp_offset": "0x7bdc",
@@ -1007,7 +1007,7 @@
    "jp_offset": "0x7bdd",
    "jp_len": 16,
    "kind": "script",
-   "zh_hex": "1533020001150909e912e911eaeae80de7e8e7e80000"
+   "zh_hex": "1533020001150909e913e912eaebe80de7e8e7e80000"
   },
   {
    "jp_offset": "0x7c18",
@@ -1019,7 +1019,7 @@
    "jp_offset": "0x7c19",
    "jp_len": 18,
    "kind": "script",
-   "zh_hex": "153302000115e881ea5be7fdea59e80de7e8e9bbea69ea8ae7e8e7e80000"
+   "zh_hex": "153302000115e881ea5ce7fdea5ae80de7e8e9bcea6aea8be7e8e7e80000"
   },
   {
    "jp_offset": "0x7c54",
@@ -1031,14 +1031,14 @@
    "jp_offset": "0x7c55",
    "jp_len": 24,
    "kind": "script",
-   "zh_hex": "153302000115e8d2e8d2e8d20909ea3102ea31e88ce918beb4e82109090000"
+   "zh_hex": "153302000115e8d3e8d3e8d30909ea3202ea32e88ce919beb4e82109090000"
   },
   {
    "jp_offset": "0x7c77",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "他说过、可以把整个世界都赐给我……！",
-   "zh_hex": "15e821ebb7ebe502e8bde824e9c2e9fce7f8e7f4ead5ec0be723eb31e9b40909e7e80000"
+   "zh_hex": "15e821ebb8ebe602e8bee824e9c3e9fde7f8e7f4ead6ec0ce723eb32e9b50909e7e80000"
   },
   {
    "jp_offset": "0x7cc0",
@@ -1050,21 +1050,21 @@
    "jp_offset": "0x7cc1",
    "jp_len": 26,
    "kind": "script",
-   "zh_hex": "153302000115eacfe9b4e81be9ba02e8ace87debfde7ece7f8eb40e91eeadfea27ea3409090000"
+   "zh_hex": "153302000115ead0e9b5e81be9bb02e8ade87debfee7ece7f8eb41e91feae0ea28ea3509090000"
   },
   {
    "jp_offset": "0x7ce5",
    "jp_len": 13,
    "kind": "dialogue",
    "zh_text": "由正统贵族",
-   "zh_hex": "15eacfea5aeb33e71ce5540000"
+   "zh_hex": "15ead0ea5beb34e71ce5540000"
   },
   {
    "jp_offset": "0x7cfc",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "所统治的、美丽世界……",
-   "zh_hex": "15e9b8eb33e5aaeadf02eb40e7ffe7f4ead509090000"
+   "zh_hex": "15e9b9eb34e5aaeae002eb41e7ffe7f4ead609090000"
   },
   {
    "jp_offset": "0x7d34",
@@ -1076,21 +1076,21 @@
    "jp_offset": "0x7d35",
    "jp_len": 32,
    "kind": "script",
-   "zh_hex": "153302000115e840ebb7e453ea20ebf4e8c4e986eb33e5aaeb48eadfec06e7f8e91de81ce41709090000"
+   "zh_hex": "153302000115e840ebb8e453ea21ebf5e8c5e987eb34e5aaeb49eae0ec07e7f8e91ee81ce41709090000"
   },
   {
    "jp_offset": "0x7d55",
    "jp_len": 18,
    "kind": "dialogue",
    "zh_text": "她并不认为支配是正确的",
-   "zh_hex": "15e453e971e7f1eba9e7fde9efec0dea14ea5aeaf3eadf000000"
+   "zh_hex": "15e453e972e7f1ebaae7fde9f0ec0eea16ea5beaf4eae0000000"
   },
   {
    "jp_offset": "0x7d67",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "所谓的贵族主义、打从一开始就是错的、{00}扎比涅",
-   "zh_hex": "15e9b8e70aeadfe71ce554e7fee80402e9bce81f87e97ce924e94fea14ec20eadf0200e9bbea69ea8a000000"
+   "zh_hex": "15e9b9e70aeae0e71ce554e7fee80402e9bde81f87e97de925e950ea16ec21eae00200e9bcea6aea8b000000"
   },
   {
    "jp_offset": "0x7da8",
@@ -1102,7 +1102,7 @@
    "jp_offset": "0x7da9",
    "jp_len": 14,
    "kind": "script",
-   "zh_hex": "153302000115eba4e86de9dbe80de8cae7e8050000"
+   "zh_hex": "153302000115eba5e86de9dce80de8cbe7e8050000"
   },
   {
    "jp_offset": "0x7dd8",
@@ -1114,7 +1114,7 @@
    "jp_offset": "0x7dd9",
    "jp_len": 19,
    "kind": "script",
-   "zh_hex": "153302000115e7f1e9420909e99eeba2e98eea22e40eec12e7f1e942e3cb0000"
+   "zh_hex": "153302000115e7f1e9430909e99feba3e98fea23e40eec13e7f1e943e3cb0000"
   },
   {
    "jp_offset": "0x7e01",
@@ -1126,7 +1126,7 @@
    "jp_offset": "0x7e02",
    "jp_len": 14,
    "kind": "script",
-   "zh_hex": "1533020001150909e9bdea69e813e7e8050000"
+   "zh_hex": "1533020001150909e9beea6ae813e7e8050000"
   },
   {
    "jp_offset": "0x7e25",
@@ -1138,21 +1138,21 @@
    "jp_offset": "0x7e26",
    "jp_len": 34,
    "kind": "script",
-   "zh_hex": "153302000115ea31e88ce918ec06ea8cea72eadfe9b0e4d00909e81fe92fe825ebd4e7ef02e9b400e933e85be9adeba2e7f1e881e7e80000"
+   "zh_hex": "153302000115ea32e88ce919ec07ea8dea73eae0e9b1e4d00909e81fe930e825ebd5e7ef02e9b500e934e85be9aeeba3e7f1e881e7e80000"
   },
   {
    "jp_offset": "0x7e48",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "机器、是不会流露出憎恨的！！",
-   "zh_hex": "15ea2ce8e002ea14e7f1e82fea82ec47afe9b0e4d0eadf06060000000000"
+   "zh_hex": "15ea2de8e102ea16e7f1e82fea83ec48afe9b1e4d0eae006060000000000"
   },
   {
    "jp_offset": "0x7e58",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "杜加奇本人一定还活着！",
-   "zh_hex": "15ea31e88ce918d2b487e937ebeaea80e629060000"
+   "zh_text": "杜加奇他……{00}他本人一定还在某处活着！",
+   "zh_hex": "15ea32e88ce919e821090900e821d2b487e938ebebe8efe57be90bea81e629060000"
   },
   {
    "jp_offset": "0x7e90",
@@ -1164,14 +1164,14 @@
    "jp_offset": "0x7e91",
    "jp_len": 18,
    "kind": "script",
-   "zh_hex": "153302000115e40fe40fe8d7e8d7e8d70000"
+   "zh_hex": "153302000115e40fe40fe8d8e8d8e8d80000"
   },
   {
    "jp_offset": "0x7ea3",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "到了最后的最后、最碍眼的、还是你啊、{00}臭小子！！",
-   "zh_hex": "15e881e80dea20e8c8eadfea20e8c802ea20eaf4eaebeadf02ebeaea14e840e4170200e6b1e949e92be7e8e7e80000"
+   "zh_hex": "15e881e80dea21e8c9eae0ea21e8c902ea21eaf5eaeceae002ebebea16e840e4170200e6b1e94ae92ce7e8e7e80000"
   },
   {
    "jp_offset": "0x7ee0",
@@ -1183,7 +1183,7 @@
    "jp_offset": "0x7ee1",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "153302000115e859e9cae859ea05e7e1ea31e88ce918e7e8e7e80000"
+   "zh_hex": "153302000115e859e9cbe859ea06e7e1ea32e88ce919e7e8e7e80000"
   },
   {
    "jp_offset": "0x7efe",
@@ -1195,7 +1195,7 @@
    "jp_offset": "0x7eff",
    "jp_len": 29,
    "kind": "script",
-   "zh_hex": "153302000106010006dc001399153302000215ec06e93ce82ee94fea14ea29e83be8cae7e8e7e80000"
+   "zh_hex": "153302000106010006dc001399153302000215ec07e93de82ee950ea16ea2ae83be8cbe7e8e7e80000"
   },
   {
    "jp_offset": "0x7f3b",
@@ -1207,14 +1207,14 @@
    "jp_offset": "0x7f3c",
    "jp_len": 25,
    "kind": "script",
-   "zh_hex": "153302000115eaf4eaebeadfeb4cec070909eaf4eaebeadfea88eae40909e7e8e7e80000"
+   "zh_hex": "153302000115eaf5eaeceae0eb4dec080909eaf5eaeceae0ea89eae50909e7e8e7e80000"
   },
   {
    "jp_offset": "0x7f55",
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "还有你这碍眼的臭小子！！",
-   "zh_hex": "15ebeaea22e840ebebeaf4eaebeadfe6b1e949e92be7e8e7e80000"
+   "zh_hex": "15ebebea23e840ebeceaf5eaeceae0e6b1e94ae92ce7e8e7e80000"
   },
   {
    "jp_offset": "0x7f78",
@@ -1226,28 +1226,28 @@
    "jp_offset": "0x7f79",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "153302000115e859e9cae859ea05e7e1ea31e88ce91809090000"
+   "zh_hex": "153302000115e859e9cbe859ea06e7e1ea32e88ce91909090000"
   },
   {
    "jp_offset": "0x7f88",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "你真的、已不再是人了吗？",
-   "zh_hex": "15e840eaeaeadf02e960e7f1e868ea14e81ce80de8ca050000"
+   "zh_hex": "15e840eaebeae002e961e7f1e868ea16e81ce80de8cb050000"
   },
   {
    "jp_offset": "0x7fa4",
    "jp_len": 34,
    "kind": "dialogue",
    "zh_text": "你真的、变得和那从异星来的怪物没什么{00}两样了吗！？",
-   "zh_hex": "15e840eaeaeadf02e8b4e98ee8d5ec06e81fe4adea13ea34eadfe4cbeaafea75e369e80300e351ea43e80de8cae7e8050000"
+   "zh_hex": "15e840eaebeae002e8b5e98fe8d6ec07e81fe4adea14ea35eae0e4cbeab0ea76e369e80300e351ea44e80de8cbe7e8050000"
   },
   {
    "jp_offset": "0x7fc6",
    "jp_len": 23,
    "kind": "dialogue",
    "zh_text": "你是想说、{00}自己已经不是贝尔纳黛特的父亲了吗！？",
-   "zh_hex": "15e840ea14e4e4ebb70200eb5de95fe960eb2fe7f1ea14ebbfe94beb2aec71eab1eadfe5eae81be80de8cae7e8050000"
+   "zh_hex": "15e840ea16e4e4ebb80200eb5ee960e961eb30e7f1ea16ebc0e94ceb2bec72eab2eae0e5eae81be80de8cbe7e8050000"
   },
   {
    "jp_offset": "0x7ff2",
@@ -1259,14 +1259,14 @@
    "jp_offset": "0x7ff3",
    "jp_len": 20,
    "kind": "script",
-   "zh_hex": "153302000115e448e80d02e840ebebe6b1e949e92beaeaea14e3f3ea5fe80de7e8e7e80000"
+   "zh_hex": "153302000115e448e80d02e840ebece6b1e94ae92ceaebea16e3f3ea60e80de7e8e7e80000"
   },
   {
    "jp_offset": "0x8007",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "别来妨碍我！！",
-   "zh_hex": "15e880ea34e920eaf4e9b4e7e8e7e80000"
+   "zh_hex": "15e880ea35e921eaf5e9b5e7e8e7e80000"
   },
   {
    "jp_offset": "0x8038",
@@ -1278,7 +1278,7 @@
    "jp_offset": "0x8039",
    "jp_len": 13,
    "kind": "script",
-   "zh_hex": "153302000115ea31e88ce9180909e7e80000"
+   "zh_hex": "153302000115ea32e88ce9190909e7e80000"
   },
   {
    "jp_offset": "0x806f",
@@ -1290,7 +1290,7 @@
    "jp_offset": "0x8070",
    "jp_len": 28,
    "kind": "script",
-   "zh_hex": "153302000115e8db02e8dbe8db0909e7e8e899e899ebebeaa2eb08e97902e94fe4e4e51fe83900e9b40909e7e80000"
+   "zh_hex": "153302000115e8dc02e8dce8dc0909e7e8e899e899ebeceaa3eb09e97a02e950e4e4e51fe83900e9b50909e7e80000"
   },
   {
    "jp_offset": "0x80bf",
@@ -1302,14 +1302,14 @@
    "jp_offset": "0x80c0",
    "jp_len": 14,
    "kind": "script",
-   "zh_hex": "153302000115ea31e88ce918e99eeb33e7e8e7e80000"
+   "zh_hex": "153302000115ea32e88ce919e99feb34e7e8e7e80000"
   },
   {
    "jp_offset": "0x80ce",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "我军……我军遭到攻击！！",
-   "zh_hex": "15e9b4e8690909e9b4e869e75be881e9f2e876e7e8e7e80000"
+   "zh_hex": "15e9b5e8690909e9b5e869e75be881e9f3e876e7e8e7e80000"
   },
   {
    "jp_offset": "0x80fe",
@@ -1321,7 +1321,7 @@
    "jp_offset": "0x80ff",
    "jp_len": 17,
    "kind": "script",
-   "zh_hex": "1533020001150909e840ebb7e369e803e7e8050000"
+   "zh_hex": "1533020001150909e840ebb8e369e803e7e8050000"
   },
   {
    "jp_offset": "0x814c",
@@ -1335,7 +1335,7 @@
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "为什么、偏要去帮那腐朽透顶的{00}联邦军……！",
-   "zh_hex": "15e7fde369e80302e84feb9de8ace96aec06e6a7e570e750e788eadf00eb4cd1e86909090600000000"
+   "zh_hex": "15e7fde369e80302e84feb9ee8ade96bec07e6a7e570e750e788eae000eb4dd1e86909090600000000"
   },
   {
    "jp_offset": "0x8187",
@@ -1347,14 +1347,14 @@
    "jp_offset": "0x8188",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "153302000115ea31e88ce918e99eeb330909e7e80000"
+   "zh_hex": "153302000115ea32e88ce919e99feb340909e7e80000"
   },
   {
    "jp_offset": "0x8197",
    "jp_len": 18,
    "kind": "dialogue",
    "zh_text": "总统！请您快下达指示……",
-   "zh_hex": "15e99eeb33e7e8ebb8e4d8e4c3e7f0ebe4e9d0eaf909090000"
+   "zh_hex": "15e99feb34e7e8ebb9e4d8e4c3e7f0ebe5e9d1eafa09090000"
   },
   {
    "jp_offset": "0x820b",
@@ -1366,7 +1366,7 @@
    "jp_offset": "0x820c",
    "jp_len": 17,
    "kind": "script",
-   "zh_hex": "153302000115e4c502e4c5e803e82fe8b2eaccebebeb03e80f09090000"
+   "zh_hex": "153302000115e4c502e4c5e803e82fe8b3eacdebeceb04e80f09090000"
   },
   {
    "jp_offset": "0x8232",
@@ -1378,7 +1378,7 @@
    "jp_offset": "0x8233",
    "jp_len": 26,
    "kind": "script",
-   "zh_hex": "153302000115e840eadfec14e99202e809e881e916e80d0600e859e9cae859ea0504ea31e88ce918060000"
+   "zh_hex": "153302000115e840eae0ec16e99302e809e881e917e80d0600e859e9cbe859ea0604ea32e88ce919060000"
   },
   {
    "jp_offset": "0x8262",
@@ -1390,14 +1390,14 @@
    "jp_offset": "0x8263",
    "jp_len": 12,
    "kind": "script",
-   "zh_hex": "153302000115e8db09090000"
+   "zh_hex": "153302000115e8dc09090000"
   },
   {
    "jp_offset": "0x827c",
    "jp_len": 13,
    "kind": "dialogue",
    "zh_text": "开什么玩笑——！！",
-   "zh_hex": "15e97ce369e803e604eb13e7e4e7e4e7e8e7e80000"
+   "zh_hex": "15e97de369e803e604eb14e7e4e7e4e7e8e7e80000"
   },
   {
    "jp_offset": "0x82a8",
@@ -1409,14 +1409,14 @@
    "jp_offset": "0x82a9",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "153302000115e8efeac4eb4cec07ec06e96ae81c09090000"
+   "zh_hex": "153302000115e8f0eac5eb4dec08ec07e96be81c09090000"
   },
   {
    "jp_offset": "0x82b8",
    "jp_len": 31,
    "kind": "dialogue",
    "zh_text": "竟敢这样愚弄我的地球人、我岂能就这么{00}放过他们！！",
-   "zh_hex": "15e656e54febebea43e9ace4aee9b4eadfe8efeac4e81c02e9b4e48ceb56e94febebe80300e9f3ebe5e821e825e7e8e7e80000"
+   "zh_hex": "15e656e54febecea44e9ade4aee9b5eae0e8f0eac5e81c02e9b5e48ceb57e950ebece80300e9f4ebe6e821e825e7e8e7e80000"
   },
   {
    "jp_offset": "0x82ec",
@@ -1428,7 +1428,7 @@
    "jp_offset": "0x82ed",
    "jp_len": 12,
    "kind": "script",
-   "zh_hex": "153302000115ea31e88ce918e7e8050000"
+   "zh_hex": "153302000115ea32e88ce919e7e8050000"
   },
   {
    "jp_offset": "0x830e",
@@ -1440,28 +1440,28 @@
    "jp_offset": "0x830f",
    "jp_len": 42,
    "kind": "script",
-   "zh_hex": "153302000115e8eee8efeac4e8ebeadfe81ce932e755e979ea0dea0f02ea14e9b4eab6eb5de7ece81c00e444e910e80dea26ea13e7e80000"
+   "zh_hex": "153302000115e8efe8f0eac5e8eceae0e81ce933e755e97aea0eea1002ea16e9b5eab7eb5ee7ece81c00e444e911e80dea27ea14e7e80000"
   },
   {
    "jp_offset": "0x8339",
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "可那帮家伙……！！",
-   "zh_hex": "15e8bdec06e96ae93ce82e0909e7e8e7e80000"
+   "zh_hex": "15e8beec07e96be93de82e0909e7e8e7e80000"
   },
   {
    "jp_offset": "0x8347",
    "jp_len": 38,
    "kind": "dialogue",
    "zh_text": "他们竟说赏我个名门千金、要我对着他们{00}摇尾乞怜！",
-   "zh_hex": "15e821e825e656ebb7e722e9b4e7f8e8c7ec26e89bec1702eb9de9b4e942e629e821e82500e9e7e482e35ce4c8e7e80000"
+   "zh_hex": "15e821e825e656ebb8e722e9b5e7f8e8c8ec27e89bec1802eb9ee9b5e943e629e821e82500e9e8e482e35ce4c8e7e80000"
   },
   {
    "jp_offset": "0x836d",
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "你可明白、这份耻辱！！",
-   "zh_hex": "15e840e8bdea11eadd02ebebe829e691e745e7e8e7e80000"
+   "zh_hex": "15e840e8beea12eade02ebece829e691e745e7e8e7e80000"
   },
   {
    "jp_offset": "0x8391",
@@ -1473,14 +1473,14 @@
    "jp_offset": "0x8392",
    "jp_len": 22,
    "kind": "script",
-   "zh_hex": "153302000115ec06e7f8e81c02e94fea14ebbfe94beb2aec71eab1eadfea66e81b0909050000"
+   "zh_hex": "153302000115ec07e7f8e81c02e950ea16ebc0e94ceb2bec72eab2eae0ea67e81b0909050000"
   },
   {
    "jp_offset": "0x83a8",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "可是、你和那个人之间、{00}不是生下了贝尔纳黛特吗！？",
-   "zh_hex": "15e8bdea1402e840e8d5ec06e7f8e81ce805ec2a0200e7f1ea14eacce7f0e80debbfe94beb2aec71eab1e8cae7e8050000"
+   "zh_hex": "15e8beea1602e840e8d6ec07e7f8e81ce805ec2b0200e7f1ea16eacde7f0e80debc0e94ceb2bec72eab2e8cbe7e8050000"
   },
   {
    "jp_offset": "0x83db",
@@ -1492,56 +1492,56 @@
    "jp_offset": "0x83dc",
    "jp_len": 32,
    "kind": "script",
-   "zh_hex": "153302000115e6c0ea14e9b3e80de9b4e922e92beadfec06e91de81c02ea14e7f8e8bde9b0e805e81c00e84ae809e683e80de7e8e7e80000"
+   "zh_hex": "153302000115e6c0ea16e9b4e80de9b5e923e92ceae0ec07e91ee81c02ea16e7f8e8bee9b1e805e81c00e84ae809e683e80de7e8e7e80000"
   },
   {
    "jp_offset": "0x83fc",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "只恨那一人或许就能了结！！",
-   "zh_hex": "15e8bae4d0ec06e7ece81ce9b5e6f5e94feb56e80deb30e7e8e7e80000"
+   "zh_hex": "15e8bbe4d0ec07e7ece81ce9b6e6f5e950eb57e80deb31e7e8e7e80000"
   },
   {
    "jp_offset": "0x841a",
    "jp_len": 20,
    "kind": "dialogue",
    "zh_text": "可她、是个温柔的女人……",
-   "zh_hex": "15e8bde45302ea14e7f8ea8fea3deadfe91de81c09090000"
+   "zh_hex": "15e8bee45302ea16e7f8ea90ea3eeae0e91ee81c09090000"
   },
   {
    "jp_offset": "0x842e",
    "jp_len": 38,
    "kind": "dialogue",
    "zh_text": "每当她流露出那种、唯有富饶之地养出的{00}自然天性！！",
-   "zh_hex": "15ea67c4e453ea82ec47afec06eb0302e413ea22e478e793e805bfe3a7afeadf00abeaa5e911e99d0606000000000000000000"
+   "zh_hex": "15ea68c4e453ea83ec48afec07eb0402e413ea23e478e793e805bfe3a7afeae000abeaa6e912e99e0606000000000000000000"
   },
   {
    "jp_offset": "0x8454",
    "jp_len": 26,
    "kind": "dialogue",
    "zh_text": "我就觉得、自己是何等的卑微可悲！！",
-   "zh_hex": "15e9b4e94feba2e98e02eb5de95fea14e83ceb16eadfe3d7e990e8bde9a6e7e8e7e80000"
+   "zh_hex": "15e9b5e950eba3e98f02eb5ee960ea16e83ceb17eae0e3d7e991e8bee9a7e7e8e7e80000"
   },
   {
    "jp_offset": "0x846e",
    "jp_len": 38,
    "kind": "dialogue",
    "zh_text": "那、无异于否定我一手建立的世界！否定{00}我的一切！",
-   "zh_hex": "15ec0602ea0ce4ade811e8cce937e9b4e7ece9bae4aceb0feadfe7f4ead5e7e8e8cce93700e9b4eadfe7ece3bae7e80000"
+   "zh_hex": "15ec0702ea0de4ade811e8cde938e9b5e7ece9bbe4aceb10eae0e7f4ead6e7e8e8cde93800e9b5eae0e7ece3bae7e80000"
   },
   {
    "jp_offset": "0x8494",
    "jp_len": 33,
    "kind": "dialogue",
    "zh_text": "所以要毁灭！毁灭否定我的一切！！",
-   "zh_hex": "15e9b8e824eb9dea65ea9b06ea65ea9be8cce9378beadf87e3ba060600000000"
+   "zh_hex": "15e9b9e824eb9eea66ea9c06ea66ea9ce8cde9388beae087e3ba060600000000"
   },
   {
    "jp_offset": "0x84b5",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "我要把这世上的一切、{00}都变得和木星一模一样！！",
-   "zh_hex": "15e9b4eb9de9c2ebebe7f4e7efeadfe7ece3ba0200ec0be8b4e98ee8d5ea26ea13e7ecea53e7ecea43e7e8e7e80000"
+   "zh_hex": "15e9b5eb9ee9c3ebece7f4e7efeae0e7ece3ba0200ec0ce8b5e98fe8d6ea27ea14e7ecea54e7ecea44e7e8e7e80000"
   },
   {
    "jp_offset": "0x84e2",
@@ -1553,14 +1553,14 @@
    "jp_offset": "0x84e3",
    "jp_len": 29,
    "kind": "script",
-   "zh_hex": "153302000115e94f02e94fe8e6e7fdebebe803eaa2e80f02e840e656eaa5e8b2e88ee80debebea4300e7ece8f0e9b6e80e0909e7e8050000"
+   "zh_hex": "153302000115e95002e950e8e7e7fdebece803eaa3e80f02e840e656eaa6e8b3e88ee80debecea4400e7ece8f1e9b7e80e0909e7e8050000"
   },
   {
    "jp_offset": "0x8500",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "杜加奇！",
-   "zh_hex": "15ea31e88ce918060000"
+   "zh_text": "克拉克斯杜加奇……！",
+   "zh_hex": "15e859e9cbe859ea06ea32e88ce9190909060000"
   },
   {
    "jp_offset": "0x852c",
@@ -1572,14 +1572,14 @@
    "jp_offset": "0x852d",
    "jp_len": 22,
    "kind": "script",
-   "zh_hex": "153302000115e8d7e8d7e8d7e7e8e8d3e8d7e8d7e8d7e8d7e8d7e7e8e7e80000"
+   "zh_hex": "153302000115e8d8e8d8e8d8e7e8e8d4e8d8e8d8e8d8e8d8e8d8e7e8e7e80000"
   },
   {
    "jp_offset": "0x8543",
    "jp_len": 20,
    "kind": "dialogue",
    "zh_text": "还没完！这种程度算什么！！",
-   "zh_hex": "15ebeaea75e93306ebebeb03eb08e979eb19e369e80306060000000000"
+   "zh_hex": "15ebebea76e93406ebeceb04eb09e97aeb1ae369e80306060000000000"
   },
   {
    "jp_offset": "0x8578",
@@ -1591,21 +1591,21 @@
    "jp_offset": "0x8579",
    "jp_len": 29,
    "kind": "script",
-   "zh_hex": "153302000115e369e803b4eb1eeadfeaeaea5aea27d9060500e369e803bf95ea0cd8e6f606050000"
+   "zh_hex": "153302000115e369e803b4eb1feae0eaebea5bea28d9060500e369e803bf95ea0dd8e6f606050000"
   },
   {
    "jp_offset": "0x8596",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "那种东西、不过是花言巧语罢了！！",
-   "zh_hex": "15ec06eb03e7f6eb9c02e7f1ebe5ea14e6bdeba5e498e6ffe683e80de7e8e7e80000"
+   "zh_hex": "15ec07eb04e7f6eb9d02e7f1ebe6ea16e6bdeba6e498e6ffe683e80de7e8e7e80000"
   },
   {
    "jp_offset": "0x85a7",
    "jp_len": 26,
    "kind": "dialogue",
    "zh_text": "老夫真心渴求不已的、{00}只有一样！！",
-   "zh_hex": "15eb46e913eaeae992e5c9e5a2e7f1e960eadf0200e8baea2287ea43060600000000000000"
+   "zh_hex": "15eb47e914eaebe993e5c9e5a2e7f1e961eae00200e8bbea2387ea44060600000000000000"
   },
   {
    "jp_offset": "0x85e0",
@@ -1617,49 +1617,49 @@
    "jp_offset": "0x85e1",
    "jp_len": 17,
    "kind": "script",
-   "zh_hex": "153302000115e377e4e4e98ee753e7e8e7e80000"
+   "zh_hex": "153302000115e377e4e4e98fe753e7e8e7e80000"
   },
   {
    "jp_offset": "0x8623",
    "jp_len": 9,
    "kind": "dialogue",
    "zh_text": "贝尔纳黛特……",
-   "zh_hex": "15ebbfe94beb2aec71eab109090000"
+   "zh_hex": "15ebc0e94ceb2bec72eab209090000"
   },
   {
    "jp_offset": "0x862c",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "说到底、一切的一切、{00}都是人类自己造出来的啊……",
-   "zh_hex": "15ebb7e881e97602e7ece3baeadfe7ece3ba0200ec0bea14e81ceb1eeb5de95febfde875ea34eadfe41709090000"
+   "zh_hex": "15ebb8e881e97702e7ece3baeae0e7ece3ba0200ec0cea16e81ceb1feb5ee960ebfee875ea35eae0e41709090000"
   },
   {
    "jp_offset": "0x8648",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "纷争也好、憎恨也罢……",
-   "zh_hex": "15e670e80ee809e91e02e9b0e4d0e809e68309090000"
+   "zh_hex": "15e670e80ee809e91f02e9b1e4d0e809e68309090000"
   },
   {
    "jp_offset": "0x8654",
    "jp_len": 33,
    "kind": "dialogue",
    "zh_text": "虽然既悲哀又痛苦、但我却觉得、{00}这样反倒正好",
-   "zh_hex": "15eb8beaa5e555e9a6e407e3e5e619eb6d02e836e9b4e3deeba2e98e0200ebebea43e8b1e84aea5ae91e0000"
+   "zh_hex": "15eb8ceaa6e555e9a7e407e3e5e619eb6e02e836e9b5e3deeba3e98f0200ebecea44e8b2e84aea5be91f0000"
   },
   {
    "jp_offset": "0x8675",
    "jp_len": 40,
    "kind": "dialogue",
    "zh_text": "我想、那一定意味着、{00}在迎接新时代之前……",
-   "zh_hex": "15e9b4e4e402ec06e7ece937e9abe3fee6290200e8eee749e9ddea06ea0fe822e805e88509090000"
+   "zh_hex": "15e9b5e4e402ec07e7ece938e9ace3fee6290200e8efe749e9deea07ea10e822e805e88509090000"
   },
   {
    "jp_offset": "0x869d",
    "jp_len": 35,
    "kind": "dialogue",
    "zh_text": "身为人类、还有些事能做、{00}也必须去做……我是这么想的……",
-   "zh_hex": "15ebd4e7fdb4eb1e02ebeaea22e814a9eb56e8500200e809e993e789e8ace85009098bea14ebebe803e4e4eadf09090000000000"
+   "zh_hex": "15ebd5e7fdb4eb1f02ebebea23e814a9eb57e8500200e809e994e789e8ade85009098bea16ebece803e4e4eae009090000000000"
   },
   {
    "jp_offset": "0x86d4",
@@ -1671,28 +1671,28 @@
    "jp_offset": "0x86d5",
    "jp_len": 24,
    "kind": "script",
-   "zh_hex": "153302000115e8d2e8d2e8d70909e8d3e8d7e8d7e8d7e8d709090000"
+   "zh_hex": "153302000115e8d3e8d3e8d80909e8d4e8d8e8d8e8d8e8d809090000"
   },
   {
    "jp_offset": "0x86f7",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "我渴求的……",
-   "zh_hex": "15e9b4e5c9e5a2eadf09090000"
+   "zh_hex": "15e9b5e5c9e5a2eae009090000"
   },
   {
    "jp_offset": "0x8712",
    "jp_len": 13,
    "kind": "dialogue",
    "zh_text": "哈哈哈……没错……",
-   "zh_hex": "15e8d7e8d7e8d70909ea75ec2009090000"
+   "zh_hex": "15e8d8e8d8e8d80909ea76ec2109090000"
   },
   {
    "jp_offset": "0x8729",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "地、地球……要烧起来了……{00}一切都将消失……",
-   "zh_hex": "15e8ef02e8efeac40909eb9deaa3ebccea34e80d090900e7ece3baec0be946ea8be91409090000"
+   "zh_hex": "15e8f002e8f0eac50909eb9eeaa4ebcdea35e80d090900e7ece3baec0ce947ea8ce91609090000"
   },
   {
    "jp_offset": "0x876c",
@@ -1704,14 +1704,14 @@
    "jp_offset": "0x876d",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "1533020001150909e859e9cae859ea05e7e1ea31e88ce9180000"
+   "zh_hex": "1533020001150909e859e9cbe859ea06e7e1ea32e88ce9190000"
   },
   {
    "jp_offset": "0x8786",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "哪怕只是幻象、我也绝不会让你看到那种{00}景象",
-   "zh_hex": "15e40ee4c6e8baea14e49febbd02e9b4e809eb32e7f1e82febabe840eae9e881ec06eb0300e563ebbd0000"
+   "zh_hex": "15e40ee4c6e8bbea16e49febbe02e9b5e809eb33e7f1e82febace840eaeae881ec07eb0400e563ebbe0000"
   },
   {
    "jp_offset": "0x87d3",
@@ -1723,14 +1723,14 @@
    "jp_offset": "0x87d4",
    "jp_len": 29,
    "kind": "script",
-   "zh_hex": "1533020001150c0909eb61ea88ea0de995e7b9e7bce7b9e7ba0d0000"
+   "zh_hex": "1533020001150c0909eb62ea89ea0ee996e7b9e7bce7b9e7ba0d0000"
   },
   {
    "jp_offset": "0x87fb",
    "jp_len": 36,
    "kind": "dialogue",
    "zh_text": "『在卫星轨道上与杜加奇率领的木星军的{00}决战结束后、我们……』",
-   "zh_hex": "150ce8eee8a3b5ebd6ec01b2e7f2ea31e88ce918eabaec56eadfd4b5e869eadf00e86de9b6eb30ea32e8c8028be82509090d00000000000000"
+   "zh_hex": "150ce8efe8a3b5ebd7ec02b2e7f2ea32e88ce919eabbec57eae0d4b5e869eae000e86de9b7eb31ea33e8c9028be82509090d00000000000000"
   },
   {
    "jp_offset": "0x88af",
@@ -1742,7 +1742,7 @@
    "jp_offset": "0x88b0",
    "jp_len": 18,
    "kind": "script",
-   "zh_hex": "153302000115e963eb79eab10909e840ebeae8eeebebe853e4170000"
+   "zh_hex": "153302000115e964eb7aeab20909e840ebebe8efebece853e4170000"
   },
   {
    "jp_offset": "0x88eb",
@@ -1754,7 +1754,7 @@
    "jp_offset": "0x88ec",
    "jp_len": 14,
    "kind": "script",
-   "zh_hex": "153302000115e417e41702ea14ec30e923eb3de4170000"
+   "zh_hex": "153302000115e417e41702ea16ec31e924eb3ee4170000"
   },
   {
    "jp_offset": "0x8923",
@@ -1766,7 +1766,7 @@
    "jp_offset": "0x8924",
    "jp_len": 35,
    "kind": "script",
-   "zh_hex": "153302000115e821e825e499e7f1e90febb4e875e8b2e80de8cd02e840e7f1e8ace74ee74ee821e82500e8ca050000"
+   "zh_hex": "153302000115e821e825e499e7f1e910ebb5e875e8b3e80de8ce02e840e7f1e8ade74ee74ee821e82500e8cb050000"
   },
   {
    "jp_offset": "0x8970",
@@ -1778,14 +1778,14 @@
    "jp_offset": "0x8971",
    "jp_len": 35,
    "kind": "script",
-   "zh_hex": "153302000115eb8bebb7ea14e971e69de83fe9b6ebe502e836e821e825eb2ee985ea14eb97e986e83f00ea88eae4ebf2e9d6eadfe81c0000"
+   "zh_hex": "153302000115eb8cebb8ea16e972e69de83fe9b7ebe602e836e821e825eb2fe986ea16eb98e987e83f00ea89eae5ebf3e9d7eae0e81c0000"
   },
   {
    "jp_offset": "0x899e",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "我们这些当兵的、总不好出面相送吧",
-   "zh_hex": "15e9b4e825ebebe814e986e861eadf02e99ee7f1e91ee875ec4ceae7e74ee8cd0000"
+   "zh_hex": "15e9b5e825ebece814e987e861eae002e99fe7f1e91fe875ec4deae8e74ee8ce0000"
   },
   {
    "jp_offset": "0x89e0",
@@ -1797,7 +1797,7 @@
    "jp_offset": "0x89e1",
    "jp_len": 18,
    "kind": "script",
-   "zh_hex": "153302000115a7e816b8ec1ee8ca09090000"
+   "zh_hex": "153302000115a7e816b8ec1fe8cb09090000"
   },
   {
    "jp_offset": "0x8a1f",
@@ -1809,14 +1809,14 @@
    "jp_offset": "0x8a20",
    "jp_len": 14,
    "kind": "script",
-   "zh_hex": "153302000115ec17e874e979e857eacce7e4e7e4e7e80000"
+   "zh_hex": "153302000115ec18e874e97ae857eacde7e4e7e4e7e80000"
   },
   {
    "jp_offset": "0x8a38",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "这台高达、真的可以送给我们吗？",
-   "zh_hex": "15ebebe8beec64ebe402eaeaeadfe8bde824e74eeb31e9b4e825e8ca050000"
+   "zh_hex": "15ebece8bfec65ebe502eaebeae0e8bee824e74eeb32e9b5e825e8cb050000"
   },
   {
    "jp_offset": "0x8a7d",
@@ -1828,7 +1828,7 @@
    "jp_offset": "0x8a7e",
    "jp_len": 22,
    "kind": "script",
-   "zh_hex": "1533020001150909e417e41702e8b1ea5ae960eb2feacde7f1e629e80d0000"
+   "zh_hex": "1533020001150909e417e41702e8b2ea5be961eb30eacee7f1e629e80d0000"
   },
   {
    "jp_offset": "0x8abd",
@@ -1840,7 +1840,7 @@
    "jp_offset": "0x8abe",
    "jp_len": 27,
    "kind": "script",
-   "zh_hex": "1533020001150909eb9dec01e880e80de3fd02ec17e874e979e857eacc02ebbfe9cae949e9250009090000"
+   "zh_hex": "1533020001150909eb9eec02e880e80de3fd02ec18e874e97ae857eacd02ebc0e9cbe94ae9260009090000"
   },
   {
    "jp_offset": "0x8b02",
@@ -1852,7 +1852,7 @@
    "jp_offset": "0x8b03",
    "jp_len": 21,
    "kind": "script",
-   "zh_hex": "153302000115e9bdea69e81302ebeaea22ebbfe94beb2aec71eab102e840e825e38cec0beb9de84600ec13e40d0000"
+   "zh_hex": "153302000115e9beea6ae81302ebebea23ebc0e94ceb2bec72eab202e840e825e38cec0ceb9ee84600ec14e40d0000"
   },
   {
    "jp_offset": "0x8b30",
@@ -1864,7 +1864,7 @@
    "jp_offset": "0x8b31",
    "jp_len": 39,
    "kind": "script",
-   "zh_hex": "153302000106010006dc001399153302000215e9bdea69e813e840e82502e9dde7f0ea34e9bceb19e4c5e803e3c8050000"
+   "zh_hex": "153302000106010006dc001399153302000215e9beea6ae813e840e82502e9dee7f0ea35e9bdeb1ae4c5e803e3c8050000"
   },
   {
    "jp_offset": "0x8b81",
@@ -1876,21 +1876,21 @@
    "jp_offset": "0x8b82",
    "jp_len": 30,
    "kind": "script",
-   "zh_hex": "153302000115e9b4e82502e9bceb19e868e8ace7ecea56e930e9360000"
+   "zh_hex": "153302000115e9b5e82502e9bdeb1ae868e8ade7ecea57e931e9370000"
   },
   {
    "jp_offset": "0x8baa",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "然后、想去确认",
-   "zh_hex": "15eaa5e8c802e4e4e8aceaf3eba90000"
+   "zh_hex": "15eaa6e8c902e4e4e8adeaf4ebaa0000"
   },
   {
    "jp_offset": "0x8bc5",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "去确认、人究竟能不能以人的身份、{00}和宇宙好好相处……",
-   "zh_hex": "15e8aceaf3eba902e81ceb0be656eb56e7f1eb56e824e81ceadfebd4e8290200e8d5e930e936e91ee91eeae7e90a09090000"
+   "zh_hex": "15e8adeaf4ebaa02e81ceb0ce656eb57e7f1eb57e824e81ceae0ebd5e8290200e8d6e931e937e91fe91feae8e90b09090000"
   },
   {
    "jp_offset": "0x8c06",
@@ -1902,7 +1902,7 @@
    "jp_offset": "0x8c07",
    "jp_len": 13,
    "kind": "script",
-   "zh_hex": "15330200011509ea14e8ca0000"
+   "zh_hex": "15330200011509ea16e8cb0000"
   },
   {
    "jp_offset": "0x8c3d",
@@ -1914,7 +1914,7 @@
    "jp_offset": "0x8c3e",
    "jp_len": 24,
    "kind": "script",
-   "zh_hex": "153302000115ec06ec17e874e979e840e3fd02e4c5e803e9bceb19050000"
+   "zh_hex": "153302000115ec07ec18e874e97ae840e3fd02e4c5e803e9bdeb1a050000"
   },
   {
    "jp_offset": "0x8c7f",
@@ -1926,14 +1926,14 @@
    "jp_offset": "0x8c80",
    "jp_len": 18,
    "kind": "script",
-   "zh_hex": "1533020001158be8ca05ea14e41709090000"
+   "zh_hex": "1533020001158be8cb05ea16e41709090000"
   },
   {
    "jp_offset": "0x8c9c",
    "jp_len": 35,
    "kind": "dialogue",
    "zh_text": "走走山路、尝尝雨露、{00}再抱着心爱的女人……",
-   "zh_hex": "15ebcbebcbe95aebd202e480e480ec41ec470200e868e50de629e992eaaaeadfb0b4090900000000"
+   "zh_hex": "15ebccebcce95bebd302e480e480ec42ec480200e868e50de629e993eaabeae0b0b4090900000000"
   },
   {
    "jp_offset": "0x8d20",
@@ -1945,14 +1945,14 @@
    "jp_offset": "0x8d21",
    "jp_len": 24,
    "kind": "script",
-   "zh_hex": "153302000115e9b4e82fe8680909e91ee91ee8efe4e4e7ece4e40000"
+   "zh_hex": "153302000115e9b5e82fe8680909e91fe91fe8f0e4e4e7ece4e40000"
   },
   {
    "jp_offset": "0x8d43",
    "jp_len": 31,
    "kind": "dialogue",
    "zh_text": "想想人原本到底是什么……{00}反正时间多的是",
-   "zh_hex": "15e4e4e4e4e81ce8abea29e881e976ea14e369e803090900e8b1ea5aea0fec2ae90feadfea140000"
+   "zh_hex": "15e4e4e4e4e81ce8acea2ae881e977ea16e369e803090900e8b2ea5bea10ec2be910eae0ea160000"
   },
   {
    "jp_offset": "0x8d8b",
@@ -1964,7 +1964,7 @@
    "jp_offset": "0x8d8c",
    "jp_len": 13,
    "kind": "script",
-   "zh_hex": "1533020001150909ea14e4170000"
+   "zh_hex": "1533020001150909ea16e4170000"
   },
   {
    "jp_offset": "0x8dc2",
@@ -1976,7 +1976,7 @@
    "jp_offset": "0x8dc3",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "153302000115e417e4170909ea75ec200000"
+   "zh_hex": "153302000115e417e4170909ea76ec210000"
   },
   {
    "jp_offset": "0x8e36",
@@ -1988,7 +1988,7 @@
    "jp_offset": "0x8e37",
    "jp_len": 29,
    "kind": "script",
-   "zh_hex": "1533020001063f0013d4163302000115e58fe749e8e5ea340909eb9ce963e8590000"
+   "zh_hex": "1533020001063f0013d4163302000115e58fe749e8e6ea350909eb9de964e8590000"
   },
   {
    "jp_offset": "0x8e6c",
@@ -2000,7 +2000,7 @@
    "jp_offset": "0x8e6d",
    "jp_len": 31,
    "kind": "script",
-   "zh_hex": "153302000106010006dc0013991533020002150909e58fe749e8e5ea3402e903eb9ceb7709090000"
+   "zh_hex": "153302000106010006dc0013991533020002150909e58fe749e8e6ea3502e904eb9deb7809090000"
   },
   {
    "jp_offset": "0x8ec8",
@@ -2012,14 +2012,14 @@
    "jp_offset": "0x8ec9",
    "jp_len": 14,
    "kind": "script",
-   "zh_hex": "1533020001150909e9dae90fe857eacc0000"
+   "zh_hex": "1533020001150909e9dbe910e857eacd0000"
   },
   {
    "jp_offset": "0x8ee1",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "木星那边的事……就拜托你了",
-   "zh_hex": "15ea26ea13ec06ebe3eadfe80f0909e94fe9cbe9bde840e80d0000"
+   "zh_hex": "15ea27ea14ec07ebe4eae0e80f0909e950e9cce9bee840e80d0000"
   },
   {
    "jp_offset": "0x8f0a",
@@ -2031,14 +2031,14 @@
    "jp_offset": "0x8f0b",
    "jp_len": 48,
    "kind": "script",
-   "zh_hex": "15330200010601000642001399153302000215eb16e9b4e825ebebebe3eadfec58e916e7ecebe502ec5ce7efe94fe82fe72aebe5e8ac00eadf0000"
+   "zh_hex": "15330200010601000642001399153302000215eb17e9b5e825ebecebe4eae0ec59e917e7ecebe602ec5de7efe950e82fe72aebe6e8ad00eae00000"
   },
   {
    "jp_offset": "0x8f45",
    "jp_len": 10,
    "kind": "dialogue",
    "zh_text": "在那之前……",
-   "zh_hex": "15e8eeec06e805e88509090000"
+   "zh_hex": "15e8efec07e805e88509090000"
   },
   {
    "jp_offset": "0x8f78",
@@ -2050,7 +2050,7 @@
    "jp_offset": "0x8f79",
    "jp_len": 18,
    "kind": "script",
-   "zh_hex": "1533020001150909e417e41702e365eb31e9b4e8cd0000"
+   "zh_hex": "1533020001150909e417e41702e365eb32e9b5e8ce0000"
   },
   {
    "jp_offset": "0x8fa3",
@@ -2062,7 +2062,7 @@
    "jp_offset": "0x8fa4",
    "jp_len": 53,
    "kind": "script",
-   "zh_hex": "1533020001060100066a001399153302000215eb97ebebe8f0e9b6e80eea65e9dbeadfea26ea13e8eb0909e9b4e7ece937e82fec1300e4aceb31e840e825eae90000"
+   "zh_hex": "1533020001060100066a001399153302000215eb98ebece8f1e9b7e80eea66e9dceae0ea27ea14e8ec0909e9b5e7ece938e82fec1400e4aceb32e840e825eaea0000"
   },
   {
    "jp_offset": "0x9002",
@@ -2074,7 +2074,7 @@
    "jp_offset": "0x9003",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "153302000115e8d9e8d909090000"
+   "zh_hex": "153302000115e8dae8da09090000"
   },
   {
    "jp_offset": "0x904c",
@@ -2086,7 +2086,7 @@
    "jp_offset": "0x904d",
    "jp_len": 37,
    "kind": "script",
-   "zh_hex": "1533020001150909e942e7f1ebcce41702eb77e92802e3e5eb9de9c2e840e7ece7f8e81cead600e7f0e80d0000"
+   "zh_hex": "1533020001150909e943e7f1ebcde41702eb78e92902e3e5eb9ee9c3e840e7ece7f8e81cead700e7f0e80d0000"
   },
   {
    "jp_offset": "0x9094",
@@ -2098,14 +2098,14 @@
    "jp_offset": "0x9095",
    "jp_len": 46,
    "kind": "script",
-   "zh_hex": "153302000106010006690013991533020002150909e7f102ea75e85feb22eadf02e903e9cae949e925ebb7e453e82feaa6ec5300e9b4eadf0000"
+   "zh_hex": "153302000106010006690013991533020002150909e7f102ea76e85feb23eae002e904e9cbe94ae926ebb8e453e82feaa7ec5400e9b5eae00000"
   },
   {
    "jp_offset": "0x90cd",
    "jp_len": 13,
    "kind": "dialogue",
    "zh_text": "所以、哥哥……",
-   "zh_hex": "15e9b8e82402e8d9e8d909090000"
+   "zh_hex": "15e9b9e82402e8dae8da09090000"
   },
   {
    "jp_offset": "0x9103",
@@ -2117,7 +2117,7 @@
    "jp_offset": "0x9104",
    "jp_len": 17,
    "kind": "script",
-   "zh_hex": "153302000115eb9de564ea0fe879e880e7ece777e80de3fd02eb77e9280000"
+   "zh_hex": "153302000115eb9ee564ea10e879e880e7ece777e80de3fd02eb78e9290000"
   },
   {
    "jp_offset": "0x913e",
@@ -2129,7 +2129,7 @@
    "jp_offset": "0x913f",
    "jp_len": 23,
    "kind": "script",
-   "zh_hex": "153302000115e7ecebd2ec52ec580909e8d9e8d90000"
+   "zh_hex": "153302000115e7ecebd3ec53ec590909e8dae8da0000"
   },
   {
    "jp_offset": "0x917f",
@@ -2141,7 +2141,7 @@
    "jp_offset": "0x9180",
    "jp_len": 18,
    "kind": "script",
-   "zh_hex": "153302000115e4250909e9b4e875e8b2e80d0000"
+   "zh_hex": "153302000115e4250909e9b5e875e8b3e80d0000"
   },
   {
    "jp_offset": "0x91bb",
@@ -2153,7 +2153,7 @@
    "jp_offset": "0x91bc",
    "jp_len": 17,
    "kind": "script",
-   "zh_hex": "153302000115e4c2e933e80de8ca02e963eb79eab1050000"
+   "zh_hex": "153302000115e4c2e934e80de8cb02e964eb7aeab2050000"
   },
   {
    "jp_offset": "0x91ec",
@@ -2165,7 +2165,7 @@
    "jp_offset": "0x91ed",
    "jp_len": 30,
    "kind": "script",
-   "zh_hex": "153302000115ec13eb9deadfe9fde82602e910e6b2ec0be960e90ae606e933e80d0000"
+   "zh_hex": "153302000115ec14eb9eeae0e9fee82602e911e6b2ec0ce961e90be606e934e80d0000"
   },
   {
    "jp_offset": "0x922a",
@@ -2177,7 +2177,7 @@
    "jp_offset": "0x922b",
    "jp_len": 13,
    "kind": "script",
-   "zh_hex": "153302000115e963eb79eab1eb62ec25e7e80000"
+   "zh_hex": "153302000115e964eb7aeab2eb63ec26e7e80000"
   },
   {
    "jp_offset": "0x9250",
@@ -2189,7 +2189,7 @@
    "jp_offset": "0x9251",
    "jp_len": 44,
    "kind": "script",
-   "zh_hex": "153302000106010006b7001399153302000215ead0e574ec06ebe3eadfe9f0e524e95de83f02e809e910e6b2ec0be4aee933e80d0000"
+   "zh_hex": "153302000106010006b7001399153302000215ead1e574ec07ebe4eae0e9f1e524e95ee83f02e809e911e6b2ec0ce4aee934e80d0000"
   },
   {
    "jp_offset": "0x92a6",
@@ -2201,14 +2201,14 @@
    "jp_offset": "0x92a7",
    "jp_len": 13,
    "kind": "script",
-   "zh_hex": "1533020001150909ea14e8ca0000"
+   "zh_hex": "1533020001150909ea16e8cb0000"
   },
   {
    "jp_offset": "0x92d1",
    "jp_len": 32,
    "kind": "dialogue",
    "zh_text": "也要和拉·凯拉姆告别了啊……{00}看似漫长、却又转眼即逝……",
-   "zh_hex": "15e809eb9de8d5e9cae7e1e874e9cae923e3fae880e80de417090900eae9e37de5d7ec2502e3dee3e5ebd7eaebe8a6e75209090000"
+   "zh_hex": "15e809eb9ee8d6e9cbe7e1e874e9cbe924e3fae880e80de417090900eaeae37de5d7ec2602e3dee3e5ebd8eaece8a6e75209090000"
   },
   {
    "jp_offset": "0x9310",
@@ -2220,14 +2220,14 @@
    "jp_offset": "0x9311",
    "jp_len": 32,
    "kind": "script",
-   "zh_hex": "1533020001150909ec38e991e7e1ebbfe94bebebea43eadfec0aec2b02e91fe81ee960eb2fe7f100e868ec44eb9de80d0000"
+   "zh_hex": "1533020001150909ec39e992e7e1ebc0e94cebecea44eae0ec0bec2c02e920e81ee961eb30e7f100e868ec45eb9ee80d0000"
   },
   {
    "jp_offset": "0x933b",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "拉·凯拉姆、已经充分完成了它的使命",
-   "zh_hex": "15e9cae7e1e874e9cae92302e960eb2fe856e879e933e9b3e80de92feadfe841e8d40000"
+   "zh_hex": "15e9cbe7e1e874e9cbe92402e961eb30e856e879e934e9b4e80de930eae0e841e8d50000"
   },
   {
    "jp_offset": "0x9376",
@@ -2239,21 +2239,21 @@
    "jp_offset": "0x9377",
    "jp_len": 14,
    "kind": "script",
-   "zh_hex": "1533020001150909ea14e4170000"
+   "zh_hex": "1533020001150909ea16e4170000"
   },
   {
    "jp_offset": "0x938f",
    "jp_len": 23,
    "kind": "dialogue",
    "zh_text": "队里的伙伴们、也都开始各走各的路了",
-   "zh_hex": "15ec2bec12eadfe82ee37ae82502e809ec0be97ce924e8c3ebcbe8c3eadfebd2e80d0000"
+   "zh_hex": "15ec2cec13eae0e82ee37ae82502e809ec0ce97de925e8c4ebcce8c4eae0ebd3e80d0000"
   },
   {
    "jp_offset": "0x93b0",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "我们也不能、总停留在过去",
-   "zh_hex": "15e9b4e825e809e7f1eb5602e99ee393ead6e8eeebe5e8ac0000"
+   "zh_hex": "15e9b5e825e809e7f1eb5702e99fe393ead7e8efebe6e8ad0000"
   },
   {
    "jp_offset": "0x93ec",
@@ -2265,7 +2265,7 @@
    "jp_offset": "0x93ed",
    "jp_len": 18,
    "kind": "script",
-   "zh_hex": "153302000115e963eb79eab1e840e9dde7f0ea34e3fd0909050000"
+   "zh_hex": "153302000115e964eb7aeab2e840e9dee7f0ea35e3fd0909050000"
   },
   {
    "jp_offset": "0x941e",
@@ -2277,14 +2277,14 @@
    "jp_offset": "0x941f",
    "jp_len": 20,
    "kind": "script",
-   "zh_hex": "153302000115e564ea0fe857e850e850e9fde694e95de83fe8cd0000"
+   "zh_hex": "153302000115e564ea10e857e850e850e9fee694e95ee83fe8ce0000"
   },
   {
    "jp_offset": "0x943d",
    "jp_len": 32,
    "kind": "dialogue",
    "zh_text": "等处理完那些、嗯……就退了役、开家店{00}什么的吧",
-   "zh_hex": "15eb16e90ae606e933ec06e81402e4250909e94febf3e80de4b702e97ce93ce4a600e369e803eadfe8cd0000"
+   "zh_hex": "15eb17e90be606e934ec07e81402e4250909e950ebf4e80de4b702e97de93de4a600e369e803eae0e8ce0000"
   },
   {
    "jp_offset": "0x947c",
@@ -2296,7 +2296,7 @@
    "jp_offset": "0x947d",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "153302000115e840eb9de97ce4a6050000"
+   "zh_hex": "153302000115e840eb9ee97de4a6050000"
   },
   {
    "jp_offset": "0x94ab",
@@ -2308,7 +2308,7 @@
    "jp_offset": "0x94ac",
    "jp_len": 36,
    "kind": "script",
-   "zh_hex": "153302000115e4e4e97ce93ce949e790e3e002e8d5eb1deb79e7ecebcce91ee91eeb2fe6ca0000"
+   "zh_hex": "153302000115e4e4e97de93de94ae790e3e002e8d6eb1eeb7ae7ecebcde91fe91feb30e6ca0000"
   },
   {
    "jp_offset": "0x94e8",
@@ -2320,14 +2320,14 @@
    "jp_offset": "0x94e9",
    "jp_len": 41,
    "kind": "script",
-   "zh_hex": "1533020001060100060a001399153302000215ea14e8ca0909ec06eb16e840e97ce80de4a602ebade98ee3fae6fae9b4e7ece9090000"
+   "zh_hex": "1533020001060100060a001399153302000215ea16e8cb0909ec07eb17e840e97de80de4a602ebaee98fe3fae6fae9b5e7ece90a0000"
   },
   {
    "jp_offset": "0x951c",
    "jp_len": 20,
    "kind": "dialogue",
    "zh_text": "我会带着倩恩、去你那儿露个脸的",
-   "zh_hex": "158be82fe49ce629e84ce9a102e8ace840ec06e853ec47e7f8e6a6eadf000000"
+   "zh_hex": "158be82fe49ce629e84ce9a202e8ade840ec07e853ec48e7f8e6a6eae0000000"
   },
   {
    "jp_offset": "0x9548",
@@ -2339,7 +2339,7 @@
    "jp_offset": "0x9549",
    "jp_len": 35,
    "kind": "script",
-   "zh_hex": "1533020001060200063b001399153302000215e881ec06ea0fe84b02e8bde98ee91ee91eebb8e9b4e825e7ecec54e40d050000"
+   "zh_hex": "1533020001060200063b001399153302000215e881ec07ea10e84b02e8bee98fe91fe91febb9e9b5e825e7ecec55e40d050000"
   },
   {
    "jp_offset": "0x9597",
@@ -2351,28 +2351,28 @@
    "jp_offset": "0x9598",
    "jp_len": 47,
    "kind": "script",
-   "zh_hex": "1533020001150ceb4cec07e7f2ea21eac4e351e9f4e977ec2a02e7fde9b3eb0feb33e7ece9f4e97700eb49ebaeeadfe65fe90bea2cea3809090d0000"
+   "zh_hex": "1533020001150ceb4dec08e7f2ea22eac5e351e9f5e978ec2b02e7fde9b4eb10eb34e7ece9f5e97800eb4aebafeae0e65fe90cea2dea3909090d0000"
   },
   {
    "jp_offset": "0x960c",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "明明战斗都结束这么久了、{00}可胡索却还……",
-   "zh_hex": "15ea11ea11e9b6e9feec0beb30ea32ebebe803e355e80d0200e8bdeb54eb24e3deebea09090000"
+   "zh_hex": "15ea12ea12e9b7e9ffec0ceb31ea33ebece803e355e80d0200e8beeb55eb25e3deebeb09090000"
   },
   {
    "jp_offset": "0x968e",
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "……我回来了",
-   "zh_hex": "150909e9b4e8e5ea34e80d0000"
+   "zh_hex": "150909e9b5e8e6ea35e80d0000"
   },
   {
    "jp_offset": "0x971a",
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "……夏克蒂",
-   "zh_hex": "150909e90de859eb820000"
+   "zh_hex": "150909e90ee859eb830000"
   },
   {
    "jp_offset": "0x9739",
@@ -2384,7 +2384,7 @@
    "jp_offset": "0x973a",
    "jp_len": 39,
    "kind": "script",
-   "zh_hex": "153302000106010006d9001399153302000206780006d9001355163302000215eb54eb240909e7e80000"
+   "zh_hex": "153302000106010006d9001399153302000206780006d9001355163302000215eb55eb250909e7e80000"
   },
   {
    "jp_offset": "0x978b",
@@ -2396,35 +2396,35 @@
    "jp_offset": "0x978c",
    "jp_len": 23,
    "kind": "script",
-   "zh_hex": "153302000115eb3de85de7e805e84002e840eaeaeadfeb9debcbe80de8ca050000"
+   "zh_hex": "153302000115eb3ee85de7e805e84002e840eaebeae0eb9eebcce80de8cb050000"
   },
   {
    "jp_offset": "0x97db",
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "……对不起、索希耶小姐",
-   "zh_hex": "150909e942e7f1ebcc02eb24e965eb4be949e9250000"
+   "zh_hex": "150909e943e7f1ebcd02eb25e966eb4ce94ae9260000"
   },
   {
    "jp_offset": "0x9822",
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "唔……",
-   "zh_hex": "15e8db09090000"
+   "zh_hex": "15e8dc09090000"
   },
   {
    "jp_offset": "0x9846",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "罗兰你这大笨蛋！！",
-   "zh_hex": "15eb3de85de840ebebe910e65be6d8e7e8e7e80000"
+   "zh_hex": "15eb3ee85de840ebece911e65be6d8e7e8e7e80000"
   },
   {
    "jp_offset": "0x98eb",
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "真的……好吗？",
-   "zh_hex": "15eaeaeadf0909e91ee8ca050000"
+   "zh_hex": "15eaebeae00909e91fe8cb050000"
   },
   {
    "jp_offset": "0x9953",
@@ -2436,21 +2436,21 @@
    "jp_offset": "0x9954",
    "jp_len": 48,
    "kind": "script",
-   "zh_hex": "153302000106010006cf001360163302000215e8baeb9de8ace80dea21eac402ebefe932e928e91deabce7ece937e82fe952e85be88a00eae7e88feadf0000"
+   "zh_hex": "153302000106010006cf001360163302000215e8bbeb9ee8ade80dea22eac502ebf0e933e929e91eeabde7ece938e82fe953e85be88a00eae8e88feae00000"
   },
   {
    "jp_offset": "0x998e",
    "jp_len": 35,
    "kind": "dialogue",
    "zh_text": "今后、随着黑历史的技术被逐步解明、你{00}的身体也……",
-   "zh_hex": "15e81ee8c802ec39e629ec6fe8a9e8bfeadfe507ea2beb97e751ea5ceba4ea1102e84000eadfebd4e83be80909090000"
+   "zh_hex": "15e81ee8c902ec3ae629ec70e8aae8c0eae0e507ea2ceb98e751ea5deba5ea1202e84000eae0ebd5e83be80909090000"
   },
   {
    "jp_offset": "0x9a53",
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "（走吧……特莱亚）",
-   "zh_hex": "15e7e9ebcbe8cd0909eab1eb79e813e7ea0000"
+   "zh_hex": "15e7e9ebcce8ce0909eab2eb7ae813e7ea0000"
   },
   {
    "jp_offset": "0x9ad0",
@@ -2462,14 +2462,14 @@
    "jp_offset": "0x9ad1",
    "jp_len": 19,
    "kind": "script",
-   "zh_hex": "1533020001150ce8ace9b6e9fe02eaa5e8c8ea80e7f0e8ac0d0000"
+   "zh_hex": "1533020001150ce8ade9b7e9ff02eaa6e8c9ea81e7f0e8ad0d0000"
   },
   {
    "jp_offset": "0x9aee",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "『在那其中、去找到属于你的、最珍贵的{00}东西……』",
-   "zh_hex": "150ce8eeec06e862e7f902e8ace506e881e957e811e840eadf02ea20eac2e71ceadf00e7f6eb9c09090d0000"
+   "zh_hex": "150ce8efec07e862e7f902e8ade506e881e958e811e840eae002ea21eac3e71ceae000e7f6eb9d09090d0000"
   },
   {
    "jp_offset": "0x9b4f",
@@ -2483,7 +2483,7 @@
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "……我已经找到了哦……",
-   "zh_hex": "150909e9b4e960eb2fe506e881e80de40d09090000"
+   "zh_hex": "150909e9b5e961eb30e506e881e80de40d09090000"
   },
   {
    "jp_offset": "0x9c08",
@@ -2507,7 +2507,7 @@
    "jp_offset": "0x9c36",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "153302000115e4c5e803e80de8ca050000"
+   "zh_hex": "153302000115e4c5e803e80de8cb050000"
   },
   {
    "jp_offset": "0x9c64",
@@ -2519,21 +2519,21 @@
    "jp_offset": "0x9c65",
    "jp_len": 17,
    "kind": "script",
-   "zh_hex": "153302000115e87ce4fa02e911e7efe91ee851ea22e369e80309090000"
+   "zh_hex": "153302000115e87ce4fa02e912e7efe91fe851ea23e369e80309090000"
   },
   {
    "jp_offset": "0x9c80",
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "……不、大概是我的错觉吧",
-   "zh_hex": "150909e7f102e910ea51ea14e9b4eadfec20eba2e8cd0000"
+   "zh_hex": "150909e7f102e911ea52ea16e9b5eae0ec21eba3e8ce0000"
   },
   {
    "jp_offset": "0x9ca3",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "那么、迪安娜大人……",
-   "zh_hex": "15ec06e80302ebefe932e928e910e81c09090000"
+   "zh_hex": "15ec07e80302ebf0e933e929e911e81c09090000"
   },
   {
    "jp_offset": "0x9cce",
@@ -2557,7 +2557,7 @@
    "jp_offset": "0x9e61",
    "jp_len": 46,
    "kind": "script",
-   "zh_hex": "15330200010601000616001399153302000215eb18eae6e94fe851ec06e814ea2ce88eeb9aead0e85bec0beacfea31e88ce918ec5fec5e00e629e7ecea43e7e80000"
+   "zh_hex": "15330200010601000616001399153302000215eb19eae7e950e851ec07e814ea2de88eeb9bead1e85bec0cead0ea32e88ce919ec60ec5f00e629e7ecea44e7e80000"
   },
   {
    "jp_offset": "0xb093",
@@ -2585,70 +2585,70 @@
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "导演",
-   "zh_hex": "15e943ea970000"
+   "zh_hex": "15e944ea980000"
   },
   {
    "jp_offset": "0xb157",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "游戏设计",
-   "zh_hex": "15ea91e9b2ebaeeba80000"
+   "zh_hex": "15ea92e9b3ebafeba90000"
   },
   {
    "jp_offset": "0xb18f",
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "剧本",
-   "zh_hex": "15e887ea290000"
+   "zh_hex": "15e887ea2a0000"
   },
   {
    "jp_offset": "0xb1bf",
    "jp_len": 55,
    "kind": "dialogue",
    "zh_text": "程序",
-   "zh_hex": "15eb08e4a50000"
+   "zh_hex": "15eb09e4a50000"
   },
   {
    "jp_offset": "0xb213",
    "jp_len": 52,
    "kind": "dialogue",
    "zh_text": "程序",
-   "zh_hex": "15eb08e4a50000"
+   "zh_hex": "15eb09e4a50000"
   },
   {
    "jp_offset": "0xb263",
    "jp_len": 26,
    "kind": "dialogue",
    "zh_text": "图形总监",
-   "zh_hex": "15e8eae987e99eeae20000"
+   "zh_hex": "15e8ebe988e99feae30000"
   },
   {
    "jp_offset": "0xb297",
    "jp_len": 96,
    "kind": "dialogue",
    "zh_text": "战斗图形",
-   "zh_hex": "15e9b6e9fee8eae9870000"
+   "zh_hex": "15e9b7e9ffe8ebe9880000"
   },
   {
    "jp_offset": "0xb313",
    "jp_len": 78,
    "kind": "dialogue",
    "zh_text": "角色图形、场景图形",
-   "zh_hex": "15eba3eb66e8eae98702e8f0e563e8eae9870000"
+   "zh_hex": "15eba4eb67e8ebe98802e8f1e563e8ebe9880000"
   },
   {
    "jp_offset": "0xb37b",
    "jp_len": 43,
    "kind": "dialogue",
    "zh_text": "事件演出、助理",
-   "zh_hex": "15e80fe826ea97e87502e88fe6060000"
+   "zh_hex": "15e80fe826ea98e87502e88fe6060000"
   },
   {
    "jp_offset": "0xb3c3",
    "jp_len": 31,
    "kind": "dialogue",
    "zh_text": "事件脚本",
-   "zh_hex": "15e80fe826eb59ea290000"
+   "zh_hex": "15e80fe826eb5aea2a0000"
   },
   {
    "jp_offset": "0xb3ff",
@@ -2669,35 +2669,35 @@
    "jp_len": 117,
    "kind": "dialogue",
    "zh_text": "音效、音乐",
-   "zh_hex": "15ec50e9f502ec50e3580000"
+   "zh_hex": "15ec51e9f602ec51e3580000"
   },
   {
    "jp_offset": "0xb573",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "原创机械设计",
-   "zh_hex": "15e8abe87dea2cea4debaeeba80000"
+   "zh_hex": "15e8ace87dea2dea4eebafeba90000"
   },
   {
    "jp_offset": "0xb5ab",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "原创角色设计",
-   "zh_hex": "15e8abe87deba3eb66ebaeeba80000"
+   "zh_hex": "15e8ace87deba4eb67ebafeba90000"
   },
   {
    "jp_offset": "0xb5e3",
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "调试·DREAMS",
-   "zh_hex": "15ebbcebb20411e7d3e7c7e7c313140000"
+   "zh_hex": "15ebbdebb30411e7d3e7c7e7c313140000"
   },
   {
    "jp_offset": "0xb60f",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "开发·VANGUARD",
-   "zh_hex": "15e97ce8b2e7e1e7d7e7c3e7d0e7c9e7d6e7c3e7d3e7c60000"
+   "zh_hex": "15e97de8b3e7e1e7d7e7c3e7d0e7c9e7d6e7c3e7d3e7c60000"
   },
   {
    "jp_offset": "0xb63b",
@@ -2718,21 +2718,21 @@
    "jp_len": 92,
    "kind": "dialogue",
    "zh_text": "特别感谢",
-   "zh_hex": "15eab1e880e9ade70c0000"
+   "zh_hex": "15eab2e880e9aee70c0000"
   },
   {
    "jp_offset": "0xb73b",
    "jp_len": 78,
    "kind": "dialogue",
    "zh_text": "特别感谢",
-   "zh_hex": "15eab1e880e9ade70c0000"
+   "zh_hex": "15eab2e880e9aee70c0000"
   },
   {
    "jp_offset": "0xb7a3",
    "jp_len": 53,
    "kind": "dialogue",
    "zh_text": "特别感谢",
-   "zh_hex": "15eab1e880e9ade70c0000"
+   "zh_hex": "15eab2e880e9aee70c0000"
   },
   {
    "jp_offset": "0xb7f3",
@@ -2760,21 +2760,21 @@
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "首席制作人",
-   "zh_hex": "15e796e969e882e83fb40000"
+   "zh_hex": "15e796e96ae882e83fb40000"
   },
   {
    "jp_offset": "0xb8d3",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "总制作人",
-   "zh_hex": "15e99ee882e83fb40000"
+   "zh_hex": "15e99fe882e83fb40000"
   },
   {
    "jp_offset": "0xb90b",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "执行制作人",
-   "zh_hex": "15e9be9fe882e83fb40000"
+   "zh_hex": "15e9bf9fe882e83fb40000"
   },
   {
    "jp_offset": "0xb943",
@@ -2793,7 +2793,7 @@
    "jp_offset": "0xbf40",
    "jp_len": 27,
    "kind": "script",
-   "zh_hex": "153302000115ea26ea13e4170909eb9de564e880e7ece777e80de3fd0909e9dae90f0000"
+   "zh_hex": "153302000115ea27ea14e4170909eb9ee564e880e7ece777e80de3fd0909e9dbe9100000"
   },
   {
    "jp_offset": "0xbf84",
@@ -2805,7 +2805,7 @@
    "jp_offset": "0xbf85",
    "jp_len": 16,
    "kind": "script",
-   "zh_hex": "153302000115e8a2eb3ae857eacc02e840e809e90fe846ec130000"
+   "zh_hex": "153302000115e8a2eb3be857eacd02e840e809e910e846ec140000"
   },
   {
    "jp_offset": "0xbfd0",
@@ -2817,14 +2817,14 @@
    "jp_offset": "0xbfd1",
    "jp_len": 38,
    "kind": "script",
-   "zh_hex": "153302000115ea75e80feadf02e7f1eacde512e99202e8a2eb3aeacfe9b4ea34eaa6ec530000"
+   "zh_hex": "153302000115ea76e80feae002e7f1eacee512e99302e8a2eb3bead0e9b5ea35eaa7ec540000"
   },
   {
    "jp_offset": "0xc001",
    "jp_len": 35,
    "kind": "dialogue",
    "zh_text": "战争结束、又退了役……{00}终于能有两人独处的时间了呢",
-   "zh_hex": "15e9b6e80eeb30ea3202e3e5ebf3e80de4b7090900eb2ee811eb56ea22e351e81ceab6e90aeadfea0fec2ae80de3fd0000"
+   "zh_hex": "15e9b7e80eeb31ea3302e3e5ebf4e80de4b7090900eb2fe811eb57ea23e351e81ceab7e90beae0ea10ec2be80de3fd0000"
   },
   {
    "jp_offset": "0xc03c",
@@ -2848,7 +2848,7 @@
    "jp_offset": "0xc099",
    "jp_len": 33,
    "kind": "script",
-   "zh_hex": "153302000115e880e512e99202eb77e92802ebeaea22e9b4e825e77ae629e9dae90fe3fd0000"
+   "zh_hex": "153302000115e880e512e99302eb78e92902ebebea23e9b5e825e77ae629e9dbe910e3fd0000"
   },
   {
    "jp_offset": "0xc0f4",
@@ -2860,7 +2860,7 @@
    "jp_offset": "0xc0f5",
    "jp_len": 42,
    "kind": "script",
-   "zh_hex": "153302000115e9dae90fe9f7ebe5e9b4eadfe8d402e9b8e824ebebe7ecea5602ebd8e881e9b4ea3400e9c6e9a1e80d0000"
+   "zh_hex": "153302000115e9dbe910e9f8ebe6e9b5eae0e8d502e9b9e824ebece7ecea5702ebd9e881e9b5ea3500e9c7e9a2e80d0000"
   },
   {
    "jp_offset": "0xc14b",
@@ -2872,7 +2872,7 @@
    "jp_offset": "0xc14c",
    "jp_len": 24,
    "kind": "script",
-   "zh_hex": "153302000115eb9debbce828e9b6ea2be9f9e943ec2be8ca09090000"
+   "zh_hex": "153302000115eb9eebbde828e9b7ea2ce9fae944ec2ce8cb09090000"
   },
   {
    "jp_offset": "0xc18d",
@@ -2884,7 +2884,7 @@
    "jp_offset": "0xc18e",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "153302000115ea1402ec2bec250000"
+   "zh_hex": "153302000115ea1602ec2cec260000"
   },
   {
    "jp_offset": "0xc1d7",
@@ -2896,7 +2896,7 @@
    "jp_offset": "0xc1d8",
    "jp_len": 18,
    "kind": "script",
-   "zh_hex": "153302000115e840e986e9f9e935e80d0000"
+   "zh_hex": "153302000115e840e987e9fae936e80d0000"
   },
   {
    "jp_offset": "0xc213",
@@ -2908,28 +2908,28 @@
    "jp_offset": "0xc214",
    "jp_len": 31,
    "kind": "script",
-   "zh_hex": "153302000115eba2e98eebebea14e993eb9deadf02e4fae9dde7f0ebebe829e95de83f0000"
+   "zh_hex": "153302000115eba3e98febecea16e994eb9eeae002e4fae9dee7f0ebece829e95ee83f0000"
   },
   {
    "jp_offset": "0xc23d",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "作为兵器的MS、迟早会消失……",
-   "zh_hex": "15e83fe7fde861e8e0eadfe7cfe7d402e74be558e82fea8be91409090000"
+   "zh_hex": "15e83fe7fde861e8e1eae0e7cfe7d402e74be558e82fea8ce91609090000"
   },
   {
    "jp_offset": "0xc260",
    "jp_len": 32,
    "kind": "dialogue",
    "zh_text": "但作为驾驶员练就的本领、今后一定能帮{00}上大家的忙",
-   "zh_hex": "15e836e83fe7fdec5fec5ee8d0e671e94feadfea29ec5602e81ee8c8e7ece937eb56e96a00e7efe910e93ceadfe4c20000"
+   "zh_hex": "15e836e83fe7fdec60ec5fe8d1e671e950eae0ea2aec5702e81ee8c9e7ece938eb57e96b00e7efe911e93deae0e4c20000"
   },
   {
    "jp_offset": "0xc28a",
    "jp_len": 23,
    "kind": "dialogue",
    "zh_text": "我打算就抱着这样的想法、去带那些新人",
-   "zh_hex": "15e9b4e9bceb19e94fe50de629ebebea43eadfe4e4ea7702e8ace49cec06e814ea06e81c0000"
+   "zh_hex": "15e9b5e9bdeb1ae950e50de629ebecea44eae0e4e4ea7802e8ade49cec07e814ea07e81c0000"
   },
   {
    "jp_offset": "0xc2dc",
@@ -2941,7 +2941,7 @@
    "jp_offset": "0xc2dd",
    "jp_len": 36,
    "kind": "script",
-   "zh_hex": "153302000115eaeaea14eadf02ea29e824e7fde840e8baea14e7f8e429e7efea75ea6aeadfea6ae91600e949e92be3fd09090000"
+   "zh_hex": "153302000115eaebea16eae002ea2ae824e7fde840e8bbea16e7f8e429e7efea76ea6beae0ea6be91700e94ae92ce3fd09090000"
   },
   {
    "jp_offset": "0xc319",
@@ -2953,7 +2953,7 @@
    "jp_offset": "0xc31a",
    "jp_len": 52,
    "kind": "script",
-   "zh_hex": "1533020001060100063a001399153302000215ea14e629eaebe811ea27ea34eadfe9d0e943e8ca0909e965ea24eb56ec52ec52e87f00e87feadf02ea86ea26e7f9e9470000"
+   "zh_hex": "1533020001060100063a001399153302000215ea16e629eaece811ea28ea35eae0e9d1e944e8cb0909e966ea25eb57ec53ec53e87f00e87feae002ea87ea27e7f9e9480000"
   },
   {
    "jp_offset": "0xc377",
@@ -2965,7 +2965,7 @@
    "jp_offset": "0xc378",
    "jp_len": 34,
    "kind": "script",
-   "zh_hex": "153302000115e84aea14ec30e991e94be840e8250909e642e840e825e95de83fe434e5d1e9b3e88b0000"
+   "zh_hex": "153302000115e84aea16ec31e992e94ce840e8250909e642e840e825e95ee83fe434e5d1e9b4e88b0000"
   },
   {
    "jp_offset": "0xc3c3",
@@ -2977,7 +2977,7 @@
    "jp_offset": "0xc3c4",
    "jp_len": 17,
    "kind": "script",
-   "zh_hex": "1533020001150909e9e2e8f7ea05eb9deba4e83be80de8ca0000"
+   "zh_hex": "1533020001150909e9e3e8f8ea06eb9eeba5e83be80de8cb0000"
   },
   {
    "jp_offset": "0xc3fe",
@@ -2989,21 +2989,21 @@
    "jp_offset": "0xc3ff",
    "jp_len": 36,
    "kind": "script",
-   "zh_hex": "153302000115e42702eb2febe5e7efea56ec06e8f0e36e02e9e2e8f7ea05e939ec31e7efe960eb2f00e6eeea9be80d0000"
+   "zh_hex": "153302000115e42702eb30ebe6e7efea57ec07e8f1e36e02e9e3e8f8ea06e93aec32e7efe961eb3000e6eeea9ce80d0000"
   },
   {
    "jp_offset": "0xc42d",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "话虽如此、心怀不满的人、{00}还有一大批……",
-   "zh_hex": "15e6fceb8be91fea5b02e992e999e7f1e5d1eadfb40200ebeaea2287bee50409090000"
+   "zh_hex": "15e6fceb8ce920ea5c02e993e99ae7f1e5d1eae0b40200ebebea2387bee50409090000"
   },
   {
    "jp_offset": "0xc453",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "去收拾那些家伙、就是我们的职责所在",
-   "zh_hex": "15e8ace9f0e524ec06e814e93ce82e02e94fea14e9b4e825eadfe694e714e9b8e8ee0000"
+   "zh_hex": "15e8ade9f1e524ec07e814e93de82e02e950ea16e9b5e825eae0e694e714e9b9e8ef0000"
   },
   {
    "jp_offset": "0xc4a8",
@@ -3015,7 +3015,7 @@
    "jp_offset": "0xc4a9",
    "jp_len": 29,
    "kind": "script",
-   "zh_hex": "153302000115e8a2e90f02e840e81ee8c802e9bceb19e4c5e803e3c8050000"
+   "zh_hex": "153302000115e8a2e91002e840e81ee8c902e9bdeb1ae4c5e803e3c8050000"
   },
   {
    "jp_offset": "0xc4ef",
@@ -3027,28 +3027,28 @@
    "jp_offset": "0xc4f0",
    "jp_len": 13,
    "kind": "script",
-   "zh_hex": "1533020001150909e9b4e8ca050000"
+   "zh_hex": "1533020001150909e9b5e8cb050000"
   },
   {
    "jp_offset": "0xc507",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "我打算暂时、静静观望这个时代的变迁",
-   "zh_hex": "15e9b4e9bceb19e564ea0f02ec49ec49eb9fea24ebebe7f8ea0fe822eadfe8b4e7460000"
+   "zh_hex": "15e9b5e9bdeb1ae564ea1002ec4aec4aeba0ea25ebece7f8ea10e822eae0e8b5e7460000"
   },
   {
    "jp_offset": "0xc52d",
    "jp_len": 35,
    "kind": "dialogue",
    "zh_text": "战争虽然结束了、但不满和对立、并没有{00}就此消失",
-   "zh_hex": "15e9b6e80eeb8beaa5eb30ea32e80d02e836e7f1e5d1e8d5e942eb0f02e971ea75ea2200e94fea5bea8be9140000"
+   "zh_hex": "15e9b7e80eeb8ceaa6eb31ea33e80d02e836e7f1e5d1e8d6e943eb1002e972ea76ea2300e950ea5cea8ce9160000"
   },
   {
    "jp_offset": "0xc55a",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "若联邦政府依旧那般腐败、那到那时……",
-   "zh_hex": "15e6c0eb4cec07e9f4e977e842ea0eec06e6b5e6a7ebc102ec06e881ec06ea0f09090000"
+   "zh_hex": "15e6c0eb4dec08e9f5e978e842ea0fec07e6b5e6a7ebc202ec07e881ec07ea1009090000"
   },
   {
    "jp_offset": "0xc5a1",
@@ -3060,7 +3060,7 @@
    "jp_offset": "0xc5a2",
    "jp_len": 28,
    "kind": "script",
-   "zh_hex": "1533020001150909e881ec06ea0f02e94fe868eacfe9b4ea34e82fe82fe8400000"
+   "zh_hex": "1533020001150909e881ec07ea1002e950e868ead0e9b5ea35e82fe82fe8400000"
   },
   {
    "jp_offset": "0xc5d6",
@@ -3079,7 +3079,7 @@
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "但愿别变成那样",
-   "zh_hex": "15e836e4e9e880e8b4e9b3ec06ea430000"
+   "zh_hex": "15e836e4e9e880e8b5e9b4ec07ea440000"
   },
   {
    "jp_offset": "0xc637",
@@ -3091,7 +3091,7 @@
    "jp_offset": "0xc638",
    "jp_len": 33,
    "kind": "script",
-   "zh_hex": "153302000115e41d02e840e3f2ebb7e80de8cae7e805ea86ea26e7f9e94702e986e7efe9f9e93500e80de40de7e80000"
+   "zh_hex": "153302000115e41d02e840e3f2ebb8e80de8cbe7e805ea87ea27e7f9e94802e987e7efe9fae93600e80de40de7e80000"
   },
   {
    "jp_offset": "0xc682",
@@ -3103,7 +3103,7 @@
    "jp_offset": "0xc683",
    "jp_len": 14,
    "kind": "script",
-   "zh_hex": "153302000115ea86ea26e7f9e947e821050000"
+   "zh_hex": "153302000115ea87ea27e7f9e948e821050000"
   },
   {
    "jp_offset": "0xc6ba",
@@ -3115,7 +3115,7 @@
    "jp_offset": "0xc6bb",
    "jp_len": 43,
    "kind": "script",
-   "zh_hex": "153302000115e821e4bae4c3e94feb9debf2e7efe840e80de8cd05e8bde7f1eb56e868ea8dea0de92b00e80de40d02eb9cea460000"
+   "zh_hex": "153302000115e821e4bae4c3e950eb9eebf3e7efe840e80de8ce05e8bee7f1eb57e868ea8eea0ee92c00e80de40d02eb9dea470000"
   },
   {
    "jp_offset": "0xc70f",
@@ -3127,21 +3127,21 @@
    "jp_offset": "0xc710",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "1533020001150909e809e6f5e8cd0000"
+   "zh_hex": "1533020001150909e809e6f5e8ce0000"
   },
   {
    "jp_offset": "0xc729",
    "jp_len": 38,
    "kind": "dialogue",
    "zh_text": "不过、我会按自己的节奏、不慌不忙地走{00}下去",
-   "zh_hex": "15e7f1ebe5028be82fe9d1abe95feadfeb68e44f02e7f1e4ebe7f1e4c2bfebcb0089e8ac000000000000"
+   "zh_hex": "15e7f1ebe6028be82fe9d2abe960eae0eb69e44f02e7f1e4ebe7f1e4c2bfebcc0089e8ad000000000000"
   },
   {
    "jp_offset": "0xc759",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "这么教我的、不就是你吗、蜜安？",
-   "zh_hex": "15ebebe803e9f9e9b4eadf02e7f1e94fea14e840e8ca02eb8ee932050000"
+   "zh_hex": "15ebece803e9fae9b5eae002e7f1e950ea16e840e8cb02eb8fe933050000"
   },
   {
    "jp_offset": "0xc798",
@@ -3153,7 +3153,7 @@
    "jp_offset": "0xc799",
    "jp_len": 18,
    "kind": "script",
-   "zh_hex": "153302000115e4250909ea14ebebea43ea75ec20e3fd0000"
+   "zh_hex": "153302000115e4250909ea16ebecea44ea76ec21e3fd0000"
   },
   {
    "jp_offset": "0xc7d4",
@@ -3165,14 +3165,14 @@
    "jp_offset": "0xc7d5",
    "jp_len": 23,
    "kind": "script",
-   "zh_hex": "153302000115ebb7e939e6fc02ea22e840e8eeebd4ebe302e9b4e4fae98ee9f7e80d0000"
+   "zh_hex": "153302000115ebb8e93ae6fc02ea23e840e8efebd5ebe402e9b5e4fae98fe9f8e80d0000"
   },
   {
    "jp_offset": "0xc7f6",
    "jp_len": 23,
    "kind": "dialogue",
    "zh_text": "如果你愿意、{00}今后也能一直陪在我身边吗……",
-   "zh_hex": "15e91fea3ae840e4e9e9ab0200e81ee8c8e809eb56e7eceae6e77ae8eee9b4ebd4ebe3e8ca09090000"
+   "zh_hex": "15e920ea3be840e4e9e9ac0200e81ee8c9e809eb57e7eceae7e77ae8efe9b5ebd5ebe4e8cb09090000"
   },
   {
    "jp_offset": "0xc836",
@@ -3184,7 +3184,7 @@
    "jp_offset": "0xc837",
    "jp_len": 17,
    "kind": "script",
-   "zh_hex": "153302000115e70105ec06ea1409090000"
+   "zh_hex": "153302000115e70105ec07ea1609090000"
   },
   {
    "jp_offset": "0xc86a",
@@ -3196,7 +3196,7 @@
    "jp_offset": "0xc86b",
    "jp_len": 30,
    "kind": "script",
-   "zh_hex": "15330200010601000626001399153302000215eb8ee93202e9b4e942e84009090000"
+   "zh_hex": "15330200010601000626001399153302000215eb8fe93302e9b5e943e84009090000"
   },
   {
    "jp_offset": "0xc8b3",
@@ -3208,7 +3208,7 @@
    "jp_offset": "0xc8b4",
    "jp_len": 31,
    "kind": "script",
-   "zh_hex": "1533020001150909e4c5e803e80d05eb0eeaa5e49ce9b4ea34ebebeb03e8efea07050000"
+   "zh_hex": "1533020001150909e4c5e803e80d05eb0feaa6e49ce9b5ea35ebeceb04e8f0ea08050000"
   },
   {
    "jp_offset": "0xc8fc",
@@ -3220,7 +3220,7 @@
    "jp_offset": "0xc8fd",
    "jp_len": 20,
    "kind": "script",
-   "zh_hex": "153302000115eb9cea460909e7f1ebade98eebebec12e80d050000"
+   "zh_hex": "153302000115eb9dea470909e7f1ebaee98febecec13e80d050000"
   },
   {
    "jp_offset": "0xc933",
@@ -3232,7 +3232,7 @@
    "jp_offset": "0xc934",
    "jp_len": 33,
    "kind": "script",
-   "zh_hex": "15330200010601000636001399153302000215eb67e8e6e86de9b6e805e8ef0000"
+   "zh_hex": "15330200010601000636001399153302000215eb68e8e7e86de9b7e805e8f00000"
   },
   {
    "jp_offset": "0xc97e",
@@ -3244,7 +3244,7 @@
    "jp_offset": "0xc97f",
    "jp_len": 13,
    "kind": "script",
-   "zh_hex": "153302000115ec06e93ce82eeadf09090000"
+   "zh_hex": "153302000115ec07e93de82eeae009090000"
   },
   {
    "jp_offset": "0xc9b5",
@@ -3256,28 +3256,28 @@
    "jp_offset": "0xc9b6",
    "jp_len": 31,
    "kind": "script",
-   "zh_hex": "153302000115ec06e93ce82ee850e7f0eadfe80f02eb32e942e7f1e8bde793e4cf09090000"
+   "zh_hex": "153302000115ec07e93de82ee850e7f0eae0e80f02eb33e943e7f1e8bee793e4cf09090000"
   },
   {
    "jp_offset": "0xc9df",
    "jp_len": 11,
    "kind": "dialogue",
    "zh_text": "……可是啊、西格",
-   "zh_hex": "150909e8bdea14e41702eb9cea460000"
+   "zh_hex": "150909e8beea16e41702eb9dea470000"
   },
   {
    "jp_offset": "0xc9f4",
    "jp_len": 37,
    "kind": "dialogue",
    "zh_text": "那家伙、也有他自己的苦衷、{00}心里藏着深深的痛苦……",
-   "zh_hex": "15ec06e93ce82e02e809ea22e821eb5de95feadfeb6de6e70200e992ec12eb87e629ea8cea8ceadfe619eb6d09090000"
+   "zh_hex": "15ec07e93de82e02e809ea23e821eb5ee960eae0eb6ee6e70200e993ec13eb88e629ea8dea8deae0e619eb6e09090000"
   },
   {
    "jp_offset": "0xca23",
    "jp_len": 37,
    "kind": "dialogue",
    "zh_text": "至少、就让我们记住他吧、{00}否则他也太孤单了",
-   "zh_hex": "15eb5ee94a02e94febabe9b4e825ebade839e821e8cd0200e8cce87be821e809e912e468e89fe80d0000"
+   "zh_hex": "15eb5fe94b02e950ebace9b5e825ebaee839e821e8ce0200e8cde87be821e809e913e468e89fe80d0000"
   },
   {
    "jp_offset": "0xca71",
@@ -3289,14 +3289,14 @@
    "jp_offset": "0xca72",
    "jp_len": 14,
    "kind": "script",
-   "zh_hex": "1533020001150909ebb7e98ee809ea140000"
+   "zh_hex": "1533020001150909ebb8e98fe809ea160000"
   },
   {
    "jp_offset": "0xca8a",
    "jp_len": 26,
    "kind": "dialogue",
    "zh_text": "把花给我、瑟拉、献给他的、就由我来吧",
-   "zh_hex": "15e9c2e6bdeb31e9b402eac8e9ca02e601eb31e821eadf02e94feacfe9b4ea34e8cd0000"
+   "zh_hex": "15e9c3e6bdeb32e9b502eac9e9cb02e601eb32e821eae002e950ead0e9b5ea35e8ce0000"
   },
   {
    "jp_offset": "0xcacd",
@@ -3315,21 +3315,21 @@
    "jp_len": 10,
    "kind": "dialogue",
    "zh_text": "艾因·雷维……",
-   "zh_hex": "15eb67e8e604ec43eb360909000000"
+   "zh_hex": "15eb68e8e704ec44eb370909000000"
   },
   {
    "jp_offset": "0xcb34",
    "jp_len": 31,
    "kind": "dialogue",
    "zh_text": "在那里、没有人会轻视你、{00}也没有人会拒绝你……",
-   "zh_hex": "15e8eeec06ec1202ea75ea22e81ce82febdbeba1e8400200e809ea75ea22e81ce82fe514eb32e84009090000"
+   "zh_hex": "15e8efec07ec1302ea76ea23e81ce82febdceba2e8400200e809ea76ea23e81ce82fe514eb33e84009090000"
   },
   {
    "jp_offset": "0xcb5d",
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "至少、安心长眠吧",
-   "zh_hex": "15eb5ee94a02e932e992ec25e628e8cd0000"
+   "zh_hex": "15eb5fe94b02e933e993ec26e628e8ce0000"
   },
   {
    "jp_offset": "0xcb9b",
@@ -3341,21 +3341,21 @@
    "jp_offset": "0xcb9c",
    "jp_len": 35,
    "kind": "script",
-   "zh_hex": "153302000115e839e8eee930e936eadfe81ce82502e8efeac4eadfe81ce82502ebeaea22e9b4e82500ea21e805ea6b09090000"
+   "zh_hex": "153302000115e839e8efe931e937eae0e81ce82502e8f0eac5eae0e81ce82502ebebea23e9b5e82500ea22e805ea6c09090000"
   },
   {
    "jp_offset": "0xcbc9",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "愿我们、再不要失去这些宝贵的时光……",
-   "zh_hex": "15e4e9e9b4e82502e868e7f1eb9de914e8acebebe814e938e71ceadfea0fe85809090000"
+   "zh_hex": "15e4e9e9b5e82502e868e7f1eb9ee916e8adebece814e939e71ceae0ea10e85809090000"
   },
   {
    "jp_offset": "0xcbef",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "在此、向各位深深拜托了",
-   "zh_hex": "15e8eeea5b02e8c9e8c3e837ea8cea8ce9cbe9bde80d0000"
+   "zh_hex": "15e8efea5c02e8cae8c4e837ea8dea8de9cce9bee80d0000"
   },
   {
    "jp_offset": "0xcc1f",
@@ -3367,7 +3367,7 @@
    "jp_offset": "0xcc20",
    "jp_len": 41,
    "kind": "script",
-   "zh_hex": "153302000115e4e9ebebea75ea22e670e80eeadf02e8d5e96fea0de92b02eb56e448ea6debede8ef00e9cfeb35e7f0e8ac09090000"
+   "zh_hex": "153302000115e4e9ebecea76ea23e670e80eeae002e8d6e970ea0ee92c02eb57e448ea6eebeee8f000e9d0eb36e7f0e8ad09090000"
   },
   {
    "jp_offset": "0xcc68",
@@ -3379,7 +3379,7 @@
    "jp_offset": "0xcc69",
    "jp_len": 27,
    "kind": "script",
-   "zh_hex": "153302000115e9b4e825e91ce96302ebc8e8c6ebefe932e928e91deabceadfe4e4ea77e7e80000"
+   "zh_hex": "153302000115e9b5e825e91de96402ebc9e8c7ebf0e933e929e91eeabdeae0e4e4ea78e7e80000"
   },
   {
    "jp_offset": "0xcc99",
@@ -3391,7 +3391,7 @@
    "jp_offset": "0xcc9a",
    "jp_len": 56,
    "kind": "script",
-   "zh_hex": "153302000106fe0113d4163302000115e8efeac4eb4cec07e9f4e977e8eeea5be9c1ebb902e946e7fdeb36e9cfebebe829e8d500e96f02e36fe875ea20e910ec34e979eadfe3cae88a0000"
+   "zh_hex": "153302000106fe0113d4163302000115e8f0eac5eb4dec08e9f5e978e8efea5ce9c2ebba02e947e7fdeb37e9d0ebece829e8d600e97002e36fe875ea21e911ec35e97aeae0e3cae88a0000"
   },
   {
    "jp_offset": "0xccf1",
@@ -3403,21 +3403,21 @@
    "jp_offset": "0xccf2",
    "jp_len": 20,
    "kind": "script",
-   "zh_hex": "153302000115e8c3e8370909ebeaebb8e90fe90fe85feaa60000"
+   "zh_hex": "153302000115e8c4e8370909ebebebb9e910e910e85feaa70000"
   },
   {
    "jp_offset": "0xcd48",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "地球与宇宙、全体人类、携手共进……{00}是吗",
-   "zh_hex": "15e8efeac4e7f2e930e93602e85be83be81ceb1e02e9e6e9bae85eebec090900ea14e8ca0000"
+   "zh_hex": "15e8f0eac5e7f2e931e93702e85be83be81ceb1f02e9e7e9bbe85eebed090900ea16e8cb0000"
   },
   {
    "jp_offset": "0xcd6a",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "人类如今、{00}正想要活在一个全新的时代里啊",
-   "zh_hex": "15e81ceb1ee91fe81e0200ea5ae4e4eb9dea80e8eee7ece7f8e85bea06eadfea0fe822ec12e4170000"
+   "zh_hex": "15e81ceb1fe920e81e0200ea5be4e4eb9eea81e8efe7ece7f8e85bea07eae0ea10e822ec13e4170000"
   },
   {
    "jp_offset": "0xcda4",
@@ -3429,7 +3429,7 @@
    "jp_offset": "0xcda5",
    "jp_len": 19,
    "kind": "script",
-   "zh_hex": "153302000115e417e41702ea14e4170909e90de8130000"
+   "zh_hex": "153302000115e417e41702ea16e4170909e90ee8130000"
   },
   {
    "jp_offset": "0xcdd7",
@@ -3441,14 +3441,14 @@
    "jp_offset": "0xcdd8",
    "jp_len": 30,
    "kind": "script",
-   "zh_hex": "153302000115e90de813e7e1ec30e865eb2ae963e94b02ebeaea22e8c5eb42e7e1e9b7eb4e02ec0b00e960eb2fe7f1ec44eb9de80d09090000"
+   "zh_hex": "153302000115e90ee813e7e1ec31e865eb2be964e94c02ebebea23e8c6eb43e7e1e9b8eb4f02ec0c00e961eb30e7f1ec45eb9ee80d09090000"
   },
   {
    "jp_offset": "0xce00",
    "jp_len": 21,
    "kind": "dialogue",
    "zh_text": "对于已经开始靠自己迈步前行的人类来说",
-   "zh_hex": "15e942e811e960eb2fe97ce924ec4beb5de95febe6ea5ce885eb93eadfe81ceb1eea34ebb70000"
+   "zh_hex": "15e943e811e961eb30e97de925ec4ceb5ee960ebe7ea5de885eb94eae0e81ceb1fea35ebb80000"
   },
   {
    "jp_offset": "0xce34",
@@ -3460,7 +3460,7 @@
    "jp_offset": "0xce35",
    "jp_len": 25,
    "kind": "script",
-   "zh_hex": "153302000115e90de813e840e81ee8c80909e9bceb19e4c5e803e3c8e3fd050000"
+   "zh_hex": "153302000115e90ee813e840e81ee8c90909e9bdeb1ae4c5e803e3c8e3fd050000"
   },
   {
    "jp_offset": "0xce6d",
@@ -3472,35 +3472,35 @@
    "jp_offset": "0xce6e",
    "jp_len": 12,
    "kind": "script",
-   "zh_hex": "153302000115ebebe7f8e42709090000"
+   "zh_hex": "153302000115ebece7f8e42709090000"
   },
   {
    "jp_offset": "0xce84",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "无论是夏亚、还是吉翁·戴肯……",
-   "zh_hex": "15ea0ce6f6ea14e90de81302ebeaea14e8c5eb4204e9b7eb4e0909000000"
+   "zh_hex": "15ea0de6f6ea16e90ee81302ebebea16e8c6eb4304e9b8eb4f0909000000"
   },
   {
    "jp_offset": "0xce9e",
    "jp_len": 20,
    "kind": "dialogue",
    "zh_text": "事到如今、也变不回克瓦特罗了……",
-   "zh_hex": "15e80fe881e91fe81e02e809e8b4e7f1e8e5e859eacbeab1eb3de80d09090000"
+   "zh_hex": "15e80fe881e920e81e02e809e8b5e7f1e8e6e859eacceab2eb3ee80d09090000"
   },
   {
    "jp_offset": "0xcebc",
    "jp_len": 34,
    "kind": "dialogue",
    "zh_text": "眼下、就先作为一个普通男人、{00}去找回那段险些失去的过去吧",
-   "zh_hex": "15eaebe7f002e94fe857e83fe7fde7ece7f8ea19ebfbead3e81c0200e8ace506e8e5ec06ea63ec36e814e914e8aceadfebe5e8ace8cd0000"
+   "zh_hex": "15eaece7f002e950e857e83fe7fde7ece7f8ea1aebfcead4e81c0200e8ade506e8e6ec07ea64ec37e814e916e8adeae0ebe6e8ade8ce0000"
   },
   {
    "jp_offset": "0xcee8",
    "jp_len": 11,
    "kind": "dialogue",
    "zh_text": "哈曼、和你两个人一起",
-   "zh_hex": "15e8d7ea1f02e8d5e840e351e7f8e81ce7ecebcc0000"
+   "zh_hex": "15e8d8ea2002e8d6e840e351e7f8e81ce7ecebcd0000"
   },
   {
    "jp_offset": "0xcf12",
@@ -3512,21 +3512,21 @@
    "jp_offset": "0xcf13",
    "jp_len": 12,
    "kind": "script",
-   "zh_hex": "153302000115e90de81309090000"
+   "zh_hex": "153302000115e90ee81309090000"
   },
   {
    "jp_offset": "0xcf64",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "没有纷争的、和平的世界……",
-   "zh_hex": "15ea75ea22e670e80eeadf02e8d5e96feadfe7f4ead509090000"
+   "zh_hex": "15ea76ea23e670e80eeae002e8d6e970eae0e7f4ead609090000"
   },
   {
    "jp_offset": "0xcf7e",
    "jp_len": 26,
    "kind": "dialogue",
    "zh_text": "大家一直盼望着的日子、终于到来了呢",
-   "zh_hex": "15e910e93ce7eceae6e625ea24e629eadfea0de92b02eb2ee811e881ea34e80de3fd0000"
+   "zh_hex": "15e911e93de7eceae7e625ea25e629eae0ea0ee92c02eb2fe811e881ea35e80de3fd0000"
   },
   {
    "jp_offset": "0xcfb7",
@@ -3538,14 +3538,14 @@
    "jp_offset": "0xcfb8",
    "jp_len": 40,
    "kind": "script",
-   "zh_hex": "153302000115ea75e4e4e88102e5eae81be9b8ea25e625eadfe81ceb1eec4dea0602e656e824ebeb00eb03e987e97ee881ea3409090000"
+   "zh_hex": "153302000115ea76e4e4e88102e5eae81be9b9ea26e625eae0e81ceb1fec4eea0702e656e824ebec00eb04e988e97fe881ea3509090000"
   },
   {
    "jp_offset": "0xcfea",
    "jp_len": 37,
    "kind": "dialogue",
    "zh_text": "我一直以来所做的、难道只是想拦住时代{00}的潮流罢了吗……",
-   "zh_hex": "158b87eae6e824d9e9b8e850eadf02ec3dec01e8baea14e4e4e51fe839ea0fe82200eadfe5d9ea82e683e80de8ca09090000000000"
+   "zh_hex": "158b87eae7e824d9e9b9e850eae002ec3eec02e8bbea16e4e4e51fe839ea10e82200eae0e5d9ea83e683e80de8cb09090000000000"
   },
   {
    "jp_offset": "0xd02e",
@@ -3557,14 +3557,14 @@
    "jp_offset": "0xd02f",
    "jp_len": 13,
    "kind": "script",
-   "zh_hex": "153302000115ea14e41709090000"
+   "zh_hex": "153302000115ea16e41709090000"
   },
   {
    "jp_offset": "0xd046",
    "jp_len": 38,
    "kind": "dialogue",
    "zh_text": "我们或许、都被过去束缚住、迷失了该走{00}的路也说不定……",
-   "zh_hex": "15e9b4e825e9b5e6f502ec0beb97ebe5e8acea32eb39e83902ebf0e914e80debb4ebcb00eadfebd2e809ebb7e7f1e93709090000"
+   "zh_hex": "15e9b5e825e9b6e6f502ec0ceb98ebe6e8adea33eb3ae83902ebf1e916e80debb5ebcc00eae0ebd3e809ebb8e7f1e93809090000"
   },
   {
    "jp_offset": "0xd08b",
@@ -3576,21 +3576,21 @@
    "jp_offset": "0xd08c",
    "jp_len": 40,
    "kind": "script",
-   "zh_hex": "153302000115e97ce87dea27ea34ea0fe822eadf02e4e4e993ea14e453e825ec06ea43eadfe970ebdb00e81ce8cd0000"
+   "zh_hex": "153302000115e97de87dea28ea35ea10e822eae002e4e4e994ea16e453e825ec07ea44eae0e971ebdc00e81ce8ce0000"
   },
   {
    "jp_offset": "0xd0be",
    "jp_len": 36,
    "kind": "dialogue",
    "zh_text": "我能做的、就是在暗中守护、{00}帮助那些人……",
-   "zh_hex": "15e9b4eb56e850eadf02e94fea14e8eeea1ce7f9e931e9c50200e96ae88fec06e814e81c09090000"
+   "zh_hex": "15e9b5eb57e850eae002e950ea16e8efea1de7f9e932e9c60200e96be88fec07e814e81c09090000"
   },
   {
    "jp_offset": "0xd0ec",
    "jp_len": 18,
    "kind": "dialogue",
    "zh_text": "这、就是我唯一能做的赎罪",
-   "zh_hex": "15ebeb02e94fea14e9b4e413e7eceb56e850eadfe721e6840000"
+   "zh_hex": "15ebec02e950ea16e9b5e413e7eceb57e850eae0e721e6840000"
   },
   {
    "jp_offset": "0xd11d",
@@ -3602,14 +3602,14 @@
    "jp_offset": "0xd11e",
    "jp_len": 45,
    "kind": "script",
-   "zh_hex": "153302000115e914e8aceadfeb8beaa5e8e5e7f1ea34e80d02e836e6c0ea14e87debfdea06eadf0200e9b4e825e809ebeaeb5609090000"
+   "zh_hex": "153302000115e916e8adeae0eb8ceaa6e8e6e7f1ea35e80d02e836e6c0ea16e87debfeea07eae00200e9b5e825e809ebebeb5709090000"
   },
   {
    "jp_offset": "0xd155",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "就让我们、尽自己所能去做吧……夏亚",
-   "zh_hex": "15e94febabe9b4e82502e952eb5de95fe9b8eb56e8ace850e8cd0909e90de8130000"
+   "zh_hex": "15e950ebace9b5e82502e953eb5ee960e9b9eb57e8ade850e8ce0909e90ee8130000"
   },
   {
    "jp_offset": "0xd192",
@@ -3621,7 +3621,7 @@
    "jp_offset": "0xd193",
    "jp_len": 16,
    "kind": "script",
-   "zh_hex": "153302000115ea14e4170909e8d7ea1f0000"
+   "zh_hex": "153302000115ea16e4170909e8d8ea200000"
   },
   {
    "jp_offset": "0xd1cf",
@@ -3633,14 +3633,14 @@
    "jp_offset": "0xd1d0",
    "jp_len": 13,
    "kind": "script",
-   "zh_hex": "153302000115e8d5e96f0909e8ca0000"
+   "zh_hex": "153302000115e8d6e9700909e8cb0000"
   },
   {
    "jp_offset": "0xd1e7",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "这下、我们也总算能功成身退了吧",
-   "zh_hex": "15ebebe7f002e9b4e825e809e99eeb19eb56e88be9b3ebd4ebf3e80de8cd0000"
+   "zh_hex": "15ebece7f002e9b5e825e809e99feb1aeb57e88be9b4ebd5ebf4e80de8ce0000"
   },
   {
    "jp_offset": "0xd222",
@@ -3652,7 +3652,7 @@
    "jp_offset": "0xd223",
    "jp_len": 30,
    "kind": "script",
-   "zh_hex": "153302000115ebebe7ecebd2e9b6e9fee7f0ea3402e99eeb19ea14ea75ea22eaddebc40000"
+   "zh_hex": "153302000115ebece7ecebd3e9b7e9ffe7f0ea3502e99feb1aea16ea76ea23eadeebc50000"
   },
   {
    "jp_offset": "0xd260",
@@ -3664,7 +3664,7 @@
    "jp_offset": "0xd261",
    "jp_len": 21,
    "kind": "script",
-   "zh_hex": "153302000115ec0602e9dde7f0ea340909e9b4e825e4c5e803e3c8050000"
+   "zh_hex": "153302000115ec0702e9dee7f0ea350909e9b5e825e4c5e803e3c8050000"
   },
   {
    "jp_offset": "0xd295",
@@ -3676,7 +3676,7 @@
    "jp_offset": "0xd296",
    "jp_len": 24,
    "kind": "script",
-   "zh_hex": "153302000115ec06ebeaeacdec29e8ca02ec30ea79e87f050000"
+   "zh_hex": "153302000115ec07ebebeaceec2ae8cb02ec31ea7ae87f050000"
   },
   {
    "jp_offset": "0xd2cd",
@@ -3688,14 +3688,14 @@
    "jp_offset": "0xd2ce",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "153302000115e4270909e809e9420000"
+   "zh_hex": "153302000115e4270909e809e9430000"
   },
   {
    "jp_offset": "0xd2e7",
    "jp_len": 26,
    "kind": "dialogue",
    "zh_text": "我可不信、那点小事就能要了大佐的命",
-   "zh_hex": "158be8bde7f1e84702ec06eaa2e949a9e94feb56eb9de80dbea3eadfe8d4000000000000"
+   "zh_hex": "158be8bee7f1e84702ec07eaa3e94aa9e950eb57eb9ee80dbea3eae0e8d5000000000000"
   },
   {
    "jp_offset": "0xd320",
@@ -3707,14 +3707,14 @@
    "jp_offset": "0xd321",
    "jp_len": 23,
    "kind": "script",
-   "zh_hex": "153302000115e9b4e825e41702e94febd1e629ec06e7f8e81cebcbe7f0e8ace94fea14e80d0000"
+   "zh_hex": "153302000115e9b5e825e41702e950ebd2e629ec07e7f8e81cebcce7f0e8ade950ea16e80d0000"
   },
   {
    "jp_offset": "0xd342",
    "jp_len": 11,
    "kind": "dialogue",
    "zh_text": "……走吧、阿波利",
-   "zh_hex": "150909ebcbe8cd02ec30ea79e87f0000"
+   "zh_hex": "150909ebcce8ce02ec31ea7ae87f0000"
   },
   {
    "jp_offset": "0xd36c",
@@ -3726,14 +3726,14 @@
    "jp_offset": "0xd36d",
    "jp_len": 25,
    "kind": "script",
-   "zh_hex": "153302000115e417e417e7e8ec06e796e85702e94fe81fe506e910e83ae97ce924e8cde7e80000"
+   "zh_hex": "153302000115e417e417e7e8ec07e796e85702e950e81fe506e911e83ae97de925e8cee7e80000"
   },
   {
    "jp_offset": "0xd390",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "好！走吧、罗伯托！！",
-   "zh_hex": "15e91ee7e8ebcbe8cd02eb3de834e9bde7e8e7e80000"
+   "zh_hex": "15e91fe7e8ebcce8ce02eb3ee834e9bee7e8e7e80000"
   },
   {
    "jp_offset": "0xd423",
@@ -3745,7 +3745,7 @@
    "jp_offset": "0xd424",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "1533020001150909ea70eb4eeb62ec25e7e80000"
+   "zh_hex": "1533020001150909ea71eb4feb63ec26e7e80000"
   },
   {
    "jp_offset": "0xd44b",
@@ -3769,7 +3769,7 @@
    "jp_offset": "0xd476",
    "jp_len": 25,
    "kind": "script",
-   "zh_hex": "153302000115ec30e835eabdeadfe7cfe7d402e960e9ebe9f0e933e59c0000"
+   "zh_hex": "153302000115ec31e835eabeeae0e7cfe7d402e961e9ece9f1e934e59c0000"
   },
   {
    "jp_offset": "0xd4ae",
@@ -3781,7 +3781,7 @@
    "jp_offset": "0xd4af",
    "jp_len": 26,
    "kind": "script",
-   "zh_hex": "153302000115e40d0909ea14e8ca02ebe0eb6de80d02eaaaeabde7f9e9470000"
+   "zh_hex": "153302000115e40d0909ea16e8cb02ebe1eb6ee80d02eaabeabee7f9e9480000"
   },
   {
    "jp_offset": "0xd4e8",
@@ -3793,14 +3793,14 @@
    "jp_offset": "0xd4e9",
    "jp_len": 25,
    "kind": "script",
-   "zh_hex": "153302000115e809eb9de8d5ec30e835eabde3fae880e80de3fd0000"
+   "zh_hex": "153302000115e809eb9ee8d6ec31e835eabee3fae880e80de3fd0000"
   },
   {
    "jp_offset": "0xd53a",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "……我说、爱玛中尉",
-   "zh_hex": "150909e9b4ebb702eaaaeabde7f9e9470000"
+   "zh_hex": "150909e9b5ebb802eaabeabee7f9e9480000"
   },
   {
    "jp_offset": "0xd565",
@@ -3824,14 +3824,14 @@
    "jp_offset": "0xd592",
    "jp_len": 17,
    "kind": "script",
-   "zh_hex": "1533020001150909ec06e7f802ec06e7f809090000"
+   "zh_hex": "1533020001150909ec07e7f802ec07e7f809090000"
   },
   {
    "jp_offset": "0xd5ad",
    "jp_len": 26,
    "kind": "dialogue",
    "zh_text": "今后、你……打算怎么过呢、那个……",
-   "zh_hex": "15e81ee8c802e8400909e9bceb19e4c5e803ebe5e3fd02ec06e7f809090000"
+   "zh_hex": "15e81ee8c902e8400909e9bdeb1ae4c5e803ebe6e3fd02ec07e7f809090000"
   },
   {
    "jp_offset": "0xd5e6",
@@ -3843,7 +3843,7 @@
    "jp_offset": "0xd5e7",
    "jp_len": 37,
    "kind": "script",
-   "zh_hex": "153302000115e81ee8c8eadfe8ace8c9e8ca0909ea14e41702e9b4e809ea22e814e9bceb190000"
+   "zh_hex": "153302000115e81ee8c9eae0e8ade8cae8cb0909ea16e41702e9b5e809ea23e814e9bdeb1a0000"
   },
   {
    "jp_offset": "0xd62b",
@@ -3855,7 +3855,7 @@
    "jp_offset": "0xd62c",
    "jp_len": 19,
    "kind": "script",
-   "zh_hex": "153302000115e42505ea1402ea14e8ca050000"
+   "zh_hex": "153302000115e42505ea1602ea16e8cb050000"
   },
   {
    "jp_offset": "0xd65e",
@@ -3874,14 +3874,14 @@
    "jp_len": 31,
    "kind": "dialogue",
    "zh_text": "要是某人肯好好把心意说出口的话、{00}我……",
-   "zh_hex": "15eb9dea14e57bb4eb4ee91ee91ee9c2e992e9abebb7afe8b7eadfe6fc02008b09090000"
+   "zh_hex": "15eb9eea16e57bb4eb4fe91fe91fe9c3e993e9acebb8afe8b8eae0e6fc02008b09090000"
   },
   {
    "jp_offset": "0xd69c",
    "jp_len": 32,
    "kind": "dialogue",
    "zh_text": "……或许、接受也无妨哦、我可是这么想{00}的哦？",
-   "zh_hex": "150909e9b5e6f502b7e3e8e809ea0ce920e40d028be8bdea14ebebe803e4e400eadfe40d0500000000"
+   "zh_hex": "150909e9b6e6f502b7e3e8e809ea0de921e40d028be8beea16ebece803e4e400eae0e40d0500000000"
   },
   {
    "jp_offset": "0xd6db",
@@ -3893,7 +3893,7 @@
    "jp_offset": "0xd6dc",
    "jp_len": 32,
    "kind": "script",
-   "zh_hex": "1533020001067800065a001355163302000215e8dbe7e8eaaaeabde7f9e9470909e7e8050000"
+   "zh_hex": "1533020001067800065a001355163302000215e8dce7e8eaabeabee7f9e9480909e7e8050000"
   },
   {
    "jp_offset": "0xd714",
@@ -3905,7 +3905,7 @@
    "jp_offset": "0xd715",
    "jp_len": 45,
    "kind": "script",
-   "zh_hex": "1533020001060100060f001399153302000215eb62ec25eadfe992e9ab02e9b4e862e939e558e94fe941eba2e881e80d0000"
+   "zh_hex": "1533020001060100060f001399153302000215eb63ec26eae0e993e9ac02e9b5e862e93ae558e950e942eba3e881e80d0000"
   },
   {
    "jp_offset": "0xd76b",
@@ -3917,7 +3917,7 @@
    "jp_offset": "0xd76c",
    "jp_len": 12,
    "kind": "script",
-   "zh_hex": "1533020001150909e9b4e8e5ea34e80d0000"
+   "zh_hex": "1533020001150909e9b5e8e6ea35e80d0000"
   },
   {
    "jp_offset": "0xd797",
@@ -3929,7 +3929,7 @@
    "jp_offset": "0xd798",
    "jp_len": 22,
    "kind": "script",
-   "zh_hex": "153302000115e840e4c5e803ebebe803e4ede41702e961e9510000"
+   "zh_hex": "153302000115e840e4c5e803ebece803e4ede41702e962e9520000"
   },
   {
    "jp_offset": "0xd7cd",
@@ -3941,14 +3941,14 @@
    "jp_offset": "0xd7ce",
    "jp_len": 33,
    "kind": "script",
-   "zh_hex": "153302000115eb97e7f6e9caeb9ce502ead6e839e80d02e59ce656e91ee355ea75eb9ee80d0000"
+   "zh_hex": "153302000115eb98e7f6e9cbeb9de502ead7e839e80d02e59ce656e91fe355ea76eb9fe80d0000"
   },
   {
    "jp_offset": "0xd7f9",
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "那你那边呢？",
-   "zh_hex": "15ec06e840ec06ebe3e3fd050000"
+   "zh_hex": "15ec07e840ec07ebe4e3fd050000"
   },
   {
    "jp_offset": "0xd826",
@@ -3960,21 +3960,21 @@
    "jp_offset": "0xd827",
    "jp_len": 21,
    "kind": "script",
-   "zh_hex": "153302000115e3f2ebb702ea86ea26e7f9e947e986e7efe869ec2beadfe9f9e935e80de40d0000"
+   "zh_hex": "153302000115e3f2ebb802ea87ea27e7f9e948e987e7efe869ec2ceae0e9fae936e80de40d0000"
   },
   {
    "jp_offset": "0xd846",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "还有、阿姆罗他们、好像要暂时留在军队{00}里……",
-   "zh_hex": "15ebeaea2202ec30e923eb3de821e82502e91ee851eb9de564ea0fead6e8eee869ec2b00ec1209090000"
+   "zh_hex": "15ebebea2302ec31e924eb3ee821e82502e91fe851eb9ee564ea10ead7e8efe869ec2c00ec1309090000"
   },
   {
    "jp_offset": "0xd869",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "不过听说、大部分人都打算退役了",
-   "zh_hex": "15e7f1ebe5e3f2ebb702e910ec0ae879e81cec0be9bceb19ebf3e4b7e80d0000"
+   "zh_hex": "15e7f1ebe6e3f2ebb802e911ec0be879e81cec0ce9bdeb1aebf4e4b7e80d0000"
   },
   {
    "jp_offset": "0xd8a4",
@@ -3986,14 +3986,14 @@
    "jp_offset": "0xd8a5",
    "jp_len": 28,
    "kind": "script",
-   "zh_hex": "153302000115ea14e8ca0909ec06ebebebe302e809ebd1ec06ebe3e499e7f1e90fe3fd0000"
+   "zh_hex": "153302000115ea16e8cb0909ec07ebecebe402e809ebd2ec07ebe4e499e7f1e910e3fd0000"
   },
   {
    "jp_offset": "0xd8cb",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "不过、好像没人愿意留在联邦军了……",
-   "zh_hex": "15e7f1ebe502e91ee851ea75e81ce4e9e9abead6e8eeeb4cec07e869e80d09090000"
+   "zh_hex": "15e7f1ebe602e91fe851ea76e81ce4e9e9acead7e8efeb4dec08e869e80d09090000"
   },
   {
    "jp_offset": "0xd908",
@@ -4005,7 +4005,7 @@
    "jp_offset": "0xd909",
    "jp_len": 32,
    "kind": "script",
-   "zh_hex": "153302000115e910e93c02ec0beb9debd3e7efe8c3eb5deadfea06ec01ebd2e80de3fd09090000"
+   "zh_hex": "153302000115e911e93d02ec0ceb9eebd4e7efe8c4eb5eeae0ea07ec02ebd3e80de3fd09090000"
   },
   {
    "jp_offset": "0xd948",
@@ -4017,7 +4017,7 @@
    "jp_offset": "0xd949",
    "jp_len": 39,
    "kind": "script",
-   "zh_hex": "153302000115e6fcea14ebebe803ebb702e840e859eb77e7f7e7f1e809e7ecea43e8ca05eb9de8ac00ec06e837ebefe859e8a1e907ec06e85309090000"
+   "zh_hex": "153302000115e6fcea16ebece803ebb802e840e859eb78e7f7e7f1e809e7ecea44e8cb05eb9ee8ad00ec07e837ebf0e859e8a1e908ec07e85309090000"
   },
   {
    "jp_offset": "0xd98f",
@@ -4029,21 +4029,21 @@
    "jp_offset": "0xd990",
    "jp_len": 35,
    "kind": "script",
-   "zh_hex": "153302000115ebabe7cfe7d4e95de46902eacde881e9b6e80ee824e90eeadfe8efea07e8ac09090000"
+   "zh_hex": "153302000115ebace7cfe7d4e95ee46902eacee881e9b7e80ee824e90feae0e8f0ea08e8ad09090000"
   },
   {
    "jp_offset": "0xd9bd",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "这是我还在SIDE6的时候、就一直听{00}人说起的事",
-   "zh_hex": "15ebebea14e9b4ebeae8eee7d4e7cbe7c6e7c7e7bfeadfea0fe84b02e94fe7eceae6e3f200e81cebb7ebcceadfe80f0000"
+   "zh_hex": "15ebecea16e9b5ebebe8efe7d4e7cbe7c6e7c7e7bfeae0ea10e84b02e950e7eceae7e3f200e81cebb8ebcdeae0e80f0000"
   },
   {
    "jp_offset": "0xd9e0",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "所以我想帮忙",
-   "zh_hex": "15e9b8e824e9b4e4e4e96ae4c20000"
+   "zh_hex": "15e9b9e824e9b5e4e4e96be4c20000"
   },
   {
    "jp_offset": "0xda10",
@@ -4055,14 +4055,14 @@
    "jp_offset": "0xda11",
    "jp_len": 23,
    "kind": "script",
-   "zh_hex": "153302000115e9b4e809e7f1eb56e868ebebe803ea8de7f0e8ace80de4170000"
+   "zh_hex": "153302000115e9b5e809e7f1eb57e868ebece803ea8ee7f0e8ade80de4170000"
   },
   {
    "jp_offset": "0xda32",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "得赶紧把自己今后的路给定下来才行",
-   "zh_hex": "15e98ee72aeb25e9c2eb5de95fe81ee8c8eadfebd2eb31e937e7f0ea34e4faeb930000"
+   "zh_hex": "15e98fe72aeb26e9c3eb5ee960e81ee8c9eae0ebd3eb32e938e7f0ea35e4faeb940000"
   },
   {
    "jp_offset": "0xda67",
@@ -4074,14 +4074,14 @@
    "jp_offset": "0xda68",
    "jp_len": 19,
    "kind": "script",
-   "zh_hex": "153302000115e409e3f805ec06e80302ebebea43eadfe6fc09090000"
+   "zh_hex": "153302000115e409e3f805ec07e80302ebecea44eae0e6fc09090000"
   },
   {
    "jp_offset": "0xda85",
    "jp_len": 18,
    "kind": "dialogue",
    "zh_text": "来我家当主夫？",
-   "zh_hex": "15ea34e9b4e93ce986e7fee913050000"
+   "zh_hex": "15ea35e9b5e93de987e7fee914050000"
   },
   {
    "jp_offset": "0xdab6",
@@ -4093,7 +4093,7 @@
    "jp_offset": "0xdab7",
    "jp_len": 14,
    "kind": "script",
-   "zh_hex": "153302000115e8db0909e7e8050000"
+   "zh_hex": "153302000115e8dc0909e7e8050000"
   },
   {
    "jp_offset": "0xdaef",
@@ -4105,7 +4105,7 @@
    "jp_offset": "0xdaf0",
    "jp_len": 26,
    "kind": "script",
-   "zh_hex": "153302000115e91ee80d0909e975ebb4e94fe8eeebebe7ece49ce8cd0000"
+   "zh_hex": "153302000115e91fe80d0909e976ebb5e950e8efebece7ece49ce8ce0000"
   },
   {
    "jp_offset": "0xdb29",
@@ -4117,7 +4117,7 @@
    "jp_offset": "0xdb2a",
    "jp_len": 27,
    "kind": "script",
-   "zh_hex": "153302000115eab1e9abe74ee9b4e825e7eceb0802e912e9ade70ce80d0000"
+   "zh_hex": "153302000115eab2e9ace74ee9b5e825e7eceb0902e913e9aee70ce80d0000"
   },
   {
    "jp_offset": "0xdb64",
@@ -4129,7 +4129,7 @@
    "jp_offset": "0xdb65",
    "jp_len": 17,
    "kind": "script",
-   "zh_hex": "153302000115e7f1eacde70ce41a0000"
+   "zh_hex": "153302000115e7f1eacee70ce41a0000"
   },
   {
    "jp_offset": "0xdb8e",
@@ -4141,14 +4141,14 @@
    "jp_offset": "0xdb8f",
    "jp_len": 51,
    "kind": "script",
-   "zh_hex": "15330200010601000601001399153302000215ea69ebccebeb02e9f1e911ea34e9b4e825e93ce850e47002e9b4e82fe4baec64e8600000"
+   "zh_hex": "15330200010601000601001399153302000215ea6aebcdebec02e9f2e912ea35e9b5e825e93de850e47002e9b5e82fe4baec65e8600000"
   },
   {
    "jp_offset": "0xdbcc",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "那孩子、是叫夏克蒂来着吧？",
-   "zh_hex": "15ec06e46ae92b02ea14e8bbe90de859eb82d9e629e8cd05000000"
+   "zh_hex": "15ec07e46ae92c02ea16e8bce90ee859eb83d9e629e8ce05000000"
   },
   {
    "jp_offset": "0xdc0d",
@@ -4160,56 +4160,56 @@
    "jp_offset": "0xdc0e",
    "jp_len": 25,
    "kind": "script",
-   "zh_hex": "1533020001150909e42502e8a2eb7fec43e87fe813eadfe90de859eb82e7e1e8a2eac70000"
+   "zh_hex": "1533020001150909e42502e8a2eb80ec44e87fe813eae0e90ee859eb83e7e1e8a2eac80000"
   },
   {
    "jp_offset": "0xdc31",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "是一直在等着我回去的……一个女孩子",
-   "zh_hex": "15ea14e7eceae6e8eeeb16e629e9b4e8e5e8aceadf0909e7ece7f8e91de46ae92b0000"
+   "zh_hex": "15ea16e7eceae7e8efeb17e629e9b5e8e6e8adeae00909e7ece7f8e91ee46ae92c0000"
   },
   {
    "jp_offset": "0xdc68",
    "jp_len": 13,
    "kind": "dialogue",
    "zh_text": "『那么……明天见』",
-   "zh_hex": "150cec06e8030909ea11e911eb9e0d0000"
+   "zh_hex": "150cec07e8030909ea12e912eb9f0d0000"
   },
   {
    "jp_offset": "0xdc82",
    "jp_len": 37,
    "kind": "dialogue",
    "zh_text": "宇宙世纪路线通关！",
-   "zh_hex": "15e930e936e7f4eb28ebd2eb2cebfbe85fe7e80000"
+   "zh_hex": "15e931e937e7f4eb29ebd3eb2debfce85fe7e80000"
   },
   {
    "jp_offset": "0xdca7",
    "jp_len": 11,
    "kind": "dialogue",
    "zh_text": "还剩2条",
-   "zh_hex": "15ebeae3c40fea33000000"
+   "zh_hex": "15ebebe3c40fea34000000"
   },
   {
    "jp_offset": "0xdcb6",
    "jp_len": 54,
    "kind": "dialogue",
    "zh_text": "宇宙世纪与外传路线全部通关！",
-   "zh_hex": "15e930e936e7f4eb28e7f2e90ee830ebd2eb2ce85bec0aebfbe85fe7e80000"
+   "zh_hex": "15e931e937e7f4eb29e7f2e90fe830ebd3eb2de85bec0bebfce85fe7e80000"
   },
   {
    "jp_offset": "0xdcec",
    "jp_len": 11,
    "kind": "dialogue",
    "zh_text": "还剩1条",
-   "zh_hex": "15ebeae3c40eea33000000"
+   "zh_hex": "15ebebe3c40eea34000000"
   },
   {
    "jp_offset": "0xdd01",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "在特别编的第5关、{00}似乎会发生些什么……？",
-   "zh_hex": "15e8eeeab1e880eb38eadfeb14e7bee85f0200e37de356e82fe8b2b6e814e369e8030909050000"
+   "zh_hex": "15e8efeab2e880eb39eae0eb16e7bee85f0200e37de356e82fe8b3b6e814e369e8030909050000"
   },
   {
    "jp_offset": "0xdd63",
@@ -4221,7 +4221,7 @@
    "jp_offset": "0xdd64",
    "jp_len": 29,
    "kind": "script",
-   "zh_hex": "153302000115e868eb9ee80d02e9dae90f02e881e80dec06ebe302e809eb9de91ee91ee96ee4170000"
+   "zh_hex": "153302000115e868eb9fe80d02e9dbe91002e881e80dec07ebe402e809eb9ee91fe91fe96fe4170000"
   },
   {
    "jp_offset": "0xddaa",
@@ -4233,7 +4233,7 @@
    "jp_offset": "0xddab",
    "jp_len": 15,
    "kind": "script",
-   "zh_hex": "153302000115ea14eadf02e963eb79eab1eb62ec250000"
+   "zh_hex": "153302000115ea16eae002e964eb7aeab2eb63ec260000"
   }
  ]
 }

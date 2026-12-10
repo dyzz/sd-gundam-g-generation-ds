@@ -149,6 +149,8 @@ def run(apply: bool, extra_rules: list[dict] | None = None) -> list[str]:
     cm = tc.load_charmap()
     from utils import renderb_names as RN
     registry = RN.skip_entries()     # renderB names: payload encoded from text
+    bank_sources = {"files/" + RN.BANK_SOURCE_DIR + stem + ".json"
+                    for stem in RN.BANK_FILES.values()}
     left: list[str] = []
     for path, rel, doc in iter_docs(spec):
         changed = [False]
@@ -159,6 +161,10 @@ def run(apply: bool, extra_rules: list[dict] | None = None) -> list[str]:
         renderb = ({id(e) for n, e in enumerate(doc.get("entries", []))
                     if (path.stem, n) in registry}
                    if path.parent.name == "placements" else set())
+        # the description banks' zh_hex is renderB text encoded from zh
+        # (gate idcmd_name_glyphs (5b)); the renderA table would misread it
+        if rel in bank_sources:
+            renderb |= {id(e) for e in doc.get("edits", [])}
 
         def fix_text(s: str, where: str) -> str:
             for r in rules:

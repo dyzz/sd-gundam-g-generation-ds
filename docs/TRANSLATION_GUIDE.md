@@ -49,7 +49,8 @@ recurring term. Its working rules, distilled:
   セイバー→救世主高达, インコム→线控炮, サイコフレーム→精神感应框架.
 * **Military ranks stay in the Japanese 佐/尉 system** (夏亚大佐, not 夏亚上校) — an owner
   decision after both styles shipped.
-* **Owner-decided exceptions**: PLANT stays Latin "PLANT"; 穆 for Mu (short form);
+* **Owner-decided exceptions**: PLANT stays Latin "PLANT"; 穆 for Mu where the JP says ムウ
+  (the pilot nameplate is the full 穆·拉·弗拉加, owner ruling 2026-12-10);
   マスターユニット = MASTER机; a few NPC transliteration variants left as-is where mainland
   sources genuinely split.
 * The library also carries a **decoder-noise appendix** (known misread JP forms → intended
@@ -123,6 +124,15 @@ cross-surface name budget).
 the short mainland form; 希罗·尤尔 (moegirl page title — the 尤伊 forms are
 annotation-only; re-affirmed 2026-12-07 over the recomp worksheets' 希罗·唯); 零式系统
 not MD零式系统 (pool budget); 高达Mk20号机 stays (104px budget); 克拉克斯杜加奇 has no dot.
+
+**Full names, no short forms (OWNER RULING 2026-12-10):** a JP full name is a full
+Chinese name — on nameplates (10 codes), in dialogue, barks, briefings and bios
+(穆·拉·弗拉加, 夏亚·阿兹纳布尔, 帕普提马斯·西罗克 …). Spellings: 娜塔尔·巴基露露,
+瑟蕾因·伊克斯贝利, 穆尔塔·阿兹拉埃尔; surnames first fixed then: 史黛拉·路歇,
+德托洛夫·科塞尔, 卡库利康·卡库拉, 米莉亚莉亚·哈乌, 阿迪纳瓦·帕拉亚,
+奥尔加·萨布纳克, 夏尼·安德拉斯, 诺里斯·帕卡德. Kept by the same ruling:
+S高达 (スペリオルガンダム), TP装甲 in bios, EV回顾 (イベント鑑賞 title + menu),
+石破LOVELOVE天惊拳. Staff credits carry roles, personal names and companies.
 
 **Burst-variant pilot names (OWNER RULING 2026-07-18; glyph part superseded
 2026-12-06):** keep the full JP-faithful forms — 阿斯兰（SEED）, 基拉（SEED）,

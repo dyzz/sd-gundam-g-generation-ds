@@ -7900,6 +7900,855 @@
    "reserved": 4096,
    "vacated": [],
    "note": "Effect-bank records (1da/1db/1df/1e0) that do not fit their file at full length: the status screen loads the four banks back to back into fixed slots of the bank-E scratch (1e0 +4, 1df +0x444, 1db +0x1154, 1da +0x3558, a live buffer from +0x4524) and 1e0/1df are boot-resident in battle, so no file may outgrow its JP size. utils/data_files.bank_split moves the longest records here (utils/renderb_names.bank_overflow_layout, packed by build/encode_renderb_names.py --jp) and the build aims both arm9 table copies at them through each reader's constant base (utils/extract/layout.EFFECT_BANK_BASES; the getters return one start word, wrapping add)."
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "skill_names_full",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "source": "zh/ui.json abilities",
+   "offset": "0x1EC4",
+   "ram": "0x0232A5E4",
+   "bytes": 54,
+   "reserved": 54,
+   "vacated": [
+    {
+     "ram": "0x219000C",
+     "text": "指挥能力1"
+    },
+    {
+     "ram": "0x20B7EE1",
+     "text": "指挥能力2"
+    },
+    {
+     "ram": "0x20B78A6",
+     "text": "指挥能力3"
+    },
+    {
+     "ram": "0x218F6D7",
+     "text": "精神感应框架共振"
+    }
+   ],
+   "note": "Pilot-skill names restored to full length (指挥能力1..3, 精神感应框架共振): their old entries are too short, so the ui.json ability pointers re-aim here, above the effect-bank overflow block. The old entries keep their own text for any other reader."
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "OZ高级士官",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x469E",
+   "ram": "0x218A69E",
+   "bytes": 11,
+   "reserved": 11,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x1AE0",
+     "span": 9,
+     "ram": "0x2187AE0",
+     "text": "OZ高官"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "联邦高级士官",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x42AE",
+   "ram": "0x218A2AE",
+   "bytes": 10,
+   "reserved": 10,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x30A6",
+     "span": 8,
+     "ram": "0x21890A6",
+     "text": "联邦高官"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "阿迪纳瓦·帕拉亚",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x3884",
+   "ram": "0x2189884",
+   "bytes": 16,
+   "reserved": 16,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x3128",
+     "span": 10,
+     "ram": "0x2189128",
+     "text": "阿迪纳瓦"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "赛克艾恩／第1种兵装",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x3071",
+   "ram": "0x2189071",
+   "bytes": 19,
+   "reserved": 19,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x36F5",
+     "span": 17,
+     "ram": "0x21896F5",
+     "text": "赛克艾恩／兵装1"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "赛克艾恩／第2种兵装",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x3CB1",
+   "ram": "0x2189CB1",
+   "bytes": 19,
+   "reserved": 19,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x3706",
+     "span": 17,
+     "ram": "0x2189706",
+     "text": "赛克艾恩／兵装2"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "米加恶魔闪光",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x1EFB",
+   "ram": "0x232A61B",
+   "bytes": 13,
+   "reserved": 13,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x3805",
+     "span": 8,
+     "ram": "0x2189805",
+     "text": "恶魔闪光"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "基尼亚斯·萨哈林",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x3FA9",
+   "ram": "0x2189FA9",
+   "bytes": 16,
+   "reserved": 16,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x3F66",
+     "span": 8,
+     "ram": "0x2189F66",
+     "text": "基尼亚斯"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "帕普提马斯·西罗克",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x847F",
+   "ram": "0x218E47F",
+   "bytes": 18,
+   "reserved": 18,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x4016",
+     "span": 6,
+     "ram": "0x218A016",
+     "text": "西罗克"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "莱拉·米拉·莱拉",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x4532",
+   "ram": "0x218A532",
+   "bytes": 15,
+   "reserved": 15,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x4059",
+     "span": 4,
+     "ram": "0x218A059",
+     "text": "莱拉"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "穆尔塔·阿兹拉埃尔",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x8BAD",
+   "ram": "0x218EBAD",
+   "bytes": 18,
+   "reserved": 18,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x409B",
+     "span": 10,
+     "ram": "0x218A09B",
+     "text": "阿兹拉埃尔"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "格雷米军高级士官",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x8655",
+   "ram": "0x218E655",
+   "bytes": 15,
+   "reserved": 15,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x418C",
+     "span": 12,
+     "ram": "0x218A18C",
+     "text": "格雷米军高官"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "米莉亚莉亚·哈乌",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x4427",
+   "ram": "0x218A427",
+   "bytes": 16,
+   "reserved": 16,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x4303",
+     "span": 10,
+     "ram": "0x218A303",
+     "text": "米莉亚莉亚"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "托比亚·阿罗纳克斯",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x8C22",
+   "ram": "0x218EC22",
+   "bytes": 18,
+   "reserved": 18,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x4697",
+     "span": 6,
+     "ram": "0x218A697",
+     "text": "托比亚"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "诺里斯·帕卡德",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x3CEC",
+   "ram": "0x2189CEC",
+   "bytes": 14,
+   "reserved": 14,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x46BB",
+     "span": 6,
+     "ram": "0x218A6BB",
+     "text": "诺里斯"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "穆·拉·弗拉加",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x3905",
+   "ram": "0x2189905",
+   "bytes": 13,
+   "reserved": 13,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x4721",
+     "span": 2,
+     "ram": "0x218A721",
+     "text": "穆"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "卡库利康·卡库拉",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x4491",
+   "ram": "0x218A491",
+   "bytes": 16,
+   "reserved": 16,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x5C8B",
+     "span": 8,
+     "ram": "0x218BC8B",
+     "text": "卡库利康"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "提坦斯高级士官",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x3A64",
+   "ram": "0x2189A64",
+   "bytes": 13,
+   "reserved": 13,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x5D79",
+     "span": 10,
+     "ram": "0x218BD79",
+     "text": "提坦斯高官"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "阿尔法·A·贝特",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x8B1F",
+   "ram": "0x218EB1F",
+   "bytes": 15,
+   "reserved": 15,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x5FA7",
+     "span": 6,
+     "ram": "0x218BFA7",
+     "text": "阿尔法"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "奥尔加·萨布纳克",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x8DC5",
+   "ram": "0x218EDC5",
+   "bytes": 16,
+   "reserved": 16,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x5FDB",
+     "span": 6,
+     "ram": "0x218BFDB",
+     "text": "奥尔加"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "卡嘉莉·尤拉·阿斯哈",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x8D21",
+   "ram": "0x218ED21",
+   "bytes": 19,
+   "reserved": 19,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x5FEC",
+     "span": 12,
+     "ram": "0x218BFEC",
+     "text": "卡嘉莉·尤拉"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "夏尼·安德拉斯",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x4473",
+   "ram": "0x218A473",
+   "bytes": 14,
+   "reserved": 14,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x603E",
+     "span": 4,
+     "ram": "0x218C03E",
+     "text": "夏尼"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "德托洛夫·科塞尔",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x93E9",
+   "ram": "0x218F3E9",
+   "bytes": 16,
+   "reserved": 16,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x6067",
+     "span": 8,
+     "ram": "0x218C067",
+     "text": "德托洛夫"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "玛琉·拉米亚斯",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x8A0F",
+   "ram": "0x218EA0F",
+   "bytes": 14,
+   "reserved": 14,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x6097",
+     "span": 4,
+     "ram": "0x218C097",
+     "text": "玛琉"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "克瓦特罗·巴吉纳",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x9405",
+   "ram": "0x218F405",
+   "bytes": 16,
+   "reserved": 16,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x671C",
+     "span": 8,
+     "ram": "0x218C71C",
+     "text": "克瓦特罗"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "史黛拉·路歇",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x38D9",
+   "ram": "0x21898D9",
+   "bytes": 12,
+   "reserved": 12,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x672D",
+     "span": 6,
+     "ram": "0x218C72D",
+     "text": "史黛拉"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "夏亚·阿兹纳布尔",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x3D53",
+   "ram": "0x2189D53",
+   "bytes": 16,
+   "reserved": 16,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x675A",
+     "span": 4,
+     "ram": "0x218C75A",
+     "text": "夏亚"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "娜塔尔·巴基露露",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x9231",
+   "ram": "0x218F231",
+   "bytes": 16,
+   "reserved": 16,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x678D",
+     "span": 6,
+     "ram": "0x218C78D",
+     "text": "娜塔尔"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "旋转双管破坏步枪",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x1F09",
+   "ram": "0x232A629",
+   "bytes": 16,
+   "reserved": 16,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x6B36",
+     "span": 12,
+     "ram": "0x218CB36",
+     "text": "旋转破坏步枪"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "阿纳贝尔·卡多",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x8ABE",
+   "ram": "0x218EABE",
+   "bytes": 14,
+   "reserved": 14,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x86C6",
+     "span": 4,
+     "ram": "0x218E6C6",
+     "text": "卡多"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "杰克斯·马吉斯",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x8E02",
+   "ram": "0x218EE02",
+   "bytes": 14,
+   "reserved": 14,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x8842",
+     "span": 6,
+     "ram": "0x218E842",
+     "text": "杰克斯"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "瑟蕾因·伊克斯贝利",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x44BE",
+   "ram": "0x218A4BE",
+   "bytes": 18,
+   "reserved": 18,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x885D",
+     "span": 6,
+     "ram": "0x218E85D",
+     "text": "瑟蕾因"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "迪安娜·索雷尔",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x9103",
+   "ram": "0x218F103",
+   "bytes": 14,
+   "reserved": 14,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x889C",
+     "span": 6,
+     "ram": "0x218E89C",
+     "text": "迪安娜"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "芙蕾·阿尔斯塔",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x92CA",
+   "ram": "0x218F2CA",
+   "bytes": 14,
+   "reserved": 14,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x893E",
+     "span": 4,
+     "ram": "0x218E93E",
+     "text": "芙蕾"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "拉克丝·克莱因",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x3F06",
+   "ram": "0x2189F06",
+   "bytes": 14,
+   "reserved": 14,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x8979",
+     "span": 6,
+     "ram": "0x218E979",
+     "text": "拉克丝"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "活动翼武装舱",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x1F1A",
+   "ram": "0x232A63A",
+   "bytes": 13,
+   "reserved": 13,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x8980",
+     "span": 6,
+     "ram": "0x218E980",
+     "text": "武装舱"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "露克蕾琪亚·诺茵",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x391E",
+   "ram": "0x218991E",
+   "bytes": 16,
+   "reserved": 16,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x89A3",
+     "span": 4,
+     "ram": "0x218E9A3",
+     "text": "诺茵"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "米哈埃尔·格恩",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x398E",
+   "ram": "0x218998E",
+   "bytes": 14,
+   "reserved": 14,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x8A4A",
+     "span": 12,
+     "ram": "0x218EA4A",
+     "text": "米哈埃尔"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "劳·鲁·克鲁泽",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x3A97",
+   "ram": "0x2189A97",
+   "bytes": 13,
+   "reserved": 13,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x8B3E",
+     "span": 6,
+     "ram": "0x218EB3E",
+     "text": "克鲁泽"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it); pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "无效果说明",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x1F3D",
+   "ram": "0x232A65D",
+   "bytes": 11,
+   "reserved": 11,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x9ECE",
+     "span": 6,
+     "ram": "0x218FECE",
+     "text": "无效果"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "转为圣女人格",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x1F5D",
+   "ram": "0x232A67D",
+   "bytes": 11,
+   "reserved": 11,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/ui_names_bank.json",
+     "offset": "0x53D",
+     "span": 9,
+     "ram": "0x2328C5D",
+     "text": "圣女人格"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it)"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "full_names_2026-12-10",
+   "text": "转为眼镜人格",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x1F69",
+   "ram": "0x232A689",
+   "bytes": 12,
+   "reserved": 12,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/ui_names_bank.json",
+     "offset": "0x557",
+     "span": 9,
+     "ram": "0x2328C77",
+     "text": "眼镜人格"
+    }
+   ],
+   "note": "full name restored (owner ruling 2026-12-10, no short forms); the old entry is dropped (no pointer reaches it)"
   }
  ]
 }
