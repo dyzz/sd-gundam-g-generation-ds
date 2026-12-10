@@ -122,8 +122,11 @@ cross-surface name budget).
 
 **Owner rejections (do NOT "fix" these):** 强尼莱汀 has no dot; 劳·鲁·克鲁泽 keeps
 the short mainland form; 希罗·尤尔 (moegirl page title — the 尤伊 forms are
-annotation-only; re-affirmed 2026-12-07 over the recomp worksheets' 希罗·唯); 零式系统
-not MD零式系统 (pool budget); 高达Mk20号机 stays (104px budget); 克拉克斯杜加奇 has no dot.
+annotation-only; re-affirmed 2026-12-07 over the recomp worksheets' 希罗·唯).
+Superseded 2026-12-10 (owner ruling: the 12px / pool budgets behind them are gone —
+names are 8px renderB codes and grown names relocate through the ledger):
+MD（ゼロシステム） is MD（零式系统） (beside MD系统 / 强化型MD系统), and ドゥガチ's
+full name is 克拉克斯·杜加奇 everywhere (nameplate, dialogue, barks, bios).
 
 **Full names, no short forms (OWNER RULING 2026-12-10):** a JP full name is a full
 Chinese name — on nameplates (10 codes), in dialogue, barks, briefings and bios

@@ -4,11 +4,6 @@
  "end": "0x1985A4",
  "entries": [
   {
-   "offset": "0x1AD7",
-   "text": "零式系统",
-   "payload_hex": "e4efe247e192e38d"
-  },
-  {
    "offset": "0x1AE9",
    "text": "玛莉梅亚士官",
    "payload_hex": "e30be3e7e27fe07fa18b0000"
@@ -582,6 +577,11 @@
    "offset": "0x3BF1",
    "text": "混沌高达",
    "payload_hex": "e6e6e2ace1efe490"
+  },
+  {
+   "offset": "0x3BFA",
+   "text": "MD（零式系统）",
+   "payload_hex": "07057de4efe247e192e38d7e00"
   },
   {
    "offset": "0x3C08",
@@ -1950,8 +1950,8 @@
   },
   {
    "offset": "0x5CA3",
-   "text": "克拉克斯杜加奇",
-   "payload_hex": "e1f3e210e1f3e24ce269e0c4e11e00"
+   "text": "克拉克斯·杜加奇",
+   "payload_hex": "e1f3e210e1f3e24cdbe269e0c4e11e"
   },
   {
    "offset": "0x5CBD",

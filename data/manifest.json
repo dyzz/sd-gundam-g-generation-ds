@@ -1,7 +1,7 @@
 {
  "_about": "Self-check hashes: every built component and the final ROM must match. source_rom is the Japanese cartridge dump the build starts from.",
  "components": {
-  "0.bin": "4dd10764a94d48222321061042548eb91be73299",
+  "0.bin": "8e55f0a1ff48506e16657a4bb55db16377710388",
   "1.bin": "df1a8f357611fe5dc23d29d75160775ada0182b5",
   "1da.bin": "34e76fc9e2f092a42e9f73f996c9998371f4bc2b",
   "1db.bin": "abc4ca966025b9cb53bf0926fc722357b2330d37",
@@ -11,7 +11,7 @@
   "1df.bin": "57bd7bc4acaf61cb9eb3a832774897a493d1931a",
   "1e0.bin": "9013203bceb19d914363eb383bf126680cfc7eb4",
   "31e.bin": "44929bb874d7182ebd4bfbd965af4a65b75e9115",
-  "324.bin": "1320c43569ff38db84a2a0df7ff52aa11236702f",
+  "324.bin": "dd0e48b37a853527864549788980ec85b62cbfdf",
   "388.bin": "daff60ffb20a9d77bdea126e4b928de166a70f86",
   "3d3.bin": "f2d7a99bffb7309800736424a7d91fedffa0de7e",
   "3d5.bin": "bac7e6ee2a1c60216b7fc53af6c3c22eb7b80482",
@@ -93,8 +93,8 @@
   "_STGSP5S.bin": "083490507148812dc3747b73d76f047250da64ba",
   "_STGSP6A.bin": "3da537454e3b652eb55e488481043d46dc2f15dc",
   "_STGSP6B.bin": "24a189570bd58541127a4ca2552b0e6ac2fe7427",
-  "_STGSP6S.bin": "db6cd21536cc6afd7d3bed53620c9dbb6b0cd846",
-  "_STGSP7A.bin": "53df62b461ed5ade670b2a7a763c5ff50b9d33af",
+  "_STGSP6S.bin": "8ccb0005e455fcb7312f2ea7c271e64103009e13",
+  "_STGSP7A.bin": "8c62c4bb3326eae3172bcf13cc9339b74551d2de",
   "_STGSP7B.bin": "b65cb8f48f29734f532c79044c5e8b8805597f79",
   "_STGSP7S.bin": "1e1b4a857c03031785d7504558a49465b4af6dab",
   "_STGTL.bin": "0cf3d860a4cf8f62a2338e2fe60620ea116a38fa",
@@ -118,10 +118,10 @@
   "_STGXXA.bin": "a89069d9c572bdd429650ba94a4828df1f26b501",
   "_STGXXB.bin": "b102210bb626e13523b7e1ef3752b9eec648470e",
   "_STGXXS.bin": "bc6ad9078acc70480da4c3d3f8b84207100bd8cb",
-  "arm9": "09aefbcbce0955a0092dc7a490356d3d43d81569",
+  "arm9": "ae8d09bd28df418284af1a7640b742cddcf60af3",
   "b6e.bin": "3213e2cf1e7135dd0461f4301a8c9768aa5e00e3",
   "b6f.bin": "00b756c2101c9f73594f5a08cd92816f8952c54d",
-  "c4b.bin": "0c0e605dca71dde12bc3981f5f55a4384f07219b",
+  "c4b.bin": "0c6dcdc5bb6bb61b3521d85eca3a27116abb0547",
   "c4f.bin": "4f9fbb0d69ef90d21ddbd67adc0e3fb25680ce30",
   "c31.bin": "ff967a39ea0b8c115c66562d46fe4558dde3ec22",
   "3d4.bin": "24098201250508fe2d240b04b4cd5bb51fe0353a",
@@ -133,8 +133,8 @@
   "c34.bin": "7d5f1e5dae546b5a9139fce6e7cde270ed8dbfba",
   "43f.bin": "2021f39bb846ac9ed1c887aa5dafeee276e05a9d",
   "440.bin": "b9c9a102d204514b0a86883689c753c9c1d998ab",
-  "322.bin": "3973124cd777a736a953fa3e53410d9eb49dad73",
-  "323.bin": "0c573fc3e17cf00d0f966f960579473c4ed2cec2",
+  "322.bin": "3e651a9f16bbb51c2a275566ad3943e64c3b64cf",
+  "323.bin": "6608f28798a6946af6a65153cf8892daba738864",
   "b38.bin": "926ca33d7690b2ba2a63cd8fe9ae06cff00e83a5",
   "b39.bin": "405c180506097700896002557c621f5638ac551f",
   "1ea.bin": "d87e80b123efa85c476fd1791e09e20fe94fee4b",
@@ -201,11 +201,11 @@
   "488.bin": "89c0a77a586a98ad784d3c685315d09d81f5711c"
  },
  "output_rom": {
-  "sha1": "e0daa03a85b3706db4ac64b2434ab1c821685f2a",
+  "sha1": "685af4911d9ac13869ca6f6c0db65a28c0d78f2a",
   "size": 30210408
  },
  "output_rom_padded": {
-  "sha1": "6a82214b1fb6fc761d20db4fbc8c96c65d2967ce",
+  "sha1": "d8650b091dff00f8bd73e37ca1b8cab6e1648e8e",
   "size": 33554432
  },
  "source_rom": {

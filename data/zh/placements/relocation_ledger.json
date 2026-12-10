@@ -8801,6 +8801,26 @@
     }
    ],
    "note": "full weapon name restored (the 96px pre-battle row measured per 8px renderB glyph); the old entry is retired in place"
+  },
+  {
+   "date": "2026-12-10",
+   "fix": "pilot_full_names_8px",
+   "text": "MD（零式系统）",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x3BFA",
+   "ram": "0x2189BFA",
+   "bytes": 13,
+   "reserved": 13,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x1AD7",
+     "span": 8,
+     "ram": "0x2187AD7",
+     "text": "零式系统"
+    }
+   ],
+   "note": "full pilot name restored (owner ruling 2026-12-10: the 12px / pool budgets behind the short form are gone); the old entry is retired in place; pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
   }
  ]
 }
