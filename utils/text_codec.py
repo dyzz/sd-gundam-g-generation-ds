@@ -396,7 +396,11 @@ def rendered_width(data: bytes, advance: int, expander=None, _depth: int = 0) ->
 #: drawn from that address (resident pool B, briefing_blobs.json); the return
 #: fixup then skips the source to its NUL.  The four bounds are u32 literals at
 #: BRIEFING_HOOK_LITERALS (source lo, source hi, pointer lo, pointer hi).
-BRIEFING_SOURCE_RANGE = (0x021985A4, 0x021ACE30)
+BRIEFING_SOURCE_RANGE = (0x021985A4, 0x021AD75E)
+#: (hi = layout.EVENT_TEXT_HI: the whole inline story-text region, so the EV
+#: replay scenes EV03 / EV40 / EV48 grow through pointer lines like briefings;
+#: raised from 0x021ACE30 on 2026-12-10 — no byte position of the window
+#: [0x1ACE30, 0x1AD75E) reads as a pool-B address in the JP image.)
 BRIEFING_POINTER_RANGE = (0x02121000, 0x0212B3D8)      # pool B, whole
 BRIEFING_HOOK_LITERALS = 0x18F4C4          # arm9 file offset
 #: The EV03 decoder entry cave (code_patches 0x11CD00) resolves exactly these

@@ -161,7 +161,9 @@ After the `0x15` each line is either inline text ending in `00`, or a pointer
 line `[u32 address][0x01 pads]00` whose address (RAM `0x02121000..0x0212B3D8`,
 resident pool B = `placements/briefing_blobs.json`) holds the text; the briefing
 hook (cave `0x18F480`, literals at arm9 `0x18F4C4`) recognises a pointer line by
-its first u32 falling in that range. `utils.text_codec.iter_event_lines` splits
+its first u32 falling in that range, for any line whose source lies in
+`0x021985A4..0x021AD75E` (the whole region, the EV03 / EV40 / EV48 replay scenes
+included since 2026-12-10). `utils.text_codec.iter_event_lines` splits
 a payload into these lines; only inline lines are text (gate
 `briefing_pointer_targets`). A pointer never contains a `00` byte, so a blob
 starting at an address ending in `00` is reached through a leading `0x01` pad.

@@ -136,7 +136,8 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 * **`data/zh/event_text.json` lines are of two kinds** (`utils.text_codec.iter_event_lines`):
   inline text `…00`, and pointer lines `[u32 → pool B][01 pads]00` that the briefing hook
   (cave 0x18F480; source / pointer ranges at arm9 0x18F4C4 = `BRIEFING_SOURCE_RANGE`,
-  `BRIEFING_POINTER_RANGE`) follows into `placements/briefing_blobs.json`.  A pointer is
+  `BRIEFING_POINTER_RANGE`; the source range spans the whole inline story-text region
+  0x1985A4..0x1AD75E, EV replay scenes included) follows into `placements/briefing_blobs.json`.  A pointer is
   NOT text: never token-rewrite, sweep or re-encode its bytes.  Phase M3's mode1 move did
   exactly that (a 4-byte address read as glyph tokens), silently redirecting 14 briefing
   lines into the wrong string (2026-12-07; restored from 3e19ff2^).  Every tool that edits
