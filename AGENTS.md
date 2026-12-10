@@ -81,7 +81,9 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   effect banks (`1da/1db/1df/1e0` = `data/zh/files/battle/{ability_cards,
   command_effects,special_abilities,special_defenses}.json`: `zh` is renderB
   text in the notation of `utils/renderb_names.encode_bank`, `zh_hex` its
-  encoding and the build input — never a renderA token), the hangar parts banks
+  encoding and the build input — never a renderA token; the banks are PACKED: an
+  edit lies inside one JP record and may outgrow its run, the build rewrites both
+  arm9 offset-table copies, `utils/data_files.bank_layout`), the hangar parts banks
   (`b6e/b6f` = `data/zh/files/hangar/*`: `zh` only, the same renderB text, encoded
   at build time, `utils/data_files.MODE0_TEXT_FILES`; the 10 予備 spares keep
   their JP bytes via `jp_off`/`jp_len`) and
