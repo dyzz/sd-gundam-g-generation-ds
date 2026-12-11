@@ -32,8 +32,8 @@
    ]
   },
   "431.bin": {
-   "what": "Development-tree hint R 開発系統図 → R 开发系统图 (12px runtime-atlas glyphs on the label's dark field; 系 is the same in Chinese).",
-   "style": {"background": 1},
+   "what": "Development-tree hint R 開発系統図 → R 开发系统图 (12px runtime-atlas glyphs on the label's dark field; 系 is the same in Chinese). Fill is index 14 only: on the bottom row the teal end caps would otherwise make 6 the row's fill.",
+   "style": {"background": 1, "fill": [14]},
    "glyphs": [
     {"jp": "開", "zh": "开", "source": "atlas", "anim": 0, "cell": 0, "box": [18, 3, 30, 14]},
     {"jp": "発", "zh": "发", "source": "atlas", "anim": 0, "cell": 0, "box": [30, 3, 42, 14]},

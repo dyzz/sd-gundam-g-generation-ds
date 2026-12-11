@@ -13,7 +13,7 @@ outline, an offset shadow), so each label is redrawn as a whole:
    ``text`` indices with the row's background (most common other index of that
    box row, nearest row when a row has none), so a gradient bar survives.
    ``mode: "ramps"`` fills each 8x8 cell with the best-matching of ``ramps``
-   (column ramps, top to bottom).  ``unshare`` (per file) gives the box's
+   (column ramps, top to bottom); ``ramp_at`` {"x,y": index} pins a cell.  ``unshare`` (per file) gives the box's
    shared slots tiles of their own first (see unshare()).
    ``more`` (mode all only) lists further rectangles to blank: 48b's title has
    blank tile-0 cells and a reused tile that no single rectangle avoids.
@@ -305,6 +305,9 @@ def paint_label(bank: ObjBank, tiles: bytearray, label: dict, font, atlas, slots
                 pts = [(x, y) for y in range(cy, cy + 8) for x in range(cx, cx + 8)
                        if 0 <= y - fy < H and 0 <= x - fx < W]
                 best = max(row_ramps, key=lambda r: sum(image[y - fy][x - fx] == r[y - cy] for x, y in pts))
+                pin = label["clear"].get("ramp_at", {}).get(f"{cx},{cy}")
+                if pin is not None:  # a cell the new text nearly covers: match its neighbour instead
+                    best = ramps[pin]
                 for x, y in pts:
                     if x0 <= x < x1 and y0 <= y < y1:
                         new[(x, y)] = best[y - cy]

@@ -131,6 +131,8 @@ def paint(bank: ObjBank, tiles: bytearray, entry: dict, g: dict, font: Path,
     shadow_set = set(style.get("shadow", []))
     background = int(style.get("background", 0))
     fill_set = set(range(1, 16)) - outline_set - shadow_set - {background}
+    if "fill" in style:  # the fill indices, when a row's commonest other index is decoration
+        fill_set = set(style["fill"])
     fills = row_modes(image, fill_set)
     if style.get("smooth_fill"):
         fills = smooth_fills(fills)
