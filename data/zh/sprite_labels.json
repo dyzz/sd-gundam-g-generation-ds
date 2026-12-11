@@ -3,15 +3,15 @@
  "what": "OBJ-bank sprite labels whose JP text is redrawn as a whole word by build/generate_sprite_labels.py (layered core / rim / shadow strokes, clears that keep gradients, tile copies, unsharing).",
  "files": {
   "424.bin": {
-   "what": "Level-up banner レベルアップ！ → 等级提升！ (anim 51: slanted atlas glyphs, core 15 with rims 9/1; tile 314 also draws the cursor's corner dot, so it is kept; the ！ loses three pixels to tile 309, which the drawing reuses) and 撃破!! → 击破!! (tiles 178-189 are byte copies of 426.bin's 撃破 tiles under another palette, so the committed 426 repaint is copied in). c2c.bin is a byte-identical twin.",
+   "what": "Level-up banner レベルアップ！ → 等级提升！ (anim 51: upright atlas glyphs, core 15 with rims 9/1; tile 314 also draws the cursor's corner dot, so it is kept; the ！ loses three pixels to tile 309, which the drawing reuses) and 撃破!! → 击破!! (tiles 178-189 are byte copies of 426.bin's 撃破 tiles under another palette, so the committed 426 repaint is copied in). c2c.bin is a byte-identical twin.",
    "tile_copies": [{"from": "426.bin", "src": 1, "dst": 178, "n": 12, "table": "426.json"}],
    "also": ["c2c.bin"],
    "labels": [
     {"jp": "レベルアップ", "zh": "等级提升", "anim": 51, "cell": 0, "clear": {"box": [4, 5, 93, 27], "mode": "text", "text": [1, 8, 9, 10, 15]}, "layers": {"core": 15, "rings": [{"idx": 9, "conn": 4}, {"idx": 1, "conn": 8}]}, "keep_tiles": [314], "allow_outside": 3, "glyphs": [
-     {"ch": "等", "source": "atlas", "slant": 4, "x": 7, "y": 11},
-     {"ch": "级", "source": "atlas", "slant": 4, "x": 29, "y": 11},
-     {"ch": "提", "source": "atlas", "slant": 4, "x": 51, "y": 11},
-     {"ch": "升", "source": "atlas", "slant": 4, "x": 73, "y": 11}
+     {"ch": "等", "source": "atlas", "x": 7, "y": 11},
+     {"ch": "级", "source": "atlas", "x": 29, "y": 11},
+     {"ch": "提", "source": "atlas", "x": 51, "y": 11},
+     {"ch": "升", "source": "atlas", "x": 73, "y": 11}
     ]}
    ]
   },
