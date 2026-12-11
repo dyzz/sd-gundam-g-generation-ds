@@ -188,6 +188,31 @@ def japanese_index(rel: Path) -> dict[str, str]:
             t = by_off.get(int(e["offset"], 16))
             if t:
                 out[f"entries[offset={e['offset']}].zh"] = t
+    elif r == "placements/briefing_blobs.json":
+        # a pool-B string has no Japanese of its own: an event_text line points at it, so
+        # it takes that event's Japanese (name rows only test that the word occurs in it)
+        from utils import text_codec
+        base = text_codec.BRIEFING_POINTER_RANGE[0]
+        by_off = {int(b["off"], 16): b["text"] for b in _jp("event_text.json").get("blocks", [])}
+        owner: dict[int, str] = {}
+        for e in json.loads((ZH / "event_text.json").read_text(encoding="utf-8"))["entries"]:
+            t = by_off.get(int(e["offset"], 16))
+            raw = bytes.fromhex(e["payload_hex"])
+            for _, _, ptr in text_codec.iter_event_lines(raw):
+                if t and ptr is not None:
+                    owner[ptr - base] = owner.get(ptr - base, "") + t
+        import bisect
+        entries = json.loads((ZH / rel).read_text(encoding="utf-8"))["entries"]
+        starts = sorted(int(e["offset"], 16) for e in entries)
+        got: dict[int, str] = {}
+        for at, t in owner.items():         # a pointer may land inside a string
+            i = bisect.bisect_right(starts, at) - 1
+            if i >= 0:
+                got[starts[i]] = got.get(starts[i], "") + t
+        for e in entries:
+            t = got.get(int(e["offset"], 16))
+            if t:
+                out[f"entries[offset={e['offset']}].text"] = t
     elif r in ("files/library/unit_bios.json", "files/library/character_bios.json"):
         rows = _jp("units.json" if "unit" in r else "characters.json")
         rows = rows.get("units") or rows.get("characters") or []

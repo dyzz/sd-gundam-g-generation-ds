@@ -103,7 +103,7 @@ The same faces as the Simplified edition:
 2. A Simplified-only character hands its cell to its *primary* form: the form the corpus writes
    most often in its place, such as 发→發 and 后→後 (790 cells). So most text keeps its bytes.
 3. The one-byte cells of 来 体 国 当 draw 來 體 國 當.
-4. Characters still without a cell get free ZH-band cells (77): secondary forms such as 髮 裡 隻 準
+4. Characters still without a cell get free ZH-band cells (88): secondary forms such as 髮 裡 隻 準
    鬥 乾 幹 後, and new words such as 煌.
 5. Where a primary form already had a cell of its own (着→著, 机→機), the old cell is an alias.
    The ROM build re-aims every token of an alias.
@@ -114,34 +114,57 @@ The same faces as the Simplified edition:
 clone of `build/`, `utils/`, `data/` and `test/`. `/work/` is git-ignored.
 
 1. **Text.** Every corpus string goes into the clone's `data/zh`.
-   * A stored payload (`zh_hex`, `payload_hex`) of a same-length string is patched token by
-     token: each glyph token takes the cell of the Taiwan character at its place.
-   * A Taiwan character that a trampoline (8px-path) surface draws is moved into the ZH band.
-   * A string whose Taiwan text has another length keeps the Simplified bytes for now, so it
-     shows its primary forms.
+   * **Same length.** A stored payload (`zh_hex`, `payload_hex`) is patched token by token:
+     each glyph token takes the cell of the Taiwan character at its place.
+   * **Stage dialogue.** A fixed-size record: unchanged characters keep the fork's tokens and
+     only the changed run is encoded anew. The record is padded with `{00}` to its old length
+     (at least the two that end it). A row over 18 codes gets its breaks back where the
+     Simplified line had them, or is refilled.
+   * **Pool-B briefing strings.** A shorter string is re-encoded the same way and NUL-padded
+     in place, unless a pointer lands inside it. An event_text record whose lines all point
+     at those strings is annotated with what they hold.
+   * **Bios.** They are laid out anew with `build/reflow_bios.py`'s `layout`, within the
+     load buffer.
+   * **Trampoline surfaces.** A Taiwan character that a trampoline (8px-path) surface draws
+     moves into the ZH band.
+   * **Everything else.** A longer string, or one the steps above refuse, keeps the
+     Simplified bytes and shows their cell forms (handed cells draw their primary form).
 2. **Pass 1.** Install the `make_font` table and run the fork's own encoders:
    `encode_idcmd_details`, `generate_idname_glyphs` (MuzaiPixel) and `encode_renderb_names`.
    Then build.
 3. **Pass 2.** Run `relayout_renderA` on the pass-1 ROM. It sets bands by surface, packs the
-   table and re-aims every payload. Then redraw the atlas (`fusion_atlas.py`, Fusion Pixel in place
-   of GameHanFont), build the Latin layer and the encoders, and build.
+   table and re-aims every payload. Then redraw the atlas (`fusion_atlas.py`, Fusion Pixel in
+   place of GameHanFont), build the Latin layer and the encoders, and build.
 4. **Re-scan.** Re-scan the renderB name slots on the result until the table holds.
 
-The clone drops the pinned output facts (tile counts, hashes) of the three image-text menus that
-draw text from the atlas (battle system, map command, settings). When a build-time bank changes
-size, its exact ledger reservation follows that size.
+The clone drops or re-pins the Simplified build's pinned output facts:
+* the tile counts and hashes of the three image-text menus that draw text from the atlas
+  (battle system, map command, settings);
+* the exact size of the special TEAM pool. The Traditional pool is 1,676 B, against
+  1,684 B for Simplified.
+
+When a build-time bank changes size, its exact ledger reservation follows that size.
+
+Owner 2026-12-11: keep the short forms the Simplified edition sized its rows for:
+PLANT (not P.L.A.N.T.) and 機砲 (not 機關加農砲). `make_names.py` applies this, as `SHORT`.
+Z's spirit-command rows (集中→專注 …) are not used: the game has no spirit commands, and the
+row rewrote the ordinary word 集中.
 
 Last build (2026-12-11):
 * boot smoke passes 5/5;
-* static gates (run in the clone) pass 67/75. The failures:
-  * five are gates written for the Simplified edition: the `untranslated_dialogue` allowlist
-    (credits with kana), `term_sweeps`, `extraction_fresh` (the one-byte 來 renames the JP dump's
-    来), the `bank_onebyte_regression` baseline and `unit_tests`;
-  * three are still open:
-    * `payload_text_consistency`: 187 strings whose Taiwan text has another length. They need a
-      real re-encode within their byte budgets.
-    * `bio_line_geometry`: 24 bio lines over 18 cells. Re-flow them (`reflow_bios.py`).
-    * `special_team_dialogue`: the TEAM pool footprint.
+* static gates (run in the clone) pass 70/75;
+* `payload_text_consistency`, `bio_line_geometry` and `special_team_dialogue` pass;
+* about 360 strings still show their Simplified cell forms, because their Taiwan text is
+  longer than the bytes allow.
+
+The five failures are gates written for the Simplified edition:
+* `untranslated_dialogue`: its allowlist names the staff-credit blocks by their Simplified
+  text;
+* `term_sweeps`: the Simplified term sweep list;
+* `extraction_fresh`: the one-byte 來 renames the JP dump's 来;
+* `bank_onebyte_regression`: the ID-command detail pool now uses the one-byte cells of
+  開 間 機 …, as the Simplified edition does for 上 下 中;
+* `unit_tests`.
 
 Image text (title menu, BackStage tiles, italic titles) is still the Simplified drawing.
 

@@ -39,6 +39,9 @@ sys.path.insert(0, str(REPO))
 from utils import zh_hant as Z  # noqa: E402
 
 TAIWAN = {"高達": "鋼彈"}
+# owner 2026-12-11: keep the short forms the Simplified edition uses (its name rows are sized
+# for them): PLANT stays PLANT, 机炮 is 機砲, also inside longer names
+SHORT = {"P.L.A.N.T.": "PLANT", "機關加農砲": "機砲"}
 EXTRA = [("莱因福德", "萊因弗多", ["ラインフォード"], "part of srwz-regional people/guin-sard-lineford")]           # Z config/zh-hant/regional-terms.json, franchise
 
 
@@ -196,11 +199,16 @@ def main() -> int:
                        for _, t in Z.walk(json.loads((Z.ZH / rel).read_text(encoding="utf-8"))))
     for r in refs.regional:
         sc, tw = r["sc"], r["tw"]["to"]
-        if "/speaker-" in r["id"]:
+        if "/speaker-" in r["id"] or r["id"].startswith("spirit/"):
             continue                    # Z's own cast (スレイ, メール …): not this game's people
         if len(sc) >= 2 and sc in corpus and sc not in rows:
             add("term", sc, tw, r.get("ja", []), f"srwz-regional {r['id']}")
 
+    for zh, r in list(rows.items()):
+        for long, short in SHORT.items():
+            r["zh_hant"] = r["zh_hant"].replace(long, short)
+        if r["zh_hant"] == s2tw(zh):
+            del rows[zh]
     doc = {"_about": ("Taiwan forms of the names the patch shares with Super Robot Wars Z and Marchwind 64 "
                       "(same Simplified form, same Japanese). Written by build/zh_hant/make_names.py; "
                       "build/zh_hant/draft.py applies it when drafting. kind: name (a pilot / unit / weapon "

@@ -59,10 +59,14 @@ class Drafter:
         # the Simplified text keeps in Japanese: each character the Simplified code table
         # draws becomes the form its cell draws in the Traditional font, so the bytes do
         # not change (data/zh-hant/_font, build/zh_hant/make_font.py)
-        cm = json.loads((Z.REPO / "data/charmap.json").read_text(encoding="utf-8"))["two_byte_zh"]
         rep = Z.HANT / "_font/font_report.json"
-        primary = json.loads(rep.read_text(encoding="utf-8"))["primary"] if rep.is_file() else {}
-        self.cell_form = {c: primary.get(c, c) for c in cm}
+        rep = json.loads(rep.read_text(encoding="utf-8")) if rep.is_file() else {}
+        # what a Simplified-coded byte draws: a handed cell its primary form, a redrawn
+        # one-byte cell its new form, every other cell itself
+        simp = {v: k for k, v in json.loads((Z.REPO / "data/charmap.json").read_text(
+            encoding="utf-8"))["two_byte_zh"].items()}
+        alias = {simp[int(x)]: ch for x, ch in rep.get("alias", {}).items() if int(x) in simp}
+        self.cell_form = {**rep.get("handed", {}), **alias, **rep.get("one_byte_forms", {})}
 
     def wording(self, text: str, anchors: list[int] | None = None) -> str:
         """Apply the wording rules; ``anchors`` (positions in ``text``) follow the edits: a

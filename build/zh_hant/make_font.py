@@ -112,7 +112,9 @@ def main() -> int:
     hanzi = [c for c in table if is_hanzi(c)]
     primary = primary_forms(hanzi, t2s, s2tw)
     used = Counter(ch for _, t in corpus_pairs() for ch in t if is_hanzi(ch)
-                   and (not Z.KANA.search(t) or ch in table or ch in primary.values()))
+                   and (not Z.KANA.search(t) or ch in primary.values() or primary.get(ch, ch) == ch))
+    # (a kana string keeps the Simplified bytes: a character there asks for no cell of its
+    # own unless it is some character's Traditional form)
 
     new: dict[str, int] = {c: s for c, s in table.items() if not is_hanzi(c) or c in used
                            or primary[c] == c}
