@@ -100,8 +100,9 @@ units 阿列克斯→亚历克斯 · 沃德姆→瓦多姆 · 卡普斯利→加
 臂光束枪→臂部光束枪 · 王者之剑→光束斩舰刀 · 格里芬→狮鹫 · 等离子收束光束炮→安福塔斯收束炮 ·
 阳电子破城炮→罗恩格林 · 近防炮→豪猪阵.  By JP name only (the old form also translates other
 JP): 機関砲 机炮→机关炮 (マシンキャノン stays 机炮), ビーム砲 光束加农炮→光束炮, クロー
-有线爪/利爪→钩爪, ゴットフリート 光束加农炮→哥德菲尔特.  Not changed: the Arabic-numeral name
-format below (srw64 writes 扎古Ⅲ改 / 比尔哥Ⅱ), and ヴェスバー stays VSBR (as srw64).
+有线爪/利爪→钩爪, ゴットフリート 光束加农炮→哥德菲尔特.  Roman numerals follow JP and srw64 (扎古Ⅲ改,
+比尔哥Ⅱ; the name format below), but Mk keeps the JP spelling without srw64's hyphen (高达MkⅡ,
+not 高达Mk-Ⅱ); ヴェスバー stays VSBR (as srw64).
 
 **Machine-readable and gated (2026-12-07):** `data/term_sweeps.json` holds the sweeps
 above plus the name-variant rulings below; `build/sweep_terms.py` applies them (text
@@ -113,7 +114,7 @@ the pilot table (`characters.json`) and unit table (`units.json`): 古恩→高�
 凯丝→葵丝 · 萨达兰→萨达朗 · 奥德姆拉→奥多姆拉 · 索蕾尤号→太阳号 · 涅尔·阿伽玛→新阿伽玛号 ·
 精神力高达→精神感应高达 · 太阳能系统→太阳系统 · 斯埃森→史瓦特森 · 辛纳普斯→西纳普斯 ·
 (汉格尔格·)埃文→艾宾 · 福·村雨→村雨凤 · 卡拉·苏恩/猫眼卡拉→姬拉·森/猫眼姬拉 ·
-Mk-Ⅱ/Ⅱ/Ⅲ→Mk2/2/3. Kept out of the file: 吉恩 (also ZAFT's GINN ジン), 肯加纳姆
+Mk-Ⅱ→MkⅡ, the digit forms back to JP Roman numerals (扎古3→扎古Ⅲ, Mk2→MkⅡ, 第1种兵装→第Ⅰ种兵装 …; 2026-12-11). Kept out of the file: 吉恩 (also ZAFT's GINN ジン), 肯加纳姆
 (ゲンガナム the city).  ドゥガチ = 杜加奇 everywhere (owner confirmed 2026-12-07; the bios' 德卡契 swept).
 
 **Hangar tab names (owner ruling 2026-12-08):** 補給 = 补给 · 処分 = 出售 · 補修 = 修理
@@ -178,8 +179,11 @@ empty.
 
 **Name format (pilot / unit / weapon):** follow the JP name's Latin spelling and case
 (Ex-S, Mk, Jr); `·` (U+00B7) between name parts, drawn as the JP ・ cell;
-Greek and ∀ stay as in JP (ν α β ∀). JP Roman numerals become Arabic digits in every
-text (扎古2, 高达Mk2, 吉姆3 — OWNER RULING 2026-12-06; do not restore Ⅱ). All Latin letters, digits and symbols are the JP
+Greek and ∀ stay as in JP (ν α β ∀). JP Roman numerals stay Roman in every text
+(扎古Ⅱ, 高达MkⅡ, 吉姆Ⅲ, 高达MkⅤ — OWNER RULING 2026-12-11, reversing the 2026-12-06
+Arabic-digit ruling; JP Arabic digits such as 2号机 stay digits). Dialogue draws Ⅰ Ⅱ Ⅲ with the
+JP atlas's own cells and Ⅴ with its V; the 8px name face draws Ⅱ from a copy of the JP cell
+(its own slot's token is unsafe) and Ⅴ as V (the JP Ⅴ cell is Y-shaped). All Latin letters, digits and symbols are the JP
 renderB cells, redrawn 11 rows tall to sit on the hanzi rows (docs/TEXT_SYSTEM.md §5, ID-command names).
 
 **Kept in the 12px font (OWNER RULING 2026-12-06):** terrain names, stage titles

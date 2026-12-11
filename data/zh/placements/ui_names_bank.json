@@ -12,12 +12,12 @@
   {
    "offset": "0x5",
    "text": "运动",
-   "payload_hex": "ec0ce89400"
+   "payload_hex": "ec10e89800"
   },
   {
    "offset": "0xA",
    "text": "移动",
-   "payload_hex": "eb27e89400"
+   "payload_hex": "eb2be89800"
   },
   {
    "offset": "0x16",
@@ -52,12 +52,12 @@
   {
    "offset": "0x3E",
    "text": "反应",
-   "payload_hex": "e8b8e98100"
+   "payload_hex": "e8bce98500"
   },
   {
    "offset": "0x43",
    "text": "指挥",
-   "payload_hex": "e9e0e9e300"
+   "payload_hex": "e9e4e9e700"
   },
   {
    "offset": "0x48",
@@ -771,60 +771,60 @@
   },
   {
    "offset": "0x997",
-   "text": "高达Mk2等采用的{00}{03}高柔性的MS用骨架{00}{03}用于开发次世代MS{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e1efe49307e02803e3b3e4b7d3e38e0003e1efe64be2dae38e0708d3e51ce26c0003d3e07ae1b4e10ae243e2d5e3440708000300030003",
+   "text": "高达MkⅡ等采用的{00}{03}高柔性的MS用骨架{00}{03}用于开发次世代MS{00}{03}{00}{03}{00}{03}",
+   "payload_hex": "e1efe49307e028e531e3b3e4b7d3e38e0003e1efe64be2dae38e0708d3e51ce26c0003d3e07ae1b4e10ae243e2d5e3440708000300030003",
    "source": "hangar/part_captions.json#20"
   },
   {
-   "offset": "0x9CE",
+   "offset": "0x9CF",
    "text": "为MS小型化的{00}{03}精神感应装置。{00}{03}用于开发新人类{00}{03}专用的MS{00}{03}{00}{03}",
    "payload_hex": "e0580708e293e18ae0c1e38e0003e2e1e2c2e102e0b5e31ee3607b0003d3e07ae1b4e10ae2bdb0e36e0003e024d3e38e070800030003",
    "source": "hangar/part_captions.json#21"
   },
   {
-   "offset": "0xA04",
+   "offset": "0xA05",
    "text": "Z高达、铁奥等搭载的{00}{03}简易精神感应装置{00}{03}{00}{03}{00}{03}{00}{03}",
    "payload_hex": "e01de1efe4937ae4bde0b3e3b3e3afe48ce38e0003e367e08ae2e1e2c2e102e0b5e31ee3600003000300030003",
    "source": "hangar/part_captions.json#22"
   },
   {
-   "offset": "0xA31",
+   "offset": "0xA32",
    "text": "ν高达、沙扎比等{00}{03}所采用的结构材料{00}{03}在金属粒子层面上{00}{03}内含精神感应装置{00}{03}{00}{03}",
    "payload_hex": "e6fce1efe4937ae2a8e1f9e40de3b30003e285e4b7d3e38ee383e26ae5d3e60b0003e212e177e32fe4d1e231e195e48dae0003e3cbe112e2e1e2c2e102e0b5e31ee36000030003",
    "source": "hangar/part_captions.json#23"
   },
   {
-   "offset": "0xA78",
+   "offset": "0xA79",
    "text": "F91的有机计算机{00}{03}仿照大脑的结构而成{00}{03}能发挥出高度追随性{00}{03}{00}{03}{00}{03}",
    "payload_hex": "e00ce00702e38ee4aae261e423e224e2610003e09ce29cbae3c0e38ee383e26ae3a9e2db0003e3dee10ae21babe1efe3a3e380e2d2e2da000300030003",
    "source": "hangar/part_captions.json#24"
   },
   {
-   "offset": "0xAB5",
+   "offset": "0xAB6",
    "text": "在机体周围形成力场{00}{03}偏转光束的防御兵器{00}{03}{00}{03}{00}{03}{00}{03}",
    "payload_hex": "e212e261b8e265e13ae18be2dbd5e13f0003e0bce483e1d2e32ae38ee46be1ccc9e11c0003000300030003",
    "source": "hangar/part_captions.json#25"
   },
   {
-   "offset": "0xAE0",
-   "text": "高达Mk5实用化的{00}{03}精神感应装置可以让{00}{03}旧人类全方位攻击{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e1efe49307e028e003e184d3e0c1e38e0003e2e1e2c2e102e0b5e31ee360e0c5e083e4270003e14eb0e36eb7cbe0859ae0e5000300030003",
+   "offset": "0xAE1",
+   "text": "高达MkⅤ实用化的{00}{03}精神感应装置可以让{00}{03}旧人类全方位攻击{00}{03}{00}{03}{00}{03}",
+   "payload_hex": "e1efe49307e028e019e184d3e0c1e38e0003e2e1e2c2e102e0b5e31ee360e0c5e083e4270003e14eb0e36eb7cbe0859ae0e5000300030003",
    "source": "hangar/part_captions.json#26"
   },
   {
-   "offset": "0xB18",
+   "offset": "0xB19",
    "text": "可使用高出力光束的{00}{03}特殊兵装。用于开发{00}{03}支援机或狙击型机体{00}{03}{00}{03}{00}{03}",
    "payload_hex": "e0c5e229d3e1efabd5e1d2e32ae38e0003e3c3e25ac9e31e7bd3e07ae1b4e10a0003e237e0ace261e1f1e30ae0e5e18ae261b8000300030003",
    "source": "hangar/part_captions.json#27"
   },
   {
-   "offset": "0xB51",
+   "offset": "0xB52",
    "text": "宇宙用的高出力推进器{00}{03}用于开发宇宙战用MS{00}{03}{00}{03}{00}{03}{00}{03}",
    "payload_hex": "e09de36ad3e38ee1efabd5e2cee499e11c0003d3e07ae1b4e10ae09de36ae1f2d307080003000300030003",
    "source": "hangar/part_captions.json#28"
   },
   {
-   "offset": "0xB7C",
+   "offset": "0xB7D",
    "text": "超级高达、超级迪亚斯{00}{03}所用的强化部件{00}{03}{00}{03}{00}{03}{00}{03}",
    "payload_hex": "e378e373e1efe4937ae378e373e4a0e07ce24a0003e285d3e38ee1bce0c1c7e1a20003000300030003",
    "source": "hangar/part_captions.json#29"

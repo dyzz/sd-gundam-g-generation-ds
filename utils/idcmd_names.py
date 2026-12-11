@@ -52,7 +52,9 @@ BANK_POOL = "retired_atlas_idcmd_names"
 NAME_CODES_MIN = 15
 #: characters drawn with another renderB glyph of the same look (ASCII parens
 #: and plus are the JP names' fullwidth （ ） ＋)
-ALIASES = {"·": "・", "—": "ー", "(": "（", ")": "）", "+": "＋"}
+#: Ⅴ draws the Latin V: the renderB cell identified as Ⅴ (slot 2019) is Y-shaped
+#: at 8px (the JP library bio even types ガンダムMkY), and Roman five is a V
+ALIASES = {"·": "・", "—": "ー", "(": "（", ")": "）", "+": "＋", "Ⅴ": "V"}
 #: simplified characters that take over the renderB slot of their Japanese form:
 #: the slot is redrawn as the simplified character in the name face, so every
 #: mode0 string that draws it (including the read-only DICT_SYS macros the

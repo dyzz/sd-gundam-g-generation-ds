@@ -1,5 +1,5 @@
 {
- "_about": "Machine-readable form of the global terminology sweeps (docs/TRANSLATION_GUIDE.md §2b) plus the Roman-numeral ruling (§2b name format). Each rule's `old` must not occur in any translated text: data/zh text fields and the decoded text of every encoded payload (gate `term_sweeps`). `build/sweep_terms.py` applies them: text fields, stage dialogue `zh_hex` (length may change), other payloads only where the length stays the same. Name variants follow the pilot table (characters.json) and unit table (units.json). Order matters (longer forms first). The 2026-12-07 refined-translation rulings (蓝色波斯菊 … 催泪瓦斯) follow the sdgundam-recomp zh-Hans worksheets; each was checked against the JP of every hit. Context-dependent terms are NOT here: 吉恩 is also ZAFT's GINN (ジン); 肯加纳姆 is ゲンガナム (the city), not ギンガナム. 2026-12-11 owner ruling: person / unit / weapon names follow the srw64 and srwz translations (srwz first), overriding the earlier rulings they contradict (布莱特, 加洛德, 飙狼, 希罗·尤尔 …); rules whose old form became a new form were dropped (蕾茵→玲 would flag 塞蕾茵).",
+ "_about": "Machine-readable form of the global terminology sweeps (docs/TRANSLATION_GUIDE.md §2b) plus the Roman-numeral ruling (§2b name format). Each rule's `old` must not occur in any translated text: data/zh text fields and the decoded text of every encoded payload (gate `term_sweeps`). `build/sweep_terms.py` applies them: text fields, stage dialogue `zh_hex` (length may change), other payloads only where the length stays the same. Name variants follow the pilot table (characters.json) and unit table (units.json). Order matters (longer forms first). The 2026-12-07 refined-translation rulings (蓝色波斯菊 … 催泪瓦斯) follow the sdgundam-recomp zh-Hans worksheets; each was checked against the JP of every hit. Context-dependent terms are NOT here: 吉恩 is also ZAFT's GINN (ジン); 肯加纳姆 is ゲンガナム (the city), not ギンガナム. 2026-12-11 owner ruling: person / unit / weapon names follow the srw64 and srwz translations (srwz first), overriding the earlier rulings they contradict (布莱特, 加洛德, 飙狼, 希罗·尤尔 …); rules whose old form became a new form were dropped (蕾茵→玲 would flag 塞蕾茵). Same day the owner reversed the 2026-12-06 Arabic-digit ruling: JP Roman numerals stay Ⅰ Ⅱ Ⅲ Ⅴ (扎古Ⅲ改, 高达MkⅡ, 吉姆Ⅱ), so the digit forms are now the old forms; 2号机-style JP Arabic digits are untouched.",
  "exempt_files": ["placements/relocation_ledger.json"],
  "exempt_keys": ["source_zh", "adjustments", "vacated"],
  "rules": [
@@ -76,10 +76,8 @@
   {"old": "罗兰·瑟阿克", "new": "罗兰·瑟亚克"},
   {"old": "奥德穆拉", "new": "奥多姆拉"},
   {"old": "赤色彗星", "new": "红色彗星"},
-  {"old": "Mk-Ⅱ", "new": "Mk2"},
-  {"old": "太阳系统II", "new": "太阳系统2"},
-  {"old": "Ⅱ", "new": "2"},
-  {"old": "Ⅲ", "new": "3"},
+  {"old": "Mk-Ⅱ", "new": "MkⅡ"},
+  {"old": "太阳系统II", "new": "太阳系统Ⅱ"},
   {"old": "月之宫殿", "new": "冬之宫殿"},
   {"old": "盖卡纳姆", "new": "肯加纳姆"},
   {"old": "万加纳姆", "new": "肯加纳姆"},
@@ -177,6 +175,27 @@
   {"old": "格里芬", "new": "狮鹫"},
   {"old": "等离子收束光束炮", "new": "安福塔斯收束炮"},
   {"old": "阳电子破城炮", "new": "罗恩格林"},
-  {"old": "近防炮", "new": "豪猪阵"}
- ]
+  {"old": "近防炮", "new": "豪猪阵"},
+  {"old": "Mk2", "new": "MkⅡ"},
+  {"old": "Mk5", "new": "MkⅤ"},
+  {"old": "扎古1", "new": "扎古Ⅰ"},
+  {"old": "扎古2", "new": "扎古Ⅱ"},
+  {"old": "扎古3", "new": "扎古Ⅲ"},
+  {"old": "吉姆加农2", "new": "吉姆加农Ⅱ"},
+  {"old": "吉姆2", "new": "吉姆Ⅱ"},
+  {"old": "吉姆3", "new": "吉姆Ⅲ"},
+  {"old": "阿普萨拉斯2", "new": "阿普萨拉斯Ⅱ"},
+  {"old": "阿普萨拉斯3", "new": "阿普萨拉斯Ⅲ"},
+  {"old": "多鲁基斯2", "new": "多鲁基斯Ⅱ"},
+  {"old": "多鲁基斯3", "new": "多鲁基斯Ⅲ"},
+  {"old": "比尔歌", "new": "比尔哥"},
+  {"old": "比尔哥2", "new": "比尔哥Ⅱ"},
+  {"old": "第1种兵装", "new": "第Ⅰ种兵装"},
+  {"old": "第2种兵装", "new": "第Ⅱ种兵装"},
+  {"old": "「1种兵装」", "new": "「Ⅰ种兵装」"},
+  {"old": "「2种兵装」", "new": "「Ⅱ种兵装」"},
+  {"old": "桑吉巴尔2", "new": "桑吉巴尔Ⅱ"},
+  {"old": "太阳系统2", "new": "太阳系统Ⅱ"},
+  {"old": "小姆塞2", "new": "小姆塞Ⅱ"}
+]
 }

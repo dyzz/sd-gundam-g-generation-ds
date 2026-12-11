@@ -615,15 +615,20 @@ def native_bytes(text: str, data_dir: Path = DATA_DIR) -> bytes:
     """The bytes of bank / hangar record ``text`` that are NOT registry
     glyphs: escapes, macros and native renderB characters.  They are what the
     live-slot scan counts (utils.capacity): a registry glyph is laid out by
-    build/generate_idname_glyphs.py and must not pin its own cell."""
-    reg = IN.registry_slots(data_dir)
+    build/generate_idname_glyphs.py and must not pin its own cell; so is a
+    non-CJK character with no safe native slot (Ⅱ), which the registry copies."""
+    reg, nat = IN.registry_slots(data_dir), IN.native_slots(data_dir)
+
+    def native(c: str) -> bool:
+        c = IN.ALIASES.get(c, c)
+        return c not in reg and not IN.is_cjk(c) and c in nat
+
     out, pos = [], 0
     for m in ESC_RE.finditer(text):
-        out.append("".join(c for c in text[pos:m.start()]
-                           if IN.ALIASES.get(c, c) not in reg and not IN.is_cjk(c)))
+        out.append("".join(c for c in text[pos:m.start()] if native(c)))
         out.append(m.group(0))
         pos = m.end()
-    out.append("".join(c for c in text[pos:] if IN.ALIASES.get(c, c) not in reg and not IN.is_cjk(c)))
+    out.append("".join(c for c in text[pos:] if native(c)))
     return encode_bank("".join(out), data_dir)
 
 
