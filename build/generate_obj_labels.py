@@ -124,7 +124,7 @@ def paint(bank: ObjBank, tiles: bytearray, entry: dict, g: dict, font: Path,
           atlas: bytes, slots: dict[str, int], written: dict) -> dict:
     cell = bank.anims[g["anim"]][g["cell"]]
     full = bank.cell_box(cell)
-    image, owner, _ = bank.compose(cell, full, tiles)
+    image, owner, _ = bank.compose(cell, full, tiles, skip_tile0=True)
     fx, fy = full[0], full[1]
     style = dict(entry.get("style", {}), **g.get("style", {}))
     outline_set = set(style.get("outline", []))
@@ -277,7 +277,7 @@ def clear_strays(bank: ObjBank, tiles: bytearray, entry: dict, written: dict) ->
         for (ai, ci), boxes in by_cell.items():
             cell = bank.anims[ai][ci]
             full = bank.cell_box(cell)
-            image, owner, _ = bank.compose(cell, full, tiles)
+            image, owner, _ = bank.compose(cell, full, tiles, skip_tile0=True)
             H, W = len(image), len(image[0])
 
             def near(x, y, values):
@@ -299,7 +299,7 @@ def clear_strays(bank: ObjBank, tiles: bytearray, entry: dict, written: dict) ->
         for t, yy, xx in todo:
             set_pixel(tiles, bank.gfx_off, t, yy, xx, background)
         for ai, ci, box, a, b, banks in changed_drawings(bank, before, bytes(tiles)):
-            _, owner, _ = bank.compose(bank.anims[ai][ci], box, before)
+            _, owner, _ = bank.compose(bank.anims[ai][ci], box, before, skip_tile0=True)
             for y, row in enumerate(b):
                 for x, v in enumerate(row):
                     if v == a[y][x]:
@@ -329,8 +329,8 @@ def changed_drawings(bank: ObjBank, before: bytes, after: bytes):
                 continue
             seen.add(key)
             box = bank.cell_box(cell)
-            a, _, banks = bank.compose(cell, box, before)
-            b, _, _ = bank.compose(cell, box, after)
+            a, _, banks = bank.compose(cell, box, before, skip_tile0=True)
+            b, _, _ = bank.compose(cell, box, after, skip_tile0=True)
             if a != b:
                 out.append((ai, ci, box, a, b, banks))
     return out

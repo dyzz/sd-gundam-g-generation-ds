@@ -102,24 +102,35 @@ class ObjBank:
         byte = tiles[self.gfx_off + tile * 32 + y * 4 + x // 2]
         return (byte >> 4) if x & 1 else (byte & 0xF)
 
-    def compose(self, cell: Cell, box: tuple[int, int, int, int], tiles: bytes | bytearray | None = None):
+    def compose(self, cell: Cell, box: tuple[int, int, int, int], tiles: bytes | bytearray | None = None,
+                see_through: bool = False, appended_from: int | None = None,
+                skip_tile0: bool = False):
         """Nibble image of ``cell`` inside ``box`` (x0, y0, x1, y1; sprite
         coordinates), per pixel the (tile, y, x) of the topmost OAM tile
         covering it (None where no tile covers it, or only a blank tile 0) and
         that OAM's palette bank.  Earlier OAM entries are drawn on top.  Tile 0
         counts when it is not blank: the game copies it like any other tile
-        (SpriteS_CopyTilesBoundary), and 4d5.bin's first drawing starts there."""
+        (SpriteS_CopyTilesBoundary), and 4d5.bin's first drawing starts there.
+        With ``see_through`` a transparent pixel does not hide the OAMs under
+        it, as on hardware (48b.bin lays blank bars over its title text).
+        ``appended_from``: the first tile number past the original file.
+        ``skip_tile0`` keeps the older rule (tile 0 never drawn) that
+        build/generate_obj_labels.py's committed tables were made with."""
         tiles = self.data if tiles is None else tiles
         x0, y0, x1, y1 = box
         image = [[0] * (x1 - x0) for _ in range(y1 - y0)]
         owner: list[list[tuple[int, int, int] | None]] = [[None] * (x1 - x0) for _ in range(y1 - y0)]
         banks = [[0] * (x1 - x0) for _ in range(y1 - y0)]
+        # the game reads tile t at gfx_off + 32 t without a bound (SpriteS_CopyTilesBoundary): tiles a
+        # patch appended after the palettes (from tile ``appended_from`` on) count as well
+        end = (len(tiles) - self.gfx_off) // 32
         for o in reversed(cell.oams):
             tw = o.w // 8
             for j in range(tw * (o.h // 8)):
                 t = cell.slots[o.slot + j]
-                if not 0 <= t < self.tile_count or (t == 0 and not any(
-                        tiles[self.gfx_off:self.gfx_off + 32])):
+                ok = 0 <= t < self.tile_count or (appended_from is not None and appended_from <= t < end)
+                if not ok or (t == 0 and (skip_tile0 or not any(
+                        tiles[self.gfx_off:self.gfx_off + 32]))):
                     continue
                 for yy in range(8):
                     for xx in range(8):
@@ -131,6 +142,8 @@ class ObjBank:
                         X, Y = o.x + px - x0, o.y + py - y0
                         if 0 <= X < x1 - x0 and 0 <= Y < y1 - y0:
                             v = self.pixel(tiles, t, yy, xx)
+                            if see_through and v == 0 and owner[Y][X] is not None:  # paint goes to the tile below
+                                continue
                             image[Y][X] = v
                             owner[Y][X] = (t, yy, xx)
                             banks[Y][X] = o.bank

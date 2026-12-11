@@ -1,0 +1,90 @@
+{
+ "format": "sprite_labels",
+ "what": "OBJ-bank sprite labels whose JP text is redrawn as a whole word by build/generate_sprite_labels.py (layered core / rim / shadow strokes, clears that keep gradients, tile copies, unsharing).",
+ "files": {
+  "424.bin": {
+   "what": "Level-up banner レベルアップ！ → 等级提升！ (anim 51: slanted atlas glyphs, core 15 with rims 9/1; tile 314 also draws the cursor's corner dot, so it is kept; the ！ loses three pixels to tile 309, which the drawing reuses) and 撃破!! → 击破!! (tiles 178-189 are byte copies of 426.bin's 撃破 tiles under another palette, so the committed 426 repaint is copied in). c2c.bin is a byte-identical twin.",
+   "tile_copies": [{"from": "426.bin", "src": 1, "dst": 178, "n": 12, "table": "426.json"}],
+   "also": ["c2c.bin"],
+   "labels": [
+    {"jp": "レベルアップ", "zh": "等级提升", "anim": 51, "cell": 0, "clear": {"box": [4, 5, 93, 27], "mode": "text", "text": [1, 8, 9, 10, 15]}, "layers": {"core": 15, "rings": [{"idx": 9, "conn": 4}, {"idx": 1, "conn": 8}]}, "keep_tiles": [314], "allow_outside": 3, "glyphs": [
+     {"ch": "等", "source": "atlas", "slant": 4, "x": 7, "y": 11},
+     {"ch": "级", "source": "atlas", "slant": 4, "x": 29, "y": 11},
+     {"ch": "提", "source": "atlas", "slant": 4, "x": 51, "y": 11},
+     {"ch": "升", "source": "atlas", "slant": 4, "x": 73, "y": 11}
+    ]}
+   ]
+  },
+  "425.bin": {
+   "what": "Sortie marker 出撃中 → 出击中 (only 撃: the 11-pixel atlas glyph in the stroke colour).",
+   "labels": [
+    {"jp": "撃", "zh": "击", "anim": 3, "cell": 0, "clear": {"box": [45, 14, 57, 25], "mode": "text", "text": [11]}, "layers": {"core": 11}, "glyphs": [
+     {"ch": "击", "source": "atlas", "x": 46, "y": 14}
+    ]}
+   ]
+  },
+  "4b3.bin": {
+   "what": "Capture result 捕獲 成功/失敗 → 捕获 成功/失败 in its white, blue and red colourways (成功 needs nothing).",
+   "labels": [
+    {"jp": "獲", "zh": "获", "anim": 2, "cell": 7, "clear": {"box": [0, -28, 15, -12]}, "layers": {"core": 1, "rings": [{"idx": 15, "conn": 8, "fill_holes": true}, {"idx": 13, "conn": 8}]}, "anims": [3], "glyphs": [
+     {"ch": "获", "source": "atlas", "x": 1, "y": -26}
+    ]},
+    {"jp": "獲", "zh": "获", "anim": 2, "cell": 8, "clear": {"box": [0, -28, 15, -12]}, "layers": {"core": 6, "rings": [{"idx": 8, "conn": 8, "fill_holes": true}, {"idx": 13, "conn": 8}]}, "anims": [3], "glyphs": [
+     {"ch": "获", "source": "atlas", "x": 1, "y": -26}
+    ]},
+    {"jp": "獲", "zh": "获", "anim": 3, "cell": 8, "clear": {"box": [0, -28, 15, -12]}, "layers": {"core": 2, "rings": [{"idx": 5, "conn": 8, "fill_holes": true}, {"idx": 13, "conn": 8}]}, "glyphs": [
+     {"ch": "获", "source": "atlas", "x": 1, "y": -26}
+    ]},
+    {"jp": "敗", "zh": "败", "anim": 3, "cell": 11, "clear": {"box": [13, -28, 29, -12]}, "layers": {"core": 2, "rings": [{"idx": 5, "conn": 8, "fill_holes": true}, {"idx": 13, "conn": 8}]}, "glyphs": [
+     {"ch": "败", "source": "atlas", "x": 15, "y": -26}
+    ]}
+   ]
+  },
+  "44f.bin": {
+   "what": "First-strike pop-up 先制攻撃 → 先制攻击 (only 撃: the atlas glyph at double size, white with a filled rim).",
+   "labels": [
+    {"jp": "撃", "zh": "击", "anim": 0, "cell": 1, "clear": {"box": [21, -16, 48, 16]}, "layers": {"core": 15, "rings": [{"idx": 5, "conn": 8}, {"idx": 5, "conn": 8, "fill_holes": true}]}, "glyphs": [
+     {"ch": "击", "source": "atlas", "sx": 2, "sy": 2, "x": 23, "y": -12}
+    ]}
+   ]
+  },
+  "42b.bin": {
+   "what": "Title bar タッチ：ゲームスタート → 触摸：开始游戏 on the gradient bar (text indices 2/15 only). The bar shows tile 17 at x 0 and x 48, under two different characters, and every tile of the bank is in use, so slot 27 gets a tile appended after the palettes.",
+   "slot_repoints": [{"anim": 0, "cell": 0, "slot": 27, "from": 17, "to": "append"}],
+   "labels": [
+    {"jp": "タッチ：ゲームスタート", "zh": "触摸：开始游戏", "anim": 0, "cell": 0, "clear": {"box": [-66, 2, 72, 14], "mode": "text", "text": [2, 15]}, "layers": {"core": 15, "shadow": [{"dx": 1, "dy": 1, "idx": 2}]}, "glyphs": [
+     {"ch": "触", "source": "atlas", "x": -37, "y": 2},
+     {"ch": "摸", "source": "atlas", "x": -25, "y": 2},
+     {"ch": "：", "source": "mask", "mask": ["##", "##", "..", "..", "..", "##", "##"], "x": -11, "y": 4},
+     {"ch": "开", "source": "atlas", "x": -6, "y": 2},
+     {"ch": "始", "source": "atlas", "x": 6, "y": 2},
+     {"ch": "游", "source": "atlas", "x": 18, "y": 2},
+     {"ch": "戏", "source": "atlas", "x": 30, "y": 2}
+    ]}
+   ]
+  },
+  "48b.bin": {
+   "what": "Chapter banner セッションクリア → 章节完成: atlas glyphs doubled across and stretched to 20 rows (repeated rows dropped first) so the text stays inside rows -8..14, clear of the blank tile-0 cells and the reused tiles 2, 3 and 60; gradient fill by row, rim 3, shadow 2/1. The slide-in frames (0/8, 0/59-62) share the tiles.",
+   "labels": [
+    {"jp": "セッションクリア", "zh": "章节完成", "anim": 0, "cell": 56, "clear": {"box": [-88, -15, 72, 15], "more": [[72, -15, 88, 0], [72, 0, 80, 8]]}, "layers": {"core": {"rows": [5, 5, 6, 6, 7, 7, 8, 8, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15]}, "rings": [{"idx": 3, "conn": 8}], "shadow": [{"dx": 1, "dy": 1, "idx": 2}, {"dx": 2, "dy": 2, "idx": 1}]}, "allow_outside": 24, "glyphs": [
+     {"ch": "章", "source": "mask", "mask": ["..........##..........", "..........##..........", "..##################..", "..##################..", "......##......##......", "......##......##......", "######################", "######################", "....##..........##....", "....##..........##....", "....##############....", "....##############....", "....##..........##....", "....##..........##....", "....##############....", "....##############....", "..........##..........", "######################", "######################", "..........##.........."], "x": -62, "y": -7},
+     {"ch": "节", "source": "mask", "mask": ["......##......##......", "......##......##......", "######################", "######################", "......##......##......", "......##......##......", "......................", "......................", "..##################..", "..##################..", "........##........##..", "........##........##..", "........##........##..", "........##........##..", "........##....####....", "........##....####....", "........##............", "........##............", "........##............", "........##............"], "x": -28, "y": -7},
+     {"ch": "完", "source": "mask", "mask": ["..........##..........", "..........##..........", "######################", "######################", "##..................##", "##..................##", "##..##############..##", "##..##############..##", "......................", "......................", "......................", "######################", "######################", "......##......##......", "......##......##......", "......##......##......", "....##........##....##", "....##........##....##", "####..........########", "####..........########"], "x": 6, "y": -7},
+     {"ch": "成", "source": "mask", "mask": ["............##..##....", "............##..##....", "............##....##..", "..####################", "..####################", "..##........##........", "..########..##....##..", "..########..##....##..", "..##....##..##....##..", "..##....##..##....##..", "..##....##..##..##....", "..##....##..##..##....", "..##....##....##......", "..##....##....##......", "..##..####....##....##", "..##..####....##....##", "..##........##..##..##", "..##........##..##..##", "##......####......####", "##......####......####"], "x": 40, "y": -7}
+    ]}
+   ]
+  },
+  "489.bin": {
+   "what": "Game-over banner ゲームオーバー → 游戏结束: the red bands are four column-ramp tiles repeated across the drawing and all 21 cells share one slot list, so the text area's shared slots get tiles of their own (unshare), each cleared cell takes the ramp that fits it among those its row shows, and the doubled atlas glyphs get the JP fill gradient, rim 3 and shadow 2/1.",
+   "unshare": {"anim": 0, "cell": 0, "box": [-104, -16, 96, 16]},
+   "labels": [
+    {"jp": "ゲームオーバー", "zh": "游戏结束", "anim": 0, "cell": 0, "clear": {"box": [-104, -16, 96, 16], "mode": "ramps", "ramps": [[1, 1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13, 14, 15], [15, 14, 13, 12, 11, 10, 9, 8], [7, 6, 5, 4, 3, 2, 1, 1]]}, "layers": {"core": {"rows": [14, 13, 13, 13, 13, 13, 12, 12, 12, 11, 11, 11, 10, 10, 10, 9, 9, 9, 9, 8, 8, 8, 8, 8]}, "rings": [{"idx": 3, "conn": 8}], "shadow": [{"dx": 1, "dy": 1, "idx": 2}, {"dx": 2, "dy": 2, "idx": 1}]}, "glyphs": [
+     {"ch": "游", "source": "atlas", "sx": 2, "sy": 2, "x": -86, "y": -13},
+     {"ch": "戏", "source": "atlas", "sx": 2, "sy": 2, "x": -46, "y": -13},
+     {"ch": "结", "source": "atlas", "sx": 2, "sy": 2, "x": -6, "y": -13},
+     {"ch": "束", "source": "atlas", "sx": 2, "sy": 2, "x": 34, "y": -13}
+    ]}
+   ]
+  }
+ }
+}

@@ -78,7 +78,7 @@ MODE1_FEEDS = {"idcmd_details.json"}
 #: BG / OBJ label painters: they copy a character's 12x12 cell into tile art
 #: at build time, so the character needs a cell (either band), not a token
 PAINTERS = {"battle_system_menu.json", "map_command_menu.json", "pack_menu_labels.json",
-            "italic_titles.json", "obj_labels.json"}
+            "italic_titles.json", "obj_labels.json", "sprite_labels.json"}
 #: system_text.json by section: win / lose conditions are mode1 (g_CondTexts),
 #: terrain names are renderB text
 SYSTEM_TEXT = "system_text.json"
