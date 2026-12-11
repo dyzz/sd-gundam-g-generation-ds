@@ -5,8 +5,8 @@ as written in Taiwan. It follows the method Super Robot Wars Z (srwz-zh) settled
 zh-Hant release: a parallel corpus with one entry per Simplified string, drafted once by
 tooling, then owned and edited by hand.
 
-The ROM build does not read it yet. Fonts, the charmap and image text for a Traditional ROM
-are a later step.
+`build/zh_hant/build_rom.py` builds a Traditional ROM from it in a clone of the checkout
+(see "Font" and "ROM" below). The normal build (`build/build.py`) does not read it.
 
 ## Layout
 
@@ -15,6 +15,9 @@ data/zh-hant/<same path as data/zh>.json      one corpus file per Simplified fil
 data/zh-hant/_tables/names.json               names and terms in their Taiwan form (generated)
 data/zh-hant/_tables/terms.json               Taiwan wording rules (hand-kept)
 data/zh-hant/_tables/traditional_ok.json      characters s2tw converts that Taiwan text keeps
+data/zh-hant/_font/charmap.json, atlas12.bin  the Traditional code table and 12x12 atlas (make_font.py)
+data/zh-hant/_font/font_report.json           primary forms, handed / minted cells, aliases
+data/zh-hant/_font/rom/                       the font tables of the last Traditional ROM build
 ```
 
 Each corpus file holds:
@@ -88,6 +91,60 @@ The row kinds are `name`, `part` (a piece of a full name, used only when every f
 agrees) and `term`. Where the references disagree, srwz wins, as for the Simplified names
 (TRANSLATION_GUIDE §2b).
 
+## Font
+
+The same faces as the Simplified edition:
+* 12x12 text: Fusion Pixel 12px zh_hans. GameHanFont's hanzi are Fusion Pixel's;
+  `make_font.py` first checks that its rasterizer reproduces all 2,288 Simplified cells.
+* 8x12 names: MuzaiPixel. It covers every character the Taiwan names use.
+
+`build/zh_hant/make_font.py --fusion … --jp …` makes the code table the way Z made its own:
+1. A character the Taiwan text also uses keeps its cell (1,556).
+2. A Simplified-only character hands its cell to its *primary* form: the form the corpus writes
+   most often in its place, such as 发→發 and 后→後 (790 cells). So most text keeps its bytes.
+3. The one-byte cells of 来 体 国 当 draw 來 體 國 當.
+4. Characters still without a cell get free ZH-band cells (77): secondary forms such as 髮 裡 隻 準
+   鬥 乾 幹 後, and new words such as 煌.
+5. Where a primary form already had a cell of its own (着→著, 机→機), the old cell is an alias.
+   The ROM build re-aims every token of an alias.
+
+## ROM
+
+`build/zh_hant/build_rom.py --jp … --zh-rom … --fusion … --muzai …` works in `work/zh-hant/`, a
+clone of `build/`, `utils/`, `data/` and `test/`. `/work/` is git-ignored.
+
+1. **Text.** Every corpus string goes into the clone's `data/zh`.
+   * A stored payload (`zh_hex`, `payload_hex`) of a same-length string is patched token by
+     token: each glyph token takes the cell of the Taiwan character at its place.
+   * A Taiwan character that a trampoline (8px-path) surface draws is moved into the ZH band.
+   * A string whose Taiwan text has another length keeps the Simplified bytes for now, so it
+     shows its primary forms.
+2. **Pass 1.** Install the `make_font` table and run the fork's own encoders:
+   `encode_idcmd_details`, `generate_idname_glyphs` (MuzaiPixel) and `encode_renderb_names`.
+   Then build.
+3. **Pass 2.** Run `relayout_renderA` on the pass-1 ROM. It sets bands by surface, packs the
+   table and re-aims every payload. Then redraw the atlas (`fusion_atlas.py`, Fusion Pixel in place
+   of GameHanFont), build the Latin layer and the encoders, and build.
+4. **Re-scan.** Re-scan the renderB name slots on the result until the table holds.
+
+The clone drops the pinned output facts (tile counts, hashes) of the three image-text menus that
+draw text from the atlas (battle system, map command, settings). When a build-time bank changes
+size, its exact ledger reservation follows that size.
+
+Last build (2026-12-11):
+* boot smoke passes 5/5;
+* static gates (run in the clone) pass 67/75. The failures:
+  * five are gates written for the Simplified edition: the `untranslated_dialogue` allowlist
+    (credits with kana), `term_sweeps`, `extraction_fresh` (the one-byte 來 renames the JP dump's
+    来), the `bank_onebyte_regression` baseline and `unit_tests`;
+  * three are still open:
+    * `payload_text_consistency`: 187 strings whose Taiwan text has another length. They need a
+      real re-encode within their byte budgets.
+    * `bio_line_geometry`: 24 bio lines over 18 cells. Re-flow them (`reflow_bios.py`).
+    * `special_team_dialogue`: the TEAM pool footprint.
+
+Image text (title menu, BackStage tiles, italic titles) is still the Simplified drawing.
+
 ## Review
 
 `audit.py` lists:
@@ -103,4 +160,3 @@ These need a decision by eye:
 
 * 炮/砲: Z writes 砲 in most names but keeps 炮 in some, such as 雷射炮.
 * 回覆: every 回覆 in this game is the HP and EN recovery sense, so drafts write 回復; Taiwan 回覆 means "reply".
-* 暴擊 is kept from the Simplified text.

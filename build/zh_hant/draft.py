@@ -55,6 +55,14 @@ class Drafter:
         terms = json.loads((Z.TABLES / "terms.json").read_text(encoding="utf-8"))
         self.rules = [(r["old"], r["new"]) for r in terms["rules"]]
         self.used: Counter = Counter()
+        # a string with kana is a stage script block (its bytes decode as kana) or a line
+        # the Simplified text keeps in Japanese: each character the Simplified code table
+        # draws becomes the form its cell draws in the Traditional font, so the bytes do
+        # not change (data/zh-hant/_font, build/zh_hant/make_font.py)
+        cm = json.loads((Z.REPO / "data/charmap.json").read_text(encoding="utf-8"))["two_byte_zh"]
+        rep = Z.HANT / "_font/font_report.json"
+        primary = json.loads(rep.read_text(encoding="utf-8"))["primary"] if rep.is_file() else {}
+        self.cell_form = {c: primary.get(c, c) for c in cm}
 
     def wording(self, text: str, anchors: list[int] | None = None) -> str:
         """Apply the wording rules; ``anchors`` (positions in ``text``) follow the edits: a
@@ -97,7 +105,7 @@ class Drafter:
         converted as words (戰{00}·鬥, 捲{00}進); they go back at the same place, after the
         whole word when one was replaced."""
         if Z.KANA.search(text):
-            return text
+            return "".join(self.cell_form.get(c, c) for c in text)
         plain, anchors, tokens, last = [], [], [], 0
         for m in BREAK.finditer(text):
             plain.append(text[last:m.start()])

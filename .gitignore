@@ -16,3 +16,6 @@ __pycache__/
 # git bundles (transfer artifacts)
 *.bundle
 /review/
+
+# Traditional build clone (build/zh_hant/build_rom.py)
+/work/
