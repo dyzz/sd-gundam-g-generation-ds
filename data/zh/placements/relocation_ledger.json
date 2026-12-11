@@ -8821,6 +8821,338 @@
     }
    ],
    "note": "full pilot name restored (owner ruling 2026-12-10: the 12px / pool budgets behind the short form are gone); the old entry is retired in place; pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "光束炮",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x23A2",
+   "ram": "0x232AAC2",
+   "bytes": 7,
+   "reserved": 7,
+   "vacated": [],
+   "note": "weapon name split from the shared '光束加农炮' string (owner ruling 2026-12-11: names follow srw64/srwz)"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "狼牙棒型光束步枪",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x23AA",
+   "ram": "0x232AACA",
+   "bytes": 17,
+   "reserved": 17,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x37C7",
+     "span": 14,
+     "ram": "0x21897C7",
+     "text": "狼牙棒型光束步枪"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "狼牙棒",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x23BC",
+   "ram": "0x232AADC",
+   "bytes": 7,
+   "reserved": 7,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x37D6",
+     "span": 4,
+     "ram": "0x21897D6",
+     "text": "狼牙棒"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "史黛拉·鲁西耶",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x8B3E",
+   "ram": "0x218EB3E",
+   "bytes": 14,
+   "reserved": 14,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x38D9",
+     "span": 12,
+     "ram": "0x21898D9",
+     "text": "史黛拉·鲁西耶"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place; pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "有线钩爪臂",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x23C4",
+   "ram": "0x232AAE4",
+   "bytes": 11,
+   "reserved": 11,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x38E6",
+     "span": 8,
+     "ram": "0x21898E6",
+     "text": "有线钩爪臂"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "臂部光束枪",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x23D0",
+   "ram": "0x232AAF0",
+   "bytes": 10,
+   "reserved": 10,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x3AAC",
+     "span": 8,
+     "ram": "0x2189AAC",
+     "text": "臂部光束枪"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "雷乌鲁拉",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x314F",
+   "ram": "0x218914F",
+   "bytes": 9,
+   "reserved": 9,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x3E9D",
+     "span": 6,
+     "ram": "0x2189E9D",
+     "text": "雷乌鲁拉"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place; pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "史瓦特森·史特洛",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x3F66",
+   "ram": "0x2189F66",
+   "bytes": 16,
+   "reserved": 16,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x5CCC",
+     "span": 14,
+     "ram": "0x218BCCC",
+     "text": "史瓦特森·史特洛"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place; pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "机动兵装荚舱",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x23DB",
+   "ram": "0x232AAFB",
+   "bytes": 12,
+   "reserved": 12,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x6A42",
+     "span": 10,
+     "ram": "0x218CA42",
+     "text": "机动兵装荚舱"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "反射有线感应炮",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x23E8",
+   "ram": "0x232AB08",
+   "bytes": 14,
+   "reserved": 14,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x6A91",
+     "span": 10,
+     "ram": "0x218CA91",
+     "text": "反射有线感应炮"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "3连导弹荚舱",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x23F7",
+   "ram": "0x232AB17",
+   "bytes": 12,
+   "reserved": 12,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x6B04",
+     "span": 10,
+     "ram": "0x218CB04",
+     "text": "3连导弹荚舱"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "机关炮",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x2404",
+   "ram": "0x232AB24",
+   "bytes": 7,
+   "reserved": 7,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x8E1A",
+     "span": 4,
+     "ram": "0x218EE1A",
+     "text": "机炮"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "灵·格斯",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x30A6",
+   "ram": "0x21890A6",
+   "bytes": 8,
+   "reserved": 8,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x8E26",
+     "span": 6,
+     "ram": "0x218EE26",
+     "text": "灵·格斯"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place; pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "高达X／卫星加农炮",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x409B",
+   "ram": "0x218A09B",
+   "bytes": 18,
+   "reserved": 18,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x8F7F",
+     "span": 14,
+     "ram": "0x218EF7F",
+     "text": "高达X／卫星加农炮"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place; pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2) / the pilot arena [0x18E47E, 0x18F47E)"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "有线感应炮",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x240C",
+   "ram": "0x232AB2C",
+   "bytes": 11,
+   "reserved": 11,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x905D",
+     "span": 6,
+     "ram": "0x218F05D",
+     "text": "有线感应炮"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "光束斩舰刀",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x2418",
+   "ram": "0x232AB38",
+   "bytes": 11,
+   "reserved": 11,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x9140",
+     "span": 9,
+     "ram": "0x218F140",
+     "text": "光束斩舰刀"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place"
+  },
+  {
+   "date": "2026-12-11",
+   "fix": "srw_names_2026-12-11",
+   "text": "导弹荚舱",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x2424",
+   "ram": "0x232AB44",
+   "bytes": 9,
+   "reserved": 9,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/ui_names_bank.json",
+     "offset": "0xF",
+     "span": 7,
+     "ram": "0x232872F",
+     "text": "导弹荚舱"
+    }
+   ],
+   "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place"
   }
  ]
 }

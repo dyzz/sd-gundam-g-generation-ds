@@ -50,7 +50,7 @@ recurring term. Its working rules, distilled:
 * **Military ranks stay in the Japanese 佐/尉 system** (夏亚大佐, not 夏亚上校) — an owner
   decision after both styles shipped.
 * **Owner-decided exceptions**: PLANT stays Latin "PLANT"; 穆 for Mu where the JP says ムウ
-  (the pilot nameplate is the full 穆·拉·弗拉加, owner ruling 2026-12-10);
+  (the pilot nameplate is the full 穆·拉·弗拉格, owner rulings 2026-12-10 / 2026-12-11);
   マスターユニット = MASTER机; a few NPC transliteration variants left as-is where mainland
   sources genuinely split.
 * The library also carries a **decoder-noise appendix** (known misread JP forms → intended
@@ -66,29 +66,53 @@ evidence AND owner sign-off.
 **Global sweeps (applied corpus-wide; keep enforced):**
 莫阿→玛雅(·法拉奥) · 吉恩→吉翁 · 普兰特→PLANT · 多米尼恩→主天使号 · 德拉兹→迪拉兹 ·
 吉姆·吉嘉那姆→基姆·金卡拉姆 / 金加纳姆→金卡拉姆 · 玛丽美亚/玛丽梅亚→玛莉梅亚 ·
-巴斯克·奥姆→巴斯克·欧姆 · 玛修玛·切洛→玛修曼·塞罗 · 莎克蒂/莎克缇→夏克蒂 ·
+玛修玛·切洛→马修玛·塞罗 · 莎克蒂/莎克缇→夏克蒂 ·
 史汀→斯汀 · 基灵→基林 · 迪基姆→德基姆(·巴顿) · 贝纳黛特→贝尔纳黛特 ·
-玛丽贝尔→梅丽贝尔 · 迈克尔→米哈埃尔(·格恩) · 杜卡奇/德卡契→杜加奇 ·
+玛丽贝尔→梅莉贝儿 · 杜卡奇/德卡契→杜加奇 ·
 格雷米·普露2/普露二→格雷米+普露兹 · 托鲁基斯→多鲁基斯 · 格瓦典→格瓦丹 ·
-塞蕾茵/塞莱茵→瑟蕾因 · 阿尔斯特→阿尔斯塔 · 西罗科→西罗克 · 加拉霍→卡拉豪 ·
-布莱德→布莱特(·诺亚) · 葛雷米→格雷米 · 克莱茵→克莱因 · 威尔基姆→威尔盖姆 ·
-大师亚洲→亚洲尊者 · 卡洛德→加洛德 · 朱多→捷多 · 萨比尼→扎比涅 ·
+塞莱茵→塞蕾茵 · 阿尔斯特→阿尔斯塔 · 西罗科→西罗克 · 加拉霍→卡拉豪 ·
+葛雷米→格雷米 · 威尔基姆→威尔盖姆 ·
+大师亚洲→亚洲尊者 · 朱多→捷度 · 萨比尼→扎比涅 ·
 精神感应骨架→精神感应框架 · 先锋女王号→先锋母舰 · 位相变移装甲→相位转移装甲 ·
 此乃/正是月光蝶→这就是月光蝶 · 迪·特里埃尔→D·特里埃尔 · 钱恩→倩恩 ·
-玫红强袭→嫣红强袭 · 杜宾狼→飙狼 · 蕾茵→玲 (深村玲) · 月之宫殿→冬之宫殿 (冬の宮殿) ·
+玫红强袭→强袭嫣红 · 月之宫殿→冬之宫殿 (冬の宮殿) ·
 盖卡纳姆/万加纳姆→肯加纳姆 (ゲンガナム) · 基迈拉队→奇美拉队 · 泽诺→芝诺 · 星历→正历 ·
 米哈拉→米哈尔 · 红色角马→嘉贝拉·泰特拉 (2026-12-09 audit).
+
+**Names follow srw64 / srwz (OWNER RULING 2026-12-11):** person, unit and weapon names
+take the translation of the owner's srw64 (`content/locales/terms/zh-Hans.json`) and srwz
+(`corpus/zh` by JP-text hash, `corpus/glossary` by source term) projects, srwz first where
+the two differ; this overrides every earlier ruling above that it contradicts.  Names neither
+project has keep the forms here.  Applied (each old form checked against the JP of every hit):
+布莱特→布莱德 · 加洛德→卡洛德 · 格温→高安 · 捷多→捷度 · 瑟蕾因→塞蕾茵 · 索希耶→苏茜亚 ·
+倩恩·阿基→倩恩·亚奇 · 蒂法→蒂珐 · 亚迪尔→阿迪尔 · 希罗·尤尔→希罗·唯 · 凤·村雨→村雨凤 ·
+汉肯→亨肯 · 米沙→米莎 · 弗拉加→弗拉格 · 克莱因→克莱茵 · 朗德→朗特 · 赛亚克→瑟亚克 ·
+路歇→鲁西耶 · 米哈埃尔→迈克尔 · 卡恩兹→坎斯 · 凯拉·辛→姬拉·森 · 邱尼·加斯→邱尼·盖斯 ·
+奎丝→葵丝 · 苏埃森→史瓦特森 · 斯特罗→史特洛 · 玛修曼→马修玛 · 梅丽贝尔→梅莉贝儿 ·
+拉姆萨斯→拉姆瑟斯 · 蕾珍→蕾森 · 欧姆→奥姆 · 奥古兵/扎夫特兵/DC兵→…士兵 · 扎夫特士官→扎夫特军官;
+units 阿列克斯→亚历克斯 · 沃德姆→瓦多姆 · 卡普斯利→加布斯雷 · 基拉·多加→吉拉·德卡 ·
+飙狼→杜宾狼 · 金牛座→陶拉斯 · 龙飞→巴乌 · 乍得·多加→亚克托·德卡 · 灵格斯→灵·格斯 ·
+嫣红强袭→强袭嫣红 · 威力型脉冲→强攻型脉冲 · 加鲁达→迦楼罗 · 拟·阿伽玛(号)→新阿伽玛号 ·
+和平百万号→万年和平号 · 拉迪修号→拉迪修 · 略留拉→雷乌鲁拉; weapons 线控炮→有线感应炮 ·
+火箭炮→火箭筒 · 米加光束加农炮→米加光束加农 · 飞翼浮游炮→翼状浮游炮 · 导弹舱→导弹荚舱 ·
+指节破坏炮→铁拳破坏炮 · 菲达因→费达因 · 长射程步枪→长程步枪 · 卫星炮→卫星加农炮 ·
+闪光手指→闪光指 · 黑暗手指→暗黑指 · 金棒→狼牙棒 · 三翼旋刃→三刃镖 · 尊者光束布→尊者布带 ·
+臂光束枪→臂部光束枪 · 王者之剑→光束斩舰刀 · 格里芬→狮鹫 · 等离子收束光束炮→安福塔斯收束炮 ·
+阳电子破城炮→罗恩格林 · 近防炮→豪猪阵.  By JP name only (the old form also translates other
+JP): 機関砲 机炮→机关炮 (マシンキャノン stays 机炮), ビーム砲 光束加农炮→光束炮, クロー
+有线爪/利爪→钩爪, ゴットフリート 光束加农炮→哥德菲尔特.  Not changed: the Arabic-numeral name
+format below (srw64 writes 扎古Ⅲ改 / 比尔哥Ⅱ), and ヴェスバー stays VSBR (as srw64).
 
 **Machine-readable and gated (2026-12-07):** `data/term_sweeps.json` holds the sweeps
 above plus the name-variant rulings below; `build/sweep_terms.py` applies them (text
 fields and the decoded text of every `zh_hex` / `payload_hex` payload; stage edits may
 change length, other payloads only in place) and gate `term_sweeps` fails on any
 remaining `old` form. Add a ruling there, run the sweep, rebuild. Name variants follow
-the pilot table (`characters.json`) and unit table (`units.json`): 古恩→格温 ·
-亨肯→汉肯 · 米莎→米沙 · 蜜安·法琳→蜜安·法伦 · 杰利德→捷利特 · 阿格里巴→阿格里帕 ·
-凯丝→奎丝 · 萨达兰→萨达朗 · 奥德姆拉→奥多姆拉 · 索蕾尤号→太阳号 · 涅尔·阿伽玛→拟·阿伽玛 ·
-精神力高达→精神感应高达 · 太阳能系统→太阳系统 · 斯埃森→苏埃森 · 辛纳普斯→西纳普斯 ·
-(汉格尔格·)埃文→艾宾 · 福·村雨→凤·村雨 · 卡拉·苏恩/猫眼卡拉→凯拉·辛/猫眼凯拉 ·
+the pilot table (`characters.json`) and unit table (`units.json`): 古恩→高安 ·
+蜜安·法琳→蜜安·法伦 · 杰利德→捷利特 · 阿格里巴→阿格里帕 ·
+凯丝→葵丝 · 萨达兰→萨达朗 · 奥德姆拉→奥多姆拉 · 索蕾尤号→太阳号 · 涅尔·阿伽玛→新阿伽玛号 ·
+精神力高达→精神感应高达 · 太阳能系统→太阳系统 · 斯埃森→史瓦特森 · 辛纳普斯→西纳普斯 ·
+(汉格尔格·)埃文→艾宾 · 福·村雨→村雨凤 · 卡拉·苏恩/猫眼卡拉→姬拉·森/猫眼姬拉 ·
 Mk-Ⅱ/Ⅱ/Ⅲ→Mk2/2/3. Kept out of the file: 吉恩 (also ZAFT's GINN ジン), 肯加纳姆
 (ゲンガナム the city).  ドゥガチ = 杜加奇 everywhere (owner confirmed 2026-12-07; the bios' 德卡契 swept).
 
@@ -101,15 +125,15 @@ keeps its contextual sense (处分/处理掉), and 补给点 stays. 售 was adde
 each checked against the JP of every hit):** 蓝色宇宙→蓝色波斯菊 (ブルーコスモス) ·
 格拉克斯→克拉克斯 (クラックス) · 提提妮斯→迪妮丝 · 十字先锋→死亡先锋 (クロスボーン·バンガード) ·
 泽诺比亚→芝诺比娅 · 银色女王→白银女王 · 隼人舰长/隼人队长→隼人馆长 (ハヤト館長) ·
-蕾蒂·安大佐→蕾蒂·安特佐 (OZ 特佐) · 穆少佐→弗拉加少佐 (where the JP says フラガ少佐;
+蕾蒂·安大佐→蕾蒂·安特佐 (OZ 特佐) · 穆少佐→弗拉格少佐 (where the JP says フラガ少佐;
 ムウ stays 穆) · ∀系统→倒A系统 (JP katakana システム·ターンA, not the ∀ glyph) ·
 冯·西蒂/冯城→冯市 · 米斯尔托→槲寄生 · 生体头脑→生体脑 · 刺激性气体→催泪瓦斯 ·
-罗兰·瑟阿克→罗兰·赛亚克 · 奥德穆拉→奥多姆拉 · 赤色彗星→红色彗星.
+罗兰·瑟阿克→罗兰·瑟亚克 · 奥德穆拉→奥多姆拉 · 赤色彗星→红色彗星.
 Owner ruling 2026-12-10: the worksheets' 闪电伯爵→闪电男爵 was NOT kept as a global sweep —
 ライトニング·バロン is 闪电男爵, ライトニング·カウント (his title after promotion to 特佐) is
 闪电伯爵 (STG14B / 14B_2, cut-in cid 116, the second title in bio 85).
-The worksheets' 希罗·唯 was NOT adopted: the owner ruling below keeps 希罗·尤尔, and
-`term_sweeps.json` now enforces it (希罗·唯 / 希罗·尤伊 → 希罗·尤尔).  ID-command names
+Superseded 2026-12-11: ヒイロ·ユイ is 希罗·唯 (srw64 form; see the srw64 / srwz ruling below);
+`term_sweeps.json` enforces 希罗·尤尔 / 希罗·尤伊 → 希罗·唯.  ID-command names
 whose JP is a span of a cut-in line were realigned with the cut-in (idn 185 就来展现一次奇迹吧！,
 305 我会守护的……守护大家, 476 我已找到葬身之地).
 
@@ -121,8 +145,7 @@ is D·特里埃尔 (boost plate 特里埃尔(强化) — D· does not fit the
 cross-surface name budget).
 
 **Owner rejections (do NOT "fix" these):** 强尼莱汀 has no dot; 劳·鲁·克鲁泽 keeps
-the short mainland form; 希罗·尤尔 (moegirl page title — the 尤伊 forms are
-annotation-only; re-affirmed 2026-12-07 over the recomp worksheets' 希罗·唯).
+the short mainland form.
 Superseded 2026-12-10 (owner ruling: the 12px / pool budgets behind them are gone —
 names are 8px renderB codes and grown names relocate through the ledger):
 MD（ゼロシステム） is MD（零式系统） (beside MD系统 / 强化型MD系统), and ドゥガチ's
@@ -130,8 +153,8 @@ full name is 克拉克斯·杜加奇 everywhere (nameplate, dialogue, barks, bio
 
 **Full names, no short forms (OWNER RULING 2026-12-10):** a JP full name is a full
 Chinese name — on nameplates (10 codes), in dialogue, barks, briefings and bios
-(穆·拉·弗拉加, 夏亚·阿兹纳布尔, 帕普提马斯·西罗克 …). Spellings: 娜塔尔·巴基露露,
-瑟蕾因·伊克斯贝利, 穆尔塔·阿兹拉埃尔; surnames first fixed then: 史黛拉·路歇,
+(穆·拉·弗拉格, 夏亚·阿兹纳布尔, 帕普提马斯·西罗克 …). Spellings: 娜塔尔·巴基露露,
+塞蕾茵·伊克斯贝利, 穆尔塔·阿兹拉埃尔; surnames first fixed then: 史黛拉·鲁西耶 (srwz, 2026-12-11),
 德托洛夫·科塞尔, 卡库利康·卡库拉, 米莉亚莉亚·哈乌, 阿迪纳瓦·帕拉亚,
 奥尔加·萨布纳克, 夏尼·安德拉斯, 诺里斯·帕卡德. Kept by the same ruling:
 S高达 (スペリオルガンダム), TP装甲 in bios, EV回顾 (イベント鑑賞 title + menu),
