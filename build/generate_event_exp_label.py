@@ -11,26 +11,21 @@ cell is one of them under another palette:
 * cell 16 (104x24, tiles 24-61): the enlarged flash — fill 15, outline 7/6/5
   from top to bottom.
 
-剧情 is drawn from Dinkie Bitmap 11px (丁卯点阵体, rendered at 12 px, the
-font's own pixel grid; owner rulings 2026-12-11: 剧情 instead of 事件, upright,
-taller).  Cell 0 doubles the glyphs horizontally and stretches them from 11 to
-14 rows by repeating their sparsest rows (horizontal strokes stay one pixel);
-cell 16 doubles them both ways.  The font is under atelierAnchor's personal
-non-commercial EULA, which forbids redistributing the font software: it is
-never committed, the generator takes its path (--dinkie, sha256-pinned) and
-only the drawn pixels land in the table.  Per row, fill and outline come from the JP
+Noto at 14 px cannot hold 剧/情's many horizontal strokes with an outline between
+them, so the two characters are the committed 12x12 runtime-atlas cells,
+doubled horizontally and stretched to 14 rows by repeating their sparsest
+rows (cell 16: doubled both ways), upright (owner rulings 2026-12-11:
+事件 → 剧情, not italic, taller).  Per row, fill and outline come from the JP
 drawing's untouched EXP letters.  The kana area left of EXP is cleared and
 the glyphs sit right-aligned against EXP.  Tiles are written through the
 cells' own tile map (never the OAM structure); the byte difference goes to
 data/zh/files/graphics/4d5.json.
 
-    python build/generate_event_exp_label.py --jp jp.nds --dinkie DinkieBitmap-11px.ttf \
-        [--preview sheet.png]
+    python build/generate_event_exp_label.py --jp jp.nds [--preview sheet.png]
 """
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import struct
 import sys
@@ -42,13 +37,12 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "build"))
 
 import generate_icon_glyphs as icons  # noqa: E402
+from utils import font_atlas, static_graphics  # noqa: E402
 from utils.obj_bank import ObjBank, set_pixel  # noqa: E402
 from utils.rom import load_rom  # noqa: E402
 
 NAME = "4d5.bin"
 TEXT = "剧情"
-DINKIE_SHA256 = "e03720e4bffe44617b6eeefa1f90cfa0ed877a0c359f8baba23f3442a936d69a"
-DINKIE_PX = 12  # DinkieBitmap-11px draws on a 12 px em
 OUT = REPO / "data" / "zh" / "files" / "graphics" / "4d5.json"
 # per drawing: cell, first EXP column (cell coordinates), glyph rows, scale,
 # gap between the two glyphs, the dark edge index (None: no shading)
@@ -66,26 +60,23 @@ SLOT_RUNS = {16: ("1880 1c00 1800 3480 0a00", "0000 1980 1b00 1800 3480 0a00"),
              19: ("1880 1c00 1800 3480 0a00", "0000 1980 1b00 1800 3480 0a00")}
 
 
-def dinkie_glyph(font_path: Path, ch: str) -> list[list[bool]]:
-    from PIL import ImageFont
-    font = ImageFont.truetype(str(font_path), DINKIE_PX)
-    mask = font.getmask(ch, mode="1")
-    w, h = mask.size
-    g = [[bool(mask.getpixel((x, y))) for x in range(w)] for y in range(h)]
-    while not any(g[-1]):
-        g.pop()
-    while not any(g[0]):
-        g.pop(0)
-    while not any(r[-1] for r in g):
-        g = [r[:-1] for r in g]
-    while not any(r[0] for r in g):
-        g = [r[1:] for r in g]
-    return g
+def atlas_glyph(atlas: bytes, slots: dict[str, int], ch: str) -> list[list[bool]]:
+    rows = [[v == 1 for v in row] for row in static_graphics.atlas_cell(atlas, slots[ch])]
+    while not any(rows[-1]):
+        rows.pop()
+    while not any(rows[0]):
+        rows.pop(0)
+    while not any(r[-1] for r in rows):
+        rows = [r[:-1] for r in rows]
+    while not any(r[0] for r in rows):
+        rows = [r[1:] for r in rows]
+    return rows
 
 
 def stretched(g: list[list[bool]], height: int) -> list[list[bool]]:
     """Grow a glyph to ``height`` rows by repeating its sparsest rows (the ones
-    that are mostly vertical strokes), so horizontal strokes stay one pixel."""
+    that are mostly vertical strokes), so horizontal strokes stay one pixel
+    and the strokes keep a clear row between them."""
     extra = height - len(g)
     if extra <= 0:
         return g
@@ -100,7 +91,14 @@ def stretched(g: list[list[bool]], height: int) -> list[list[bool]]:
 
 
 def scaled(g: list[list[bool]], sx: int, sy: int) -> list[list[bool]]:
-    return [[v for v in row for _ in range(sx)] for row in g for _ in range(sy)]
+    h = len(g) * sy
+    out = [[False] * (len(g[0]) * sx) for _ in range(h)]
+    for y in range(h):
+        for x, v in enumerate(g[y // sy]):
+            if v:
+                for k in range(sx):
+                    out[y][x * sx + k] = True
+    return out
 
 
 def row_style(image, x0: int) -> dict[int, tuple[int | None, int | None]]:
@@ -201,14 +199,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--jp", required=True, type=Path, help="Japanese ROM")
     ap.add_argument("--preview", type=Path, help="write a JP/ZH sheet of every changed drawing here")
-    ap.add_argument("--dinkie", required=True, type=Path,
-                    help="DinkieBitmap-11px.ttf (not in the repo, see the module docstring)")
     args = ap.parse_args()
-    if hashlib.sha256(args.dinkie.read_bytes()).hexdigest() != DINKIE_SHA256:
-        raise SystemExit(f"{args.dinkie}: not the pinned DinkieBitmap-11px.ttf (v1.5.0)")
-    glyphs = [dinkie_glyph(args.dinkie, ch) for ch in TEXT]
     rom = load_rom(str(args.jp))
     jp = bytes(rom.files[rom.filenames.idOf(NAME)])
+    atlas = font_atlas.load_effective_atlas(REPO / "data")
+    charmap = json.loads((REPO / "data" / "charmap.json").read_text(encoding="utf-8"))
+    slots = {c: int(s) for c, s in charmap["two_byte_zh"].items()}
+    glyphs = [atlas_glyph(atlas, slots, ch) for ch in TEXT]
     tiles = bytearray(jp)
     split_shared_corner(tiles)
     bank = ObjBank(bytes(tiles))
@@ -224,7 +221,7 @@ def main() -> int:
     table = {
         "file": NAME,
         "what": "Event-EXP pop-up label (effect 0x65, Efx_HandleNumber): イベントEXP → 剧情EXP; "
-                "剧情 is Dinkie Bitmap 11px, widened/stretched, upright, in the JP drawing's "
+                "剧情 is the 12x12 runtime-atlas cells widened, upright, in the JP drawing's "
                 "per-row colours. Generated by build/generate_event_exp_label.py.",
         "format": "graphics",
         "regions": icons._regions(jp, zh),
