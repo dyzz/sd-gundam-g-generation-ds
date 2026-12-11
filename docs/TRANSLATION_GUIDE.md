@@ -3,6 +3,7 @@
 This is the *content* side of the project: how translated text is stored, the terminology
 system, the style rules the font imposes, and the QA pipeline that actually caught defects.
 The byte-level mechanics live in `TEXT_SYSTEM.md`; build mechanics in the build docs.
+The Traditional Chinese (Taiwan) text and its tools are described in `ZH_HANT.md`.
 
 ---
 

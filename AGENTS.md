@@ -292,6 +292,8 @@ See docs/TESTING_APPROACH.md §3.5.
 * `data/zh/` + `data/charmap.json` + `data/renderb_charset.json` + `data/font/` +
   `data/patches/` + `data/extraction/` + `data/manifest.json` — the transform
   inputs; `manifest.json` pins every component + output hash.
+* `data/zh-hant/` — the Traditional Chinese (Taiwan) corpus, one entry per
+  `data/zh` string; not read by the build yet (docs/ZH_HANT.md).
 * `build/` — `build.py` (the ROM build), `extract_data_from_game.py` (THE dump
   CLI), `reconcile_extraction.py` (the completeness contract),
   `refresh_manifest.py`, `build_guide.py` (攻略.html review guide).
