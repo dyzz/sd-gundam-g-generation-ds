@@ -26,6 +26,7 @@ void TextWork_InitMode0(TextWork* tw, u16* map);
 void Text_DrawStringMain(TextWork* tw, u16 x, u16 y, const u8* s, s32 n);
 void Cursor_PalFlashMain(void* f);
 void Fade_OutType(s32 type);
+void Save_ApplyFormation(void* src);
 u32 Unit_GetMapStat(u32 uid);
 u32 Rand_Range(u32 n);
 
@@ -282,4 +283,46 @@ void Qol_ConfigFrame(void* flash) {
 void Qol_ConfigExit(s32 type) {
     Fade_OutType(type);
     Mem_Fill(3, 0, (void*)PAGE_MAP, 0x800, 0x20);
+}
+
+/* ---------------------------------------------------------------- save load: drop bad roster entries */
+/* A save can carry an owned-mecha slot whose mecha id is past the mecha table (seen: 0x97EF in slot 21 of a
+   player save, origin unknown). The game indexes g_Mecha (0x020B94BC, stride 0xD8, ids 1..0x2A3) with it on
+   the next BackStage entry and reads far outside RAM: a data abort on hardware and in accurate emulators.
+   After the owned slots and the formation rows are loaded, such a slot is emptied and taken out of the
+   formations (a battleship slot takes its row with it), as Roster_RemoveShip / Formation_RemoveSlot would. */
+#define MECHA_MAX     0x2A3
+#define OWNED(i)      ((volatile u8*)(0x0228C864 + (i) * 0x2C))   /* +0 mecha u16, +2 state, +3 pilot */
+#define FORMATION(r)  ((volatile u16*)(0x0227CEEC + (r) * 0x0E))  /* [0] ship slot, [1..6] member slots */
+
+static void Fix_DropOwnedSlot(u16 slot) {
+    s32 r, k, n;
+    volatile u8* o = OWNED(slot);
+    for (k = 0; k < 0x2C; k++)
+        o[k] = 0;
+    for (r = 0; r < 4; r++) {
+        volatile u16* f = FORMATION(r);
+        if (f[0] == slot) {
+            for (k = 0; k < 7; k++)
+                f[k] = 0;
+            continue;
+        }
+        for (k = 1, n = 1; k < 7; k++)
+            if (f[k] != slot)
+                f[n++] = f[k];
+        while (n < 7)
+            f[n++] = 0;
+    }
+}
+
+/* replaces `bl Save_ApplyFormation` in Save_ApplyCommonBody (0x0208604E), right after Save_ApplyOwnedSlots;
+   the common body is shared by the BackStage and map records, so every load passes here */
+void Fix_ApplyFormation(void* src) {
+    u16 i;
+    Save_ApplyFormation(src);
+    for (i = 1; i < 0x101; i++) {
+        u16 m = *(volatile u16*)OWNED(i);
+        if (m > MECHA_MAX)
+            Fix_DropOwnedSlot(i);
+    }
 }

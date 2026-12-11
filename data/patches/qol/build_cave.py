@@ -91,6 +91,16 @@ TRAMPOLINES = [
      CHEAT_WHY + "Stage-clear supply income (StageInfo +8) is the only battle-side income (no code pays per kill). "
      "The cave returns points + income x 1/2/3/5 in r0; r1 is reloaded by the next instruction and the original "
      "999999 clamp follows. Script 14:4B and 処分 sales are not multiplied."),
+    (0x8604E, 'Fix_ApplyFormation',
+     "读档: Save_ApplyCommonBody's Save_ApplyFormation call -> cave (drop owned slots with a bad mecha id)",
+     "Game/save bug guard (user request 2026-12-11 「加上检查」). A player save carried owned slot 21 = mecha "
+     "0x97EF (CRC valid, re-saved ever since; origin not reproducible from the save). BackStage_Main then calls "
+     "Mecha_GetVariant(0x97EF), which reads g_Mecha (0x020B94BC, stride 0xD8, ids 1..0x2A3) ~8 MB past RAM: a "
+     "data abort on accurate emulators, likely on hardware. Save_ApplyCommonBody (0x02085FFC, shared by the "
+     "BackStage and map records) applies the owned slots, then the formation rows. The cave makes the replaced "
+     "Save_ApplyFormation call, then empties every owned slot whose mecha id is above 0x2A3 and removes it from "
+     "the formation rows (members closed up; a battleship slot clears its row), as Formation_RemoveSlot / "
+     "Roster_RemoveShip do. Valid saves are untouched."),
 ]
 
 

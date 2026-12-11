@@ -9,10 +9,11 @@ Fade_OutType = 0x02044D29;
 Unit_GetMapStat = 0x020113A9;
 Rand_Range = 0x02011E8D;
 Pilot_GetClass = 0x0200F5E5;
+Save_ApplyFormation = 0x0208610D;
 ENTRY(Qol_Frame)
 SECTIONS {
   . = 0x0212C3D8;
-  .text : { KEEP(*(.text.Qol_Frame)) KEEP(*(.text.Qol_Config*)) KEEP(*(.text.Cheat_*))
+  .text : { KEEP(*(.text.Qol_Frame)) KEEP(*(.text.Qol_Config*)) KEEP(*(.text.Cheat_*)) KEEP(*(.text.Fix_*))
             *(.text*) *(.rodata*) *(.data*) *(.bss*) *(COMMON) . = ALIGN(4); }
   /DISCARD/ : { *(.ARM.exidx*) *(.ARM.attributes) *(.comment) }
 }
