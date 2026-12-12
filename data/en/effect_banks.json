@@ -1,5 +1,5 @@
 {
- "about": "Effect-bank text (1da ID-ability cards, 1df mecha special abilities, 1e0 special-defence descriptions). texts: the JP record (its lines joined by ' / ', decoded from the JP ROM) -> its English lines; records: record index -> that JP key. A record not listed has no text and points at the shared empty record. Line budgets: 1da 6 lines of 9 renderB codes / 72 px, 1df 2 and 1e0 3 lines of 26 codes / 208 px. Origin: claude-draft 2026-12-12.",
+ "about": "Effect-bank text (1da ID-ability cards, 1df mecha special abilities, 1e0 special-defense descriptions). texts: the JP record (its lines joined by ' / ', decoded from the JP ROM) -> its English lines; records: record index -> that JP key. A record not listed has no text and points at the shared empty record. Line budgets: 1da 6 lines of 9 renderB codes / 72 px, 1df 2 and 1e0 3 lines of 26 codes / 208 px. Origin: claude-draft 2026-12-12.",
  "banks": {
   "1da.bin": {
    "texts": {
@@ -907,7 +907,7 @@
   "1e0.bin": {
    "texts": {
     "特殊防御なし /  / ": [
-     "No special defence"
+     "No special defense"
     ],
     "威力450までのビーム属性の射撃攻撃を無効化し、 / それを超える場合ダメージを30%軽減する / ": [
      "Nullifies beam ranged attacks up to 450 power",

@@ -323,6 +323,12 @@ stat label).
 * 16 px fields (2 renderB tiles, the digit right after) hold one cell. So the move types
   are All / Gn / Sp / Gd / Am / Air, the formation orders are Sc / Hd, and the battle
   preview's guard / wait are Ev / Wt.
+* Besides the 89 ZH labels, 37 JP strings that ZH never re-aimed (its kanji showed as is)
+  are English too: 装甲 / 盾 / 特殊防御, the terrain types in every table, the detail-panel
+  effect labels, セッション / ターン / チーム攻撃, and the save / load messages. 31 more are
+  left as they are: symbols and digit tables, the ？ placeholders, Latin already (HP, EXP,
+  NEXT, MS, FB), the never-drawn MS特殊能力1–3 (only tested against NULL), and a debug
+  string.
 * Title cards centre at 0x80 − 6 × codes, so English titles sit a few pixels left of centre.
 
 ## Battle barks and their weapon names
@@ -433,8 +439,7 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 * event text and briefings;
 * bios;
-* the UI strings ZH never re-aimed (HP, 装甲, 盾, move types, save / load messages, …), win /
-  lose conditions, stage titles, team attacks, hangar parts, gallery, the free-battle /
+* win / lose conditions, stage titles, team attacks, hangar parts, gallery, the free-battle /
   dev-tree / sound lists;
 * image text (graphics files, OBJ / pack / sprite / italic labels).
 
