@@ -1,0 +1,1974 @@
+{
+ "language": "en",
+ "source": "data/jp/characters.json ids[].detail",
+ "entries": [
+  {
+   "key": "details[didx=1]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）HPが完全回復する",
+   "jp_sha256": "c152090f10bd7554c907326c3f47ca3aa1b48add48945eaa1d1d59ea5197d07e",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Fully restores HP"
+  },
+  {
+   "key": "details[didx=2]",
+   "jp": "使用条件：マップ{01}{01}対象：チーム全体{00}（効果）HPが完全回復する",
+   "jp_sha256": "cc8510baafc9e80daed106124b717a9e91841a33b50aa1171c04c49bbb701574",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Whole team\\n(Effect) Fully restores HP"
+  },
+  {
+   "key": "details[didx=3]",
+   "jp": "使用条件：マップ{01}{01}対象：自軍全体{00}（効果）HPが完全回復する",
+   "jp_sha256": "266b06c50e8e7ca55f91f2ebe8ee6ec41c231a5db6f967efa268e2fe72d5320e",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire army\\n(Effect) Fully restores HP"
+  },
+  {
+   "key": "details[didx=4]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）HPが50%回復する",
+   "jp_sha256": "5f55f6d6c13ac3817509ad933418ef03318ced8a22d0864b3104beed43953c9f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Restores 50% HP"
+  },
+  {
+   "key": "details[didx=5]",
+   "jp": "使用条件：マップ{01}{01}対象：チーム全体{00}（効果）HPが50%回復する",
+   "jp_sha256": "37f3e8a595366180204afca9f68d050b42d830ce1f766939100727faf9226155",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Whole team\\n(Effect) Restores 50% HP"
+  },
+  {
+   "key": "details[didx=6]",
+   "jp": "使用条件：マップ{01}{01}対象：指揮範囲全体{00}（効果）自分を除く仲間のHPが{00}25%回復する",
+   "jp_sha256": "af936148b334d6023b9f507423f536ce7fd3b4fcb3ace77a970e43e5c1d99f95",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire Command Range\\n(Effect) For allies other than self,\\nrestores 25% HP"
+  },
+  {
+   "key": "details[didx=7]",
+   "jp": "使用条件：マップ{01}{01}対象：自軍全体{00}（効果）HPが25%回復する",
+   "jp_sha256": "b2e6babfda0ce85aacfd2575285fbf2458502b76839b0f89853a59e95913261b",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire army\\n(Effect) Restores 25% HP"
+  },
+  {
+   "key": "details[didx=8]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）HPが完全回復する",
+   "jp_sha256": "71f2f0e2e93b34ac27f368cedeb846d698325b08c737c353c328ac36e3662f2d",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Fully restores HP"
+  },
+  {
+   "key": "details[didx=9]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）シローがチームにいる時、{00}HPが完全回復する",
+   "jp_sha256": "93b58f49151a1ee08018e8ee60629b109f9fbe1a3b8726b4fcc46418a21a0ce2",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) If Shiro is on the team,\\nfully restores HP"
+  },
+  {
+   "key": "details[didx=10]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）HPが50%回復する",
+   "jp_sha256": "439a824ef735e31f9a33b814b2cc7371d8a13b0b2cc559c6ae1ab156c493e5a4",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Restores 50% HP"
+  },
+  {
+   "key": "details[didx=11]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）ジュドーがチームにいる時、{00}HPが50%回復する",
+   "jp_sha256": "dcc030f705bf64a640fd2db834e7385d043512dfdb238e2f400338cc905f13c0",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) If Judau is on the team,\\nrestores 50% HP"
+  },
+  {
+   "key": "details[didx=12]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）HPが25%回復する",
+   "jp_sha256": "f2fda9337e40a5d807b176f677c9b7b922ab20db3a2b5435ed8a47a8f0fe803b",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Restores 25% HP"
+  },
+  {
+   "key": "details[didx=13]",
+   "jp": "使用条件：マップ{01}{01}対象：チーム全体{00}（効果）自分を除く仲間の{00}SPが10回復する",
+   "jp_sha256": "966d68e924d59a004b571b474a2034f57f98dd1d1126e5dcff61a9a0c5695a0a",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Whole team\\n(Effect) For allies other than self,\\nrestores 10 SP"
+  },
+  {
+   "key": "details[didx=14]",
+   "jp": "使用条件：マップ{01}{01}対象：自軍全体{00}（効果）自分を除く仲間の{00}SPが完全回復する",
+   "jp_sha256": "0aed933e23f454e1dd3ccbf75ba82b81dd5d26e46ef1e955f5803963e399abbb",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire army\\n(Effect) For allies other than self,\\nfully restores SP"
+  },
+  {
+   "key": "details[didx=15]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃が命中した相手の{00}SPを0にする",
+   "jp_sha256": "3396136e552352cdc6a1eec7072a8bd8b4721a004c74ebb8f0a257bcf7859d0e",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Reduces the SP of\\nopponents hit to 0"
+  },
+  {
+   "key": "details[didx=16]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}命中率が20%上昇する",
+   "jp_sha256": "dba325df4bcc8d0ee8f457e28e019e7cdebbbc9db9626395efca0f48b26a1f60",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Accuracy +20%"
+  },
+  {
+   "key": "details[didx=17]",
+   "jp": "使用条件：マップ{01}{01}対象：チーム全体{00}（効果）1ターン{01}命中率が20%上昇する",
+   "jp_sha256": "83502ecb38f8a555bf5e51057c0ea7b4c9d0d1d5a266b10da72815a9799fad66",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Whole team\\n(Effect) 1 turn: Accuracy +20%"
+  },
+  {
+   "key": "details[didx=18]",
+   "jp": "使用条件：マップ{01}{01}対象：指揮範囲全体{00}（効果）1ターン{01}自分を除く仲間の{00}命中率が20%上昇する",
+   "jp_sha256": "7b01c2ef87d31cf9ae86718556d8eebc5113424a29ad1fe68d79ff9cdfbd064c",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire Command Range\\n(Effect) 1 turn: for allies other than self,\\nAccuracy +20%"
+  },
+  {
+   "key": "details[didx=19]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が40%上昇する",
+   "jp_sha256": "87f0535c44424e63a3f922ebf58ee5de0e8b4485bd297e46afe6893f80ed92fa",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +40%"
+  },
+  {
+   "key": "details[didx=20]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）命中率が40%上昇する",
+   "jp_sha256": "d2cddcbc92762ae56c0eb7d5e8226b7042dee1c21c77b133d415c1fd8c755cd3",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Accuracy +40%"
+  },
+  {
+   "key": "details[didx=21]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇する",
+   "jp_sha256": "a023d90eaef79d12a2dcf045b2265045f639594150439ebae5051f38a523fbc9",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%"
+  },
+  {
+   "key": "details[didx=22]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）命中率が30%低下する",
+   "jp_sha256": "0d9cda8af806cd3029f3fdb6294b994097f206aeddea187582fa66297a1ba601",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Accuracy -30%"
+  },
+  {
+   "key": "details[didx=23]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}回避率が20%上昇する",
+   "jp_sha256": "c05cfb78ebfa6f061fcf12683f04ab560d6e254ee5d10675c95b365adaf684bf",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Evasion +20%"
+  },
+  {
+   "key": "details[didx=24]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}命中率と回避率が{00}20%ずつ上昇する",
+   "jp_sha256": "e7c2001c989fad5d89d330d9e1aa2250922186a3a40c72119b20d57a59ca9f4e",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn:\\nAccuracy & Evasion +20%"
+  },
+  {
+   "key": "details[didx=25]",
+   "jp": "使用条件：マップ{01}{01}対象：チーム全体{00}（効果）1ターン{01}回避率が20%上昇する",
+   "jp_sha256": "5c1b900099238524afbf6f508a456f9490759da30f916da536dd92b9760415f9",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Whole team\\n(Effect) 1 turn: Evasion +20%"
+  },
+  {
+   "key": "details[didx=26]",
+   "jp": "使用条件：マップ{01}{01}対象：指揮範囲全体{00}（効果）1ターン{01}自分を除く仲間の{00}回避率が20%上昇する",
+   "jp_sha256": "3a9a0b405187d93f5b7f529c5a7270174e05ac85b14596f2aebd5c2278873cd1",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire Command Range\\n(Effect) 1 turn: for allies other than self,\\nEvasion +20%"
+  },
+  {
+   "key": "details[didx=27]",
+   "jp": "使用条件：マップ{01}{01}対象：指揮範囲全体{00}（効果）1ターン{01}自分を除く仲間の{00}命中率と回避率が20%ずつ上昇する",
+   "jp_sha256": "b5207c47c4f17c2a63f6da5ffe977a9748ebe563038f28bab9164b969544de71",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire Command Range\\n(Effect) 1 turn: for allies other than self,\\nAccuracy & Evasion +20%"
+  },
+  {
+   "key": "details[didx=28]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）回避率が40%上昇する",
+   "jp_sha256": "52be55bacc5ce0f7d1292e9896500e1043e285d2ec01d0d9b99e02dc379a970a",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Evasion +40%"
+  },
+  {
+   "key": "details[didx=29]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率と回避率が{00}40%ずつ上昇する",
+   "jp_sha256": "a59444294a9321c8bab79baddde61cd847a968bcb2eff26404509632577750eb",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy & Evasion\\n+40%"
+  },
+  {
+   "key": "details[didx=30]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇、{00}回避率が40%上昇する",
+   "jp_sha256": "266ab7ab47a681a8bb85263a46a9315b438acf9499c8852da543467f90b27025",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%,\\nEvasion +40%"
+  },
+  {
+   "key": "details[didx=31]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）回避率が40%上昇する",
+   "jp_sha256": "36da34ea0675b4b2543f7320e23bff814a40561b68660bb5d21c85949a6b8ba3",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Evasion +40%"
+  },
+  {
+   "key": "details[didx=32]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）命中率が20%上昇、{00}回避率が40%上昇する",
+   "jp_sha256": "96d8a8f93030bed1fc924f79084a2b4bc25d6ad18a4e2e7964dcb95d78a1a1fa",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Accuracy +20%,\\nEvasion +40%"
+  },
+  {
+   "key": "details[didx=33]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が40%上昇、{00}回避率が20%上昇する",
+   "jp_sha256": "1bbe59232a818eee62a7fc8c0411771f8288c3112aed56bc48efb25854a129bf",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +40%,\\nEvasion +20%"
+  },
+  {
+   "key": "details[didx=34]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率と回避率が{00}20%ずつ上昇する",
+   "jp_sha256": "427ff85a9b3b7060f21c6a42bbac6f1ef81ee9309979d80679480c79f96ae76b",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy & Evasion\\n+20%"
+  },
+  {
+   "key": "details[didx=35]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）命中率が40%上昇、{00}回避率が20%上昇する",
+   "jp_sha256": "d7e47f810f7ba57c777e435a3f4f04c59e1cd54e36202270bc2d5c5a2a3b7fa6",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Accuracy +40%,\\nEvasion +20%"
+  },
+  {
+   "key": "details[didx=36]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）回避率が30%低下する",
+   "jp_sha256": "6bc132bf348386ceddb9f45b3f76ce2ec0ebfe2ed20b5b40db99259012de405b",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Evasion -30%"
+  },
+  {
+   "key": "details[didx=37]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）命中率と回避率が{00}30%ずつ低下する",
+   "jp_sha256": "7a6ad5cc19220b8fbf80d23b652374d804e196083ed669d1a601b0234154d352",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Accuracy & Evasion\\n-30%"
+  },
+  {
+   "key": "details[didx=38]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}反応が20上昇する",
+   "jp_sha256": "5e64d490ab026ad3f6011fbdc30ee37f3a95777b6a81c75284aa04f502f157e5",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Reaction +20"
+  },
+  {
+   "key": "details[didx=39]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}回避率が20%上昇、{00}反応が20上昇する",
+   "jp_sha256": "9417aa1aeb8a9fe140a3d1a161abb5fe86a6bd0d34ba898a95f6acbeddc858e9",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Evasion +20%,\\nReaction +20"
+  },
+  {
+   "key": "details[didx=40]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}命中率と回避率が{00}20%ずつ上昇、反応が20上昇する",
+   "jp_sha256": "c4c85a10d804d515a0321e5cb872eaa202ad9ac4d4deeab3e0f1a1b3d1558113",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Accuracy & Evasion +20%,\\nReaction +20"
+  },
+  {
+   "key": "details[didx=42]",
+   "jp": "使用条件：マップ{01}{01}対象：チーム全体{00}（効果）1ターン{01}命中率が20%上昇、{00}反応が20上昇する",
+   "jp_sha256": "5beae01b368c3911361c1bd944ddcf788d65bc93e3e5add2d0d89979a5b4a706",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Whole team\\n(Effect) 1 turn: Accuracy +20%,\\nReaction +20"
+  },
+  {
+   "key": "details[didx=43]",
+   "jp": "使用条件：マップ{01}{01}対象：チーム全体{00}（効果）1ターン{01}回避率が20%上昇、{00}反応が20上昇する",
+   "jp_sha256": "a3fbfb5105d67441bc57c0d2b5d1f2f52ad8c87b8cc4a791bc8306a5b81a4c9b",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Whole team\\n(Effect) 1 turn: Evasion +20%,\\nReaction +20"
+  },
+  {
+   "key": "details[didx=44]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）反応が30低下する",
+   "jp_sha256": "1c59bb4a972854ab76a61eab6cc95dc65ccd9f64290a1467d686db2100116ce5",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Reaction -30"
+  },
+  {
+   "key": "details[didx=45]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）命中率が30%低下、{00}反応が30低下する",
+   "jp_sha256": "778b481c07a8edf76d90d6853115b0fa29fc5c2e0214054f2822232096838e12",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Accuracy -30%,\\nReaction -30"
+  },
+  {
+   "key": "details[didx=46]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）回避率が30%低下、{00}反応が30低下する",
+   "jp_sha256": "d000b618ab2df0bfed0ec647f1b73d7ba8066dd92bcdbabeeec98ec2e2cd2f13",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Evasion -30%,\\nReaction -30"
+  },
+  {
+   "key": "details[didx=47]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）命中率と回避率が30%ずつ低下、{00}反応が30低下する",
+   "jp_sha256": "cc0fe152782f8c6c9c9e3e80318602008d07a136d09a51b4fbf81a0a3030d70f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Accuracy & Evasion -30%,\\nReaction -30"
+  },
+  {
+   "key": "details[didx=48]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}攻撃力が20%増加する",
+   "jp_sha256": "0e5d23e566c9bbeb41b364bc9853b31aba3fadca6e7a46d512d3ab9c52b2ea62",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Attack +20%"
+  },
+  {
+   "key": "details[didx=49]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}命中率が20%上昇、{00}攻撃力が20%増加する",
+   "jp_sha256": "d14b4253979ff8e162d6a3c433224cb0c5ea38d945913a606d25bcd439971fb5",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Accuracy +20%,\\nAttack +20%"
+  },
+  {
+   "key": "details[didx=50]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}命中率と回避率が{00}20%ずつ上昇、攻撃力が20%増加する",
+   "jp_sha256": "4a66cb3900271470ed828d3f134ec4d360e291cc73f36e07427db6f966013f95",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Accuracy & Evasion +20%,\\nAttack +20%"
+  },
+  {
+   "key": "details[didx=51]",
+   "jp": "使用条件：マップ{01}{01}対象：チーム全体{00}（効果）1ターン{01}攻撃力が20%増加する",
+   "jp_sha256": "b6b9a371a1a30aabbdafdcbab798425b83508de5dc6345bc24877f9a7705d9af",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Whole team\\n(Effect) 1 turn: Attack +20%"
+  },
+  {
+   "key": "details[didx=52]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）チームへの攻撃を全て引き愛け、{00}愛けるダメージも大きく軽減する",
+   "jp_sha256": "9201c82f270224957835e19b16135343d9fccaab5d67e486665e05bee05899f3",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Takes all attacks on the team,\\ngreatly reducing damage taken"
+  },
+  {
+   "key": "details[didx=53]",
+   "jp": "使用条件：マップ{01}{01}対象：チーム全体{00}（効果）1ターン{01}命中率が20%上昇、{00}攻撃力が20%増加する",
+   "jp_sha256": "7c4887eb602e5779273c2dd2c9d9835d6001e1db92b42ea5ae63d68ed61d0941",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Whole team\\n(Effect) 1 turn: Accuracy +20%,\\nAttack +20%"
+  },
+  {
+   "key": "details[didx=54]",
+   "jp": "使用条件：マップ{01}{01}対象：チーム全体{00}（効果）1ターン{01}命中率と回避率が{00}20%ずつ上昇、攻撃力が20%増加する",
+   "jp_sha256": "93d9704b55f3f6e4539b5cc0dac81223b13a14879a3b910ed268c4d8274adc61",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Whole team\\n(Effect) 1 turn: Accuracy & Evasion +20%,\\nAttack +20%"
+  },
+  {
+   "key": "details[didx=55]",
+   "jp": "使用条件：マップ{01}{01}対象：チーム全体{00}（効果）1ターン{01}命中率と攻撃力が{00}20%ずつ上昇、反応が20上昇する",
+   "jp_sha256": "a9805e636eb98d0bd6bb67f6e1bcb83d44a8421cf2ff8551926c51e625192d8e",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Whole team\\n(Effect) 1 turn: Accuracy & Attack +20%,\\nReaction +20"
+  },
+  {
+   "key": "details[didx=56]",
+   "jp": "使用条件：マップ{01}{01}対象：指揮範囲全体{00}（効果）1ターン{01}自分を除く仲間の{00}攻撃力が20%増加する",
+   "jp_sha256": "458465d1322246d70848b1c2a9010d008fa4559abfdb058b9e0682235de8ddf8",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire Command Range\\n(Effect) 1 turn: for allies other than self,\\nAttack +20%"
+  },
+  {
+   "key": "details[didx=57]",
+   "jp": "使用条件：マップ{01}{01}対象：指揮範囲全体{00}（効果）1ターン{01}自分を除く仲間の{00}命中率と攻撃力が20%ずつ上昇する",
+   "jp_sha256": "c97dbc749e86ed4f209fc225d6ea918342e0c9d3a0dd7566c5bb0221e1013183",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire Command Range\\n(Effect) 1 turn: for allies other than self,\\nAccuracy & Attack +20%"
+  },
+  {
+   "key": "details[didx=58]",
+   "jp": "使用条件：マップ{01}{01}対象：指揮範囲全体{00}（効果）1ターン{01}自分を除く仲間の{00}命中·回避·攻撃力が20%ずつ上昇する",
+   "jp_sha256": "6b8d22b6d1e4b795f4d0923a931033c97d0f6a08e938e93b8ccabf3cbfdd1bec",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire Command Range\\n(Effect) 1 turn: for allies other than self,\\nAccuracy, Evasion & Attack +20%"
+  },
+  {
+   "key": "details[didx=59]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が40%増加する",
+   "jp_sha256": "cb6ff2424f001a4ac91020ab53012d10b103935ed31583e7ee390bf0c858ec6d",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +40%"
+  },
+  {
+   "key": "details[didx=60]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が40%上昇、{00}攻撃力が40%増加する",
+   "jp_sha256": "877dedc2b793e7dc403d10fe72754b45ada54e961f3fe524b0ffa22a47922e9d",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +40%,\\nAttack +40%"
+  },
+  {
+   "key": "details[didx=61]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇、{00}攻撃力が40%増加する",
+   "jp_sha256": "d9f7480dd51640af4bb0bdd72bcded760069274c1137499f19ff3742ef7ab050",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%,\\nAttack +40%"
+  },
+  {
+   "key": "details[didx=62]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）回避率が40%上昇、{00}攻撃力が40%増加する",
+   "jp_sha256": "0e3a0b075620cdce40d1fb02d282c3343dff7c3d3a6ffde7ce56ab99bf465531",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Evasion +40%,\\nAttack +40%"
+  },
+  {
+   "key": "details[didx=63]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率と回避率が40%ずつ上昇、{00}攻撃力が40%増加する",
+   "jp_sha256": "d06bbe5c4440ee9bf3d2890f7277cacfc1f4d0df0fd825ba01b166abff005585",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy & Evasion +40%,\\nAttack +40%"
+  },
+  {
+   "key": "details[didx=64]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率と回避率が20%ずつ上昇、{00}攻撃力が40%増加する",
+   "jp_sha256": "3f95b7daf174fb1d7e91c2239cbbfeea69d2a862e489080099c462aff17fa8c9",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy & Evasion +20%,\\nAttack +40%"
+  },
+  {
+   "key": "details[didx=65]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）反応が40上昇、{00}攻撃力が40%増加する",
+   "jp_sha256": "ee2cef79f882b900ffb5bebd0b77a24781aa3c0c54d38898f49c45c6ffed8052",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Reaction +40,\\nAttack +40%"
+  },
+  {
+   "key": "details[didx=66]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）命中率が40%上昇、{00}攻撃力が40%増加する",
+   "jp_sha256": "afc75db4fbcc98b0e0fa9ac705018a5e845bab08974c1cee8a34deadb75486be",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Accuracy +40%,\\nAttack +40%"
+  },
+  {
+   "key": "details[didx=67]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が20%増加する",
+   "jp_sha256": "7170d9478434e604e67004d341e26dc8d12f08c96d3a3792558ccb4216feedc8",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%"
+  },
+  {
+   "key": "details[didx=68]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が40%上昇、{00}攻撃力が20%増加する",
+   "jp_sha256": "f09d5e76fd212a5328238aa92d81068909a4232a02e40c39c2d1f26ecc3c9594",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +40%,\\nAttack +20%"
+  },
+  {
+   "key": "details[didx=69]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇、{00}攻撃力が20%増加する",
+   "jp_sha256": "436a191e3a4c2784b5448b251ed1970f5b9c6385c1df52c6527499c2bbdc95fc",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%,\\nAttack +20%"
+  },
+  {
+   "key": "details[didx=70]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）回避率が40%上昇、{00}攻撃力が20%増加する",
+   "jp_sha256": "998ed33f3d4a2ecda8090cee5ae3bf4c220a3df1dab767baac1a450cf963e6d2",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Evasion +40%,\\nAttack +20%"
+  },
+  {
+   "key": "details[didx=71]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇、回避率が{00}40%上昇、攻撃力が20%増加する",
+   "jp_sha256": "e4bafcee2d2f0fc48b20a035d0fea6679147b779ad3db1aa1494b9544ecd99eb",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%,\\nEvasion +40%, Attack +20%"
+  },
+  {
+   "key": "details[didx=72]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）回避率が20%上昇、{00}攻撃力が20%増加する",
+   "jp_sha256": "8e83c4fd3044bdfe936a4628b336191a913b34a91d842dbc57ea68508f3732df",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Evasion +20%,\\nAttack +20%"
+  },
+  {
+   "key": "details[didx=73]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が40%上昇、回避率が{00}20%上昇、攻撃力が20%増加する",
+   "jp_sha256": "13cf1198462ab20799f8ab9086930ee0450026aba63326028986bc0f3852689c",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +40%,\\nEvasion +20%, Attack +20%"
+  },
+  {
+   "key": "details[didx=74]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率と回避率が20%上昇、{00}攻撃力が20%増加する",
+   "jp_sha256": "dd55536f51a1e97ab1e2bba4e12137d3be39aeadd84d675215b0315d37d7980f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy & Evasion +20%,\\nAttack +20%"
+  },
+  {
+   "key": "details[didx=75]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）反応が20上昇、{00}攻撃力が20%増加する",
+   "jp_sha256": "6cd47ba36f04cb2476e3c98acd822d1173a845f3b3df6ede25e364930b781b0f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Reaction +20,\\nAttack +20%"
+  },
+  {
+   "key": "details[didx=76]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）命中率が40%上昇、{00}攻撃力が20%増加する",
+   "jp_sha256": "b8ef4d4d6fcde74af661f6e3f67b3df5c77560e7a7ad4fb3337b57b819ec7c19",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Accuracy +40%,\\nAttack +20%"
+  },
+  {
+   "key": "details[didx=77]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）命中率が20%上昇、{00}攻撃力が20%増加する",
+   "jp_sha256": "64476748693859ce2b161d7b8188ee6520a9a094429ee0af7368a48a6c03e5b3",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Accuracy +20%,\\nAttack +20%"
+  },
+  {
+   "key": "details[didx=78]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）命中率と回避率が40%ずつ上昇、{00}攻撃力が20%増加する",
+   "jp_sha256": "9fbd8a9afe294325bc52de681af2f2e0b9fd1a11fd592ba0a2de22c5eff82134",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Accuracy & Evasion +40%,\\nAttack +20%"
+  },
+  {
+   "key": "details[didx=79]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）反応が40上昇、{00}攻撃力が20%増加する",
+   "jp_sha256": "6a2a0623b701479d8835b460efcd870d60a48aa4884da8c51cc9e8b878b5668e",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Reaction +40,\\nAttack +20%"
+  },
+  {
+   "key": "details[didx=80]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）命中率が40%上昇、{00}反応が20上昇、攻撃力が20%増加する",
+   "jp_sha256": "1c814d656f99f0b688adadb3e01c6467d9ad0e4dc08b8e3afc69581261db1235",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Accuracy +40%,\\nReaction +20, Attack +20%"
+  },
+  {
+   "key": "details[didx=81]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）攻撃力が30%減少する",
+   "jp_sha256": "2e028b89c3c2946882c0665605048e15098bf25d58762535641b71ac3ad77d72",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Attack -30%"
+  },
+  {
+   "key": "details[didx=82]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）相手の散開を封印。攻撃力が20%{00}増加、攻撃が必ずクリティカルになる",
+   "jp_sha256": "378775d163837c18b378887cdb7ed79799b7ddaaa5574b23d9c514b5abcb7d7c",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Seals the opponent's Dispersal,\\nAttack +20%, all attacks are Critical hits"
+  },
+  {
+   "key": "details[didx=83]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）命中率が30%低下、{00}攻撃力が30%減少する",
+   "jp_sha256": "cf30a10ce0013d2159f5d099fac5df79b8e063faad92d3cc1d4455a4b9e55596",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Accuracy -30%,\\nAttack -30%"
+  },
+  {
+   "key": "details[didx=84]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）回避率が30%低下、{00}攻撃力が30%減少する",
+   "jp_sha256": "43de8e4edef5758edf0b03e7d588534bcf88d3a415af9d40cead6a43d5e890ba",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Evasion -30%,\\nAttack -30%"
+  },
+  {
+   "key": "details[didx=85]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）命中率と回避率が30%ずつ低下、{00}攻撃力が30%減少する",
+   "jp_sha256": "0cc1dcb135730c5b2557e3ba2ecd8bcf122efbd0b175c37925b1281ca54e807d",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Accuracy & Evasion -30%,\\nAttack -30%"
+  },
+  {
+   "key": "details[didx=86]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）反応が30低下、{00}攻撃力が30%減少する",
+   "jp_sha256": "d170cad883e3b44f10d9410e68b71d724a2c9c3745a15a1882db26354d325125",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Reaction -30,\\nAttack -30%"
+  },
+  {
+   "key": "details[didx=87]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）命中率が30%低下、{00}反応が30低下、攻撃力が30%減少する",
+   "jp_sha256": "3e4072cb6bca5ffa4ca368c5d5cc87f8db5ca1b90a9ae6cba2a5164077d5dc06",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Accuracy -30%,\\nReaction -30, Attack -30%"
+  },
+  {
+   "key": "details[didx=88]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}命中率が20%上昇、{00}装甲が2増加する",
+   "jp_sha256": "f05bb956f48dc3b15db88d241b4179d73b41d48e05faa516d9e1a32f74cae4f7",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Accuracy +20%,\\nArmor +2"
+  },
+  {
+   "key": "details[didx=89]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}回避率が20%上昇、{00}装甲が2増加する",
+   "jp_sha256": "5af748a8b0c7ddb4f47f925daf622fd851e992135722630a4e460beb29903e36",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Evasion +20%,\\nArmor +2"
+  },
+  {
+   "key": "details[didx=90]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}命中率と回避率が{00}20%ずつ上昇、装甲が2増加する",
+   "jp_sha256": "e8439417b0c5c4dfb2cd8fe29f6bca704c585b44192d822446cbe4bd31932e64",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Accuracy & Evasion +20%,\\nArmor +2"
+  },
+  {
+   "key": "details[didx=91]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}命中率と回避率が20%{00}反応が20上昇、装甲が2増加する",
+   "jp_sha256": "7b0e0ccb8f9c773cd75340566107f0e5ba90781ceecf82a02aa290130c25984c",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Accuracy & Evasion +20%,\\nReaction +20, Armor +2"
+  },
+  {
+   "key": "details[didx=92]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}攻撃力が20%上昇、{00}装甲が2増加する",
+   "jp_sha256": "b102c4a3f39c959e55b3fea349d774acbc54dde4ed7d5035df43ed27c25c7494",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Attack +20%,\\nArmor +2"
+  },
+  {
+   "key": "details[didx=93]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}命中率が20%上昇、{00}攻撃力が20%増加、装甲が2増加する",
+   "jp_sha256": "d7713ced55ec5d6b6256e1bccbfe31314346e4edab4e89935595e0959491e529",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Accuracy +20%,\\nAttack +20%, Armor +2"
+  },
+  {
+   "key": "details[didx=94]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}命中率と回避率が20%{00}攻撃力が20%増加、装甲が2増加する",
+   "jp_sha256": "29a66019dc52213a7294716a69145d3509775cd225be05700251289e3cc74c8f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Accuracy & Evasion +20%,\\nAttack +20%, Armor +2"
+  },
+  {
+   "key": "details[didx=95]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}攻撃力が20%増加、{00}反応が20上昇、装甲が2増加する",
+   "jp_sha256": "eccb69758c722452e0e188da70bc62e738745ab0475aa369e9ac050506d30608",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Attack +20%,\\nReaction +20, Armor +2"
+  },
+  {
+   "key": "details[didx=96]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}命中率20%と反応が{00}20上昇、攻撃力20%と装甲が2増加する",
+   "jp_sha256": "270fc1c462b870c4557f244338faaf2a0ebce96a1401602f3e3df23a3f770a49",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Accuracy +20%,\\nReaction +20, Attack +20%, Armor +2"
+  },
+  {
+   "key": "details[didx=97]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}反応20と装甲が2増加{00}命中·回避·攻撃力が20%ずつ上昇する",
+   "jp_sha256": "81d0181e3d74cb1cbdd57907f088791e6f78d5a1bb617c58a1c35edafa92a254",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Reaction +20, Armor +2,\\nAccuracy, Evasion & Attack +20%"
+  },
+  {
+   "key": "details[didx=98]",
+   "jp": "使用条件：マップ{01}{01}対象：チーム全体{00}（効果）1ターン{01}回避率が20%上昇、{00}装甲が2増加する",
+   "jp_sha256": "88a6ccbb48f020cd9bb024b5ca38b76b4a97c5c716036ed89792cec10826e27e",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Whole team\\n(Effect) 1 turn: Evasion +20%,\\nArmor +2"
+  },
+  {
+   "key": "details[didx=99]",
+   "jp": "使用条件：マップ{01}{01}対象：チーム全体{00}（効果）1ターン{01}命中率と回避率が{00}20%ずつ上昇、装甲が2増加する",
+   "jp_sha256": "04eed20c09bc057fff3c0756478014fed9ef372be77852f4204b15f3cebede60",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Whole team\\n(Effect) 1 turn: Accuracy & Evasion +20%,\\nArmor +2"
+  },
+  {
+   "key": "details[didx=100]",
+   "jp": "使用条件：マップ{01}{01}対象：チーム全体{00}（効果）1ターン{01}反応20と装甲が2増加{00}命中·回避·攻撃力が20%ずつ上昇する",
+   "jp_sha256": "9362907006db7de42f4ded26ca033f0dfd03ea4edc41ccbb13c8fe379a43400e",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Whole team\\n(Effect) 1 turn: Reaction +20, Armor +2,\\nAccuracy, Evasion & Attack +20%"
+  },
+  {
+   "key": "details[didx=101]",
+   "jp": "使用条件：マップ{01}{01}対象：指揮範囲全体{00}（効果）1ターン{01}自分を除く仲間の{00}装甲が2増加する",
+   "jp_sha256": "fb9dd3ce4e0a0407f9a69797770bfb30b300edee57fd079f4f89f0f7bd86b914",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire Command Range\\n(Effect) 1 turn: for allies other than self,\\nArmor +2"
+  },
+  {
+   "key": "details[didx=102]",
+   "jp": "使用条件：マップ{01}{01}対象：指揮範囲全体{00}（効果）1ターン{01}自分を除く仲間の{00}命中率が20%上昇、装甲が2増加する",
+   "jp_sha256": "1340b93c1031ccd5ac2e88154d32b72aacd98bd5b8f830a69917805fe644487c",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire Command Range\\n(Effect) 1 turn: for allies other than self,\\nAccuracy +20%, Armor +2"
+  },
+  {
+   "key": "details[didx=103]",
+   "jp": "使用条件：マップ{01}{01}対象：指揮範囲全体{00}（効果）1ターン{01}自分を除く仲間の{00}回避率が20%上昇、装甲が2増加する",
+   "jp_sha256": "af63fdb4ed360ea3bdbf9b1a5dbba00fd78ad312066ffd628ff7fcf202434678",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire Command Range\\n(Effect) 1 turn: for allies other than self,\\nEvasion +20%, Armor +2"
+  },
+  {
+   "key": "details[didx=104]",
+   "jp": "使用条件：マップ{01}{01}対象：指揮範囲全体{00}（効果）1ターン{01}自分を除く仲間の{00}命中率と攻撃力が20%、装甲が2増加する",
+   "jp_sha256": "fc416a114a754897556ef38e179a4aff92322a259288b7d5b6086bbc9f80f174",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire Command Range\\n(Effect) 1 turn: for allies other than self,\\nAccuracy & Attack +20%, Armor +2"
+  },
+  {
+   "key": "details[didx=105]",
+   "jp": "使用条件：マップ{01}{01}対象：自軍全体{00}（効果）HPが50%回復。1ターンの間、{00}回避が20%上昇、装甲が2増加する{01}{01}",
+   "jp_sha256": "6b11e33c3ee9521e6662d9203e95598fa14e474c5e7d1db7a9f648e16ec81791",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire army\\n(Effect) Restores 50% HP,\\nfor 1 turn, Evasion +20%, Armor +2"
+  },
+  {
+   "key": "details[didx=106]",
+   "jp": "使用条件：マップ{01}{01}対象：自軍全体{00}（効果）1ターン{01}命中·回避·攻撃力が{00}20%上昇、反応が20と装甲が2増加する",
+   "jp_sha256": "a98de60df733990cbc0daf9240c15528c4a655b0c0f2093073164b545f2eee36",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire army\\n(Effect) 1 turn: Accuracy, Evasion & Attack +20%,\\nReaction +20, Armor +2"
+  },
+  {
+   "key": "details[didx=107]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）装甲が4増加する{00}{01}",
+   "jp_sha256": "1b1a78910bbe6ef04b19f196e9c4a15b28fe9b1a120170b2aeb6875021c3e8b5",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Armor +4\\n"
+  },
+  {
+   "key": "details[didx=108]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）回避率が40%上昇、{00}装甲が4増加する{01}",
+   "jp_sha256": "f17b7f7c7698eaa8743fac1757536427c2a34f76dacea947ae516599233d1dd6",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Evasion +40%,\\nArmor +4"
+  },
+  {
+   "key": "details[didx=109]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が40%増加、{00}装甲が4増加する",
+   "jp_sha256": "a5ce1de4bd9f8feef226a137b47ca3662463aa1db8be30f92bf293aa2554d217",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +40%,\\nArmor +4"
+  },
+  {
+   "key": "details[didx=110]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇、{00}攻撃力が40%増加、装甲が4増加する",
+   "jp_sha256": "319c2d66d019613385efec79b5b3befa1b72c997c6246c870eb7f3c836f41ad8",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%,\\nAttack +40%, Armor +4"
+  },
+  {
+   "key": "details[didx=111]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）回避率が40%上昇、{00}装甲が4増加する",
+   "jp_sha256": "2065ad5befb37e3efa5ac7d0634fe55bb03ee5dc8013e6b25bb301fca6941c2f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Evasion +40%,\\nArmor +4"
+  },
+  {
+   "key": "details[didx=112]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）アイナがチームにいる時、{00}攻撃能力と防御力を大幅に強化する",
+   "jp_sha256": "ceadb9e6b94924157ddba5ef79687fdde6663a8974be1d6a68d3ffe04579188a",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) If Aina is on the team,\\ngreatly boosts attack ability and defense"
+  },
+  {
+   "key": "details[didx=113]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）攻撃力が40%増加、{00}反応が40上昇、装甲が4増加する",
+   "jp_sha256": "2d344d2c25791672a774f2e6d4da9dc0812dc48906e293097145c7199f5a9a65",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Attack +40%,\\nReaction +40, Armor +4"
+  },
+  {
+   "key": "details[didx=114]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）命中·回避·攻撃力が20%ずつ{00}上昇、反応が40と装甲が4増加する",
+   "jp_sha256": "5845a46a7d7c131b40335d2c729109a93da26d391d6e5a858661de8d5540df15",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Accuracy, Evasion & Attack +20%,\\nReaction +40, Armor +4"
+  },
+  {
+   "key": "details[didx=115]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）回避率が20%上昇、{00}装甲が2増加する",
+   "jp_sha256": "cdbbd237e5ba904231a22f41257ca6794eda3d3b14552638305aea0ba3525fc6",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Evasion +20%,\\nArmor +2"
+  },
+  {
+   "key": "details[didx=116]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）回避率が40%上昇、{00}装甲が2増加する",
+   "jp_sha256": "de42dc1580ec70357ba9d4a67302fbbf177ac1b477ee52c757dd3bc280533799",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Evasion +40%,\\nArmor +2"
+  },
+  {
+   "key": "details[didx=117]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）回避率が20%上昇、{00}装甲が2増加する",
+   "jp_sha256": "a96d632b7ccadfcf8e307821ff272c5e986ec3eecc957a8908c752728095fa38",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Evasion +20%,\\nArmor +2"
+  },
+  {
+   "key": "details[didx=118]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）装甲が3減少する",
+   "jp_sha256": "1634deb000e5fa32092ddbbf72d15cd39b4f04981dfc4062a5b7d1957c37de3c",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Armor -3"
+  },
+  {
+   "key": "details[didx=119]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）命中率が30%低下、{00}装甲が3減少する",
+   "jp_sha256": "b53d1fba7c7b2e368d2a57f93604899fee3a723a6937f437d04ff5a2077151ee",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Accuracy -30%,\\nArmor -3"
+  },
+  {
+   "key": "details[didx=120]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）回避率が30%低下、{00}装甲が3減少する",
+   "jp_sha256": "3d6bd868d02a28bd3a7d0476645f75900ce86844eb2fec6a87802c5c2366896e",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Evasion -30%,\\nArmor -3"
+  },
+  {
+   "key": "details[didx=121]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）攻撃力が30%減少、{00}装甲が3減少する",
+   "jp_sha256": "3830d7e563f70d2bb5c6ad993b530970eda0648f256446cccf3b70d87d1ad841",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Attack -30%,\\nArmor -3"
+  },
+  {
+   "key": "details[didx=122]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）命中·回避が30%ずつ低下、{00}攻撃力が50%減少、装甲が3減少する",
+   "jp_sha256": "5a12d3fbc7e676d0f2c00a996bbb597c79085a743b89c3aa66ad94243eaa3b69",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Accuracy & Evasion -30%,\\nAttack -50%, Armor -3"
+  },
+  {
+   "key": "details[didx=123]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）攻撃力が30%減少、{00}反応が30低下、装甲が3減少する",
+   "jp_sha256": "7541917ac8f6360d7504025dc1f91085bf4ba5888b2d158f6952eb8e74833efb",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Attack -30%,\\nReaction -30, Armor -3"
+  },
+  {
+   "key": "details[didx=124]",
+   "jp": "使用条件：戦闘中{01}{01}対象：敵チーム全体{00}（効果）命中·回避·攻撃力が30%ずつ{00}低下、反応が30低下、装甲が3減少する",
+   "jp_sha256": "7fc20d64b9c3412851ad29ddb2b02b8b4bc2e8733cd6248734cd6749422bb2d2",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole enemy team\\n(Effect) Accuracy, Evasion & Attack -30%,\\nReaction -30, Armor -3"
+  },
+  {
+   "key": "details[didx=125]",
+   "jp": "使用条件：マップ{01}{01}対象：指揮範囲全体{00}（効果）1ターン{01}自分を除く仲間の{00}回避率が10%上昇する",
+   "jp_sha256": "4201663d4f97c8ee89898c3ec84aeb9dfe731ebea9d2ea2ecc64bae6902c88f2",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire Command Range\\n(Effect) 1 turn: for allies other than self,\\nEvasion +10%"
+  },
+  {
+   "key": "details[didx=126]",
+   "jp": "使用条件：マップ{01}{01}対象：指揮範囲全体{00}（効果）1ターン{01}自分を除く仲間の{00}回避率が10%と攻撃力が20%上昇する",
+   "jp_sha256": "341fe9badc74659b4f90423c61bd84402f920aa9b34b02844fc4688128d213dc",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire Command Range\\n(Effect) 1 turn: for allies other than self,\\nEvasion +10%, Attack +20%"
+  },
+  {
+   "key": "details[didx=127]",
+   "jp": "使用条件：マップ{01}{01}対象：指揮範囲全体{00}（効果）1ターン{01}自分を除く仲間の{00}回避率が10%上昇、装甲が2増加する",
+   "jp_sha256": "92e7a9832b5bf5b7f8972728ef5baa4783e379a4c3fafdf7a30afa5fc354c38d",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire Command Range\\n(Effect) 1 turn: for allies other than self,\\nEvasion +10%, Armor +2"
+  },
+  {
+   "key": "details[didx=128]",
+   "jp": "使用条件：マップ{01}{01}対象：自軍全体{00}（効果）自分を除く仲間のSPが10回復{00}さらに、3ターンの間、反応が20上昇",
+   "jp_sha256": "7cbeb49e47d9c6827b7daf76d318313a73a97ea44c202409bef84fd3c13711fa",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire army\\n(Effect) For allies other than self,\\nrestores 10 SP, for 3 turns, Reaction +20"
+  },
+  {
+   "key": "details[didx=129]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）HPが30%以下の攻撃対象を{00}必ず撃破する",
+   "jp_sha256": "b4ba5516e7ad999f34c48222403c194f598f8737a1d5ec9e8c0492543faf28e7",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Always destroys targets\\nat 30% HP or less"
+  },
+  {
+   "key": "details[didx=130]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が20%増加、HPが30%{00}以下の攻撃対象を必ず撃破する",
+   "jp_sha256": "29dd03f95ef450db9c961545d8bcc153327c7dfb77815df7550d88deaad1bf27",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%,\\nalways destroys targets at 30% HP or less"
+  },
+  {
+   "key": "details[didx=131]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}先制攻撃を仕掛ける",
+   "jp_sha256": "2371a72f137813e9a195adb890271e5fe30d61aa09842b45e1e12867adec5ec7",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: strikes first"
+  },
+  {
+   "key": "details[didx=132]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}命中率と回避率が{00}20%ずつ上昇、先制攻撃を仕掛ける",
+   "jp_sha256": "32503ed7112a9c99c0d09cbeea29f8b14fb39687800806ffc64a66bb79bf42c4",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Accuracy & Evasion +20%,\\nstrikes first"
+  },
+  {
+   "key": "details[didx=133]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}命中率と攻撃力が{00}20%ずつ上昇、先制攻撃を仕掛ける",
+   "jp_sha256": "34585b245213f393d002cf903855ab4982bfb671257489a5d6bb687a5186d176",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Accuracy & Attack +20%,\\nstrikes first"
+  },
+  {
+   "key": "details[didx=134]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}回避率が20%、反応が{00}20、装甲が2上昇、先制攻撃を仕掛ける",
+   "jp_sha256": "a0d2063c474d2f0a94f474d40d569bfe7ebe36bec556f5f6110d8f9a55633758",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Evasion +20%, Reaction +20,\\nArmor +2, strikes first"
+  },
+  {
+   "key": "details[didx=135]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}命中·回避·攻撃力が{00}20%と装甲が2上昇、先制攻撃を仕掛ける",
+   "jp_sha256": "3215dbb59c63a1cd867bfeb548f00aab5c9f37db54a9b2f517911df38fa3f86c",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: Accuracy, Evasion & Attack +20%,\\nArmor +2, strikes first"
+  },
+  {
+   "key": "details[didx=136]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）回避率が20%上昇、{00}先制攻撃を仕掛ける",
+   "jp_sha256": "8bea8259d4763daf0c9e3c68148c8f634d6cf3330b3073ecabeaefe64240f806",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Evasion +20%,\\nstrikes first"
+  },
+  {
+   "key": "details[didx=137]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が40%増加、{00}先制攻撃を仕掛ける",
+   "jp_sha256": "009500cdae61c695d62326f1fc15871884d6763e306ad1033e3c7f13bca23a95",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +40%,\\nstrikes first"
+  },
+  {
+   "key": "details[didx=138]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇、{00}攻撃力が40%増加、先制攻撃を仕掛ける",
+   "jp_sha256": "d65aff6ea29f8c5bd9fe1cda8af44c2fabfcde6ddcb7e19069aad47e885db4cc",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%,\\nAttack +40%, strikes first"
+  },
+  {
+   "key": "details[didx=139]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が20%増加、{00}先制攻撃を仕掛ける",
+   "jp_sha256": "80a618d23dcda671290859af660ae48b53dcf5cd398c42e9a9c27b5069a15ca9",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%,\\nstrikes first"
+  },
+  {
+   "key": "details[didx=140]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇、{00}攻撃力が20%増加、先制攻撃を仕掛ける",
+   "jp_sha256": "4885af3448e8d8686b85329b6c64bdda889dae23ca29cfad7a5013a40891c39e",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%,\\nAttack +20%, strikes first"
+  },
+  {
+   "key": "details[didx=141]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）先制攻撃を仕掛け、HPが30%{00}以下の攻撃対象を必ず撃破する",
+   "jp_sha256": "9095b13dbfeb8576ee7c01026f2c518a2d9735d0104d3ba66e3bbf1ca96efba6",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Strikes first,\\nalways destroys targets at 30% HP or less"
+  },
+  {
+   "key": "details[didx=142]",
+   "jp": "使用条件：マップ{01}{01}対象：マップ全体{00}（効果）敵味方関係なく、ハイパー化を除く{00}全ユニットのID効果を打ち消す",
+   "jp_sha256": "23d9a9575266ff48bf1e412e33916975c18503d7a88682524587f0b54286167d",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire map\\n(Effect) Cancels the ID effects of all units, friend or foe,\\nexcept Hyper Mode"
+  },
+  {
+   "key": "details[didx=143]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）攻撃対象を撃破しないように{00}攻撃する",
+   "jp_sha256": "a85f962622e7e0a08a48ec18bc8fd9cfc042272677b9083a20cab0df80551698",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Attacks without\\ndestroying the target"
+  },
+  {
+   "key": "details[didx=144]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）近接攻撃力が大幅上昇、敵の攻撃は{00}回避不能に。戦闘終了までは撃破されない",
+   "jp_sha256": "db5440422f49b8a25f0d64881929df63a08ada86f409ee51ed3f80bf2bd9769b",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Melee Attack greatly up, cannot evade enemy attacks,\\ncannot be destroyed until the battle ends"
+  },
+  {
+   "key": "details[didx=145]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が40%上昇、{00}攻撃力が60%増加する",
+   "jp_sha256": "cbc96cb442143bda18fb9244805300a81f3b8b2eb7eddb15e2d4f3d3395c34ae",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +40%,\\nAttack +60%"
+  },
+  {
+   "key": "details[didx=146]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）愛けるダメージを1／3に軽減する",
+   "jp_sha256": "b10e4cd5bff480a4bc3b8c921ad1c52beab1d245c24e7cb0738c343a7729821a",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Damage taken is reduced to 1/3"
+  },
+  {
+   "key": "details[didx=147]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）装甲が4増加、{00}愛けるダメージを1／3に軽減する",
+   "jp_sha256": "75090339d26e00a4c43f7991b5b8d0e5c8402b8d78c96416b4d402215f2bdea9",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Armor +4,\\ndamage taken is reduced to 1/3"
+  },
+  {
+   "key": "details[didx=148]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）HPが25%回復、{00}愛けるダメージを1／3に軽減する",
+   "jp_sha256": "58f610d4c4111424052a599a72fdf0a942c4f29de1d4ab79340da78ed58bd24d",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Restores 25% HP,\\ndamage taken is reduced to 1/3"
+  },
+  {
+   "key": "details[didx=149]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）回避率が40%上昇、装甲が4増加{00}愛けるダメージを1／3に軽減する",
+   "jp_sha256": "072e10110897359c9b9e38d9dd247bf4acbbf5d4305b83646fe7115ec0f61c3e",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Evasion +40%, Armor +4,\\ndamage taken is reduced to 1/3"
+  },
+  {
+   "key": "details[didx=150]",
+   "jp": "使用条件{01}戦闘中{01}{01}対象：自分のみ{00}（効果）防御能力を大幅に強化、HPが{00}30%以下の攻撃対象を必ず撃破する",
+   "jp_sha256": "5270addc7a7fdddd2b151f79ac968efd2ccb4b50b899c1ca72598db520608ebd",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Greatly boosts defensive ability,\\nalways destroys targets at 30% HP or less"
+  },
+  {
+   "key": "details[didx=151]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）チームへの攻撃を全て引き愛け、{00}そのダメージを1／4に軽減する",
+   "jp_sha256": "9e2c23b5d33e37723688674a653fb67adae3af75432ddd8d2b8ac1cfcf75e7db",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Takes all attacks on the team,\\nreducing their damage to 1/4"
+  },
+  {
+   "key": "details[didx=152]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が20%増加。チームへの{00}攻撃を全て1／4に軽減し、引き愛ける",
+   "jp_sha256": "db520ec23c941fbab96e2a33c4e1e3294e0fcad9b9722a46e0a7f69b3c74378d",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%,\\ntakes all attacks on the team, reducing their damage to 1/4"
+  },
+  {
+   "key": "details[didx=153]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）装甲が4増加。チームへの攻撃を{00}全て1／4に軽減し、引き愛ける",
+   "jp_sha256": "cbc163df3e041dcf9e297532cde67f64557a74c11d269b623b2569068e3923a0",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Armor +4,\\ntakes all attacks on the team, reducing their damage to 1/4"
+  },
+  {
+   "key": "details[didx=154]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）敵チームが攻撃を{00}できないようにする",
+   "jp_sha256": "9b62b4afb3ce3140f97e30e7df66e6b7477a075dc89d5c064ecf49984e17f679",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Prevents the enemy team\\nfrom attacking"
+  },
+  {
+   "key": "details[didx=155]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇、敵チームが{00}攻撃をできないようにする",
+   "jp_sha256": "08a92603fb5f96b1cac7e96dd9508468ba0cc1568e7e91e24a85f4c9eff895c6",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%,\\nprevents the enemy team from attacking"
+  },
+  {
+   "key": "details[didx=156]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）チームの間接攻撃の際、{00}攻撃対象が散開できないようにする",
+   "jp_sha256": "410fb648c49f044e648954829606adb694bec7a82ce9d747e80d8df2e3265539",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) During the team's indirect attacks,\\nseals the target's Dispersal"
+  },
+  {
+   "key": "details[didx=157]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が40%上昇。チームの間接{00}攻撃の際、相手が散開できないようにする",
+   "jp_sha256": "8f09c0cb321bd7f56d3e88541f8d103b805f8b62005f0ca57852c6a7bde750cd",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +40%, during the team's indirect attacks,\\nseals the opponent's Dispersal"
+  },
+  {
+   "key": "details[didx=158]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇。チームの間接{00}攻撃の際、相手が散開できないようにする",
+   "jp_sha256": "175f8d5ab415329dd107bf37dea258dd76e6cfaaee7b4f20fc5c44b3e2941c64",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%, during the team's indirect attacks,\\nseals the opponent's Dispersal"
+  },
+  {
+   "key": "details[didx=159]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が20%増加。チームの間接{00}攻撃の際、相手が散開できないようにする",
+   "jp_sha256": "9ba35891c933c9541c050a0b71e963f0e241e15e9a01eb9ed620eef62e608070",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%, during the team's indirect attacks,\\nseals the opponent's Dispersal"
+  },
+  {
+   "key": "details[didx=160]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率と攻撃力が20%ずつ上昇、{00}チームの間接攻撃の際、相手の散開を封印",
+   "jp_sha256": "865462df90da3c94561010260181b11d56504fcaba032afab45f51ef1f36268f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy & Attack +20%,\\nduring the team's indirect attacks, seals the opponent's Dispersal"
+  },
+  {
+   "key": "details[didx=161]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力を増加、相手の散開を封印、{00}HPが30%以下の攻撃対象を必ず撃破する",
+   "jp_sha256": "f232d690ebfa222677a2db9e60d4e42130ab0224bd6ba4bcbc4c2febb691cb50",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack up, seals the opponent's Dispersal,\\nalways destroys targets at 30% HP or less"
+  },
+  {
+   "key": "details[didx=162]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃と命中を上昇、相手の散開封印{00}HPが30%以下の攻撃対象を必ず撃破する",
+   "jp_sha256": "44ded48b28411085a2edfc68a46dd9dbb0a7bc780b0ad52718081bbe67578430",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack & Accuracy up, seals the opponent's Dispersal,\\nalways destroys targets at 30% HP or less"
+  },
+  {
+   "key": "details[didx=163]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）チームの間接攻撃に対して、{00}攻撃対象のチームを強制的に散開させる",
+   "jp_sha256": "0dc4961e650b1ecf966d8d9651ebb7cc2567f8bcd8d33bb5d82b5c1b8d2317cc",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) During the team's indirect attacks,\\nforces the target's team to disperse"
+  },
+  {
+   "key": "details[didx=164]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が20%増加、攻撃が{00}命中した相手の移動を1ターン封印する",
+   "jp_sha256": "b6bd94dc72ccbb3d987ddc701269a6287adfcf429abe1ccc0e5129382a567136",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%,\\nseals the Movement of opponents hit for 1 turn"
+  },
+  {
+   "key": "details[didx=165]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）間接攻撃の際、相手の散開を封印、{00}攻撃が命中した相手の移動を1ターン封印",
+   "jp_sha256": "b314f89c29f23da3b14bf1df39196ca79bc98b8e6e0249f7779474b2d7b923db",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) During indirect attacks, seals the opponent's Dispersal,\\nseals the Movement of opponents hit for 1 turn"
+  },
+  {
+   "key": "details[didx=166]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%増加、攻撃が{00}命中した相手のIDを1ターン封印する",
+   "jp_sha256": "5196cf02bf802ebd75c14b8fe5a2a3c65ecb3bd858e0d544736d9ddfc326f0e8",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%,\\nseals the ID of opponents hit for 1 turn"
+  },
+  {
+   "key": "details[didx=167]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）先制攻撃を仕掛け、攻撃が{00}命中した相手のIDを1ターン封印する",
+   "jp_sha256": "952779c5a6d5b537eff44f1d094eaf5c16e280b57ca9550b9df5d561be482c59",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Strikes first,\\nseals the ID of opponents hit for 1 turn"
+  },
+  {
+   "key": "details[didx=168]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）相手チームの散開と行動を封印、{00}攻撃が命中した相手のIDを1ターン封印",
+   "jp_sha256": "19e30a98509e844bdd3ffe1039d8b50a680b4c520e437e11b2bf8a25a4d32501",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Seals the opposing team's Dispersal and actions,\\nseals the ID of opponents hit for 1 turn"
+  },
+  {
+   "key": "details[didx=169]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃が命中した相手の{00}IDと移動を1ターン封印する",
+   "jp_sha256": "b0b570e369960db37becb818edb0c105e1addbdebbc5649eabe70d669137289a",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Seals the ID and Movement of\\nopponents hit for 1 turn"
+  },
+  {
+   "key": "details[didx=170]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が40%増加、{00}攻撃が必ずクリティカルになる",
+   "jp_sha256": "0f5acbfe8a37520c82668e31dab459b69269a6350b3b141adc3bff6abd32dcbc",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +40%,\\nall attacks are Critical hits"
+  },
+  {
+   "key": "details[didx=171]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が20%増加、{00}攻撃が必ずクリティカルになる",
+   "jp_sha256": "91c5fc3b4db18cd4344e89ca5eccc89f4e21140a2efc40ef877be1d5c3ee19d0",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%,\\nall attacks are Critical hits"
+  },
+  {
+   "key": "details[didx=172]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）テラ·スオーノに搭乗時、攻撃{00}能力を強化し、命中した際、SPを減らす",
+   "jp_sha256": "92e34ec8c297ee9d638959df22a4aaf452ca69d454eeb4662093ee2ca0418377",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) While piloting Terra Suono, boosts attack ability,\\nreduces the SP of opponents hit"
+  },
+  {
+   "key": "details[didx=173]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃が必ずクリティカル化するが、{00}チームの攻撃で相手を撃破できなくなる",
+   "jp_sha256": "75461cd5c7dc0cd66c95d5502a69143f367f99f2cf4ca5387f8b7ae2cf0972ee",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) All attacks are Critical hits,\\nbut the team's attacks cannot destroy the opponent"
+  },
+  {
+   "key": "details[didx=174]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が60%増加、{00}攻撃が必ずクリティカルになる",
+   "jp_sha256": "5ff57e563b8ca75e8110c84e3df218d3a1c0fd4da4d31716e0b594afa45a81f8",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +60%,\\nall attacks are Critical hits"
+  },
+  {
+   "key": "details[didx=175]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）相手チームの散開を封印、攻撃力が{00}40%増加、攻撃が必ずクリティカルになる",
+   "jp_sha256": "ae018c89b84843d97d5518663397b541ad7119f30bc63238d15b04195f7e0767",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Seals the opposing team's Dispersal,\\nAttack +40%, all attacks are Critical hits"
+  },
+  {
+   "key": "details[didx=176]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃がクリティカル化を中心に強化{00}攻撃が命中した相手のIDを1ターン封印",
+   "jp_sha256": "7a6912ed98d317d76d09917447b17de3f953d5ca91dd96f48ba74bb45c395070",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Boosts attacks, chiefly by making them Critical hits,\\nseals the ID of opponents hit for 1 turn"
+  },
+  {
+   "key": "details[didx=177]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）必ずクリティカル攻撃。攻撃が{00}命中した相手のID·移動を1ターン封印",
+   "jp_sha256": "19688351b5850c73afafb03f51e1a660a4a148d8cff19a02f96caa580abd9e93",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) All attacks are Critical hits,\\nseals the ID and Movement of opponents hit for 1 turn"
+  },
+  {
+   "key": "details[didx=178]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）敵の攻撃を必ず回避する",
+   "jp_sha256": "8100a45ed952d1e6511558195c977175782c93d6b6c724722c0eeeae7b555524",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Always evades enemy attacks"
+  },
+  {
+   "key": "details[didx=179]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が40%増加、{00}敵の攻撃を必ず回避する",
+   "jp_sha256": "ef9865f8a805179197de9ff8bd5725b30a3214a27dd719f4732f8a73dee281dc",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +40%,\\nalways evades enemy attacks"
+  },
+  {
+   "key": "details[didx=180]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が40%上昇、攻撃力が{00}40%増加、敵の攻撃を必ず回避する",
+   "jp_sha256": "17761480b3fcff4c6d4f33d3c200c23675637ca80c670151c327936141bc0518",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +40%, Attack +40%,\\nalways evades enemy attacks"
+  },
+  {
+   "key": "details[didx=181]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇、攻撃力が{00}40%増加、敵の攻撃を必ず回避する",
+   "jp_sha256": "9467e81a20ffa27f3c49705d20dabd27da31ddbb6f9a4f2016639a4db72e3bf4",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%, Attack +40%,\\nalways evades enemy attacks"
+  },
+  {
+   "key": "details[didx=182]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が20%増加、{00}敵の攻撃を必ず回避する",
+   "jp_sha256": "760a9996b2e1c7a57647dfdec10a3439bd45063baec084278679671e88b7180e",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%,\\nalways evades enemy attacks"
+  },
+  {
+   "key": "details[didx=183]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇、攻撃力が{00}20%増加、敵の攻撃を必ず回避する",
+   "jp_sha256": "273f15c70542bd757e014c8be89630ed7d6f096f6dbd72235b831851a8cd66ea",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%, Attack +20%,\\nalways evades enemy attacks"
+  },
+  {
+   "key": "details[didx=184]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）チームへの攻撃を全て引き愛け、{00}その攻撃を必ず回避する",
+   "jp_sha256": "4b05d9ce0863a7c0246a945801e2646b6d9dea8424de8c3dbcc9174cc61fea87",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Takes all attacks on the team\\nand always evades them"
+  },
+  {
+   "key": "details[didx=185]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃が命中した相手のIDを{00}1ターン封印。敵の攻撃を必ず回避する",
+   "jp_sha256": "1588fecbd5466feda2cb2ba43e558905f6211a0d52c1eadfe1820c02407acd41",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Seals the ID of opponents hit for 1 turn,\\nalways evades enemy attacks"
+  },
+  {
+   "key": "details[didx=186]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が20%増加、命中した際、{00}IDを1ターン封印。攻撃を必ず回避する",
+   "jp_sha256": "fcf626d1704777b598d26721024419d6fc6aa5c7669a193a3fd672fdfb3ed5c1",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%, seals the ID of opponents hit for 1 turn,\\nalways evades enemy attacks"
+  },
+  {
+   "key": "details[didx=187]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃が必ずクリティカル化、{00}敵の攻撃を必ず回避する",
+   "jp_sha256": "95c8047ebaad3d3b2f3f6fbcd8c15f16150f682b7969bb413b42601bc2eee9e5",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) All attacks are Critical hits,\\nalways evades enemy attacks"
+  },
+  {
+   "key": "details[didx=188]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が40%増加、攻撃は{00}クリティカル化、敵の攻撃を必ず回避する",
+   "jp_sha256": "3baaba2d367cd6d518b7a96f6a6eab8f49fff96ec250512270c44435486b73aa",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +40%, all attacks are Critical hits,\\nalways evades enemy attacks"
+  },
+  {
+   "key": "details[didx=189]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が20%増加、攻撃は{00}クリティカル化、敵の攻撃を必ず回避する",
+   "jp_sha256": "4dfd7de587cb368571c4173fc66a00345b6ce7e09a781e196f26fc2cbe5cb008",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%, all attacks are Critical hits,\\nalways evades enemy attacks"
+  },
+  {
+   "key": "details[didx=190]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃能力を大幅に強化。{00}敵の攻撃を必ず回避、先制攻撃を仕掛ける",
+   "jp_sha256": "926bf13a55d98cf038e5ae68c0a73b6bfc534543b7399da95061b3051adafe49",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Greatly boosts attack ability,\\nalways evades enemy attacks, strikes first"
+  },
+  {
+   "key": "details[didx=191]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃能力を強化。{00}敵の攻撃を必ず回避、先制攻撃を仕掛ける",
+   "jp_sha256": "c56b6cacce307c7e8d2fa51df95d7e76fa2133608517ae35c3ce2e6d5b0e7e0f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Boosts attack ability,\\nalways evades enemy attacks, strikes first"
+  },
+  {
+   "key": "details[didx=192]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃がクリティカル化、命中した{00}相手のIDを1ターン封印、完全回避する",
+   "jp_sha256": "a48d9b9c3a9ecf332773107068b60dac0a123eb33cd9388356cae319bc877ce2",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) All attacks are Critical hits,\\nseals the ID of opponents hit for 1 turn, always evades enemy attacks"
+  },
+  {
+   "key": "details[didx=193]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃能力を強化。命中した相手の{00}IDを1ターン封印。完全回避。先制攻撃",
+   "jp_sha256": "2341c3244e22e24a3802192bbcdcd482e42f03c005f09893fc923dd69f5b1c97",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Boosts attack ability, seals the ID of opponents hit for 1 turn,\\nalways evades enemy attacks, strikes first"
+  },
+  {
+   "key": "details[didx=194]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃能力を大幅に強化。命中した{00}相手のIDを封印。先制攻撃。完全回避",
+   "jp_sha256": "093a6d538dde024dfbdd65d545b7fecdc1abca9329178d05547683602ed0fb92",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Greatly boosts attack ability, seals the ID of opponents hit,\\nstrikes first, always evades enemy attacks"
+  },
+  {
+   "key": "details[didx=195]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃対象の特殊防御を無効化する",
+   "jp_sha256": "cca23a4433ffe3e4bbe9fcb383106100073d5001fa0a543be120771563e17e7d",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Negates the target's Special Defense"
+  },
+  {
+   "key": "details[didx=196]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇、{00}攻撃対象の特殊防御を無効化する",
+   "jp_sha256": "d8d114ae30b38d9906167e225ce9ce807afc716f2041f9e4dfdb4d5ae765df34",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%,\\nnegates the target's Special Defense"
+  },
+  {
+   "key": "details[didx=197]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が40%増加、{00}攻撃対象の特殊防御を無効化する",
+   "jp_sha256": "7e2ad5205550916b9e166dc4843dbd812100c8d9e99b5496a21cea838553f096",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +40%,\\nnegates the target's Special Defense"
+  },
+  {
+   "key": "details[didx=198]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が40%上昇、攻撃力が{00}40%増加、相手の特殊防御を無効化する",
+   "jp_sha256": "bccf1042d1f41d8d94fde0b2e6670ddaa7e83436c50dfa92898a87337c367283",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +40%, Attack +40%,\\nnegates the opponent's Special Defense"
+  },
+  {
+   "key": "details[didx=199]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇、攻撃力が{00}40%増加、相手の特殊防御を無効化する",
+   "jp_sha256": "de01a23a708387fcfea47fd80c999788aa702c02a2b25fb09063c234b9c64c1a",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%, Attack +40%,\\nnegates the opponent's Special Defense"
+  },
+  {
+   "key": "details[didx=200]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が20%増加、{00}攻撃対象の特殊防御を無効化する",
+   "jp_sha256": "dd9d94e9f45b7b6fe4bde86a83e5fe963828dbbc3cdaa2dff4c4deb3980ef982",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%,\\nnegates the target's Special Defense"
+  },
+  {
+   "key": "details[didx=201]",
+   "jp": "使用条件：マップ{01}{01}対象：指揮範囲全体{00}（効果）1ターン{01}自分を除く仲間の{00}反応が20、命中率と攻撃力が20%上昇",
+   "jp_sha256": "4c249927b681e1f5d9934a586be50d7673de3b871b4276bddbbcc02880fc3e8d",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Entire Command Range\\n(Effect) 1 turn: for allies other than self,\\nReaction +20, Accuracy & Attack +20%"
+  },
+  {
+   "key": "details[didx=202]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃対象の特殊防御を無効化、{00}攻撃が必ずクリティカルになる",
+   "jp_sha256": "76df4a4563390253c86c39f530a8216033bc1e0aa117b870011c1df5349c2e76",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Negates the target's Special Defense,\\nall attacks are Critical hits"
+  },
+  {
+   "key": "details[didx=203]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）相手の特殊防御を無効化、攻撃力が{00}40%増加、必ずクリティカルになる",
+   "jp_sha256": "8f234d277b7ab6c55b03e5ca59876c4ed2b361f87991f7177882f92c16a3d3e5",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Negates the opponent's Special Defense,\\nAttack +40%, all attacks are Critical hits"
+  },
+  {
+   "key": "details[didx=204]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃能力を大幅に強化し、相手の{00}特殊防御を無効化。敵の攻撃を必ず回避する",
+   "jp_sha256": "bce4ea432f31776a69807b893a5f5cc19fdbf9ec40ebf9d3c76fb43571146660",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Greatly boosts attack ability,\\nnegates the opponent's Special Defense, always evades enemy attacks"
+  },
+  {
+   "key": "details[didx=205]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が40%上昇、{00}攻撃対象の装甲を無効化する",
+   "jp_sha256": "b03a2b809e7bbf7c6e08f9bef0c8ab9cd76fdd29c1e6527d7c3d2a5b4a1b6076",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +40%,\\nnegates the target's Armor"
+  },
+  {
+   "key": "details[didx=206]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が40%増加、{00}攻撃対象の装甲を無効化する",
+   "jp_sha256": "2daf283d4f5e703c33fd0e39fbc3c816cfe345f96ca64c1785b536df75f064d2",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +40%,\\nnegates the target's Armor"
+  },
+  {
+   "key": "details[didx=207]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率と攻撃力が40%ずつ上昇、{00}攻撃対象の装甲を無効化する",
+   "jp_sha256": "d189fe6990c89ba3ca9604ad905f17a936924c36ead10c66cb431a8226580037",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy & Attack +40%,\\nnegates the target's Armor"
+  },
+  {
+   "key": "details[didx=208]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が40%増加、装甲が4増加{00}攻撃対象の装甲を無効化する",
+   "jp_sha256": "ea45c7e94d518fa8808848e03629988625e85f1f35d19945581bdcf717833a5d",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +40%, Armor +4,\\nnegates the target's Armor"
+  },
+  {
+   "key": "details[didx=209]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が20%増加、相手の装甲を{00}無効化、間接攻撃の際、相手の散開を封印",
+   "jp_sha256": "7b2bece48cf15b6622af90cf1b6f449d2ca7fc483ddb53afebe61f0e7c428530",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%, negates the opponent's Armor,\\nduring indirect attacks, seals the opponent's Dispersal"
+  },
+  {
+   "key": "details[didx=210]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が40%増加、攻撃が必ず{00}クリティカル化、相手の装甲を無効化する",
+   "jp_sha256": "a6839e5729bc6435772abb94cff122349672885812c447244ab0e3ec2a65c2a2",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +40%, all attacks are Critical hits,\\nnegates the opponent's Armor"
+  },
+  {
+   "key": "details[didx=211]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が40%増加、{00}攻撃対象の特殊防御と装甲を無効化する",
+   "jp_sha256": "5b09d79c1f5376fb4bac3ea0c4bc70809aa819abcf7d8841da8e44e50edde08c",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +40%,\\nnegates the target's Special Defense and Armor"
+  },
+  {
+   "key": "details[didx=214]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）敵の攻撃を必ず回避、{00}攻撃対象の特殊防御と装甲を無効化する",
+   "jp_sha256": "b2ea51b740e722e4b2a68cfc1cb87a58086fb78646a33f02e9754a5a7425149c",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Always evades enemy attacks,\\nnegates the target's Special Defense and Armor"
+  },
+  {
+   "key": "details[didx=215]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃能力を大幅に強化、攻撃を必ず{00}回避、相手の特殊防御と装甲を無効化する",
+   "jp_sha256": "6a40027bbcafa2f371318824bc457cb03011b84cedbcb850a9bfdeb13ca83c5a",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Greatly boosts attack ability, always evades enemy attacks,\\nnegates the opponent's Special Defense and Armor"
+  },
+  {
+   "key": "details[didx=216]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ガンダムX搭乗時、{00}ステージクリアまで、ハイパー化する",
+   "jp_sha256": "85cfaec491a0eb879ef800f2cd0965781dc4d0184b801c44bf34d0fed19a91ed",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: while piloting Gundam X,\\nenters Hyper Mode until the stage is cleared"
+  },
+  {
+   "key": "details[didx=217]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ステージクリアまで、{00}SEED覚醒（ハイパー化）する",
+   "jp_sha256": "711ad4dc33ad0ed182b3446ac9035193dac9d66c80dce2c17512a227e783758c",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited:\\nawakens SEED (enters Hyper Mode) until the stage is cleared"
+  },
+  {
+   "key": "details[didx=218]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ステージクリアまで、{00}SEED覚醒（ハイパー化）する",
+   "jp_sha256": "711ad4dc33ad0ed182b3446ac9035193dac9d66c80dce2c17512a227e783758c",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited:\\nawakens SEED (enters Hyper Mode) until the stage is cleared"
+  },
+  {
+   "key": "details[didx=219]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ターンX搭乗時、{00}ステージクリアまで、ハイパー化する",
+   "jp_sha256": "27d08fa7b4859873472b5de6af385a3e9cbaa2403cb347715a0c2ecaad9a624f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: while piloting Turn X,\\nenters Hyper Mode until the stage is cleared"
+  },
+  {
+   "key": "details[didx=220]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ターンX搭乗時、{00}ステージクリアまで、ハイパー化する",
+   "jp_sha256": "27d08fa7b4859873472b5de6af385a3e9cbaa2403cb347715a0c2ecaad9a624f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: while piloting Turn X,\\nenters Hyper Mode until the stage is cleared"
+  },
+  {
+   "key": "details[didx=221]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ターンX搭乗時、{00}ステージクリアまで、ハイパー化する",
+   "jp_sha256": "27d08fa7b4859873472b5de6af385a3e9cbaa2403cb347715a0c2ecaad9a624f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: while piloting Turn X,\\nenters Hyper Mode until the stage is cleared"
+  },
+  {
+   "key": "details[didx=222]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ターンX搭乗時、{00}ステージクリアまで、ハイパー化する",
+   "jp_sha256": "27d08fa7b4859873472b5de6af385a3e9cbaa2403cb347715a0c2ecaad9a624f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: while piloting Turn X,\\nenters Hyper Mode until the stage is cleared"
+  },
+  {
+   "key": "details[didx=223]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ターンX搭乗時、{00}ステージクリアまで、ハイパー化する",
+   "jp_sha256": "27d08fa7b4859873472b5de6af385a3e9cbaa2403cb347715a0c2ecaad9a624f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: while piloting Turn X,\\nenters Hyper Mode until the stage is cleared"
+  },
+  {
+   "key": "details[didx=224]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ターンX搭乗時、{00}ステージクリアまで、ハイパー化する",
+   "jp_sha256": "27d08fa7b4859873472b5de6af385a3e9cbaa2403cb347715a0c2ecaad9a624f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: while piloting Turn X,\\nenters Hyper Mode until the stage is cleared"
+  },
+  {
+   "key": "details[didx=225]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ターンX搭乗時、{00}ステージクリアまで、ハイパー化する",
+   "jp_sha256": "27d08fa7b4859873472b5de6af385a3e9cbaa2403cb347715a0c2ecaad9a624f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: while piloting Turn X,\\nenters Hyper Mode until the stage is cleared"
+  },
+  {
+   "key": "details[didx=226]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ガンダムX搭乗時、{00}ステージクリアまで、ハイパー化する",
+   "jp_sha256": "85cfaec491a0eb879ef800f2cd0965781dc4d0184b801c44bf34d0fed19a91ed",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: while piloting Gundam X,\\nenters Hyper Mode until the stage is cleared"
+  },
+  {
+   "key": "details[didx=227]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ゴッドガンダム搭乗時、{00}ステージクリアまで、ハイパー化する",
+   "jp_sha256": "d01c0926a09c814d1ca4a44f399729f2dbc7fd1a85ebb4779765017ff195ab52",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: while piloting God Gundam,\\nenters Hyper Mode until the stage is cleared"
+  },
+  {
+   "key": "details[didx=228]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ゴッドガンダム搭乗時、{00}ステージクリアまで、ハイパー化する",
+   "jp_sha256": "d01c0926a09c814d1ca4a44f399729f2dbc7fd1a85ebb4779765017ff195ab52",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: while piloting God Gundam,\\nenters Hyper Mode until the stage is cleared"
+  },
+  {
+   "key": "details[didx=229]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ゴッドガンダム搭乗時、{00}ステージクリアまで、ハイパー化する",
+   "jp_sha256": "d01c0926a09c814d1ca4a44f399729f2dbc7fd1a85ebb4779765017ff195ab52",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: while piloting God Gundam,\\nenters Hyper Mode until the stage is cleared"
+  },
+  {
+   "key": "details[didx=230]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ターンX搭乗時、{00}ステージクリアまで、ハイパー化する",
+   "jp_sha256": "27d08fa7b4859873472b5de6af385a3e9cbaa2403cb347715a0c2ecaad9a624f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: while piloting Turn X,\\nenters Hyper Mode until the stage is cleared"
+  },
+  {
+   "key": "details[didx=231]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}ターンX搭乗時、{00}ステージクリアまで、ハイパー化する",
+   "jp_sha256": "27d08fa7b4859873472b5de6af385a3e9cbaa2403cb347715a0c2ecaad9a624f",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: while piloting Turn X,\\nenters Hyper Mode until the stage is cleared"
+  },
+  {
+   "key": "details[didx=232]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}聖女状態に人格変化する",
+   "jp_sha256": "0fd0c78ee6967519c07fa179740caf0bf49198f27e3c43611a4ca40853e339ca",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: personality shifts to the Saint state"
+  },
+  {
+   "key": "details[didx=233]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}眼鏡状態に人格変化する",
+   "jp_sha256": "ff9e5a5a0907dbd555748338cf8d1160e44bc831803a8981ce77f72364bc3abd",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: personality shifts to the Glasses state"
+  },
+  {
+   "key": "details[didx=234]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}眼鏡状態に人格変化する",
+   "jp_sha256": "ff9e5a5a0907dbd555748338cf8d1160e44bc831803a8981ce77f72364bc3abd",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: personality shifts to the Glasses state"
+  },
+  {
+   "key": "details[didx=235]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}聖女状態に人格変化する",
+   "jp_sha256": "0fd0c78ee6967519c07fa179740caf0bf49198f27e3c43611a4ca40853e339ca",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: personality shifts to the Saint state"
+  },
+  {
+   "key": "details[didx=236]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）無限{01}∀ガンダム搭乗時、{00}ステージクリアまで、ハイパー化する",
+   "jp_sha256": "57ae901c0a34e14781735f786a18f740d7e14f594a2cc5271411cc6e97654b1b",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) Unlimited: while piloting ∀ Gundam,\\nenters Hyper Mode until the stage is cleared"
+  },
+  {
+   "key": "details[didx=237]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）HPが完全回復する",
+   "jp_sha256": "3f1b73756c2efcb1bf016728a3c066d74434a62724e4433748c4b7aa61251011",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Fully restores HP"
+  },
+  {
+   "key": "details[didx=238]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）レイラがチームにいる時、{00}仲間への攻撃を、威力を軽減し引き愛ける",
+   "jp_sha256": "6eb82c37f8bd9a08ce80f34e9191a139b1c89910f90041455881c8e2906f5fe5",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) If Leila is on the team,\\ntakes attacks on allies at reduced power"
+  },
+  {
+   "key": "details[didx=239]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）カミーユがチームにいる時、攻撃{00}能力が大幅に強化、相手の特殊防御を無効化",
+   "jp_sha256": "dbf4b8820214d0137e11a7af8499061710e7f32c7bd504cd4c9996c2cc0dee98",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) If Kamille is on the team, greatly boosts attack ability,\\nnegates the opponent's Special Defense"
+  },
+  {
+   "key": "details[didx=240]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）ジュドーがチームにいる時、{00}HPが50%回復する",
+   "jp_sha256": "dcc030f705bf64a640fd2db834e7385d043512dfdb238e2f400338cc905f13c0",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) If Judau is on the team,\\nrestores 50% HP"
+  },
+  {
+   "key": "details[didx=241]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）ジェリドがチームにいる時、{00}HPが50%回復する",
+   "jp_sha256": "38599b1c27c24b4d13202bbc140ebcaf78f21aa5e8e0ebc3adb26029d4966df0",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) If Jerid is on the team,\\nrestores 50% HP"
+  },
+  {
+   "key": "details[didx=242]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）HPが50%回復する",
+   "jp_sha256": "6a3540d46bbd8be97935b9eae01230904fc2c13eec67dbb375e55aa60bbbb2f6",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Restores 50% HP"
+  },
+  {
+   "key": "details[didx=243]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）インペラトール搭乗時、{00}HPが完全回復する",
+   "jp_sha256": "9db4f4235aa27a3a47bf2daebc68f3508bb81334bff948ff2a9187bc2b350c72",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) While piloting Imperator,\\nfully restores HP"
+  },
+  {
+   "key": "details[didx=244]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇、回避率が{00}40%上昇、攻撃力が40%増加する",
+   "jp_sha256": "ef4cbe779540291c94a928798468d7c5a98c0046cd54e54183c9b618735addfc",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%,\\nEvasion +40%, Attack +40%"
+  },
+  {
+   "key": "details[didx=245]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}マウアーがチームに{00}いる時、戦闘能力が強化される",
+   "jp_sha256": "b8b1e2035166ce015721c88e3cfa54b6af2588828c08743677aa6a217bf03efc",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn: if Mouar is on the team,\\nboosts combat ability"
+  },
+  {
+   "key": "details[didx=246]",
+   "jp": "使用条件：マップ{01}{01}対象：自分のみ{00}（効果）1ターン{01}捕獲率が通常の{00}2倍になる",
+   "jp_sha256": "77beac857ef4c7f363f7fd782642d5f6e803dc5003f18ffd254ab4a7ee580b77",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: On map / Target: Self only\\n(Effect) 1 turn:\\nCapture Rate becomes 2x normal"
+  },
+  {
+   "key": "details[didx=247]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃能力が大幅に強化、{00}愛けるダメージを1／3に軽減する",
+   "jp_sha256": "bd75b8a6245aa21842d342cbf553c31941bb6fe6ce34b9089e3d5065c24f23a9",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Greatly boosts attack ability,\\ndamage taken is reduced to 1/3"
+  },
+  {
+   "key": "details[didx=248]",
+   "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率と攻撃力が40%ずつ上昇、{00}攻撃を必ず回避。相手の特殊防御を無効化",
+   "jp_sha256": "3cc86f17e58ac83c6af527399d21d142b921216cfe877a430870a61f62c6fa16",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy & Attack +40%, always evades enemy attacks,\\nnegates the opponent's Special Defense"
+  },
+  {
+   "key": "details[didx=249]",
+   "jp": "使用条件：戦闘中{01}{01}対象：チーム全体{00}（効果）命中率が20%上昇、{00}反応が40上昇、攻撃力が20%増加する",
+   "jp_sha256": "61c43a9cc2dbc563a0c9fc01c0ba6909fc8a15429b85c504d68e9d7822cfaa1d",
+   "status": "draft",
+   "origin": "recomp:work",
+   "text": "Use: In battle / Target: Whole team\\n(Effect) Accuracy +20%,\\nReaction +40, Attack +20%"
+  }
+ ]
+}

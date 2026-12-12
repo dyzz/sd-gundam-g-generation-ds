@@ -436,6 +436,119 @@ def id_shown(face: Face, cells: list[str]) -> dict[int, str]:
     return {N: "".join(cells[:N]) for N in ID_SURFACES}
 
 
+# ID-command summaries (IDCmdTable +8): the ID list column, 8 renderB codes / 64 px, clipped by
+# the selection bracket (docs/TEXT_SYSTEM.md).  The rules shorten in order until a summary fits;
+# SUMMARY_SHORT gives the rest.  Seals read "No X", Negate Sp. Def. "Pierce", Perfect Evasion
+# "Dodge" (the map-menu detail says it in full).
+SUMMARY_PX, SUMMARY_CODES = 64, 8
+SUMMARY_RULES = (
+    (" Up", "↑"), (" Down", "↓"), (" ↑", "↑"), (" ↓", "↓"), (" & ", "&"), (" + ", "+"),
+    ("Greatly↑", "↑↑"), ("Command Range ", "Cmd "), ("Accuracy", "Acc"), ("Evasion", "Eva"),
+    ("Combat Power", "Power"), ("Full Recovery", "Full Heal"), ("Recovery", "Heal"),
+    ("Dispersal Seal", "No Disp."), ("Negate Sp. Def.", "Pierce"), ("Negate Armor", "No Armor"),
+    ("Army ", "All "), ("Reaction", "React"), ("Defense", "Def"), ("Offense", "Off"),
+    ("Critical", "Crit"), ("First Strike", "1st Strike"), ("Damage Reduction", "Dmg Cut"),
+    ("Desperate Attack", "Desperate"), ("Capture Rate", "Capture"), ("ID Seal", "No ID"),
+    ("Power", "Pow"), ("Full Heal", "Heal"), ("1st Strike", "1st"), ("Armor", "Arm"),
+)
+SUMMARY_SHORT = {
+    "Accuracy ↑ + Action Seal": "Acc↑+No Act",
+    "Accuracy ↑ + Negate Sp. Def.": "Acc↑+Pierce",
+    "Critical + Hold Back": "Crit+Mercy",
+    "Critical + Negate Sp. Def.": "Crit+Pierce",
+    "Critical + Perfect Evasion": "Crit+Dodge",
+    "Destroy + Dispersal Seal": "Kill+No Disp.",
+    "Dispersal & Movement Seal": "No Disp/Move",
+    "Dispersal/ID/Action Seal": "Triple Seal",
+    "Flay's Protection": "Flay's Guard",
+    "Forced Dispersal": "Force Disp.",
+    "ID Seal + Combat Power ↑": "No ID+Pow↑",
+    "ID Seal + Perfect Evasion": "No ID+Dodge",
+    "Microwave Reception": "Microwave In",
+    "Moonlight Butterfly Activation": "M.Butterfly",
+    "Movement & ID Seal": "No Move/ID",
+    "Negate Defenses + Perfect Evasion": "No Def+Dodge",
+    "Negate Sp. Def. + Critical": "Pierce+Crit",
+    "Negate Special Defense": "Pierce",
+    "No Effect Description": "No Effect",
+    "Offense ↑ + Negate Sp. Def.": "Off↑+Pierce",
+    "Offense ↑ + Perfect Evasion": "Off↑+Dodge",
+    "Personality Shift: Glasses": "Glasses Mode",
+    "Personality Shift: Saint": "Saint Mode",
+    "Power Up + Destroy": "Pow↑+Kill",
+    "Power ↑ & Dispersal Seal": "Pow↑&No Disp",
+    "Power ↑ & Negate Sp. Def.": "Pow↑&Pierce",
+    "Power ↑ + Dispersal Seal": "Pow↑+No Disp",
+    "Power ↑ + Movement Seal": "Pow↑+Bind",
+    "Power ↑ + Negate Defenses": "Pow↑+No Def",
+    "Power ↑ + Negate Sp. Def.": "Pow↑+Pierce",
+    "Power ↑ + Perfect Evasion": "Pow↑+Dodge",
+    "SEED Activation": "SEED Mode",
+    "Satellite Cannon Deployment": "Sat. Cannon",
+    "State of Meikyo Shisui": "Meikyo Shisui",
+}
+
+
+SUMMARY_ALWAYS = (("Army ", "All "), ("ID Seal", "No ID"))     # one word for one thing
+
+
+def summary_name(face: Face, s: str) -> str:
+    if not name_fits(face, s, SUMMARY_PX, SUMMARY_CODES) and s in SUMMARY_SHORT:
+        return SUMMARY_SHORT[s]
+    for a, b in SUMMARY_ALWAYS:
+        s = s.replace(a, b)
+    return fit_name(face, s, SUMMARY_RULES, SUMMARY_PX, SUMMARY_CODES)
+
+
+# ID-command map-menu details (DETAIL_OFFTAB[didx], font1): IDCmdMenu_DrawRows draws up to three
+# lines at x=8 in a 27-tile window (208 px); Text_SetString(n=0) parses a line into
+# TextWork.codes[0x21] unchecked, so a line keeps to 32 codes.  The first line is the
+# "Use / Target" head; the effect wraps into the other two, without "(Effect) " when it must.
+DETAIL_PX, DETAIL_CODES, DETAIL_LINES = 208, 32, 3
+DETAIL_SHORT = {      # effects that need more than two lines even without "(Effect) "
+    144: "(Effect) Melee greatly up; can't evade enemy attacks; not destroyed until the battle ends",
+    162: "(Effect) Attack & Accuracy up, seals enemy Dispersal, always destroys targets at 30% HP or less",
+    165: "(Effect) Indirect attacks seal enemy Dispersal; seals the Movement of opponents hit for 1 turn",
+    192: "(Effect) All attacks Critical; seals the ID of opponents hit for 1 turn; always evades",
+    193: "(Effect) Attack up; seals the ID of opponents hit for 1 turn; always evades; strikes first",
+    194: "(Effect) Attack greatly up; seals the ID of opponents hit; strikes first; always evades",
+    204: "(Effect) Attack greatly up; negates enemy Special Defense; always evades enemy attacks",
+    209: "(Effect) Attack +20%, negates enemy Armor; indirect attacks seal enemy Dispersal",
+    215: "(Effect) Attack greatly up; always evades; negates enemy Special Defense and Armor",
+    248: "(Effect) Accuracy & Attack +40%; always evades; negates enemy Special Defense",
+}
+
+
+def wrap(face: Face, text: str, px: int) -> list[str]:
+    rows = [""]
+    for w in text.split(" "):
+        cand = (rows[-1] + " " + w).strip()
+        if face.width(cand) <= px or not rows[-1]:
+            rows[-1] = cand
+        else:
+            rows.append(w)
+    return rows
+
+
+def detail_rows(face: Face, didx: int, text: str) -> list[str]:
+    """the lines of a detail; raises when they do not fit"""
+    head, _, body = text.replace("\\n", "\n").partition("\n")
+    head = normalize(head)
+    body = " ".join(normalize(DETAIL_SHORT.get(didx, body)).split())
+    for b in (body, body.replace("(Effect) ", "", 1)):
+        rows = [head] + (wrap(face, b, DETAIL_PX) if b else [])
+        if len(rows) == 3:          # two effect lines: the even split
+            w = b.split(" ")
+            cuts = [(max(face.width(" ".join(w[:i])), face.width(" ".join(w[i:]))), i)
+                    for i in range(1, len(w))]
+            _, i = min(c for c in cuts if c[0] <= DETAIL_PX) if any(c[0] <= DETAIL_PX for c in cuts) else (0, 0)
+            if i:
+                rows = [head, " ".join(w[:i]), " ".join(w[i:])]
+        if len(rows) <= DETAIL_LINES and all(face.width(r) <= DETAIL_PX for r in rows):
+            return rows
+    raise ValueError(f"didx {didx}: {text!r} does not fit {DETAIL_LINES} x {DETAIL_PX} px")
+
+
 def plate_fits(face: Face, s: str) -> bool:
     return name_fits(face, s, PLATE_PX, PLATE_CODES)
 

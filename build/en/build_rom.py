@@ -40,6 +40,7 @@ from utils import capacity, data_files, stage_text, text_codec  # noqa: E402
 from utils.extract import layout as XL  # noqa: E402
 from utils import en_dict as D  # noqa: E402
 from utils import en_text as T  # noqa: E402
+from utils import idcmd_details as ID  # noqa: E402
 from utils import idcmd_names as IN  # noqa: E402
 
 ZH = REPO / "data/zh"
@@ -153,6 +154,34 @@ def load_id_names() -> dict[int, str]:
             T.normalize(e["text"]) for e in doc if e["status"] in USED and e["text"].strip()}
 
 
+def load_id_summaries(face) -> dict[int, tuple[str, str, int, int]]:
+    """IDCmdTable summary word site -> ("summary", fitted text, px, codes)"""
+    out = {}
+    for e in json.loads((EN / "idsummaries.json").read_text())["entries"]:
+        if e["status"] in USED and e["text"].strip():
+            idn = int(e["key"].split("=")[1].rstrip("]"))
+            out[XL.IDCMD_TABLE + idn * XL.IDCMD_STRIDE + XL.IDCMD_SUMMARY] = (
+                "summary", T.summary_name(face, T.normalize(e["text"])), T.SUMMARY_PX, T.SUMMARY_CODES)
+    return out
+
+
+def load_id_details(face) -> dict[int, list[str]]:
+    """didx -> the lines of its map-menu detail"""
+    return {int(e["key"].split("=")[1].rstrip("]")): T.detail_rows(face, int(e["key"].split("=")[1].rstrip("]")), e["text"])
+            for e in json.loads((EN / "iddetails.json").read_text())["entries"]
+            if e["status"] in USED and e["text"].strip()}
+
+
+BOX_PX, BOX_CODES, BOX_LINES = 72, 9, 5     # 1db: five lines of 9 renderB codes, 80 px columns
+BOX_SLOT = 0x2404                            # status screen: 1db at +0x1154, 1da from +0x3558
+
+
+def load_command_boxes() -> dict[int, list[str]]:
+    """didx -> the five English lines of its 1db box"""
+    doc = json.loads((EN / "command_effects.json").read_text())
+    return {int(k): [doc["lines"][x] if x else "" for x in v] for k, v in doc["records"].items()}
+
+
 def load_unit_weapon_names(face) -> dict[int, tuple[str, str, int, int]]:
     """name pointer site -> (kind, fitted English, px, codes) for the unit (master table +0)
     and weapon (sub-record) names"""
@@ -248,7 +277,8 @@ def free_one_byte(arm9: bytes, jrom, english: set[tuple[str, int]]) -> list[int]
 
 
 # ---------------------------------------------------------------- names
-def name_regions(arm9: bytes, zh_doc_dir: Path, jp_arm9: bytes, cave_free: int, sites: set[int]):
+def name_regions(arm9: bytes, zh_doc_dir: Path, jp_arm9: bytes, cave_free: int, sites: set[int],
+                 detail_end: int):
     """free (kind, start, end) file ranges a name may use. A Simplified name counts only if
     every pointer reaching into it is a name site the English re-aims. Kinds ending "-hi" lie
     at or above NAME_BAND: weapon names only."""
@@ -281,10 +311,7 @@ def name_regions(arm9: bytes, zh_doc_dir: Path, jp_arm9: bytes, cave_free: int, 
                 regions.append((kind, s, e))
     regions += jp_name_regions(arm9, jp_arm9, words)
     regions.append(("atlas-tail", cave_free, CAVE_END))
-    ov = json.loads((zh_doc_dir / "placements/idcmd_detail_overflow.json").read_text())
-    lo, hi = int(ov["file_offset"], 16), int(ov["end"], 16)
-    used = max(int(x["offset"], 16) + len(bytes.fromhex(x["payload_hex"])) for x in ov["entries"])
-    regions.append(("idcmd-detail-tail", lo + used + 1, hi))
+    regions.append(("idcmd-detail-tail", detail_end + 1, ID.OVERFLOW[1]))
     bank = IN.build_bank(jp_arm9, json.loads((zh_doc_dir / "characters.json").read_text()), REPO / "data")
     regions.append(("idcmd-name-tail", IN.BANK_RAM - RAM + len(bank["bytes"]) + 1, IN.BANK_LIMIT - RAM))
     return regions
@@ -379,16 +406,23 @@ def build(args, held: dict[str, dict]) -> dict:
         if RAM <= struct.unpack_from("<I", arm9.b, site)[0] < 0x02400000:   # JP dummies carry junk
             sites[site] = ("pilot", p, T.PLATE_PX, T.PLATE_CODES)
     sites.update(load_unit_weapon_names(face))
+    sites.update(load_id_summaries(face))
+    details = load_id_details(face)
+    detail_lines = [r for rows in details.values() for r in rows]
     id_lines = load_id_names()
     id_texts = sorted(set(id_lines.values()))
+    boxes = load_command_boxes()
+    box_lines = sorted({ln for v in boxes.values() for ln in v if ln})
 
     # ---- free codes, then the cell inventory
     rep = capacity.glyph_report(bytes(arm9.b), bytes(jrom.arm9), jp_file=jrom.getFileByName)
     free2 = sorted(s for s in rep["_sets"]["zh_empty"] if (s + 0x20) & 0xFF not in (0x00, 0x15))
     english = {(st, off) for st, d in stages.items() for off in d}
     free1 = free_one_byte(bytes(arm9.b), jrom, english)
-    paragraphs = [T.normalize(t) for st in stages.values() for t in st.values()] + list(cutins.values())
-    names_list = sorted({t for _k, t, _p, _c in sites.values()})
+    paragraphs = ([T.normalize(t) for st in stages.values() for t in st.values()] + list(cutins.values())
+                  + detail_lines)
+    names_list = sorted({t for _k, t, _p, _c in sites.values()} | set(box_lines))
+    fits = [(t, px, codes) for _k, t, px, codes in sites.values()] + [(t, BOX_PX, BOX_CODES) for t in box_lines]
     inv = inventory(face, paragraphs)
     for _ in range(3):        # the most used cells take the one-byte codes; re-split, repeat
         face.one_byte = frozenset(c for c, _n in inv.most_common(len(free1)))
@@ -410,20 +444,21 @@ def build(args, held: dict[str, dict]) -> dict:
         for _ in range(4):
             face.allowed = frozenset(forced) | frozenset(
                 [c for c, _n in score.most_common() if c not in forced][:budget - len(forced)])
-            unfit = [t for _k, t, px, codes in sites.values() if not T.name_fits(face, t, px, codes)]
+            unfit = [t for t, px, codes in fits if not T.name_fits(face, t, px, codes)]
             if not unfit:
                 break
             face.allowed = None
             forced |= {c for t in unfit for c in T.cells_of(face, t, one_byte=False) if len(c) > 1}
-        for site, (kind, t, px, codes) in sites.items():
+        for t, px, codes in fits:
             if not T.name_fits(face, t, px, codes):
-                raise SystemExit(f"{kind} {t!r} no longer fits {px} px / {codes} codes")
+                raise SystemExit(f"{t!r} no longer fits {px} px / {codes} codes")
     blocks, errors = lay_out_all(face, jrom, stages, plates)
     if errors:
         raise SystemExit("layout failed:\n  " + "\n  ".join(errors))
     cut_pages = {r: T.paginate(face, t) for r, t in cutins.items()}
     lines = [ln for kind, pages, _ in blocks.values() for p in pages for ln in p]
     lines += [ln for pages in cut_pages.values() for p in pages for ln in p]
+    lines += detail_lines
     inv = inventory(face, lines)
     used1 = [c for c in inv if c in face.one_byte]
     inv2 = collections.Counter({c: n for c, n in inv.items() if c not in face.one_byte})
@@ -527,20 +562,68 @@ def build(args, held: dict[str, dict]) -> dict:
 
     stats = collections.Counter()
 
+    # ---- ID map-menu details: DETAIL_OFFTAB[didx] = offset from the table, records in the
+    # detail pools (utils/idcmd_details), lines 0-terminated, the record 00 00
+    zd = {e["didx"]: e["zh"] for e in json.loads((ZH / "idcmd_details.json").read_text())["details"]}
+    pools = [list(ID.PRIMARY), list(ID.OVERFLOW)]
+    placed, det_report = {}, {}
+    cm = text_codec.load_charmap()
+    for didx in sorted(set(zd) | set(details)):
+        if didx in details:
+            blob = b"\0".join(enc(r) for r in details[didx]) + ID.END
+            det_report[str(didx)] = details[didx]
+        else:
+            blob = ID.encode(zd[didx], cm) + ID.END
+        if blob not in placed:
+            pool = next((p for p in pools if p[1] - p[0] >= len(blob)), None)
+            if pool is None:
+                raise SystemExit(f"didx {didx}: the detail pools are full")
+            arm9.b[pool[0]:pool[0] + len(blob)] = blob
+            placed[blob] = pool[0]
+            pool[0] += len(blob)
+        struct.pack_into("<I", arm9.b, XL.DETAIL_OFFTAB + 4 * didx, placed[blob] - ID.DETAIL_BASE)
+    stats["details"] = len(det_report)
+    detail_free = {"primary": pools[0][1] - pools[0][0], "overflow": pools[1][1] - pools[1][0]}
+
+    # ---- 1db ID-command boxes: one record per didx (five lines, each closed by 00 03), the
+    # records the IDCmdTable never reaches share one empty box; identical boxes share bytes; what
+    # does not fit the file slot goes to a name region, its words (RAM - reader base) mod 2**32
+    box_recs: dict[int, bytes] = {}
+    for didx in range(XL.EFFECT_BANK_RECORDS["1db.bin"]):
+        lines = boxes.get(didx, [""] * BOX_LINES)
+        rec = b"".join(plain(ln, False) + b"\0\x03" for ln in lines)
+        box_recs[didx] = rec + bytes(-len(rec) % 4)
+    box_file, box_at, box_moved = bytearray(), {}, {}
+    for rec in sorted(set(box_recs.values()), key=lambda r: (len(r), r)):
+        if len(box_file) + len(rec) <= BOX_SLOT:
+            box_at[rec] = len(box_file)
+            box_file += rec
+        else:
+            box_moved[rec] = f"\x021db:{len(box_moved)}"
+    stats["command_boxes"] = len(boxes)
+
     # ---- names
     def key(kind: str, t: str) -> str:
         return "\x01" + t if kind == "idname" else t       # an ID line has its own cells
 
-    blobs = {p: enc(p, one_byte=False) + b"\0" for p in names_list}
+    blobs = {p: enc(p, one_byte=False) + b"\0" for p in {t for k, t, _p, _c in sites.values() if k != "idname"}}
     for t, cells in id_cells.items():
         blobs[key("idname", "".join(cells))] = b"".join(cell(c, False) for c in cells) + b"\0"
-    regions = name_regions(bytes(arm9.b), ZH, bytes(jrom.arm9), cave_free, set(sites))
+    for rec, k in box_moved.items():
+        blobs[k] = rec
+    regions = name_regions(bytes(arm9.b), ZH, bytes(jrom.arm9), cave_free, set(sites), pools[1][0])
     low = {key(k, t) for k, t, _p, _c in sites.values() if k != "weapon"}
     at = place_names(arm9, blobs, regions, low)
     for site, (kind, p, _px, _codes) in sites.items():
         k = key(kind, p)
         struct.pack_into("<I", arm9.b, site, RAM + at[k])
         assert kind == "weapon" or RAM + at[k] + len(blobs[k]) <= NAME_BAND
+    zrom.setFileByName("1db.bin", bytes(box_file) + bytes(BOX_SLOT - len(box_file)))
+    for tab, base in zip(XL.EFFECT_BANK_OFFTABS["1db.bin"], XL.EFFECT_BANK_BASES["1db.bin"]):
+        for didx, rec in box_recs.items():
+            word = box_at[rec] if rec in box_at else (RAM + at[box_moved[rec]] - base) % 2**32
+            struct.pack_into("<I", arm9.b, tab + 4 * (1 + didx), word)
+        struct.pack_into("<I", arm9.b, tab + 4 * (1 + len(box_recs)), len(box_file))
 
     # ---- ID cut-in quotes (1dc.bin) and their offset table
     q = json.loads((ZH / "files/battle/cutin_quotes.json").read_text())
@@ -644,6 +727,8 @@ def build(args, held: dict[str, dict]) -> dict:
         "names_shortened": {names[c][0]: p for c, p in sorted(plates.items()) if p != names[c][0]},
         "name_bytes_by_region": dict(collections.Counter(
             k for p in blobs for k, s, e in regions if s <= at[p] < e)),
+        "detail_pool_free": detail_free,
+        "command_box_file": {"bytes": len(box_file), "slot": BOX_SLOT, "moved": len(box_moved)},
         "id_names": {"records": len(id_lines), "lines": len(id_cells),
                      "whole_on": {N: sum(len("".join(c)) == len(t) and len(c) <= N
                                          for t, c in id_cells.items()) for N in T.ID_SURFACES}},
@@ -663,6 +748,8 @@ def build(args, held: dict[str, dict]) -> dict:
         "name_sites": {f"0x{site:X}": [k, t, px, codes] for site, (k, t, px, codes) in sorted(sites.items())},
         "macros": {str(i): ph for ph, i in sorted(macro_id.items(), key=lambda kv: kv[1])},
         "stage_bytes": per_stage, "blocks": report_blocks, "cutins": cut_report,
+        "details": det_report,
+        "command_boxes": {str(d): v for d, v in sorted(boxes.items())},
         "id_names": {t: T.id_shown(face, c) for t, c in sorted(id_cells.items())},
     }, ensure_ascii=False, indent=0))
     return summary

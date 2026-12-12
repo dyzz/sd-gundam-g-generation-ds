@@ -10,7 +10,9 @@ Sources, in order:
   * names: work/names.tsv pilot rows, by cid, then by the Japanese name;
   * unit and weapon names: work/names.tsv unit / weapon rows, by the Japanese name;
   * ID cut-in quotes: work/id-commands.tsv cutin rows, by record, then by the Japanese text;
-  * ID-command names: work/id-commands.tsv idname rows, by the Japanese text.
+  * ID-command names: work/id-commands.tsv idname rows, by the Japanese text;
+  * ID summaries and map-menu details: work/id-effects.tsv idsummary / iddetail rows, by the
+    Japanese text.
 
 `draft` and `todo` entries are rewritten; `edited` and `reviewed` entries are never touched.
 --check writes nothing: it lists todo, orphan and changed-Japanese entries and exits 1 if any
@@ -22,6 +24,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -192,6 +195,38 @@ def build_id_names(recomp: Path) -> dict:
     return {"language": "en", "source": "data/jp/characters.json ids[].name", "entries": entries}
 
 
+def _jp_key(s: str) -> str:
+    return re.sub(r"\{0[01]\}|\\n|\s|　", "", s)
+
+
+def build_id_effects(recomp: Path) -> tuple[dict, dict]:
+    """ID summaries (IDCmdTable +8) and map-menu details (DETAIL_OFFTAB[didx]):
+    work/id-effects.tsv idsummary / iddetail rows, by the Japanese text"""
+    rows = tsv(recomp / "local/i18n/work/id-effects.tsv")
+    summ = {r["ja"]: r["en"] for r in rows if r["key"].startswith("idsummary") and r["en"]}
+    det = {_jp_key(r["ja"]): r["en"] for r in rows if r["key"].startswith("iddetail") and r["en"]}
+    s_entries, d_entries, seen = [], [], set()
+    for ch in json.loads((JP / "characters.json").read_text())["characters"]:
+        for i in ch.get("ids", []):
+            if i.get("summary"):
+                ja = i["summary"]["text"]
+                en = summ.get(ja)
+                s_entries.append({"key": f"ids[idn={i['idn']}]", "jp": ja, "jp_sha256": sha(ja),
+                                  "status": "draft" if en else "todo",
+                                  "origin": "recomp:work" if en else "", "text": en or ""})
+            d = i.get("detail")
+            if d and d["didx"] not in seen:
+                seen.add(d["didx"])
+                ja = d["text"]
+                en = det.get(_jp_key(ja))
+                d_entries.append({"key": f"details[didx={d['didx']}]", "jp": ja, "jp_sha256": sha(ja),
+                                  "status": "draft" if en else "todo",
+                                  "origin": "recomp:work" if en else "", "text": en or ""})
+    d_entries.sort(key=lambda e: int(e["key"].split("=")[1].rstrip("]")))
+    return ({"language": "en", "source": "data/jp/characters.json ids[].summary", "entries": s_entries},
+            {"language": "en", "source": "data/jp/characters.json ids[].detail", "entries": d_entries})
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--jp", required=True, type=Path)
@@ -204,6 +239,7 @@ def main(argv=None) -> int:
     fresh[EN / "names.json"] = build_unit_weapon_names(args.recomp)
     fresh[EN / "cutins.json"] = build_cutins(args.recomp)
     fresh[EN / "idnames.json"] = build_id_names(args.recomp)
+    fresh[EN / "idsummaries.json"], fresh[EN / "iddetails.json"] = build_id_effects(args.recomp)
     problems, todo, total = [], 0, 0
     for path, doc in fresh.items():
         old = json.loads(path.read_text()) if path.exists() else None

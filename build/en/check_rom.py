@@ -20,9 +20,15 @@ literals, the atlas cells, the stage files and the char-DB.
   en_cutins         1dc.bin matches its offset table and size word; every English record
                     reads back as its laid-out rows (macros expanded), each page fits
                     IDCmd_PlayCutIn's msg[0x40], each record <= 255 B (u8 size)
+  en_iddetails      every English map-menu detail read through DETAIL_OFFTAB (macros expanded)
+                    equals its laid-out lines: at most 3, each <= 208 px and <= 32 codes
+  en_command_boxes  1db.bin fills its 0x2404 status-screen slot; through both reader tables every
+                    didx reads back its five laid-out lines (file or ARM9), two-byte cells, each
+                    line's last pen + 12 <= 72 px and <= 9 codes
   en_names          every re-aimed font0 name (pilot char-DB +4, unit master +0, weapon
-                    sub-records): pointer < 0x02190000 (weapons: inside the ARM9), decodes to its fitted text, two-byte
-                    cells only, last cell's pen x + 12 within the field (pilot 80 px / 10,
+                    sub-records, ID summary +8): pointer < 0x02190000 (weapons: inside the ARM9),
+                    decodes to its fitted text, two-byte
+                    cells only, last cell's pen x + 12 within the field (pilot 80 px / 10, summary 64 / 8,
                     unit 104 / 13, weapon 96 / 12); ID names (IDCmdTable +0): <= 15 codes and
                     utils/en_text.id_ok: every truncating surface (8 / 9 / 14 / 15 codes)
                     within its field, and the codes under a ～ tile ending before it
@@ -232,6 +238,58 @@ def main(argv=None) -> int:
             fail("en_cutins", f"record {g['group']}: reads back {got!r}, laid out {want!r}")
     for k in sorted(seen - set(macros)):
         fail("en_dict", f"English cut-ins reference entry {k}, not a macro")
+
+    # ---- ID map-menu details: DETAIL_OFFTAB read back from the ROM
+    res["en_iddetails"] = []
+    for didx, want in lay["details"].items():
+        o = XL.DETAIL_OFFTAB + struct.unpack_from("<I", a, XL.DETAIL_OFFTAB + 4 * int(didx))[0]
+        got, i = [], o
+        while a[i] and len(got) < 4:
+            e = i
+            while a[e]:
+                e += 2 if a[e] >= 0xE0 else 1
+            toks = tokens(a[i:e], dn, seen)
+            px = sum(adv(t) for t in toks)
+            if px > T.DETAIL_PX or len(toks) > T.DETAIL_CODES:
+                fail("en_iddetails", f"didx {didx}: a line of {px} px / {len(toks)} codes")
+            got.append("".join(cell_of.get(t, "\x00") for t in toks))
+            i = e + 1
+        if got != want:
+            fail("en_iddetails", f"didx {didx}: reads back {got!r}, laid out {want!r}")
+    for k in sorted(seen - set(macros)):
+        fail("en_dict", f"English details reference entry {k}, not a macro")
+
+    # ---- 1db ID-command boxes, through both reader tables
+    res["en_command_boxes"] = []
+    box = bytes(rom.getFileByName("1db.bin"))
+    if len(box) != 0x2404:
+        fail("en_command_boxes", f"1db.bin is {len(box)} B, its status-screen slot 0x2404")
+    for tab, base in zip(XL.EFFECT_BANK_OFFTABS["1db.bin"], XL.EFFECT_BANK_BASES["1db.bin"]):
+        for didx in range(XL.EFFECT_BANK_RECORDS["1db.bin"]):
+            w = struct.unpack_from("<I", a, tab + 4 * (1 + didx))[0]
+            if w < len(box):
+                src, o = box, w
+            else:
+                ram = (base + w) % 2**32
+                if not RAM <= ram < RAM + len(a):
+                    fail("en_command_boxes", f"didx {didx} @0x{tab:X}: word 0x{w:X} lands at 0x{ram:08X}")
+                    continue
+                src, o = a, ram - RAM
+            got = []
+            for _ in range(5):
+                e = o
+                while not (src[e] == 0 and src[e + 1] == 3):
+                    e += 2 if src[e] >= 0xE0 else 1
+                toks = tokens(src[o:e])
+                if any(t < 0xE0 for t in toks):
+                    fail("en_command_boxes", f"didx {didx}: a one-byte code in a font0 box")
+                if toks and (sum(adv(t) for t in toks[:-1]) + 12 > 72 or len(toks) > 9):
+                    fail("en_command_boxes", f"didx {didx}: a line over 72 px / 9 codes")
+                got.append("".join(cell_of.get(t, "?") for t in toks))
+                o = e + 2
+            want = lay["command_boxes"].get(str(didx), [""] * 5)
+            if got != want:
+                fail("en_command_boxes", f"didx {didx}: reads back {got!r}, laid out {want!r}")
 
     # ---- names
     res["en_names"] = []

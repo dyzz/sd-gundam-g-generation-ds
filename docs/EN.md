@@ -242,6 +242,35 @@ Last build: 636 lines; 56 shown whole on the 8-code row, 72 on the 9-code rows, 
   (`jp_name_regions`). It takes every ID, pilot, unit and weapon name of `data/jp` whose bytes
   are still the JP bytes and that no ARM9 word points into: 13.4 KB.
 
+## ID summaries, map-menu details, 1db boxes
+
+**Summaries** (IDCmdTable +8, 1,410 sites, `data/en/idsummaries.json`, 120 distinct). The ID
+list column is 8 renderB codes / 64 px, so a summary is a short form, never cut:
+`en_text.summary_name`.
+* Fixed words: "All" for 全軍, "No ID" for ID 封印.
+* `SUMMARY_RULES` shorten in order: Acc, Eva, Pow, Off, Def, ↑, &, +.
+* `SUMMARY_SHORT` covers the rest, e.g. "Pierce" for 特殊防御無効, "Dodge" for 完全回避,
+  "No X" for seals.
+
+**Map-menu details** (`DETAIL_OFFTAB[didx]`, 246, `data/en/iddetails.json`). `IDCmdMenu_DrawRows`
+draws three font1 lines at x=8 in a 27-tile window (208 px). `Text_SetString(n=0)` fills
+`TextWork.codes[0x21]` unchecked, so a line keeps to 32 codes (macros expanded).
+* `en_text.detail_rows` lays them out: the "Use / Target" head on line 1, the effect split
+  evenly over lines 2–3, without "(Effect) " only when it must.
+* Ten effects need `DETAIL_SHORT`.
+* Records go to the original detail pools, 4.5 KB left.
+
+**1db boxes** (status-screen ID page and BackStage ID page). Both readers (`mui_C`, `bs_D`)
+index 1db by the same didx and draw five lines, each closed by `00 03`, each cut at 9 renderB
+codes in 80 px columns.
+* `data/en/command_effects.json` holds each didx's five Japanese lines (decoded from the JP
+  ROM) and an English line for each of the 106 distinct ones. Each English line is within
+  72 px / 9 codes. Lines of one Japanese sentence stay in order and read on in English.
+* A didx the IDCmdTable never reaches gets an empty box. Identical boxes share bytes.
+* The status screen loads the four effect banks back to back, so 1db must fill exactly its
+  0x2404 slot. Records that do not fit go to a name region; both table copies hold
+  (RAM - reader base) mod 2**32 for them.
+
 ## Gates
 
 `build/en/check_rom.py` reads everything back from the built ROM:
@@ -255,7 +284,9 @@ Last build: 636 lines; 56 shown whole on the 8-code row, 72 on the 9-code rows, 
 | `en_dialogue_rows` | every laid-out block is in its stage file; every row, with macros expanded through the ROM's own dictionary, reads back as its laid-out text, is ≤ 216 px (by the ROM's own table) and ≤ 32 codes; ≤ 2 rows a page |
 | `en_choices` | option count equals the JP's, each in `0C … 0D`, each ≤ 192 px |
 | `en_cutins` | 1dc.bin matches its offset table and size word; every English record reads back as its rows; pages fit `msg[0x40]`; records ≤ 255 B |
-| `en_names` | every re-aimed pilot / unit / weapon / ID-name pointer: in its band, decodes to its fitted text, two-byte cells only, last cell's pen x + 12 within the field; ID names within `id_ok` on every truncating surface |
+| `en_iddetails` | every map-menu detail read through DETAIL_OFFTAB (macros expanded) equals its lines; ≤ 3 lines, each ≤ 208 px and ≤ 32 codes |
+| `en_command_boxes` | 1db.bin is 0x2404 B; through both reader tables every didx reads back its five lines (file or ARM9), two-byte cells, each line ≤ 72 px / 9 codes |
+| `en_names` | every re-aimed pilot / unit / weapon / ID-name / ID-summary pointer: in its band, decodes to its fitted text, two-byte cells only, last cell's pen x + 12 within the field; ID names within `id_ok` on every truncating surface |
 | `en_stage_cap` | every stage file ≤ 0x13400 |
 
 ## Last build (2026-12-12)
@@ -298,7 +329,6 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 * event text and briefings;
 * battle barks (0.bin, 1.bin, 1dd, 1de, c4f; 13,208 runs, about 9,100 distinct Japanese lines, the recomp has about 290);
 * bios;
-* ID summaries (120, 64 px) and details (map menu 3 × 208 px; BackStage 1db, 5 lines × 9 codes);
 * every menu.
 
 Each of these needs its own pass, because each surface has its own width.
