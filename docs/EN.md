@@ -330,6 +330,12 @@ stat label).
   left as they are: symbols and digit tables, the ？ placeholders, Latin already (HP, EXP,
   NEXT, MS, FB), the never-drawn MS特殊能力1–3 (only tested against NULL), and a debug
   string.
+* Stage titles (descriptor table 0x175560, 101 × 0x34) go through the same entries. +0x10
+  is the save list and the battle / map headers (mode0). Its tightest reader is the
+  operation-info header, x 0x58 to the turn number at 0xC0, so ≤ 104 px / 10 codes. 14
+  titles use their short form there ("OYW Nightmare"). +0x20 is the chapter card (mode1,
+  centred, ≤ 240 px / 20 codes). The stage-number prefixes (+0x0C / +0x1C) keep the
+  Simplified digits.
 * Title cards centre at 0x80 − 6 × codes, so English titles sit a few pixels left of centre.
 
 ## Win / lose conditions
@@ -455,7 +461,7 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 * event text and briefings;
 * bios;
-* stage titles, team attacks, hangar parts, gallery, the free-battle /
+* team attacks, hangar parts, gallery, the free-battle /
   dev-tree / sound lists;
 * image text (graphics files, OBJ / pack / sprite / italic labels).
 
