@@ -1,0 +1,502 @@
+{
+ "_about": "Hong Kong wording for the drafted Hong Kong text (build/zh_hant/draft.py, ZH_HANT_REGION=hk), applied after OpenCC s2tw to every string except held names, before the Hong Kong character forms (hk_characters.json). Written by build/zh_hant/make_terms_hk.py from the Taiwan rules and Super Robot Wars Z's regional vocabulary; see that tool.",
+ "rules": [
+  {
+   "old": "戰爭中、于",
+   "new": "戰爭中、於"
+  },
+  {
+   "old": "固定設定在",
+   "new": "固定裝設在",
+   "why": "physical mounting, not a setting"
+  },
+  {
+   "old": "放棄的項目",
+   "new": "放棄的計劃"
+  },
+  {
+   "old": "用瞭解析",
+   "new": "用了解析"
+  },
+  {
+   "old": "平澤江裡",
+   "new": "平澤江里",
+   "why": "staff credit name"
+  },
+  {
+   "old": "特弗裡德",
+   "new": "特弗里德",
+   "why": "哥特弗里德 (Gottfried)"
+  },
+  {
+   "old": "裡恩霍斯",
+   "new": "里恩霍斯",
+   "why": "Rhein Hold"
+  },
+  {
+   "old": "格裡普斯",
+   "new": "格里普斯",
+   "why": "Gryps"
+  },
+  {
+   "old": "保存讀取",
+   "new": "儲存讀取",
+   "why": "save = 儲存 (Z)"
+  },
+  {
+   "old": "保存當前",
+   "new": "儲存當前"
+  },
+  {
+   "old": "保存資料",
+   "new": "儲存資料"
+  },
+  {
+   "old": "保存失敗",
+   "new": "儲存失敗"
+  },
+  {
+   "old": "開發項目",
+   "new": "開發計劃"
+  },
+  {
+   "old": "克隆人",
+   "new": "複製人"
+  },
+  {
+   "old": "計算機",
+   "new": "電腦"
+  },
+  {
+   "old": "核聚變",
+   "new": "核融合"
+  },
+  {
+   "old": "攝像機",
+   "new": "攝影機"
+  },
+  {
+   "old": "攝像頭",
+   "new": "攝影機"
+  },
+  {
+   "old": "你乾的",
+   "new": "你幹的"
+  },
+  {
+   "old": "們乾的",
+   "new": "們幹的"
+  },
+  {
+   "old": "乾什麼",
+   "new": "幹什麼"
+  },
+  {
+   "old": "休裡那",
+   "new": "休里那",
+   "why": "name: 克休里那達 (Khushrenada)"
+  },
+  {
+   "old": "生髮來",
+   "new": "生發來",
+   "why": "先生發來"
+  },
+  {
+   "old": "就布有",
+   "new": "就佈有"
+  },
+  {
+   "old": "剋制造",
+   "new": "克製造",
+   "why": "西羅克製造 (Scirocco)"
+  },
+  {
+   "old": "剋制作",
+   "new": "克製作"
+  },
+  {
+   "old": "隻不過",
+   "new": "只不過"
+  },
+  {
+   "old": "地球后",
+   "new": "地球後"
+  },
+  {
+   "old": "單元后",
+   "new": "單元後"
+  },
+  {
+   "old": "群后方",
+   "new": "群後方"
+  },
+  {
+   "old": "瞭如此",
+   "new": "了如此",
+   "why": "付出了如此"
+  },
+  {
+   "old": "幹看著",
+   "new": "乾看著"
+  },
+  {
+   "old": "裡克·",
+   "new": "里克·",
+   "why": "里克·大魔 (Rick Dom)"
+  },
+  {
+   "old": "翁·裡",
+   "new": "翁·里",
+   "why": "name fragment"
+  },
+  {
+   "old": "落後于",
+   "new": "落後於"
+  },
+  {
+   "old": "執著于",
+   "new": "執著於"
+  },
+  {
+   "old": "本機于",
+   "new": "本機於"
+  },
+  {
+   "old": "憑几句",
+   "new": "憑幾句"
+  },
+  {
+   "old": "那會兒",
+   "new": "那時",
+   "why": "Z drops erhua: 一會兒→一會"
+  },
+  {
+   "old": "一會兒",
+   "new": "一會"
+  },
+  {
+   "old": "時保存",
+   "new": "時儲存"
+  },
+  {
+   "old": "保存中",
+   "new": "儲存中"
+  },
+  {
+   "old": "機器人",
+   "new": "機械人",
+   "why": "Z regional-terms franchise (机器人)"
+  },
+  {
+   "old": "傳感器",
+   "new": "感應器",
+   "why": "Z regional-terms term (传感器)"
+  },
+  {
+   "old": "新人類",
+   "new": "新類型人",
+   "why": "Z regional-terms franchise (新人类)"
+  },
+  {
+   "old": "克隆",
+   "new": "複製"
+  },
+  {
+   "old": "聚變",
+   "new": "融合"
+  },
+  {
+   "old": "光標",
+   "new": "游標"
+  },
+  {
+   "old": "通信",
+   "new": "通訊"
+  },
+  {
+   "old": "聯繫",
+   "new": "聯絡"
+  },
+  {
+   "old": "搜索",
+   "new": "搜尋"
+  },
+  {
+   "old": "回避",
+   "new": "迴避"
+  },
+  {
+   "old": "拼命",
+   "new": "拚命"
+  },
+  {
+   "old": "盡快",
+   "new": "儘快"
+  },
+  {
+   "old": "盡管",
+   "new": "儘管"
+  },
+  {
+   "old": "註意",
+   "new": "注意"
+  },
+  {
+   "old": "這兒",
+   "new": "這裡"
+  },
+  {
+   "old": "那兒",
+   "new": "那裡"
+  },
+  {
+   "old": "哪兒",
+   "new": "哪裡"
+  },
+  {
+   "old": "軍銜",
+   "new": "軍階"
+  },
+  {
+   "old": "菜單",
+   "new": "選單"
+  },
+  {
+   "old": "優化",
+   "new": "最佳化"
+  },
+  {
+   "old": "反饋",
+   "new": "回饋"
+  },
+  {
+   "old": "回覆",
+   "new": "回復",
+   "why": "recovery (JP 回復); Taiwan 回覆 is 'reply' (Z system-terms exception)"
+  },
+  {
+   "old": "迴歸",
+   "new": "回歸"
+  },
+  {
+   "old": "迴來",
+   "new": "回來"
+  },
+  {
+   "old": "迴去",
+   "new": "回去"
+  },
+  {
+   "old": "隻能",
+   "new": "只能"
+  },
+  {
+   "old": "隻會",
+   "new": "只會"
+  },
+  {
+   "old": "隻有",
+   "new": "只有"
+  },
+  {
+   "old": "隻是",
+   "new": "只是"
+  },
+  {
+   "old": "隻要",
+   "new": "只要"
+  },
+  {
+   "old": "不隻",
+   "new": "不只"
+  },
+  {
+   "old": "隻顧",
+   "new": "只顧"
+  },
+  {
+   "old": "隻好",
+   "new": "只好"
+  },
+  {
+   "old": "隻得",
+   "new": "只得"
+  },
+  {
+   "old": "隻剩",
+   "new": "只剩"
+  },
+  {
+   "old": "隻需",
+   "new": "只需"
+  },
+  {
+   "old": "隻想",
+   "new": "只想"
+  },
+  {
+   "old": "隻在",
+   "new": "只在"
+  },
+  {
+   "old": "隻憑",
+   "new": "只憑"
+  },
+  {
+   "old": "乾嘛",
+   "new": "幹嘛"
+  },
+  {
+   "old": "乾掉",
+   "new": "幹掉"
+  },
+  {
+   "old": "乾得",
+   "new": "幹得"
+  },
+  {
+   "old": "隻帶",
+   "new": "只帶"
+  },
+  {
+   "old": "隻靠",
+   "new": "只靠"
+  },
+  {
+   "old": "隻承",
+   "new": "只承"
+  },
+  {
+   "old": "干掉",
+   "new": "幹掉"
+  },
+  {
+   "old": "製裁",
+   "new": "制裁"
+  },
+  {
+   "old": "髮揮",
+   "new": "發揮"
+  },
+  {
+   "old": "髮射",
+   "new": "發射"
+  },
+  {
+   "old": "裡斗",
+   "new": "裡鬥",
+   "why": "窩裡鬥"
+  },
+  {
+   "old": "舍皮",
+   "new": "捨皮"
+  },
+  {
+   "old": "舍肉",
+   "new": "捨肉"
+  },
+  {
+   "old": "乾的",
+   "new": "幹的",
+   "why": "你/們/蠢貨/吉翁乾的 → 幹的"
+  },
+  {
+   "old": "奧佈",
+   "new": "奧布",
+   "why": "Orb, where the name is not held"
+  },
+  {
+   "old": "幹涉",
+   "new": "干涉"
+  },
+  {
+   "old": "幹擾",
+   "new": "干擾"
+  },
+  {
+   "old": "信息",
+   "new": "資訊",
+   "why": "Z: 資訊"
+  },
+  {
+   "old": "程序",
+   "new": "程式",
+   "why": "Z: 程式"
+  },
+  {
+   "old": "設置",
+   "new": "設定",
+   "why": "system wording, Z: 設定"
+  },
+  {
+   "old": "暴擊",
+   "new": "爆擊",
+   "why": "owner 2026-12-11"
+  },
+  {
+   "old": "嚮往",
+   "new": "向往",
+   "why": "Taiwan MOE accepts 向往; the 2-byte 嚮 does not fit STG98's fixed records"
+  },
+  {
+   "old": "概率",
+   "new": "機率",
+   "why": "Z regional-terms term (概率)"
+  },
+  {
+   "old": "嘞",
+   "new": "咧"
+  },
+  {
+   "old": "捱",
+   "new": "挨"
+  }
+ ],
+ "dropped_taiwan_rules": [
+  "高達",
+  "導彈",
+  "數據",
+  "納米",
+  "激光",
+  "計劃",
+  "等離子",
+  "信號",
+  "屏幕",
+  "軟件",
+  "人工智能",
+  "智能",
+  "坦克"
+ ],
+ "review": [
+  "保存",
+  "項目",
+  "設置",
+  "回覆"
+ ],
+ "review_senses": [
+  {
+   "old": "文件",
+   "new": "檔案",
+   "why": "Z regional-terms term (文件)",
+   "note": "文件 = document stays"
+  },
+  {
+   "old": "保存",
+   "new": "儲存",
+   "why": "Z regional-terms term (保存)",
+   "note": "save data only"
+  },
+  {
+   "old": "支持",
+   "new": "支援",
+   "why": "Z regional-terms term (支持)",
+   "note": "support (assist) only"
+  },
+  {
+   "old": "項目",
+   "new": "計劃",
+   "why": "Z regional-terms term (项目)",
+   "note": "project only; menu 項目 stays"
+  }
+ ]
+}

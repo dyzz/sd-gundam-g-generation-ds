@@ -1,4 +1,4 @@
-# ZH_HANT — the Traditional Chinese (Taiwan) text
+# ZH_HANT — the Traditional Chinese (Taiwan and Hong Kong) text
 
 `data/zh-hant/` is a second, independent translation of the game into Traditional Chinese
 as written in Taiwan. It follows the method Super Robot Wars Z (srwz-zh) settled for its
@@ -7,6 +7,10 @@ tooling, then owned and edited by hand.
 
 `build/zh_hant/build_rom.py` builds a Traditional ROM from it in a clone of the checkout
 (see "Font" and "ROM" below). The normal build (`build/build.py`) does not read it.
+
+`data/zh-hant-hk/` is the Hong Kong edition, built the same way into its own ROM (see
+"Hong Kong edition" below). Every tool reads the corpus `ZH_HANT_REGION` names: `tw`
+(default) or `hk`.
 
 ## Layout
 
@@ -123,6 +127,24 @@ clone of `build/`, `utils/`, `data/` and `test/`. `/work/` is git-ignored.
    * **Pool-B briefing strings.** A shorter string is re-encoded the same way and NUL-padded
      in place, unless a pointer lands inside it. An event_text record whose lines all point
      at those strings is annotated with what they hold.
+   * **Event text.** Line by line: a line that points at a pool-B string draws that string
+     as materialized; an inline line is patched in place when its length holds, else keeps
+     its bytes.
+   * **Names.** Pilot, unit and weapon names and ID summaries are renderB strings that
+     `encode_renderb_names` encodes from the annotation (`characters.json`, `units.json`),
+     NUL-padded to the entry. A name of another length is used where its renderB bytes fit
+     the entry. A longer one gets a new resident-cave entry and every `ptr` naming the old
+     one is re-aimed. The new home is allocated byte by byte under the gates' own rules:
+     * inside the bark id-map and below `0x190000` (the name-pointer band);
+     * each byte either a cell's unread high half, or the low half of a JP-zero cell whose
+       row no battle slot carries (`bark_map_row_liveness`);
+     * inside the annotated windows of `test/golden/arm9_allowed_regions.json`
+       (`code_image_parity`);
+     * after a JP-zero byte, and one byte clear of every other string
+       (`placement_span_safety`).
+
+     An old entry that nothing reaches any more is dropped, so its bytes go back to the
+     Japanese image's.
    * **Bios.** They are laid out anew with `build/reflow_bios.py`'s `layout`, within the
      load buffer.
    * **Trampoline surfaces.** A Taiwan character that a trampoline (8px-path) surface draws
@@ -150,12 +172,14 @@ PLANT (not P.L.A.N.T.) and 機砲 (not 機關加農砲). `make_names.py` applies
 Z's spirit-command rows (集中→專注 …) are not used: the game has no spirit commands, and the
 row rewrote the ordinary word 集中.
 
-Last build (2026-12-11):
+Last build (2026-12-12):
 * boot smoke passes 5/5;
 * static gates (run in the clone) pass 70/75;
 * `payload_text_consistency`, `bio_line_geometry` and `special_team_dialogue` pass;
-* about 360 strings still show their Simplified cell forms, because their Taiwan text is
-  longer than the bytes allow.
+* 39 name records moved to new homes, 52 fit their entry;
+* 168 strings still show their Simplified cell forms, because their Taiwan text is longer
+  than the bytes allow (mostly unit and character bios, `units.json` weapon names and
+  stage dialogue).
 
 The five failures are gates written for the Simplified edition:
 * `untranslated_dialogue`: its allowlist names the staff-credit blocks by their Simplified
@@ -167,6 +191,46 @@ The five failures are gates written for the Simplified edition:
 * `unit_tests`.
 
 Image text (title menu, BackStage tiles, italic titles) is still the Simplified drawing.
+
+## Hong Kong edition
+
+`data/zh-hant-hk/` has the same layout as `data/zh-hant/` (region `HK`). It follows Super
+Robot Wars Z's Hong Kong release (srwz-zh `corpus/zh-hant-hk`). Z first derived its HK text
+from TW, then kept the two as independent corpora. This edition does the same: drafted
+once by tooling, then owned by hand.
+
+```
+ZH_HANT_REGION=hk python build/zh_hant/make_names.py      # _tables/names.json (HK names)
+ZH_HANT_REGION=hk python build/zh_hant/make_terms_hk.py   # _tables/terms.json (HK wording)
+ZH_HANT_REGION=hk python build/zh_hant/make_font.py
+ZH_HANT_REGION=hk python build/zh_hant/draft.py --all-drafts
+ZH_HANT_REGION=hk python build/zh_hant/make_font.py
+ZH_HANT_REGION=hk python build/zh_hant/build_rom.py --jp … --zh-rom … --fusion … --muzai …
+```
+
+Output: `sd-gundam-g-generation-zh-hant-hk.nds`; the clone is `work/zh-hant-hk/`.
+
+* **Names.** `make_names.py` reads Z's `corpus/zh-hant-hk`, `glossary-zh-hant-hk` and the
+  `hk.to` column of `config/zh-hant/regional-names.json`. A name only srw64 has gets the HK
+  form Z gives its TW form. Examples: 夏亞·阿茲納布爾→馬沙·亞斯洛布, 卡繆→嘉美尤, 阿姆羅→阿寶,
+  吉翁→自護, 扎古→渣古, 提坦斯→泰坦斯. 高達 stays (no 鋼彈). The short forms PLANT and 機砲 hold
+  here too.
+* **Wording.** `make_terms_hk.py` derives `terms.json` from the TW rules and Z's
+  `regional-terms.json` (`sc`/`tw`/`hk`; tc is our own s2tw of sc, not Z's bootstrap
+  field):
+  * a TW rule whose new text has a regional HK form takes it;
+  * a rule that then changes nothing is dropped (高達 導彈 數據 激光 計劃 屏幕 軟件 …: HK
+    writes them as Simplified-to-Traditional does);
+  * Z rows with an HK form the corpus uses are added (機器人→機械人, 傳感器→感應器,
+    新人類→新類型人, 概率→機率);
+  * rows Z marks as sense-dependent go to `review_senses`: 文件 保存 支持 項目.
+* **Characters.** `_tables/hk_characters.json` is Z's 27-pair HK character map (衛→衞,
+  裡→裏, 著→着 …), with its `left_out` list (群 stays 群). `draft.py` and `make_names.py`
+  apply it last.
+
+Last build (2026-12-12): boot smoke 5/5, static gates 71/75 (`term_sweeps` passes here).
+49 name records moved, 47 fit their entry, 287 strings keep cell forms. The four failures
+are the Simplified-specific gates listed under "ROM".
 
 ## Review
 

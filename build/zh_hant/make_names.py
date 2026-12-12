@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""Write data/zh-hant/_tables/names.json: the Taiwan form of every name the patch shares with the
-owner's other translations.
+"""Write <corpus>/_tables/names.json: the Taiwan (data/zh-hant) or, with ZH_HANT_REGION=hk, the
+Hong Kong (data/zh-hant-hk) form of every name the patch shares with the owner's other translations.
+
+Hong Kong takes Z's Hong Kong sources (corpus/zh-hant-hk, glossary-zh-hant-hk, regional-names
+``hk.to``).  Marchwind 64 has no Hong Kong text: a name only it gives is derived from its Taiwan
+form (Z's Taiwan -> Hong Kong name pairs, longest first, then Z's Hong Kong character forms) and
+its source says so.
 
 A name takes the Taiwan form of a project whose *Simplified* form is the patch's own (the
 2026-12-11 ruling: names follow Super Robot Wars Z and Marchwind 64, Z first):
@@ -38,7 +43,10 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 from utils import zh_hant as Z  # noqa: E402
 
-TAIWAN = {"高達": "鋼彈"}
+TAIWAN = {"高達": "鋼彈"} if Z.REGION == "tw" else {}
+SUB = {"tw": "zh-hant", "hk": "zh-hant-hk"}[Z.REGION]          # Z's corpus / glossary suffix
+HK_CHARS = (json.loads((Z.CORPORA["hk"] / "_tables/hk_characters.json").read_text(encoding="utf-8"))["map"]
+            if Z.REGION == "hk" else {})
 # owner 2026-12-11: keep the short forms the Simplified edition uses (its name rows are sized
 # for them): PLANT stays PLANT, 机炮 is 機砲, also inside longer names
 SHORT = {"P.L.A.N.T.": "PLANT", "機關加農砲": "機砲"}
@@ -60,7 +68,7 @@ def s2tw(s: str) -> str:
     out = _cc.convert(s)
     for a, b in TAIWAN.items():
         out = out.replace(a, b)
-    return out
+    return out.translate(str.maketrans(HK_CHARS)) if HK_CHARS else out
 
 
 def entries(doc):
@@ -78,8 +86,8 @@ def entries(doc):
 class Refs:
     def __init__(self, srw64: Path, srwz: Path):
         self.hashed = {"zh": {}, "zh-hant": {}}
-        for sub in self.hashed:
-            for f in sorted((srwz / "corpus" / sub).rglob("*.json")):
+        for sub, d in (("zh", "zh"), ("zh-hant", SUB)):
+            for f in sorted((srwz / "corpus" / d).rglob("*.json")):
                 try:
                     doc = json.loads(f.read_text(encoding="utf-8"))
                 except ValueError:
@@ -88,12 +96,18 @@ class Refs:
                     if isinstance(e.get("translation"), str) and e.get("source_text_sha256"):
                         self.hashed[sub].setdefault(e["source_text_sha256"], e["translation"])
         self.gloss = {"zh": {}, "zh-hant": {}}
-        for sub, d in (("zh", "glossary"), ("zh-hant", "glossary-zh-hant")):
+        for sub, d in (("zh", "glossary"), ("zh-hant", f"glossary-{SUB}")):
             for f in sorted((srwz / "corpus" / d).glob("*.json")):
                 for t in json.loads(f.read_text(encoding="utf-8")).get("terms", []):
                     for src in t.get("source_terms", []):
                         self.gloss[sub].setdefault((t.get("id"), nfkc(src)), t["translation"])
         self.regional = json.loads((srwz / "config/zh-hant/regional-names.json").read_text(encoding="utf-8"))["names"]
+        for r in self.regional:                     # the region's form as "to"
+            r["to"] = r[Z.REGION]["to"]
+        # Taiwan -> Hong Kong name pairs, for names only Marchwind 64 (Taiwan only) gives
+        self.tw_hk = sorted({(r["tw"]["to"], r["hk"]["to"]) for r in self.regional
+                             if r["tw"]["to"] != r["hk"]["to"] and len(r["tw"]["to"]) >= 2
+                             and "/speaker-" not in r["id"]}, key=lambda p: -len(p[0]))
         self.m64 = {}
         for loc in ("zh-Hans", "zh-Hant"):
             secs = json.loads((srw64 / f"content/locales/terms/{loc}.json").read_text(encoding="utf-8"))["sections"]
@@ -105,7 +119,7 @@ class Refs:
         self.by_ja: dict[str, list[tuple[str, str, str]]] = {}     # ja -> [(sc, tw, source)]
         for r in self.regional:
             for ja in r.get("ja", []):
-                self.by_ja.setdefault(nfkc(ja), []).append((r["sc"], r["tw"]["to"], "srwz-regional"))
+                self.by_ja.setdefault(nfkc(ja), []).append((r["sc"], r["to"], "srwz-regional"))
         for (tid, ja), sc in self.gloss["zh"].items():
             tw = self.gloss["zh-hant"].get((tid, ja))
             if tw:
@@ -113,7 +127,20 @@ class Refs:
         for ja, sc in self.m64["zh-Hans"].items():
             tw = self.m64["zh-Hant"].get(ja)
             if tw:
-                self.by_ja.setdefault(ja, []).append((sc, tw, "srw64"))
+                self.by_ja.setdefault(ja, []).append(
+                    (sc, self.hong_kong(tw), "srw64 (Taiwan form, Hong Kong derived)")
+                    if Z.REGION == "hk" else (sc, tw, "srw64"))
+
+    def hong_kong(self, tw: str) -> str:
+        """A Taiwan name in Hong Kong form: Z's name pairs (鋼彈 -> 高達, 薩克 -> 渣古 …), then
+        Z's Hong Kong character forms."""
+        out, held = tw, []
+        for a, b in self.tw_hk:
+            if a in out:
+                held.append(b)
+                out = out.replace(a, chr(0xF0000 + len(held) - 1))
+        out = out.translate(str.maketrans(HK_CHARS))
+        return re.sub("[\U000F0000-\U000FFFFD]", lambda m: held[ord(m.group()) - 0xF0000], out)
 
     def taiwan(self, ja: str, zh: str) -> tuple[str, str] | None:
         """(Taiwan form, source) of a reference that writes ``ja`` as ``zh`` in Simplified."""
@@ -193,12 +220,12 @@ def main() -> int:
     # parts Z writes only inside longer names (Z's 葛安·薩多·萊因弗多 for グエン・サード・ラインフォード;
     # this game says グエン・ラインフォード)
     for zh, tw, ja, why in EXTRA:
-        add("part", zh, tw, ja, why)
+        add("part", zh, refs.hong_kong(tw) if Z.REGION == "hk" else tw, ja, why)
     # other settled regional rows whose Simplified form the patch writes
     corpus = "\n".join(t for rel in Z.sources()
                        for _, t in Z.walk(json.loads((Z.ZH / rel).read_text(encoding="utf-8"))))
     for r in refs.regional:
-        sc, tw = r["sc"], r["tw"]["to"]
+        sc, tw = r["sc"], r["to"]
         if "/speaker-" in r["id"] or r["id"].startswith("spirit/"):
             continue                    # Z's own cast (スレイ, メール …): not this game's people
         if len(sc) >= 2 and sc in corpus and sc not in rows:
@@ -209,7 +236,7 @@ def main() -> int:
             r["zh_hant"] = r["zh_hant"].replace(long, short)
         if r["zh_hant"] == s2tw(zh):
             del rows[zh]
-    doc = {"_about": ("Taiwan forms of the names the patch shares with Super Robot Wars Z and Marchwind 64 "
+    doc = {"_about": ({"tw": "Taiwan", "hk": "Hong Kong"}[Z.REGION] + " forms of the names the patch shares with Super Robot Wars Z and Marchwind 64 "
                       "(same Simplified form, same Japanese). Written by build/zh_hant/make_names.py; "
                       "build/zh_hant/draft.py applies it when drafting. kind: name (a pilot / unit / weapon "
                       "name), part (a part of a full name), term (Z's regional name table). Rows whose "

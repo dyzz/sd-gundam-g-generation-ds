@@ -1,0 +1,17 @@
+{
+ "language": "zh-Hant",
+ "region": "HK",
+ "source": "data/zh/battle_system_menu.json",
+ "entries": [
+  {"key": "menu_labels[id=end_turn].text", "zh_hans_sha256": "1283a150cc42b67b6188f72fde991bdb19e8eb9f2e45c744e3557f6e2bac53e0", "status": "draft", "text": "回合結束"},
+  {"key": "menu_labels[id=save].text", "zh_hans_sha256": "a3030bf8f16dc63c6b277564c68f78a3be5abe5f2907c51826dee7184ff793fd", "status": "draft", "text": "儲存"},
+  {"key": "menu_labels[id=load].text", "zh_hans_sha256": "534cb3fa8fbf373f243bb2084a09f2e0a2506ae2ee1949a625ed59d26f3fc8cd", "status": "draft", "text": "讀取"},
+  {"key": "menu_labels[id=settings].text", "zh_hans_sha256": "df3d58c7d84b85f2037cdd20ffca0f386668645ea53008c11b0c8887182b0356", "status": "draft", "text": "設定"},
+  {"key": "menu_labels[id=full_map].text", "zh_hans_sha256": "7486185654d202e344c0af40536d4528be8a930764368fa08b45de6d8e458abd", "status": "draft", "text": "全體地圖"},
+  {"key": "menu_labels[id=win_conditions].text", "zh_hans_sha256": "e898c6bdb6adef17efaba1fc9835e2a0ea07951c28ab8b61d8a6903d8c30b7c6", "status": "draft", "text": "勝利條件"},
+  {"key": "menu_labels[id=unit_list].text", "zh_hans_sha256": "b0b3a3ab9f3d06d56a19dada353bcc10d46007618678daea3491506e9e5838f9", "status": "draft", "text": "部隊一覽"},
+  {"key": "prompt.text", "zh_hans_sha256": "ee306382683b8b5750c9765dbd3ad21dc4dbf53f26480814bade50f19485817c", "status": "draft", "text": "結束回合？"},
+  {"key": "confirmation.yes_text", "zh_hans_sha256": "b5141d3d19e9a04855acdb2dd5218b0924254b73d3cb663557ed0f9f73403750", "status": "draft", "text": "是"},
+  {"key": "confirmation.no_text", "zh_hans_sha256": "0c70665b6eb65f1aebf3b59f684ce52ed3473b2443ed4b4e0b815e2e9d66b8c2", "status": "draft", "text": "否"}
+ ]
+}

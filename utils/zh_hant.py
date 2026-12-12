@@ -1,4 +1,8 @@
-"""The Traditional Chinese (Taiwan) corpus: data/zh-hant/, parallel to data/zh/.
+"""The Traditional Chinese corpora: data/zh-hant/ (Taiwan) and data/zh-hant-hk/ (Hong Kong),
+parallel to data/zh/.  The environment variable ZH_HANT_REGION picks one (``tw``, the default, or
+``hk``); every build/zh_hant tool works on that one.  Like Super Robot Wars Z (corpus/zh-hant and
+corpus/zh-hant-hk), the two are independent text sets: Hong Kong is drafted with its own name and
+wording tables, then maintained by hand.
 
 Each data/zh JSON file with translated text has a counterpart data/zh-hant/<same path> holding
 only that text, one entry per string:
@@ -26,12 +30,17 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 ZH = REPO / "data/zh"
-HANT = REPO / "data/zh-hant"
+REGION = os.environ.get("ZH_HANT_REGION", "tw")
+if REGION not in ("tw", "hk"):
+    raise SystemExit(f"ZH_HANT_REGION={REGION!r}: tw or hk")
+CORPORA = {"tw": REPO / "data/zh-hant", "hk": REPO / "data/zh-hant-hk"}
+HANT = CORPORA[REGION]
 TABLES = HANT / "_tables"
 EXCLUDE = {"placements/relocation_ledger.json"}
 TEXT_KEYS = {"zh_text", "zh", "text", "lines", "source_zh", "draw", "ch", "render",
@@ -116,7 +125,7 @@ def load_corpus(rel: Path) -> dict:
     p = corpus_path(rel)
     if p.is_file():
         return json.loads(p.read_text(encoding="utf-8"))
-    return {"language": "zh-Hant", "region": "TW", "source": f"data/zh/{rel.as_posix()}", "entries": []}
+    return {"language": "zh-Hant", "region": REGION.upper(), "source": f"data/zh/{rel.as_posix()}", "entries": []}
 
 
 def save_corpus(rel: Path, doc: dict) -> None:

@@ -37,7 +37,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 from utils import zh_hant as Z  # noqa: E402
 
-WORK = REPO / "work" / "zh-hant"
+WORK = REPO / "work" / Z.HANT.name
 FONT = Z.HANT / "_font"
 
 
@@ -47,7 +47,9 @@ def clone(work: Path) -> None:
     work.mkdir(parents=True)
     for d in ("build", "utils", "data", "test"):
         subprocess.run(["cp", "-c", "-R", str(REPO / d), str(work / d)], check=True)
-    shutil.rmtree(work / "data/zh-hant")
+    for corpus in Z.CORPORA.values():
+        if (work / "data" / corpus.name).exists():
+            shutil.rmtree(work / "data" / corpus.name)
 
 
 # image text drawn at build time from atlas cells: its pinned output facts (tile count,
@@ -325,15 +327,32 @@ def reencode_dialogue(raw: bytes, simp: str, text: str, simp_cm, cm,
     sp, tp = [p for p, _ in body], pieces_of(t_tail)
     if "".join(sp) != s_tail:
         return None
-    out = bytearray()
-    for op, i1, i2, j1, j2 in SequenceMatcher(None, sp, tp, autojunk=False).get_opcodes():
-        if op == "equal":
-            out += b"".join(raw_ for _, raw_ in body[i1:i2])
-            continue
-        enc = encode_hanzi_two_byte("".join(tp[j1:j2]), cm)
-        if enc is None:
-            return None
-        out += enc
+    ops = SequenceMatcher(None, sp, tp, autojunk=False).get_opcodes()
+
+    def assemble(two_byte: bool) -> bytes | None:
+        out = bytearray()
+        for op, i1, i2, j1, j2 in ops:
+            if op == "equal":
+                out += b"".join(raw_ for _, raw_ in body[i1:i2])
+                continue
+            run = "".join(tp[j1:j2])
+            if two_byte:
+                enc = encode_hanzi_two_byte(run, cm)
+            else:                   # the shorter one-byte cells where the 2-byte ones do not fit
+                try:
+                    enc = T.encode(run, cm, surface="stage")
+                except ValueError:
+                    enc = None
+            if enc is None:
+                return None
+            out += enc
+        return bytes(out)
+
+    out = assemble(True)
+    if out is not None and len(head) + len(out) + 2 > len(raw):
+        out = assemble(False) or out
+    if out is None:
+        return None
     if not rows_fit(bytes(out)):
         again = rebreak(s_tail, t_tail)
         if not rewrap or again is None:
@@ -424,22 +443,49 @@ def reencode_pooled(raw: bytes, simp: str, text: str, simp_cm, cm) -> bytes | No
     return bytes(out) + bytes(len(raw) - len(out))
 
 
-def pooled_lines(work: Path, payload: bytes) -> list[str] | None:
-    """The pool-B strings an event_text record's lines point at (as materialized, trailing
-    {01} dropped), or None where a line is inline or points inside a string."""
+_BLOBS: dict[int, str] = {}
+
+
+def event_lines(work: Path, rec: dict, simp: str, text: str, tp, form: dict) -> None:
+    """An event_text record: its annotation (and inline payload lines) after the text."""
     from utils import text_codec as T
     base = T.BRIEFING_POINTER_RANGE[0]
-    blobs = {int(e["offset"], 16): e["text"] for e in json.loads(
-        (work / "data/zh/placements/briefing_blobs.json").read_text(encoding="utf-8"))["entries"]}
+    if not _BLOBS:
+        for b in json.loads((work / "data/zh/placements/briefing_blobs.json").read_text(
+                encoding="utf-8"))["entries"]:
+            t = b["text"]
+            while t.endswith("{01}"):
+                t = t[:-4]
+            _BLOBS[int(b["offset"], 16)] = t
+    raw = bytearray(bytes.fromhex(rec["payload_hex"]))
+    lines = list(T.iter_event_lines(bytes(raw)))
+    s_lines, t_lines = simp.split(" / "), text.split(" / ")
+    cell = lambda t: "".join(form.get(c, c) for c in t)      # noqa: E731
+    if not (len(lines) == len(s_lines) == len(t_lines)):
+        rec["zh"] = cell(simp)
+        return
     out = []
-    for _, _, ptr in T.iter_event_lines(payload):
-        if ptr is None or ptr - base not in blobs:
-            return None
-        t = blobs[ptr - base]
-        while t.endswith("{01}"):
-            t = t[:-4]
-        out.append(t)
-    return out
+    for (st, en, ptr), sl, tl in zip(lines, s_lines, t_lines):
+        if ptr is not None:
+            at = ptr - base
+            if at in _BLOBS:
+                out.append(_BLOBS[at])
+            else:               # inside a string: it draws that string's tail
+                import bisect
+                starts = sorted(_BLOBS)
+                i = bisect.bisect_right(starts, at) - 1
+                bt = _BLOBS[starts[i]] if i >= 0 else ""
+                out.append(next((c for c in (tl, cell(sl), sl) if bt.endswith(c)), cell(sl)))
+        elif sl == tl:
+            out.append(tl)
+        elif len(sl) == len(tl) and (new := tp.patch(bytes(raw[st:en]), sl, tl, True)) is not None:
+            raw[st:en] = new
+            out.append(tl)
+        else:
+            out.append(cell(sl))
+    h = bytes(raw).hex()
+    rec["payload_hex"] = h.upper() if any(c in "ABCDEF" for c in rec["payload_hex"]) else h
+    rec["zh"] = " / ".join(out)
 
 
 def repin_team_pool(work: Path, jp: str) -> int:
@@ -462,7 +508,154 @@ def repin_team_pool(work: Path, jp: str) -> int:
     return size
 
 
-def materialize(work: Path) -> dict:
+class Caves:
+    """Room in the resident name caves for a pilot/unit name whose text changed length.
+
+    A shorter name is NUL-padded in place when no pointer lands inside it; any other goes
+    to a new home: bytes the gates hold dead (gate bark_map_row_liveness, LESSONS G10) --
+    inside the bark id-map below 0x190000 (the name-pointer band), each byte a cell's
+    unread high half or the low half of a JP-zero cell whose row no battle slot can
+    carry (col 0 of every row), zero in the Simplified build, after a JP-zero byte (the
+    preceding terminator survives, gate placement_span_safety) and one byte clear of
+    every other string.  Every ``ptr`` naming the old home is re-aimed."""
+
+    BASE = 0x186000                     # resident_caves.json offsets are relative to this
+    TOP = 0x190000                      # unit/pilot name pointers must stay below 0x02190000
+
+    def __init__(self, work: Path, jp: str, zh: str):
+        import struct
+        sys.path.insert(0, str(work / "test"))
+        import run_static as RS         # noqa: E402  the gates' own liveness rules
+        ctx = RS.build_context(Path(zh), Path(jp))
+        self.RS, self.struct = RS, struct
+        self.aj, self.az = ctx["jp_a9"], ctx["a9"]
+        self.deployable = RS._deployable_cids(ctx)
+        self.doc_path = work / "data/zh/placements/resident_caves.json"
+        self.used = set()
+        for e in json.loads(self.doc_path.read_text(encoding="utf-8"))["entries"]:
+            o = self.BASE + int(e["offset"], 16)
+            self.used.update(range(o - 1, o + len(e["payload_hex"]) // 2 + 1))
+        spec = json.loads((work / "test/golden/arm9_allowed_regions.json").read_text(encoding="utf-8"))
+        self.windows = [(int(r["lo"], 16), int(r["hi"], 16)) for r in spec["regions"]]
+        self.forbidden = [(int(r["lo"], 16), int(r["hi"], 16)) for r in spec["forbidden"]]
+        self.moved: dict[int, int] = {}       # old string RAM -> new
+        self.added: list[dict] = []             # new resident_caves entries
+        self.ends: list[tuple[int, int]] | None = None
+
+    def dead(self, o: int) -> bool:
+        RS = self.RS
+        if not (RS.BARK_MAP_OFF <= o < self.TOP) or self.az[o] or o in self.used:
+            return False
+        if not any(lo <= o < hi for lo, hi in self.windows) or any(
+                lo <= o < hi for lo, hi in self.forbidden):
+            return False                # gate code_image_parity: annotated windows only
+        cell, b = divmod(o - RS.BARK_MAP_OFF, 4)
+        if b >= 2:
+            return True
+        row, col = divmod(cell, RS.BARK_COLS)
+        jp_u16 = self.struct.unpack_from("<H", self.aj, RS.BARK_MAP_OFF + cell * 4)[0]
+        return jp_u16 == 0 and (col == 0 or row not in self.deployable)
+
+    def take(self, n: int) -> int | None:
+        """A file offset for ``n`` bytes (NUL included), or None."""
+        o = max(self.RS.BARK_MAP_OFF, self.BASE) + 1    # inside the cave pool (offsets >= 0)
+        while o + n < self.TOP:
+            if self.aj[o - 1] == 0 and self.az[o - 1] == 0 and o - 1 not in self.used:
+                bad = next((k for k in range(o, o + n + 1) if not self.dead(k)), None)
+                if bad is None:
+                    self.used.update(range(o - 1, o + n + 1))
+                    return o
+                o = bad + 1
+            else:
+                o += 1
+        return None
+
+
+def reaim_pointers(work: Path, moved: dict[int, int]) -> int:
+    """Rewrite every ``ptr`` naming a moved string; the count of fields rewritten."""
+    if not moved:
+        return 0
+    n = 0
+
+    def walk(node):
+        nonlocal n
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if k == "ptr" and isinstance(v, str) and v.startswith("0x") and int(v, 16) in moved:
+                    node[k] = f"0x{moved[int(v, 16)]:X}"
+                    n += 1
+                else:
+                    walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+    for f in (work / "data/zh").rglob("*.json"):
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        before = n
+        walk(doc)
+        if n != before:
+            f.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return n
+
+
+def drop_vacated(work: Path, old: set[int]) -> int:
+    """Drop the placement entries of moved names that nothing reaches any more: their bytes
+    go back to what the Japanese image holds there."""
+    from utils import renderb_names as RN
+    live = {(t["pool"], t["index"]) for t in RN.targets(work / "data")}
+    n = 0
+    for stem in RN.POOLS:
+        path = work / f"data/zh/placements/{stem}.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        base = RN._pool_base(doc)
+        keep = [e for i, e in enumerate(doc["entries"])
+                if base + int(e["offset"], 16) not in old or (stem, i) in live]
+        if len(keep) != len(doc["entries"]):
+            n += len(doc["entries"]) - len(keep)
+            doc["entries"] = keep
+            path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return n
+
+
+def name_home(work: Path, caves: Caves, rec: dict, text: str) -> str | None:
+    """Room for ``text`` as the renderB name ``rec["ptr"]`` aims at (build/encode_renderb_names.py
+    encodes it there from this annotation, NUL-padded to the entry): the entry itself where it
+    is long enough, else a new resident-cave entry the pointer is re-aimed at.  The kind, or
+    None (no room)."""
+    from utils import renderb_names as RN
+    ptr = int(rec["ptr"], 16)
+    if ptr in caves.moved:
+        rec["ptr"] = f"0x{caves.moved[ptr]:X}"
+        return "names moved"
+    if caves.ends is None:
+        caves.ends = []
+        for stem in RN.POOLS:
+            doc = json.loads((work / f"data/zh/placements/{stem}.json").read_text(encoding="utf-8"))
+            base = RN._pool_base(doc)
+            caves.ends += [(base + int(e["offset"], 16), base + int(e["offset"], 16)
+                            + len(e["payload_hex"]) // 2) for e in doc["entries"]]
+    end = next((hi for lo, hi in caves.ends if lo <= ptr < hi), None)
+    if end is None or "{" in text:
+        return None
+
+    def width(ch: str) -> int:
+        try:
+            return len(RN.encode(ch, work / "data"))
+        except Exception:               # a glyph the regenerated face adds: one 2-byte token
+            return 2
+    need = sum(width(c) for c in text) + 1
+    if need <= end - ptr:
+        return "names in place"
+    at = caves.take(need)
+    if at is None:
+        return None
+    caves.added.append({"offset": f"0x{at - caves.BASE:X}", "text": text, "payload_hex": "00" * need})
+    caves.moved[ptr] = 0x02000000 + at
+    rec["ptr"] = f"0x{caves.moved[ptr]:X}"
+    return "names moved"
+
+
+def materialize(work: Path, caves: "Caves | None" = None) -> dict:
     form = cell_forms()
     tp = TokenPatcher()
     from utils import text_codec as T
@@ -478,7 +671,12 @@ def materialize(work: Path) -> dict:
         for e in Z.load_corpus(rel)["entries"]:
             parent, last = Z.locate(doc, e["key"])
             simp = parent[last]
-            if bios and e["text"] != simp:
+            if rel.as_posix() == "event_text.json":
+                # line by line: a pointer line draws its pool-B string as materialized, an
+                # inline line is patched in place or keeps its bytes
+                event_lines(work, parent, simp, e["text"], tp, form)
+                counts["taiwan" if parent[last] == e["text"] else "same_bytes"] += 1
+            elif bios and e["text"] != simp:
                 # a bio is encoded at build time: lay the Taiwan prose out anew
                 laid = relayout_bio(e["text"], bios, trad_cm)
                 parent[last] = laid or "".join(form.get(c, c) for c in simp)
@@ -489,6 +687,7 @@ def materialize(work: Path) -> dict:
                 counts["taiwan"] += 1
                 if e["text"] != simp and not rel.as_posix().startswith(ATLAS_ONLY):
                     tp.promote_text(simp, e["text"])
+                missed = False
                 if isinstance(parent, dict) and e["text"] != simp:
                     for h in HEX_FIELDS:
                         if isinstance(parent.get(h), str):
@@ -502,6 +701,15 @@ def materialize(work: Path) -> dict:
                                     counts["dialogue re-encoded"] = counts.get("dialogue re-encoded", 0) + 1
                             if new is not None:
                                 parent[h] = new.hex().upper() if any(ch in "ABCDEF" for ch in parent[h]) else new.hex()
+                            elif (h == "zh_hex" and last == "zh_text") or rel.as_posix() in (
+                                    "event_text.json", "placements/briefing_blobs.json"):
+                                missed = True       # a payload the game draws as stored
+                if missed:
+                    # a stored payload that could not take the new text keeps its bytes: the
+                    # annotation says what they draw
+                    parent[last] = "".join(form.get(c, c) for c in simp)
+                    counts["taiwan"] -= 1
+                    counts["same_bytes"] += 1
             elif (isinstance(parent, dict) and last == "zh_text" and isinstance(parent.get("zh_hex"), str)
                   and (got := reencode_dialogue(bytes.fromhex(parent["zh_hex"]), simp, e["text"], simp_cm, trad_cm))):
                 # stage dialogue: a fixed byte budget, so a line of another length still fits
@@ -509,12 +717,6 @@ def materialize(work: Path) -> dict:
                 parent["zh_hex"] = new.hex().upper() if any(ch in "ABCDEF" for ch in parent["zh_hex"]) else new.hex()
                 counts["taiwan"] += 1
                 counts["dialogue re-encoded"] = counts.get("dialogue re-encoded", 0) + 1
-            elif rel.as_posix() == "event_text.json" and (
-                    lines := pooled_lines(work, bytes.fromhex(parent["payload_hex"]))) is not None:
-                # every line points at the start of a pool-B string: the annotation is
-                # what those strings hold (Taiwan where theirs fitted)
-                parent[last] = " / ".join(lines)
-                counts["taiwan" if parent[last] == e["text"] else "same_bytes"] += 1
             elif (rel.as_posix() == "placements/briefing_blobs.json" and len(e["text"]) < len(simp)
                   and int(parent["offset"], 16) not in inner
                   and (new := reencode_pooled(bytes.fromhex(parent["payload_hex"]), simp, e["text"],
@@ -524,12 +726,26 @@ def materialize(work: Path) -> dict:
                 parent["payload_hex"] = new.hex().upper() if any(ch in "ABCDEF" for ch in parent["payload_hex"]) else new.hex()
                 counts["taiwan"] += 1
                 counts["pool strings re-encoded"] = counts.get("pool strings re-encoded", 0) + 1
+            elif (caves is not None and isinstance(parent, dict) and isinstance(parent.get("ptr"), str)
+                  and (home := name_home(work, caves, parent, e["text"])) is not None):
+                # a renderB name of another length, encoded from this text by the build
+                parent[last] = e["text"]
+                counts["taiwan"] += 1
+                counts[home] = counts.get(home, 0) + 1
             else:
                 parent[last] = "".join(form.get(c, c) for c in simp)
                 counts["same_bytes"] += 1
         if rel.as_posix() in PINNED_DRAWINGS:
             _unpin(doc)
         path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if caves is not None and caves.moved:
+        path = work / "data/zh/placements/resident_caves.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        doc["entries"] += caves.added
+        doc["entries"].sort(key=lambda x: int(x["offset"], 16))
+        path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        counts["name pointers re-aimed"] = reaim_pointers(work, caves.moved)
+        counts["old name homes dropped"] = drop_vacated(work, set(caves.moved))
     counts["payload tokens"] = tp.counts
     counts["moved to the ZH band"] = "".join(c for c, x in tp.trad.items() if x in tp.promoted.values())
     return counts, tp
@@ -593,18 +809,18 @@ def main() -> int:
     ap.add_argument("--fusion", required=True, type=Path,
                     help="fusion-pixel-12px-proportional-zh_hans.ttf")
     ap.add_argument("--muzai", required=True, type=Path, help="MuzaiPixel MZPXorig.ttf")
-    ap.add_argument("--out", type=Path, default=REPO / "sd-gundam-g-generation-zh-hant.nds")
+    ap.add_argument("--out", type=Path, default=REPO / f"sd-gundam-g-generation-{Z.HANT.name}.nds")
     args = ap.parse_args()
     rep = Z.check()
     if any(rep.values()):
         raise SystemExit("data/zh-hant is out of step with data/zh: run build/zh_hant/sync.py")
     jp, zh, mz, fp = (str(p.resolve()) for p in (args.jp, args.zh_rom, args.muzai, args.fusion))
     out = str(args.out.resolve())
-    first = str(WORK.parent / "zh-hant-pass1.nds")
+    first = str(WORK.parent / f"{Z.HANT.name}-pass1.nds")
 
     # pass 1: the Traditional text over the make_font code table
     clone(WORK)
-    counts, tp = materialize(WORK)
+    counts, tp = materialize(WORK, Caves(WORK, jp, zh))
     print("text:", counts)
     print("alias tokens re-aimed:", resolve_aliases(WORK, tp.promoted))
     cm = json.loads((FONT / "charmap.json").read_text(encoding="utf-8"))

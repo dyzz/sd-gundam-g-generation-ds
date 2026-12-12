@@ -1,0 +1,26 @@
+{
+ "language": "zh-Hant",
+ "region": "HK",
+ "source": "data/zh/files/graphics/3e3.json",
+ "entries": [
+  {"key": "solid_labels[id=header_system].text", "zh_hans_sha256": "5b50d7c4b5950dc523956237214f807de632f45334c3164d1e29956c7cfb03bd", "status": "draft", "text": "系統"},
+  {"key": "solid_labels[id=header_settings].text", "zh_hans_sha256": "df3d58c7d84b85f2037cdd20ffca0f386668645ea53008c11b0c8887182b0356", "status": "draft", "text": "設定"},
+  {"key": "transparent_labels[id=text_speed].text", "zh_hans_sha256": "de2d68efc17a25043804f24ffc7bf2c09ecbf1f6775f1e4bb036212cf85139de", "status": "draft", "text": "文字顯示速度"},
+  {"key": "transparent_labels[id=page_speed].text", "zh_hans_sha256": "94ccdd12290f1b0c3081ddc8b7dfa458df0794d9bb38a4285be994bdfac31d01", "status": "draft", "text": "畫面切換速度"},
+  {"key": "transparent_labels[id=message_skip].text", "zh_hans_sha256": "34fcbd5b70d9628edd3882f05d695c68f318a6b603ca99d7da9e7c3888badc87", "status": "draft", "text": "B鍵跳過消息"},
+  {"key": "transparent_labels[id=command_confirmation].text", "zh_hans_sha256": "790d1b396df9c4b907091f2cd8d8c0daaa4ef864ae621a6413c956e5b500e68d", "status": "draft", "text": "指令執行確認"},
+  {"key": "transparent_labels[id=battle_instruction].text", "zh_hans_sha256": "7c7910b469a626a99e4fb65b87077341088c36b780077bfe58ca2f269c6139b9", "status": "draft", "text": "戰鬥指示"},
+  {"key": "transparent_labels[id=other_battle_animation].text", "zh_hans_sha256": "c344d55d1c149437a863a6fe08813a40564b32bf2a7551ba3df64a82fb4b5599", "status": "draft", "text": "顯示我軍以外戰鬥動畫"},
+  {"key": "transparent_labels[id=own_battle_animation_new_game_plus].text", "zh_hans_sha256": "b13f4ececb7b667e7ed64ebcafa2ed02e3976b573114dbbf3ec3a2446f941212", "status": "draft", "text": "顯示我軍戰鬥動畫"},
+  {"key": "transparent_labels[id=text_speed_fast].text", "zh_hans_sha256": "2846d630557545178ae24585e720e03643d5c86d4c84d27c68f6fd875fed4f96", "status": "draft", "text": "快"},
+  {"key": "transparent_labels[id=text_speed_slow].text", "zh_hans_sha256": "42269e2627f4916c9bbe3c79fb3990ee7fb3f4af262364af36af2d186cadca92", "status": "draft", "text": "慢"},
+  {"key": "transparent_labels[id=page_speed_fast].text", "zh_hans_sha256": "2846d630557545178ae24585e720e03643d5c86d4c84d27c68f6fd875fed4f96", "status": "draft", "text": "快"},
+  {"key": "transparent_labels[id=page_speed_slow].text", "zh_hans_sha256": "42269e2627f4916c9bbe3c79fb3990ee7fb3f4af262364af36af2d186cadca92", "status": "draft", "text": "慢"},
+  {"key": "button_groups[id=toggle_values].buttons[0].text", "zh_hans_sha256": "39eae64cfc41ef3799b26df62f0ed79349b73501c822ae02b31c86417b3fd4da", "status": "draft", "text": "開"},
+  {"key": "button_groups[id=toggle_values].buttons[1].text", "zh_hans_sha256": "5d0ae622f61f8ebf1e88af1f321cb116c594d1be3d0583a91ed4fb471e414ca5", "status": "draft", "text": "關"},
+  {"key": "button_groups[id=battle_instruction_values].buttons[0].text", "zh_hans_sha256": "2bff8860438c587a05cbb172c8b890e62e39ebac14725312e584f11998daae97", "status": "draft", "text": "個別"},
+  {"key": "button_groups[id=battle_instruction_values].buttons[1].text", "zh_hans_sha256": "6a85ccf586ba4c9387e7cadb5a0bcd0bb524ed0ea6ad43215f12abf6ebe5b6b1", "status": "draft", "text": "近戰"},
+  {"key": "button_groups[id=battle_instruction_values].buttons[2].text", "zh_hans_sha256": "fbe878295afd2717ff40aef82df3604514e006ef1a24fe66f4438239e22eaa43", "status": "draft", "text": "射擊"},
+  {"key": "pointed_labels[id=confirm].text", "zh_hans_sha256": "fac2a67ad87807c4112af2b9201ef929d8c1c80214a6ad5198423398369371a4", "status": "draft", "text": "確定"}
+ ]
+}

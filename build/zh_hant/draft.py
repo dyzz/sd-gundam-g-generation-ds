@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Draft the Taiwan corpus (data/zh-hant/) from the Simplified text: a one-time bootstrap.
+"""Draft the Taiwan corpus (data/zh-hant/) — or, with ZH_HANT_REGION=hk, the Hong Kong corpus
+(data/zh-hant-hk/, its own name and wording tables, then Z's Hong Kong character forms) — from the
+Simplified text: a one-time bootstrap.
 
 Per string (utils/zh_hant.py):
 1. a string with kana in it (Japanese data the patch keeps) is copied as is;
@@ -54,6 +56,10 @@ class Drafter:
             self.by_first.setdefault(name[0], []).append(name)
         terms = json.loads((Z.TABLES / "terms.json").read_text(encoding="utf-8"))
         self.rules = [(r["old"], r["new"]) for r in terms["rules"]]
+        # Hong Kong: Z's Hong Kong character forms, last, on the whole string (names included)
+        hk = Z.TABLES / "hk_characters.json"
+        self.forms = (str.maketrans(json.loads(hk.read_text(encoding="utf-8"))["map"])
+                      if Z.REGION == "hk" else None)
         self.used: Counter = Counter()
         # a string with kana is a stage script block (its bytes decode as kana) or a line
         # the Simplified text keeps in Japanese: each character the Simplified code table
@@ -157,7 +163,8 @@ class Drafter:
             pieces.append(conv[last:p] + tok)
             last = p
         pieces.append(conv[last:])
-        return re.sub("[\U000F0000-\U000FFFFD]", lambda m: held[ord(m.group()) - HOLD], "".join(pieces))
+        out = re.sub("[\U000F0000-\U000FFFFD]", lambda m: held[ord(m.group()) - HOLD], "".join(pieces))
+        return out.translate(self.forms) if self.forms else out
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
