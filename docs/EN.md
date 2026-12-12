@@ -192,6 +192,29 @@ entries are kept, including the font1 code table at 0x02133EC4.
 On 2026-12-12 this gave 1,761 macros (14,464 B) and 56,674 uses. `_STG21A` came to 77,689 B,
 1,159 B under the cap.
 
+## Unit and weapon names, ID cut-ins
+
+**Names.** `data/en/names.json` holds one entry per distinct Japanese unit or weapon name
+(232 and 228, from the recomp). Every font0 name pointer is re-aimed: pilot char-DB +4, unit
+master table +0 and the weapon sub-records (562 + 675 + 2,078 sites).
+* Each field is checked as the game's renderB surfaces see it. The box is opaque and the
+  trampoline draws a 12 px cell from its pen, so the last cell's pen x + 12 must stay within
+  the field: pilot 80 px / 10 codes, unit 104 / 13, weapon 96 / 12.
+* `UNIT_RULES`, `WEAPON_RULES` and `PLATE_RULES` shorten a name until it fits. A `short` in
+  an entry overrides them.
+* A Simplified name string is reused when every pointer into it is a re-aimed site. Adjacent
+  strings merge. Unit and pilot names stay below 0x02190000; weapon names may go above.
+* Multi-letter cells are picked by use, a name's cells weighing 20 dialogue uses. A name
+  that stops fitting keeps the cells it was fitted with.
+
+**ID cut-ins.** `data/en/cutins.json` holds the 942 1dc.bin records (623 by record, 319 by
+the same Japanese). Each is reflowed like dialogue and uses the macros.
+* `IDCmd_PlayCutIn` copies a page into `msg[0x40]`, so a page plus its separators must stay
+  within 64 B. A page that does not fit becomes one row a page.
+* `IDCmdTalk_GetTextSize` returns a u8, so a record must stay within 255 B.
+* The offset table (0x0216EEA8) and size word are derived from the rebuilt file.
+* The dictionary liveness scan leaves out files the English rewrites (`ENGLISH_FILES`).
+
 ## Gates
 
 `build/en/check_rom.py` reads everything back from the built ROM:
@@ -204,7 +227,8 @@ On 2026-12-12 this gave 1,761 macros (14,464 B) and 56,674 uses. `_STG21A` came 
 | `en_dict` | no kept text reaches a macro entry (live set recomputed from the built ROM, never larger than the Simplified ROM's); every live entry keeps its offset and bytes; every macro reads back as its phrase; English rows reference macros only |
 | `en_dialogue_rows` | every laid-out block is in its stage file; every row, with macros expanded through the ROM's own dictionary, reads back as its laid-out text, is ≤ 216 px (by the ROM's own table) and ≤ 32 codes; ≤ 2 rows a page |
 | `en_choices` | option count equals the JP's, each in `0C … 0D`, each ≤ 192 px |
-| `en_names` | each translated char-DB pointer < 0x02190000 and decodes to its plate string, two-byte cells only, ≤ 80 px, ≤ 10 codes |
+| `en_cutins` | 1dc.bin matches its offset table and size word; every English record reads back as its rows; pages fit `msg[0x40]`; records ≤ 255 B |
+| `en_names` | every re-aimed pilot / unit / weapon pointer: in its band, decodes to its fitted text, two-byte cells only, last cell's pen x + 12 within the field |
 | `en_stage_cap` | every stage file ≤ 0x13400 |
 
 ## Last build (2026-12-12)
@@ -245,9 +269,9 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 ## Not yet English
 
 * event text and briefings;
-* battle barks and cut-ins;
+* battle barks (0.bin, 1.bin, 1dd, 1de, c4f; 13,208 runs, about 9,100 distinct Japanese lines, the recomp has about 290);
 * bios;
-* unit, weapon and ID names;
+* ID names (636), summaries (120) and details: the 64 px / 8-code ID surfaces need short forms; the BackStage 1db descriptions (5 lines × 9 codes);
 * every menu.
 
 Each of these needs its own pass, because each surface has its own width.
