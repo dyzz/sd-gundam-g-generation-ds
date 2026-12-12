@@ -271,6 +271,33 @@ codes in 80 px columns.
   0x2404 slot. Records that do not fit go to a name region; both table copies hold
   (RAM - reader base) mod 2**32 for them.
 
+## Skill, special-defence and terrain names; the other effect banks
+
+**Names.** `data/en/ui_names.json` holds an English name (and a `short` form where needed)
+for each JP pilot skill, special defence and terrain name. The build re-aims every pointer
+site in the four tables (`UI_FAMILIES` in `build_rom.py`); each site takes the first form
+that fits its readers:
+* pilot skills (0xFC648, stride 0x20, 474 sites): 9 codes in 80 px columns
+  (`mui_H` 0x0203E9EC, `bs_H`), so ≤ 72 px / 9 codes;
+* special defences (0xE71B0, stride 0x1C, 227 sites): drawn with 0x14 codes from x 0x18
+  (`mui_D` 0x02037CEC, `bs_H`), so ≤ 160 px / 20 codes;
+* `g_SpDefNames` (0x1B60DC, 18 words): the battle scene finds a unit's special defence by
+  `memcmp(name, g_SpDefNames[i], 4)` (`bsc_D`). Both tables point at the same English
+  strings, and the first 4 encoded bytes of every name must be unique (build and gate);
+* terrain (`g_TerrainTable` 0xE6D70, stride 0x10, 67 sites): `TextSprite_RenderSub(1, 0xC,
+  ...)`, mode0, 12 tiles, so ≤ 96 px / 12 codes.
+
+**Effect banks.** 1da (ID-ability cards), 1df (mecha special abilities) and 1e0
+(special-defence descriptions) are written the same way as 1db (`BANKS` in `build_rom.py`).
+* `data/en/effect_banks.json` maps each JP record (its lines joined by " / ") to English
+  lines, and each record index to its JP key.
+* Budgets: 1da 6 lines of 72 px / 9 codes; 1df 2 lines and 1e0 3 lines of 208 px / 26
+  codes (`Text_DrawStringBuffered(..., 0x1A)` from x 0x18).
+* Status-screen slots, which each file fills exactly: 1e0 0x440, 1df 0xD10, 1db 0x2404, 1da
+  0xFCC. Records that do not fit go to a name region, as for 1db.
+* Review: 自軍総ダメージ is read as damage taken (the SEED / ZZ triggers); 射撃攻撃力 is
+  "Shot Atk" on the cards; 全弾発射 is "Full Burst".
+
 ## Battle barks and their weapon names
 
 **Files and records.** Barks live in 0.bin (23 lines per character), 1.bin (battle-demo
@@ -335,8 +362,8 @@ flagged:
 | `en_cutins` | 1dc.bin matches its offset table and size word; every English record reads back as its rows; pages fit `msg[0x40]`; records ≤ 255 B |
 | `en_iddetails` | every map-menu detail read through DETAIL_OFFTAB (macros expanded) equals its lines; ≤ 3 lines, each ≤ 208 px and ≤ 32 codes |
 | `en_barks` | 31e keeps JP's index, every name reads back, size word; each bark file matches its table count and size word, records within their readers, c4f / 1dd within their buffers, textless records unchanged; walked as `BtlLine_Next` does, every segment keeps its face and plate and reads back as its laid-out rows; ≤ 2 rows a page; a page with the longest weapon name fits `line[0x80]`; a row with it ≤ 216 px / 32 codes |
-| `en_command_boxes` | 1db.bin is 0x2404 B; through both reader tables every didx reads back its five lines (file or ARM9), two-byte cells, each line ≤ 72 px / 9 codes |
-| `en_names` | every re-aimed pilot / unit / weapon / ID-name / ID-summary pointer: in its band, decodes to its fitted text, two-byte cells only, last cell's pen x + 12 within the field; ID names within `id_ok` on every truncating surface |
+| `en_effect_banks` | 1da / 1db / 1df / 1e0 each fill their status-screen slot; through both reader tables every record reads back its laid-out lines (file or ARM9), two-byte cells, each line ≤ 72 px / 9 codes (1da, 1db) or 208 px / 26 codes (1df, 1e0) |
+| `en_names` | every re-aimed pilot / unit / weapon / ID-name / ID-summary / skill / special-defence / terrain pointer: in its band, decodes to its fitted text, two-byte cells only, last cell's pen x + 12 within the field; ID names within `id_ok` on every truncating surface; the 18 `g_SpDefNames` entries differ in their first 4 bytes, and every special-defence name matches one |
 | `en_stage_cap` | every stage file ≤ 0x13400 |
 
 ## Last build (2026-12-12)
@@ -378,7 +405,9 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 * event text and briefings;
 * bios;
-* every menu.
+* menu labels (`ui.json` labels), win / lose conditions, stage titles, team attacks, hangar
+  parts, gallery, the free-battle / dev-tree / sound lists;
+* image text (graphics files, OBJ / pack / sprite / italic labels).
 
 Each of these needs its own pass, because each surface has its own width.
 

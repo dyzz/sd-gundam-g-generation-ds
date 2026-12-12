@@ -174,14 +174,33 @@ def load_id_details(face) -> dict[int, list[str]]:
             if e["status"] in USED and e["text"].strip()}
 
 
-BOX_PX, BOX_CODES, BOX_LINES = 72, 9, 5     # 1db: five lines of 9 renderB codes, 80 px columns
-BOX_SLOT = 0x2404                            # status screen: 1db at +0x1154, 1da from +0x3558
+# effect banks: file -> (lines per record, px, codes, status-screen slot). The status screen loads
+# 1e0 +4, 1df +0x444, 1db +0x1154, 1da +0x3558, a live buffer from +0x4524 (utils/extract/layout);
+# 1e0 / 1df are also boot-resident back to back (0x023594EC / 0x0235992C). Readers: 1da / 1db
+# columns of 9 renderB codes (mui_H 0x0203E9EC, bs_H 0x02055698), 1df / 1e0 rows of 0x1A codes
+# from x 0x18 (mui_D 0x02037BF8 / 0x02037CEC, bs_H).
+BANKS = {
+    "1da.bin": (6, 72, 9, 0x4524 - 0x3558),
+    "1db.bin": (5, 72, 9, 0x3558 - 0x1154),
+    "1df.bin": (2, 208, 26, 0x1154 - 0x444),
+    "1e0.bin": (3, 208, 26, 0x444 - 4),
+}
 
 
-def load_command_boxes() -> dict[int, list[str]]:
-    """didx -> the five English lines of its 1db box"""
+def load_effect_banks() -> dict[str, dict[int, list[str]]]:
+    """bank -> record -> its English lines (1db from command_effects.json, line by line; the
+    others from effect_banks.json, record text by record text)"""
     doc = json.loads((EN / "command_effects.json").read_text())
-    return {int(k): [doc["lines"][x] if x else "" for x in v] for k, v in doc["records"].items()}
+    out = {"1db.bin": {int(k): [doc["lines"][x] if x else "" for x in v] for k, v in doc["records"].items()}}
+    for f, d in json.loads((EN / "effect_banks.json").read_text())["banks"].items():
+        out[f] = {int(k): d["texts"][jp] for k, jp in d["records"].items()}
+    for f, recs in out.items():
+        n = BANKS[f][0]
+        for k, v in recs.items():
+            if len(v) > n:
+                raise SystemExit(f"{f} #{k}: {len(v)} lines, the reader draws {n}")
+            recs[k] = v + [""] * (n - len(v))
+    return out
 
 
 BARK_WEAPON_PX, BARK_WEAPON_CODES = 144, 20    # a 31e name: two thirds of a 216 px row
@@ -207,6 +226,39 @@ def load_bark_weapons(face, g, jrom) -> dict[int, str]:
         if not T.name_fits(face, t, BARK_WEAPON_PX, BARK_WEAPON_CODES):
             raise SystemExit(f"31e {jp!r}: {t!r} over {BARK_WEAPON_PX} px")
         out[off] = t
+    return out
+
+
+UI_FAMILIES = {   # kind -> (table start, end, stride, px, codes); decomp readers in docs/EN.md
+    "skill": (0xFC648, 0x108E48, 0x20, 72, 9),          # 配属 / hangar columns, 9 codes
+    "spdef": (0xE71B0, 0xEC994, 0x1C, 160, 20),         # unit info SPECIAL, 0x14 codes
+    "spdef_cmp": (0x1B60DC, 0x1B60DC + 4 * 18, 4, 160, 20),   # g_SpDefNames, memcmp'd 4 bytes
+    "terrain": (0xE6D70, 0xE6D70 + 68 * 0x10, 0x10, 96, 12),  # map terrain bar, 12 tiles
+}
+
+
+def load_ui_names(face, jrom) -> dict[int, tuple[str, str, int, int]]:
+    """pointer site -> (kind, English, px, codes) for the skill, special-defence and terrain
+    tables (data/en/ui_names.json, by the JP string the site held)"""
+    doc = json.loads((EN / "ui_names.json").read_text())["entries"]
+    en = {e["key"]: e for e in doc}
+    jp_str = {int(p["ptr"], 16): p["text"]
+              for p in json.loads((JP / "ui.json").read_text())["pointer_strings"]}
+    a9 = bytes(jrom.arm9)
+    out = {}
+    for kind, (start, end, stride, px, codes) in UI_FAMILIES.items():
+        fam = "spdef" if kind == "spdef_cmp" else kind
+        for site in range(start, end, stride):
+            ptr = struct.unpack_from("<I", a9, site)[0]
+            if ptr not in jp_str:
+                continue                    # 0 / dummy records
+            e = en.get(f"{fam}:{jp_str[ptr]}")
+            if e is None:
+                raise SystemExit(f"{kind} site 0x{site:X}: no English for {jp_str[ptr]!r}")
+            t = next((x for x in (e["text"], e.get("short")) if x and T.name_fits(face, x, px, codes)), None)
+            if t is None:
+                raise SystemExit(f"{kind} {jp_str[ptr]!r}: neither form fits {px} px / {codes} codes")
+            out[site] = (fam, t, px, codes)
     return out
 
 
@@ -435,12 +487,13 @@ def build(args, held: dict[str, dict]) -> dict:
             sites[site] = ("pilot", p, T.PLATE_PX, T.PLATE_CODES)
     sites.update(load_unit_weapon_names(face))
     sites.update(load_id_summaries(face))
+    sites.update(load_ui_names(face, jrom))
     details = load_id_details(face)
     detail_lines = [r for rows in details.values() for r in rows]
     id_lines = load_id_names()
     id_texts = sorted(set(id_lines.values()))
-    boxes = load_command_boxes()
-    box_lines = sorted({ln for v in boxes.values() for ln in v if ln})
+    banks = load_effect_banks()
+    bank_lines = {(ln, BANKS[f][1], BANKS[f][2]) for f, recs in banks.items() for v in recs.values() for ln in v if ln}
     g = GameROM(str(args.jp))
     bark_recs = BK.jp_records(g, jrom)
     barks = load_barks()
@@ -458,8 +511,8 @@ def build(args, held: dict[str, dict]) -> dict:
     free1 = free_one_byte(bytes(arm9.b), jrom, english)
     paragraphs = ([T.normalize(t) for st in stages.values() for t in st.values()] + list(cutins.values())
                   + detail_lines + [" ".join(t.split(BK.W)) for t in barks.values()] + list(wnames.values()))
-    names_list = sorted({t for _k, t, _p, _c in sites.values()} | set(box_lines))
-    fits = [(t, px, codes) for _k, t, px, codes in sites.values()] + [(t, BOX_PX, BOX_CODES) for t in box_lines]
+    names_list = sorted({t for _k, t, _p, _c in sites.values()} | {t for t, _p, _c in bank_lines})
+    fits = [(t, px, codes) for _k, t, px, codes in sites.values()] + sorted(bank_lines)
     inv = inventory(face, paragraphs)
     for _ in range(3):        # the most used cells take the one-byte codes; re-split, repeat
         face.one_byte = frozenset(c for c, _n in inv.most_common(len(free1)))
@@ -628,22 +681,26 @@ def build(args, held: dict[str, dict]) -> dict:
     stats["details"] = len(det_report)
     detail_free = {"primary": pools[0][1] - pools[0][0], "overflow": pools[1][1] - pools[1][0]}
 
-    # ---- 1db ID-command boxes: one record per didx (five lines, each closed by 00 03), the
-    # records the IDCmdTable never reaches share one empty box; identical boxes share bytes; what
+    # ---- effect banks (1da / 1db / 1df / 1e0): one record per index (its lines each closed by
+    # 00 03), records with no English share one empty record; identical records share bytes; what
     # does not fit the file slot goes to a name region, its words (RAM - reader base) mod 2**32
-    box_recs: dict[int, bytes] = {}
-    for didx in range(XL.EFFECT_BANK_RECORDS["1db.bin"]):
-        lines = boxes.get(didx, [""] * BOX_LINES)
-        rec = b"".join(plain(ln, False) + b"\0\x03" for ln in lines)
-        box_recs[didx] = rec + bytes(-len(rec) % 4)
-    box_file, box_at, box_moved = bytearray(), {}, {}
-    for rec in sorted(set(box_recs.values()), key=lambda r: (len(r), r)):
-        if len(box_file) + len(rec) <= BOX_SLOT:
-            box_at[rec] = len(box_file)
-            box_file += rec
-        else:
-            box_moved[rec] = f"\x021db:{len(box_moved)}"
-    stats["command_boxes"] = len(boxes)
+    bank_recs: dict[str, dict[int, bytes]] = {}
+    bank_file: dict[str, bytearray] = {}
+    bank_at: dict[str, dict[bytes, int]] = {}
+    bank_moved: dict[str, dict[bytes, str]] = {}
+    for f, (n, _px, _codes, slot) in BANKS.items():
+        recs = bank_recs[f] = {}
+        for k in range(XL.EFFECT_BANK_RECORDS[f]):
+            rec = b"".join(plain(ln, False) + b"\0\x03" for ln in banks[f].get(k, [""] * n))
+            recs[k] = rec + bytes(-len(rec) % 4)
+        bank_file[f], bank_at[f], bank_moved[f] = bytearray(), {}, {}
+        for rec in sorted(set(recs.values()), key=lambda r: (len(r), r)):
+            if len(bank_file[f]) + len(rec) <= slot:
+                bank_at[f][rec] = len(bank_file[f])
+                bank_file[f] += rec
+            else:
+                bank_moved[f][rec] = f"\x02{f}:{len(bank_moved[f])}"
+    stats["effect_bank_records"] = {f: len(v) for f, v in banks.items()}
 
     # ---- names
     def key(kind: str, t: str) -> str:
@@ -652,21 +709,26 @@ def build(args, held: dict[str, dict]) -> dict:
     blobs = {p: enc(p, one_byte=False) + b"\0" for p in {t for k, t, _p, _c in sites.values() if k != "idname"}}
     for t, cells in id_cells.items():
         blobs[key("idname", "".join(cells))] = b"".join(cell(c, False) for c in cells) + b"\0"
-    for rec, k in box_moved.items():
-        blobs[k] = rec
+    for moved in bank_moved.values():
+        for rec, k in moved.items():
+            blobs[k] = rec
     regions = name_regions(bytes(arm9.b), ZH, bytes(jrom.arm9), cave_free, set(sites), pools[1][0])
     low = {key(k, t) for k, t, _p, _c in sites.values() if k != "weapon"}
     at = place_names(arm9, blobs, regions, low)
+    spdef_heads = {blobs[key("spdef", t)][:4]: t for k, t, _p, _c in sites.values() if k == "spdef"}
+    if len(spdef_heads) != len({t for k, t, _p, _c in sites.values() if k == "spdef"}):
+        raise SystemExit("two special-defence names share their first 4 bytes (bsc_D memcmp)")
     for site, (kind, p, _px, _codes) in sites.items():
         k = key(kind, p)
         struct.pack_into("<I", arm9.b, site, RAM + at[k])
         assert kind == "weapon" or RAM + at[k] + len(blobs[k]) <= NAME_BAND
-    zrom.setFileByName("1db.bin", bytes(box_file) + bytes(BOX_SLOT - len(box_file)))
-    for tab, base in zip(XL.EFFECT_BANK_OFFTABS["1db.bin"], XL.EFFECT_BANK_BASES["1db.bin"]):
-        for didx, rec in box_recs.items():
-            word = box_at[rec] if rec in box_at else (RAM + at[box_moved[rec]] - base) % 2**32
-            struct.pack_into("<I", arm9.b, tab + 4 * (1 + didx), word)
-        struct.pack_into("<I", arm9.b, tab + 4 * (1 + len(box_recs)), len(box_file))
+    for f, (_n, _px, _codes, slot) in BANKS.items():
+        zrom.setFileByName(f, bytes(bank_file[f]) + bytes(slot - len(bank_file[f])))
+        for tab, base in zip(XL.EFFECT_BANK_OFFTABS[f], XL.EFFECT_BANK_BASES[f]):
+            for k, rec in bank_recs[f].items():
+                word = bank_at[f][rec] if rec in bank_at[f] else (RAM + at[bank_moved[f][rec]] - base) % 2**32
+                struct.pack_into("<I", arm9.b, tab + 4 * (1 + k), word)
+            struct.pack_into("<I", arm9.b, tab + 4 * (1 + len(bank_recs[f])), len(bank_file[f]))
 
     # ---- battle barks (utils/en_barks): every record rebuilt from its JP segments, the files
     # repacked, their arm9 offset tables and resource-size words rewritten; 31e's names
@@ -831,7 +893,8 @@ def build(args, held: dict[str, dict]) -> dict:
         "detail_pool_free": detail_free,
         "bark_files": bark_sizes, "bark_weapon_names": {"names": len(wnames), "file": len(f31e),
                                                          "max_px": wide[1], "max_bytes": wmax},
-        "command_box_file": {"bytes": len(box_file), "slot": BOX_SLOT, "moved": len(box_moved)},
+        "effect_bank_files": {f: {"bytes": len(bank_file[f]), "slot": BANKS[f][3], "moved": len(bank_moved[f])}
+                              for f in BANKS},
         "id_names": {"records": len(id_lines), "lines": len(id_cells),
                      "whole_on": {N: sum(len("".join(c)) == len(t) and len(c) <= N
                                          for t, c in id_cells.items()) for N in T.ID_SURFACES}},
@@ -852,7 +915,7 @@ def build(args, held: dict[str, dict]) -> dict:
         "macros": {str(i): ph for ph, i in sorted(macro_id.items(), key=lambda kv: kv[1])},
         "stage_bytes": per_stage, "blocks": report_blocks, "cutins": cut_report,
         "details": det_report,
-        "command_boxes": {str(d): v for d, v in sorted(boxes.items())},
+        "effect_banks": {f: {str(k): v for k, v in sorted(recs.items())} for f, recs in banks.items()},
         "barks": bark_report, "bark_weapons": {f"0x{o:X}": t for o, t in sorted(wnames.items())},
         "id_names": {t: T.id_shown(face, c) for t, c in sorted(id_cells.items())},
     }, ensure_ascii=False, indent=0))

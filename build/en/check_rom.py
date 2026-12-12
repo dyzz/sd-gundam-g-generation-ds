@@ -28,9 +28,10 @@ literals, the atlas cells, the stage files and the char-DB.
                     unchanged; walked as BtlLine_Next does, each segment keeps its face and
                     plate and reads back as its laid-out rows; <= 2 rows a page, a page with the
                     longest weapon name within BtlLine.line[0x80], a row with it <= 216 px / 32 codes
-  en_command_boxes  1db.bin fills its 0x2404 status-screen slot; through both reader tables every
-                    didx reads back its five laid-out lines (file or ARM9), two-byte cells, each
-                    line's last pen + 12 <= 72 px and <= 9 codes
+  en_effect_banks   1da / 1db / 1df / 1e0 each fill their status-screen slot; through both reader
+                    tables every record reads back its laid-out lines (file or ARM9; 6 / 5 / 2 / 3),
+                    two-byte cells, each line's last pen + 12 <= 72 px / 9 codes (1da, 1db) or
+                    208 px / 26 codes (1df, 1e0)
   en_names          every re-aimed font0 name (pilot char-DB +4, unit master +0, weapon
                     sub-records, ID summary +8): pointer < 0x02190000 (weapons: inside the ARM9),
                     decodes to its fitted text, two-byte
@@ -61,7 +62,7 @@ from utils.extract.walkers import bark_offsets, weapon_list_index  # noqa: E402
 from utils import en_text as T  # noqa: E402
 from utils.extract import layout as XL  # noqa: E402
 sys.path.insert(0, str(REPO / "build/en"))
-from build_rom import (ADV_SITES, ATLAS_OFF, CAVE0, CAVE1, CELL,  # noqa: E402
+from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, CAVE0, CAVE1, CELL,  # noqa: E402
                        LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
                        TOKEN_BASE, bl, free_one_byte)
 
@@ -268,6 +269,16 @@ def main(argv=None) -> int:
     for k in sorted(seen - set(macros)):
         fail("en_dict", f"English details reference entry {k}, not a macro")
 
+    # ---- the battle scene finds a unit's special defence by memcmp(name, g_SpDefNames[i], 4)
+    cmp_ptrs = [struct.unpack_from("<I", a, 0x1B60DC + 4 * i)[0] for i in range(18)]
+    heads = [a[p - RAM:p - RAM + 4] for p in cmp_ptrs]
+    if len(set(heads)) != len(heads):
+        fail("en_names", "two g_SpDefNames entries share their first 4 bytes")
+    for site in range(0xE71B0, 0xEC994, 0x1C):
+        p = struct.unpack_from("<I", a, site)[0]
+        if RAM <= p < RAM + len(a) and f"0x{site:X}" in lay["name_sites"] and a[p - RAM:p - RAM + 4] not in heads:
+            fail("en_names", f"special defence at 0x{site:X} matches no g_SpDefNames entry")
+
     # ---- battle barks and 31e, through the English tables
     res["en_barks"] = []
     g = GameROM(str(args.jp))
@@ -363,37 +374,38 @@ def main(argv=None) -> int:
             if gi != len(got):
                 fail("en_barks", f"{f} #{i}: {len(got) - gi} pages left over")
 
-    # ---- 1db ID-command boxes, through both reader tables
-    res["en_command_boxes"] = []
-    box = bytes(rom.getFileByName("1db.bin"))
-    if len(box) != 0x2404:
-        fail("en_command_boxes", f"1db.bin is {len(box)} B, its status-screen slot 0x2404")
-    for tab, base in zip(XL.EFFECT_BANK_OFFTABS["1db.bin"], XL.EFFECT_BANK_BASES["1db.bin"]):
-        for didx in range(XL.EFFECT_BANK_RECORDS["1db.bin"]):
-            w = struct.unpack_from("<I", a, tab + 4 * (1 + didx))[0]
-            if w < len(box):
-                src, o = box, w
-            else:
-                ram = (base + w) % 2**32
-                if not RAM <= ram < RAM + len(a):
-                    fail("en_command_boxes", f"didx {didx} @0x{tab:X}: word 0x{w:X} lands at 0x{ram:08X}")
-                    continue
-                src, o = a, ram - RAM
-            got = []
-            for _ in range(5):
-                e = o
-                while not (src[e] == 0 and src[e + 1] == 3):
-                    e += 2 if src[e] >= 0xE0 else 1
-                toks = tokens(src[o:e])
-                if any(t < 0xE0 for t in toks):
-                    fail("en_command_boxes", f"didx {didx}: a one-byte code in a font0 box")
-                if toks and (sum(adv(t) for t in toks[:-1]) + 12 > 72 or len(toks) > 9):
-                    fail("en_command_boxes", f"didx {didx}: a line over 72 px / 9 codes")
-                got.append("".join(cell_of.get(t, "?") for t in toks))
-                o = e + 2
-            want = lay["command_boxes"].get(str(didx), [""] * 5)
-            if got != want:
-                fail("en_command_boxes", f"didx {didx}: reads back {got!r}, laid out {want!r}")
+    # ---- effect banks (1da / 1db / 1df / 1e0), through both reader tables
+    res["en_effect_banks"] = []
+    for f, (nlines, px_cap, code_cap, slot) in BANKS.items():
+        box = bytes(rom.getFileByName(f))
+        if len(box) != slot:
+            fail("en_effect_banks", f"{f} is {len(box)} B, its status-screen slot 0x{slot:X}")
+        for tab, base in zip(XL.EFFECT_BANK_OFFTABS[f], XL.EFFECT_BANK_BASES[f]):
+            for k in range(XL.EFFECT_BANK_RECORDS[f]):
+                w = struct.unpack_from("<I", a, tab + 4 * (1 + k))[0]
+                if w < len(box):
+                    src, o = box, w
+                else:
+                    ram = (base + w) % 2**32
+                    if not RAM <= ram < RAM + len(a):
+                        fail("en_effect_banks", f"{f} #{k} @0x{tab:X}: word 0x{w:X} lands at 0x{ram:08X}")
+                        continue
+                    src, o = a, ram - RAM
+                got = []
+                for _ in range(nlines):
+                    e = o
+                    while not (src[e] == 0 and src[e + 1] == 3):
+                        e += 2 if src[e] >= 0xE0 else 1
+                    toks = tokens(src[o:e])
+                    if any(t < 0xE0 for t in toks):
+                        fail("en_effect_banks", f"{f} #{k}: a one-byte code in a font0 line")
+                    if toks and (sum(adv(t) for t in toks[:-1]) + 12 > px_cap or len(toks) > code_cap):
+                        fail("en_effect_banks", f"{f} #{k}: a line over {px_cap} px / {code_cap} codes")
+                    got.append("".join(cell_of.get(t, "?") for t in toks))
+                    o = e + 2
+                want = lay["effect_banks"][f].get(str(k), [""] * nlines)
+                if got != want:
+                    fail("en_effect_banks", f"{f} #{k}: reads back {got!r}, laid out {want!r}")
 
     # ---- names
     res["en_names"] = []
