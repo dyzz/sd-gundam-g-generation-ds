@@ -1,0 +1,1517 @@
+{
+ "about": "UI labels: each JP string's pointer sites (ARM9 file offsets), each site's reader budget [px, codes] (scratch research labels_readers / extras_readers, docs/EN.md), the font mode (0 renderB, 1 atlas) and English candidates; a site takes the first candidate that fits it (site_text overrides). {01} is the JP blank code, {PAD:n} blanks to pen x n (fixed sprite wraps, digit overlays).",
+ "entries": [
+  {
+   "ptr": "0x214B1C8",
+   "jp": "射撃",
+   "mode": 1,
+   "text": [
+    "Shot"
+   ],
+   "sites": {
+    "0x33C38": [
+     44,
+     2
+    ],
+    "0x3FC30": [
+     24,
+     2
+    ],
+    "0x54D1C": [
+     24,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B1CB",
+   "jp": "回避",
+   "mode": 1,
+   "text": [
+    "Evade",
+    "Eva"
+   ],
+   "sites": {
+    "0x33C48": [
+     40,
+     2
+    ],
+    "0x3F1E4": [
+     24,
+     2
+    ],
+    "0x3F5E8": [
+     24,
+     2
+    ],
+    "0x3FC38": [
+     24,
+     2
+    ],
+    "0x54D24": [
+     24,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AE2C",
+   "jp": "レベル{01}{01}で習得",
+   "mode": 0,
+   "text": [
+    "Lv{PAD:24}"
+   ],
+   "sites": {
+    "0x37A20": [
+     64,
+     8
+    ],
+    "0x3EC40": [
+     72,
+     9
+    ],
+    "0x3FC50": [
+     72,
+     9
+    ],
+    "0x3FF38": [
+     72,
+     9
+    ],
+    "0x489FC": [
+     72,
+     9
+    ],
+    "0x54240": [
+     72,
+     9
+    ],
+    "0x544C0": [
+     72,
+     9
+    ],
+    "0x55888": [
+     72,
+     9
+    ],
+    "0x56940": [
+     72,
+     9
+    ],
+    "0x56B74": [
+     72,
+     9
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B1EC",
+   "jp": "移動",
+   "mode": 1,
+   "text": [
+    "Move"
+   ],
+   "sites": {
+    "0x38E24": [
+     24,
+     2
+    ],
+    "0x1B50FC": [
+     24,
+     2
+    ],
+    "0x1B5144": [
+     24,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B1E6",
+   "jp": "運動",
+   "mode": 1,
+   "text": [
+    "Mobility",
+    "Mobil",
+    "Mob"
+   ],
+   "sites": {
+    "0x38E2C": [
+     24,
+     2
+    ],
+    "0x1B50F4": [
+     24,
+     2
+    ],
+    "0x1B513C": [
+     24,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B1C5",
+   "jp": "近接",
+   "mode": 1,
+   "text": [
+    "Melee"
+   ],
+   "sites": {
+    "0x3FC34": [
+     24,
+     2
+    ],
+    "0x54D20": [
+     24,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B1CE",
+   "jp": "反応",
+   "mode": 1,
+   "text": [
+    "React",
+    "Reac",
+    "Rct"
+   ],
+   "sites": {
+    "0x33C4C": [
+     40,
+     2
+    ],
+    "0x3FC3C": [
+     24,
+     2
+    ],
+    "0x54D28": [
+     24,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B1DC",
+   "jp": "指揮",
+   "mode": 1,
+   "text": [
+    "Cmd"
+   ],
+   "sites": {
+    "0x3FC40": [
+     24,
+     2
+    ],
+    "0x54D2C": [
+     24,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AE40",
+   "jp": "IDコマンドなし",
+   "mode": 0,
+   "text": [
+    "No ID Command",
+    "No ID Cmd"
+   ],
+   "sites": {
+    "0x33C10": [
+     48,
+     6
+    ],
+    "0x37A24": [
+     64,
+     8
+    ],
+    "0x3FF30": [
+     72,
+     9
+    ],
+    "0x48A00": [
+     72,
+     9
+    ],
+    "0x544C4": [
+     72,
+     9
+    ],
+    "0x56B78": [
+     72,
+     9
+    ]
+   },
+   "site_text": {
+    "0x33C10": [
+     "ID Command",
+     "ID Cmd"
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B202",
+   "jp": "飛行",
+   "mode": 1,
+   "text": [
+    "Air"
+   ],
+   "sites": {
+    "0x1B3C58": [
+     12,
+     1
+    ],
+    "0x1B4F9C": [
+     24,
+     2
+    ],
+    "0x1B50B8": [
+     24,
+     2
+    ],
+    "0x1B5118": [
+     24,
+     2
+    ],
+    "0x1B516C": [
+     24,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AEC8",
+   "jp": "男性／子供",
+   "mode": 0,
+   "text": [
+    "Male/Child"
+   ],
+   "sites": {
+    "0x1B50D4": [
+     80,
+     10
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AED8",
+   "jp": "女性／子供",
+   "mode": 0,
+   "text": [
+    "Female/Child"
+   ],
+   "sites": {
+    "0x1B50DC": [
+     80,
+     10
+    ]
+   }
+  },
+  {
+   "ptr": "0x214ACE6",
+   "jp": "ノーマル",
+   "mode": 0,
+   "text": [
+    "Normal",
+    "Norm"
+   ],
+   "sites": {
+    "0x1B511C": [
+     32,
+     4
+    ],
+    "0x1B5188": [
+     32,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214ACEB",
+   "jp": "ビームS",
+   "mode": 0,
+   "text": [
+    "Beam S",
+    "BeamS",
+    "Bm S"
+   ],
+   "sites": {
+    "0x1B5120": [
+     32,
+     4
+    ],
+    "0x1B518C": [
+     32,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214ACEF",
+   "jp": "ビームC",
+   "mode": 0,
+   "text": [
+    "Beam C",
+    "BeamC",
+    "Bm C"
+   ],
+   "sites": {
+    "0x1B5124": [
+     32,
+     4
+    ],
+    "0x1B5190": [
+     32,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B024",
+   "jp": "次セッシヨンに関する情報を取得します",
+   "mode": 1,
+   "text": [
+    "Get information on the next session."
+   ],
+   "sites": {
+    "0x1B5054": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B03C",
+   "jp": "部隊の編成に関連する操作を行います",
+   "mode": 1,
+   "text": [
+    "Organize your forces."
+   ],
+   "sites": {
+    "0x1B5058": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B04F",
+   "jp": "ユニットに関連する操作を行います",
+   "mode": 1,
+   "text": [
+    "Manage your units."
+   ],
+   "sites": {
+    "0x1B505C": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B05F",
+   "jp": "データのセーブ·ロードや{01}{01}{01}{01}{01}{01}各種設定を行います",
+   "mode": 1,
+   "text": [
+    "Save or load data,{PAD:216}and change the settings."
+   ],
+   "sites": {
+    "0x1B5060": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B07E",
+   "jp": "次セッシヨンに進みます",
+   "mode": 1,
+   "text": [
+    "Go on to the next session."
+   ],
+   "sites": {
+    "0x1B5074": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B08D",
+   "jp": "実践演習を兼ねて、{01}{01}{01}{01}{01}{01}{01}{01}{01}周辺エリアの偵察を行います",
+   "mode": 1,
+   "text": [
+    "Scout the nearby area{PAD:216}as live-fire training."
+   ],
+   "sites": {
+    "0x1B5070": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B0AD",
+   "jp": "次の作戦に関する情報が確認できます",
+   "mode": 1,
+   "text": [
+    "Check information on the{PAD:216}next operation."
+   ],
+   "sites": {
+    "0x1B5068": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B0C1",
+   "jp": "次セッシヨンのフィールドマップを{01}{01}表示します",
+   "mode": 1,
+   "text": [
+    "Show the field map of the{PAD:216}next session."
+   ],
+   "sites": {
+    "0x1B506C": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B0D8",
+   "jp": "戦艦にパイロットとモビルスーツを{01}{01}配置し、出撃可能にします",
+   "mode": 1,
+   "text": [
+    "Put pilots and MS on ships{PAD:216}so they can sortie."
+   ],
+   "sites": {
+    "0x1B5078": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B0F0",
+   "jp": "パイロットやモビルスーツの情報を{01}{01}表示します",
+   "mode": 1,
+   "text": [
+    "Show pilot and mobile suit{PAD:216}data."
+   ],
+   "sites": {
+    "0x1B507C": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B101",
+   "jp": "別行動中のパイロットを確認できます",
+   "mode": 1,
+   "text": [
+    "Check pilots on detached duty."
+   ],
+   "sites": {
+    "0x1B5080": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B111",
+   "jp": "モビルスーツの改造経路が表示できます",
+   "mode": 1,
+   "text": [
+    "Show mobile suit upgrade paths."
+   ],
+   "sites": {
+    "0x1B5088": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B122",
+   "jp": "現在、選択することができません",
+   "mode": 1,
+   "text": [
+    "This can't be selected now."
+   ],
+   "sites": {
+    "0x436D8": [
+     216,
+     36
+    ],
+    "0x1B5064": [
+     432,
+     33
+    ],
+    "0x1B509C": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B132",
+   "jp": "モビルスーツの補給、処分、改造などの操作を行います",
+   "mode": 1,
+   "text": [
+    "Supply, sell or upgrade{PAD:216}mobile suits."
+   ],
+   "sites": {
+    "0x1B5084": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B148",
+   "jp": "現在のデータを保存します",
+   "mode": 1,
+   "text": [
+    "Save the current data."
+   ],
+   "sites": {
+    "0x1B508C": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B156",
+   "jp": "保存したデータからゲームを再開します",
+   "mode": 1,
+   "text": [
+    "Resume the game from saved{PAD:216}data."
+   ],
+   "sites": {
+    "0x1B5090": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B169",
+   "jp": "ゲームに関する各種設定を行います",
+   "mode": 1,
+   "text": [
+    "Change the game settings."
+   ],
+   "sites": {
+    "0x1B5094": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B17E",
+   "jp": "現在、特別な情報はありません",
+   "mode": 1,
+   "text": [
+    "No special information now."
+   ],
+   "sites": {
+    "0x1B5098": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AE36",
+   "jp": "IDアビリティなし",
+   "mode": 0,
+   "text": [
+    "No ID Ability",
+    "No ID abil."
+   ],
+   "sites": {
+    "0x3EC44": [
+     72,
+     9
+    ],
+    "0x3FF3C": [
+     72,
+     9
+    ],
+    "0x54244": [
+     72,
+     9
+    ],
+    "0x5588C": [
+     72,
+     9
+    ],
+    "0x56944": [
+     72,
+     9
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B300",
+   "jp": "総キャラクター数",
+   "mode": 1,
+   "text": [
+    "Total chars",
+    "Characters"
+   ],
+   "sites": {
+    "0x46D70": [
+     96,
+     33
+    ],
+    "0x1B5128": [
+     96,
+     8
+    ],
+    "0x1B5170": [
+     96,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B308",
+   "jp": "総ユニット数",
+   "mode": 1,
+   "text": [
+    "Total units",
+    "Units"
+   ],
+   "sites": {
+    "0x46D74": [
+     80,
+     33
+    ],
+    "0x1B512C": [
+     80,
+     8
+    ],
+    "0x1B5174": [
+     80,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B30F",
+   "jp": "所有パーツ種類数",
+   "mode": 1,
+   "text": [
+    "Part types"
+   ],
+   "sites": {
+    "0x1B5130": [
+     96,
+     8
+    ],
+    "0x1B5178": [
+     96,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B31C",
+   "jp": "補給ポイント",
+   "mode": 1,
+   "text": [
+    "Supply Pts",
+    "Supply"
+   ],
+   "sites": {
+    "0x46D78": [
+     72,
+     33
+    ],
+    "0x1B5134": [
+     72,
+     6
+    ],
+    "0x1B517C": [
+     72,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B321",
+   "jp": "なし",
+   "mode": 1,
+   "text": [
+    "None"
+   ],
+   "sites": {
+    "0x1B5180": [
+     32,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B324",
+   "jp": "パーツ所持数",
+   "mode": 1,
+   "text": [
+    "Parts owned"
+   ],
+   "sites": {
+    "0x1B5184": [
+     80,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B1A3",
+   "jp": "ユニット数が{01}{01}{01}機を越えています{01}処分しないと出撃できません",
+   "mode": 1,
+   "text": [
+    "You have over{PAD:108}units.{PAD:216}Sell some to sortie."
+   ],
+   "sites": {
+    "0x1B50A0": [
+     432,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B1C2",
+   "jp": "格闘",
+   "mode": 1,
+   "text": [
+    "Melee"
+   ],
+   "sites": {
+    "0x33C3C": [
+     44,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B1D1",
+   "jp": "初期SP",
+   "mode": 1,
+   "text": [
+    "Start SP",
+    "Init SP"
+   ],
+   "sites": {
+    "0x33C40": [
+     56,
+     4
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B22D",
+   "jp": "所有",
+   "mode": 1,
+   "text": [
+    "Owned",
+    "Have"
+   ],
+   "sites": {
+    "0x1B514C": [
+     24,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B232",
+   "jp": "破損",
+   "mode": 1,
+   "text": [
+    "Broken",
+    "Dmgd"
+   ],
+   "sites": {
+    "0x1B5150": [
+     24,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B236",
+   "jp": "強化費用",
+   "mode": 1,
+   "text": [
+    "Upgrade cost",
+    "Up cost"
+   ],
+   "sites": {
+    "0x1B5154": [
+     48,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B2C7",
+   "jp": "ユニットが搭載されていませんこのまま出撃しますか？",
+   "mode": 1,
+   "text": [
+    "No units are loaded.{PAD:168}Sortie anyway?"
+   ],
+   "sites": {
+    "0x4ADA4": [
+     336,
+     28
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B2F4",
+   "jp": "周辺の索敵を行います",
+   "mode": 1,
+   "text": [
+    "Scout the area."
+   ],
+   "sites": {
+    "0x4AD9C": [
+     120,
+     10
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B32D",
+   "jp": "攻撃",
+   "mode": 1,
+   "text": [
+    "Atk"
+   ],
+   "sites": {
+    "0x596F4": [
+     24,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B330",
+   "jp": "対象",
+   "mode": 1,
+   "text": [
+    "Tgt"
+   ],
+   "sites": {
+    "0x596FC": [
+     24,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B333",
+   "jp": "撃破",
+   "mode": 1,
+   "text": [
+    "Kills",
+    "KO"
+   ],
+   "sites": {
+    "0x59700": [
+     24,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B339",
+   "jp": "戦艦",
+   "mode": 1,
+   "text": [
+    "Ship"
+   ],
+   "sites": {
+    "0x59708": [
+     24,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B35F",
+   "jp": "達成率",
+   "mode": 1,
+   "text": [
+    "Compl.",
+    "Rate"
+   ],
+   "sites": {
+    "0x532B0": [
+     40,
+     3
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B364",
+   "jp": "合計",
+   "mode": 1,
+   "text": [
+    "Total"
+   ],
+   "sites": {
+    "0x3F5D4": [
+     24,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B368",
+   "jp": "索敵·宇宙",
+   "mode": 1,
+   "text": [
+    "Recon: Space"
+   ],
+   "sites": {
+    "0x23B1C": [
+     252,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B36F",
+   "jp": "索敵·地上",
+   "mode": 1,
+   "text": [
+    "Recon: Ground"
+   ],
+   "sites": {
+    "0x23B24": [
+     252,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B376",
+   "jp": "フリーバトル",
+   "mode": 1,
+   "text": [
+    "Free Battle"
+   ],
+   "sites": {
+    "0x23B10": [
+     252,
+     33
+    ],
+    "0x32508": [
+     252,
+     33
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AD50",
+   "jp": "ヒット",
+   "mode": 0,
+   "text": [
+    "Hits",
+    "Hit"
+   ],
+   "sites": {
+    "0x5970C": [
+     24,
+     3
+    ]
+   }
+  },
+  {
+   "ptr": "0x214ACAA",
+   "jp": "回避",
+   "mode": 0,
+   "text": [
+    "Evade",
+    "Ev"
+   ],
+   "sites": {
+    "0x1003C": [
+     96,
+     12
+    ],
+    "0x8F91C": [
+     16,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214ACAD",
+   "jp": "待機",
+   "mode": 0,
+   "text": [
+    "Wait",
+    "Wt"
+   ],
+   "sites": {
+    "0x10040": [
+     96,
+     12
+    ],
+    "0x7EB70": [
+     16,
+     2
+    ],
+    "0x8F924": [
+     16,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AD09",
+   "jp": "反応＋20",
+   "mode": 0,
+   "text": [
+    "React+20",
+    "Rct+20"
+   ],
+   "sites": {
+    "0x3F1B4": [
+     40,
+     5
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AD10",
+   "jp": "反応＋30",
+   "mode": 0,
+   "text": [
+    "React+30",
+    "Rct+30"
+   ],
+   "sites": {
+    "0x3F1B8": [
+     40,
+     5
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AD17",
+   "jp": "装甲＋2",
+   "mode": 0,
+   "text": [
+    "Armor+2",
+    "Arm+2"
+   ],
+   "sites": {
+    "0x3F1BC": [
+     40,
+     5
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AD1D",
+   "jp": "ID封印",
+   "mode": 0,
+   "text": [
+    "ID Lock"
+   ],
+   "sites": {
+    "0x3F1C0": [
+     40,
+     5
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AD22",
+   "jp": "先制UP",
+   "mode": 0,
+   "text": [
+    "Init UP",
+    "1st UP"
+   ],
+   "sites": {
+    "0x3F1C4": [
+     40,
+     5
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AD2A",
+   "jp": "捕獲UP",
+   "mode": 0,
+   "text": [
+    "Capt UP",
+    "Cap UP"
+   ],
+   "sites": {
+    "0x3F1C8": [
+     40,
+     5
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AD31",
+   "jp": "起動UP",
+   "mode": 0,
+   "text": [
+    "Act UP"
+   ],
+   "sites": {
+    "0x3F1CC": [
+     40,
+     5
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AD38",
+   "jp": "移動＋1",
+   "mode": 0,
+   "text": [
+    "Move+1",
+    "Mv+1"
+   ],
+   "sites": {
+    "0x363C0": [
+     16,
+     2
+    ],
+    "0x367BC": [
+     16,
+     2
+    ],
+    "0x3F1D0": [
+     40,
+     5
+    ]
+   },
+   "site_text": {
+    "0x363C0": [
+     "Mv"
+    ],
+    "0x367BC": [
+     "Mv"
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AD3E",
+   "jp": "移動封印",
+   "mode": 0,
+   "text": [
+    "Move Lock",
+    "Mv Lock"
+   ],
+   "sites": {
+    "0x3F1D4": [
+     40,
+     5
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AD4D",
+   "jp": "対象",
+   "mode": 0,
+   "text": [
+    "Tg"
+   ],
+   "sites": {
+    "0x5B238": [
+     16,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AD9E",
+   "jp": "IDアビリティ",
+   "mode": 0,
+   "text": [
+    "ID Ability"
+   ],
+   "sites": {
+    "0x33C24": [
+     56,
+     7
+    ]
+   }
+  },
+  {
+   "ptr": "0x214ADF3",
+   "jp": "万能",
+   "mode": 0,
+   "text": [
+    "All"
+   ],
+   "sites": {
+    "0x1B4DF4": [
+     16,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214ADF8",
+   "jp": "汎用",
+   "mode": 0,
+   "text": [
+    "Gn"
+   ],
+   "sites": {
+    "0x1B4DE4": [
+     16,
+     2
+    ],
+    "0x1B4DE8": [
+     16,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214ADFB",
+   "jp": "宇宙",
+   "mode": 0,
+   "text": [
+    "Sp"
+   ],
+   "sites": {
+    "0x1B4DEC": [
+     16,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214ADFE",
+   "jp": "飛行",
+   "mode": 0,
+   "text": [
+    "Air"
+   ],
+   "sites": {
+    "0x1B4DFC": [
+     16,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AE01",
+   "jp": "地上",
+   "mode": 0,
+   "text": [
+    "Gd"
+   ],
+   "sites": {
+    "0x1B4DF0": [
+     16,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AE04",
+   "jp": "水陸",
+   "mode": 0,
+   "text": [
+    "Am"
+   ],
+   "sites": {
+    "0x1B4DF8": [
+     16,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AE4E",
+   "jp": "装備を変更できません",
+   "mode": 0,
+   "text": [
+    "Can't re-equip",
+    "Can't change"
+   ],
+   "sites": {
+    "0x363B4": [
+     80,
+     10
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AEBF",
+   "jp": "男性／大人",
+   "mode": 0,
+   "text": [
+    "Male/Adult"
+   ],
+   "sites": {
+    "0x1B50D0": [
+     80,
+     10
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AED1",
+   "jp": "女性／大人",
+   "mode": 0,
+   "text": [
+    "Female/Adult"
+   ],
+   "sites": {
+    "0x1B50D8": [
+     80,
+     10
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AEDF",
+   "jp": "男性",
+   "mode": 0,
+   "text": [
+    "Male"
+   ],
+   "sites": {
+    "0x1B50E0": [
+     80,
+     10
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AEE4",
+   "jp": "女性",
+   "mode": 0,
+   "text": [
+    "Female"
+   ],
+   "sites": {
+    "0x1B50E4": [
+     80,
+     10
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AEE7",
+   "jp": "大人",
+   "mode": 0,
+   "text": [
+    "Adult"
+   ],
+   "sites": {
+    "0x1B50E8": [
+     80,
+     10
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AEEA",
+   "jp": "子供",
+   "mode": 0,
+   "text": [
+    "Child"
+   ],
+   "sites": {
+    "0x1B50EC": [
+     80,
+     10
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AEED",
+   "jp": "を覚えた！",
+   "mode": 0,
+   "text": [
+    "learned!"
+   ],
+   "sites": {
+    "0x33C1C": [
+     40,
+     5
+    ]
+   }
+  },
+  {
+   "ptr": "0x214AEF3",
+   "jp": "にパワーアップした！",
+   "mode": 0,
+   "text": [
+    "powered up!"
+   ],
+   "sites": {
+    "0x33C20": [
+     80,
+     10
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B016",
+   "jp": "散開",
+   "mode": 0,
+   "text": [
+    "Sc"
+   ],
+   "sites": {
+    "0x7EDC8": [
+     16,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B019",
+   "jp": "維持",
+   "mode": 0,
+   "text": [
+    "Hd"
+   ],
+   "sites": {
+    "0x7EDCC": [
+     16,
+     2
+    ]
+   }
+  },
+  {
+   "ptr": "0x214B58C",
+   "jp": "選択リストなし",
+   "mode": 0,
+   "text": [
+    "Nothing to select"
+   ],
+   "sites": {
+    "0x46208": [
+     104,
+     13
+    ]
+   }
+  }
+ ]
+}

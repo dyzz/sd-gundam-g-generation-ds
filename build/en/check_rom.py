@@ -32,6 +32,9 @@ literals, the atlas cells, the stage files and the char-DB.
                     tables every record reads back its laid-out lines (file or ARM9; 6 / 5 / 2 / 3),
                     two-byte cells, each line's last pen + 12 <= 72 px / 9 codes (1da, 1db) or
                     208 px / 26 codes (1df, 1e0)
+  en_labels         every re-aimed UI label site: pointer < 0x02190000, reads back as its laid-out
+                    units (two-byte cells and 0x01 blanks only), last cell's pen x + 12 and its code
+                    count within that site's reader (by the ROM's own advance table)
   en_names          every re-aimed font0 name (pilot char-DB +4, unit master +0, weapon
                     sub-records, ID summary +8): pointer < 0x02190000 (weapons: inside the ARM9),
                     decodes to its fitted text, two-byte
@@ -406,6 +409,36 @@ def main(argv=None) -> int:
                 want = lay["effect_banks"][f].get(str(k), [""] * nlines)
                 if got != want:
                     fail("en_effect_banks", f"{f} #{k}: reads back {got!r}, laid out {want!r}")
+
+    # ---- UI labels: each re-aimed site reads back as its laid-out units within its reader
+    res["en_labels"] = []
+    for site_hex, (mode, text, px_cap, code_cap, want) in lay.get("label_sites", {}).items():
+        p = struct.unpack_from("<I", a, int(site_hex, 16))[0]
+        if not RAM <= p < NAME_BAND:
+            fail("en_labels", f"{text!r} site {site_hex}: pointer 0x{p:08X}")
+            continue
+        e = p - RAM
+        while a[e]:
+            e += 2 if a[e] >= 0xE0 else 1
+        got = []
+        for t in tokens(a[p - RAM:e]):
+            if t == 1:
+                got.append(None)
+            elif t >= 0xE0:
+                got.append(cell_of.get(t, "?"))
+            else:
+                fail("en_labels", f"{text!r} site {site_hex}: one-byte code 0x{t:02X}")
+        if got != want:
+            fail("en_labels", f"{text!r} site {site_hex}: reads back {got!r}")
+            continue
+        blank, pen, end = (12 if mode == 1 else 8), 0, 0
+        for t in tokens(a[p - RAM:e]):
+            if t == 1:
+                pen += blank
+            else:
+                end, pen = pen + 12, pen + adv(t)
+        if end > px_cap or len(got) > code_cap:
+            fail("en_labels", f"{text!r} site {site_hex}: {end} px / {len(got)} codes over {px_cap} / {code_cap}")
 
     # ---- names
     res["en_names"] = []

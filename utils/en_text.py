@@ -568,3 +568,70 @@ def plate_fits(face: Face, s: str) -> bool:
 
 def plate_name(face: Face, name: str) -> str:
     return fit_name(face, name, PLATE_RULES, PLATE_PX, PLATE_CODES)
+
+
+# ---------------------------------------------------------------- UI labels
+# A label may hold "{01}" (the JP blank code: 12 px in font1, 8 px in font0) and "{PAD:n}"
+# (blanks and 3 px space cells up to pen x n, rounded up to the space step), for the readers
+# that wrap a text sprite at a fixed pixel or draw digits over a gap (docs/EN.md, UI labels).
+BLANK = None                    # the 0x01 code in a label's units
+
+
+def _label_parts(s: str):
+    i = 0
+    while i < len(s):
+        j = s.find("{", i)
+        if j < 0:
+            yield ("text", s[i:]); return
+        if j > i:
+            yield ("text", s[i:j])
+        k = s.index("}", j)
+        tag = s[j + 1:k]
+        if tag == "01":
+            yield ("blank", 0)
+        elif tag.startswith("PAD:"):
+            yield ("pad", int(tag[4:]))
+        else:
+            raise ValueError(f"label {s!r}: unknown tag {{{tag}}}")
+        i = k + 1
+
+
+def label_segments(s: str) -> list[str]:
+    """the text runs of a label (what the cell inventory must cover)"""
+    return [t for k, t in _label_parts(s) if k == "text" and t]
+
+
+def label_units(face: Face, s: str, mode: int) -> list:
+    """the codes a label is set with: two-byte cells (str) and BLANK; mode 1 = font1 (a blank
+    is 12 px), 0 = font0 (8 px)"""
+    blank = 12 if mode == 1 else 8
+    out, pen, end = [], 0, 0
+    for kind, v in _label_parts(s):
+        if kind == "text":
+            for c in cells_of(face, v, one_byte=False):
+                out.append(c)
+                end, pen = pen + 12, pen + face.width(c)
+        elif kind == "blank":
+            out.append(BLANK)
+            pen += blank
+        else:       # the cells before a pad must end by it: what follows (digits, line 2) starts there
+            if end > v:
+                raise ValueError(f"label {s!r}: a cell reaches {end} px, past {{PAD:{v}}}")
+            n, rest = divmod(v - pen, blank)
+            out += [BLANK] * n + [" "] * -(-rest // SPACE_PX)
+            pen += n * blank + -(-rest // SPACE_PX) * SPACE_PX
+    return out
+
+
+def label_span(face: Face, units: list, mode: int) -> tuple[int, int]:
+    """(px, codes): the last cell's pen x + 12 (a cell, a space too, draws 12 px from its pen
+    on an opaque font0 surface) and the code count; blanks reach no further than their pen"""
+    blank = 12 if mode == 1 else 8
+    pen, end = 0, 0
+    for u in units:
+        if u is BLANK:
+            pen += blank
+        else:
+            end = max(end, pen + 12)
+            pen += face.width(u)
+    return end, len(units)

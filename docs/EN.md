@@ -298,6 +298,33 @@ that fits its readers:
 * Review: 自軍総ダメージ is read as damage taken (the SEED / ZZ triggers); 射撃攻撃力 is
   "Shot Atk" on the cards; 全弾発射 is "Full Burst".
 
+## UI labels
+
+`data/en/labels.json` holds every UI label the English re-aims: the JP string, its font mode,
+its pointer sites, and for each site its reader's budget `[px, codes]`. The budgets were
+traced in the decomp, one reader at a time. Each site takes the first English candidate that
+fits its reader (`site_text` overrides a site), so one JP string may get a long form in a
+wide field and a short one in a tight field (回避 is "Evade" as a weapon line, "Eva" as a
+stat label).
+* Cells are two-byte only, in either mode. A cell is counted as 12 px from its pen
+  (`T.label_span`). `{01}` is the JP blank code: 12 px in font1 and 8 px in font0.
+* `{PAD:n}` adds blanks and 3 px space cells up to pen x n. The cells before it must end by
+  n. Three kinds of reader need this:
+  * **Fixed-wrap text sprites.** The BackStage caption (`BstgMenu_DrawCaption`,
+    `TextSprite_RenderMain(2, 0x24, ...)`) is one 432 px line that the sprite shows as two
+    216 px rows, so line 2 starts at `{PAD:216}`. The sortie question (`BstgSortie_InitScreen`)
+    does the same at 168 px.
+  * **Digit overlays.** The "learn at level" label gets its level drawn from x + 24, so
+    the label is "Lv{PAD:24}". "At Lv" ran into the digits in the emulator.
+  * **The 200-units caption.** A "200" sprite covers 72 to 108 px of line 1.
+* Prefix and truncation reuse get their own string at that site: the 換装 preview draws
+  only 2 codes of 移動＋1 ("Mv"), and the level-up window draws 6 codes of
+  IDコマンドなし ("ID Cmd").
+* 16 px fields (2 renderB tiles, the digit right after) hold one cell. So the move types
+  are All / Gn / Sp / Gd / Am / Air, the formation orders are Sc / Hd, and the battle
+  preview's guard / wait are Ev / Wt.
+* Title cards centre at 0x80 − 6 × codes, so English titles sit a few pixels left of centre.
+
 ## Battle barks and their weapon names
 
 **Files and records.** Barks live in 0.bin (23 lines per character), 1.bin (battle-demo
@@ -363,6 +390,7 @@ flagged:
 | `en_iddetails` | every map-menu detail read through DETAIL_OFFTAB (macros expanded) equals its lines; ≤ 3 lines, each ≤ 208 px and ≤ 32 codes |
 | `en_barks` | 31e keeps JP's index, every name reads back, size word; each bark file matches its table count and size word, records within their readers, c4f / 1dd within their buffers, textless records unchanged; walked as `BtlLine_Next` does, every segment keeps its face and plate and reads back as its laid-out rows; ≤ 2 rows a page; a page with the longest weapon name fits `line[0x80]`; a row with it ≤ 216 px / 32 codes |
 | `en_effect_banks` | 1da / 1db / 1df / 1e0 each fill their status-screen slot; through both reader tables every record reads back its laid-out lines (file or ARM9), two-byte cells, each line ≤ 72 px / 9 codes (1da, 1db) or 208 px / 26 codes (1df, 1e0) |
+| `en_labels` | every re-aimed UI label site: pointer below 0x02190000, reads back as its laid-out units (two-byte cells and 0x01 blanks), last cell's pen x + 12 and the code count within that site's budget, by the ROM's own advance table |
 | `en_names` | every re-aimed pilot / unit / weapon / ID-name / ID-summary / skill / special-defence / terrain pointer: in its band, decodes to its fitted text, two-byte cells only, last cell's pen x + 12 within the field; ID names within `id_ok` on every truncating surface; the 18 `g_SpDefNames` entries differ in their first 4 bytes, and every special-defence name matches one |
 | `en_stage_cap` | every stage file ≤ 0x13400 |
 
@@ -405,8 +433,9 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 * event text and briefings;
 * bios;
-* menu labels (`ui.json` labels), win / lose conditions, stage titles, team attacks, hangar
-  parts, gallery, the free-battle / dev-tree / sound lists;
+* the UI strings ZH never re-aimed (HP, 装甲, 盾, move types, save / load messages, …), win /
+  lose conditions, stage titles, team attacks, hangar parts, gallery, the free-battle /
+  dev-tree / sound lists;
 * image text (graphics files, OBJ / pack / sprite / italic labels).
 
 Each of these needs its own pass, because each surface has its own width.
