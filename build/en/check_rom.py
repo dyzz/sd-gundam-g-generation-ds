@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Static gates for the English ROM (docs/EN.md, "Gates").
+
+    python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
+        --zh-rom sd-gundam-g-generation-zh.nds --muzai MZPXorig.ttf [--report work/en]
+
+Everything is read back from the ROM: the advance table and caves through the patched
+literals, the atlas cells, the stage files and the char-DB.
+  en_patches        the advance BLs, row clamps and show-all counts are in place
+  en_free_slots     every English ZH-band slot was zh_empty in the Simplified ROM, and every
+                    English one-byte code is drawn by no other atlas-path text
+  en_atlas_cells    every English slot holds exactly the cell its letters draw
+  en_dialogue_rows  every English row: <= 216 px by the ROM's own advance table, <= 32 codes;
+                    <= 2 rows a page; every laid-out block is in its stage file
+  en_choices        a choice keeps the JP option count, each option in 0x0C..0x0D
+  en_names          translated char-DB names: pointer < 0x02190000, <= 80 px, <= 10 codes
+  en_stage_cap      every stage file <= 0x13400
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import struct
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO))
+
+import ndspy.rom  # noqa: E402
+
+from utils import capacity  # noqa: E402
+from utils import en_text as T  # noqa: E402
+sys.path.insert(0, str(REPO / "build/en"))
+from build_rom import (ADV_SITES, ATLAS_OFF, CAVE0, CAVE1, CELL, CHARDB, CHARDB_N,  # noqa: E402
+                       CHARDB_STRIDE, LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
+                       TOKEN_BASE, bl, free_one_byte)
+
+
+def tokens(b: bytes) -> list[int]:
+    out, i = [], 0
+    while i < len(b):
+        if b[i] >= 0xE0:
+            out.append((b[i] << 8 | b[i + 1]) - TOKEN_BASE)
+            i += 2
+        else:
+            out.append(b[i])           # one-byte code: an English cell, or 0x01 / 0x0C / 0x0D
+            i += 1
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--rom", required=True, type=Path)
+    ap.add_argument("--jp", required=True, type=Path)
+    ap.add_argument("--zh-rom", required=True, type=Path)
+    ap.add_argument("--muzai", required=True, type=Path)
+    ap.add_argument("--report", type=Path, default=REPO / "work/en")
+    args = ap.parse_args(argv)
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(args.rom))
+    zrom = ndspy.rom.NintendoDSRom.fromFile(str(args.zh_rom))
+    jrom = ndspy.rom.NintendoDSRom.fromFile(str(args.jp))
+    lay = json.loads((args.report / "layout.json").read_text())
+    a = bytes(rom.arm9)
+    face = T.Face(args.muzai)
+    res: dict[str, list[str]] = {}
+
+    def fail(gate, msg):
+        res.setdefault(gate, []).append(msg)
+
+    # ---- patches
+    res["en_patches"] = []
+    for off, old, new in ROW_CLAMP + SHOW_ALL:
+        if a[off:off + 2].hex() != new:
+            fail("en_patches", f"0x{off:X} = {a[off:off + 2].hex()}")
+    for font, (site, _old) in ADV_SITES.items():
+        cave = CAVE1 if font else CAVE0
+        if a[site:site + 6] != bl(RAM + site, RAM + cave) + b"\xc0\x46":
+            fail("en_patches", f"advance BL at 0x{site:X}")
+    en_lo, en_n, tab2, tab1 = struct.unpack_from("<IIII", a, LITS)
+    t2 = a[tab2 - RAM:tab2 - RAM + en_n]
+    t1 = a[tab1 - RAM:tab1 - RAM + 0xE0]
+
+    def adv(code: int) -> int:
+        if code < 0xE0:
+            return t1[code]
+        return t2[code - en_lo] if en_lo <= code < en_lo + en_n else 12
+
+    # ---- slots and cells
+    res["en_free_slots"], res["en_atlas_cells"] = [], []
+    rep = capacity.glyph_report(bytes(zrom.arm9), bytes(jrom.arm9), jp_file=jrom.getFileByName)
+    free = rep["_sets"]["zh_empty"]
+    english = {(k.split("@")[0], int(k.split("@")[1], 16)) for k in lay["blocks"]}
+    free1 = set(free_one_byte(bytes(zrom.arm9), jrom, english))
+    cell_of = {}
+    for c, s in lay["one_byte"].items():
+        cell_of[s] = c
+        if s not in free1:
+            fail("en_free_slots", f"one-byte code 0x{s:02X} ({c!r}) is drawn by other text")
+    for c, s in list(lay["one_byte"].items()) + list(lay["slots"].items()):
+        cell_of[s] = c
+        if s >= 0xE0 and s not in free:
+            fail("en_free_slots", f"slot {s} ({c!r}) was not free")
+        if a[ATLAS_OFF + s * CELL:ATLAS_OFF + (s + 1) * CELL] != face.cell_bytes(c):
+            fail("en_atlas_cells", f"slot {s} does not draw {c!r}")
+        if adv(s) != face.width(c):
+            fail("en_atlas_cells", f"slot {s} advance {adv(s)} != {face.width(c)}")
+
+    # ---- dialogue
+    res["en_dialogue_rows"], res["en_choices"], res["en_stage_cap"] = [], [], []
+    files = {}
+    jp_len = {(f.stem, int(e["jp_offset"], 16)): e["jp_len"]
+              for f in (REPO / "data/zh/stages").glob("_STG*.json")
+              for e in json.loads(f.read_text())["edits"]}
+    for key, blk in lay["blocks"].items():
+        stem, off = key.split("@")
+        if stem not in files:
+            files[stem] = bytes(rom.getFileByName(stem + ".bin"))
+            if len(files[stem]) > STG_CAP:
+                fail("en_stage_cap", f"{stem} {len(files[stem])} B")
+        raw = bytes.fromhex(blk["hex"])
+        if raw not in files[stem]:
+            fail("en_dialogue_rows", f"{key}: block not found in the stage file")
+            continue
+        pages = [p for p in raw.split(b"\x15") if p]
+        if blk["kind"] == "choice":
+            o = int(off, 16)
+            ln = jp_len[(stem, o)]
+            jn = len([x for x in jrom.getFileByName(stem + ".bin")[o + 1:o + ln].split(b"\0") if x])
+            segs = [s for s in pages[0].split(b"\0") if s]
+            if len(segs) != jn or not all(s[0] == 0x0C and s[-1] == 0x0D for s in segs):
+                fail("en_choices", f"{key}: {len(segs)} options, JP {jn}")
+            rows = [s[1:-1] for s in segs]
+            px_cap, code_cap = T.ROW_PX - 24, T.ROW_CODES - 2
+        else:
+            rows = []
+            for p in pages:
+                lines = p.split(b"\0")
+                lines = lines[:lines.index(b"")] if b"" in lines else lines
+                if not 1 <= len(lines) <= 2:
+                    fail("en_dialogue_rows", f"{key}: a page of {len(lines)} rows")
+                rows += lines
+            px_cap, code_cap = T.ROW_PX, T.ROW_CODES
+        for r in rows:
+            toks = tokens(r)
+            px = sum(adv(t) for t in toks)
+            if px > px_cap or len(toks) > code_cap:
+                fail("en_dialogue_rows", f"{key}: {px} px {len(toks)} codes")
+
+    # ---- names
+    res["en_names"] = []
+    plates = lay["plates"]
+    for c in range(CHARDB_N):
+        if str(c) not in plates:
+            continue
+        p = struct.unpack_from("<I", a, CHARDB + c * CHARDB_STRIDE + 4)[0]
+        if not RAM <= p < 0x02400000:
+            continue
+        if p >= NAME_BAND:
+            fail("en_names", f"cid {c}: pointer 0x{p:08X}")
+            continue
+        o = p - RAM
+        e = o
+        while a[e]:
+            e += 2 if a[e] >= 0xE0 else 1
+        toks = tokens(a[o:e])
+        if any(t < 0xE0 for t in toks):
+            fail("en_names", f"cid {c}: a one-byte code in a font0 name")
+        text = "".join(cell_of.get(t, "?") if t >= 0xE0 else "?" for t in toks)
+        px = sum(adv(t) for t in toks)
+        if text != plates[str(c)] or px > T.PLATE_PX or len(toks) > T.PLATE_CODES:
+            fail("en_names", f"cid {c}: {text!r} {px} px {len(toks)} codes")
+
+    bad = 0
+    for gate, msgs in res.items():
+        print(f"{'PASS' if not msgs else 'FAIL'} {gate}" + (f" ({len(msgs)})" if msgs else ""))
+        for m in msgs[:10]:
+            print("    ", m)
+        bad += bool(msgs)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

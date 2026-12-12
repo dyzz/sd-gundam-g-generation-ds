@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Draft data/en from the sdgundam-recomp English (docs/EN.md, "Corpus").
+
+    python build/en/import_recomp.py --jp JP.nds [--recomp ~/sdgundam-recomp] [--check]
+
+Sources, in order:
+  * stage dialogue: recomp local/i18n/work/stages/<STG>.tsv (id = jp_offset), then
+    content/locales/en/stages/<STG>.tsv (offset = jp_offset or jp_offset + 1), then any other
+    block anywhere with the same Japanese bytes (the route-end messages repeat in every stage);
+  * names: work/names.tsv pilot rows, by cid, then by the Japanese name.
+
+`draft` and `todo` entries are rewritten; `edited` and `reviewed` entries are never touched.
+--check writes nothing: it lists todo, orphan and changed-Japanese entries and exits 1 if any
+entry is stale or orphaned.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO))
+
+import ndspy.rom  # noqa: E402
+
+ZH = REPO / "data/zh"
+JP = REPO / "data/jp"
+EN = REPO / "data/en"
+KEEP = ("edited", "reviewed")
+
+
+def sha(b: bytes | str) -> str:
+    return hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()
+
+
+def tsv(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    with path.open(newline="") as fh:
+        return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def stage_sources(recomp: Path, stem: str) -> tuple[dict[int, str], dict[int, str]]:
+    work = {int(r["id"], 16): r["en"] for r in tsv(recomp / f"local/i18n/work/stages/{stem}.tsv")
+            if not r["key"].startswith("event") and r["en"].strip()}
+    content = {int(r["offset"], 16): r["en"]
+               for r in tsv(recomp / f"content/locales/en/stages/{stem}.tsv") if r["en"].strip()}
+    return work, content
+
+
+def save(path: Path, doc: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+
+
+def merge(old: dict | None, fresh: list[dict]) -> tuple[list[dict], list[str]]:
+    """keep hand-touched entries; report the ones whose Japanese changed"""
+    prev = {e["key"]: e for e in (old or {}).get("entries", [])}
+    out, stale = [], []
+    for e in fresh:
+        p = prev.pop(e["key"], None)
+        if p and p["status"] in KEEP:
+            if p["jp_sha256"] != e["jp_sha256"]:
+                stale.append(e["key"])
+            out.append(p)
+        else:
+            out.append(e)
+    orphans = [k for k, p in prev.items() if p["status"] in KEEP]
+    return out, stale + [f"orphan {k}" for k in orphans]
+
+
+def build_stages(jrom, recomp: Path) -> dict[Path, dict]:
+    docs, by_raw, pending = {}, {}, []
+    for src in sorted((ZH / "stages").glob("_STG*.json")):
+        stem = src.stem[1:]
+        jp = jrom.getFileByName(src.stem + ".bin")
+        work, content = stage_sources(recomp, stem)
+        entries = []
+        for e in json.loads(src.read_text())["edits"]:
+            if e["kind"] != "dialogue":
+                continue
+            off = int(e["jp_offset"], 16)
+            raw = bytes(jp[off:off + e["jp_len"]])
+            en, origin = work.get(off), "recomp:work"
+            if not en:
+                en, origin = content.get(off) or content.get(off + 1), "recomp:content"
+            ent = {"key": f"edits[jp_offset={e['jp_offset']}]", "jp_sha256": sha(raw),
+                   "status": "draft" if en else "todo", "origin": origin if en else "",
+                   "text": en or ""}
+            if en:
+                by_raw.setdefault(raw, en)
+            else:
+                pending.append((ent, raw))
+            entries.append(ent)
+        docs[EN / f"stages/{src.name}"] = {"language": "en", "source": f"data/zh/stages/{src.name}",
+                                           "entries": entries}
+    for ent, raw in pending:               # same Japanese block elsewhere
+        if raw in by_raw:
+            ent.update(status="draft", origin="same-jp", text=by_raw[raw])
+    return docs
+
+
+def build_names(recomp: Path) -> dict:
+    rows = [r for r in tsv(recomp / "local/i18n/work/names.tsv") if r["context"] == "pilot"]
+    by_cid = {int(r["id"][3:]): r["en"] for r in rows if r["id"].startswith("cid") and r["en"]}
+    by_ja = {}
+    for r in rows:
+        if r["en"]:
+            by_ja.setdefault(r["ja"], r["en"])
+    jp = {int(c["cid"]): c["name"].get("text", "") for c in
+          json.loads((JP / "characters.json").read_text())["characters"]}
+    entries = []
+    for c in json.loads((ZH / "characters.json").read_text())["characters"]:
+        cid = c["cid"]
+        ja = jp.get(cid, "")
+        en, origin = by_cid.get(cid), "recomp:cid"
+        if not en:
+            en, origin = by_ja.get(ja), "recomp:ja"
+        entries.append({"key": f"characters[cid={cid}].zh", "jp": ja, "jp_sha256": sha(ja),
+                        "status": "draft" if en else "todo", "origin": origin if en else "",
+                        "text": en or ""})
+    return {"language": "en", "source": "data/zh/characters.json", "entries": entries}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--jp", required=True, type=Path)
+    ap.add_argument("--recomp", type=Path, default=Path.home() / "sdgundam-recomp")
+    ap.add_argument("--check", action="store_true")
+    args = ap.parse_args(argv)
+    jrom = ndspy.rom.NintendoDSRom.fromFile(str(args.jp))
+    fresh = build_stages(jrom, args.recomp)
+    fresh[EN / "characters.json"] = build_names(args.recomp)
+    problems, todo, total = [], 0, 0
+    for path, doc in fresh.items():
+        old = json.loads(path.read_text()) if path.exists() else None
+        doc["entries"], bad = merge(old, doc["entries"])
+        problems += [f"{path.relative_to(REPO)}: {b}" for b in bad]
+        todo += sum(e["status"] == "todo" for e in doc["entries"])
+        total += len(doc["entries"])
+        if not args.check:
+            save(path, doc)
+    print(f"{total} entries, {todo} todo, {len(problems)} stale/orphan")
+    for p in problems:
+        print(" ", p)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

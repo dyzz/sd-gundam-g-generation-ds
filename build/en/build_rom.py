@@ -1,0 +1,458 @@
+#!/usr/bin/env python3
+"""Build the English ROM: the Simplified ROM with English stage dialogue and pilot names.
+
+    python build/en/build_rom.py --jp JP.nds --zh-rom sd-gundam-g-generation-zh.nds \
+        --muzai MZPXorig.ttf [--out sd-gundam-g-generation-en.nds] [--report work/en]
+
+docs/EN.md describes the method. In short:
+  1. Glyphs. Latin is drawn from the 12x12 atlas, 1..3 letters per cell (MuzaiPixel 12px, the
+     JP stroke/shadow grammar). The most used cells take the one-byte codes (kana cells) no
+     text left in the ROM draws on the atlas path: 1 byte instead of 2. The rest take ZH-band
+     slots no Simplified text draws; when they run short, only the most used multi-letter
+     cells are kept. Names (font0) use ZH-band cells only.
+  2. Advance. Text_DrawCodes (0x02013220) moves the pen by per-slot tables on both fonts, so
+     the letters are set proportionally. The two loop increments call caves in the retired
+     atlas tail; any other code keeps 12 (font1) / 8 + 4 (font0, trampoline).
+  3. Rows. MsgWin_DrawText's per-row clamp goes from 18 to 32 codes, Talk_Open's "show the
+     whole page" count from 0x24 to 0x40.
+  4. Dialogue. Each block is refilled by pixel width (<= 216 px, <= 32 codes, 2 rows a page);
+     a block that needs more pages becomes several back-to-back 0x15 blocks. Choices keep one
+     option per row inside their 0x0C/0x0D brackets. Tutorial banners are re-centred.
+  5. Names. Pilot names (char-DB +4) are re-packed into the Simplified name strings' own
+     bytes, then into the free tails of three retired-atlas pools; all below 0x02190000.
+Lines without English keep their Simplified bytes. The rest of the game stays Simplified.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import struct
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO))
+
+import ndspy.rom  # noqa: E402
+
+from utils import capacity, stage_text  # noqa: E402
+from utils import en_text as T  # noqa: E402
+from utils import idcmd_names as IN  # noqa: E402
+
+ZH = REPO / "data/zh"
+EN = REPO / "data/en"
+RAM = 0x02000000
+ATLAS_OFF, CELL = 0x1B6DA0, 36            # 12x12 atlas, file offset (RAM 0x023027A0)
+TOKEN_BASE = 0xDF20                       # token = slot + 0xDF20
+CHARDB, CHARDB_STRIDE, CHARDB_N = 0xDCF18, 0x48, 563
+NAME_BAND = 0x02190000                    # name pointers must stay below (ROM_STRUCTURE 4.3)
+STG_CAP = 0x13400                         # per-file cap (STAGE_FORMAT.md)
+CAVE_OFF, CAVE_END = 0x12BC10, 0x12C3D8   # free tail of the retired_atlas_tail_labels pool
+USED = ("draft", "edited", "reviewed")
+
+# (file offset, old, new) -- the old bytes are asserted
+ROW_CLAMP = [(0x2BD76, "122d", "202d"), (0x2BD7A, "1225", "2025"),
+             (0x2BDA2, "122c", "202c"), (0x2BDA6, "1224", "2024")]
+SHOW_ALL = [(o, "2425", "4025") for o in (0x2BB96, 0x2BBD0, 0x2BBFA)]
+ADV_SITES = {1: (0x13242, "30880c303080"), 0: (0x13266, "308808303080")}
+# cave layout in the retired atlas tail
+CAVE1, CAVE0, LITS, TAB1 = CAVE_OFF, CAVE_OFF + 0x28, CAVE_OFF + 0x48, CAVE_OFF + 0x58
+TAB2 = TAB1 + 0xE0                        # one byte per one-byte code, then the ZH-band range
+ONE_BYTE_RANGE = range(0x16, 0xE0)        # kana and up; 0x00..0x15 are controls and punctuation
+FONT1_CODE_TABLE = 0x16B870 + 4           # g_TextCodeTables[1]: digits, signs (runtime-built text)
+
+
+# ---------------------------------------------------------------- thumb
+def bl(at: int, target: int) -> bytes:
+    off = target - (at + 4)
+    assert -(1 << 22) <= off < (1 << 22) and off % 2 == 0
+    return struct.pack("<HH", 0xF000 | ((off >> 12) & 0x7FF), 0xF800 | ((off >> 1) & 0x7FF))
+
+
+def _ldr(base: int, idx: int, rd: int, at: int) -> int:
+    p = (base + idx * 2 + 4) & ~3
+    assert (at - p) % 4 == 0 and 0 <= at - p < 1024
+    return 0x4800 | rd << 8 | (at - p) // 4
+
+
+def cave_font1(base: int, lits: int) -> bytes:
+    """r4 = i, r5 = tw, r6 = &tw->penX.  c = tw->codes[i]; a = 12;
+    if c < 0xE0: a = tab1[c];  elif c - EN_LO < EN_N: a = tab2[c - EN_LO];  penX += a.
+    lits: EN_LO, EN_N, &tab2, &tab1"""
+    h = [0x0061, 0x1869, 0x8B49, 0x200C,          # lsls r1,r4,#1; adds r1,r5,r1; ldrh r1,[r1,#0x1a]; movs r0,#12
+         0x29E0, 0xD202, _ldr(base, 6, 2, lits + 12), 0x5C50,   # cmp r1,#0xe0; bhs +2; ldr r2,=tab1; ldrb r0,[r2,r1]
+         0xE006,                                   # b add
+         _ldr(base, 9, 2, lits), 0x1A89, _ldr(base, 11, 2, lits + 4),   # ldr r2,=EN_LO; subs; ldr r2,=EN_N
+         0x4291, 0xD201, _ldr(base, 14, 2, lits + 8), 0x5C50,   # cmp r1,r2; bhs add; ldr r2,=tab2; ldrb r0,[r2,r1]
+         0x8831, 0x1809, 0x8031, 0x4770]           # add: ldrh r1,[r6]; adds r1,r1,r0; strh r1,[r6]; bx lr
+    return struct.pack("<20H", *h)
+
+
+def cave_font0(base: int, lits: int) -> bytes:
+    """c = tw->codes[i]; a = 8; if c - EN_LO < EN_N: a = tab2[c - EN_LO] - 4 (the font0
+    trampoline already moved the pen 4 for a ZH-band slot);  penX += a"""
+    h = [0x0061, 0x1869, 0x8B49, 0x2008,
+         _ldr(base, 4, 2, lits), 0x1A89, _ldr(base, 6, 2, lits + 4),
+         0x4291, 0xD202, _ldr(base, 9, 2, lits + 8), 0x5C50, 0x3804,   # ...; subs r0,#4
+         0x8831, 0x1809, 0x8031, 0x4770]
+    return struct.pack("<16H", *h)
+
+
+class Arm9:
+    def __init__(self, raw: bytes):
+        self.b = bytearray(raw)
+        self.log: list[tuple[str, str, str]] = []
+
+    def patch(self, off: int, old: str, new: bytes | str):
+        new = bytes.fromhex(new) if isinstance(new, str) else new
+        cur = bytes(self.b[off:off + len(bytes.fromhex(old))])
+        if cur.hex() != old:
+            raise SystemExit(f"patch 0x{off:X}: expected {old} found {cur.hex()} -- not the ZH ROM?")
+        self.b[off:off + len(new)] = new
+        self.log.append((f"0x{off:X}", old, new.hex()))
+
+
+# ---------------------------------------------------------------- corpus
+def load_corpus():
+    stages = {}
+    for p in sorted((EN / "stages").glob("_STG*.json")):
+        stages[p.stem] = {int(e["key"].split("=")[1].rstrip("]"), 16): e["text"]
+                          for e in json.loads(p.read_text())["entries"]
+                          if e["status"] in USED and e["text"].strip()}
+    names = {}
+    for e in json.loads((EN / "characters.json").read_text())["entries"]:
+        if e["status"] in USED and e["text"].strip():
+            cid = int(e["key"].split("=")[1].split("]")[0])
+            names[cid] = (e["text"], e.get("short"))
+    return stages, names
+
+
+# ---------------------------------------------------------------- layout
+def layout_block(face: T.Face, raw: bytes, text: str):
+    """-> ("choice", [options]) | ("pages", [[l1, l2?], ...], lead cells)"""
+    if T.is_choice(raw):
+        opts = T.choice_options(text)
+        if len(opts) != len([x for x in raw[1:].split(b"\0") if x]):
+            raise ValueError(f"choice needs {len(opts)} options")
+        for o in opts:
+            if not T.line_ok(face, o, T.ROW_PX - 24, T.ROW_CODES - 2):
+                raise ValueError(f"choice option too wide: {o!r}")
+        return ("choice", [[o] for o in opts], 0)
+    pages = T.paginate(face, T.normalize(text))
+    lead = 0
+    if raw[1] == 0x01:           # tutorial banner: the JP centres it with 0x01 blank cells
+        if len(pages) != 1 or len(pages[0]) != 1:
+            raise ValueError("a banner must fit one row")
+        lead = max(0, round((T.ROW_PX - face.width(pages[0][0])) / 2 / 12))
+        while lead and len(T.cells_of(face, pages[0][0])) + lead > T.ROW_CODES:
+            lead -= 1
+    return ("pages", pages, lead)
+
+
+def lay_out_all(face, jrom, stages, plates):
+    out, errors = {}, []
+    for src in sorted((ZH / "stages").glob("_STG*.json")):
+        en = stages.get(src.stem, {})
+        jp = jrom.getFileByName(src.stem + ".bin")
+        for e in json.loads(src.read_text())["edits"]:
+            off = int(e["jp_offset"], 16)
+            if e["kind"] != "dialogue" or off not in en:
+                continue
+            raw = bytes(jp[off:off + e["jp_len"]])
+            try:
+                out[(src.stem, off)] = layout_block(face, raw, en[off])
+            except ValueError as x:
+                errors.append(f"{src.stem} 0x{off:X}: {x}")
+    return out, errors
+
+
+def inventory(face, lines, one_byte=True) -> collections.Counter:
+    inv = collections.Counter()
+    for t in lines:
+        inv.update(T.cells_of(face, t, one_byte))
+    return inv
+
+
+def free_one_byte(arm9: bytes, jrom, english: set[tuple[str, int]]) -> list[int]:
+    """one-byte codes no atlas-path (mode1 or unproven) text draws once the English blocks
+    replace their Simplified bytes: every data/zh source, the JP bytes kept, every pointer
+    string, macros expanded (the capacity.drawn_slots scan), and the font1 code table"""
+    gone = set()
+    for src in (ZH / "stages").glob("_STG*.json"):
+        for e in json.loads(src.read_text())["edits"]:
+            if e["kind"] == "dialogue" and (src.stem, int(e["jp_offset"], 16)) in english:
+                gone.add(bytes.fromhex(e["zh_hex"]))
+    expand = capacity._expanders(arm9)[1]
+    drawn: set[int] = set()
+
+    def scan(raw, path):
+        if path != "0":
+            IN._scan(raw, drawn, [expand])
+    for _label, raw in capacity.jp_kept(jrom.getFileByName):
+        scan(raw, "0")                 # MODE0_ONLY files: renderB, never the atlas
+    for path, label, raw in capacity.sources():
+        if not (label.startswith("stages/") and raw in gone):
+            scan(raw, path)
+    for _label, raw, path in capacity.pointer_strings(arm9):
+        scan(raw, path)
+    t1 = struct.unpack_from("<I", arm9, FONT1_CODE_TABLE)[0] - RAM
+    drawn.update(struct.unpack_from("<48H", arm9, t1))
+    return [c for c in ONE_BYTE_RANGE if c not in drawn]
+
+
+# ---------------------------------------------------------------- names
+def name_regions(arm9: bytes, zh_doc_dir: Path, jp_arm9: bytes, cave_free: int, cids: set[int]):
+    """free (kind, start, end) file ranges a name may use, all below NAME_BAND. A Simplified
+    name counts only if every char-DB record reaching it gets an English name."""
+    words = collections.defaultdict(list)
+    for k in range(0, len(arm9) - 3, 4):
+        w = struct.unpack_from("<I", arm9, k)[0]
+        if RAM <= w < NAME_BAND:
+            words[w].append(k)
+    sites = {CHARDB + c * CHARDB_STRIDE + 4 for c in range(CHARDB_N)}
+    spans, keep = set(), set()
+    for c in range(CHARDB_N):
+        p = struct.unpack_from("<I", arm9, CHARDB + c * CHARDB_STRIDE + 4)[0]
+        if not RAM <= p < NAME_BAND:
+            continue
+        i = s = p - RAM
+        while arm9[i]:
+            i += 2 if arm9[i] >= 0xE0 else 1
+        (spans if c in cids else keep).add((s, i + 1))
+    spans = {sp for sp in spans if not any(k[0] < sp[1] and sp[0] < k[1] for k in keep)}
+    regions = []
+    for s, e in sorted(spans):     # a span another pointer reaches into stays as it is
+        if not any(k not in sites for w in range(RAM + s, RAM + e) for k in words.get(w, ())):
+            regions.append(("zh-name", s, e))
+    regions.append(("atlas-tail", cave_free, CAVE_END))
+    ov = json.loads((zh_doc_dir / "placements/idcmd_detail_overflow.json").read_text())
+    lo, hi = int(ov["file_offset"], 16), int(ov["end"], 16)
+    used = max(int(x["offset"], 16) + len(bytes.fromhex(x["payload_hex"])) for x in ov["entries"])
+    regions.append(("idcmd-detail-tail", lo + used + 1, hi))
+    bank = IN.build_bank(jp_arm9, json.loads((zh_doc_dir / "characters.json").read_text()), REPO / "data")
+    regions.append(("idcmd-name-tail", IN.BANK_RAM - RAM + len(bank["bytes"]) + 1, IN.BANK_LIMIT - RAM))
+    return regions
+
+
+def place_names(arm9, blobs: dict[str, bytes], regions):
+    """best fit, longest first; -> {text: file offset}"""
+    free = [[kind, s, e] for kind, s, e in regions if e > s]
+    at = {}
+    for text in sorted(blobs, key=lambda t: (-len(blobs[t]), t)):
+        b = blobs[text]
+        fit = [r for r in free if r[2] - r[1] >= len(b)]
+        if not fit:
+            raise SystemExit(f"no room below 0x{NAME_BAND:08X} for the name {text!r}")
+        r = min(fit, key=lambda r: r[2] - r[1])
+        arm9.b[r[1]:r[1] + len(b)] = b
+        at[text] = r[1]
+        r[1] += len(b)
+    for kind, s, e in free:       # the rest of a re-used Simplified name: zero
+        if kind == "zh-name":
+            arm9.b[s:e] = bytes(e - s)
+    return at
+
+
+# ---------------------------------------------------------------- build
+def build(args, held: dict[str, dict]) -> dict:
+    """held: stages kept Simplified because their English overran the cap (a first pass
+    finds them; a stage's Simplified dialogue then decides which one-byte codes are free)"""
+    face = T.Face(args.muzai)
+    zrom = ndspy.rom.NintendoDSRom.fromFile(str(args.zh_rom))
+    jrom = ndspy.rom.NintendoDSRom.fromFile(str(args.jp))
+    arm9 = Arm9(zrom.arm9)
+    stages, names = load_corpus()
+    stages = {k: v for k, v in stages.items() if k not in held}
+
+    plates = {}
+    for cid, (text, short) in names.items():
+        plates[cid] = short or T.plate_name(face, text)
+        if not T.plate_fits(face, plates[cid]):
+            raise SystemExit(f"cid {cid}: {plates[cid]!r} is {face.width(plates[cid])} px, over the plate")
+
+    # ---- free codes, then the cell inventory
+    rep = capacity.glyph_report(bytes(arm9.b), bytes(jrom.arm9), jp_file=jrom.getFileByName)
+    free2 = sorted(s for s in rep["_sets"]["zh_empty"] if (s + 0x20) & 0xFF not in (0x00, 0x15))
+    english = {(st, off) for st, d in stages.items() for off in d}
+    free1 = free_one_byte(bytes(arm9.b), jrom, english)
+    paragraphs = [T.normalize(t) for st in stages.values() for t in st.values()]
+    names_list = list(plates.values())
+    inv = inventory(face, paragraphs)
+    for _ in range(3):        # the most used cells take the one-byte codes; re-split, repeat
+        face.one_byte = frozenset(c for c, _n in inv.most_common(len(free1)))
+        inv = inventory(face, paragraphs)
+    inv2 = collections.Counter({c: n for c, n in inv.items() if c not in face.one_byte})
+    inv2.update(inventory(face, names_list, one_byte=False))
+    if len(inv2) > len(free2):
+        # the plates were sized with every cell allowed: keep their multi-letter cells
+        keep = {c for p in names_list for c in T.cells_of(face, p, one_byte=False) if len(c) > 1}
+        singles = set("".join(inv2))
+        multi = sorted((c for c in inv2 if len(c) > 1 and c not in keep), key=lambda c: (-inv2[c], c))
+        face.allowed = frozenset(keep) | frozenset(multi[:len(free2) - len(singles) - len(keep) - 16])
+        for cid, p in plates.items():
+            if not T.plate_fits(face, p):
+                raise SystemExit(f"cid {cid}: {p!r} no longer fits the plate")
+    blocks, errors = lay_out_all(face, jrom, stages, plates)
+    if errors:
+        raise SystemExit("layout failed:\n  " + "\n  ".join(errors))
+    lines = [ln for kind, pages, _ in blocks.values() for p in pages for ln in p]
+    inv = inventory(face, lines)
+    used1 = [c for c in inv if c in face.one_byte]
+    inv2 = collections.Counter({c: n for c, n in inv.items() if c not in face.one_byte})
+    inv2.update(inventory(face, names_list, one_byte=False))
+    if len(inv2) > len(free2):
+        raise SystemExit(f"{len(inv2)} cells > {len(free2)} free ZH-band slots")
+
+    code1 = dict(zip(sorted(used1, key=lambda c: (-inv[c], c)), free1))
+    slot_of = dict(zip(sorted(inv2, key=lambda c: (-inv2[c], c)), free2))
+    for c, s in list(code1.items()) + list(slot_of.items()):
+        arm9.b[ATLAS_OFF + s * CELL:ATLAS_OFF + (s + 1) * CELL] = face.cell_bytes(c)
+    en_lo, en_hi = min(slot_of.values()), max(slot_of.values()) + 1
+    tab1 = bytearray([12]) * 0xE0
+    for c, s in code1.items():
+        tab1[s] = face.width(c)
+    tab2 = bytearray([12]) * (en_hi - en_lo)
+    for c, s in slot_of.items():
+        tab2[s - en_lo] = face.width(c)
+
+    def enc(s: str, one_byte: bool = True) -> bytes:
+        out = bytearray()
+        for c in T.cells_of(face, s, one_byte):
+            if one_byte and c in code1:
+                out.append(code1[c])
+            else:
+                tok = slot_of[c] + TOKEN_BASE
+                out += bytes((tok >> 8, tok & 0xFF))
+        return bytes(out)
+
+    # ---- advance caves, literals, tables
+    struct.pack_into("<IIII", arm9.b, LITS, en_lo, en_hi - en_lo, RAM + TAB2, RAM + TAB1)
+    arm9.b[TAB1:TAB1 + 0xE0] = tab1
+    arm9.b[TAB2:TAB2 + len(tab2)] = tab2
+    arm9.b[CAVE1:CAVE1 + 40] = cave_font1(RAM + CAVE1, RAM + LITS)
+    arm9.b[CAVE0:CAVE0 + 32] = cave_font0(RAM + CAVE0, RAM + LITS)
+    for font, cave in ((1, CAVE1), (0, CAVE0)):
+        site, old = ADV_SITES[font]
+        arm9.patch(site, old, bl(RAM + site, RAM + cave) + b"\xc0\x46")
+    for off, old, new in ROW_CLAMP + SHOW_ALL:
+        arm9.patch(off, old, new)
+    cave_free = (TAB2 + len(tab2) + 3) & ~3
+    if cave_free > CAVE_END:
+        raise SystemExit("advance tables overrun the atlas tail")
+
+    # ---- names
+    blobs = {p: enc(p, one_byte=False) + b"\0" for p in set(plates.values())}
+    regions = name_regions(bytes(arm9.b), ZH, bytes(jrom.arm9), cave_free, set(plates))
+    at = place_names(arm9, blobs, regions)
+    for cid, p in plates.items():
+        site = CHARDB + cid * CHARDB_STRIDE + 4
+        old = struct.unpack_from("<I", arm9.b, site)[0]
+        if not RAM <= old < 0x02400000:
+            continue                       # JP dummy record: junk pointer, never read
+        struct.pack_into("<I", arm9.b, site, RAM + at[p])
+        assert RAM + at[p] + len(blobs[p]) <= NAME_BAND
+
+    # ---- stage files
+    stats = collections.Counter()
+    per_stage, report_blocks = {}, {}
+    overflow = {}
+    for src in sorted((ZH / "stages").glob("_STG*.json")):
+        if src.stem in held:
+            stats["dialogue"] += sum(e["kind"] == "dialogue" for e in json.loads(src.read_text())["edits"])
+            stats["held_zh"] += 1
+            continue
+        sd = json.loads(src.read_text())
+        jp = jrom.getFileByName(src.stem + ".bin")
+        mine = {}
+        for e in sd["edits"]:
+            key = (src.stem, int(e["jp_offset"], 16))
+            if e["kind"] != "dialogue":
+                continue
+            stats["dialogue"] += 1
+            if key not in blocks:
+                stats["kept_zh"] += 1
+                continue
+            kind, pages, lead = blocks[key]
+            blob = bytearray()
+            if kind == "choice":
+                blob += b"\x15" + b"".join(b"\x0c" + enc(p[0]) + b"\x0d\0" for p in pages) + b"\0"
+                stats["choices"] += 1
+            else:
+                for p in pages:
+                    blob += b"\x15" + b"\x01" * lead + enc(p[0]) + b"\0"
+                    if len(p) == 2:
+                        blob += enc(p[1]) + b"\0"
+                    blob += b"\0"
+                stats["pages"] += len(pages)
+                stats["split"] += len(pages) > 1
+            stats["english"] += 1
+            e["zh_hex"] = blob.hex()
+            mine[f"{src.stem}@{e['jp_offset']}"] = {"kind": kind, "pages": pages, "lead": lead,
+                                                     "hex": blob.hex()}
+        sd.pop("built_size", None)
+        stage_text.STAGE_BUFFER_SIZE, buf = 0x40000, stage_text.STAGE_BUFFER_SIZE
+        try:
+            built = stage_text.build_stage_file(jp, sd)
+        finally:
+            stage_text.STAGE_BUFFER_SIZE = buf
+        if len(built) > STG_CAP:
+            longest = sorted(mine.items(), key=lambda kv: -len(kv[1]["hex"]))[:8]
+            overflow[src.stem] = {"bytes": len(built), "over": len(built) - STG_CAP,
+                                  "longest": [(k, len(b["hex"]) // 2) for k, b in longest]}
+            continue
+        report_blocks.update(mine)
+        zrom.setFileByName(src.stem + ".bin", built)
+        per_stage[src.stem] = len(built)
+    if overflow:
+        return {"overflow": overflow}
+
+    zrom.arm9 = bytes(arm9.b)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    zrom.saveToFile(str(args.out))
+
+    summary = {
+        "rom": str(args.out), "one_byte_cells": len(code1), "free_one_byte_codes": len(free1),
+        "two_byte_cells": len(slot_of), "free_zh_slots": len(free2),
+        "multi_letter_cells_allowed": None if face.allowed is None else len(face.allowed),
+        "en_slots": [en_lo, en_hi], "advance_table_bytes": 0xE0 + len(tab2),
+        "names": len(plates), "name_strings": len(blobs),
+        "names_shortened": {names[c][0]: p for c, p in sorted(plates.items()) if p != names[c][0]},
+        "name_bytes_by_region": dict(collections.Counter(
+            k for p in blobs for k, s, e in regions if s <= at[p] < e)),
+        "largest_stage": max(per_stage.items(), key=lambda kv: kv[1]),
+        **stats, "held_zh_stages": held, "patches": arm9.log,
+    }
+    args.report.mkdir(parents=True, exist_ok=True)
+    (args.report / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
+    (args.report / "layout.json").write_text(json.dumps({
+        "one_byte": {c: s for c, s in sorted(code1.items(), key=lambda kv: kv[1])},
+        "slots": {c: s for c, s in sorted(slot_of.items(), key=lambda kv: kv[1])},
+        "plates": {str(c): p for c, p in sorted(plates.items())},
+        "stage_bytes": per_stage, "blocks": report_blocks,
+    }, ensure_ascii=False, indent=0))
+    return summary
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--jp", required=True, type=Path)
+    ap.add_argument("--zh-rom", required=True, type=Path, help="the Simplified ROM build/build.py made")
+    ap.add_argument("--muzai", required=True, type=Path, help="MuzaiPixel MZPXorig.ttf")
+    ap.add_argument("--out", type=Path, default=REPO / "sd-gundam-g-generation-en.nds")
+    ap.add_argument("--report", type=Path, default=REPO / "work/en")
+    args = ap.parse_args(argv)
+    held: dict[str, dict] = {}
+    while True:
+        s = build(args, held)
+        if "overflow" not in s:
+            break
+        for stem, o in s["overflow"].items():
+            print(f"{stem}: English is {o['bytes']} B, {o['over']} B over 0x{STG_CAP:X}: kept Simplified")
+        held.update(s["overflow"])
+    print(json.dumps({k: v for k, v in s.items() if k not in ("patches", "names_shortened", "held_zh_stages")}, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

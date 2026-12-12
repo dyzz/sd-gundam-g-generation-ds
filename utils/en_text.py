@@ -1,0 +1,245 @@
+"""English text on the NDS: proportional letters in multi-letter 12x12 cells, and reflow.
+
+The English edition draws Latin text from the 12x12 atlas. One cell holds 1..3 letters (ink
+<= 12px), and the per-code advance patch (`build/en/build_rom.py`) moves the pen by the cell's
+real width, so a line is set proportionally. docs/EN.md has the method; this module is the
+shared part: the face, the cell split and the page layout.
+
+Variant A (owner 2026-12-12): MuzaiPixel 12px advance; the shadow column is the letter gap;
+space 3px.
+"""
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+from .font_atlas import shadowed_cell
+
+ROW_PX = 216                    # message body: 27 tiles; JP sets 18 x 12px
+ROW_CODES = 32                  # TextWork.codes[0x21] holds 33; MsgWin row clamp raised to 32
+PLATE_PX, PLATE_CODES = 80, 10  # speaker plate: 10 tiles, Text_SetString(.., 0xA)
+SPACE_PX = 3
+MAX_LETTERS = 3                 # letters per cell
+
+
+class Face:
+    def __init__(self, ttf: Path | str):
+        self.font = ImageFont.truetype(str(ttf), 12)
+        self.allowed: frozenset[str] | None = None   # two-byte multi-letter cells the inventory may use
+        self.one_byte: frozenset[str] = frozenset()   # cells drawn at one-byte codes (font1 only)
+
+    def _raster(self, ch: str):
+        im = Image.new("1", (16, 16), 0)
+        d = ImageDraw.Draw(im)
+        d.fontmode = "1"
+        d.text((3, 0), ch, font=self.font, fill=1)   # room for a negative left bearing (, ;)
+        return [[im.getpixel((x, y)) for x in range(16)] for y in range(12)]
+
+    @lru_cache(maxsize=None)
+    def overhang(self, ch: str) -> int:
+        """columns of ink left of the pen (MuzaiPixel's comma tail): drawn, and paid in advance"""
+        cols = [x for row in [self._raster(ch)] for r in row for x, v in enumerate(r) if v]
+        return max(0, 3 - min(cols)) if cols else 0
+
+    @lru_cache(maxsize=None)
+    def ink(self, ch: str) -> tuple[tuple[int, ...], ...]:
+        g = self._raster(ch)
+        shift = 3 - self.overhang(ch)
+        return tuple(tuple(r[x + shift] if x + shift < 16 else 0 for x in range(16)) for r in g)
+
+    @lru_cache(maxsize=None)
+    def adv(self, ch: str) -> int:
+        if ch == " ":
+            return SPACE_PX
+        return int(self.font.getlength(ch)) + self.overhang(ch)
+
+    def has(self, ch: str) -> bool:
+        return ch == " " or self.font.getmask(ch).getbbox() is not None
+
+    def width(self, s: str) -> int:
+        return sum(self.adv(c) for c in s)
+
+    def fits_cell(self, s: str) -> bool:
+        return self.width(s) <= 12
+
+    def cell_bytes(self, s: str) -> bytes:
+        """the 36-byte 2bpp atlas cell: stroke 1, right/down shadow 2 (the JP grammar)"""
+        rows = [["."] * 12 for _ in range(12)]
+        x0 = 0
+        for ch in s:
+            g = self.ink(ch)
+            for y in range(12):
+                for x in range(16):
+                    if g[y][x] and x0 + x < 12:
+                        rows[y][x0 + x] = "#"
+            x0 += self.adv(ch)
+        return shadowed_cell(["".join(r) for r in rows])
+
+
+def cells_of(face: Face, s: str, one_byte: bool = True) -> list[str]:
+    """the cheapest cells covering s: fewest bytes, then fewest codes. A cell is 1..3 letters
+    and <= 12px. A multi-letter cell must be allowed (face.allowed) or a one-byte cell
+    (face.one_byte, 1 byte instead of 2). one_byte=False: font0 text (names), which draws
+    one-byte codes from renderB and so may only use two-byte cells."""
+    n = len(s)
+    inf = (10 ** 9, 0)
+    best = [(0, 0)] + [inf] * n
+    back = [0] * (n + 1)
+    one = face.one_byte if one_byte else frozenset()
+    for i in range(n):
+        if best[i] == inf:
+            continue
+        for k in range(1, MAX_LETTERS + 1):
+            if i + k > n:
+                break
+            c = s[i:i + k]
+            if k > 1 and not face.fits_cell(c):
+                break
+            if k > 1 and c not in one and face.allowed is not None and c not in face.allowed:
+                continue
+            cost = (best[i][0] + (1 if c in one else 2), best[i][1] + 1)
+            if cost < best[i + k]:
+                best[i + k], back[i + k] = cost, k
+    out, j = [], n
+    while j:
+        out.append(s[j - back[j]:j])
+        j -= back[j]
+    return out[::-1]
+
+
+# ---------------------------------------------------------------- reflow
+_FOLD = (("’", "'"), ("‘", "'"), ("“", '"'), ("”", '"'), ("…", "..."), ("–", "-"),
+         (" ", " "), ("！", "!"), ("？", "?"))
+
+
+def normalize(s: str) -> str:
+    """one paragraph: the source's line breaks only mirror the Japanese, English is refilled"""
+    s = s.replace("\\n", " ").replace("\n", " ")
+    s = s.replace("{01}", " ")      # the JP full-width blank (after ！, quote indents): a space
+    for a, b in _FOLD:
+        s = s.replace(a, b)
+    return " ".join(s.split())
+
+
+def atoms(s: str) -> list[tuple[str, str]]:
+    """(text, joiner-before) units a line may break between: spaces, and after an em dash"""
+    out = []
+    for w in s.split(" "):
+        parts = w.split("—")
+        for k, p in enumerate(parts):
+            piece = p + ("—" if k < len(parts) - 1 else "")
+            if piece:
+                out.append((piece, " " if (k == 0 and out) else ""))
+    return out
+
+
+def _join(at) -> str:
+    return "".join((j if i else "") + t for i, (t, j) in enumerate(at))
+
+
+def line_ok(face: Face, s: str, px: int = ROW_PX, codes: int = ROW_CODES, one_byte: bool = True) -> bool:
+    return face.width(s) <= px and len(cells_of(face, s, one_byte)) <= codes
+
+
+def break_penalty(word: str) -> int:
+    w = word.rstrip('"\')')
+    if w.endswith("...") or w[-1:] in ".!?":
+        return 0
+    if w[-1:] in ",;:—":
+        return 10
+    return 30
+
+
+def paginate(face: Face, text: str) -> list[list[str]]:
+    """pages of 1..2 lines. Fewest pages first; then page breaks at sentence ends, then clause
+    ends; pages filled; no scrap of a last page or of a second line. Each page fills line 1,
+    then wraps."""
+    at = atoms(text)
+    n = len(at)
+    if n == 0:
+        return [[""]]
+
+    @lru_cache(maxsize=None)
+    def page(i: int, j: int):
+        seg = at[i:j]
+        whole = _join(seg)
+        if line_ok(face, whole):
+            return (whole,)
+        k = 1
+        while k < len(seg) and line_ok(face, _join(seg[:k + 1])):
+            k += 1
+        l1, l2 = _join(seg[:k]), _join(seg[k:])
+        if not line_ok(face, l1) or not line_ok(face, l2):
+            return None
+        return (l1, l2)
+
+    @lru_cache(maxsize=None)
+    def best(i: int):
+        if i == n:
+            return (0, ())
+        cand = None
+        for j in range(i + 1, n + 1):
+            p = page(i, j)
+            if p is None:          # a longer run never fits again
+                break
+            cost = 1000
+            if len(p) == 2 and face.width(p[1]) < ROW_PX // 5:
+                cost += 20
+            used = sum(face.width(ln) for ln in p)
+            if j != n:
+                cost += break_penalty(at[j - 1][0]) + round(40 * (1 - used / (2 * ROW_PX)))
+            elif i != 0 and used < ROW_PX // 2:
+                cost += round(40 * (1 - used / (ROW_PX // 2)))
+            rest = best(j)
+            if rest is None:
+                continue
+            if cand is None or cost + rest[0] < cand[0]:
+                cand = (cost + rest[0], (p,) + rest[1])
+        return cand
+
+    res = best(0)
+    if res is None:
+        raise ValueError(f"a word does not fit a row: {text!r}")
+    return [list(p) for p in res[1]]
+
+
+def is_choice(raw: bytes) -> bool:
+    """a JP choice block: every segment is wrapped in 0x0C..0x0D, and there are at least two"""
+    segs = [x for x in raw[1:].split(b"\0") if x]
+    return len(segs) >= 2 and all(x[0] == 0x0C and x[-1] == 0x0D for x in segs)
+
+
+def choice_options(text: str) -> list[str]:
+    return [normalize(x).strip("'\"") for x in text.replace("\\n", "\n").split("\n") if x.strip()]
+
+
+# ---------------------------------------------------------------- speaker plate
+# Applied one at a time, in order, only until the name fits the plate (80px, 10 codes).
+# A corpus entry's "short" overrides them.
+PLATE_RULES = (
+    (" (Drug Withdrawal)", ""), (" (ZERO System)", " (ZERO)"), (" (Hyper Mode)", " (Hyper)"),
+    (" (Meikyo Shisui)", " (Meikyo)"), ("Public Corporation ", ""), (" Corps", ""),
+    (" Faction", ""), (" Army", ""), (" Fleet", ""), (" Empire", ""), ("Vice Foreign Minister", "Vice Minister"),
+    ("Lieutenant General", "Lt. Gen."), ("Federation", "Fed."), ("Senior", "Sr."),
+    ("Government", "Gov't"), ("Military", "Mil."), ("Seasoned", "Vet."), ("Enhanced", "Enh."),
+    (" System", ""), ("Veteran Soldier", "Veteran"), ("Specials Soldier", "Specials"),
+    ("Marine Officer", "Marine"), ("Crack Soldier", "Ace"), ("Official", "Off."),
+    ("Ghingham ", ""), (" Forces", ""), ("Vice Minister", "Vice Min."),
+    ("Enh. Soldier", "Enhanced"), ("Vet. Soldier", "Veteran"), ("Officer", "Off."),
+    ("Enhanced", "Enh."),
+)
+
+
+def plate_fits(face: Face, s: str) -> bool:
+    return line_ok(face, s, PLATE_PX, PLATE_CODES, one_byte=False)
+
+
+def plate_name(face: Face, name: str) -> str:
+    s = name
+    for a, b in PLATE_RULES:
+        if plate_fits(face, s):
+            break
+        s = s.replace(a, b)
+    return s
