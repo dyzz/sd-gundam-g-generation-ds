@@ -315,6 +315,37 @@ def load_conditions(face) -> dict[int, list[str]]:
     return out
 
 
+PART_NAME_PX, PART_NAME_CODES = 88, 11     # parts list cell: {01} lead blank + 10 x 8 px (layout.PART_NAME_WIDTH)
+PART_CAP_PX, PART_CAP_CODES = 80, 10       # BstgList_DrawPartCaption: Text_DrawStringBuffered(.., 10), 0x14 tiles
+PART_CAP_WRAP = (PART_CAP_PX - 8, PART_CAP_CODES - 1)
+
+
+def load_parts(face) -> tuple[dict[int, str], dict[int, list[str]]]:
+    """part index -> its list name ("{01}" + the first fitting candidate), and -> its 5 caption lines"""
+    names, caps = {}, {}
+    for e in json.loads((EN / "parts.json").read_text())["entries"]:
+        if e["status"] not in USED:
+            continue
+        i = e["index"]
+        if not 0 <= i < XL.PART_REAL:
+            raise SystemExit(f"part {i}: not a real part")
+        fit = [c for c in e["name"] if label_fits(face, 0, "{01}" + c, PART_NAME_PX, PART_NAME_CODES)]
+        if not fit:
+            raise SystemExit(f"part {i}: no name candidate fits {PART_NAME_PX} px / {PART_NAME_CODES} codes")
+        names[i] = "{01}" + fit[0]
+        rows = [""]
+        for w in e["caption"].split():
+            c = (rows[-1] + " " + w).strip()
+            if label_fits(face, 0, c, *PART_CAP_WRAP) or not rows[-1]:
+                rows[-1] = c
+            else:
+                rows.append(w)
+        if len(rows) > XL.PART_CAPTION_LINES or not all(label_fits(face, 0, r, *PART_CAP_WRAP) for r in rows):
+            raise SystemExit(f"part {i} caption needs {rows}")
+        caps[i] = rows + [""] * (XL.PART_CAPTION_LINES - len(rows))
+    return names, caps
+
+
 def load_unit_weapon_names(face) -> dict[int, tuple[str, str, int, int]]:
     """name pointer site -> (kind, fitted English, px, codes) for the unit (master table +0)
     and weapon (sub-record) names"""
@@ -411,24 +442,29 @@ def free_one_byte(arm9: bytes, jrom, english: set[tuple[str, int]]) -> list[int]
 
 # ---------------------------------------------------------------- names
 def name_regions(arm9: bytes, zh_doc_dir: Path, jp_arm9: bytes, cave_free: int, sites: set[int],
-                 detail_end: int):
+                 detail_end: int, multi: dict[int, int] | None = None):
     """free (kind, start, end) file ranges a name may use. A Simplified name counts only if
     every pointer reaching into it is a name site the English re-aims. Kinds ending "-hi" lie
-    at or above NAME_BAND: weapon names only."""
+    at or above NAME_BAND: weapon names only. `multi` adds re-aimed sites whose word starts
+    several 0-closed strings in a row (a condition's two lines)."""
     words = collections.defaultdict(list)
     for k in range(0, len(arm9) - 3, 4):
         w = struct.unpack_from("<I", arm9, k)[0]
         if RAM <= w < RAM + len(arm9):
             words[w].append(k)
+    multi = multi or {}
+    sites = set(sites) | set(multi)
     spans = set()
     for site in sites:
         p = struct.unpack_from("<I", arm9, site)[0]
         if not RAM <= p < min(RAM + len(arm9), ATLAS_OFF + RAM):
             continue
         i = s = p - RAM
-        while arm9[i]:
-            i += 2 if arm9[i] >= 0xE0 else 1
-        spans.add((s, i + 1))
+        for _ in range(multi.get(site, 1)):
+            while arm9[i]:
+                i += 2 if arm9[i] >= 0xE0 else 1
+            i += 1
+        spans.add((s, i))
     regions = []
     for s, e in sorted(spans):     # a span another pointer reaches into stays as it is
         if any(s < e2 and s2 < e for s2, e2 in regions_seen(regions)):
@@ -543,6 +579,7 @@ def build(args, held: dict[str, dict]) -> dict:
     sites.update(load_ui_names(face, jrom))
     labels = load_labels(face)
     conds = load_conditions(face)
+    part_names, part_caps = load_parts(face)
     details = load_id_details(face)
     detail_lines = [r for rows in details.values() for r in rows]
     id_lines = load_id_names()
@@ -569,7 +606,9 @@ def build(args, held: dict[str, dict]) -> dict:
                   + detail_lines + [" ".join(t.split(BK.W)) for t in barks.values()] + list(wnames.values()))
     names_list = sorted({t for _k, t, _p, _c in sites.values()} | {t for t, _p, _c in bank_lines}
                         | {seg for _m, t, _p, _c in labels.values() for seg in T.label_segments(t)} | {" "}
-                        | {r for rows in conds.values() for r in rows if r})
+                        | {r for rows in conds.values() for r in rows if r}
+                        | {seg for t in part_names.values() for seg in T.label_segments(t)}
+                        | {r for rows in part_caps.values() for r in rows if r})
     fits = [(t, px, codes) for _k, t, px, codes in sites.values()] + sorted(bank_lines)
     inv = inventory(face, paragraphs)
     for _ in range(3):        # the most used cells take the one-byte codes; re-split, repeat
@@ -596,6 +635,10 @@ def build(args, held: dict[str, dict]) -> dict:
             unfit += [seg for m, t, px, codes in labels.values() if not label_fits(face, m, t, px, codes)
                       for seg in T.label_segments(t)]
             unfit += [r for rows in conds.values() for r in rows if not label_fits(face, 1, r, COND_PX, COND_CODES)]
+            unfit += [seg for t in part_names.values() if not label_fits(face, 0, t, PART_NAME_PX, PART_NAME_CODES)
+                      for seg in T.label_segments(t)]
+            unfit += [r for rows in part_caps.values() for r in rows
+                      if not label_fits(face, 0, r, PART_CAP_PX, PART_CAP_CODES)]
             if not unfit:
                 break
             if len(forced) >= budget:
@@ -614,6 +657,13 @@ def build(args, held: dict[str, dict]) -> dict:
             for r in rows:
                 if not label_fits(face, 1, r, COND_PX, COND_CODES):
                     raise SystemExit(f"condition line {r!r} no longer fits")
+        for t in part_names.values():
+            if not label_fits(face, 0, t, PART_NAME_PX, PART_NAME_CODES):
+                raise SystemExit(f"part name {t!r} no longer fits")
+        for rows in part_caps.values():
+            for r in rows:
+                if not label_fits(face, 0, r, PART_CAP_PX, PART_CAP_CODES):
+                    raise SystemExit(f"part caption line {r!r} no longer fits")
     blocks, errors = lay_out_all(face, jrom, stages, plates)
     if errors:
         raise SystemExit("layout failed:\n  " + "\n  ".join(errors))
@@ -819,7 +869,14 @@ def build(args, held: dict[str, dict]) -> dict:
         team_layout[f"0x{site:X}"] = [[trec[o]["voiceset"], trec[o]["cid"], [r for p in team_pages[o] for r in p]]
                                       for o in offs]
         stats["team_chains"] += 1
-    regions = name_regions(bytes(arm9.b), ZH, bytes(jrom.arm9), cave_free, set(sites), pools[1][0])
+    # hangar parts: names in the list's units ({01} blank), captions as 00 03-closed lines
+    part_units = {i: T.label_units(face, t, 0) for i, t in part_names.items()}
+    for i, units in part_units.items():
+        blobs[f"\x06{i}"] = b"".join(b"\x01" if u is T.BLANK else cell(u, False) for u in units) + b"\0"
+    for i, rows in part_caps.items():
+        blobs[f"\x07{i}"] = b"".join(plain(r, False) + b"\0\x03" for r in rows)
+    regions = name_regions(bytes(arm9.b), ZH, bytes(jrom.arm9), cave_free, set(sites), pools[1][0],
+                           {COND_TABLE + 4 * i: 2 for i in conds})
     if len(team_sites) == TEAM_N:      # every root re-aimed: the Simplified chains (after the EV fragments) are free
         regions.append(("zh-team", TEAM_ZH_BANK[0] + 0x30 - RAM, TEAM_ZH_BANK[1] - 4 - RAM))
     low = ({key(k, t) for k, t, _p, _c in sites.values() if k != "weapon"} | {f"\x03{m}{t}" for m, t, _p, _c in labels.values()}
@@ -836,6 +893,10 @@ def build(args, held: dict[str, dict]) -> dict:
         struct.pack_into("<I", arm9.b, COND_TABLE + 4 * i, RAM + at[f"\x04{i}"])
     for site, k in team_sites.items():
         struct.pack_into("<I", arm9.b, site, RAM + at[k])
+    for i in part_units:
+        struct.pack_into("<I", arm9.b, XL.PART_NAME_OFFTAB + 4 * i, (RAM + at[f"\x06{i}"] - XL.PART_NAME_RAM) % 2**32)
+    for i in part_caps:
+        struct.pack_into("<I", arm9.b, XL.PART_CAP_OFFTAB + 4 * (i + 1), (RAM + at[f"\x07{i}"] - XL.PART_CAP_RAM) % 2**32)
     for site, (m, t, _px, _codes) in labels.items():
         k = f"\x03{m}{t}"
         struct.pack_into("<I", arm9.b, site, RAM + at[k])
@@ -1040,6 +1101,8 @@ def build(args, held: dict[str, dict]) -> dict:
         "details": det_report,
         "effect_banks": {f: {str(k): v for k, v in sorted(recs.items())} for f, recs in banks.items()},
         "team": team_layout,
+        "parts": {str(i): {"name": part_names[i], "units": part_units[i], "caption": part_caps.get(i)}
+                  for i in sorted(part_units)},
         "barks": bark_report, "bark_weapons": {f"0x{o:X}": t for o, t in sorted(wnames.items())},
         "id_names": {t: T.id_shown(face, c) for t, c in sorted(id_cells.items())},
     }, ensure_ascii=False, indent=0))

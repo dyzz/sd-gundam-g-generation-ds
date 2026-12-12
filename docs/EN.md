@@ -418,6 +418,25 @@ bank (0x0211C630–0x0211CC9C, after the EV fragments) is free and joins the nam
 JP pure-ellipsis records become "......", since the JP ellipsis one-byte code may now hold
 an English cell. Not live-checked: no save has a team that triggers one.
 
+## Hangar parts
+
+`data/en/parts.json` covers parts 0–29. Each entry has candidate names and one caption. The
+JP 予備 spares (30–39) keep their Simplified-build words, by the owner ruling of 2026-12-09.
+
+* **Names.** Each is laid out like a label, with the JP `{01}` lead blank (8 px in mode0). The
+  first candidate is taken whose last cell ends by 88 px and that has ≤ 11 codes. That is the
+  parts list cell (`TextSprite_RenderMain(1, 13)`, layout.PART_NAME_WIDTH). The map unit-info
+  line and the dev-tree hover read the same word. Each name word at PART_NAME_OFFTAB + 4 i is
+  `(RAM − PART_NAME_RAM) mod 2^32`.
+* **Captions.** `BstgList_DrawPartCaption` copies 5 lines, each closed by `00 03`, and draws
+  each with `Text_DrawStringBuffered(.., 10)` in 0x14 tiles: ≤ 80 px / 10 codes. Captions are
+  wrapped greedily at 72 px / 9 codes, which leaves room for the cell restriction, and padded
+  to 5 lines. Each caption word at PART_CAP_OFFTAB + 4 (i + 1) is `(RAM − PART_CAP_RAM) mod
+  2^32`.
+
+To make room, `name_regions` also reclaims the Simplified win / lose condition strings, both
+lines of each, through the re-aimed `g_CondTexts` words.
+
 ## Gates
 
 `build/en/check_rom.py` reads everything back from the built ROM:
@@ -435,6 +454,7 @@ an English cell. Not live-checked: no save has a team that triggers one.
 | `en_barks` | 31e keeps JP's index, every name reads back, size word; each bark file matches its table count and size word, records within their readers, c4f / 1dd within their buffers, textless records unchanged; walked as `BtlLine_Next` does, every segment keeps its face and plate and reads back as its laid-out rows; ≤ 2 rows a page; a page with the longest weapon name fits `line[0x80]`; a row with it ≤ 216 px / 32 codes |
 | `en_team` | each of the 15 TEAM roots, walked as `BtlLine_Next` does: every record keeps its face / plate and reads back as its laid-out rows; ≤ 2 rows a page within `line[0x80]`; a row ≤ 216 px / 32 codes |
 | `en_effect_banks` | 1da / 1db / 1df / 1e0 each fill their status-screen slot; through both reader tables every record reads back its laid-out lines (file or ARM9), two-byte cells, each line ≤ 72 px / 9 codes (1da, 1db) or 208 px / 26 codes (1df, 1e0) |
+| `en_parts` | parts 0–29: each name word (b6e base, wrapping) reads back as its units (`{01}` blank, two-byte cells), last pen + 12 ≤ 88 px / 11 codes; each caption word (b6f base) reads 5 lines closed by `00 03`, as laid out, two-byte cells, ≤ 80 px / 10 codes |
 | `en_conditions` | every `g_CondTexts` word: pointer below 0x02190000, both lines read back as laid out, two-byte cells, each line ≤ 200 px / 18 codes |
 | `en_labels` | every re-aimed UI label site: pointer below 0x02190000, reads back as its laid-out units (two-byte cells and 0x01 blanks), last cell's pen x + 12 and the code count within that site's budget, by the ROM's own advance table |
 | `en_names` | every re-aimed pilot / unit / weapon / ID-name / ID-summary / skill / special-defence / terrain pointer: in its band, decodes to its fitted text, two-byte cells only, last cell's pen x + 12 within the field; ID names within `id_ok` on every truncating surface; the 18 `g_SpDefNames` entries differ in their first 4 bytes, and every special-defence name matches one |
@@ -479,7 +499,7 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 * event text and briefings;
 * bios;
-* hangar parts, gallery, the free-battle /
+* gallery, the free-battle /
   dev-tree / sound lists;
 * image text (graphics files, OBJ / pack / sprite / italic labels).
 

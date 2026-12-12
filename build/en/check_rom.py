@@ -35,6 +35,10 @@ literals, the atlas cells, the stage files and the char-DB.
                     tables every record reads back its laid-out lines (file or ARM9; 6 / 5 / 2 / 3),
                     two-byte cells, each line's last pen + 12 <= 72 px / 9 codes (1da, 1db) or
                     208 px / 26 codes (1df, 1e0)
+  en_parts          hangar parts 0..29: each name word (b6e base, wrapping) reads back as its list
+                    units ({01} lead blank, two-byte cells), last pen + 12 <= 88 px / 11 codes; each
+                    caption word (b6f base) reads 5 lines closed by 00 03, each as laid out, two-byte
+                    cells, last pen + 12 <= 80 px / 10 codes
   en_conditions     every g_CondTexts word: pointer < 0x02190000, its two lines read back as laid
                     out, two-byte cells, each line's last pen + 12 <= 200 px and <= 18 codes
   en_labels         every re-aimed UI label site: pointer < 0x02190000, reads back as its laid-out
@@ -70,7 +74,8 @@ from utils.extract.walkers import bark_offsets, weapon_list_index  # noqa: E402
 from utils import en_text as T  # noqa: E402
 from utils.extract import layout as XL  # noqa: E402
 sys.path.insert(0, str(REPO / "build/en"))
-from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, COND_CODES, COND_PX, COND_TABLE, CAVE0, CAVE1, CELL,  # noqa: E402
+from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, COND_CODES, COND_PX, COND_TABLE, CAVE0, CAVE1, CELL,
+                       PART_CAP_CODES, PART_CAP_PX, PART_NAME_CODES, PART_NAME_PX,  # noqa: E402
                        LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
                        TOKEN_BASE, bl, free_one_byte)
 
@@ -491,6 +496,54 @@ def main(argv=None) -> int:
                 end, pen = pen + 12, pen + adv(t)
         if end > px_cap or len(got) > code_cap:
             fail("en_labels", f"{text!r} site {site_hex}: {end} px / {len(got)} codes over {px_cap} / {code_cap}")
+
+    # ---- hangar parts: list names (b6e base) and captions (b6f base), wrapping words
+    res["en_parts"] = []
+
+    def two_byte_line(o, gate, what):
+        e = o
+        while a[e]:
+            e += 2 if a[e] >= 0xE0 else 1
+        toks = tokens(a[o:e])
+        return e, toks
+
+    for i, want in lay.get("parts", {}).items():
+        i = int(i)
+        w = struct.unpack_from("<I", a, XL.PART_NAME_OFFTAB + 4 * i)[0]
+        p = (XL.PART_NAME_RAM + w) % 2**32
+        if not RAM <= p < RAM + len(a):
+            fail("en_parts", f"name {i}: 0x{p:08X}"); continue
+        _e, toks = two_byte_line(p - RAM, "en_parts", "name")
+        got = [None if t == 1 else cell_of.get(t, "?") for t in toks]
+        if any(1 < t < 0xE0 for t in toks) or got != want["units"]:
+            fail("en_parts", f"name {i}: reads back {got!r}")
+        pen = end = 0
+        for t in toks:
+            if t == 1:
+                pen += 8
+            else:
+                end, pen = pen + 12, pen + adv(t)
+        if end > PART_NAME_PX or len(toks) > PART_NAME_CODES:
+            fail("en_parts", f"name {i}: {end} px / {len(toks)} codes")
+        if want["caption"] is None:
+            continue
+        w = struct.unpack_from("<I", a, XL.PART_CAP_OFFTAB + 4 * (i + 1))[0]
+        p = (XL.PART_CAP_RAM + w) % 2**32
+        if not RAM <= p < RAM + len(a):
+            fail("en_parts", f"caption {i}: 0x{p:08X}"); continue
+        o, rows = p - RAM, []
+        for _ in range(XL.PART_CAPTION_LINES):
+            e, toks = two_byte_line(o, "en_parts", "caption")
+            if a[e + 1] != 3:
+                fail("en_parts", f"caption {i}: a line not closed by 00 03"); break
+            if any(t < 0xE0 for t in toks):
+                fail("en_parts", f"caption {i}: a one-byte code")
+            if toks and (sum(adv(t) for t in toks[:-1]) + 12 > PART_CAP_PX or len(toks) > PART_CAP_CODES):
+                fail("en_parts", f"caption {i}: a line over {PART_CAP_PX} px / {PART_CAP_CODES} codes")
+            rows.append("".join(cell_of.get(t, "?") for t in toks))
+            o = e + 2
+        if rows != want["caption"]:
+            fail("en_parts", f"caption {i}: reads back {rows!r}")
 
     # ---- win / lose conditions: g_CondTexts words, two lines each
     res["en_conditions"] = []

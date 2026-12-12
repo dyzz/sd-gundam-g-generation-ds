@@ -1,0 +1,323 @@
+{
+ "about": "Hangar special parts 0..29 (b6e names, b6f captions; data/jp/parts.json). Names: the first candidate that fits the parts list cell after its {01} lead blank (mode0, 88 px / 11 codes); words at PART_NAME_OFFTAB + 4 i = (RAM - PART_NAME_RAM) mod 2^32. Captions: wrapped into the 5-line parts-inspect box (mode0, 80 px / 10 codes a line, each line closed by 00 03); words at PART_CAP_OFFTAB + 4 (i + 1) = (RAM - PART_CAP_RAM) mod 2^32. The JP 予備 spares 30..39 keep their Simplified-build words (owner ruling 2026-12-09).",
+ "entries": [
+  {
+   "index": 0,
+   "jp_name": "ザク系変換パーツ",
+   "name": [
+    "Zaku Conv."
+   ],
+   "jp_caption": "ザク系ユニットに / 機体を変換する",
+   "caption": "Converts a unit into the Zaku line.",
+   "status": "draft"
+  },
+  {
+   "index": 1,
+   "jp_name": "ドム系変換パーツ",
+   "name": [
+    "Dom Conv."
+   ],
+   "jp_caption": "ドム系ユニットに / 機体を変換する",
+   "caption": "Converts a unit into the Dom line.",
+   "status": "draft"
+  },
+  {
+   "index": 2,
+   "jp_name": "ゲルググ系変換パーツ",
+   "name": [
+    "Gelgoog Conv.",
+    "Gelgoog Cnv."
+   ],
+   "jp_caption": "ゲルググ系ユニットに / 機体を変換",
+   "caption": "Converts a unit into the Gelgoog line.",
+   "status": "draft"
+  },
+  {
+   "index": 3,
+   "jp_name": "エルメス系変換パーツ",
+   "name": [
+    "Elmeth Conv."
+   ],
+   "jp_caption": "エルメス系ユニットに / 機体を変換する",
+   "caption": "Converts a unit into the Elmeth line.",
+   "status": "draft"
+  },
+  {
+   "index": 4,
+   "jp_name": "ハイザック系変換パーツ",
+   "name": [
+    "Hi-Zack Conv.",
+    "Hi-Zack Cnv."
+   ],
+   "jp_caption": "ハイザック系ユニット / に機体を変換する",
+   "caption": "Converts a unit into the Hi-Zack line.",
+   "status": "draft"
+  },
+  {
+   "index": 5,
+   "jp_name": "サイコG系変換パーツ",
+   "name": [
+    "Psycho G Conv.",
+    "Psycho G Cnv.",
+    "Psycho Conv."
+   ],
+   "jp_caption": "サイコガンダム系 / ユニットに機体を変換",
+   "caption": "Converts a unit into the Psycho Gundam line.",
+   "status": "draft"
+  },
+  {
+   "index": 6,
+   "jp_name": "ジム系変換パーツ",
+   "name": [
+    "GM Conv."
+   ],
+   "jp_caption": "ジム系ユニットに / 機体を変換する",
+   "caption": "Converts a unit into the GM line.",
+   "status": "draft"
+  },
+  {
+   "index": 7,
+   "jp_name": "ガンダム系変換パーツ",
+   "name": [
+    "Gundam Conv."
+   ],
+   "jp_caption": "ガンダム系ユニットに / 機体を変換する",
+   "caption": "Converts a unit into the Gundam line.",
+   "status": "draft"
+  },
+  {
+   "index": 8,
+   "jp_name": "GP系変換パーツ",
+   "name": [
+    "GP Conv."
+   ],
+   "jp_caption": "GPシリーズ系に / 機体を変換する",
+   "caption": "Converts a unit into the GP series.",
+   "status": "draft"
+  },
+  {
+   "index": 9,
+   "jp_name": "R・ディアス系変換P",
+   "name": [
+    "R.Dias Conv.",
+    "R.Dias Cnv."
+   ],
+   "jp_caption": "リック・ディアス系 / ユニットに機体を変換",
+   "caption": "Converts a unit into the Rick Dias line.",
+   "status": "draft"
+  },
+  {
+   "index": 10,
+   "jp_name": "大型MA系変換パーツ",
+   "name": [
+    "Large MA Conv.",
+    "Large MA Cnv.",
+    "Big MA Conv."
+   ],
+   "jp_caption": "大型モビルアーマーに / 機体を変換する",
+   "caption": "Converts a unit into a large mobile armor.",
+   "status": "draft"
+  },
+  {
+   "index": 11,
+   "jp_name": "ガザ系変換パーツ",
+   "name": [
+    "Gaza Conv."
+   ],
+   "jp_caption": "ガザ系ユニットに / 機体を変換する",
+   "caption": "Converts a unit into the Gaza line.",
+   "status": "draft"
+  },
+  {
+   "index": 12,
+   "jp_name": "シロッコ系変換パーツ",
+   "name": [
+    "Scirocco Conv.",
+    "Scirocco Cnv."
+   ],
+   "jp_caption": "ジュピトリス製MSに / 機体を変換する",
+   "caption": "Converts a unit into a Jupitris-built MS.",
+   "status": "draft"
+  },
+  {
+   "index": 13,
+   "jp_name": "トーラス系変換パーツ",
+   "name": [
+    "Taurus Conv."
+   ],
+   "jp_caption": "トーラス系ユニットに / 機体を変換する",
+   "caption": "Converts a unit into the Taurus line.",
+   "status": "draft"
+  },
+  {
+   "index": 14,
+   "jp_name": "ジン系変換パーツ",
+   "name": [
+    "GINN Conv."
+   ],
+   "jp_caption": "ジン系ユニットに / 機体を変換する",
+   "caption": "Converts a unit into the GINN line.",
+   "status": "draft"
+  },
+  {
+   "index": 15,
+   "jp_name": "カスタムパーツ",
+   "name": [
+    "Custom Parts"
+   ],
+   "jp_caption": "ユニット強化用パーツ / カスタム系や改良型 / ユニットの開発に / 使用する",
+   "caption": "Unit upgrade part. Used to develop custom and improved units.",
+   "status": "draft"
+  },
+  {
+   "index": 16,
+   "jp_name": "クリアランスパーツ",
+   "name": [
+    "Clearance Parts",
+    "Clearance Part"
+   ],
+   "jp_caption": "改造用の高品質パーツ / ユニットの質を大幅に / 向上させる",
+   "caption": "High-quality part for modification. Greatly raises a unit's quality.",
+   "status": "draft"
+  },
+  {
+   "index": 17,
+   "jp_name": "アップグレードパーツ",
+   "name": [
+    "Upgrade Parts",
+    "Upgrade Part"
+   ],
+   "jp_caption": "改造用の高級パーツ / 中堅クラスの機体を / さらに発展させる",
+   "caption": "High-grade part for modification. Develops mid-class units further.",
+   "status": "draft"
+  },
+  {
+   "index": 18,
+   "jp_name": "ハイクリアランスパーツ",
+   "name": [
+    "Hi-Clearance P.",
+    "Hi-Clearance",
+    "Hi-Clear. Part"
+   ],
+   "jp_caption": "改造用の高精密パーツ / 強力なユニットを / さらに発展させる",
+   "caption": "High-precision part for modification. Develops strong units further.",
+   "status": "draft"
+  },
+  {
+   "index": 19,
+   "jp_name": "ハイグレードパーツ",
+   "name": [
+    "High Grade Parts",
+    "High Grade Part",
+    "Hi-Grade Part"
+   ],
+   "jp_caption": "改造用の最高級パーツ / 系統の最終段階で使用 / ユニットを最終型へと / 発展させる",
+   "caption": "Top-grade part. Used at a line's last stage for its final model.",
+   "status": "draft"
+  },
+  {
+   "index": 20,
+   "jp_name": "ムーバブルフレーム",
+   "name": [
+    "Movable Frame"
+   ],
+   "jp_caption": "ガンダムＭkⅡなどに / 採用された高柔軟性の / MS用フレーム / 主に次世代型MSの / 開発に使用する",
+   "caption": "A flexible MS frame from the Gundam Mk-II. For next-gen MS.",
+   "status": "draft"
+  },
+  {
+   "index": 21,
+   "jp_name": "サイココントローラー",
+   "name": [
+    "Psycho Controller",
+    "Psycho Ctrl."
+   ],
+   "jp_caption": "MS用に小型化された / サイコミュ / 主にニュータイプ用 / MSの開発に使用",
+   "caption": "A psycommu made small enough for MS. For Newtype MS.",
+   "status": "draft"
+  },
+  {
+   "index": 22,
+   "jp_name": "バイオセンサー",
+   "name": [
+    "Bio-Sensor"
+   ],
+   "jp_caption": "Zガンダムやジ・オ / などに搭載された / 簡易サイコミュ",
+   "caption": "A simple psycommu built into the Zeta Gundam, The O and others.",
+   "status": "draft"
+  },
+  {
+   "index": 23,
+   "jp_name": "サイコフレーム",
+   "name": [
+    "Psycho-Frame"
+   ],
+   "jp_caption": "νガンダムやサザビー / に用いられた、 / 金属粒子レベルで / サイコミュを / 内包する構造材",
+   "caption": "Frame of the ν Gundam and Sazabi, with psycommu in its very metal.",
+   "status": "draft"
+  },
+  {
+   "index": 24,
+   "jp_name": "バイオコンピュータ",
+   "name": [
+    "Bio-Computer"
+   ],
+   "jp_caption": "F91に搭載された / 有機コンピューター / 脳を模した構造で / 高い追従性を発揮する",
+   "caption": "The F91's organic computer. Brain-like, it reacts fast.",
+   "status": "draft"
+  },
+  {
+   "index": 25,
+   "jp_name": "Iフィールド",
+   "name": [
+    "I-Field"
+   ],
+   "jp_caption": "機体の周囲に / フィールドを形成し / ビームの弾道を / そらす防御兵器",
+   "caption": "Forms a field around the unit that bends beams away.",
+   "status": "draft"
+  },
+  {
+   "index": 26,
+   "jp_name": "インコム",
+   "name": [
+    "Incom"
+   ],
+   "jp_caption": "ガンダムＭkⅤにより / 実用化された、 / オールドタイプでも / オールレンジ攻撃を / 可能にするサイコミュ",
+   "caption": "From the Gundam Mk-V: lets Oldtypes make all-range attacks.",
+   "status": "draft"
+  },
+  {
+   "index": 27,
+   "jp_name": "高性能ビーム兵装",
+   "name": [
+    "Hi-Power Beam",
+    "HP Beam Arms"
+   ],
+   "jp_caption": "高出力ビームの使用を / 可能にする特殊兵装 / 支援機や狙撃型 / ユニットの開発に使用",
+   "caption": "Arms for high-output beams. For support and sniper units.",
+   "status": "draft"
+  },
+  {
+   "index": 28,
+   "jp_name": "高機動スラスター",
+   "name": [
+    "Hi-Mob. Thruster",
+    "Hi-Mob Thruster",
+    "Thrusters+"
+   ],
+   "jp_caption": "宇宙用の / 高出力ブースター / 主に宇宙戦用MSの / 開発に使用する",
+   "caption": "A high-output booster for space. For space-combat MS.",
+   "status": "draft"
+  },
+  {
+   "index": 29,
+   "jp_name": "ディフェンサーユニット",
+   "name": [
+    "Defenser Unit"
+   ],
+   "jp_caption": "スーパーガンダム / スーパーディアス用の / 強化パーツ",
+   "caption": "Upgrade part for the Super Gundam and Super Dias.",
+   "status": "draft"
+  }
+ ]
+}
