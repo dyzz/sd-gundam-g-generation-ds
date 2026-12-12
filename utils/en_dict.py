@@ -36,6 +36,7 @@ MACRO_TABLES = 0x16B868                     # g_TextMacroTables (file offset): [
 F_BASE = 0xF000
 ARM9_TEXT = ((0x194000, 0x1AE000),          # ARM9 script library (BackStage, EV, unlock notes)
              (0x14ACAA, 0x14B58C))          # ARM9 string pool
+ENGLISH_FILES = ("1dc.bin",)                 # data files the English build rewrites
 EXTRA_TEXT_FILES = ("322.bin", "323.bin", "b38.bin", "b39.bin", "43f.bin", "440.bin")
 ZH_STAGES = Path(__file__).resolve().parents[1] / "data/zh/stages"
 
@@ -91,9 +92,10 @@ def stage_leftovers(jrom) -> dict[str, bytes]:
     return out
 
 
-def live_entries(arm9: bytes, rom, jrom) -> tuple[set[int], dict[str, set[int]]]:
+def live_entries(arm9: bytes, rom, jrom, english_files: tuple[str, ...] = ()) -> tuple[set[int], dict[str, set[int]]]:
     """(live entries, direct references by source) of the DICT_TEXT in arm9; rom supplies
-    the data files (the Simplified ROM, or a built English ROM)"""
+    the data files (the Simplified ROM, or a built English ROM, whose English_files hold
+    English that may use the macros and are left out)"""
     arm9 = bytes(arm9)
     d = Dict(arm9)
     src: dict[str, set[int]] = collections.defaultdict(set)
@@ -107,6 +109,8 @@ def live_entries(arm9: bytes, rom, jrom) -> tuple[set[int], dict[str, set[int]]]
         _runs(d, arm9, src["arm9_text"], lo, hi)
     files = [n for n, rel in data_files.DATA_FILE_TABLES.items() if not rel.startswith("graphics/")]
     for name in files + list(EXTRA_TEXT_FILES):
+        if name in english_files:
+            continue
         _runs(d, bytes(rom.getFileByName(name)), src["text_files"])
     for raw in stage_leftovers(jrom).values():
         blocks = capacity.script_regions(raw) + W._linear_stage_blocks(raw) + W._candidate_stage_blocks(raw)

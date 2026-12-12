@@ -7,7 +7,9 @@ Sources, in order:
   * stage dialogue: recomp local/i18n/work/stages/<STG>.tsv (id = jp_offset), then
     content/locales/en/stages/<STG>.tsv (offset = jp_offset or jp_offset + 1), then any other
     block anywhere with the same Japanese bytes (the route-end messages repeat in every stage);
-  * names: work/names.tsv pilot rows, by cid, then by the Japanese name.
+  * names: work/names.tsv pilot rows, by cid, then by the Japanese name;
+  * unit and weapon names: work/names.tsv unit / weapon rows, by the Japanese name;
+  * ID cut-in quotes: work/id-commands.tsv cutin rows, by record, then by the Japanese text.
 
 `draft` and `todo` entries are rewritten; `edited` and `reviewed` entries are never touched.
 --check writes nothing: it lists todo, orphan and changed-Japanese entries and exits 1 if any
@@ -126,6 +128,49 @@ def build_names(recomp: Path) -> dict:
     return {"language": "en", "source": "data/zh/characters.json", "entries": entries}
 
 
+def build_unit_weapon_names(recomp: Path) -> dict:
+    """unit and weapon names, one entry per distinct Japanese name (master table +0 and the
+    weapon sub-records), from work/names.tsv by the Japanese text"""
+    by = {}
+    for r in tsv(recomp / "local/i18n/work/names.tsv"):
+        dom = r["key"].split(":", 1)[0]
+        if dom in ("unit", "weapon") and r["en"]:
+            by.setdefault((dom, r["ja"]), r["en"])
+    seen = {}
+    for u in json.loads((JP / "units.json").read_text())["units"]:
+        seen.setdefault(("unit", u["name"]["text"]), None)
+        for w in u.get("weapons", []):
+            seen.setdefault(("weapon", w["text"]), None)
+    entries = []
+    for dom, ja in seen:
+        en = by.get((dom, ja)) or by.get((dom, ja.replace("·", "・")))
+        entries.append({"key": f"{dom}:{ja}", "jp": ja, "jp_sha256": sha(ja),
+                        "status": "draft" if en else "todo", "origin": "recomp:ja" if en else "",
+                        "text": en or ""})
+    return {"language": "en", "source": "data/jp/units.json", "entries": entries}
+
+
+def build_cutins(recomp: Path) -> dict:
+    """ID cut-in quotes (1dc.bin records): work/id-commands.tsv cutin rows by record, then by
+    the Japanese text"""
+    rows = [r for r in tsv(recomp / "local/i18n/work/id-commands.tsv") if r["key"].startswith("cutin")]
+    by_id = {int(r["id"][5:]): r["en"] for r in rows if r["en"]}
+    by_ja = {}
+    for r in rows:
+        if r["en"]:
+            by_ja.setdefault(r["ja"], r["en"])
+    entries = []
+    for rec in json.loads((JP / "cutins.json").read_text())["records"]:
+        ja = rec["text"]
+        en, origin = by_id.get(rec["record"]), "recomp:work"
+        if not en:
+            en, origin = by_ja.get(ja.replace("{00}", "\\n")), "same-jp"
+        entries.append({"key": f"cutins[record={rec['record']}]", "jp": ja, "jp_sha256": sha(ja),
+                        "status": "draft" if en else "todo", "origin": origin if en else "",
+                        "text": en or ""})
+    return {"language": "en", "source": "data/jp/cutins.json", "entries": entries}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--jp", required=True, type=Path)
@@ -135,6 +180,8 @@ def main(argv=None) -> int:
     jrom = ndspy.rom.NintendoDSRom.fromFile(str(args.jp))
     fresh = build_stages(jrom, args.recomp)
     fresh[EN / "characters.json"] = build_names(args.recomp)
+    fresh[EN / "names.json"] = build_unit_weapon_names(args.recomp)
+    fresh[EN / "cutins.json"] = build_cutins(args.recomp)
     problems, todo, total = [], 0, 0
     for path, doc in fresh.items():
         old = json.loads(path.read_text()) if path.exists() else None

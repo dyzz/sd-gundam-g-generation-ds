@@ -17,7 +17,13 @@ literals, the atlas cells, the stage files and the char-DB.
                     ROM), every live entry keeps its offset and bytes, every macro reads
                     back as its phrase, and English rows reference macros only
   en_choices        a choice keeps the JP option count, each option in 0x0C..0x0D
-  en_names          translated char-DB names: pointer < 0x02190000, <= 80 px, <= 10 codes
+  en_cutins         1dc.bin matches its offset table and size word; every English record
+                    reads back as its laid-out rows (macros expanded), each page fits
+                    IDCmd_PlayCutIn's msg[0x40], each record <= 255 B (u8 size)
+  en_names          every re-aimed font0 name (pilot char-DB +4, unit master +0, weapon
+                    sub-records): pointer < 0x02190000 (weapons: inside the ARM9), decodes to its fitted text, two-byte
+                    cells only, last cell's pen x + 12 within the field (pilot 80 px / 10,
+                    unit 104 / 13, weapon 96 / 12)
   en_stage_cap      every stage file <= 0x13400
 """
 from __future__ import annotations
@@ -36,9 +42,10 @@ import ndspy.rom  # noqa: E402
 from utils import capacity  # noqa: E402
 from utils import en_dict as D  # noqa: E402
 from utils import en_text as T  # noqa: E402
+from utils.extract import layout as XL  # noqa: E402
 sys.path.insert(0, str(REPO / "build/en"))
-from build_rom import (ADV_SITES, ATLAS_OFF, CAVE0, CAVE1, CELL, CHARDB, CHARDB_N,  # noqa: E402
-                       CHARDB_STRIDE, LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
+from build_rom import (ADV_SITES, ATLAS_OFF, CAVE0, CAVE1, CELL,  # noqa: E402
+                       LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
                        TOKEN_BASE, bl, free_one_byte)
 
 
@@ -122,7 +129,7 @@ def main(argv=None) -> int:
     res["en_dict"] = []
     dz, dn = D.Dict(zrom.arm9), D.Dict(a)
     live_zh, _ = D.live_entries(bytes(zrom.arm9), zrom, jrom)
-    live_now, _ = D.live_entries(a, rom, jrom)
+    live_now, _ = D.live_entries(a, rom, jrom, D.ENGLISH_FILES)
     macros = {int(k): ph for k, ph in lay["macros"].items()}
     for k in sorted(live_now - live_zh):     # it may shrink: English names drop a few references
         fail("en_dict", f"entry {k} is live here but was free in the Simplified ROM")
@@ -187,29 +194,63 @@ def main(argv=None) -> int:
     for k in sorted(seen - set(macros)):
         fail("en_dict", f"English rows reference entry {k}, not a macro")
 
+    # ---- ID cut-ins: the offset table read back from the ROM
+    res["en_cutins"] = []
+    bank = bytes(rom.getFileByName("1dc.bin"))
+    offs = struct.unpack_from(f"<{XL.CUTIN_OFFTAB_N}I", a, XL.CUTIN_OFFTAB)
+    if offs[-1] != len(bank) or struct.unpack_from("<I", a, XL.CUTIN_RESOURCE_SIZE_WORD)[0] != len(bank):
+        fail("en_cutins", "offset table / size word do not match the bank")
+    zq = json.loads((REPO / "data/zh/files/battle/cutin_quotes.json").read_text())["groups"]
+    for k, g in enumerate(zq):
+        rec = bank[offs[k]:offs[k + 1]]
+        hdr = bytes.fromhex(g["header"])
+        if len(rec) > 0xFF or not rec.startswith(hdr):
+            fail("en_cutins", f"record {g['group']}: {len(rec)} B / header")
+            continue
+        blk = lay["cutins"].get(str(g["group"]))
+        if blk is None:
+            continue
+        body = bytes.fromhex(blk["hex"])
+        if rec[len(hdr):len(hdr) + len(body) + 4] != body + b"\0\x03\0\x01":
+            fail("en_cutins", f"record {g['group']}: body differs from the layout")
+            continue
+        want = [ln for p in blk["pages"] for ln in p]
+        pages = [p.split(b"\0\x03") for p in body.split(b"\0\x02")]
+        got = []
+        for p in pages:
+            if sum(map(len, p)) + 2 * len(p) + 2 > 0x40:
+                fail("en_cutins", f"record {g['group']}: a page overflows msg[0x40]")
+            for r in p:
+                toks = tokens(r, dn, seen)
+                px = sum(adv(t) for t in toks)
+                if px > T.ROW_PX or len(toks) > T.ROW_CODES:
+                    fail("en_cutins", f"record {g['group']}: {px} px {len(toks)} codes")
+                got.append("".join(cell_of.get(t, "\x00") for t in toks))
+        if got != want:
+            fail("en_cutins", f"record {g['group']}: reads back {got!r}, laid out {want!r}")
+    for k in sorted(seen - set(macros)):
+        fail("en_dict", f"English cut-ins reference entry {k}, not a macro")
+
     # ---- names
     res["en_names"] = []
-    plates = lay["plates"]
-    for c in range(CHARDB_N):
-        if str(c) not in plates:
+    for site_hex, (kind, want, px_cap, code_cap) in lay["name_sites"].items():
+        site = int(site_hex, 16)
+        p = struct.unpack_from("<I", a, site)[0]
+        if not RAM <= p < (RAM + len(a) if kind == "weapon" else NAME_BAND):
+            fail("en_names", f"{kind} site {site_hex}: pointer 0x{p:08X}")
             continue
-        p = struct.unpack_from("<I", a, CHARDB + c * CHARDB_STRIDE + 4)[0]
-        if not RAM <= p < 0x02400000:
-            continue
-        if p >= NAME_BAND:
-            fail("en_names", f"cid {c}: pointer 0x{p:08X}")
-            continue
-        o = p - RAM
-        e = o
+        o = e = p - RAM
         while a[e]:
             e += 2 if a[e] >= 0xE0 else 1
         toks = tokens(a[o:e])
         if any(t < 0xE0 for t in toks):
-            fail("en_names", f"cid {c}: a one-byte code in a font0 name")
-        text = "".join(cell_of.get(t, "?") if t >= 0xE0 else "?" for t in toks)
-        px = sum(adv(t) for t in toks)
-        if text != plates[str(c)] or px > T.PLATE_PX or len(toks) > T.PLATE_CODES:
-            fail("en_names", f"cid {c}: {text!r} {px} px {len(toks)} codes")
+            fail("en_names", f"{kind} site {site_hex}: a one-byte code in a font0 name")
+            continue
+        text = "".join(cell_of.get(t, "?") for t in toks)
+        # the last 12 px cell is drawn whole from its pen x on an opaque box
+        px = sum(adv(t) for t in toks[:-1]) + 12
+        if text != want or px > px_cap or len(toks) > code_cap:
+            fail("en_names", f"{kind} site {site_hex}: {text!r} {px} px {len(toks)} codes")
 
     bad = 0
     for gate, msgs in res.items():

@@ -1,0 +1,3686 @@
+{
+ "language": "en",
+ "source": "data/jp/units.json",
+ "entries": [
+  {
+   "key": "unit:∀ガンダム",
+   "jp": "∀ガンダム",
+   "jp_sha256": "6016f03dfa84cff4b5a940ac9e26f58b0abb8d8bd3a963b299af7d74a31691cb",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "∀ Gundam"
+  },
+  {
+   "key": "weapon:ビーム・サーベル",
+   "jp": "ビーム・サーベル",
+   "jp_sha256": "32307f58859e4b5d4666d10ed858de396692ee5169de0f29598f0cf41d1ce141",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Saber"
+  },
+  {
+   "key": "weapon:ガンダム・ハンマー",
+   "jp": "ガンダム・ハンマー",
+   "jp_sha256": "a5797d7ccb72f39a929e5167b29b720d4017521b97c6efed382f67ba4cad8c81",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gundam Hammer"
+  },
+  {
+   "key": "unit:∀ガンダム（∀99）",
+   "jp": "∀ガンダム（∀99）",
+   "jp_sha256": "7726249e0c755517408197fd35008eb7d6e5a28b1f2d8d18aa23dffe2702a032",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "∀ Gundam (∀99)"
+  },
+  {
+   "key": "weapon:ビーム・ライフル",
+   "jp": "ビーム・ライフル",
+   "jp_sha256": "216ff69a912329b274ec890f01301c1888f621ea6eb89d9601cecfdaf2f6e9bb",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Rifle"
+  },
+  {
+   "key": "weapon:マルチ・パーパス・サイロ",
+   "jp": "マルチ・パーパス・サイロ",
+   "jp_sha256": "321c9d9fe862c06b5f62e96b9aa9687ebc52cba81b4aeedacae6394fb9ce74e3",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Multi-Purpose Silo"
+  },
+  {
+   "key": "unit:∀ガンダム（月光蝶）",
+   "jp": "∀ガンダム（月光蝶）",
+   "jp_sha256": "7e42d6c9e7efb906def2490215a7801e81fc8b189a5eaca2b2fa6beaa78c28e1",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "∀ Gundam (Moonlight Butterfly)"
+  },
+  {
+   "key": "weapon:月光蝶",
+   "jp": "月光蝶",
+   "jp_sha256": "b782e0539269c61f79e8d353e6eddfc4c92e8beab5ab7924f530c101e040b024",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Moonlight Butterfly"
+  },
+  {
+   "key": "unit:ExーSガンダム",
+   "jp": "ExーSガンダム",
+   "jp_sha256": "e9906cfc10857090b84730aeed290a4b1c7d63a1bccf3324d9259799ad6cabaa",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Ex-S Gundam"
+  },
+  {
+   "key": "weapon:ムーバブル・ビームカノン",
+   "jp": "ムーバブル・ビームカノン",
+   "jp_sha256": "b7155e1a442baac7b3a2dfd1999057a3fdd38a66438cb337da02ed3568e854c5",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Movable Beam Cannon"
+  },
+  {
+   "key": "weapon:インコム",
+   "jp": "インコム",
+   "jp_sha256": "71947da8c089fefaac6d51e2eb9220caffcc3a7003cf85acc3917c007a68d448",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Incom"
+  },
+  {
+   "key": "weapon:リフレクター・インコム",
+   "jp": "リフレクター・インコム",
+   "jp_sha256": "23b3b6471cf551fb94c61c3b9422b56f3fd72f5c2b0bcd01adc9c49b24da7b0c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Reflector Incom"
+  },
+  {
+   "key": "weapon:ビーム・スマートガン",
+   "jp": "ビーム・スマートガン",
+   "jp_sha256": "addb9838203b0a7b90afe3fab455a78d79da8b0aba42131581aced677c032e2f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Smart Gun"
+  },
+  {
+   "key": "unit:F91",
+   "jp": "F91",
+   "jp_sha256": "3e95f6462c43d4ba69f5616e01a5e2318a47f4319ed65222abf6ebf09bb31306",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gundam F91"
+  },
+  {
+   "key": "weapon:ヴェスバー",
+   "jp": "ヴェスバー",
+   "jp_sha256": "be8c40cde1c0f6414082d157bed1295f933f35e405770b6b7d747ef6234ff94c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "V.S.B.R."
+  },
+  {
+   "key": "weapon:MEPE攻撃",
+   "jp": "MEPE攻撃",
+   "jp_sha256": "91fbbbc08567bc0cd549f201a04b10442e9b8e1f252d6e343b767af3436b12c8",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "MEPE Attack"
+  },
+  {
+   "key": "unit:GP01{01}フルバーニアン",
+   "jp": "GP01{01}フルバーニアン",
+   "jp_sha256": "8e530abc20025fe8ad5f5fa784cb6780a29fb1d2abce4039043795c713ace153",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "GP01{01}Full Burnern"
+  },
+  {
+   "key": "unit:GP02{01}サイサリス",
+   "jp": "GP02{01}サイサリス",
+   "jp_sha256": "8df05004c8c5a3e5ebf53d63f906ca5e425bbca7ef0f026550c9c759f9d5fdfa",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "GP02{01}Physalis"
+  },
+  {
+   "key": "weapon:バルカン",
+   "jp": "バルカン",
+   "jp_sha256": "e57cf0fae230cb6c09cb961327eb5d12c8edc895af4847943d44f8dbefab677d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Vulcan"
+  },
+  {
+   "key": "weapon:アトミック・バズーカ",
+   "jp": "アトミック・バズーカ",
+   "jp_sha256": "53d78fddd8ae3fc07918baabdc2abd6db56ccf7f1d51bf4f8fa7ae7c540df248",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Atomic Bazooka"
+  },
+  {
+   "key": "unit:GP03{01}ステイメン",
+   "jp": "GP03{01}ステイメン",
+   "jp_sha256": "c9572e30940b6425d64b1809f1a431dff70455f9f751f41d39e62d295258629c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "GP03{01}Stamen"
+  },
+  {
+   "key": "weapon:フォールディングバズーカ",
+   "jp": "フォールディングバズーカ",
+   "jp_sha256": "a8430896bcd878ed560363144be50e4de359adcd9c5353258f0a865d1d96954b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Folding Bazooka"
+  },
+  {
+   "key": "unit:GP03{01}デンドロビウム",
+   "jp": "GP03{01}デンドロビウム",
+   "jp_sha256": "e36dfcf82b8df342e55634d4db72835ffbb3ea3a7ff6c9ba13519d05a801baa6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "GP03{01}Dendrobium"
+  },
+  {
+   "key": "weapon:コンテナ・ミサイル",
+   "jp": "コンテナ・ミサイル",
+   "jp_sha256": "ab8f3361a0f5102dd5f2c34e8f0a0edd61f194c908be3340c8a9ce804f72d67f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Container Missile"
+  },
+  {
+   "key": "weapon:大型ビーム・サーベル",
+   "jp": "大型ビーム・サーベル",
+   "jp_sha256": "1bcaa1157abcf2eb8c0e0c5567df2ac20fff0477903a0587e1c1c36ba97f6a51",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Large Beam Saber"
+  },
+  {
+   "key": "weapon:メガ・ビーム砲",
+   "jp": "メガ・ビーム砲",
+   "jp_sha256": "6448197e0cd6416c6194de349cc25470d0623311a3f6ceb1610f2f01d4ba2ad4",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mega Beam Cannon"
+  },
+  {
+   "key": "weapon:マイクロ・ミサイル",
+   "jp": "マイクロ・ミサイル",
+   "jp_sha256": "6daf0cb0a16d5fef472707427a8034f5fe2c3b2062b656d0272e564933c38209",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Micro Missile"
+  },
+  {
+   "key": "weapon:爆導策",
+   "jp": "爆導策",
+   "jp_sha256": "cbe7c8ff34dffb462eb19d4e4f86d85c2cffd56c63b1249efa824ed6fe00c96d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Detonating Cord"
+  },
+  {
+   "key": "weapon:突撃",
+   "jp": "突撃",
+   "jp_sha256": "c28606d2069d79bc87890c5fd413f3368f781eb06856834edfeb5951d4f710fb",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Charge"
+  },
+  {
+   "key": "unit:Rジャジャ",
+   "jp": "Rジャジャ",
+   "jp_sha256": "45da400b3200dd620ab6677c5b0521aab1fd61a811f99acbc90ac598f93e3094",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "R-Jarja"
+  },
+  {
+   "key": "weapon:銃剣付ビーム・ライフル",
+   "jp": "銃剣付ビーム・ライフル",
+   "jp_sha256": "f64ff812e9a251895e9433cc0c854ba99662cb7ae1ee02a3a56c640a6959ee1e",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Rifle with Bayonet"
+  },
+  {
+   "key": "weapon:3連ミサイル・ポッド",
+   "jp": "3連ミサイル・ポッド",
+   "jp_sha256": "da3cbc5d5273618c553327fdad4be2b5d863d1f0147282e727d415f42fd64b88",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "3-Tube Missile Pod"
+  },
+  {
+   "key": "unit:V2ガンダム",
+   "jp": "V2ガンダム",
+   "jp_sha256": "e01930e5de14a4082ca3f413f4b678f2124c8732d31b714a08b5bcb5177d205d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "V2 Gundam"
+  },
+  {
+   "key": "weapon:マルチプル・ランチャー",
+   "jp": "マルチプル・ランチャー",
+   "jp_sha256": "1dfea6e155ae549196f70e21c4941e92b046052ac1ed3833a90fb6e690d811ac",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Multiple Launcher"
+  },
+  {
+   "key": "unit:V2アサルトバスター",
+   "jp": "V2アサルトバスター",
+   "jp_sha256": "06c46caca77ff58dc6d0a2118a8346c03fd35fda70a99ce4273e92eebc82eb6b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "V2 Assault-Buster"
+  },
+  {
+   "key": "weapon:メガ・ビーム・ライフル",
+   "jp": "メガ・ビーム・ライフル",
+   "jp_sha256": "8661797c8566fd043bf8a7bd60bd6a1504d4c8893f9005ee244eb2840f271194",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mega Beam Rifle"
+  },
+  {
+   "key": "weapon:ビーム・スプレー・ポッド",
+   "jp": "ビーム・スプレー・ポッド",
+   "jp_sha256": "cd1a8602cd0f9d8dea2b85ee2feedca774cab827f99e84a676ee126e9a815718",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Spray Pod"
+  },
+  {
+   "key": "weapon:メガ・ビーム・キャノン",
+   "jp": "メガ・ビーム・キャノン",
+   "jp_sha256": "d6b94223822b0ab50ec3cd4f54e067afae24bc868538d5e0204153e0f5d8efd2",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mega Beam Cannon"
+  },
+  {
+   "key": "unit:V2アサルトバスター／H",
+   "jp": "V2アサルトバスター／H",
+   "jp_sha256": "95e6769c321905a55fc32c69bf140d5d756caa21096b981283219600d159dc24",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "V2 Assault-Buster/H"
+  },
+  {
+   "key": "weapon:光の翼",
+   "jp": "光の翼",
+   "jp_sha256": "8f32fb562224c55a11063c58765fbb73979cd708941ec23eee0b774407cd9d09",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Wings of Light"
+  },
+  {
+   "key": "unit:ZZガンダム",
+   "jp": "ZZガンダム",
+   "jp_sha256": "50fa0885db86ccd88b4cc6a12b4ef9aaefd453eab0dce29521e6193e97591ff1",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "ZZ Gundam"
+  },
+  {
+   "key": "weapon:ダブル・ビーム・ライフル",
+   "jp": "ダブル・ビーム・ライフル",
+   "jp_sha256": "8a73bad9e417387866338642e376a9de639167831dc3f002333f8bcff9a1c446",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Double Beam Rifle"
+  },
+  {
+   "key": "weapon:ハイパー・ビームサーベル",
+   "jp": "ハイパー・ビームサーベル",
+   "jp_sha256": "a3ef9a7a85d7aa10811fd75829faa45c808a388f03f606b26761bbfee0ab1d97",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Hyper Beam Saber"
+  },
+  {
+   "key": "weapon:ミサイル・ランチャー",
+   "jp": "ミサイル・ランチャー",
+   "jp_sha256": "2d13ebced8f0c7e1b0006283fc6606b33f6b3ab04909793d214f03afcc0d9e17",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Missile Launcher"
+  },
+  {
+   "key": "weapon:ハイ・メガ・キャノン",
+   "jp": "ハイ・メガ・キャノン",
+   "jp_sha256": "53c417f1e6edf560668b5b15b91270c1e6a4eb297f34b0c64bd3353a8767d09e",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "High Mega Cannon"
+  },
+  {
+   "key": "unit:ZZガンダム／ハイパー",
+   "jp": "ZZガンダム／ハイパー",
+   "jp_sha256": "65d9aa6c0db4cc33ed9a1f08379c198acb453e6b12aa4264e07e8070e67ef582",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "ZZ Gundam/Hyper"
+  },
+  {
+   "key": "unit:フルアーマーZZ",
+   "jp": "フルアーマーZZ",
+   "jp_sha256": "bf5cd0d8ee5d8c942621a21896ea6a9db8419bbe622ffe91276fe20657c4fef4",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Full Armor ZZ"
+  },
+  {
+   "key": "unit:フルアーマーZZ／ハイパー",
+   "jp": "フルアーマーZZ／ハイパー",
+   "jp_sha256": "9ed1c0f4cac8c7db46599bb693dc490d519c9c0a0ff5609c38e5cb13ab080840",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Full Armor ZZ/Hyper"
+  },
+  {
+   "key": "unit:Zガンダム",
+   "jp": "Zガンダム",
+   "jp_sha256": "28658fef47e6fc88b5beaa24af449fa1185ab46e02f34783b248e773c3b0af02",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zeta Gundam"
+  },
+  {
+   "key": "weapon:ハイパー・メガランチャー",
+   "jp": "ハイパー・メガランチャー",
+   "jp_sha256": "0a8eff9f473e1c74ffbe64b6126e1f4aece55fc8364f2bc11b4ee74b7186c18a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Hyper Mega Launcher"
+  },
+  {
+   "key": "unit:Zガンダム／ハイパー",
+   "jp": "Zガンダム／ハイパー",
+   "jp_sha256": "1c2f9e487de027b39b11e2c0c6186fc4092b88a59091d90496c2d151ac8e342f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zeta Gundam/Hyper"
+  },
+  {
+   "key": "unit:αアジール",
+   "jp": "αアジール",
+   "jp_sha256": "1e7c48274cc2439a45eeddd023cad7a0a578aaff3bab5a6d48c1f440c3e86574",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "α Azieru"
+  },
+  {
+   "key": "weapon:有線メガアーム砲",
+   "jp": "有線メガアーム砲",
+   "jp_sha256": "03face687a0a744f3666a218cd596bb3841258d439f2842d9da0c68c2124a1a9",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Wired Mega Arm Cannon"
+  },
+  {
+   "key": "weapon:ファンネル",
+   "jp": "ファンネル",
+   "jp_sha256": "aad53c8658ca6860a66e29daca841bbfd7e597069ba9f2ce8dac1751cd8d299a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Funnel"
+  },
+  {
+   "key": "unit:νガンダム",
+   "jp": "νガンダム",
+   "jp_sha256": "824161db49d635015b5eb7baccb6a00911c05d25e0f4afc6e68f22384a3d40e1",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "ν Gundam"
+  },
+  {
+   "key": "weapon:ニュー・ハイパーバズーカ",
+   "jp": "ニュー・ハイパーバズーカ",
+   "jp_sha256": "77f97dfd04a17e61d479e5e35faa6b9cad7a519a466922817287388565345a0d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "New Hyper Bazooka"
+  },
+  {
+   "key": "weapon:フィン・ファンネル",
+   "jp": "フィン・ファンネル",
+   "jp_sha256": "b6b733eacb8082f4dd4bd82ee7ed0859ec873bc5ead3f4446bd8fcf19ef84ef1",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Fin Funnel"
+  },
+  {
+   "key": "unit:νガンダム／ハイパー",
+   "jp": "νガンダム／ハイパー",
+   "jp_sha256": "1f167919f84bcd2ba2e6bf054a46109a9509b2c2ac4e2e189714ce95a92e2c68",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "ν Gundam/Hyper"
+  },
+  {
+   "key": "unit:アプサラスⅢ",
+   "jp": "アプサラスⅢ",
+   "jp_sha256": "19a79463bac43161bf09674bab92a3f7fe2a1aea237dd38e58155c4aba627db1",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Apsalus III"
+  },
+  {
+   "key": "weapon:大型メガ粒子砲",
+   "jp": "大型メガ粒子砲",
+   "jp_sha256": "42912fc12a991bf21b12790e27ef390e6b21adf1815de1ffd3c04288c9e903e0",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Large Mega Particle Cannon"
+  },
+  {
+   "key": "weapon:メガ粒子砲",
+   "jp": "メガ粒子砲",
+   "jp_sha256": "392e7bbe645cced9f6ebe2144bde30bff86eb10f30b1a21de6bb693f9fdba56a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mega Particle Cannon"
+  },
+  {
+   "key": "unit:Zガンダム（GD）",
+   "jp": "Zガンダム（GD）",
+   "jp_sha256": "cd5f072654a17295e5ade3b74eeea09e34a0e8f648a9057bc8b462102322952d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zeta Gundam (GD)"
+  },
+  {
+   "key": "unit:アレックス",
+   "jp": "アレックス",
+   "jp_sha256": "a1fb3b79391a25048e5089992339048d55dcb4ace560d2721804100611920ebb",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Alex"
+  },
+  {
+   "key": "weapon:ガトリングガン",
+   "jp": "ガトリングガン",
+   "jp_sha256": "be4a24ce34fceb2d0b5f3b4c84f0af85b62b23f94fcbe85a0a06aed2ba0fb35b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gatling Gun"
+  },
+  {
+   "key": "unit:アレックスFA",
+   "jp": "アレックスFA",
+   "jp_sha256": "7153d4290803e46e81a287c958d12044e50fc0dd92abda114a560f018a435eb1",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Alex FA"
+  },
+  {
+   "key": "unit:イージスガンダム",
+   "jp": "イージスガンダム",
+   "jp_sha256": "957ea350e689b36e399fd2f00f06e8d64d4e54a1ae6953e99dda356096c98c94",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Aegis Gundam"
+  },
+  {
+   "key": "weapon:スキュラ",
+   "jp": "スキュラ",
+   "jp_sha256": "14a58235fd64f11254474f47b56de57eba7671b92b8b832fb6856f63ae763564",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Scylla"
+  },
+  {
+   "key": "unit:イージスガンダム／ダウン",
+   "jp": "イージスガンダム／ダウン",
+   "jp_sha256": "bf95f97bfffda2aff5ed2e54f7189080eea72f51af057ec3c4c827ecb1af99fb",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Aegis Gundam/Phase Shift Down"
+  },
+  {
+   "key": "unit:ヴァル・ヴァロ",
+   "jp": "ヴァル・ヴァロ",
+   "jp_sha256": "e5495b8d6251a7e4197630d39ecff041512264a44c2fc3aa572512920266e417",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Val-Walo"
+  },
+  {
+   "key": "weapon:クロー",
+   "jp": "クロー",
+   "jp_sha256": "684471df0e2585c6114f1c1f0698a2a4c483042f6f3e07d9d801fde1ee5c153e",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Claw"
+  },
+  {
+   "key": "weapon:ミサイル・ポッド",
+   "jp": "ミサイル・ポッド",
+   "jp_sha256": "00c36df74089fe7cc2c8a7787ad4197872998f374d31524733cb7f5aa5061a8c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Missile Pod"
+  },
+  {
+   "key": "weapon:プラズマ・リーダー",
+   "jp": "プラズマ・リーダー",
+   "jp_sha256": "1062cbc67cad3c109dbbf8b75ba2f01a00c0e543c892de75747a8c73e104ceca",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Plasma Leader"
+  },
+  {
+   "key": "unit:Wガンダムゼロ（EW）",
+   "jp": "Wガンダムゼロ（EW）",
+   "jp_sha256": "3305f26ce5f064bc2cbbbc38610e61b1b0defa79ac39a4a83ca154dc44ca0231",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Wing Gundam Zero (EW)"
+  },
+  {
+   "key": "weapon:ツイン・バスターライフル",
+   "jp": "ツイン・バスターライフル",
+   "jp_sha256": "e58dbeb86883fffcf8046481a89477cb967de011a6a4949cc3353e3243b570f9",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Twin Buster Rifle"
+  },
+  {
+   "key": "weapon:マシンキャノン",
+   "jp": "マシンキャノン",
+   "jp_sha256": "e8e6de707c9ee219d1aaf1dfb0fa785cae626d6c00fe1498de0a18f7be978ade",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Machine Cannon"
+  },
+  {
+   "key": "unit:Wガンダムゼロ（EW）／H",
+   "jp": "Wガンダムゼロ（EW）／H",
+   "jp_sha256": "9d975d58d5271ed077324648d325f5d27b64f9388ee414bb2e7761f532b3ea4b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Wing Gundam Zero (EW)/H"
+  },
+  {
+   "key": "weapon:ローリング・TBライフル",
+   "jp": "ローリング・TBライフル",
+   "jp_sha256": "c2d160c241d613cc13797143bff27d61739b1339b6e4d2c48309ba185f904426",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Rolling Twin Buster Rifle"
+  },
+  {
+   "key": "unit:ウォドム",
+   "jp": "ウォドム",
+   "jp_sha256": "8360382c424bc8a2763b30fb1219c4cec20a62a380ceb298b5b36294a1db2857",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "WaDom"
+  },
+  {
+   "key": "weapon:ビーム・キャノン",
+   "jp": "ビーム・キャノン",
+   "jp_sha256": "8e3052ccff1487c4e52c49a59b06de621027b1d750e70f75dd5a0d375f16df92",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Cannon"
+  },
+  {
+   "key": "weapon:大型ミサイル",
+   "jp": "大型ミサイル",
+   "jp_sha256": "d45adc61807bd1fa14a797dd8fb86cdabcccd6507de0c2f5a4eabc4e9fd2678c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Large Missile"
+  },
+  {
+   "key": "unit:エールストライクガンダム",
+   "jp": "エールストライクガンダム",
+   "jp_sha256": "32577b827e9bb68cf02cf84266ec2e185eed9ddda9a6f623384ff586d4234337",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Aile Strike Gundam"
+  },
+  {
+   "key": "weapon:アーマーシュナイダー",
+   "jp": "アーマーシュナイダー",
+   "jp_sha256": "249eeb584457e6bcf960c53747485cabce25bb1e4ff2df52cda7e6dbaa1446ff",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Armor Schneider"
+  },
+  {
+   "key": "unit:エールストライク／ダウン",
+   "jp": "エールストライク／ダウン",
+   "jp_sha256": "122dec62c0428e77791898895307bba0e40b55af0f622669a94b59506d29aac8",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Aile Strike/Phase Shift Down"
+  },
+  {
+   "key": "unit:エルメス",
+   "jp": "エルメス",
+   "jp_sha256": "757757df513299b9c08761181d4821befadcb9d70d48a274f80f923a431779d7",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Elmeth"
+  },
+  {
+   "key": "weapon:ビット",
+   "jp": "ビット",
+   "jp_sha256": "64cb8b34191e3fd7f6ead7063bd164c8159f15e90216bfcb3b3756f352813655",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Bits"
+  },
+  {
+   "key": "unit:エルメス4号機",
+   "jp": "エルメス4号機",
+   "jp_sha256": "98e07fc47d7154199f7eb3360614f97350eb261d1fe2298511f5cfb985fd4a67",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Elmeth Unit 4"
+  },
+  {
+   "key": "unit:エルメス3号機",
+   "jp": "エルメス3号機",
+   "jp_sha256": "ab79d94a96c613fd11363d5630deaece5f2fc3427f7e62fa698e1b72886d92df",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Elmeth Unit 3"
+  },
+  {
+   "key": "unit:ガーベラ・テトラ",
+   "jp": "ガーベラ・テトラ",
+   "jp_sha256": "70784f4368f1f59cd0ea73aeada563dea43c20a5d5194572344bb413ba95a0b9",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gerbera Tetra"
+  },
+  {
+   "key": "weapon:ビーム・マシンガン",
+   "jp": "ビーム・マシンガン",
+   "jp_sha256": "3c12c9e261348a107c90fdb24036e5a1d02c8c21fe9a6e72571daf2aec1ff0d3",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Machine Gun"
+  },
+  {
+   "key": "weapon:機関砲",
+   "jp": "機関砲",
+   "jp_sha256": "9227b7b08a949da994387391cb2b8d8121ca42a731011c22f89a2fe3e5316fa0",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Autocannon"
+  },
+  {
+   "key": "unit:ガザC",
+   "jp": "ガザC",
+   "jp_sha256": "9abbc421affa64ce8fde2861e69c46ba134dbe02df50908729267d6bb877372a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gaza-C"
+  },
+  {
+   "key": "weapon:ナックル・バスター",
+   "jp": "ナックル・バスター",
+   "jp_sha256": "3376ec95778c8f5c26900f0e5bbedd14d27f89eb0b9cd8baff36b04879f441c5",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Knuckle Buster"
+  },
+  {
+   "key": "unit:ガザD",
+   "jp": "ガザD",
+   "jp_sha256": "8db86eba42626f047b54dded5ec477ad3e2e9cc15751665acb1fb423ed216589",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gaza-D"
+  },
+  {
+   "key": "weapon:ビーム砲",
+   "jp": "ビーム砲",
+   "jp_sha256": "5fb682a4b95c5176289d74531aed714e4baabfedfaf7b4dbdc652ec7bb1ee1e1",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Cannon"
+  },
+  {
+   "key": "unit:ガザE",
+   "jp": "ガザE",
+   "jp_sha256": "b2f3090d677d3616352bfc8dc436153c3dc4af55b7007c378f24e01ecb6cc726",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gaza-E"
+  },
+  {
+   "key": "weapon:ビーム・カノン",
+   "jp": "ビーム・カノン",
+   "jp_sha256": "d1c60a7b377e0dd3c643d47f35334b35fe98cc4e809fda01b79bf362811f76fb",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Cannon"
+  },
+  {
+   "key": "weapon:バインダー武装ポッド",
+   "jp": "バインダー武装ポッド",
+   "jp_sha256": "a6fde51a6dc434b72e1d834f4b46724a90a712953a74a9f41f50345eec351f71",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Binder Weapon Pod"
+  },
+  {
+   "key": "unit:ガトー専用ゲルググ",
+   "jp": "ガトー専用ゲルググ",
+   "jp_sha256": "cf75de7602df011c550bd37e5157af2bb67cd80dfacf3d883d9859b4e8fab5df",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gato's Gelgoog"
+  },
+  {
+   "key": "weapon:大型ビーム・ライフル",
+   "jp": "大型ビーム・ライフル",
+   "jp_sha256": "c0d86178f2a160841c98acc3650a723cb0543a3db51a9ae7972195319a63dbbe",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Large Beam Rifle"
+  },
+  {
+   "key": "weapon:ビーム・ナギナタ",
+   "jp": "ビーム・ナギナタ",
+   "jp_sha256": "3c410c1106012b32cf045c76398d0b0ca018ae4761ce61af01b00ce186c8439c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Naginata"
+  },
+  {
+   "key": "unit:ガブスレイ",
+   "jp": "ガブスレイ",
+   "jp_sha256": "1db74350ff8daa4b699c4dbc6adee09320171b6792c3e808cc1dc484c75c35c9",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gabthley"
+  },
+  {
+   "key": "weapon:フェダーイン・ライフル",
+   "jp": "フェダーイン・ライフル",
+   "jp_sha256": "d5a15d06cba54f2c106af94c2f7f1efd0a306b9b1cb8158d55ac1d085069fbb3",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Fedayeen Rifle"
+  },
+  {
+   "key": "unit:カラミティガンダム",
+   "jp": "カラミティガンダム",
+   "jp_sha256": "9850f53e272a3dd38100f09c5bd3e278bebd329cdc6538289d37644d22c4f1f6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Calamity Gundam"
+  },
+  {
+   "key": "weapon:トーデスブロック",
+   "jp": "トーデスブロック",
+   "jp_sha256": "48b9bb095e6f1b168e1ee3ebaadba8624711f6f2221d9f595262ce706c165dfd",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Todesblock"
+  },
+  {
+   "key": "weapon:ケーファーツヴァイ",
+   "jp": "ケーファーツヴァイ",
+   "jp_sha256": "341507977a337b1630f0d3f6e584023eea1e096e5e6bf6c1337812e48a163466",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Kaefer Zwei"
+  },
+  {
+   "key": "weapon:シュラーク",
+   "jp": "シュラーク",
+   "jp_sha256": "ba28253377285dceabf3bd591ac2df3af858f9408a5bb997ae16423615b855c6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Schlag"
+  },
+  {
+   "key": "unit:ガルバルディβ",
+   "jp": "ガルバルディβ",
+   "jp_sha256": "97c2447f72720e6b26e6893194fd495fec8cdc6752f2ad520bcdaaa5cc5c585b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Galbaldy β"
+  },
+  {
+   "key": "weapon:シールド・ミサイル",
+   "jp": "シールド・ミサイル",
+   "jp_sha256": "305061bdcaa256749a37a62d0c7ca4dfbc72200301b212d10654f66ef3b7ae2a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Shield Missiles"
+  },
+  {
+   "key": "unit:ガンキャノン",
+   "jp": "ガンキャノン",
+   "jp_sha256": "836a41b9fe2c94b8d51aca2247cd796276baca04d2939b6ee4c95d00893518e6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Guncannon"
+  },
+  {
+   "key": "weapon:キャノン砲",
+   "jp": "キャノン砲",
+   "jp_sha256": "f6b345d6d07d7c3e7d0ae2e10ac9cd23ec7429db555930a633c4eb2e645e110a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Cannon"
+  },
+  {
+   "key": "unit:ガンダム",
+   "jp": "ガンダム",
+   "jp_sha256": "00b7d7205e9ac42945ef2a699bb22685eec89e64a4c09c997d352bbcf2061286",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gundam"
+  },
+  {
+   "key": "weapon:ハイパー・バズーカ",
+   "jp": "ハイパー・バズーカ",
+   "jp_sha256": "4571de8df049c7a45101f8053af5ba61a8048aedd90635d858cdea2ff6bf0095",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Hyper Bazooka"
+  },
+  {
+   "key": "unit:MCガンダム",
+   "jp": "MCガンダム",
+   "jp_sha256": "2f087294551f45cfe28c295ca84262b88333b2f4757f60561d0689e60059b062",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "MC Gundam"
+  },
+  {
+   "key": "unit:MCガンダム（半壊）",
+   "jp": "MCガンダム（半壊）",
+   "jp_sha256": "491ab979971d7cf1a0df7e4386e089c7ae4c5990479432b6455395cc82b9e7f9",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "MC Gundam (Half-Destroyed)"
+  },
+  {
+   "key": "unit:ガンダムMkⅡ",
+   "jp": "ガンダムMkⅡ",
+   "jp_sha256": "1d02430ac355bc960501b11b278329c29e15aa038d94942e59409d919666de92",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gundam Mk-II"
+  },
+  {
+   "key": "unit:スーパーガンダム",
+   "jp": "スーパーガンダム",
+   "jp_sha256": "c90e99be74cc523f4e487bf45fb823dffb84be31bd039735e369628cbe34ddee",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Super Gundam"
+  },
+  {
+   "key": "weapon:ロング・ライフル",
+   "jp": "ロング・ライフル",
+   "jp_sha256": "0a33affdb0a8cc30c75ce03049a5d3a5afc7e6cada0b225aa90762d38736cf61",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Long Rifle"
+  },
+  {
+   "key": "unit:ガンダムMkⅡ0号機",
+   "jp": "ガンダムMkⅡ0号機",
+   "jp_sha256": "deafe1f758b2952bd4453648792037c4064380d26b1c2076bb49cb2013c96a02",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gundam Mk-II Unit 0"
+  },
+  {
+   "key": "weapon:試作ビーム・ライフル",
+   "jp": "試作ビーム・ライフル",
+   "jp_sha256": "7ef436efe03d5c77c30b43824a34edcd0ee41e20738c9b4c30e2b8d24f86e7bd",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Prototype Beam Rifle"
+  },
+  {
+   "key": "weapon:試作ビーム・サーベル",
+   "jp": "試作ビーム・サーベル",
+   "jp_sha256": "323a3956384b077e1ca4fd48af6667928a13b329d272974af264fbcc11ccebaf",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Prototype Beam Saber"
+  },
+  {
+   "key": "unit:ガンダムMkⅤ",
+   "jp": "ガンダムMkⅤ",
+   "jp_sha256": "5d74c775939f511171c403d610bcec62d51309ad280d304479a0cd8eba7afc1d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gundam Mk-V"
+  },
+  {
+   "key": "unit:ガンダムX",
+   "jp": "ガンダムX",
+   "jp_sha256": "4624bf268430c11cba56cc0ff8171a44e8e78982c8d8c9a6046fa1fbe047b97d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gundam X"
+  },
+  {
+   "key": "weapon:シールドバスターライフル",
+   "jp": "シールドバスターライフル",
+   "jp_sha256": "a73b5ffdf343789548d14c244bd988e78f0fdb41922fc4b624c5dd892753284f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Shield Buster Rifle"
+  },
+  {
+   "key": "weapon:大型ビーム・ソード",
+   "jp": "大型ビーム・ソード",
+   "jp_sha256": "f18484c5592012f4af15d8963d154fceb72bfc1d8e9eadbd9f65a3d21078da91",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Large Beam Sword"
+  },
+  {
+   "key": "weapon:ブレスト・バルカン",
+   "jp": "ブレスト・バルカン",
+   "jp_sha256": "2bde266146c8dce16fcd1097980880c2981e6fe1fa3b88c4e833877f47f307d5",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Breast Vulcan"
+  },
+  {
+   "key": "unit:ガンダムX／サテライト",
+   "jp": "ガンダムX／サテライト",
+   "jp_sha256": "609e3fe43d34ffec6f9de23e16d0059b5e6328213fae4a87136d1b937ff8e58e",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gundam X/Satellite Cannon"
+  },
+  {
+   "key": "weapon:サテライト・キャノン",
+   "jp": "サテライト・キャノン",
+   "jp_sha256": "f2ec8a6c304c3e21b5545ae9f3d84cf4f9fa3389c876ff3ac4a9e607546b6f2f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Satellite Cannon"
+  },
+  {
+   "key": "unit:ガンダムエピオン",
+   "jp": "ガンダムエピオン",
+   "jp_sha256": "7b67da144c36bb424c7324129c7239e92bc7314e3e7bcb421cb65d91677f0463",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gundam Epyon"
+  },
+  {
+   "key": "weapon:ヒート・ロッド",
+   "jp": "ヒート・ロッド",
+   "jp_sha256": "0954ffd0106ed7b50518d61622c52e03efdc3345a5ee88bfba2384b142c5bc25",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Heat Rod"
+  },
+  {
+   "key": "weapon:ビーム・ソード",
+   "jp": "ビーム・ソード",
+   "jp_sha256": "b43f56d98ed4bd8da21990055cf4d7dae720bc0749ba7fc428f193ba1d2bbfe3",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Sword"
+  },
+  {
+   "key": "unit:ギャプラン",
+   "jp": "ギャプラン",
+   "jp_sha256": "8ca2e048d4d04d024044c875d9618fd1d0def80a59f81736e1c2b9b901ef6000",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gaplant"
+  },
+  {
+   "key": "unit:キュベレイ",
+   "jp": "キュベレイ",
+   "jp_sha256": "8f0540943aea0ad193e26c37fffba57d8f9a1dd853ea6413ff005170439294ae",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Qubeley"
+  },
+  {
+   "key": "weapon:ビーム・ガン",
+   "jp": "ビーム・ガン",
+   "jp_sha256": "df550a142ec2632117030e733e6997a42d3a02cf71e780d46793c5dd7e56094a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Gun"
+  },
+  {
+   "key": "unit:キュベレイ／ハマーン機",
+   "jp": "キュベレイ／ハマーン機",
+   "jp_sha256": "536efcd7ffbf5c312414478061200ba540a3a18233834d126c2d568ef047c5c0",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Qubeley/Haman's Unit"
+  },
+  {
+   "key": "unit:キュベレイ／ハイパー",
+   "jp": "キュベレイ／ハイパー",
+   "jp_sha256": "a5b5030e8f466f8d969e4d97c97ff2d59082b82b6665d95339fc8f5728e32b68",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Qubeley/Hyper"
+  },
+  {
+   "key": "unit:キュベレイMkⅡ／プルツー機",
+   "jp": "キュベレイMkⅡ／プルツー機",
+   "jp_sha256": "e74f7e5315dca40754d3b997ab49d6a2c87ac11614c4a87d0506a4c7c63ca9a0",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Qubeley Mk-II/Ple Two's Unit"
+  },
+  {
+   "key": "unit:キュベレイMkⅡ",
+   "jp": "キュベレイMkⅡ",
+   "jp_sha256": "e5080d17b0805a1281e951cf1a7b0017c76671e1529806d9680be75be815e0e6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Qubeley Mk-II"
+  },
+  {
+   "key": "unit:ギラ・ドーガ",
+   "jp": "ギラ・ドーガ",
+   "jp_sha256": "372bf30d5ba4963d25b14212f682aeee0f95cf4a042d2e250f5e5a497dc6c579",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Geara Doga"
+  },
+  {
+   "key": "weapon:ビーム・ソード・アックス",
+   "jp": "ビーム・ソード・アックス",
+   "jp_sha256": "cfb74979bdd09abf3aa37c9a9d5929be2c5c3bedc3024f21e89fed16faafbd3a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Sword Axe"
+  },
+  {
+   "key": "weapon:グレネード・ランチャー",
+   "jp": "グレネード・ランチャー",
+   "jp_sha256": "504af2d6c040eadca07c1f20094fdc6ad48b5a6214d04a6bbdb1d9df70fb9c90",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Grenade Launcher"
+  },
+  {
+   "key": "weapon:シュツルム・ファウスト",
+   "jp": "シュツルム・ファウスト",
+   "jp_sha256": "32706ae1dc262d145e5cf83e38a887e880f848b001830623b23ef97bbe62332a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Sturm Faust"
+  },
+  {
+   "key": "unit:レズン専用ギラ・ドーガ",
+   "jp": "レズン専用ギラ・ドーガ",
+   "jp_sha256": "5533062bfdd5e66874297fde53f05a039e394c90cc02d1237621a75d3afbc543",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Rezin's Geara Doga"
+  },
+  {
+   "key": "unit:クィン・マンサ",
+   "jp": "クィン・マンサ",
+   "jp_sha256": "bb23bc9d7bc5869668116c7c0b072518f3b81b6e0f0816763992fd8b076c3c25",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Quin Mantha"
+  },
+  {
+   "key": "weapon:ハイパー・メガ粒子砲",
+   "jp": "ハイパー・メガ粒子砲",
+   "jp_sha256": "67f6bb5c664c07efc08ea24e566daf09619bb98ae5068cbeb4b8d84dd3c14b9c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Hyper Mega Particle Cannon"
+  },
+  {
+   "key": "unit:クロスボーンガンダムX1",
+   "jp": "クロスボーンガンダムX1",
+   "jp_sha256": "441610bcf3184ebb45fea190e5476f9981fdcddc971b67d8202346b6d74032de",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Crossbone Gundam X1"
+  },
+  {
+   "key": "weapon:ザンバスター",
+   "jp": "ザンバスター",
+   "jp_sha256": "37e7d065c4c383dcae9ca175d95be8223b682c1c6ed5db75e607e35054d717f5",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zanbuster"
+  },
+  {
+   "key": "weapon:ビーム・ザンバー",
+   "jp": "ビーム・ザンバー",
+   "jp_sha256": "c2ea5eaec2c240624ba7e96a3726a23e4a55d0342d58e2d6b4a463f839bb7834",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Zanber"
+  },
+  {
+   "key": "unit:クロスボーンX1／ハイパー",
+   "jp": "クロスボーンX1／ハイパー",
+   "jp_sha256": "bcbfff3cd7241bffa46196c33dfaa8fa0e68454f682499440447d13eb19b966b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Crossbone X1/Hyper"
+  },
+  {
+   "key": "weapon:分身攻撃",
+   "jp": "分身攻撃",
+   "jp_sha256": "6804f798a84b26c5a3c8bbfa782106158153e92b2f00df1306c645147fe5dde4",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Afterimage Attack"
+  },
+  {
+   "key": "unit:クロスボーンガンダムX1改",
+   "jp": "クロスボーンガンダムX1改",
+   "jp_sha256": "b907ff27c81b9c2fa4df9459444f35c00112528ec6ceea7ecd194ee4ce25f564",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Crossbone Gundam X1 Kai"
+  },
+  {
+   "key": "weapon:スクリュー・ウェッブ",
+   "jp": "スクリュー・ウェッブ",
+   "jp_sha256": "f8a956ef3b04d67dac28b242ee18723ce748f0089b0699645be2e1bfe7031f6b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Screw Whip"
+  },
+  {
+   "key": "unit:クロスボーンX1改／H",
+   "jp": "クロスボーンX1改／H",
+   "jp_sha256": "2e053586ff5156627e539a0904e4a3e5d147dca378f23b26d0a12453af7a65dd",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Crossbone X1 Kai/H"
+  },
+  {
+   "key": "unit:クロスボーンガンダムX2",
+   "jp": "クロスボーンガンダムX2",
+   "jp_sha256": "5defab148b2d75df97c2edd727946fdbdde6d147207318b271533d73e4a89b86",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Crossbone Gundam X2"
+  },
+  {
+   "key": "weapon:ショット・ランサー",
+   "jp": "ショット・ランサー",
+   "jp_sha256": "399617666758ba556748c956d69c85f36b9765aee21fb1898493314acd33ce8d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Shot Lancer"
+  },
+  {
+   "key": "weapon:バスター・ランチャー",
+   "jp": "バスター・ランチャー",
+   "jp_sha256": "2341af065f4edfbbca9a8730cd2a2da9455c0184f69d39f252de13090788a27e",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Buster Launcher"
+  },
+  {
+   "key": "unit:クロスボーンガンダムX2改",
+   "jp": "クロスボーンガンダムX2改",
+   "jp_sha256": "e460a67ebcb795d5337f74453468c4ace732836fee56070e87e66c9b08568733",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Crossbone Gundam X2 Kai"
+  },
+  {
+   "key": "unit:クロスボーンガンダムX3",
+   "jp": "クロスボーンガンダムX3",
+   "jp_sha256": "e245147a10cbf267da1d1d3de5b97a1b06bc51f3cd99454b7013627a761959a3",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Crossbone Gundam X3"
+  },
+  {
+   "key": "weapon:ムラマサブラスター",
+   "jp": "ムラマサブラスター",
+   "jp_sha256": "7f6f00adb22680ee7c480c7a198726d0b76963665f9f2c441e03ca157b7511ec",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Muramasa Blaster"
+  },
+  {
+   "key": "weapon:ビームムラマサブラスター",
+   "jp": "ビームムラマサブラスター",
+   "jp_sha256": "7f40906abef90cb8a3f16b121bf5521ac6b718ef0060f9f1be6fe2308720d38b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Muramasa Blaster"
+  },
+  {
+   "key": "unit:グロムリン",
+   "jp": "グロムリン",
+   "jp_sha256": "c15532bf3ebeb4f871bc602bb65e50f73081366ce786674e7e519b31292471ad",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gromlin"
+  },
+  {
+   "key": "weapon:対空ビーム",
+   "jp": "対空ビーム",
+   "jp_sha256": "6abc1ae9e9c3a65dba3510f6eb66946be0cf67ca15bcb6c03b77e87d3f146691",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Anti-Air Beam"
+  },
+  {
+   "key": "weapon:有線ヘッド・ビーム",
+   "jp": "有線ヘッド・ビーム",
+   "jp_sha256": "26d80e2dd77d923865ac007a1fa5dd8e5c4ab0ce74749d6337d7341876ce160f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Wired Head Beam"
+  },
+  {
+   "key": "weapon:ヴァリアブル・メガ粒子砲",
+   "jp": "ヴァリアブル・メガ粒子砲",
+   "jp_sha256": "59d4ec288d326f5e06cdef80e42f2902bfdc7be01b7a7280e1b76e473b23662f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Variable Mega Particle Cannon"
+  },
+  {
+   "key": "unit:ゲーマルク",
+   "jp": "ゲーマルク",
+   "jp_sha256": "9b81cb83fb6d9b40ef677b4591cbd9b893395038192c5d9d8ee8c9944d9682a5",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Geymalk"
+  },
+  {
+   "key": "weapon:チルド・ファンネル",
+   "jp": "チルド・ファンネル",
+   "jp_sha256": "a81474fc71ca8006da24f19df942df3b19f90938dc0ffedf572d1b5504b3d950",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Child Funnels"
+  },
+  {
+   "key": "weapon:マザー・ファンネル",
+   "jp": "マザー・ファンネル",
+   "jp_sha256": "819083a7294ff3e84fa4b5fe111ee4353b365705fa81defcc59d059d19caa80a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mother Funnel"
+  },
+  {
+   "key": "unit:ゲイツ",
+   "jp": "ゲイツ",
+   "jp_sha256": "6b0b6670c3edc01964c0fc7883540b23eebfedf2812734aff1607315af61e9c7",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "GuAIZ"
+  },
+  {
+   "key": "weapon:2連装ビーム・クロー",
+   "jp": "2連装ビーム・クロー",
+   "jp_sha256": "3e95f1c148992b92aaff129d95bd525c671c913fca6e635df591d18120cd29d1",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Dual Beam Claw"
+  },
+  {
+   "key": "unit:ゲイツR",
+   "jp": "ゲイツR",
+   "jp_sha256": "b4b88ecc5ea93bc1932ae04f19da4a830aba9563d3b9cf801772909a72d3475a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "GuAIZ R"
+  },
+  {
+   "key": "weapon:シールド・ビームサーベル",
+   "jp": "シールド・ビームサーベル",
+   "jp_sha256": "cca5cf7717240d89b9423762eeafb832350f19de7f7071bb41a8656f2f5e5376",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Shield Beam Saber"
+  },
+  {
+   "key": "weapon:レールキャノン",
+   "jp": "レールキャノン",
+   "jp_sha256": "5601049de79fa247be49e94b26b84f1bf18531315595e3e6630abe506cad88bf",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Rail Cannon"
+  },
+  {
+   "key": "unit:ゲルググ",
+   "jp": "ゲルググ",
+   "jp_sha256": "30c3875a944704dccb28aee245be7a6d4d5b363de31ef3cf75b25decc8e6330b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gelgoog"
+  },
+  {
+   "key": "unit:ゲルググJG",
+   "jp": "ゲルググJG",
+   "jp_sha256": "ae00ed44f79471b8b3d0d89b060cc1db46fb4a9c9d47714d90e8873d31d56534",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gelgoog JG"
+  },
+  {
+   "key": "weapon:狙撃",
+   "jp": "狙撃",
+   "jp_sha256": "f7163fe1bc08da1e71d424d0f437f1ea0b92de62068068e278c85963d3c297fd",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Snipe"
+  },
+  {
+   "key": "unit:ゲルググM",
+   "jp": "ゲルググM",
+   "jp_sha256": "cb4b4f706f437038cbbc2d97688cead7df8cc9219f33e5df60f6ce80c6292319",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gelgoog M"
+  },
+  {
+   "key": "weapon:マシンガン",
+   "jp": "マシンガン",
+   "jp_sha256": "d98e16401e7234fae225c03de2d862e7c98d1e7a1a49c7e407107440625e1ca8",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Machine Gun"
+  },
+  {
+   "key": "weapon:ナックル・シールド",
+   "jp": "ナックル・シールド",
+   "jp_sha256": "0e6878e358305ffec19e08608c427a2eee38f1c3ddf7400fcefc8c2e9b4ec147",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Knuckle Shield"
+  },
+  {
+   "key": "unit:ケンプファー",
+   "jp": "ケンプファー",
+   "jp_sha256": "97bd8b7b2365431de698da8fbb701709c8720e4789023398cc44bcc6c42b2a7b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Kampfer"
+  },
+  {
+   "key": "weapon:ショットガン",
+   "jp": "ショットガン",
+   "jp_sha256": "db18df358bfdc858f26663be1973c533e179104cb3d003d652a1dcc38554047a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Shotgun"
+  },
+  {
+   "key": "weapon:チェーン・マイン",
+   "jp": "チェーン・マイン",
+   "jp_sha256": "024b771bedec5535765648b9a94b45c82ebd15bbc17059cd6f0210873d807f0f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Chain Mine"
+  },
+  {
+   "key": "weapon:ジャイアント・バズ",
+   "jp": "ジャイアント・バズ",
+   "jp_sha256": "c4d7e1d031f21b412232dd5132fa674e8af4c9f86d7860789811b5631b3bee27",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Giant Bazooka"
+  },
+  {
+   "key": "unit:コアブースター",
+   "jp": "コアブースター",
+   "jp_sha256": "cb6cd80da6574c124045ea16c401b3516e72bc300b2351e9a0e119ef71126302",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Core Booster"
+  },
+  {
+   "key": "weapon:ミサイル",
+   "jp": "ミサイル",
+   "jp_sha256": "0a99ce97307231cd69ac00417fad341bd1922031de16cc74b3cbe192c77ea940",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Missile"
+  },
+  {
+   "key": "unit:高機動型ゲルググ",
+   "jp": "高機動型ゲルググ",
+   "jp_sha256": "1fed965ed3784cc4c7876f6b4e81cb4abc1a192265d3fface78de074b6d326bc",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "High Mobility Type Gelgoog"
+  },
+  {
+   "key": "weapon:ロケット・ランチャー",
+   "jp": "ロケット・ランチャー",
+   "jp_sha256": "020bb47fae865cc3a6afaa096143e1a83fae30739c5267ae123756114575c876",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Rocket Launcher"
+  },
+  {
+   "key": "unit:高機動型ザク",
+   "jp": "高機動型ザク",
+   "jp_sha256": "d8798a0dc7f7a9e0954f3850898741c00a226655709d1d046714fe5bf367c0cc",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "High Mobility Type Zaku"
+  },
+  {
+   "key": "weapon:ザク・マシンガン",
+   "jp": "ザク・マシンガン",
+   "jp_sha256": "52013141a528324403de468ab1768782a109a14cc633edba1adb311c8cb68323",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zaku Machine Gun"
+  },
+  {
+   "key": "weapon:ヒート・ホーク",
+   "jp": "ヒート・ホーク",
+   "jp_sha256": "a518d7a17221b399a9a562340e830f400a293c84fe5ad408514b18e5c463710e",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Heat Hawk"
+  },
+  {
+   "key": "weapon:ザク・バズーカ",
+   "jp": "ザク・バズーカ",
+   "jp_sha256": "d81896c1f975601c3a5cb3faea6dff9e0c80b22648627b7c72d5928eefa85092",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zaku Bazooka"
+  },
+  {
+   "key": "unit:ゴッドガンダム",
+   "jp": "ゴッドガンダム",
+   "jp_sha256": "e9aec25a5af7df1cd80946854ceba673a0cfff3119776c36d05162670f60009c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "God Gundam"
+  },
+  {
+   "key": "weapon:ゴッドスラッシュ",
+   "jp": "ゴッドスラッシュ",
+   "jp_sha256": "87705eee9f80cf6d7613904a8abe3243c3801a1b684b69a60b8d7005df4525e8",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "God Slash"
+  },
+  {
+   "key": "weapon:爆熱！ゴッドフィンガー",
+   "jp": "爆熱！ゴッドフィンガー",
+   "jp_sha256": "066e1b7488dd33ebc700424f99086e3558d5510c77d4cf1688f2abbac18b4259",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Bakunetsu! God Finger"
+  },
+  {
+   "key": "unit:ゴッドガンダム／ハイパー",
+   "jp": "ゴッドガンダム／ハイパー",
+   "jp_sha256": "764cd157cf889b8928b71afdc786d07ef726d8fa55ecee5ffda1698370850bd1",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "God Gundam/Hyper"
+  },
+  {
+   "key": "weapon:超級覇王電影弾",
+   "jp": "超級覇王電影弾",
+   "jp_sha256": "df94910f0dc814a10facb2c37f4a0423e280dcc66e05897d54449f9e456d7db2",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Chokyu Hao Den'eidan"
+  },
+  {
+   "key": "weapon:石破天驚拳",
+   "jp": "石破天驚拳",
+   "jp_sha256": "d24cab858921e895b32284f85a3cc7e6343017e42790908979409e70d5b973fe",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Sekiha Tenkyoken"
+  },
+  {
+   "key": "unit:サーペント",
+   "jp": "サーペント",
+   "jp_sha256": "78fbadc5a747974166eb368883a4b0083bbfb2280c6e2159a80e14adb0c1ef50",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Serpent"
+  },
+  {
+   "key": "weapon:ダブル・ガトリングガン",
+   "jp": "ダブル・ガトリングガン",
+   "jp_sha256": "e77de37cd2750e26af1187378fe1f31649e595ef57082a0ab0de0365add5af21",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Double Gatling Gun"
+  },
+  {
+   "key": "unit:サイコガンダム",
+   "jp": "サイコガンダム",
+   "jp_sha256": "f094b40a6a62b1e8d7f7773b4f99a539b26057a10329b6dc3d4e3d37f27e261c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Psycho Gundam"
+  },
+  {
+   "key": "weapon:拡散メガ粒子砲",
+   "jp": "拡散メガ粒子砲",
+   "jp_sha256": "9aaa655fca76f2f611a21723ed6fce7de582f81f4c301721ea8e0991f6c52c71",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Diffuse Mega Particle Cannon"
+  },
+  {
+   "key": "unit:サイコガンダムMkⅡ",
+   "jp": "サイコガンダムMkⅡ",
+   "jp_sha256": "12c7b7559763ea1e145144f3cb9577ab0932d3660bd53e6cabfe49216fed6c56",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Psycho Gundam Mk-II"
+  },
+  {
+   "key": "weapon:レフレクター・ビット",
+   "jp": "レフレクター・ビット",
+   "jp_sha256": "326dc1bc05edf058c439f8cf017aa8c01d904e069966361af0b7c0bc4ff497e1",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Reflector Bits"
+  },
+  {
+   "key": "unit:ザクⅠ",
+   "jp": "ザクⅠ",
+   "jp_sha256": "8ad2a6e516b0dcd41c2fc05cf416678bf8225a7081ce948b5477dd97f7ac861f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zaku I"
+  },
+  {
+   "key": "unit:ザクⅡF",
+   "jp": "ザクⅡF",
+   "jp_sha256": "031db53220619a9da1328355791065f7bee2d4cdc462f8e24ca7e7fd9086793c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zaku II F"
+  },
+  {
+   "key": "unit:ザクⅡFZ",
+   "jp": "ザクⅡFZ",
+   "jp_sha256": "1c3688e735f0aee28eed4150674128f8110f272632f16c684243b1cc065aba79",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zaku II FZ"
+  },
+  {
+   "key": "weapon:バズーカ",
+   "jp": "バズーカ",
+   "jp_sha256": "b3ab601bff3f7bab4bdbd129ab5e4d62e1f055e335595df2c8bdd2b76e2d264d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Bazooka"
+  },
+  {
+   "key": "unit:ザクⅢ",
+   "jp": "ザクⅢ",
+   "jp_sha256": "60c5350c741eb19845347b2b4a5d126bdd94e0de188d43c829a7d42e7ffb5eb9",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zaku III"
+  },
+  {
+   "key": "unit:ザクⅢ改",
+   "jp": "ザクⅢ改",
+   "jp_sha256": "2798d25ded1a1f63c793a6cc6259abf8823cf2891cd334e0df771493e7b81e4d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zaku III Custom"
+  },
+  {
+   "key": "unit:サザビー",
+   "jp": "サザビー",
+   "jp_sha256": "98b3e2d43de9632b2c4ac1d550510ed38e117965465dc996e30bbf8d07bf5823",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Sazabi"
+  },
+  {
+   "key": "weapon:ビーム・ショットライフル",
+   "jp": "ビーム・ショットライフル",
+   "jp_sha256": "f4cd78e0aca5aac89a69a4756f4227a4c6dd9a46d5a4b07d832626ee4c35f8af",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Shot Rifle"
+  },
+  {
+   "key": "weapon:ビーム・トマホーク",
+   "jp": "ビーム・トマホーク",
+   "jp_sha256": "d45efd2cd093bb0b17c798ae619a219bab52679cf30769ed49045a653bdd098a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Tomahawk"
+  },
+  {
+   "key": "unit:ザンスパイン",
+   "jp": "ザンスパイン",
+   "jp_sha256": "52ef5385f8bd83ba5fa79896a73ba37c07e361f6001da716284f0e0d82b0b670",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zanspine"
+  },
+  {
+   "key": "weapon:ティンクル・ビット",
+   "jp": "ティンクル・ビット",
+   "jp_sha256": "abffb2178d740361cf29b2900e97328bd59c9a1ce8199aa00b6623cb7d254b19",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Tinkle Bits"
+  },
+  {
+   "key": "unit:ジ・オ",
+   "jp": "ジ・オ",
+   "jp_sha256": "a6d3866d3b414c9e2a1b5bac7a93d231f6241d71287fc8281c25cdbf6861ed17",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "The O"
+  },
+  {
+   "key": "weapon:サブ・マニピュレーター",
+   "jp": "サブ・マニピュレーター",
+   "jp_sha256": "a8b9f63aeb917274f9f1e4fb8ba9fe6a80d2757881bc811de95d2fa00f63c32d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Sub-Manipulators"
+  },
+  {
+   "key": "unit:ジェガン",
+   "jp": "ジェガン",
+   "jp_sha256": "87052306281fef37f44b638f9b04d27a360d890da54260e891bdb522919489e0",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Jegan"
+  },
+  {
+   "key": "unit:ジオング",
+   "jp": "ジオング",
+   "jp_sha256": "1809608d3ea7e7c9ef4331fd0e5f80810e21de770e1eb902c26c36cfc64aab8a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zeong"
+  },
+  {
+   "key": "weapon:有線メガ粒子砲",
+   "jp": "有線メガ粒子砲",
+   "jp_sha256": "440f0a6612733351288da6964072484cf4fbe120cd4dc21b4a16983a23a5ac1f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Wired Mega Particle Cannon"
+  },
+  {
+   "key": "unit:ジオングヘッド",
+   "jp": "ジオングヘッド",
+   "jp_sha256": "72f03634d27428ee95365b53a800fd8dc63bb1bd2fccc56c86d90cabacbafe72",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zeong Head"
+  },
+  {
+   "key": "unit:シスクード",
+   "jp": "シスクード",
+   "jp_sha256": "6117a76b69322db040831caf9b80c2de7e46f007d1935573097817557da2ba85",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Sisquiede"
+  },
+  {
+   "key": "weapon:メガ・カノン",
+   "jp": "メガ・カノン",
+   "jp_sha256": "9b907c4d1f582c8523463344671a8ac8b215042429f87b040f11c32590dde4b1",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mega Cannon"
+  },
+  {
+   "key": "unit:シスクード／モード1",
+   "jp": "シスクード／モード1",
+   "jp_sha256": "e38cc25128a38106e22d49857656e9a014685aec6e46099adb3d7ea5d19d68e6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Sisquiede/Mode 1"
+  },
+  {
+   "key": "weapon:オフェンスモード2",
+   "jp": "オフェンスモード2",
+   "jp_sha256": "60b79a5d14518afeaa0030dcbac3263b5f0fa691a9b80be03755af8d20b45616",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Offense Mode 2"
+  },
+  {
+   "key": "unit:ジム",
+   "jp": "ジム",
+   "jp_sha256": "a9209190bf5a7c0102c81cdf835b782416a480e9cfaeb9942c1c93cfdd4b5268",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "GM"
+  },
+  {
+   "key": "weapon:ビーム・スプレーガン",
+   "jp": "ビーム・スプレーガン",
+   "jp_sha256": "9c4bee3000983e7c5d4c0df5deb079e163da2eb3e1179ad78f18e905fe461e8b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Spray Gun"
+  },
+  {
+   "key": "unit:ジムⅡ",
+   "jp": "ジムⅡ",
+   "jp_sha256": "8d1bcbbfdb2037d9b388d60013f1d80b2a5a99cdc19cbb9982eb69010362d2a0",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "GM II"
+  },
+  {
+   "key": "unit:ジムⅢ",
+   "jp": "ジムⅢ",
+   "jp_sha256": "5de9e882df11a0303735c46567e1b0eb2d284b57b42a0e10bad5104a03736b9d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "GM III"
+  },
+  {
+   "key": "unit:ジム・カスタム",
+   "jp": "ジム・カスタム",
+   "jp_sha256": "17d8147d037a473edc70d9655b365770c2a6bcc5691bedf2012dd72581c820f0",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "GM Custom"
+  },
+  {
+   "key": "weapon:ジム・ライフル",
+   "jp": "ジム・ライフル",
+   "jp_sha256": "b3db65ddf9b43b8f9410d2d62bd2b13257c0b214f8a4e3aecc3d759c71efff2c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "GM Rifle"
+  },
+  {
+   "key": "unit:ジムキャノンⅡ",
+   "jp": "ジムキャノンⅡ",
+   "jp_sha256": "79b901cd7848cf67b0130671d89587f20dfe71ea868f8fb39b92fa7741592e8e",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "GM Cannon II"
+  },
+  {
+   "key": "unit:ジム・コマンド",
+   "jp": "ジム・コマンド",
+   "jp_sha256": "a86483c7c0765450deddd7bf06a664b33eba8bd5adc1fee81ff5dff9da5b461d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "GM Command"
+  },
+  {
+   "key": "unit:シャア専用ゲルググ",
+   "jp": "シャア専用ゲルググ",
+   "jp_sha256": "41f390c915b7231bc81fea3ac8294f6227d671224238cb37c1c0bf44491a533a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Char's Gelgoog"
+  },
+  {
+   "key": "unit:ジャスティスガンダム",
+   "jp": "ジャスティスガンダム",
+   "jp_sha256": "fbebdbd8374e12c7c183739f2803149cceb54a3395984e12d01e88a16cb899ff",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Justice Gundam"
+  },
+  {
+   "key": "weapon:フォルティス",
+   "jp": "フォルティス",
+   "jp_sha256": "b117ba1100bf73560c88090962bf6b12af445544d0f9630586e1f3e1cbd68fdb",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Fortis"
+  },
+  {
+   "key": "weapon:ファトゥムー00",
+   "jp": "ファトゥムー00",
+   "jp_sha256": "da0d2da9bfd0bef59672d0ba1cd7ade8384c35c4575c110679239ad2e0c87411",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Fatum-00"
+  },
+  {
+   "key": "unit:ジン",
+   "jp": "ジン",
+   "jp_sha256": "1fb3bdcd78059b7fc5e7ca044905c5ad9c7c7b523f1eb1c349eaba5337789304",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "GINN"
+  },
+  {
+   "key": "weapon:重突撃機銃",
+   "jp": "重突撃機銃",
+   "jp_sha256": "283ed41ff6c98341de2886b9bad5802e39682e60825133dd3d1db4cde6f74b23",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Heavy Assault Machine Gun"
+  },
+  {
+   "key": "weapon:重斬刀",
+   "jp": "重斬刀",
+   "jp_sha256": "7c64962724fea094a9c89567a3d642314b8cb104c2202cd93a232c1e1affe90b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Heavy Sword"
+  },
+  {
+   "key": "weapon:パルデュス3連装誘導弾",
+   "jp": "パルデュス3連装誘導弾",
+   "jp_sha256": "c9ce67c96804e1efc1e1b1501de614283ea09a12c337027d6b932c3c99f112a9",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Pardus 3-Tube Guided Missiles"
+  },
+  {
+   "key": "unit:スペリオルガンダム",
+   "jp": "スペリオルガンダム",
+   "jp_sha256": "1ed13f91652ee82510e890a85d389a2cdc4052d211b3f80641510be89fcdbaf8",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Superior Gundam"
+  },
+  {
+   "key": "unit:スモー／ゴールドタイプ",
+   "jp": "スモー／ゴールドタイプ",
+   "jp_sha256": "720608309562eff735020c5562ceebaae957540124aa5955da90d50c623e25d1",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "SUMO/Gold Type"
+  },
+  {
+   "key": "weapon:ヒート・ファン",
+   "jp": "ヒート・ファン",
+   "jp_sha256": "6a49a2426a4054f7da5cd61dbe8bad42bffc6779071ef54f35322eb71e016c35",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Heat Fan"
+  },
+  {
+   "key": "weapon:Iフィールド・サーベル",
+   "jp": "Iフィールド・サーベル",
+   "jp_sha256": "b3a7836f6d8996e5dba0faff08a020570d3bd5e747c5a845e6390107a3f81d69",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "I-Field Saber"
+  },
+  {
+   "key": "unit:スモー／シルバータイプ",
+   "jp": "スモー／シルバータイプ",
+   "jp_sha256": "58359f6d1b07fb58b2d06400851623d26a77cbb16460795ef858266d1415b2c7",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "SUMO/Silver Type"
+  },
+  {
+   "key": "unit:ゼク・アイン／第Ⅰ種兵装",
+   "jp": "ゼク・アイン／第Ⅰ種兵装",
+   "jp_sha256": "c574f9e6d057f63a3c105bb0d505a6310a11bc6a54f185a123886bc1b36c7233",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Xeku Eins/Type 1 Armament"
+  },
+  {
+   "key": "weapon:グレネード",
+   "jp": "グレネード",
+   "jp_sha256": "34b5026e3993636cac57af6a6ca8d8ba3511d2bca245572606336effe6ff0e60",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Grenades"
+  },
+  {
+   "key": "unit:ゼク・アイン／第Ⅱ種兵装",
+   "jp": "ゼク・アイン／第Ⅱ種兵装",
+   "jp_sha256": "116742d42fcb66082cd9f79a5992f995dd56fb4d8dad5b1c326bf5d8e61c42f1",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Xeku Eins/Type 2 Armament"
+  },
+  {
+   "key": "weapon:連射型スマートガン",
+   "jp": "連射型スマートガン",
+   "jp_sha256": "0622987a1dade0349975704a2329d866ff9f1d9210c0c0b425064e139f434a75",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Rapid-Fire Smartgun"
+  },
+  {
+   "key": "unit:ゼク・ツヴァイ",
+   "jp": "ゼク・ツヴァイ",
+   "jp_sha256": "db0c7583cfe96c85cd85a11f677cd07997f835bfc471458449942c42b11e1a81",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Xeku Zwei"
+  },
+  {
+   "key": "unit:ターンX",
+   "jp": "ターンX",
+   "jp_sha256": "57f4d0dfc62c978b048809a9232eb175aedd01183cfd175878d29db7dbd0d520",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Turn X"
+  },
+  {
+   "key": "weapon:溶断破壊マニピュレータ",
+   "jp": "溶断破壊マニピュレータ",
+   "jp_sha256": "4f7a066f7e40534ff12b6905666d56b229b2aaaaa1bea5e175ecbb914843d22e",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Destruction Manipulator"
+  },
+  {
+   "key": "weapon:ブラディーシージ",
+   "jp": "ブラディーシージ",
+   "jp_sha256": "0f70e974a0db10dd35094d12f360467a9f82bcc655da4c8dcb5564246c4d3ef7",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Bloody Siege"
+  },
+  {
+   "key": "unit:ターンX／月光蝶",
+   "jp": "ターンX／月光蝶",
+   "jp_sha256": "03d99faa9c53a3893483bc667420de7ce981bdb603b2149ab6246e3a72e257fa",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Turn X/Moonlight Butterfly"
+  },
+  {
+   "key": "weapon:シャイニングフィンガー",
+   "jp": "シャイニングフィンガー",
+   "jp_sha256": "3deccb854f63327d95a5cc98024fc0fcdb7f4e2138b484dc411b02c16cdb238f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Shining Finger"
+  },
+  {
+   "key": "unit:ディビニダド",
+   "jp": "ディビニダド",
+   "jp_sha256": "adee06132bc15dcedb3068374da021a5ed19322d2b0a3c35e48b4a9f23bd83c3",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Divinidad"
+  },
+  {
+   "key": "weapon:フェザー・ファンネル",
+   "jp": "フェザー・ファンネル",
+   "jp_sha256": "51eeb1d70c554b6d8689abe440d0f875c1805e85ce39b08d46dcdac614892fa7",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Feather Funnels"
+  },
+  {
+   "key": "weapon:中型ビーム砲",
+   "jp": "中型ビーム砲",
+   "jp_sha256": "6acf273c0199773f681018b17d41e55528b15fc89987baf1be329492af6f664b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Medium Beam Cannon"
+  },
+  {
+   "key": "weapon:超大型ビーム砲",
+   "jp": "超大型ビーム砲",
+   "jp_sha256": "bcdd6c577e6ce0b5ee9969e964594ae478e18ebdd04c52a9e6dd6fc20911b722",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Super-Large Beam Cannon"
+  },
+  {
+   "key": "weapon:核弾頭ミサイル",
+   "jp": "核弾頭ミサイル",
+   "jp_sha256": "58ff160d78eaf74f9ea9c4a264932cd5ca9cb0ce273cd57fd8915f934a4076da",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Nuclear Missiles"
+  },
+  {
+   "key": "unit:デスアーミー",
+   "jp": "デスアーミー",
+   "jp_sha256": "335277c09804b97b4a367f98ef9c86d9248ed798b276861e41856927ea700890",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Death Army"
+  },
+  {
+   "key": "weapon:金棒型ビーム・ライフル",
+   "jp": "金棒型ビーム・ライフル",
+   "jp_sha256": "b5c7c9b50688ac308872f1d3f321ee584cd43c5731cbe1cbe5f606f1697266c0",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Rifle Club"
+  },
+  {
+   "key": "weapon:金棒",
+   "jp": "金棒",
+   "jp_sha256": "495dbf557669a244c161d3b83338203df313fa4847f20ca40332ad7807895c2f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Club"
+  },
+  {
+   "key": "unit:デスパーダ",
+   "jp": "デスパーダ",
+   "jp_sha256": "824a579d097566644a6ee327ca02bdddf2619cd98800ab5f2c6d5df65ea7906b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Despada"
+  },
+  {
+   "key": "weapon:サイ・ロッド",
+   "jp": "サイ・ロッド",
+   "jp_sha256": "51e49b04a4e29684c07791869e01325b619eb89b2b0f60924dab29fb2427f83c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Psy-Rod"
+  },
+  {
+   "key": "unit:デスパーダ／ファブニール",
+   "jp": "デスパーダ／ファブニール",
+   "jp_sha256": "fc3daac77a2e243a4e402bc76aaaa61ce96a5e33250c5eae8be7b8c1fe6d5f63",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Despada/Fafnir"
+  },
+  {
+   "key": "unit:デビルガンダム",
+   "jp": "デビルガンダム",
+   "jp_sha256": "7fa2a73d94df30a87766283600f9698d6e54f9b7c62e57ef51d5924e5ef1fdc7",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Devil Gundam"
+  },
+  {
+   "key": "weapon:メガ・デビルフラッシュ",
+   "jp": "メガ・デビルフラッシュ",
+   "jp_sha256": "afa1d72db9df6c03f8e3f79d4ec6eb10797e680d28117afd4acf65a609fe9fdc",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mega Devil Flash"
+  },
+  {
+   "key": "weapon:ガンダムヘッド",
+   "jp": "ガンダムヘッド",
+   "jp_sha256": "cb632712b4f423132dce74825db792dcf02660b5321a6fa7faafbabed6c56068",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gundam Head"
+  },
+  {
+   "key": "unit:テラ・スオーノ",
+   "jp": "テラ・スオーノ",
+   "jp_sha256": "540df257d9828a8be1b33c172ebc64aaa9929878a0a9800de5174e1c02af0d35",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Terra Suono"
+  },
+  {
+   "key": "weapon:ハンド・ランチャー",
+   "jp": "ハンド・ランチャー",
+   "jp_sha256": "9f44332998599296b559d9b0a517f67f95ecdfeff82c3e2385a0a350a5f194c8",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Hand Launcher"
+  },
+  {
+   "key": "weapon:サイ・ランチャー",
+   "jp": "サイ・ランチャー",
+   "jp_sha256": "f3f7b8a4b82b32a181749b60ff566f9c9fec02507283d2e6e55e02b0eb8bdc9e",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Psy-Launcher"
+  },
+  {
+   "key": "weapon:ストライカー・ビット",
+   "jp": "ストライカー・ビット",
+   "jp_sha256": "8df49f4c56e0b5239f34b9db2310b765f9c355a1e37b12780ff99fb1c6d4080c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Striker Bits"
+  },
+  {
+   "key": "unit:ドーベンウルフ",
+   "jp": "ドーベンウルフ",
+   "jp_sha256": "d2e43b701ba0a8040b056335aab6e4c00f6b47235f37be5df52d8f05824c9903",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Doven Wolf"
+  },
+  {
+   "key": "weapon:メガ・ランチャー",
+   "jp": "メガ・ランチャー",
+   "jp_sha256": "b13a4d65f8e7b2141deb7c8f9155e63f2e146b5e792f6622a89cc504333af2f7",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mega Launcher"
+  },
+  {
+   "key": "unit:トーラス",
+   "jp": "トーラス",
+   "jp_sha256": "c15934fbba79da1a0dc7c981288e6060fe814f88e699ad4b417caaf945e548c8",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Taurus"
+  },
+  {
+   "key": "unit:トーラス／SK仕様",
+   "jp": "トーラス／SK仕様",
+   "jp_sha256": "41adcad62e29e9753aea7840603292cd475c642bf11680e647f2999de75d9faa",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Taurus/SK Type"
+  },
+  {
+   "key": "unit:トールギス",
+   "jp": "トールギス",
+   "jp_sha256": "9c5647bdb0379cb2391133f191d74ebd5b5ce134ecc81896d79d8dd33d5da4c8",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Tallgeese"
+  },
+  {
+   "key": "weapon:ドーバーガン",
+   "jp": "ドーバーガン",
+   "jp_sha256": "ea5c32eb6575bee1f697d6cb7165c12405ad8493e32e58f273becffd59fc813a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Dober Gun"
+  },
+  {
+   "key": "unit:トールギスⅢ",
+   "jp": "トールギスⅢ",
+   "jp_sha256": "f441831d49010b245afb22ad1988a3be0630f3f4f8eec12b2bb977b18a563b10",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Tallgeese III"
+  },
+  {
+   "key": "weapon:メガ・キャノン",
+   "jp": "メガ・キャノン",
+   "jp_sha256": "5b07cf9e04b1ce3464e640ac0b32566c4ef384110759d6f39d98b2355d022c0f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mega Cannon"
+  },
+  {
+   "key": "unit:ドム・グロースバイル",
+   "jp": "ドム・グロースバイル",
+   "jp_sha256": "74bbabc975f90993dedb952ae168201e42f5651b786a2099513accc471bd6b91",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Dom Gross Beil"
+  },
+  {
+   "key": "weapon:ヒート・ナイフ",
+   "jp": "ヒート・ナイフ",
+   "jp_sha256": "3a2f3a0fab2c61a8d5ad5ce65f87d692a77476c380adbf9ff7d2b4425755df39",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Heat Knife"
+  },
+  {
+   "key": "weapon:大型ヒート・サーベル",
+   "jp": "大型ヒート・サーベル",
+   "jp_sha256": "7394952244067c8b38a83a36b07bb98a82535a81998e74da0634dcf9f643a1c1",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Large Heat Saber"
+  },
+  {
+   "key": "unit:ドム・バインニヒツ",
+   "jp": "ドム・バインニヒツ",
+   "jp_sha256": "4b114dad6f63b01edc151d5f3ca692738f609fbe69603a331fd4d4382182db3f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Dom Bein Nichts"
+  },
+  {
+   "key": "weapon:ラケーテン・バズ",
+   "jp": "ラケーテン・バズ",
+   "jp_sha256": "8e232df8eb67d5fb2301fe0aea6ccfc0d1d9646e0a98b0d5ac21e2ee35475ef5",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Raketen Bazooka"
+  },
+  {
+   "key": "weapon:ヒート・サーベル",
+   "jp": "ヒート・サーベル",
+   "jp_sha256": "b22632f56607fa56af18388d84d076a2c2fe7827613a3c90ad8323a0e07ed25b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Heat Saber"
+  },
+  {
+   "key": "unit:ドライセン",
+   "jp": "ドライセン",
+   "jp_sha256": "d5001b7fb3986c30ca16f73849ebe70576462cc9e4f91b3ce5b53c4a3ce2b3a9",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Dreissen"
+  },
+  {
+   "key": "weapon:トライブレード",
+   "jp": "トライブレード",
+   "jp_sha256": "68a7e627e2336c81dc44c203098650a5c4d6e4a8863f814d80b2e93b2898bacd",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Tri-Blade"
+  },
+  {
+   "key": "weapon:ハンドガン",
+   "jp": "ハンドガン",
+   "jp_sha256": "05cfff64351a51521f07e9d0a64364b0d13c30f3850967694f9a44ea558777ee",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Hand Guns"
+  },
+  {
+   "key": "unit:ノイエ・ジール",
+   "jp": "ノイエ・ジール",
+   "jp_sha256": "f76beded78ecb8918d26668701ed28914db7fef00ae4e43809bc6fd8a2889f6d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Neue Ziel"
+  },
+  {
+   "key": "weapon:有線クローアーム",
+   "jp": "有線クローアーム",
+   "jp_sha256": "c08e6e12fc8be7995a31d1d00090d74d9c4030fa3f0af95d8948a58c92106202",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Wired Claw Arm"
+  },
+  {
+   "key": "weapon:大型ミサイル・ランチャー",
+   "jp": "大型ミサイル・ランチャー",
+   "jp_sha256": "90d86c0073d11bfe95a8852346e32e54c6e9dcb1830cd2603f4008ed4819182f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Large Missile Launcher"
+  },
+  {
+   "key": "weapon:メガ・カノン砲",
+   "jp": "メガ・カノン砲",
+   "jp_sha256": "072b673737f5b2ec4e75a62f5133d6ed0a9a146d6db5b9342a0395c0300bbe97",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mega Cannon"
+  },
+  {
+   "key": "unit:バーザム",
+   "jp": "バーザム",
+   "jp_sha256": "c9b5629d33ba19915d3b5d1b710fd38aa1ac8b1099537fe0874b5d9c0a6c3594",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Barzam"
+  },
+  {
+   "key": "unit:ハイザック",
+   "jp": "ハイザック",
+   "jp_sha256": "4eef0de037e30cd8ef62596e32ed404928e9f49dd42b6d5f06b08eee122f1cea",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Hizack"
+  },
+  {
+   "key": "weapon:ザク・マシンガン改",
+   "jp": "ザク・マシンガン改",
+   "jp_sha256": "076844f306e0da4aad4ec78a1fe0218e09cd0535f5b4ef83b2dfcf122fb5b13e",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zaku Machine Gun Kai"
+  },
+  {
+   "key": "unit:ハイザック・カスタム",
+   "jp": "ハイザック・カスタム",
+   "jp_sha256": "3b2e9fbf83279984869716d7e9393ba555a54d7e7e125c795d408bba89664f18",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Hizack Custom"
+  },
+  {
+   "key": "weapon:狙撃用ビーム・ランチャー",
+   "jp": "狙撃用ビーム・ランチャー",
+   "jp_sha256": "c3742e1c3ceeb0a31045e392169dc4340b5d01801af3e3adeb0f020e1dd57be9",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Sniper Beam Launcher"
+  },
+  {
+   "key": "unit:バウ",
+   "jp": "バウ",
+   "jp_sha256": "90a5a579f9215992fb2b495ce3f769b17edaf0887966978af7ff9cd772e00d43",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Bawoo"
+  },
+  {
+   "key": "weapon:シールド・メガ粒子砲",
+   "jp": "シールド・メガ粒子砲",
+   "jp_sha256": "c55aa0075f3365bab50f693c4ccb6c4c3d5f1a7cba1cf32514dcfd271b827f20",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Shield Mega Particle Cannon"
+  },
+  {
+   "key": "unit:量産型バウ",
+   "jp": "量産型バウ",
+   "jp_sha256": "f8a42f1253cb765c4e26631a776d2eb9595818a08c84b283980108e8bb17d6c6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mass Production Type Bawoo"
+  },
+  {
+   "key": "unit:バウンドドッグ",
+   "jp": "バウンドドッグ",
+   "jp_sha256": "a837bb593ffd87cd47ae22ba1daaccbb4864751d830627afa81ba553a914e498",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Bound Doc"
+  },
+  {
+   "key": "unit:バタラ",
+   "jp": "バタラ",
+   "jp_sha256": "dc801cfb19c869b6f08054ff2f0f2852b383992fbe095399c3c3813010cf67de",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Batara"
+  },
+  {
+   "key": "unit:パラス・アテネ",
+   "jp": "パラス・アテネ",
+   "jp_sha256": "b2f9246365cad0cf1a0bde219e8dcc9a9bbdb4c6ad0b375ccf5d5f1cc73be712",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Palace Athene"
+  },
+  {
+   "key": "weapon:2連ビーム・ガン",
+   "jp": "2連ビーム・ガン",
+   "jp_sha256": "e0249b8c47051affa9785a09660e813a01f0d039971501cea44b7d02bf90e18f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Dual Beam Gun"
+  },
+  {
+   "key": "unit:バンディット",
+   "jp": "バンディット",
+   "jp_sha256": "948270facf98c02126736979ca67cb15ab972a10a9798b37d58b25d794d3bbc4",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Bandit"
+  },
+  {
+   "key": "weapon:シェイバー・ミサイル",
+   "jp": "シェイバー・ミサイル",
+   "jp_sha256": "bdbe9552ce3c3d0aa160d2f5b75c04bd81ad005de78e8ead1fc837e936172fce",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Shaver Missiles"
+  },
+  {
+   "key": "unit:ハンブラビ",
+   "jp": "ハンブラビ",
+   "jp_sha256": "d988fe800c5c06cbc42db4eee275e80365c97ee964defbdd470a58d440084ae3",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Hambrabi"
+  },
+  {
+   "key": "weapon:海ヘビ",
+   "jp": "海ヘビ",
+   "jp_sha256": "c2cb8213cf92e9632d22b3ba5d19548f7b479f02ebf3ba9f42ee359ccf40f70c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Sea Snake"
+  },
+  {
+   "key": "unit:ハンマ・ハンマ",
+   "jp": "ハンマ・ハンマ",
+   "jp_sha256": "f35ca2c27def2d0cb6bf7dbe03d9176a9b150c7be49b441eadfcacfa3f1bd932",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Hamma Hamma"
+  },
+  {
+   "key": "weapon:有線ビーム砲",
+   "jp": "有線ビーム砲",
+   "jp_sha256": "a1520f30618254ca9abf257af7d85dcf71ce6154f23c976e8a481bfb30036e0b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Wired Beam Cannon"
+  },
+  {
+   "key": "unit:ビグ・ザム",
+   "jp": "ビグ・ザム",
+   "jp_sha256": "f4bd64e34cb8438c513c1f068b985c938f8acba5422d83f467f6a7d9ae459923",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Big Zam"
+  },
+  {
+   "key": "weapon:対空メガ粒子砲",
+   "jp": "対空メガ粒子砲",
+   "jp_sha256": "726cf2410b5a80a9235c8613bb184b3ca0296e713392494da45669d55cc499fa",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Anti-Air Mega Particle Cannon"
+  },
+  {
+   "key": "weapon:対空ミサイル",
+   "jp": "対空ミサイル",
+   "jp_sha256": "f13eda3995baf0b2f1dbd70931231154c666d0744f5504571d4f19cc941a5948",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Anti-Air Missiles"
+  },
+  {
+   "key": "unit:ビグロ",
+   "jp": "ビグロ",
+   "jp_sha256": "b668cf88dc4b8f4a8df48ae78937d7b10da0e5b19198850040709186e003a3f2",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Bigro"
+  },
+  {
+   "key": "unit:百式",
+   "jp": "百式",
+   "jp_sha256": "363cbd216120c41b514220ae53b62904db95f217d3086130097546c5f9ab0f3d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Hyaku Shiki"
+  },
+  {
+   "key": "weapon:クレイ・バズーカ",
+   "jp": "クレイ・バズーカ",
+   "jp_sha256": "66d4046bc497331f4dc8e7a25986fd3415536a6dd20f8a5a186d9d7ba0a53260",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Clay Bazooka"
+  },
+  {
+   "key": "unit:百式改",
+   "jp": "百式改",
+   "jp_sha256": "68011146efcc27db4047dc3adce5050684c5b40d578365460d46b4830af160b4",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Hyaku Shiki Kai"
+  },
+  {
+   "key": "weapon:ビーム・ガトリングガン",
+   "jp": "ビーム・ガトリングガン",
+   "jp_sha256": "435172d15bc7c4436a70765eaf9ecc3ca53c8f8d0577bf11f8610bc8ecd920a2",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Gatling Gun"
+  },
+  {
+   "key": "unit:フルアーマー百式改",
+   "jp": "フルアーマー百式改",
+   "jp_sha256": "67a619d895e1484bdaa093e986011a7d7c5e4932ccdfdb88824a6453106bb3d5",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Full Armor Hyaku Shiki Kai"
+  },
+  {
+   "key": "weapon:炸裂ボルト",
+   "jp": "炸裂ボルト",
+   "jp_sha256": "8744a14e9aa5d1333ccd46be2fec3d824e661c2e73c4e0712dfb567f3451b963",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Explosive Bolt"
+  },
+  {
+   "key": "unit:ビルゴⅡ",
+   "jp": "ビルゴⅡ",
+   "jp_sha256": "e5ed2b44859ff0a9891233b8d4c90c65e4c990a9d6633374e8133b7e4a38322d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Virgo II"
+  },
+  {
+   "key": "unit:フォビドゥンガンダム",
+   "jp": "フォビドゥンガンダム",
+   "jp_sha256": "7c1d2ce0737ad0e94506011f792c73ad5b5c5abfeba3e923b750791e2611c586",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Forbidden Gundam"
+  },
+  {
+   "key": "weapon:エクツァーン",
+   "jp": "エクツァーン",
+   "jp_sha256": "92269a892d67f036b9f7f00dbc7b22df2cc7d2d3744b1f3e9a90ccc93aa63026",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Eckzahn"
+  },
+  {
+   "key": "weapon:ニーズヘグ",
+   "jp": "ニーズヘグ",
+   "jp_sha256": "7134767b5f672c40d9b50d2a54f50d82be9f5533b2c57a1f3c3477d7012530e2",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Nidhoggr"
+  },
+  {
+   "key": "weapon:フレスベルグ",
+   "jp": "フレスベルグ",
+   "jp_sha256": "0ced60f0d4bc682f10ab408679991ced135db6ceda608627f18f488fd543b29a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Hresvelgr"
+  },
+  {
+   "key": "unit:フリーダムガンダム",
+   "jp": "フリーダムガンダム",
+   "jp_sha256": "80839eb056c900a077f8aa8f8d85c7d8f823d82fdda46a86c76db531807052ac",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Freedom Gundam"
+  },
+  {
+   "key": "weapon:クスィフィアス",
+   "jp": "クスィフィアス",
+   "jp_sha256": "5f01d7d0f7187eceb2e15d4a93fc57e0d3b9ca9a377721e8a5a175faadaabdc6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Xiphias"
+  },
+  {
+   "key": "weapon:バラエーナ",
+   "jp": "バラエーナ",
+   "jp_sha256": "d2518a68fb8623150b3c5fff38c4b46b0398ab940ab6929d5f2369c951c9e5e0",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Balaena"
+  },
+  {
+   "key": "unit:フリーダム／SEED",
+   "jp": "フリーダム／SEED",
+   "jp_sha256": "99509721fe642136ac90c1e7b961ca8f76b34abeab92925436d6bf16ef947778",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Freedom/SEED"
+  },
+  {
+   "key": "weapon:全弾発射",
+   "jp": "全弾発射",
+   "jp_sha256": "a4675f200aa51079c27ffc4bb90c42aa91421c5561bc29b60d8d8a908442b2c9",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Full Burst"
+  },
+  {
+   "key": "unit:プロヴィデンスガンダム",
+   "jp": "プロヴィデンスガンダム",
+   "jp_sha256": "04f16ca5ca0202690610a24e9fe697dc4cf7e931a94dc7b713fad59d2aae3c98",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Providence Gundam"
+  },
+  {
+   "key": "weapon:ドラグーン・システム",
+   "jp": "ドラグーン・システム",
+   "jp_sha256": "44ae43f45c784748169863ff5151d6e7d611776682b229f0766ec944dc2f682a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "DRAGOON System"
+  },
+  {
+   "key": "unit:マスターガンダム",
+   "jp": "マスターガンダム",
+   "jp_sha256": "49acd1c06596b184e7d4887020267a95acbe411408a6a0d4b0b1d57d15026931",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Master Gundam"
+  },
+  {
+   "key": "weapon:マスタークロス",
+   "jp": "マスタークロス",
+   "jp_sha256": "8d893e140fe37397e26c86a8dff4e868098a8872441935817440928662644d23",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Master Cloth"
+  },
+  {
+   "key": "weapon:十二王方牌大車輪",
+   "jp": "十二王方牌大車輪",
+   "jp_sha256": "86b541bfb90c489c79ec8f45b01e46395f51136be69bf0e42c9612d874173525",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Juni Ohopai Daisharin"
+  },
+  {
+   "key": "weapon:ダークネスフィンガー",
+   "jp": "ダークネスフィンガー",
+   "jp_sha256": "3bb8c70b5a37d41cb45fe23d16483aa30310668079ac7317717f6a5fc5ef6cfd",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Darkness Finger"
+  },
+  {
+   "key": "unit:マツナガ専用ゲルググ",
+   "jp": "マツナガ専用ゲルググ",
+   "jp_sha256": "684e1a905ac864abecc471795128531c778c456bed507d1903b5d5be99456837",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Matsunaga's Gelgoog"
+  },
+  {
+   "key": "unit:マヒロー",
+   "jp": "マヒロー",
+   "jp_sha256": "7f5a17dd044ae640714a1deab092df97f7c88335113d7882d5b41a4893f012b6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mahiroo"
+  },
+  {
+   "key": "unit:マラサイ",
+   "jp": "マラサイ",
+   "jp_sha256": "07985c6b1681cf7421fb91810a537ecba5db58b422e71a0e6bdf7af84acbcc0b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Marasai"
+  },
+  {
+   "key": "unit:メタス",
+   "jp": "メタス",
+   "jp_sha256": "7a7c7602d9e8d6478529f2d3f9e498b21da372af6063638d8b70ad534419f014",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Methuss"
+  },
+  {
+   "key": "weapon:アーム・ビーム・ガン",
+   "jp": "アーム・ビーム・ガン",
+   "jp_sha256": "c9a9a1166f315b8ef275891a2974097595afedb555c8ee5da4939e5b052636db",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Arm Beam Gun"
+  },
+  {
+   "key": "unit:メッサーラ",
+   "jp": "メッサーラ",
+   "jp_sha256": "d46eed1111319c3faf01f35b0839be4d3c9df79565476d3148a763ca48c9c283",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Messala"
+  },
+  {
+   "key": "unit:ヤクト・ドーガ",
+   "jp": "ヤクト・ドーガ",
+   "jp_sha256": "d21b1da16c1fe5a3f44f35b5c0805a6c47a7e0d8618dd1cf217da04de38e44a2",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Jagd Doga"
+  },
+  {
+   "key": "weapon:ビーム・アサルトライフル",
+   "jp": "ビーム・アサルトライフル",
+   "jp_sha256": "7e19c325d169295dd3a568c622759dd7453fe10920ebf91352870bf3721569b2",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Assault Rifle"
+  },
+  {
+   "key": "unit:ライデン専用ゲルググ",
+   "jp": "ライデン専用ゲルググ",
+   "jp_sha256": "4c0637f7315d44ebce94cc05ec5977204e6eef66480cdfc1babd5b704e4b5670",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Ridden's Gelgoog"
+  },
+  {
+   "key": "unit:リ・ガズィ",
+   "jp": "リ・ガズィ",
+   "jp_sha256": "f900544a069fb7ac7968bb9e316316f831ee6431a60a44b6771c26dedece4946",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Re-GZ"
+  },
+  {
+   "key": "unit:リ・ガズィ／BWS",
+   "jp": "リ・ガズィ／BWS",
+   "jp_sha256": "d5fcd3f50b54103579904605e1afcd9309e0035c110df6f83e30dff4e5144c65",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Re-GZ/BWS"
+  },
+  {
+   "key": "unit:リック・ディアス",
+   "jp": "リック・ディアス",
+   "jp_sha256": "524a59a635d66e53e3c9ef68d46458cc1277e3ff90c148fa5418cdd8206a6f5c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Rick Dias"
+  },
+  {
+   "key": "weapon:ビーム・ピストル",
+   "jp": "ビーム・ピストル",
+   "jp_sha256": "e9fc70e995ae63742452d4debf352246888c7fd12f971da8443898394efaa372",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Pistol"
+  },
+  {
+   "key": "unit:リック・ディアスS",
+   "jp": "リック・ディアスS",
+   "jp_sha256": "92855835140defa0b3ddd889539e403e9f1958891e598a770c1be43ddc7b38d6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Rick Dias S"
+  },
+  {
+   "key": "weapon:ロングレンジ・バズーカ",
+   "jp": "ロングレンジ・バズーカ",
+   "jp_sha256": "42664b3026bebbe4afbffe803660362e53be2f13521c3b8314c093e55a23c0f5",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Long-Range Bazooka"
+  },
+  {
+   "key": "unit:スーパー・ディアス",
+   "jp": "スーパー・ディアス",
+   "jp_sha256": "5c72b051b2434c3d6c1ef2fe6a8dd591eedf374913ed0798fddd1f13b12fd3d1",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Super Dias"
+  },
+  {
+   "key": "unit:リック・ドム",
+   "jp": "リック・ドム",
+   "jp_sha256": "05b17dbe4fb0af4f9099b1faac6e9ab6fc387149e873198c73b301e267231927",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Rick Dom"
+  },
+  {
+   "key": "unit:量産型F91",
+   "jp": "量産型F91",
+   "jp_sha256": "c06434b66accc5c39eec8946458839c000e3a2597923dba7b7bcbae88fec8a78",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "F91 Mass Production Type"
+  },
+  {
+   "key": "unit:量産型キュベレイ",
+   "jp": "量産型キュベレイ",
+   "jp_sha256": "f3ac570939b9e4230cfd466468b6e2bb9108216dbb362174cd09ddbdebd176f6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Qubeley Mass Production Type"
+  },
+  {
+   "key": "weapon:アクティブ・カノン",
+   "jp": "アクティブ・カノン",
+   "jp_sha256": "659ff9c081b575060e0338e0370eee6384ed10bfe52674167cdb464d226cce89",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Active Cannon"
+  },
+  {
+   "key": "unit:ストライクルージュ",
+   "jp": "ストライクルージュ",
+   "jp_sha256": "f15101c53afdf92daaf9d52c037de304ec6262c3aa0da7ff476341d5de2e6676",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Strike Rouge"
+  },
+  {
+   "key": "unit:ストライクルージュ／ダウン",
+   "jp": "ストライクルージュ／ダウン",
+   "jp_sha256": "aaa29b0c0f79820c0259c5e020e542db1ec32c89015b4537ad93551e61363508",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Strike Rouge/Phase Shift Down"
+  },
+  {
+   "key": "unit:レイダーガンダム",
+   "jp": "レイダーガンダム",
+   "jp_sha256": "3810ebfe80d49141175b42139f55d67e0947ce608ae5136a8874bc85841180a6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Raider Gundam"
+  },
+  {
+   "key": "weapon:2連装超高初速防盾砲",
+   "jp": "2連装超高初速防盾砲",
+   "jp_sha256": "8bbda4c546f222b202a570524d997797ccbded69972b1d53b8a754f82a26da72",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Dual Hyper Velocity Shield Cannon"
+  },
+  {
+   "key": "weapon:ミョルニル",
+   "jp": "ミョルニル",
+   "jp_sha256": "53a338c1b4fdce725fdfb4b5485b2667601ce811b393399d29623ba55ff0f383",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mjollnir"
+  },
+  {
+   "key": "weapon:ツォーン",
+   "jp": "ツォーン",
+   "jp_sha256": "3995d8b2c640412f0fbcde63c98395e8662e4ae69bd6cb42d31c250624053576",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zorn"
+  },
+  {
+   "key": "unit:フォースインパルスガンダム",
+   "jp": "フォースインパルスガンダム",
+   "jp_sha256": "cc3d3f80edc6f3bd505644245e25f0bbad4d0941e3049b3376f24d46e0e5bc44",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Force Impulse Gundam"
+  },
+  {
+   "key": "weapon:フォールディングレイザー",
+   "jp": "フォールディングレイザー",
+   "jp_sha256": "bc90aaf38e4adacd90c6946d75d92404fbe6380ca6af6e22105be28b54529bef",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Folding Razor"
+  },
+  {
+   "key": "unit:ソードインパルスガンダム",
+   "jp": "ソードインパルスガンダム",
+   "jp_sha256": "fb9f53eb13c4a7ffc4ba3da4b5873e6922c0779211a3eb1941043e4c48962d95",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Sword Impulse Gundam"
+  },
+  {
+   "key": "weapon:エクスカリバー",
+   "jp": "エクスカリバー",
+   "jp_sha256": "7bbdc1430f3b3a1c19103b4120d55c94a2b3d5c4f99cecae366374123b31d709",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Excalibur"
+  },
+  {
+   "key": "weapon:フラッシュエッジ",
+   "jp": "フラッシュエッジ",
+   "jp_sha256": "6b0f89af628f1f0f5a46d2e735df40a26ade3873e985692bcd14fbceafae1243",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Flash Edge"
+  },
+  {
+   "key": "unit:ブラストインパルスガンダム",
+   "jp": "ブラストインパルスガンダム",
+   "jp_sha256": "fb2ab69e3ed19b6d0c580aa4a9598c263f20b5e1c35153897847127bace6bc36",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Blast Impulse Gundam"
+  },
+  {
+   "key": "weapon:デリュージー",
+   "jp": "デリュージー",
+   "jp_sha256": "69966d027a369f170ebe6fe652fd241f924a26b33d12f220c4c3479d8d359f66",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Deluge"
+  },
+  {
+   "key": "weapon:ファイヤーフライ",
+   "jp": "ファイヤーフライ",
+   "jp_sha256": "db236768848f608aea095b6a269c62ac461b430bc19ed6a98d0b4148a21b0683",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Firefly"
+  },
+  {
+   "key": "weapon:デファイアント",
+   "jp": "デファイアント",
+   "jp_sha256": "bbaf8ec68c917b098cc2049874242682fdd210d8ebb009372fd0eed2cb20e50a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Defiant"
+  },
+  {
+   "key": "weapon:ケルベロス",
+   "jp": "ケルベロス",
+   "jp_sha256": "d273a025bdcf114fc480353b652f1c1f43c9f2339ad0f2e7937df70424bf9923",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Kerberos"
+  },
+  {
+   "key": "unit:カオスガンダム",
+   "jp": "カオスガンダム",
+   "jp_sha256": "db2703e736268138849c085007a78fc703badf826e99358086c74b2fdd7844b3",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Chaos Gundam"
+  },
+  {
+   "key": "weapon:カリドゥス改",
+   "jp": "カリドゥス改",
+   "jp_sha256": "b3ea75c1d523e6cf5dddf5650f35138cc15b6aa20dfe45caf7892ddc53c8fee9",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Callidus Kai"
+  },
+  {
+   "key": "weapon:機動兵装ポッド",
+   "jp": "機動兵装ポッド",
+   "jp_sha256": "d6d7a59d7688dac756615f4dfe4f4f557ae70d6f55d767465a1e88edd570e45d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mobile Weapon Pod"
+  },
+  {
+   "key": "unit:ガイアガンダム",
+   "jp": "ガイアガンダム",
+   "jp_sha256": "1d2d03e4866c3b957606522c3216889ecaa0bf1ff810fb2814d0f684d2fb5c8e",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gaia Gundam"
+  },
+  {
+   "key": "weapon:グリフォン2",
+   "jp": "グリフォン2",
+   "jp_sha256": "e5d847a5cac6ef23626fcf56e27705e9f77ff56f079c6b9cd5302f9bc14d77f8",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Griffon 2"
+  },
+  {
+   "key": "unit:アビスガンダム",
+   "jp": "アビスガンダム",
+   "jp_sha256": "a4d040bf68c034e92dee72e5d347bc6b911f0d99daeceeba3e2982ddbb930337",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Abyss Gundam"
+  },
+  {
+   "key": "weapon:連装砲",
+   "jp": "連装砲",
+   "jp_sha256": "62e0c7802b4f1cececc0acdb846ff415004e5aca4a1a9e410391cbe742602910",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "2-Barrel Cannon"
+  },
+  {
+   "key": "weapon:ビーム・ランス",
+   "jp": "ビーム・ランス",
+   "jp_sha256": "b5aa217823f735498abd40ca76bbec66a3819f63a8ba3eca3b4adfaf8e763107",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Lance"
+  },
+  {
+   "key": "weapon:3連装ビーム砲",
+   "jp": "3連装ビーム砲",
+   "jp_sha256": "33b913ae4d1df153fa3986f58f53f8b73d9b93127b717978968be2860f26de45",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "3-Barrel Beam Cannon"
+  },
+  {
+   "key": "unit:セイバーガンダム",
+   "jp": "セイバーガンダム",
+   "jp_sha256": "c80aa6ff3e518f26228d06381174d24dd7e0ced037c2a6241d41f45df10f425a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Saviour Gundam"
+  },
+  {
+   "key": "weapon:アムフォルタス",
+   "jp": "アムフォルタス",
+   "jp_sha256": "d9862f01a484216eed8e7ec085617f8b2dc216253b0d2541c969b30ec7117ac7",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Amfortas"
+  },
+  {
+   "key": "unit:ザク・ウォーリア",
+   "jp": "ザク・ウォーリア",
+   "jp_sha256": "d646abfe64105581e47b63ad2a3c4ea4cfa2f50148f06d9b36225f299ed58417",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "ZAKU Warrior"
+  },
+  {
+   "key": "weapon:ビーム突撃砲",
+   "jp": "ビーム突撃砲",
+   "jp_sha256": "e8ef808de47e0cce2af1962a79fa297e212de9a2a36166ac6202585eee77ee31",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Assault Cannon"
+  },
+  {
+   "key": "unit:センチュリオ",
+   "jp": "センチュリオ",
+   "jp_sha256": "0324ee49a9eb26ee70b9ccc8edd1f982b99b4967a664c1988cf012c021ca76c0",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Centurio"
+  },
+  {
+   "key": "weapon:ランチャー・ジェミナス",
+   "jp": "ランチャー・ジェミナス",
+   "jp_sha256": "ed3909aeb7158645765a01299d33aec14a32083ad168d138da60830887c1b7d7",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Launcher Geminus"
+  },
+  {
+   "key": "weapon:ブレード・ルミナリウム",
+   "jp": "ブレード・ルミナリウム",
+   "jp_sha256": "1542330eebd108e11cb2084e09023fda4e848a9c5ee0f10613ddc1a10b1bb938",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Blade Luminarium"
+  },
+  {
+   "key": "unit:センチュリオ・レガートゥス",
+   "jp": "センチュリオ・レガートゥス",
+   "jp_sha256": "2c6fc429f6fd497f3a1d852278888aab4d2594cb6c51373439f526f09fc61227",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Centurio Legatus"
+  },
+  {
+   "key": "weapon:フィールド・インペリウム",
+   "jp": "フィールド・インペリウム",
+   "jp_sha256": "1963550dca73d9d437f4520692f40d082f248853ea34e6fa2aa986b2a2fdc386",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Field Imperium"
+  },
+  {
+   "key": "unit:センチュリオ・コンスラーレ",
+   "jp": "センチュリオ・コンスラーレ",
+   "jp_sha256": "f4c6b50e02fcf686131d834835e5f0847d4bfd2dee2b9903ef8b45885449a1c3",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Centurio Consulare"
+  },
+  {
+   "key": "weapon:デウス・エクス・マキナ",
+   "jp": "デウス・エクス・マキナ",
+   "jp_sha256": "c1ffb0342c7dce440ea380f7752d78bdba74e8fae1c8a82a9cf220ea8d380fe2",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Deus Ex Machina"
+  },
+  {
+   "key": "unit:インペラトール",
+   "jp": "インペラトール",
+   "jp_sha256": "dcf2113161d9ba80f0b2a9c5accf3c1d5ea7a1f07645757828569174656a65d6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Imperator"
+  },
+  {
+   "key": "unit:トライア",
+   "jp": "トライア",
+   "jp_sha256": "8d17effa01e40912cd0e383bdff7bd35e3121d977e7526dd77c63076a8b3bdf2",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Tria"
+  },
+  {
+   "key": "unit:キュベレイMkⅡ／プル機",
+   "jp": "キュベレイMkⅡ／プル機",
+   "jp_sha256": "1003e12690be9f4d9bef9f0f1b33ab771b5eda9e7c9fb8185434565db74adeed",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Qubeley Mk-II/Ple"
+  },
+  {
+   "key": "unit:予備",
+   "jp": "予備",
+   "jp_sha256": "877f747f2f36994c79daac33eaa3577c0aa96de701ff1f240852a9b500d516a4",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Reserve"
+  },
+  {
+   "key": "unit:アーガマ",
+   "jp": "アーガマ",
+   "jp_sha256": "f7c435cc75b5ea5a7380466a39f42f2a9f16821764c4174e9916ec41e8f965d2",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Argama"
+  },
+  {
+   "key": "weapon:単装砲",
+   "jp": "単装砲",
+   "jp_sha256": "ab8da3ecce2a334418b0271a4a02af2a47340c17cb708bc8f52afbce69d1f811",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Single-Barrel Cannon"
+  },
+  {
+   "key": "weapon:対空レーザー",
+   "jp": "対空レーザー",
+   "jp_sha256": "abd58b8514976173d23cfa37ad59c1f34b0be6e9c447a64ec83b2e80183ccfd2",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Anti-Air Laser"
+  },
+  {
+   "key": "unit:アークエンジェル",
+   "jp": "アークエンジェル",
+   "jp_sha256": "160c6e4d202bc256f13581c8d1d94eacb563ac0581e7a8de8ce6a92e9018c885",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Archangel"
+  },
+  {
+   "key": "weapon:ローエングリン",
+   "jp": "ローエングリン",
+   "jp_sha256": "8ceb2c2e1abf5ed18a41fb9247f7ebf6cde1cb9203c30ba5eb0f2a90f6c8db94",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Lohengrin"
+  },
+  {
+   "key": "weapon:ゴットフリート",
+   "jp": "ゴットフリート",
+   "jp_sha256": "a9ef9fc837a0592ce699c36cd7840ffaa0098f79a941dd44a703bd4064056ff6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gottfried"
+  },
+  {
+   "key": "weapon:バリアント",
+   "jp": "バリアント",
+   "jp_sha256": "c381a16bcdfc1d56a28bdd679cd48982ccd8b4a2160a60cd70054bee1e6a1e17",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Valiant"
+  },
+  {
+   "key": "weapon:スレッジハマー",
+   "jp": "スレッジハマー",
+   "jp_sha256": "0af91a0cf155bb5145a695e88ea25cd72f120c7779cc82cef56b52265fc53120",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Sledgehammer"
+  },
+  {
+   "key": "weapon:イーゲルシュテルン",
+   "jp": "イーゲルシュテルン",
+   "jp_sha256": "e1b89cdc7a09c019b3e35fa9ba200d5ae21ceae41e74dc3b36ccf70cc092ed47",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Igelstellung"
+  },
+  {
+   "key": "unit:アウドムラ",
+   "jp": "アウドムラ",
+   "jp_sha256": "cad38fb521c1e726f0601728546bd50df6c777a940ed41c664ca3407c525d8c0",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Audhumla"
+  },
+  {
+   "key": "unit:アルビオン",
+   "jp": "アルビオン",
+   "jp_sha256": "828b7921a1f66865f1be816427df3634199006f3c0633c69833d5a946861ba0d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Albion"
+  },
+  {
+   "key": "unit:アルマイヤー",
+   "jp": "アルマイヤー",
+   "jp_sha256": "b86675ae5a28a6d61d55ca8043b32be3abe005f6e75a49f3934eb16df1daa61c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Almayer"
+  },
+  {
+   "key": "weapon:粒子加速砲",
+   "jp": "粒子加速砲",
+   "jp_sha256": "d9b3bb0c0b8ac6d81cdbcd808f48633b01784b6e1bd64af386d9dc0a04e79a76",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Particle Accelerator Cannon"
+  },
+  {
+   "key": "weapon:ビーム・ホイール",
+   "jp": "ビーム・ホイール",
+   "jp_sha256": "2302b15e9daa40a26e4389e9e8a1981900c7aae8d84418311479624c3b3fd93c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Wheel"
+  },
+  {
+   "key": "unit:アレキサンドリア",
+   "jp": "アレキサンドリア",
+   "jp_sha256": "09fdeebda0924c29fb7cd1bc497872c930d2d8be2225b02163fd46917b03f9ee",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Alexandria"
+  },
+  {
+   "key": "unit:ウィルゲム",
+   "jp": "ウィルゲム",
+   "jp_sha256": "e6ee452b6173d1abebfd5822e03d852bd03b4d94b2d2d8523299e1c7901db498",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Willgem"
+  },
+  {
+   "key": "weapon:CIWS",
+   "jp": "CIWS",
+   "jp_sha256": "0e02e61d928b7409c158336018431bbd36ec6d350f7878d49fa73eb750de7f28",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "CIWS"
+  },
+  {
+   "key": "unit:エターナル",
+   "jp": "エターナル",
+   "jp_sha256": "d856920df45797104371065e201c9576195a56c84e9becb688111a64c2c66a92",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Eternal"
+  },
+  {
+   "key": "weapon:単装エネルギー砲",
+   "jp": "単装エネルギー砲",
+   "jp_sha256": "0196bd851545cdbc9545c4e479458061a2953309db72a6459d2c41ab603d3d41",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Single-Barrel Energy Cannon"
+  },
+  {
+   "key": "weapon:連装レールガン",
+   "jp": "連装レールガン",
+   "jp_sha256": "bf85d7aa924d4ae72aa0ae43aac87218c27b21eda276ec2b79c030fdf5f64fd9",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "2-Barrel Railgun"
+  },
+  {
+   "key": "unit:エンドラ",
+   "jp": "エンドラ",
+   "jp_sha256": "9ec441eccf4b1485643bfd6f7d91a4eebb061850a0f3cd767cfeb3b9e19a6035",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Endra"
+  },
+  {
+   "key": "unit:ガルダ",
+   "jp": "ガルダ",
+   "jp_sha256": "182744358874b275146a79c348c4e09da293d4f883e86cfd066364c3f63cc9ba",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Garuda"
+  },
+  {
+   "key": "unit:グレイファントム",
+   "jp": "グレイファントム",
+   "jp_sha256": "fb985993c838c66a4e3800786aac1b09609c8828437ea33263013469450830c3",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gray Phantom"
+  },
+  {
+   "key": "weapon:主砲",
+   "jp": "主砲",
+   "jp_sha256": "9c9b937a1db15a3f8a29efa3fb0da57dc017b76476d829166b4146fcd89f66a2",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Main Cannon"
+  },
+  {
+   "key": "unit:グワジン",
+   "jp": "グワジン",
+   "jp_sha256": "3ea729602a5a6989e9b6393272db63a9f3d20422962b9be0aedaf7c2fcb89389",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gwazine"
+  },
+  {
+   "key": "unit:グワデン",
+   "jp": "グワデン",
+   "jp_sha256": "fa2f6209977ae815c570f3c7999ecc116f3b6401c88c24ec5bb11fc9347b12e9",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Gwaden"
+  },
+  {
+   "key": "unit:コロニー",
+   "jp": "コロニー",
+   "jp_sha256": "bc75ec5c0890564767b35a29ecc406ae6ed00610aaa976bc426dab20ae8fab00",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Colony"
+  },
+  {
+   "key": "unit:サダラーン",
+   "jp": "サダラーン",
+   "jp_sha256": "762ad05d8f64710986251d2447283a3671bd1a8f8695e4dff66c5f30700e2030",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Sadalahn"
+  },
+  {
+   "key": "unit:サラミス",
+   "jp": "サラミス",
+   "jp_sha256": "2c36c5e96721aa144f972abb6da212076fab815794950c4749a9ea7ea225d475",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Salamis"
+  },
+  {
+   "key": "unit:ザンジバル",
+   "jp": "ザンジバル",
+   "jp_sha256": "25cc6bbb1850eae974b112ecd331b9be11908a33d88414ed6b7f032be83fc480",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zanzibar"
+  },
+  {
+   "key": "weapon:J型ミサイル",
+   "jp": "J型ミサイル",
+   "jp_sha256": "8c1fa1e967627c85357683e2734870dd6c72a09465dc594b2c59a72f7897cb72",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Type-J Missiles"
+  },
+  {
+   "key": "unit:ザンジバルⅡ",
+   "jp": "ザンジバルⅡ",
+   "jp_sha256": "69c11a9acbf02c6087bbaf4b3636e32486228ce28ad3a98393c942b6cb05ad77",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Zanzibar II"
+  },
+  {
+   "key": "unit:シャトル",
+   "jp": "シャトル",
+   "jp_sha256": "ea78c34348e6771e81f45b51daae8e507bdef8bbaab4ae84640d622ac691196f",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Shuttle"
+  },
+  {
+   "key": "unit:ソーラ・システムⅡ",
+   "jp": "ソーラ・システムⅡ",
+   "jp_sha256": "842e49fa1e3b0c01e11f5ed41200cbce15c630c5ad1c57da3f4257ff4aae3f7e",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Solar System II"
+  },
+  {
+   "key": "unit:ソレイユ",
+   "jp": "ソレイユ",
+   "jp_sha256": "c49454483be4dcaec66c0b12c992c767da5c6e5d1692f2ba75f4b7cc8d6c7084",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Soleil"
+  },
+  {
+   "key": "weapon:集束ビーム砲",
+   "jp": "集束ビーム砲",
+   "jp_sha256": "5f1bb5e935b1fa0b1ffd5b72b2744a071635a75ee0dd6d6fbe3714431830d879",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Focused Beam Cannon"
+  },
+  {
+   "key": "weapon:拡散ビーム砲",
+   "jp": "拡散ビーム砲",
+   "jp_sha256": "0ce7385bc25302198ae12763aa76957a208381949716bfa9bff5a0e704751f49",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Diffuse Beam Cannon"
+  },
+  {
+   "key": "unit:ドゴス・ギア",
+   "jp": "ドゴス・ギア",
+   "jp_sha256": "dc558824cb42feb87e88a22161a7744ee849c3a0131a20e41d8d13d896fb0301",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Dogosse Giar"
+  },
+  {
+   "key": "unit:ドミニオン",
+   "jp": "ドミニオン",
+   "jp_sha256": "c540c5d8c6ed532f924f5d523380493c34ca1679e94a3d3fe4b614cd6b653f93",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Dominion"
+  },
+  {
+   "key": "unit:ドロス",
+   "jp": "ドロス",
+   "jp_sha256": "ace67d7bb21bd2d64bc1858b162750db93263abe92680136264ce0209d4a5edd",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Dolos"
+  },
+  {
+   "key": "unit:ネェル・アーガマ",
+   "jp": "ネェル・アーガマ",
+   "jp_sha256": "4b7e549889792b0061b14f860d02a143ef7257b914364452d3c4c62facf0b019",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Nahel Argama"
+  },
+  {
+   "key": "weapon:メイン・メガ粒子砲",
+   "jp": "メイン・メガ粒子砲",
+   "jp_sha256": "c1ef12e60bf31dc1577cfe7fc7af9942d1593b4459cb3894970ef1968bd9b852",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Main Mega Particle Cannon"
+  },
+  {
+   "key": "weapon:サブ・メガ粒子砲",
+   "jp": "サブ・メガ粒子砲",
+   "jp_sha256": "11a142f11d7862e32a729f80f17906042ccd49afa0a9d3d5e10e36419565020d",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Secondary Mega Particle Cannon"
+  },
+  {
+   "key": "unit:ピースミリオン",
+   "jp": "ピースミリオン",
+   "jp_sha256": "954abc687441a16b200bf09c7bd2d1ce107f18bed3a6ec21e73d3ff024904fd7",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Peacemillion"
+  },
+  {
+   "key": "unit:ペガサス",
+   "jp": "ペガサス",
+   "jp_sha256": "e280e610eab88205ca7a1f38f2b02f972bd88ec9aadf4a36337d83e5be3e59b6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Pegasus"
+  },
+  {
+   "key": "unit:ホワイトベース",
+   "jp": "ホワイトベース",
+   "jp_sha256": "c2b4ba7f2d61d1fc45a95e6900ad29f0830e60daadb61b2015e7fc719957dd4a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "White Base"
+  },
+  {
+   "key": "unit:マザー・バンガード",
+   "jp": "マザー・バンガード",
+   "jp_sha256": "a88b9af705c8c66d2985c26d22628369afb5b049a23c0e08a12c4c00b5568730",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mother Vanguard"
+  },
+  {
+   "key": "unit:マゼラン",
+   "jp": "マゼラン",
+   "jp_sha256": "c4e21e177a4ac80c963f1badca7d6d9b24204c74dd767980ab6eef218dc584fc",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Magellan"
+  },
+  {
+   "key": "unit:ムサイ",
+   "jp": "ムサイ",
+   "jp_sha256": "aaa1b6b9bf7b04b410a146a94076a4d4773291301094b7be17243fd382ded029",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Musai"
+  },
+  {
+   "key": "unit:ムサイ後期型",
+   "jp": "ムサイ後期型",
+   "jp_sha256": "7d346336b2e5263cbbecce872ce064150254eb28a054d005a14365fa8f6baf7b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Musai Late Production Type"
+  },
+  {
+   "key": "unit:ラー・カイラム",
+   "jp": "ラー・カイラム",
+   "jp_sha256": "d93b5f0cce19c9065421125aba68da59f2cd69f18f08ef0f84bae359137275c2",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Ra Cailum"
+  },
+  {
+   "key": "unit:ラーディッシュ",
+   "jp": "ラーディッシュ",
+   "jp_sha256": "3e1d7e5378c6fc7a15e784a5b39acbe99577ec4ffe47ffdb074a980fbd0cdf91",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Radish"
+  },
+  {
+   "key": "unit:リーンホースJr",
+   "jp": "リーンホースJr",
+   "jp_sha256": "435b5f7d1f4baff8c1296c0ad66b25d3290428fdb48d5ebc7a435276e2ca064c",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Lean Horse Jr."
+  },
+  {
+   "key": "weapon:ビーム・ラム",
+   "jp": "ビーム・ラム",
+   "jp_sha256": "7fdd83ebbf59c92bd8cb16d360cebe76d343131de5fdd6d7da033cb501a31948",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Beam Ram"
+  },
+  {
+   "key": "unit:リリー・マルレーン",
+   "jp": "リリー・マルレーン",
+   "jp_sha256": "5dccfa23b15b02a0cca3434a8f7a84e6b0baa0c4b5a36343c5bb6ef2d040accb",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Lili Marleen"
+  },
+  {
+   "key": "weapon:連装メガ粒子砲",
+   "jp": "連装メガ粒子砲",
+   "jp_sha256": "5589e3016e78ebe6cdc6cf0ba84d85e3d767476154caaaf65da8c0a3c9b0c7fb",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "2-Barrel Mega Particle Cannon"
+  },
+  {
+   "key": "unit:レウルーラ",
+   "jp": "レウルーラ",
+   "jp_sha256": "a97f84196dda173586cf4ae0474423c25e32b7edeb02e306d218ce096513d7c6",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Rewloola"
+  },
+  {
+   "key": "unit:ヴェサリウス",
+   "jp": "ヴェサリウス",
+   "jp_sha256": "b984620f88ecc95a4a3f92d5b59cab55d9c98c8abd34722cb0beaa4f6184b248",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Vesalius"
+  },
+  {
+   "key": "unit:ドモン・生",
+   "jp": "ドモン・生",
+   "jp_sha256": "547dc14a954e77275002418261e9f80027d24e3a7e0626530b50d7698d96c45a",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Domon (On Foot)"
+  },
+  {
+   "key": "unit:東方不敗・生",
+   "jp": "東方不敗・生",
+   "jp_sha256": "9b64f6e4296909f6168d7d73b59ddb5826bbd06c1752a031e631de2028724eda",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Master Asia (On Foot)"
+  },
+  {
+   "key": "unit:ミサイル",
+   "jp": "ミサイル",
+   "jp_sha256": "0a99ce97307231cd69ac00417fad341bd1922031de16cc74b3cbe192c77ea940",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Missile"
+  },
+  {
+   "key": "unit:謎ユニット",
+   "jp": "謎ユニット",
+   "jp_sha256": "9476b31fa1896ca1e25a933bdd66e2d95f0a0209e035af87f349795d4036512b",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Mystery Unit"
+  },
+  {
+   "key": "unit:ウェーブライダー",
+   "jp": "ウェーブライダー",
+   "jp_sha256": "a71f59a81f3a7ebd2df6110c4be5be6d1ca1788e3f775381924d960536218245",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Waverider"
+  },
+  {
+   "key": "unit:脱出ポッド",
+   "jp": "脱出ポッド",
+   "jp_sha256": "99c8f30d91b4bf90368aa84ea4a7dbcdc33367e7676cc27043534b017ab726a7",
+   "status": "draft",
+   "origin": "recomp:ja",
+   "text": "Escape Pod"
+  }
+ ]
+}

@@ -271,18 +271,63 @@ PLATE_RULES = (
     ("Marine Officer", "Marine"), ("Crack Soldier", "Ace"), ("Official", "Off."),
     ("Ghingham ", ""), (" Forces", ""), ("Vice Minister", "Vice Min."),
     ("Enh. Soldier", "Enhanced"), ("Vet. Soldier", "Veteran"), ("Officer", "Off."),
-    ("Enhanced", "Enh."),
+    ("Enhanced", "Enh."), ("Heero Yuy", "Heero"), (" (Resonance)", " (Res.)"), (" (Crying)", " (Cry)"),
+    ("Vet. Off.", "Veteran"), ("Newtype", "NT"), ("Guardsman", "Guard"),
 )
 
 
-def plate_fits(face: Face, s: str) -> bool:
-    return line_ok(face, s, PLATE_PX, PLATE_CODES, one_byte=False)
+# unit / weapon names: renderB surfaces sized for 8 px codes (TEXT_SYSTEM.md section 6);
+# unit 13 codes / 104 px, weapon 12 codes / 96 px (the pre-battle current-weapon row)
+UNIT_PX, UNIT_CODES = 104, 13
+WEAPON_PX, WEAPON_CODES = 96, 12
+UNIT_RULES = (
+    ("/Phase Shift Down", " (PS Down)"), (" (Moonlight Butterfly)", " (Moonlight)"),
+    ("/Moonlight Butterfly", " (Moonlight)"), ("Mass Production Type ", "Mass Prod. "),
+    (" Mass Production Type", " Mass Prod."), ("Mass Production Type", "Mass Prod."),
+    (" Late Production Type", " Late Type"), ("High Mobility Type", "Hi-Mobility"),
+    ("/Type 1 Armament", " Arm. 1"), ("/Type 2 Armament", " Arm. 2"),
+    ("/Satellite Cannon", " (SC)"), ("Full Armor ", "FA "), ("(Half-Destroyed)", "(Damaged)"),
+    ("'s Unit", ""), ("Crossbone Gundam", "Crossbone"), ("Production Type", "Prod."),
+    ("Mass Prod.", "MP"), (" (PS Down)", " (PSD)"), ("Wing Gundam Zero", "Wing Zero"),
+)
+WEAPON_RULES = (
+    ("Mega Particle Cannon", "Mega Cannon"), ("Hyper Velocity", "HV"),
+    ("Secondary ", "Sub "), ("2-Barrel", "Twin"), ("3-Tube Guided Missiles", "3-Tube Missiles"),
+    ("Single-Barrel", "1-Barrel"), ("Particle Accelerator", "Particle"),
+    ("Heavy Assault Machine Gun", "Heavy Assault MG"), ("Super-Large", "Huge"),
+    (" with Bayonet", " + Bayonet"), ("Prototype", "Proto"), ("Destruction", "Destroy"),
+    ("Launcher", "Lchr."), ("Large ", "Big "), ("Anti-Air", "AA"), ("Variable", "Var."),
+    ("Diffuse", "Diff."), ("Shield", "Shld."), ("Wired", "Wire"), ("Muramasa ", ""),
+    ("Bakunetsu! ", ""), ("Rolling Twin", "Rolling"), ("3-Tube Missiles", "Missiles"),
+    ("Machine Gun", "MG"), ("3-Barrel", "Triple"), ("1-Barrel ", ""), ("Focused", "Focus"),
+)
 
 
-def plate_name(face: Face, name: str) -> str:
+def name_span(face: Face, s: str) -> tuple[int, int]:
+    """(px, codes) of a font0 name: every renderB surface is opaque and the trampoline draws
+    a 12 px cell from the pen, so the last cell reaches its pen x + 12"""
+    cells = cells_of(face, s, one_byte=False)
+    return sum(face.width(c) for c in cells[:-1]) + 12, len(cells)
+
+
+def name_fits(face: Face, s: str, px: int, codes: int) -> bool:
+    w, n = name_span(face, s)
+    return w <= px and n <= codes
+
+
+def fit_name(face: Face, name: str, rules, px: int, codes: int) -> str:
+    """apply rules, in order, until the name fits; may still not fit"""
     s = name
-    for a, b in PLATE_RULES:
-        if plate_fits(face, s):
+    for a, b in rules:
+        if name_fits(face, s, px, codes):
             break
         s = s.replace(a, b)
     return s
+
+
+def plate_fits(face: Face, s: str) -> bool:
+    return name_fits(face, s, PLATE_PX, PLATE_CODES)
+
+
+def plate_name(face: Face, name: str) -> str:
+    return fit_name(face, name, PLATE_RULES, PLATE_PX, PLATE_CODES)

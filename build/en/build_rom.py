@@ -36,12 +36,14 @@ sys.path.insert(0, str(REPO))
 
 import ndspy.rom  # noqa: E402
 
-from utils import capacity, stage_text  # noqa: E402
+from utils import capacity, data_files, stage_text, text_codec  # noqa: E402
+from utils.extract import layout as XL  # noqa: E402
 from utils import en_dict as D  # noqa: E402
 from utils import en_text as T  # noqa: E402
 from utils import idcmd_names as IN  # noqa: E402
 
 ZH = REPO / "data/zh"
+JP = REPO / "data/jp"
 EN = REPO / "data/en"
 RAM = 0x02000000
 ATLAS_OFF, CELL = 0x1B6DA0, 36            # 12x12 atlas, file offset (RAM 0x023027A0)
@@ -129,6 +131,42 @@ def load_corpus():
     return stages, names
 
 
+def load_cutins() -> dict[int, str]:
+    doc = json.loads((EN / "cutins.json").read_text())["entries"]
+    return {int(e["key"].split("=")[1].rstrip("]")): T.normalize(e["text"])
+            for e in doc if e["status"] in USED and e["text"].strip()}
+
+
+CUTIN_PAGE = 0x40      # IDCmd_PlayCutIn copies a page into msg[0x40] (rules_B.c:620)
+CUTIN_RECORD = 0xFF    # IDCmdTalk_GetTextSize returns the record size as a u8
+
+
+def cutin_body(rows_of_pages: list[list[bytes]]) -> bytes:
+    """pages joined by 00 02, rows by 00 03; the record terminator 00 03 00 01 follows"""
+    return b"\0\x02".join(b"\0\x03".join(p) for p in rows_of_pages)
+
+
+def load_unit_weapon_names(face) -> dict[int, tuple[str, str, int, int]]:
+    """name pointer site -> (kind, fitted English, px, codes) for the unit (master table +0)
+    and weapon (sub-record) names"""
+    doc = json.loads((EN / "names.json").read_text())["entries"]
+    en = {e["key"]: (e.get("short") or e["text"]) for e in doc if e["status"] in USED and e["text"].strip()}
+    out = {}
+    for u in json.loads((JP / "units.json").read_text())["units"]:
+        items = [("unit", u["name"])] + [("weapon", w) for w in u.get("weapons", [])]
+        for kind, rec in items:
+            t = en.get(f"{kind}:{rec['text']}")
+            if t is None:
+                continue
+            rules, px, codes = ((T.UNIT_RULES, T.UNIT_PX, T.UNIT_CODES) if kind == "unit"
+                                else (T.WEAPON_RULES, T.WEAPON_PX, T.WEAPON_CODES))
+            t = T.fit_name(face, T.normalize(t), rules, px, codes)
+            if not T.name_fits(face, t, px, codes):
+                raise SystemExit(f"{kind} {rec['text']}: {t!r} is {T.name_span(face, t)}, over {px} px / {codes}")
+            out[int(rec["ptr_site"], 16)] = (kind, t, px, codes)
+    return out
+
+
 # ---------------------------------------------------------------- layout
 def layout_block(face: T.Face, raw: bytes, text: str):
     """-> ("choice", [options]) | ("pages", [[l1, l2?], ...], lead cells)"""
@@ -203,29 +241,37 @@ def free_one_byte(arm9: bytes, jrom, english: set[tuple[str, int]]) -> list[int]
 
 
 # ---------------------------------------------------------------- names
-def name_regions(arm9: bytes, zh_doc_dir: Path, jp_arm9: bytes, cave_free: int, cids: set[int]):
-    """free (kind, start, end) file ranges a name may use, all below NAME_BAND. A Simplified
-    name counts only if every char-DB record reaching it gets an English name."""
+def name_regions(arm9: bytes, zh_doc_dir: Path, jp_arm9: bytes, cave_free: int, sites: set[int]):
+    """free (kind, start, end) file ranges a name may use. A Simplified name counts only if
+    every pointer reaching into it is a name site the English re-aims. Kinds ending "-hi" lie
+    at or above NAME_BAND: weapon names only."""
     words = collections.defaultdict(list)
     for k in range(0, len(arm9) - 3, 4):
         w = struct.unpack_from("<I", arm9, k)[0]
-        if RAM <= w < NAME_BAND:
+        if RAM <= w < RAM + len(arm9):
             words[w].append(k)
-    sites = {CHARDB + c * CHARDB_STRIDE + 4 for c in range(CHARDB_N)}
-    spans, keep = set(), set()
-    for c in range(CHARDB_N):
-        p = struct.unpack_from("<I", arm9, CHARDB + c * CHARDB_STRIDE + 4)[0]
-        if not RAM <= p < NAME_BAND:
+    spans = set()
+    for site in sites:
+        p = struct.unpack_from("<I", arm9, site)[0]
+        if not RAM <= p < min(RAM + len(arm9), ATLAS_OFF + RAM):
             continue
         i = s = p - RAM
         while arm9[i]:
             i += 2 if arm9[i] >= 0xE0 else 1
-        (spans if c in cids else keep).add((s, i + 1))
-    spans = {sp for sp in spans if not any(k[0] < sp[1] and sp[0] < k[1] for k in keep)}
+        spans.add((s, i + 1))
     regions = []
     for s, e in sorted(spans):     # a span another pointer reaches into stays as it is
+        if any(s < e2 and s2 < e for s2, e2 in regions_seen(regions)):
+            continue
         if not any(k not in sites for w in range(RAM + s, RAM + e) for k in words.get(w, ())):
-            regions.append(("zh-name", s, e))
+            kind = "zh-name" if e <= NAME_BAND - RAM else "zh-name-hi"
+            prev = regions[-1] if regions else None
+            gap = arm9[prev[2]:s] if prev else b"x"
+            if (prev and prev[0] == kind and len(gap) <= 3 and not any(gap)
+                    and not any(words.get(RAM + g) for g in range(prev[2], s))):
+                regions[-1] = (kind, prev[1], e)      # adjacent (or zero-padded) spans merge
+            else:
+                regions.append((kind, s, e))
     regions.append(("atlas-tail", cave_free, CAVE_END))
     ov = json.loads((zh_doc_dir / "placements/idcmd_detail_overflow.json").read_text())
     lo, hi = int(ov["file_offset"], 16), int(ov["end"], 16)
@@ -236,21 +282,30 @@ def name_regions(arm9: bytes, zh_doc_dir: Path, jp_arm9: bytes, cave_free: int, 
     return regions
 
 
-def place_names(arm9, blobs: dict[str, bytes], regions):
-    """best fit, longest first; -> {text: file offset}"""
+def regions_seen(regions):
+    return [(s, e) for _k, s, e in regions]
+
+
+def place_names(arm9, blobs: dict[str, bytes], regions, low: set[str]):
+    """best fit, longest first, the names that must stay below NAME_BAND (low) first;
+    -> {text: file offset}"""
     free = [[kind, s, e] for kind, s, e in regions if e > s]
     at = {}
-    for text in sorted(blobs, key=lambda t: (-len(blobs[t]), t)):
+    for text in sorted(blobs, key=lambda t: (t not in low, -len(blobs[t]), t)):
         b = blobs[text]
-        fit = [r for r in free if r[2] - r[1] >= len(b)]
+        fit = [r for r in free if r[2] - r[1] >= len(b) and not (text in low and r[0].endswith("-hi"))]
         if not fit:
-            raise SystemExit(f"no room below 0x{NAME_BAND:08X} for the name {text!r}")
+            room = collections.Counter()
+            for kind, s0, e0 in free:
+                room[kind] += e0 - s0
+            left = sum(len(blobs[t]) for t in blobs if t not in at)
+            raise SystemExit(f"no room for the name {text!r}: {left} B left to place, free {dict(room)}")
         r = min(fit, key=lambda r: r[2] - r[1])
         arm9.b[r[1]:r[1] + len(b)] = b
         at[text] = r[1]
         r[1] += len(b)
     for kind, s, e in free:       # the rest of a re-used Simplified name: zero
-        if kind == "zh-name":
+        if kind.startswith("zh-name"):
             arm9.b[s:e] = bytes(e - s)
     return at
 
@@ -265,20 +320,28 @@ def build(args, held: dict[str, dict]) -> dict:
     arm9 = Arm9(zrom.arm9)
     stages, names = load_corpus()
     stages = {k: v for k, v in stages.items() if k not in held}
+    cutins = load_cutins()
 
     plates = {}
     for cid, (text, short) in names.items():
         plates[cid] = short or T.plate_name(face, text)
         if not T.plate_fits(face, plates[cid]):
             raise SystemExit(f"cid {cid}: {plates[cid]!r} is {face.width(plates[cid])} px, over the plate")
+    # every font0 name pointer site the English re-aims: site -> (kind, text, px, codes)
+    sites = {}
+    for cid, p in plates.items():
+        site = CHARDB + cid * CHARDB_STRIDE + 4
+        if RAM <= struct.unpack_from("<I", arm9.b, site)[0] < 0x02400000:   # JP dummies carry junk
+            sites[site] = ("pilot", p, T.PLATE_PX, T.PLATE_CODES)
+    sites.update(load_unit_weapon_names(face))
 
     # ---- free codes, then the cell inventory
     rep = capacity.glyph_report(bytes(arm9.b), bytes(jrom.arm9), jp_file=jrom.getFileByName)
     free2 = sorted(s for s in rep["_sets"]["zh_empty"] if (s + 0x20) & 0xFF not in (0x00, 0x15))
     english = {(st, off) for st, d in stages.items() for off in d}
     free1 = free_one_byte(bytes(arm9.b), jrom, english)
-    paragraphs = [T.normalize(t) for st in stages.values() for t in st.values()]
-    names_list = list(plates.values())
+    paragraphs = [T.normalize(t) for st in stages.values() for t in st.values()] + list(cutins.values())
+    names_list = sorted({t for _k, t, _p, _c in sites.values()})
     inv = inventory(face, paragraphs)
     for _ in range(3):        # the most used cells take the one-byte codes; re-split, repeat
         face.one_byte = frozenset(c for c, _n in inv.most_common(len(free1)))
@@ -286,18 +349,33 @@ def build(args, held: dict[str, dict]) -> dict:
     inv2 = collections.Counter({c: n for c, n in inv.items() if c not in face.one_byte})
     inv2.update(inventory(face, names_list, one_byte=False))
     if len(inv2) > len(free2):
-        # the plates were sized with every cell allowed: keep their multi-letter cells
-        keep = {c for p in names_list for c in T.cells_of(face, p, one_byte=False) if len(c) > 1}
-        singles = set("".join(inv2))
-        multi = sorted((c for c in inv2 if len(c) > 1 and c not in keep), key=lambda c: (-inv2[c], c))
-        face.allowed = frozenset(keep) | frozenset(multi[:len(free2) - len(singles) - len(keep) - 16])
-        for cid, p in plates.items():
-            if not T.plate_fits(face, p):
-                raise SystemExit(f"cid {cid}: {p!r} no longer fits the plate")
+        # restrict the multi-letter cells: by use (a name's cells weigh 20 dialogue uses), and a
+        # name that no longer fits keeps the cells it was fitted with
+        name_cells = inventory(face, names_list, one_byte=False)
+        score = collections.Counter()
+        for c, n in list(inv2.items()) + [(c, 20 * n) for c, n in name_cells.items()]:
+            if len(c) > 1:
+                score[c] += n
+        singles = set("".join(score)) | set("".join(inv2))
+        budget = len(free2) - len(singles) - 16
+        forced: set[str] = set()
+        for _ in range(4):
+            face.allowed = frozenset(forced) | frozenset(
+                [c for c, _n in score.most_common() if c not in forced][:budget - len(forced)])
+            unfit = [t for _k, t, px, codes in sites.values() if not T.name_fits(face, t, px, codes)]
+            if not unfit:
+                break
+            face.allowed = None
+            forced |= {c for t in unfit for c in T.cells_of(face, t, one_byte=False) if len(c) > 1}
+        for site, (kind, t, px, codes) in sites.items():
+            if not T.name_fits(face, t, px, codes):
+                raise SystemExit(f"{kind} {t!r} no longer fits {px} px / {codes} codes")
     blocks, errors = lay_out_all(face, jrom, stages, plates)
     if errors:
         raise SystemExit("layout failed:\n  " + "\n  ".join(errors))
+    cut_pages = {r: T.paginate(face, t) for r, t in cutins.items()}
     lines = [ln for kind, pages, _ in blocks.values() for p in pages for ln in p]
+    lines += [ln for pages in cut_pages.values() for p in pages for ln in p]
     inv = inventory(face, lines)
     used1 = [c for c in inv if c in face.one_byte]
     inv2 = collections.Counter({c: n for c, n in inv.items() if c not in face.one_byte})
@@ -334,7 +412,7 @@ def build(args, held: dict[str, dict]) -> dict:
     live, live_src = D.live_entries(bytes(arm9.b), zrom, jrom)
     free_ids = [i for i in range(dct.n) if i not in live and (i & 0xFF) not in (0x00, 0x15)]
     runs = D.free_runs(dct, live)
-    rows = [ln for _kind, pages, _ in blocks.values() for p in pages for ln in p]
+    rows = lines
 
     def cost(ph: str) -> int:
         try:
@@ -391,20 +469,52 @@ def build(args, held: dict[str, dict]) -> dict:
     if cave_free > CAVE_END:
         raise SystemExit("advance tables overrun the atlas tail")
 
+    stats = collections.Counter()
+
     # ---- names
-    blobs = {p: enc(p, one_byte=False) + b"\0" for p in set(plates.values())}
-    regions = name_regions(bytes(arm9.b), ZH, bytes(jrom.arm9), cave_free, set(plates))
-    at = place_names(arm9, blobs, regions)
-    for cid, p in plates.items():
-        site = CHARDB + cid * CHARDB_STRIDE + 4
-        old = struct.unpack_from("<I", arm9.b, site)[0]
-        if not RAM <= old < 0x02400000:
-            continue                       # JP dummy record: junk pointer, never read
+    blobs = {p: enc(p, one_byte=False) + b"\0" for p in names_list}
+    regions = name_regions(bytes(arm9.b), ZH, bytes(jrom.arm9), cave_free, set(sites))
+    low = {t for k, t, _p, _c in sites.values() if k != "weapon"}
+    at = place_names(arm9, blobs, regions, low)
+    for site, (kind, p, _px, _codes) in sites.items():
         struct.pack_into("<I", arm9.b, site, RAM + at[p])
-        assert RAM + at[p] + len(blobs[p]) <= NAME_BAND
+        assert kind == "weapon" or RAM + at[p] + len(blobs[p]) <= NAME_BAND
+
+    # ---- ID cut-in quotes (1dc.bin) and their offset table
+    q = json.loads((ZH / "files/battle/cutin_quotes.json").read_text())
+    bank, offs, cut_report = bytearray(), [], {}
+    for g in q["groups"]:
+        offs.append(len(bank))
+        if g["group"] in cut_pages:
+            pages = []
+            for p in cut_pages[g["group"]]:
+                enc_rows = [enc(r) for r in p]
+                if sum(map(len, enc_rows)) + 2 * len(enc_rows) + 2 > CUTIN_PAGE:
+                    pages += [[r] for r in enc_rows]       # one row a page
+                else:
+                    pages.append(enc_rows)
+            for p in pages:
+                if sum(map(len, p)) + 2 * len(p) + 2 > CUTIN_PAGE:
+                    raise SystemExit(f"cut-in {g['group']}: a row of {len(p[0])} B overflows msg[0x40]")
+            body = cutin_body(pages)
+            stats["cutins"] += 1
+            cut_report[str(g["group"])] = {"pages": cut_pages[g["group"]], "hex": body.hex()}
+        else:
+            body = (bytes.fromhex(g["zh_hex"]) if g.get("zh_hex")
+                    else text_codec.encode(g["zh"], allow_low15=True))
+        rec = bytes.fromhex(g["header"]) + body + data_files.CUTIN_TERMINATOR
+        rec += bytes(-len(rec) % 4)
+        if len(rec) > CUTIN_RECORD:
+            raise SystemExit(f"cut-in {g['group']}: {len(rec)} B, over the u8 size")
+        bank += rec
+    offs.append(len(bank))
+    assert len(offs) == XL.CUTIN_OFFTAB_N
+    for k, o in enumerate(offs):
+        struct.pack_into("<I", arm9.b, XL.CUTIN_OFFTAB + 4 * k, o)
+    struct.pack_into("<I", arm9.b, XL.CUTIN_RESOURCE_SIZE_WORD, len(bank))
+    zrom.setFileByName("1dc.bin", bytes(bank))
 
     # ---- stage files
-    stats = collections.Counter()
     per_stage, report_blocks = {}, {}
     overflow = {}
     for src in sorted((ZH / "stages").glob("_STG*.json")):
@@ -468,6 +578,7 @@ def build(args, held: dict[str, dict]) -> dict:
         "multi_letter_cells_allowed": None if face.allowed is None else len(face.allowed),
         "en_slots": [en_lo, en_hi], "advance_table_bytes": 0xE0 + len(tab2),
         "names": len(plates), "name_strings": len(blobs),
+        "name_sites": dict(collections.Counter(k for k, *_ in sites.values())),
         "names_shortened": {names[c][0]: p for c, p in sorted(plates.items()) if p != names[c][0]},
         "name_bytes_by_region": dict(collections.Counter(
             k for p in blobs for k, s, e in regions if s <= at[p] < e)),
@@ -484,8 +595,9 @@ def build(args, held: dict[str, dict]) -> dict:
         "one_byte": {c: s for c, s in sorted(code1.items(), key=lambda kv: kv[1])},
         "slots": {c: s for c, s in sorted(slot_of.items(), key=lambda kv: kv[1])},
         "plates": {str(c): p for c, p in sorted(plates.items())},
+        "name_sites": {f"0x{site:X}": [k, t, px, codes] for site, (k, t, px, codes) in sorted(sites.items())},
         "macros": {str(i): ph for ph, i in sorted(macro_id.items(), key=lambda kv: kv[1])},
-        "stage_bytes": per_stage, "blocks": report_blocks,
+        "stage_bytes": per_stage, "blocks": report_blocks, "cutins": cut_report,
     }, ensure_ascii=False, indent=0))
     return summary
 
