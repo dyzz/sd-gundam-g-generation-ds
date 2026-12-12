@@ -319,7 +319,8 @@ stat label).
   * **The 200-units caption.** A "200" sprite covers 72 to 108 px of line 1.
 * Prefix and truncation reuse get their own string at that site: the 換装 preview draws
   only 2 codes of 移動＋1 ("Mv"), and the level-up window draws 6 codes of
-  IDコマンドなし ("ID Cmd").
+  IDコマンドなし ("ID Cmd"). On the map overview the session number covers the label from
+  16 px on, so セッション is "#" there ("# 08B") and "Session" on the operation info.
 * 16 px fields (2 renderB tiles, the digit right after) hold one cell. So the move types
   are All / Gn / Sp / Gd / Am / Air, the formation orders are Sc / Hd, and the battle
   preview's guard / wait are Ev / Wt.
@@ -330,6 +331,20 @@ stat label).
   NEXT, MS, FB), the never-drawn MS特殊能力1–3 (only tested against NULL), and a debug
   string.
 * Title cards centre at 0x80 − 6 × codes, so English titles sit a few pixels left of centre.
+
+## Win / lose conditions
+
+`data/en/conditions.json` holds the 113 conditions (`g_CondTexts` 0x16A418, by condition
+number): 91 from recomp's `conditions.tsv` (matched by JP hash, with ・ for ·) and 22 drafted
+here. `OpInfo_DrawText` draws two font1 lines of at most 18 codes from x 0x10 in a 27-tile
+window, so each line is ≤ 200 px / 18 codes.
+* The build wraps each sentence at 192 px / 16 codes, which leaves room for the cell
+  restriction to re-split a line. The gate checks 200 / 18.
+* It writes `line1 \0 line2 \0` to a name region and re-aims the table word.
+
+The cell restriction (which multi-letter cells get slots) used to give up after 4 rounds and
+fall back to every cell, which overflowed the 858 free slots. It now runs 12 rounds and
+fails with the strings that still do not fit.
 
 ## Battle barks and their weapon names
 
@@ -396,6 +411,7 @@ flagged:
 | `en_iddetails` | every map-menu detail read through DETAIL_OFFTAB (macros expanded) equals its lines; ≤ 3 lines, each ≤ 208 px and ≤ 32 codes |
 | `en_barks` | 31e keeps JP's index, every name reads back, size word; each bark file matches its table count and size word, records within their readers, c4f / 1dd within their buffers, textless records unchanged; walked as `BtlLine_Next` does, every segment keeps its face and plate and reads back as its laid-out rows; ≤ 2 rows a page; a page with the longest weapon name fits `line[0x80]`; a row with it ≤ 216 px / 32 codes |
 | `en_effect_banks` | 1da / 1db / 1df / 1e0 each fill their status-screen slot; through both reader tables every record reads back its laid-out lines (file or ARM9), two-byte cells, each line ≤ 72 px / 9 codes (1da, 1db) or 208 px / 26 codes (1df, 1e0) |
+| `en_conditions` | every `g_CondTexts` word: pointer below 0x02190000, both lines read back as laid out, two-byte cells, each line ≤ 200 px / 18 codes |
 | `en_labels` | every re-aimed UI label site: pointer below 0x02190000, reads back as its laid-out units (two-byte cells and 0x01 blanks), last cell's pen x + 12 and the code count within that site's budget, by the ROM's own advance table |
 | `en_names` | every re-aimed pilot / unit / weapon / ID-name / ID-summary / skill / special-defence / terrain pointer: in its band, decodes to its fitted text, two-byte cells only, last cell's pen x + 12 within the field; ID names within `id_ok` on every truncating surface; the 18 `g_SpDefNames` entries differ in their first 4 bytes, and every special-defence name matches one |
 | `en_stage_cap` | every stage file ≤ 0x13400 |
@@ -439,7 +455,7 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 * event text and briefings;
 * bios;
-* win / lose conditions, stage titles, team attacks, hangar parts, gallery, the free-battle /
+* stage titles, team attacks, hangar parts, gallery, the free-battle /
   dev-tree / sound lists;
 * image text (graphics files, OBJ / pack / sprite / italic labels).
 

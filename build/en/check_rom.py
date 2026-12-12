@@ -32,6 +32,8 @@ literals, the atlas cells, the stage files and the char-DB.
                     tables every record reads back its laid-out lines (file or ARM9; 6 / 5 / 2 / 3),
                     two-byte cells, each line's last pen + 12 <= 72 px / 9 codes (1da, 1db) or
                     208 px / 26 codes (1df, 1e0)
+  en_conditions     every g_CondTexts word: pointer < 0x02190000, its two lines read back as laid
+                    out, two-byte cells, each line's last pen + 12 <= 200 px and <= 18 codes
   en_labels         every re-aimed UI label site: pointer < 0x02190000, reads back as its laid-out
                     units (two-byte cells and 0x01 blanks only), last cell's pen x + 12 and its code
                     count within that site's reader (by the ROM's own advance table)
@@ -65,7 +67,7 @@ from utils.extract.walkers import bark_offsets, weapon_list_index  # noqa: E402
 from utils import en_text as T  # noqa: E402
 from utils.extract import layout as XL  # noqa: E402
 sys.path.insert(0, str(REPO / "build/en"))
-from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, CAVE0, CAVE1, CELL,  # noqa: E402
+from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, COND_CODES, COND_PX, COND_TABLE, CAVE0, CAVE1, CELL,  # noqa: E402
                        LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
                        TOKEN_BASE, bl, free_one_byte)
 
@@ -439,6 +441,27 @@ def main(argv=None) -> int:
                 end, pen = pen + 12, pen + adv(t)
         if end > px_cap or len(got) > code_cap:
             fail("en_labels", f"{text!r} site {site_hex}: {end} px / {len(got)} codes over {px_cap} / {code_cap}")
+
+    # ---- win / lose conditions: g_CondTexts words, two lines each
+    res["en_conditions"] = []
+    for i, want in lay.get("conditions", {}).items():
+        p = struct.unpack_from("<I", a, COND_TABLE + 4 * int(i))[0]
+        if not RAM <= p < NAME_BAND:
+            fail("en_conditions", f"#{i}: pointer 0x{p:08X}"); continue
+        o, got = p - RAM, []
+        for _ in range(2):
+            e = o
+            while a[e]:
+                e += 2 if a[e] >= 0xE0 else 1
+            toks = tokens(a[o:e])
+            if any(t < 0xE0 for t in toks):
+                fail("en_conditions", f"#{i}: a one-byte code")
+            if toks and (sum(adv(t) for t in toks[:-1]) + 12 > COND_PX or len(toks) > COND_CODES):
+                fail("en_conditions", f"#{i}: a line over {COND_PX} px / {COND_CODES} codes")
+            got.append("".join(cell_of.get(t, "?") for t in toks))
+            o = e + 1
+        if got != want:
+            fail("en_conditions", f"#{i}: reads back {got!r}, laid out {want!r}")
 
     # ---- names
     res["en_names"] = []

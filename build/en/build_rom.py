@@ -284,6 +284,27 @@ def load_labels(face) -> dict[int, tuple[int, str, int, int]]:
     return out
 
 
+COND_TABLE, COND_PX, COND_CODES = 0x16A418, 200, 18   # g_CondTexts; OpInfo_DrawText lines
+COND_WRAP = (COND_PX - 8, COND_CODES - 2)   # wrapped with room for the cell restriction to re-split
+
+
+def load_conditions(face) -> dict[int, list[str]]:
+    """condition number -> its English wrapped into <= 2 font1 lines (data/en/conditions.json)"""
+    out = {}
+    for e in json.loads((EN / "conditions.json").read_text())["entries"]:
+        rows = [""]
+        for w in e["text"].split(" "):
+            c = (rows[-1] + " " + w).strip()
+            if label_fits(face, 1, c, *COND_WRAP) or not rows[-1]:
+                rows[-1] = c
+            else:
+                rows.append(w)
+        if len(rows) > 2 or not all(label_fits(face, 1, r, *COND_WRAP) for r in rows):
+            raise SystemExit(f"condition {e['index']}: {e['text']!r} needs {rows}")
+        out[e["index"]] = rows + [""] * (2 - len(rows))
+    return out
+
+
 def load_unit_weapon_names(face) -> dict[int, tuple[str, str, int, int]]:
     """name pointer site -> (kind, fitted English, px, codes) for the unit (master table +0)
     and weapon (sub-record) names"""
@@ -511,6 +532,7 @@ def build(args, held: dict[str, dict]) -> dict:
     sites.update(load_id_summaries(face))
     sites.update(load_ui_names(face, jrom))
     labels = load_labels(face)
+    conds = load_conditions(face)
     details = load_id_details(face)
     detail_lines = [r for rows in details.values() for r in rows]
     id_lines = load_id_names()
@@ -535,7 +557,8 @@ def build(args, held: dict[str, dict]) -> dict:
     paragraphs = ([T.normalize(t) for st in stages.values() for t in st.values()] + list(cutins.values())
                   + detail_lines + [" ".join(t.split(BK.W)) for t in barks.values()] + list(wnames.values()))
     names_list = sorted({t for _k, t, _p, _c in sites.values()} | {t for t, _p, _c in bank_lines}
-                        | {seg for _m, t, _p, _c in labels.values() for seg in T.label_segments(t)} | {" "})
+                        | {seg for _m, t, _p, _c in labels.values() for seg in T.label_segments(t)} | {" "}
+                        | {r for rows in conds.values() for r in rows if r})
     fits = [(t, px, codes) for _k, t, px, codes in sites.values()] + sorted(bank_lines)
     inv = inventory(face, paragraphs)
     for _ in range(3):        # the most used cells take the one-byte codes; re-split, repeat
@@ -555,22 +578,31 @@ def build(args, held: dict[str, dict]) -> dict:
         singles = set("".join(score)) | set("".join(inv2))
         budget = len(free2) - len(singles) - 16
         forced: set[str] = set()
-        for _ in range(4):
+        for _ in range(12):
             face.allowed = frozenset(forced) | frozenset(
                 [c for c, _n in score.most_common() if c not in forced][:budget - len(forced)])
             unfit = [t for t, px, codes in fits if not T.name_fits(face, t, px, codes)]
             unfit += [seg for m, t, px, codes in labels.values() if not label_fits(face, m, t, px, codes)
                       for seg in T.label_segments(t)]
+            unfit += [r for rows in conds.values() for r in rows if not label_fits(face, 1, r, COND_PX, COND_CODES)]
             if not unfit:
                 break
+            if len(forced) >= budget:
+                raise SystemExit(f"the cell restriction does not converge: {unfit[:5]}")
             face.allowed = None
             forced |= {c for t in unfit for c in T.cells_of(face, t, one_byte=False) if len(c) > 1}
+        else:
+            raise SystemExit("the cell restriction did not settle in 12 rounds")
         for t, px, codes in fits:
             if not T.name_fits(face, t, px, codes):
                 raise SystemExit(f"{t!r} no longer fits {px} px / {codes} codes")
         for m, t, px, codes in labels.values():
             if not label_fits(face, m, t, px, codes):
                 raise SystemExit(f"label {t!r} no longer fits {px} px / {codes} codes")
+        for rows in conds.values():
+            for r in rows:
+                if not label_fits(face, 1, r, COND_PX, COND_CODES):
+                    raise SystemExit(f"condition line {r!r} no longer fits")
     blocks, errors = lay_out_all(face, jrom, stages, plates)
     if errors:
         raise SystemExit("layout failed:\n  " + "\n  ".join(errors))
@@ -741,12 +773,15 @@ def build(args, held: dict[str, dict]) -> dict:
     for moved in bank_moved.values():
         for rec, k in moved.items():
             blobs[k] = rec
+    for i, rows in conds.items():
+        blobs[f"\x04{i}"] = b"".join(plain(r, False) + b"\0" for r in rows)
     label_units = {}
     for m, t, _px, _c in labels.values():
         units = label_units[(m, t)] = T.label_units(face, t, m)
         blobs[f"\x03{m}{t}"] = b"".join(b"\x01" if u is T.BLANK else cell(u, False) for u in units) + b"\0"
     regions = name_regions(bytes(arm9.b), ZH, bytes(jrom.arm9), cave_free, set(sites), pools[1][0])
-    low = {key(k, t) for k, t, _p, _c in sites.values() if k != "weapon"} | {f"\x03{m}{t}" for m, t, _p, _c in labels.values()}
+    low = ({key(k, t) for k, t, _p, _c in sites.values() if k != "weapon"} | {f"\x03{m}{t}" for m, t, _p, _c in labels.values()}
+           | {f"\x04{i}" for i in conds})
     at = place_names(arm9, blobs, regions, low)
     spdef_heads = {blobs[key("spdef", t)][:4]: t for k, t, _p, _c in sites.values() if k == "spdef"}
     if len(spdef_heads) != len({t for k, t, _p, _c in sites.values() if k == "spdef"}):
@@ -755,6 +790,8 @@ def build(args, held: dict[str, dict]) -> dict:
         k = key(kind, p)
         struct.pack_into("<I", arm9.b, site, RAM + at[k])
         assert kind == "weapon" or RAM + at[k] + len(blobs[k]) <= NAME_BAND
+    for i in conds:
+        struct.pack_into("<I", arm9.b, COND_TABLE + 4 * i, RAM + at[f"\x04{i}"])
     for site, (m, t, _px, _codes) in labels.items():
         k = f"\x03{m}{t}"
         struct.pack_into("<I", arm9.b, site, RAM + at[k])
@@ -925,6 +962,7 @@ def build(args, held: dict[str, dict]) -> dict:
         "names": len(plates), "name_strings": len(blobs),
         "name_sites": dict(collections.Counter(k for k, *_ in sites.values())),
         "label_sites": len(labels),
+        "conditions": len(conds),
         "names_shortened": {names[c][0]: p for c, p in sorted(plates.items()) if p != names[c][0]},
         "name_bytes_by_region": dict(collections.Counter(
             k for p in blobs for k, s, e in regions if s <= at[p] < e)),
@@ -950,6 +988,7 @@ def build(args, held: dict[str, dict]) -> dict:
         "slots": {c: s for c, s in sorted(slot_of.items(), key=lambda kv: kv[1])},
         "plates": {str(c): p for c, p in sorted(plates.items())},
         "name_sites": {f"0x{site:X}": [k, t, px, codes] for site, (k, t, px, codes) in sorted(sites.items())},
+        "conditions": {str(i): rows for i, rows in sorted(conds.items())},
         "label_sites": {f"0x{site:X}": [m, t, px, codes, [u for u in label_units[(m, t)]]]
                         for site, (m, t, px, codes) in sorted(labels.items())},
         "macros": {str(i): ph for ph, i in sorted(macro_id.items(), key=lambda kv: kv[1])},

@@ -1,0 +1,1022 @@
+{
+ "about": "Win / lose conditions (g_CondTexts 0x16A418, by condition number; drawn by OpInfo_DrawText 0x02039710 as two font1 lines of at most 18 codes from x 0x10 in a 27-tile window). text is one English sentence; the build wraps it into the two lines. origin recomp:conditions = sdgundam-recomp content/locales/en/conditions.tsv (matched by JP hash).",
+ "entries": [
+  {
+   "index": 1,
+   "jp": [
+    "敵部隊の撃破",
+    ""
+   ],
+   "text": "Defeat the enemy forces",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 2,
+   "jp": [
+    "自軍全滅",
+    ""
+   ],
+   "text": "Your forces are wiped out",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 3,
+   "jp": [
+    "敵部隊の撃破",
+    ""
+   ],
+   "text": "Defeat the enemy forces",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 4,
+   "jp": [
+    "自軍全滅",
+    ""
+   ],
+   "text": "Your forces are wiped out",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 5,
+   "jp": [
+    "マリガンが撃破される",
+    ""
+   ],
+   "text": "Marigan is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 6,
+   "jp": [
+    "シャアが撃破される",
+    ""
+   ],
+   "text": "Char is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 7,
+   "jp": [
+    "シーマが撃破される",
+    ""
+   ],
+   "text": "Cima is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 8,
+   "jp": [
+    "標的ユニットの撃破",
+    ""
+   ],
+   "text": "Destroy the target unit",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 9,
+   "jp": [
+    "なし（自軍全滅時はやり直し）",
+    ""
+   ],
+   "text": "None (retry if your forces are wiped out)",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 10,
+   "jp": [
+    "敵部隊の撃破",
+    ""
+   ],
+   "text": "Defeat the enemy forces",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 11,
+   "jp": [
+    "標的ユニットの捕獲",
+    ""
+   ],
+   "text": "Capture the target unit",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 12,
+   "jp": [
+    "なし（自軍全滅、標的ユニットの撃破時",
+    "はやり直し）"
+   ],
+   "text": "None (retry if your forces are wiped out or the target is destroyed)",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 13,
+   "jp": [
+    "敵部隊の撃破",
+    ""
+   ],
+   "text": "Defeat the enemy forces",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 14,
+   "jp": [
+    "デトローフが撃破される",
+    ""
+   ],
+   "text": "Detrov is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 15,
+   "jp": [
+    "デトローフが撃破される",
+    ""
+   ],
+   "text": "Detrov is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 16,
+   "jp": [
+    "味方部隊到着まで生き延びる",
+    "敵部隊の撃破"
+   ],
+   "text": "Survive until allies arrive, or defeat the enemy forces",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 17,
+   "jp": [
+    "シグまたはセラが撃破される",
+    ""
+   ],
+   "text": "Sig or Sera is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 18,
+   "jp": [
+    "シグまたはセラ、アイナの撃破",
+    ""
+   ],
+   "text": "Sig, Sera or Aina is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 19,
+   "jp": [
+    "ブラードが撃破される",
+    ""
+   ],
+   "text": "Brard is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 20,
+   "jp": [
+    "ドズルが撃破される",
+    ""
+   ],
+   "text": "Dozle is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 21,
+   "jp": [
+    "援軍部隊の到着まで",
+    "友軍艦隊を守りきる"
+   ],
+   "text": "Protect the allied fleet until reinforcements arrive",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 22,
+   "jp": [
+    "ケルゲレン（ザンジバル）が撃破される",
+    "または、友軍艦隊の全滅"
+   ],
+   "text": "Kergeren (Zanzibar) is destroyed, or the allied fleet is wiped out",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 23,
+   "jp": [
+    "友軍艦隊を守りつつ敵部隊を撃破",
+    ""
+   ],
+   "text": "Defeat the enemy while protecting the allied fleet",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 24,
+   "jp": [
+    "ケルゲレンまたはブラードの撃破",
+    "友軍艦隊の全滅"
+   ],
+   "text": "Kergeren or Brad is defeated, or the allied fleet is wiped out",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 25,
+   "jp": [
+    "ブラードの撃破",
+    "友軍艦隊の全滅"
+   ],
+   "text": "Brad is defeated, or the allied fleet is wiped out",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 26,
+   "jp": [
+    "アムロを撃破する",
+    ""
+   ],
+   "text": "Defeat Amuro",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 27,
+   "jp": [
+    "シャアが撃破される",
+    ""
+   ],
+   "text": "Char is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 28,
+   "jp": [
+    "キリングを撃破する",
+    ""
+   ],
+   "text": "Defeat Killing",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 29,
+   "jp": [
+    "ミーシャが撃破される",
+    ""
+   ],
+   "text": "Misha is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 30,
+   "jp": [
+    "アレックスの撃破",
+    ""
+   ],
+   "text": "Destroy the Alex",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 31,
+   "jp": [
+    "アレックスに",
+    "一定以上のダメージを与える"
+   ],
+   "text": "Deal enough damage to the Alex",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 32,
+   "jp": [
+    "バーニィが撃破される",
+    ""
+   ],
+   "text": "Bernie is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 33,
+   "jp": [
+    "自軍部隊の全滅",
+    ""
+   ],
+   "text": "Your forces are wiped out",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 34,
+   "jp": [
+    "キシリアとギニアスを撃破する",
+    ""
+   ],
+   "text": "Defeat Kycilia and Ginias",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 35,
+   "jp": [
+    "敵部隊撃破または全ての自軍ユニットが",
+    "マップ上端か下端へと脱出する"
+   ],
+   "text": "Defeat the enemy, or get all your units off the top or bottom edge",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 36,
+   "jp": [
+    "自軍ユニットが1機でも撃破される",
+    ""
+   ],
+   "text": "Any one of your units is destroyed",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 37,
+   "jp": [
+    "シグまたはセラが撃破される",
+    ""
+   ],
+   "text": "Sig or Sera is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 38,
+   "jp": [
+    "ガトーが発射ラインに到達する",
+    ""
+   ],
+   "text": "Gato reaches the launch line",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 39,
+   "jp": [
+    "ガトーまたはデラーズが撃破される",
+    ""
+   ],
+   "text": "Gato or Delaz is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 40,
+   "jp": [
+    "デラーズが撃破される",
+    ""
+   ],
+   "text": "Delaz is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 41,
+   "jp": [
+    "シーマまたはデトローフが撃破される",
+    ""
+   ],
+   "text": "Cima or Detrov is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 42,
+   "jp": [
+    "コロニーが阻止限界点に到達する",
+    ""
+   ],
+   "text": "The colony reaches the point of no return",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 43,
+   "jp": [
+    "コロニーが破壊される",
+    "またはデラーズが撃破される"
+   ],
+   "text": "The colony is destroyed",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 44,
+   "jp": [
+    "コロニーが破壊される",
+    ""
+   ],
+   "text": "The colony is destroyed",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 45,
+   "jp": [
+    "ソーラ·システムⅡ照射阻止失敗",
+    "または、コロニー、デラーズの撃破"
+   ],
+   "text": "Solar System II fires, or the colony or Delaz is defeated",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 46,
+   "jp": [
+    "ソーラ·システムⅡの破壊",
+    "またはコロニーの阻止限界点到達"
+   ],
+   "text": "Destroy Solar System II, or get the colony past the point of no return",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 47,
+   "jp": [
+    "ソーラ·システムⅡ照射阻止失敗",
+    "または、コロニーが破壊される"
+   ],
+   "text": "Solar System II fires, or the colony is destroyed",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 48,
+   "jp": [
+    "ハマーンが撃破される",
+    ""
+   ],
+   "text": "Haman is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 49,
+   "jp": [
+    "ハマーンまたはハスラーが撃破される",
+    ""
+   ],
+   "text": "Haman or Hasler is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 50,
+   "jp": [
+    "クワトロが撃破される",
+    ""
+   ],
+   "text": "Quattro is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 51,
+   "jp": [
+    "クワトロまたはヘンケンが撃破される",
+    ""
+   ],
+   "text": "Quattro or Henken is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 52,
+   "jp": [
+    "アインを撃破する",
+    ""
+   ],
+   "text": "Defeat Ein",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 53,
+   "jp": [
+    "シグが撃破される",
+    ""
+   ],
+   "text": "Sig is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 54,
+   "jp": [
+    "シグまたはミアンが撃破される",
+    ""
+   ],
+   "text": "Sig or Mian is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 55,
+   "jp": [
+    "シグとミアンがマップ右端へ脱出する",
+    ""
+   ],
+   "text": "Sig and Mian escape off the right edge of the map",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 56,
+   "jp": [
+    "ヘンケンまたはシグ、ミアンが",
+    "撃破される"
+   ],
+   "text": "Henken, Sig or Mian is defeated",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 57,
+   "jp": [
+    "シナプスまたはヘンケンが撃破される",
+    ""
+   ],
+   "text": "Synapse or Henken is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 58,
+   "jp": [
+    "シナプスまたはヘンケンが撃破される",
+    ""
+   ],
+   "text": "Synapse or Henken is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 59,
+   "jp": [
+    "クワトロ脱出前にサダラーンを撃破する",
+    "または、ブライトが撃破される"
+   ],
+   "text": "Sadalahn falls before Quattro escapes, or Bright is defeated",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 60,
+   "jp": [
+    "ブライトが撃破される",
+    ""
+   ],
+   "text": "Bright is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 61,
+   "jp": [
+    "グエンが撃破される",
+    ""
+   ],
+   "text": "Guin is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 62,
+   "jp": [
+    "ブライトまたはグエンが撃破される",
+    ""
+   ],
+   "text": "Bright or Guin is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 63,
+   "jp": [
+    "ガロードが撃破される",
+    ""
+   ],
+   "text": "Garrod is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 64,
+   "jp": [
+    "ブライトまたはガロードが撃破される",
+    ""
+   ],
+   "text": "Bright or Garrod is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 65,
+   "jp": [
+    "ブライトまたはシグが撃破される",
+    ""
+   ],
+   "text": "Bright or Sig is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 66,
+   "jp": [
+    "ブライトまたはロランが撃破される",
+    ""
+   ],
+   "text": "Bright or Loran is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 67,
+   "jp": [
+    "∀ガンダムの奪還",
+    "（∀ガンダムにダメージを与える）"
+   ],
+   "text": "Recapture the Turn A Gundam (damage it)",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 68,
+   "jp": [
+    "ベラが撃破される",
+    "または∀の破壊"
+   ],
+   "text": "Bella is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 69,
+   "jp": [
+    "ベラが撃破される",
+    ""
+   ],
+   "text": "Bella is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 70,
+   "jp": [
+    "アインを撃破する",
+    ""
+   ],
+   "text": "Defeat Ein",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 71,
+   "jp": [
+    "シグまたはミアンが撃破される",
+    ""
+   ],
+   "text": "Sig or Mian is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 72,
+   "jp": [
+    "テラ·スオーノを撃破する",
+    ""
+   ],
+   "text": "Destroy the Terra Suono",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 73,
+   "jp": [
+    "シグまたはミアンが撃破される",
+    ""
+   ],
+   "text": "Sig or Mian is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 74,
+   "jp": [
+    "シグまたはミアンが撃破される",
+    "あるいはブライトが撃破される"
+   ],
+   "text": "Sig or Mian is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 75,
+   "jp": [
+    "敵部隊の撃破",
+    ""
+   ],
+   "text": "Defeat the enemy forces",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 76,
+   "jp": [
+    "ラクスが撃破される",
+    ""
+   ],
+   "text": "Lacus is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 77,
+   "jp": [
+    "インペラトールを撃破する",
+    ""
+   ],
+   "text": "Destroy the Imperator",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 78,
+   "jp": [
+    "マリューが撃破される",
+    ""
+   ],
+   "text": "Murrue is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 79,
+   "jp": [
+    "アークエンジェルがマップ下端へ到達",
+    "または敵軍を全滅させる"
+   ],
+   "text": "The Archangel reaches the bottom edge, or wipe out the enemy",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 80,
+   "jp": [
+    "サイクロプスが起動する",
+    "または、マリューが撃破される"
+   ],
+   "text": "Cyclops activates, or Murrue is defeated",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 81,
+   "jp": [
+    "サイクロプスが起動する",
+    "または、マリューかハヤトが撃破される"
+   ],
+   "text": "Cyclops activates, or Murrue or Hayato is defeated",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 82,
+   "jp": [
+    "マリューまたはグエンが撃破される",
+    ""
+   ],
+   "text": "Murrue or Guin is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 83,
+   "jp": [
+    "ガロードまたはドモンが撃破される",
+    ""
+   ],
+   "text": "Garrod or Domon is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 84,
+   "jp": [
+    "ガロードまたはドモン、東方不敗が",
+    "撃破される"
+   ],
+   "text": "Garrod, Domon or Master Asia is defeated",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 85,
+   "jp": [
+    "ノインが撃破される",
+    ""
+   ],
+   "text": "Noin is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 86,
+   "jp": [
+    "ノインまたはヒイロ、ゼクスが",
+    "撃破される"
+   ],
+   "text": "Noin, Heero or Zechs is defeated",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 87,
+   "jp": [
+    "マリューが撃破される",
+    ""
+   ],
+   "text": "Murrue is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 88,
+   "jp": [
+    "マリューまたはロランが撃破される",
+    ""
+   ],
+   "text": "Murrue or Loran is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 89,
+   "jp": [
+    "ラクスが撃破される",
+    ""
+   ],
+   "text": "Lacus is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 90,
+   "jp": [
+    "ラクスまたはマリューが撃破される",
+    ""
+   ],
+   "text": "Lacus or Murrue is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 91,
+   "jp": [
+    "クルーゼを撃破する",
+    ""
+   ],
+   "text": "Defeat Creuset",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 92,
+   "jp": [
+    "キラまたはフラガが撃破される",
+    ""
+   ],
+   "text": "Kira or La Flaga is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 93,
+   "jp": [
+    "デビルガンダムの撃破",
+    ""
+   ],
+   "text": "Destroy the Devil Gundam",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 94,
+   "jp": [
+    "東方不敗との決着をつける",
+    ""
+   ],
+   "text": "Settle the score with Master Asia",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 95,
+   "jp": [
+    "なし（ドモン敗北時はステージクリア）",
+    ""
+   ],
+   "text": "None (the stage is cleared if Domon loses)",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 96,
+   "jp": [
+    "アスランとカガリがジェネシスに到達",
+    ""
+   ],
+   "text": "Athrun and Cagalli reach GENESIS",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 97,
+   "jp": [
+    "マリュー、アスラン、カガリの",
+    "いずれかが撃破される"
+   ],
+   "text": "Murrue, Athrun or Cagalli is defeated",
+   "origin": "claude-draft"
+  },
+  {
+   "index": 98,
+   "jp": [
+    "マリューを撃破する",
+    ""
+   ],
+   "text": "Defeat Murrue",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 99,
+   "jp": [
+    "ナタルが撃破される",
+    ""
+   ],
+   "text": "Natarle is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 100,
+   "jp": [
+    "シグを撃破する",
+    ""
+   ],
+   "text": "Defeat Sig",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 101,
+   "jp": [
+    "セレインが撃破される",
+    ""
+   ],
+   "text": "Serein is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 102,
+   "jp": [
+    "センチュリオを撃破する",
+    ""
+   ],
+   "text": "Destroy the Centurio",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 103,
+   "jp": [
+    "シャアを撃破する",
+    ""
+   ],
+   "text": "Defeat Char",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 104,
+   "jp": [
+    "ザビーネを撃破する",
+    ""
+   ],
+   "text": "Defeat Zabine",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 105,
+   "jp": [
+    "なし",
+    ""
+   ],
+   "text": "None",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 106,
+   "jp": [
+    "ブライトまたはベラが撃破される",
+    ""
+   ],
+   "text": "Bright or Bella is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 107,
+   "jp": [
+    "ドゥガチを撃破する",
+    ""
+   ],
+   "text": "Defeat Dogatie",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 108,
+   "jp": [
+    "デビルガンダムを撃破する",
+    ""
+   ],
+   "text": "Destroy the Devil Gundam",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 109,
+   "jp": [
+    "マリューまたはベラが撃破される",
+    ""
+   ],
+   "text": "Murrue or Bella is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 110,
+   "jp": [
+    "ナタルまたはベラが撃破される",
+    ""
+   ],
+   "text": "Natarle or Bella is defeated",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 111,
+   "jp": [
+    "プリベンター部隊の撃破",
+    ""
+   ],
+   "text": "Destroy the Preventer forces",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 112,
+   "jp": [
+    "ロンド·ベル隊の撃破",
+    ""
+   ],
+   "text": "Destroy the Londo Bell forces",
+   "origin": "recomp:conditions"
+  },
+  {
+   "index": 113,
+   "jp": [
+    "ロンド·ベル／プリベンター",
+    "合同部隊の撃破"
+   ],
+   "text": "Destroy the Londo Bell / Preventers joint force",
+   "origin": "claude-draft"
+  }
+ ]
+}
