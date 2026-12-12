@@ -248,6 +248,7 @@ def encode_hanzi_two_byte(text: str, cm) -> bytes | None:
     return bytes(out)
 
 
+STG_CAP = 0x13400       # a stage file's script-buffer cap (gate stage_file_structure)
 ROW_CODES = 18          # MsgWin draws at most 18 codes a row (gate dialogue_row_codes)
 
 
@@ -270,9 +271,15 @@ def rows_fit(data: bytes) -> bool:
     return True
 
 
-def rebreak(simp: str, text: str) -> str | None:
+BREAK_AFTER = set("、，。！？…—）』」：；,.!?")
+OPENERS = set("『「（(")
+CLOSERS = set("、，。！？』」）：；,.!?")
+
+
+def rebreak(simp: str, text: str, more_rows: bool = False) -> str | None:
     """``text`` with its {00} row breaks where ``simp`` has them (same length without
-    breaks), else filled greedily to 18 codes a row with as many rows as ``simp``; None
+    breaks), else filled greedily to 18 codes a row with as many rows as ``simp`` (or as
+    many as it takes, with ``more_rows``: a record that may grow); None
     where that does not work or ``text`` carries other escapes."""
     sp, tp = pieces_of(simp), [p for p in pieces_of(text) if p != "{00}"]
     if any(p.startswith("{") and p != "{01}" for p in tp):
@@ -289,23 +296,52 @@ def rebreak(simp: str, text: str) -> str | None:
                 i += 1
     else:
         rows = sp.count("{00}") + 1
+        if more_rows:
+            rows = max(rows, -(-len(tp) // ROW_CODES))
         if len(tp) > rows * ROW_CODES:
             return None
-        for k, p in enumerate(tp):
-            if k and k % ROW_CODES == 0:
-                out.append("{00}")
-            out.append(p)
+        k = 0
+        while len(tp) - k > ROW_CODES:
+            left = -(-(len(tp) - k) // ROW_CODES)           # rows the rest needs
+            cut = None
+            # after the row's last punctuation mark, if the rest still fits the rows left
+            # (or one more, in a record that may grow) and is more than closing marks
+            for spare in ((0, 1) if more_rows else (0,)):
+                for j in range(k + ROW_CODES, k + 3, -1):
+                    if (tp[j - 1] in BREAK_AFTER and len(tp) - j <= (left - 1 + spare) * ROW_CODES
+                            and any(x not in BREAK_AFTER for x in tp[j:])):
+                        cut = j
+                        break
+                if cut is not None:
+                    break
+            if cut is None:                                 # else even rows
+                cut = k + -(-(len(tp) - k) // left)
+            while cut - 1 > k and (tp[cut] in CLOSERS or tp[cut - 1] in OPENERS):
+                cut -= 1                    # no row opens on a closing mark or ends on 『
+            out += tp[k:cut] + ["{00}"]
+            k = cut
+        out += tp[k:]
+        if out.count("{00}") + 1 > rows and not more_rows:
+            # no room for the row a punctuation break costs: plain full rows
+            out = []
+            for k, p in enumerate(tp):
+                if k and k % ROW_CODES == 0:
+                    out.append("{00}")
+                out.append(p)
     return "".join(out)
 
 
 def reencode_dialogue(raw: bytes, simp: str, text: str, simp_cm, cm,
-                      rewrap: bool = True) -> tuple[bytes, str] | None:
+                      rewrap: bool = True, room: list[int] | None = None) -> tuple[bytes, str] | None:
     """A stage dialogue record: the script bytes up to its last 0x15 marker stay (the
     annotation spells 0x15 as ぁ); in the text after it every token of an unchanged character
     stays as the fork wrote it, and only the changed run is encoded anew (a ZH-table
-    character as its 2-byte cell).  The record is padded with {00} to its own length (at least the two that end it), so
-    no offset moves.  None where it does not fit, a row passes 18 codes, or a character has no
-    cell."""
+    character as its 2-byte cell).  A record that still fits is padded with {00} to its own
+    length (at least the two that end it), so no offset moves; a longer one grows, and the
+    stage builder moves everything after it (STAGE_FORMAT §4), while ``room`` (the file's
+    bytes left under the script-buffer cap, and the bytes grown so far) lasts; a record
+    grows by whole words.  None where it does not fit, a row passes
+    18 codes, or a character has no cell."""
     from difflib import SequenceMatcher
     from utils import text_codec as T
     text0 = text
@@ -314,12 +350,29 @@ def reencode_dialogue(raw: bytes, simp: str, text: str, simp_cm, cm,
     start = marks[-1] + 1 if marks else 0
     s_tail = (simp.rsplit("ぁ", 1)[-1] if marks else simp).replace(" ", "{01}")
     t_tail = (text.rsplit("ぁ", 1)[-1] if marks else text).replace(" ", "{01}")
+    if not s_tail.startswith("{01}"):
+        # a tutorial banner's leading {01} run (it centres the title) is not in the
+        # annotation: it stays with the head
+        while start < len(toks) and toks[start][1:] == (0x01, 1):
+            start += 1
     head = raw[:toks[start][0]] if start < len(toks) else raw
     body, have = [], ""
     for o, t, ln in toks[start:]:
         if have == s_tail:
             break
         piece = T.decode(raw[o:o + ln], simp_cm)
+        rest = s_tail[len(have):]
+        if rest.startswith("{") and not rest.startswith(piece):
+            # the annotation spells this cell as an escape ({SLOT:n}): keep its spelling
+            esc = rest[:rest.index("}") + 1]
+            try:
+                if T.encode(esc, simp_cm, surface="stage") == raw[o:o + ln]:
+                    piece = esc
+            except ValueError:
+                pass
+        if piece == "…" and body and body[-1][0] == "…" and not rest.startswith("…"):
+            body[-1] = ("…", body[-1][1] + raw[o:o + ln])   # a two-cell … spelled once
+            continue
         body.append((piece, raw[o:o + ln]))
         have += piece
     if have != s_tail:
@@ -349,20 +402,27 @@ def reencode_dialogue(raw: bytes, simp: str, text: str, simp_cm, cm,
         return bytes(out)
 
     out = assemble(True)
-    if out is not None and len(head) + len(out) + 2 > len(raw):
-        out = assemble(False) or out
+    if out is not None and len(head) + len(out) + 2 - len(raw) > (room[0] if room is not None else 0):
+        out = assemble(False) or out    # the 2-byte cells would not fit even by growing
     if out is None:
         return None
     if not rows_fit(bytes(out)):
-        again = rebreak(s_tail, t_tail)
+        again = rebreak(s_tail, t_tail, more_rows=room is not None)
         if not rewrap or again is None:
             return None
         # the draft moved a break past a renamed word: put the breaks back where the
         # Simplified line has them, or fill the rows anew
-        lead = text.rsplit("ぁ", 1)[0] + "ぁ" if marks else ""
-        return reencode_dialogue(raw, simp, lead + again, simp_cm, cm, rewrap=False)
-    if len(head) + len(out) + 2 > len(raw):         # {00}{00} ends the text (one is a row break)
-        return None
+        lead = text.rsplit("ぁ", 1)[0] + "ぁ" if marks and "ぁ" in text else ""
+        return reencode_dialogue(raw, simp, lead + again, simp_cm, cm, rewrap=False, room=room)
+    grow = len(head) + len(out) + 2 - len(raw)      # {00}{00} ends the text (one is a row break)
+    if grow > 0:
+        # whole words, so a header table after the record stays 4-byte aligned
+        grow = -(-grow // 4) * 4
+        if room is None or grow > room[0]:
+            return None
+        room[0] -= grow
+        room[1] += grow
+        return head + bytes(out) + bytes(len(raw) + grow - len(head) - len(out)), text0
     return head + bytes(out) + bytes(len(raw) - len(head) - len(out)), text0
 
 
@@ -668,6 +728,10 @@ def materialize(work: Path, caves: "Caves | None" = None) -> dict:
         path = work / "data/zh" / rel
         doc = json.loads(path.read_text(encoding="utf-8"))
         bios = BIO_KIND.get(rel.as_posix())
+        # a stage file grows up to the script-buffer cap (less a margin for the builder's
+        # table-alignment bytes)
+        room = ([STG_CAP - doc["built_size"] - 256, 0]
+                if isinstance(doc, dict) and "built_size" in doc else None)
         for e in Z.load_corpus(rel)["entries"]:
             parent, last = Z.locate(doc, e["key"])
             simp = parent[last]
@@ -694,7 +758,7 @@ def materialize(work: Path, caves: "Caves | None" = None) -> dict:
                             new = tp.patch(bytes.fromhex(parent[h]), simp, e["text"],
                                            rel.as_posix().startswith(ATLAS_ONLY))
                             if new is None and h == "zh_hex" and last == "zh_text":
-                                got = reencode_dialogue(bytes.fromhex(parent[h]), simp, e["text"], simp_cm, trad_cm)
+                                got = reencode_dialogue(bytes.fromhex(parent[h]), simp, e["text"], simp_cm, trad_cm, room=room)
                                 new = None
                                 if got is not None:
                                     new, parent[last] = got
@@ -711,8 +775,8 @@ def materialize(work: Path, caves: "Caves | None" = None) -> dict:
                     counts["taiwan"] -= 1
                     counts["same_bytes"] += 1
             elif (isinstance(parent, dict) and last == "zh_text" and isinstance(parent.get("zh_hex"), str)
-                  and (got := reencode_dialogue(bytes.fromhex(parent["zh_hex"]), simp, e["text"], simp_cm, trad_cm))):
-                # stage dialogue: a fixed byte budget, so a line of another length still fits
+                  and (got := reencode_dialogue(bytes.fromhex(parent["zh_hex"]), simp, e["text"], simp_cm, trad_cm, room=room))):
+                # stage dialogue: a line of another length, the record grown where it must
                 new, parent[last] = got
                 parent["zh_hex"] = new.hex().upper() if any(ch in "ABCDEF" for ch in parent["zh_hex"]) else new.hex()
                 counts["taiwan"] += 1
@@ -735,6 +799,9 @@ def materialize(work: Path, caves: "Caves | None" = None) -> dict:
             else:
                 parent[last] = "".join(form.get(c, c) for c in simp)
                 counts["same_bytes"] += 1
+        if room is not None and room[1]:
+            doc["built_size"] += room[1]
+            counts["stage bytes grown"] = counts.get("stage bytes grown", 0) + room[1]
         if rel.as_posix() in PINNED_DRAWINGS:
             _unpin(doc)
         path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
