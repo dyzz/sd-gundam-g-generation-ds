@@ -212,6 +212,16 @@ def load_barks() -> dict[str, str]:
     return {e["jp"]: T.normalize(e["text"]) for e in doc if e["status"] in USED and e["text"].strip()}
 
 
+TEAM_TABLE, TEAM_STRIDE, TEAM_N = 0x16AC64, 28, 15      # word 0 of a combination: its chain
+TEAM_ZH_BANK = (0x0211C600, 0x0211CCA0)                 # utils/team_attack.py, the Simplified chains
+
+
+def load_team() -> dict[int, str]:
+    doc = json.loads((EN / "team_attack.json").read_text())["entries"]
+    return {int(e["offset"], 16): T.normalize(e["text"])
+            for e in doc if e["status"] in USED and e["text"].strip()}
+
+
 def load_bark_weapons(face, g, jrom) -> dict[int, str]:
     """31e JP name offset -> fitted English"""
     doc = json.loads((EN / "names.json").read_text())["entries"]
@@ -542,6 +552,7 @@ def build(args, held: dict[str, dict]) -> dict:
     g = GameROM(str(args.jp))
     bark_recs = BK.jp_records(g, jrom)
     barks = load_barks()
+    team = load_team()
     bark_keys = {BK.seg_key(sg) for recs in bark_recs.values() for _raw, segs in recs for sg in segs}
     missing = sorted(k for k in bark_keys if k.strip() and k not in barks)
     if missing:
@@ -554,7 +565,7 @@ def build(args, held: dict[str, dict]) -> dict:
     free2 = sorted(s for s in rep["_sets"]["zh_empty"] if (s + 0x20) & 0xFF not in (0x00, 0x15))
     english = {(st, off) for st, d in stages.items() for off in d}
     free1 = free_one_byte(bytes(arm9.b), jrom, english)
-    paragraphs = ([T.normalize(t) for st in stages.values() for t in st.values()] + list(cutins.values())
+    paragraphs = ([T.normalize(t) for st in stages.values() for t in st.values()] + list(cutins.values()) + list(team.values())
                   + detail_lines + [" ".join(t.split(BK.W)) for t in barks.values()] + list(wnames.values()))
     names_list = sorted({t for _k, t, _p, _c in sites.values()} | {t for t, _p, _c in bank_lines}
                         | {seg for _m, t, _p, _c in labels.values() for seg in T.label_segments(t)} | {" "}
@@ -616,6 +627,8 @@ def build(args, held: dict[str, dict]) -> dict:
     lines += [part for pages in bark_pages.values() for p in pages for ln in p for part in ln.split(BK.W)
               if part.strip()]
     lines += list(wnames.values())
+    team_pages = {o: T.paginate(face, t) for o, t in team.items()}
+    lines += [ln for pages in team_pages.values() for p in pages for ln in p]
     inv = inventory(face, lines)
     used1 = [c for c in inv if c in face.one_byte]
     inv2 = collections.Counter({c: n for c, n in inv.items() if c not in face.one_byte})
@@ -779,7 +792,36 @@ def build(args, held: dict[str, dict]) -> dict:
     for m, t, _px, _c in labels.values():
         units = label_units[(m, t)] = T.label_units(face, t, m)
         blobs[f"\x03{m}{t}"] = b"".join(b"\x01" if u is T.BLANK else cell(u, False) for u in units) + b"\0"
+    # special TEAM chains (data/jp/team_attack.json): BtlLine scripts, one segment per record
+    tdoc = json.loads((JP / "team_attack.json").read_text())
+    trec = {int(r["offset"], 16): r for r in tdoc["records"]}
+    team_sites, team_layout = {}, {}
+    for combo in tdoc["combinations"]:
+        offs = [int(o, 16) for o in combo["record_offsets"]]
+        if set(offs) - set(team):
+            raise SystemExit(f"TEAM combination {combo['index']}: no English for {sorted(set(offs) - set(team))}")
+        segs = []
+        for o in offs:
+            pages = []
+            for p in team_pages[o]:
+                rows = [enc(r) for r in p]
+                pages += [[r] for r in rows] if BK.page_bytes(rows, 0) > BK.PAGE_BYTES else [rows]
+            if any(BK.page_bytes(p, 0) > BK.PAGE_BYTES for p in pages):
+                raise SystemExit(f"TEAM 0x{o:X}: a row overflows BtlLine.line")
+            segs.append((trec[o]["voiceset"], trec[o]["cid"], pages))
+        site = int(combo["table_offset"], 16)
+        assert site == TEAM_TABLE + TEAM_STRIDE * combo["index"] and combo["index"] < TEAM_N
+        old = struct.unpack_from("<I", arm9.b, site)[0]
+        if not TEAM_ZH_BANK[0] <= old < TEAM_ZH_BANK[1]:
+            raise SystemExit(f"TEAM root 0x{site:X} = 0x{old:08X}, not the Simplified bank")
+        blobs[f"\x05{combo['index']}"] = BK.record(segs)
+        team_sites[site] = f"\x05{combo['index']}"
+        team_layout[f"0x{site:X}"] = [[trec[o]["voiceset"], trec[o]["cid"], [r for p in team_pages[o] for r in p]]
+                                      for o in offs]
+        stats["team_chains"] += 1
     regions = name_regions(bytes(arm9.b), ZH, bytes(jrom.arm9), cave_free, set(sites), pools[1][0])
+    if len(team_sites) == TEAM_N:      # every root re-aimed: the Simplified chains (after the EV fragments) are free
+        regions.append(("zh-team", TEAM_ZH_BANK[0] + 0x30 - RAM, TEAM_ZH_BANK[1] - 4 - RAM))
     low = ({key(k, t) for k, t, _p, _c in sites.values() if k != "weapon"} | {f"\x03{m}{t}" for m, t, _p, _c in labels.values()}
            | {f"\x04{i}" for i in conds})
     at = place_names(arm9, blobs, regions, low)
@@ -792,6 +834,8 @@ def build(args, held: dict[str, dict]) -> dict:
         assert kind == "weapon" or RAM + at[k] + len(blobs[k]) <= NAME_BAND
     for i in conds:
         struct.pack_into("<I", arm9.b, COND_TABLE + 4 * i, RAM + at[f"\x04{i}"])
+    for site, k in team_sites.items():
+        struct.pack_into("<I", arm9.b, site, RAM + at[k])
     for site, (m, t, _px, _codes) in labels.items():
         k = f"\x03{m}{t}"
         struct.pack_into("<I", arm9.b, site, RAM + at[k])
@@ -995,6 +1039,7 @@ def build(args, held: dict[str, dict]) -> dict:
         "stage_bytes": per_stage, "blocks": report_blocks, "cutins": cut_report,
         "details": det_report,
         "effect_banks": {f: {str(k): v for k, v in sorted(recs.items())} for f, recs in banks.items()},
+        "team": team_layout,
         "barks": bark_report, "bark_weapons": {f"0x{o:X}": t for o, t in sorted(wnames.items())},
         "id_names": {t: T.id_shown(face, c) for t, c in sorted(id_cells.items())},
     }, ensure_ascii=False, indent=0))

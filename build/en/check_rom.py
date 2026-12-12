@@ -28,6 +28,9 @@ literals, the atlas cells, the stage files and the char-DB.
                     unchanged; walked as BtlLine_Next does, each segment keeps its face and
                     plate and reads back as its laid-out rows; <= 2 rows a page, a page with the
                     longest weapon name within BtlLine.line[0x80], a row with it <= 216 px / 32 codes
+  en_team           the 15 special TEAM roots: each chain walked as BtlLine_Next does keeps every
+                    JP record's face / plate, reads back as its laid-out rows, <= 2 rows a page
+                    within BtlLine.line[0x80], a row <= ROW_PX / ROW_CODES
   en_effect_banks   1da / 1db / 1df / 1e0 each fill their status-screen slot; through both reader
                     tables every record reads back its laid-out lines (file or ARM9; 6 / 5 / 2 / 3),
                     two-byte cells, each line's last pen + 12 <= 72 px / 9 codes (1da, 1db) or
@@ -378,6 +381,53 @@ def main(argv=None) -> int:
                         fail("en_barks", f"{f} #{i}: row {text(r)!r} is {px} px / {codes} codes")
             if gi != len(got):
                 fail("en_barks", f"{f} #{i}: {len(got) - gi} pages left over")
+
+    # ---- special TEAM chains: each combination root walked as BtlLine_Next does
+    res["en_team"] = []
+    for site_hex, want in lay.get("team", {}).items():
+        p = struct.unpack_from("<I", a, int(site_hex, 16))[0]
+        if not RAM <= p < RAM + len(a):
+            fail("en_team", f"{site_hex}: pointer 0x{p:08X}"); continue
+        k, face_, spk, row, page, got, head = p - RAM, None, None, bytearray(), [], [], False
+        while True:
+            c = a[k]
+            if c == 0:
+                op = a[k + 1]
+                k += 2
+                if op in (1, 2):
+                    got.append((face_, spk, page, head))
+                    head = False
+                    if len(page) > 2 or 2 + sum(map(len, page)) + len(page) > BK.PAGE_BYTES:
+                        fail("en_team", f"{site_hex}: a page of {len(page)} rows / over BtlLine.line")
+                    page = []
+                    if op == 1:
+                        break
+                elif op == 3:
+                    page.append(bytes(row))
+                    row = bytearray()
+                elif op in (5, 6):
+                    v = a[k] | a[k + 1] << 8
+                    k += 2
+                    face_, spk = (v, spk) if op == 5 else (face_, v)
+                    head = True
+                else:
+                    fail("en_team", f"{site_hex}: control 00 {op:02X}"); break
+            else:
+                n = 2 if c >= 0xE0 else 1
+                row += a[k:k + n]
+                k += n
+        segs = []
+        for fc, sp, rows, new in got:
+            if segs and not new:
+                segs[-1][2] += [text(r) for r in rows]
+            else:
+                segs.append([fc, sp, [text(r) for r in rows]])
+            for r in rows:
+                toks = tokens(r, dn)
+                if sum(adv(t) for t in toks) > T.ROW_PX or len(toks) > T.ROW_CODES:
+                    fail("en_team", f"{site_hex}: row {text(r)!r} over {T.ROW_PX} px / {T.ROW_CODES} codes")
+        if segs != want:
+            fail("en_team", f"{site_hex}: reads {segs!r}, laid out {want!r}")
 
     # ---- effect banks (1da / 1db / 1df / 1e0), through both reader tables
     res["en_effect_banks"] = []

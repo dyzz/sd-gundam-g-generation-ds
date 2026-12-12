@@ -1,0 +1,348 @@
+{
+ "about": "Special three-member TEAM attack quotes (data/jp/team_attack.json records, BtlLine bark parser). The English build paginates each line afresh (2 rows a page), rebuilds every combination's chain with utils/en_barks.record (each record keeps its face / plate header) and re-aims the 15 table roots (0x16AC64 + 28 i) at the chains in the name regions.",
+ "entries": [
+  {
+   "offset": "0x16A5E0",
+   "speaker": "Kira (SEED)",
+   "jp": "もう、誰も\n戦わなくていい世界……",
+   "text": "A world where no one has to fight anymore...",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A5FF",
+   "speaker": "Athrun (SEED)",
+   "jp": "終わらせよう、キラ！\n……この戦いを！",
+   "text": "Let's end it, Kira! ...This war!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A61F",
+   "speaker": "Cagalli (SEED)",
+   "jp": "誰も力を必要としない世界……\n平和を手に入れるために！！",
+   "text": "A world where no one needs power... We'll fight to win that peace!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A64C",
+   "speaker": "Kira (SEED)",
+   "jp": "もう、誰も\n戦わなくていい世界……",
+   "text": "A world where no one has to fight anymore...",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A66B",
+   "speaker": "Athrun (SEED)",
+   "jp": "終わらせよう、キラ！\n……この戦いを！",
+   "text": "Let's end it, Kira! ...This war!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A68B",
+   "speaker": "Cagalli (SEED)",
+   "jp": "誰も力を必要としない世界……\n平和を手に入れるために！！",
+   "text": "A world where no one needs power... We'll fight to win that peace!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A724",
+   "speaker": "Anavel Gato",
+   "jp": "志は違えど目指すべき物は\n同じはず……行くぞ！",
+   "text": "Our ideals differ, but we seek the same thing... Let's go!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A74B",
+   "speaker": "Kou Uraki",
+   "jp": "ああ！ やるぞ、ガトー！！\n決着をつけるんだ！",
+   "text": "Yeah! Let's do this, Gato!! We'll settle it!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A76E",
+   "speaker": "Cima Garahau",
+   "jp": "そうさ！ もう損得は抜きだよ！\n勝ち取るんだ、アタシらの手で！！",
+   "text": "That's right! Forget profit and loss! We'll win this with our own hands!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A79C",
+   "speaker": "Judau (Hyper Mode)",
+   "jp": "これ以上、人の身勝手と独善を\n許しておいちゃいけない……！！",
+   "text": "We can't let people's selfishness and self-righteousness go on...!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A7C5",
+   "speaker": "Kamille (Hyper Mode)",
+   "jp": "命は力なんだということを\nみんなにわからせるんだ……！！",
+   "text": "We'll make everyone see that life itself is power...!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A7ED",
+   "speaker": "Amuro Ray",
+   "jp": "出来るはずだ、俺たちのガンダムなら！",
+   "text": "Our Gundams can do it!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A80B",
+   "speaker": "Amuro Ray",
+   "jp": "やるぞ、カミーユ、ジュドー！\n人の心の光をみんなに示すんだ！！",
+   "text": "Let's go, Kamille, Judau! Show everyone the light of the human heart!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A838",
+   "speaker": "Amuro Ray",
+   "jp": "手を貸せ、シャア！\n今はお前の力が必要だ！",
+   "text": "Lend me a hand, Char! I need your power now!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A85A",
+   "speaker": "Quattro Bajeena",
+   "jp": "ふっ、いいだろう\nならば……",
+   "text": "Heh, very well. Then...",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A875",
+   "speaker": "Char Aznable",
+   "jp": "クワトロでなく、キャスバルとして！\n貴様に助力するぞ、アムロ！！",
+   "text": "Not as Quattro, but as Casval! I'll fight at your side, Amuro!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A89D",
+   "speaker": "Sayla Mass",
+   "jp": "ええ、やりましょう！\n兄さん！ アムロ！",
+   "text": "Yes, let's do it! Brother! Amuro!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A8BC",
+   "speaker": "Kincade Nau",
+   "jp": "クロスボーン·バンガード参上！\n……やるぞっ！！",
+   "text": "Crossbone Vanguard, here! ...Let's go!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A8DD",
+   "speaker": "Tobia Arronax",
+   "jp": "はいっ！ キンケドゥさん！！",
+   "text": "Right, Kincade!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A8F4",
+   "speaker": "Zabine Chareux",
+   "jp": "ふっ……",
+   "text": "Heh...",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A904",
+   "speaker": "Kincade Nau",
+   "jp": "クロスボーン·バンガード参上！\n……やるぞっ！！",
+   "text": "Crossbone Vanguard, here! ...Let's go!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A925",
+   "speaker": "Tobia Arronax",
+   "jp": "はいっ！ キンケドゥさん！！",
+   "text": "Right, Kincade!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A93C",
+   "speaker": "Zabine Chareux",
+   "jp": "ふっ……",
+   "text": "Heh...",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A94C",
+   "speaker": "Shin Matsunaga",
+   "jp": "ソロモンの白狼……\nシン·マツナガ、参る！！",
+   "text": "The White Wolf of Solomon... Shin Matsunaga, here I come!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A96C",
+   "speaker": "Johnny Ridden",
+   "jp": "紅い稲妻、ジヨニー·ライデンだ！\n行くぜっ！！",
+   "text": "I'm the Crimson Lightning, Johnny Ridden! Here we go!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A98E",
+   "speaker": "Anavel Gato",
+   "jp": "ソロモンの悪夢の名、決して忘れるな！\nアナベル·ガトー、推参！",
+   "text": "Never forget the name Nightmare of Solomon! Anavel Gato, at your service!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A9B8",
+   "speaker": "Domon (Meikyo Shisui)",
+   "jp": "この魂の炎！\n極限まで高めればぁっ！！",
+   "text": "The flame of our souls! If we raise it to the limit...!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A9DC",
+   "speaker": "Garrod Ran",
+   "jp": "…倒せないものなど、なぁぁいっ！",
+   "text": "...there's nothing we can't defeat!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16A9F9",
+   "speaker": "Heero Yuy (ZERO System)",
+   "jp": "う……",
+   "text": "Ugh...",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16AA08",
+   "speaker": "Heero Yuy (ZERO System)",
+   "jp": "（ゼ、ゼロ……俺を導いてくれ）",
+   "text": "(Z-Zero... guide me.)",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16AA28",
+   "speaker": "Alpha A. Bait",
+   "jp": "おーし、やるぞ！\nモンシア、アデル！！",
+   "text": "All right, let's go! Monsia, Adel!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16AA45",
+   "speaker": "Chap Adel",
+   "jp": "ええ、やりますよ！",
+   "text": "Sure, let's do it!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16AA5A",
+   "speaker": "Bernard Monsha",
+   "jp": "不死身の第四小隊の実力！\nヤツラに思い知らせてやろうぜ！",
+   "text": "Let's show 'em what the Immortal Fourth Platoon can do!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16AA84",
+   "speaker": "Heero Yuy (ZERO System)",
+   "jp": "ヤツを倒す……\nゼクス、手を貸せ！！",
+   "text": "I'll defeat him... Zechs, lend me a hand!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16AAA4",
+   "speaker": "Preventer Wind",
+   "jp": "ふっ、いいだろう……ヒイロ\nここで我らが立ち上がらねば……",
+   "text": "Heh, very well... Heero. If we don't rise up here...",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16AACB",
+   "speaker": "Lucrezia Noin",
+   "jp": "……誰もついてくることはしない\nそうですね、ゼクス？",
+   "text": "...no one will follow us. Isn't that right, Zechs?",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16AAF2",
+   "speaker": "Preventer Wind",
+   "jp": "その通りだ！\nやるぞ！ ノイン、ヒイロ·ユイ！",
+   "text": "Exactly! Let's go! Noin, Heero Yuy!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16AB14",
+   "speaker": "Lady Une",
+   "jp": "ゴールドより各機へ！\nこれより、攻撃開始します！",
+   "text": "Gold to all units! Commencing the attack!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16AB37",
+   "speaker": "Lucrezia Noin",
+   "jp": "こちらファイア！ 了解！！",
+   "text": "Fire here! Roger!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16AB4F",
+   "speaker": "Preventer Wind",
+   "jp": "こちらウィンド！\n承知した！",
+   "text": "Wind here! Understood!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16AB68",
+   "speaker": "Lady Une",
+   "jp": "ゴールドより各機へ！\nこれより、攻撃開始します！",
+   "text": "Gold to all units! Commencing the attack!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16AB8B",
+   "speaker": "Lucrezia Noin",
+   "jp": "こちらファイア！ 了解！！",
+   "text": "Fire here! Roger!!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16ABA3",
+   "speaker": "Preventer Wind",
+   "jp": "こちらウィンド！\n承知した！",
+   "text": "Wind here! Understood!",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16ABBC",
+   "speaker": "Shinn (SEED)",
+   "jp": "………………",
+   "text": "......",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16ABCE",
+   "speaker": "Kira (SEED)",
+   "jp": "………………",
+   "text": "......",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16ABE0",
+   "speaker": "Athrun (SEED)",
+   "jp": "………………",
+   "text": "......",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16ABF4",
+   "speaker": "Shinn (SEED)",
+   "jp": "………………",
+   "text": "......",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16AC06",
+   "speaker": "Kira (SEED)",
+   "jp": "………………",
+   "text": "......",
+   "status": "draft"
+  },
+  {
+   "offset": "0x16AC18",
+   "speaker": "Athrun (SEED)",
+   "jp": "………………",
+   "text": "......",
+   "status": "draft"
+  }
+ ]
+}

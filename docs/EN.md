@@ -401,6 +401,23 @@ flagged:
 * the 『』 inner voices (kept as double quotes);
 * "Nu Gundam" / "Uso" spelled in ASCII.
 
+## Special TEAM attacks
+
+`data/en/team_attack.json` holds the 49 records of `data/jp/team_attack.json` (41 distinct
+lines), one per record, with the speaker name for reference. These chains use the battle
+bark parser (`BtlLine_Next`), not the event VM. So the build treats each record as one bark
+segment:
+* it keeps the record's `00 05` face and `00 06` plate;
+* the English is paginated afresh, 2 rows a page within `line[0x80]`;
+* each combination's chain is rebuilt with `en_barks.record` (`00 02` between pages, `00 01`
+  at the end).
+
+The 15 chains go into the name regions, and the 15 table roots (0x16AC64 + 28 i, word 0) are
+re-aimed. Each root must point into the Simplified bank first. Once all 15 have moved, that
+bank (0x0211C630–0x0211CC9C, after the EV fragments) is free and joins the name regions. The
+JP pure-ellipsis records become "......", since the JP ellipsis one-byte code may now hold
+an English cell. Not live-checked: no save has a team that triggers one.
+
 ## Gates
 
 `build/en/check_rom.py` reads everything back from the built ROM:
@@ -416,6 +433,7 @@ flagged:
 | `en_cutins` | 1dc.bin matches its offset table and size word; every English record reads back as its rows; pages fit `msg[0x40]`; records ≤ 255 B |
 | `en_iddetails` | every map-menu detail read through DETAIL_OFFTAB (macros expanded) equals its lines; ≤ 3 lines, each ≤ 208 px and ≤ 32 codes |
 | `en_barks` | 31e keeps JP's index, every name reads back, size word; each bark file matches its table count and size word, records within their readers, c4f / 1dd within their buffers, textless records unchanged; walked as `BtlLine_Next` does, every segment keeps its face and plate and reads back as its laid-out rows; ≤ 2 rows a page; a page with the longest weapon name fits `line[0x80]`; a row with it ≤ 216 px / 32 codes |
+| `en_team` | each of the 15 TEAM roots, walked as `BtlLine_Next` does: every record keeps its face / plate and reads back as its laid-out rows; ≤ 2 rows a page within `line[0x80]`; a row ≤ 216 px / 32 codes |
 | `en_effect_banks` | 1da / 1db / 1df / 1e0 each fill their status-screen slot; through both reader tables every record reads back its laid-out lines (file or ARM9), two-byte cells, each line ≤ 72 px / 9 codes (1da, 1db) or 208 px / 26 codes (1df, 1e0) |
 | `en_conditions` | every `g_CondTexts` word: pointer below 0x02190000, both lines read back as laid out, two-byte cells, each line ≤ 200 px / 18 codes |
 | `en_labels` | every re-aimed UI label site: pointer below 0x02190000, reads back as its laid-out units (two-byte cells and 0x01 blanks), last cell's pen x + 12 and the code count within that site's budget, by the ROM's own advance table |
@@ -461,7 +479,7 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 * event text and briefings;
 * bios;
-* team attacks, hangar parts, gallery, the free-battle /
+* hangar parts, gallery, the free-battle /
   dev-tree / sound lists;
 * image text (graphics files, OBJ / pack / sprite / italic labels).
 
