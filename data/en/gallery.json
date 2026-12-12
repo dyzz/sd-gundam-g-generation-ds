@@ -1,0 +1,822 @@
+{
+ "about": "Gallery labels (data/jp/gallery.json identities): the 54 EV-review titles (43f, 104 px) and the 28 series labels of the character / unit libraries (323 / b39, 104 px), each a candidate list; the build takes the first that fits. The library profile names (322 / b38 records) join data/en/characters.json by cid (88 px) and data/en/names.json by the unit's JP name (112 px), the long form first, then the short; `names` gives gallery-only candidates, tried first, for those that fit neither. utils/gallery_titles repacks the six files.",
+ "ev_titles": [
+  {
+   "event_no": 1,
+   "jp": "シーマの悪夢",
+   "text": [
+    "Cima's Nightmare"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 2,
+   "jp": "一年戦争",
+   "text": [
+    "One Year War"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 3,
+   "jp": "セラの死",
+   "text": [
+    "Death of Sera",
+    "Sera's Death"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 4,
+   "jp": "ソロモンの悪夢",
+   "text": [
+    "Nightmare of Solomon",
+    "Solomon's Nightmare"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 5,
+   "jp": "ハマーン立つ",
+   "text": [
+    "Haman Rises"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 6,
+   "jp": "戦乱の時代へ",
+   "text": [
+    "Into an Age of War",
+    "Age of War"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 7,
+   "jp": "ザビ家の公女",
+   "text": [
+    "The Zabi Princess",
+    "Zabi Princess"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 8,
+   "jp": "衝撃の黒歴史（宇宙世紀編）",
+   "text": [
+    "Dark History (UC)"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 9,
+   "jp": "衝撃の黒歴史（平成ガンダム編）",
+   "text": [
+    "Dark History (Heisei)",
+    "Dark History (AU)"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 10,
+   "jp": "フォウの死",
+   "text": [
+    "Death of Four",
+    "Four's Death"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 11,
+   "jp": "ジェネシス",
+   "text": [
+    "GENESIS"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 12,
+   "jp": "囚われのトリエル（宇宙世紀編）",
+   "text": [
+    "Triel Captive (UC)",
+    "Captive Triel (UC)"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 13,
+   "jp": "囚われのトリエル（平成ガンダム編）",
+   "text": [
+    "Triel Captive (Heisei)",
+    "Triel Captive (AU)"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 14,
+   "jp": "フレイの死",
+   "text": [
+    "Death of Flay",
+    "Flay's Death"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 15,
+   "jp": "手を携えて",
+   "text": [
+    "Hand in Hand"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 16,
+   "jp": "おやすみディアナ",
+   "text": [
+    "Good Night, Dianna",
+    "Night, Dianna"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 17,
+   "jp": "集う光",
+   "text": [
+    "Gathering Light"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 18,
+   "jp": "ラストシューティング",
+   "text": [
+    "Last Shooting"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 19,
+   "jp": "スターダストメモリー",
+   "text": [
+    "Stardust Memory"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 20,
+   "jp": "女王様もえもえ対決",
+   "text": [
+    "Queens' Moe Showdown",
+    "Moe Queen Duel"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 21,
+   "jp": "{B:408}金の料",
+   "text": [
+    "Golden Autumn"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 22,
+   "jp": "カテジナの最後",
+   "text": [
+    "Katejina's End"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 23,
+   "jp": "石破ラブラブ天驚拳",
+   "text": [
+    "Sekiha Love-Love Tenkyoken",
+    "Love-Love Tenkyoken",
+    "Love-Love Fist"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 24,
+   "jp": "フラガの死",
+   "text": [
+    "Death of Flaga",
+    "Flaga's Death"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 25,
+   "jp": "ナタルの最期",
+   "text": [
+    "Natarle's End"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 26,
+   "jp": "ヒイロ{B:275}{B:272}{B:328}",
+   "text": [
+    "Heero vs. the Trio",
+    "Heero vs. Trio"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 27,
+   "jp": "アークエンジェル{B:275}{B:272}{B:328}ドミニオン",
+   "text": [
+    "Archangel vs. Dominion",
+    "AA vs. Dominion"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 28,
+   "jp": "女達の戦い（アルマイヤー）",
+   "text": [
+    "Women at War (Almayer)",
+    "Women's War (Almayer)"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 29,
+   "jp": "女達の戦い（ソレイユ）",
+   "text": [
+    "Women at War (Soleil)",
+    "Women's War (Soleil)"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 30,
+   "jp": "ドゥガチの最期",
+   "text": [
+    "Dogatie's End"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 31,
+   "jp": "ドズルの最期",
+   "text": [
+    "Dozle's End"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 32,
+   "jp": "ノリスの最期",
+   "text": [
+    "Norris's End"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 33,
+   "jp": "ララァの死",
+   "text": [
+    "Death of Lalah",
+    "Lalah's Death"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 34,
+   "jp": "ポケットの中の戦争",
+   "text": [
+    "War in the Pocket"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 35,
+   "jp": "ギニアスの最期",
+   "text": [
+    "Ginias's End"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 36,
+   "jp": "プルの死",
+   "text": [
+    "Death of Ple",
+    "Ple's Death"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 37,
+   "jp": "ジュドーの怒り",
+   "text": [
+    "Judau's Anger"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 38,
+   "jp": "新たな力",
+   "text": [
+    "A New Power"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 39,
+   "jp": "マウアーの死",
+   "text": [
+    "Death of Mouar",
+    "Mouar's Death"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 40,
+   "jp": "アインの最期",
+   "text": [
+    "Ein's End"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 41,
+   "jp": "女として",
+   "text": [
+    "As a Woman"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 42,
+   "jp": "Z発動",
+   "text": [
+    "Z Activates"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 43,
+   "jp": "ジェリドの最期",
+   "text": [
+    "Jerid's End"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 44,
+   "jp": "戦士、再び",
+   "text": [
+    "The Warrior Returns",
+    "Warrior Returns"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 45,
+   "jp": "レズンの最期",
+   "text": [
+    "Rezin's End"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 46,
+   "jp": "3G強襲",
+   "text": [
+    "3G Assault"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 47,
+   "jp": "フィンガー対決",
+   "text": [
+    "Finger Showdown"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 48,
+   "jp": "東方不敗の最期",
+   "text": [
+    "Master Asia's End"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 49,
+   "jp": "ミリアルドの最期",
+   "text": [
+    "Milliardo's End"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 50,
+   "jp": "クルーゼの最期",
+   "text": [
+    "Creuset's End"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 51,
+   "jp": "ビヨンド・ザ・タイム",
+   "text": [
+    "Beyond the Time"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 52,
+   "jp": "キンケドゥ死す",
+   "text": [
+    "Kincade Dies"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 53,
+   "jp": "ザビーネの最期",
+   "text": [
+    "Zabine's End"
+   ],
+   "status": "draft"
+  },
+  {
+   "event_no": 54,
+   "jp": "黒歴史の勝利者",
+   "text": [
+    "Victor of Dark History",
+    "Dark History Victor"
+   ],
+   "status": "draft"
+  }
+ ],
+ "series": [
+  {
+   "series_id": "SERIES0001",
+   "jp": "第08MS小隊",
+   "text": [
+    "08th MS Team"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0002",
+   "jp": "モノアイガンダムズ",
+   "text": [
+    "Mono-Eye Gundams"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0003",
+   "jp": "SEED{01}DESTINY",
+   "text": [
+    "SEED DESTINY"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0004",
+   "jp": "∀ガンダム",
+   "text": [
+    "∀ Gundam"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0005",
+   "jp": "機動戦士Zガンダム",
+   "text": [
+    "Zeta Gundam"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0006",
+   "jp": "機動戦士ガンダムSEED",
+   "text": [
+    "Gundam SEED"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0007",
+   "jp": "逆襲のシャア",
+   "text": [
+    "Char's Counterattack",
+    "Char's Counter"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0008",
+   "jp": "0083スターダストメモリー",
+   "text": [
+    "0083 Stardust Memory",
+    "0083 Stardust"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0009",
+   "jp": "機動戦士ガンダム",
+   "text": [
+    "Mobile Suit Gundam",
+    "Gundam"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0010",
+   "jp": "機動戦士Vガンダム",
+   "text": [
+    "Victory Gundam",
+    "V Gundam"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0011",
+   "jp": "機動戦士ガンダムZZ",
+   "text": [
+    "Gundam ZZ"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0012",
+   "jp": "機動新世紀ガンダムX",
+   "text": [
+    "After War Gundam X",
+    "Gundam X"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0013",
+   "jp": "新機動戦記ガンダムW",
+   "text": [
+    "Gundam Wing"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0014",
+   "jp": "0080{01}ポケットの中の戦争",
+   "text": [
+    "0080 War in the Pocket",
+    "0080 Pocket War",
+    "0080"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0015",
+   "jp": "クロスボーンガンダム",
+   "text": [
+    "Crossbone Gundam"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0016",
+   "jp": "MSV",
+   "text": [
+    "MSV"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0017",
+   "jp": "ギレンの野望",
+   "text": [
+    "Gihren's Greed"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0018",
+   "jp": "オリジナル",
+   "text": [
+    "Original"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0019",
+   "jp": "E{B:267}d{B:265}e{B:272}{B:272}{01}Wa{B:265}t{B:279}",
+   "text": [
+    "Endless Waltz"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0020",
+   "jp": "機動武闘伝Gガンダム",
+   "text": [
+    "G Gundam"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0021",
+   "jp": "本作オリジナル",
+   "text": [
+    "This Game's Original",
+    "DS Original"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0022",
+   "jp": "ガンダム・センチネル",
+   "text": [
+    "Gundam Sentinel"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0023",
+   "jp": "ギャザービート",
+   "text": [
+    "Gather Beat"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0024",
+   "jp": "その他",
+   "text": [
+    "Other"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0025",
+   "jp": "Gジェネレーション",
+   "text": [
+    "G Generation"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0026",
+   "jp": "ZMSV",
+   "text": [
+    "ZMSV"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0027",
+   "jp": "機動戦士ガンダムF91",
+   "text": [
+    "Gundam F91"
+   ],
+   "status": "draft"
+  },
+  {
+   "series_id": "SERIES0028",
+   "jp": "グリーンダイバーズ",
+   "text": [
+    "Green Divers"
+   ],
+   "status": "draft"
+  }
+ ],
+ "names": {
+  "character:32": [
+   "Orga (Withdrawal)",
+   "Orga (Withdr.)"
+  ],
+  "character:34": [
+   "Orga (Withdrawal)",
+   "Orga (Withdr.)"
+  ],
+  "character:46": [
+   "Kamille (Hyper)"
+  ],
+  "character:47": [
+   "Kamille (Hyper)"
+  ],
+  "character:68": [
+   "Clotho (Withdrawal)",
+   "Clotho (Withdr.)"
+  ],
+  "character:70": [
+   "Clotho (Withdrawal)",
+   "Clotho (Withdr.)"
+  ],
+  "character:512": [
+   "Lt. Gen. Kowen"
+  ],
+  "character:100": [
+   "Shani (Withdrawal)",
+   "Shani (Withdr.)"
+  ],
+  "character:102": [
+   "Shani (Withdrawal)",
+   "Shani (Withdr.)"
+  ],
+  "character:148": [
+   "Domon (Meikyo)"
+  ],
+  "character:149": [
+   "Domon (Meikyo)"
+  ],
+  "character:150": [
+   "Domon (Meikyo)"
+  ],
+  "character:167": [
+   "Haman (Hyper)"
+  ],
+  "character:168": [
+   "Haman (Hyper)"
+  ],
+  "character:169": [
+   "Haman (Hyper)"
+  ],
+  "character:176": [
+   "Heero (ZERO)"
+  ],
+  "character:118": [
+   "Milliardo (ZERO)"
+  ],
+  "unit:82": [
+   "Aegis Gundam/PS Down",
+   "Aegis/PS Down"
+  ],
+  "unit:100": [
+   "Aile Strike/PS Down"
+  ],
+  "unit:145": [
+   "MC Gundam (Damaged)",
+   "MC Gundam (Dmg.)"
+  ],
+  "unit:166": [
+   "Gundam X/Satellite",
+   "Gundam X/Sat. Cannon"
+  ],
+  "unit:184": [
+   "Qubeley Mk-II (Ple Two)",
+   "Qubeley Mk-II/P2"
+  ],
+  "unit:205": [
+   "Crossbone X1 Kai"
+  ],
+  "unit:214": [
+   "Crossbone X2 Kai"
+  ],
+  "unit:247": [
+   "Gelgoog High Mobility",
+   "Gelgoog H.M. Type"
+  ],
+  "unit:544": [
+   "Strike Rouge/PS Down",
+   "Rouge/PS Down"
+  ],
+  "unit:352": [
+   "Xeku Eins/Type 1"
+  ],
+  "unit:355": [
+   "Xeku Eins/Type 2"
+  ],
+  "unit:364": [
+   "Turn X/Moonlight",
+   "Turn X/M. Butterfly"
+  ],
+  "unit:370": [
+   "Turn X/Moonlight",
+   "Turn X/M. Butterfly"
+  ],
+  "unit:466": [
+   "FA Hyaku Shiki Kai"
+  ],
+  "unit:663": [
+   "Musai Late Type"
+  ],
+  "unit:535": [
+   "F91 Mass Production",
+   "F91 Mass Prod."
+  ],
+  "unit:538": [
+   "Qubeley Mass Prod.",
+   "Mass Prod. Qubeley"
+  ],
+  "unit:433": [
+   "Mass Production Bawoo",
+   "Mass Prod. Bawoo"
+  ],
+  "unit:7": [
+   "∀ Gundam (Moonlight)",
+   "∀ Gundam (M. Butterfly)"
+  ]
+ }
+}

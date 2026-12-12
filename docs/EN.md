@@ -437,6 +437,25 @@ JP 予備 spares (30–39) keep their Simplified-build words, by the owner rulin
 To make room, `name_regions` also reclaims the Simplified win / lose condition strings, both
 lines of each, through the re-aimed `g_CondTexts` words.
 
+## Gallery
+
+The six coupled gallery files (43f / 440 EV review; 322 / 323 character library; b38 / b39
+unit library) are repacked by `utils/gallery_titles.build_gallery_files`, the same code the
+Simplified build uses. The English build swaps in four functions for the call:
+* the text sources (`_ev_text`, `_series_text`, `_gallery_name_text`) read
+  `data/en/gallery.json`;
+* the encoder (`_name_display`) writes the two-byte cells every mode0 name uses, with `{01}`
+  as 0x01.
+
+The data:
+* 54 EV titles and 28 series labels, each a list of candidates;
+* profile names, from `characters.json` by cid and from `names.json` by the unit's JP name.
+  `names` gives gallery-only short forms for the 36 that fit neither.
+
+Each string takes the first candidate whose last cell ends within the reader's budget (EV and
+series 104 px, character 88, unit 112) with ≤ one code per 8 px. These files also join
+`en_dict.ENGLISH_FILES`, so the dictionary live scan skips them.
+
 ## Gates
 
 `build/en/check_rom.py` reads everything back from the built ROM:
@@ -455,6 +474,7 @@ lines of each, through the re-aimed `g_CondTexts` words.
 | `en_team` | each of the 15 TEAM roots, walked as `BtlLine_Next` does: every record keeps its face / plate and reads back as its laid-out rows; ≤ 2 rows a page within `line[0x80]`; a row ≤ 216 px / 32 codes |
 | `en_effect_banks` | 1da / 1db / 1df / 1e0 each fill their status-screen slot; through both reader tables every record reads back its laid-out lines (file or ARM9), two-byte cells, each line ≤ 72 px / 9 codes (1da, 1db) or 208 px / 26 codes (1df, 1e0) |
 | `en_parts` | parts 0–29: each name word (b6e base, wrapping) reads back as its units (`{01}` blank, two-byte cells), last pen + 12 ≤ 88 px / 11 codes; each caption word (b6f base) reads 5 lines closed by `00 03`, as laid out, two-byte cells, ≤ 80 px / 10 codes |
+| `en_gallery` | the 54 EV titles (440 → 43f) and every character / unit library record (322 → 323, b38 → b39): id, name and series read back as laid out (`{01}` blanks, two-byte cells), last pen + 12 within the budget, ≤ one code per 8 px |
 | `en_conditions` | every `g_CondTexts` word: pointer below 0x02190000, both lines read back as laid out, two-byte cells, each line ≤ 200 px / 18 codes |
 | `en_labels` | every re-aimed UI label site: pointer below 0x02190000, reads back as its laid-out units (two-byte cells and 0x01 blanks), last cell's pen x + 12 and the code count within that site's budget, by the ROM's own advance table |
 | `en_names` | every re-aimed pilot / unit / weapon / ID-name / ID-summary / skill / special-defence / terrain pointer: in its band, decodes to its fitted text, two-byte cells only, last cell's pen x + 12 within the field; ID names within `id_ok` on every truncating surface; the 18 `g_SpDefNames` entries differ in their first 4 bytes, and every special-defence name matches one |
@@ -499,7 +519,7 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 * event text and briefings;
 * bios;
-* gallery, the free-battle /
+* the free-battle /
   dev-tree / sound lists;
 * image text (graphics files, OBJ / pack / sprite / italic labels).
 

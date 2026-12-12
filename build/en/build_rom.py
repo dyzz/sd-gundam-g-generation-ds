@@ -346,6 +346,47 @@ def load_parts(face) -> tuple[dict[int, str], dict[int, list[str]]]:
     return names, caps
 
 
+GALLERY_PX = {"ev": XL.EV_GALLERY_TITLE_BUDGET_PX, "series": XL.LIBRARY_GALLERY_SERIES_BUDGET_PX,
+              "character": XL.CHAR_GALLERY_NAME_BUDGET_PX, "unit": XL.UNIT_GALLERY_NAME_BUDGET_PX}
+
+
+def gallery_fits(face, kind: str, t: str) -> bool:
+    """a gallery string (renderB face, mode0): last cell ends by the budget, <= one code per 8 px"""
+    return label_fits(face, 0, t, GALLERY_PX[kind], GALLERY_PX[kind] // 8)
+
+
+def load_gallery(face) -> dict[str, dict]:
+    """kind -> {identity: (fitted English, every candidate)}: EV titles by event_no, series by
+    series_id, profile names by cid / utid"""
+    doc = json.loads((EN / "gallery.json").read_text())
+    jp = json.loads((JP / "gallery.json").read_text())
+    cands = {"ev": {e["event_no"]: e["text"] for e in doc["ev_titles"] if e["status"] in USED},
+             "series": {e["series_id"]: e["text"] for e in doc["series"] if e["status"] in USED}}
+    chars = {}
+    for e in json.loads((EN / "characters.json").read_text())["entries"]:
+        if e["status"] in USED and e["text"].strip():
+            chars[int(e["key"].split("=")[1].split("]")[0])] = [e["text"]] + ([e["short"]] if e.get("short") else [])
+    en_units = {e["key"]: [e["text"]] + ([e["short"]] if e.get("short") else [])
+                for e in json.loads((EN / "names.json").read_text())["entries"] if e["status"] in USED}
+    jp_unit = {u["utid"]: u["name"]["text"] for u in json.loads((JP / "units.json").read_text())["units"]}
+    cands["character"] = {r["char_id"]: chars.get(r["char_id"]) for r in jp["characters"]["records"]}
+    cands["unit"] = {r["utid"]: en_units.get(f"unit:{jp_unit.get(r['utid'])}") for r in jp["units"]["records"]}
+    for k, texts in doc.get("names", {}).items():
+        kind, ident = k.split(":")
+        cands[kind][int(ident)] = texts + (cands[kind].get(int(ident)) or [])
+    out = {}
+    for kind, rows in cands.items():
+        out[kind] = {}
+        for ident, texts in rows.items():
+            if not texts:
+                raise SystemExit(f"gallery {kind} {ident}: no English")
+            fit = [t for t in texts if gallery_fits(face, kind, t)]
+            if not fit:
+                raise SystemExit(f"gallery {kind} {ident}: none of {texts} fits {GALLERY_PX[kind]} px")
+            out[kind][ident] = (fit[0], texts)
+    return out
+
+
 def load_unit_weapon_names(face) -> dict[int, tuple[str, str, int, int]]:
     """name pointer site -> (kind, fitted English, px, codes) for the unit (master table +0)
     and weapon (sub-record) names"""
@@ -580,6 +621,7 @@ def build(args, held: dict[str, dict]) -> dict:
     labels = load_labels(face)
     conds = load_conditions(face)
     part_names, part_caps = load_parts(face)
+    gallery = load_gallery(face)
     details = load_id_details(face)
     detail_lines = [r for rows in details.values() for r in rows]
     id_lines = load_id_names()
@@ -608,7 +650,8 @@ def build(args, held: dict[str, dict]) -> dict:
                         | {seg for _m, t, _p, _c in labels.values() for seg in T.label_segments(t)} | {" "}
                         | {r for rows in conds.values() for r in rows if r}
                         | {seg for t in part_names.values() for seg in T.label_segments(t)}
-                        | {r for rows in part_caps.values() for r in rows if r})
+                        | {r for rows in part_caps.values() for r in rows if r}
+                        | {t for g in gallery.values() for t, _c in g.values()})
     fits = [(t, px, codes) for _k, t, px, codes in sites.values()] + sorted(bank_lines)
     inv = inventory(face, paragraphs)
     for _ in range(3):        # the most used cells take the one-byte codes; re-split, repeat
@@ -639,6 +682,7 @@ def build(args, held: dict[str, dict]) -> dict:
                       for seg in T.label_segments(t)]
             unfit += [r for rows in part_caps.values() for r in rows
                       if not label_fits(face, 0, r, PART_CAP_PX, PART_CAP_CODES)]
+            unfit += [t for kind, g in gallery.items() for t, _c in g.values() if not gallery_fits(face, kind, t)]
             if not unfit:
                 break
             if len(forced) >= budget:
@@ -664,6 +708,10 @@ def build(args, held: dict[str, dict]) -> dict:
             for r in rows:
                 if not label_fits(face, 0, r, PART_CAP_PX, PART_CAP_CODES):
                     raise SystemExit(f"part caption line {r!r} no longer fits")
+        for kind, g in gallery.items():
+            for t, _c in g.values():
+                if not gallery_fits(face, kind, t):
+                    raise SystemExit(f"gallery {kind} {t!r} no longer fits")
     blocks, errors = lay_out_all(face, jrom, stages, plates)
     if errors:
         raise SystemExit("layout failed:\n  " + "\n  ".join(errors))
@@ -909,6 +957,38 @@ def build(args, held: dict[str, dict]) -> dict:
                 struct.pack_into("<I", arm9.b, tab + 4 * (1 + k), word)
             struct.pack_into("<I", arm9.b, tab + 4 * (1 + len(bank_recs[f])), len(bank_file[f]))
 
+    # ---- gallery (utils/gallery_titles repacks the six files; only the text source and the
+    # encoder change: the renderB face draws the same two-byte cells as every mode0 name)
+    from utils import gallery_titles as GT
+    gal_enc = {}
+
+    def gal_display(text: str, *, budget_px: int, label: str) -> bytes:
+        if label_span(text) > budget_px:
+            raise SystemExit(f"{label}: {text!r} over {budget_px} px")
+        raw = b"".join(b"\x01" if u is T.BLANK else cell(u, False) for u in T.label_units(face, text, 0))
+        gal_enc[text] = raw
+        return raw
+
+    def label_span(text: str) -> int:
+        return T.label_span(face, T.label_units(face, text, 0), 0)[0]
+
+    patched = {"_name_display": gal_display,
+               "_ev_text": lambda row: gallery["ev"][row["event_no"]][0],
+               "_series_text": lambda row: gallery["series"][row["series_id"]][0],
+               "_gallery_name_text": lambda row, _b: gallery["character" if "cid" in row else "unit"][
+                   row["cid"] if "cid" in row else row["utid"]][0]}
+    saved = {k: getattr(GT, k) for k in patched}
+    try:
+        for k, f in patched.items():
+            setattr(GT, k, f)
+        built = GT.build_gallery_files({n: bytes(jrom.getFileByName(n)) for n in GT.GALLERY_FILES})
+    finally:
+        for k, f in saved.items():
+            setattr(GT, k, f)
+    for n, data in built.items():
+        zrom.setFileByName(n, data)
+    stats["gallery_strings"] = len(gal_enc)
+
     # ---- battle barks (utils/en_barks): every record rebuilt from its JP segments, the files
     # repacked, their arm9 offset tables and resource-size words rewritten; 31e's names
     wenc = {off: enc(t) for off, t in wnames.items()}
@@ -1101,6 +1181,8 @@ def build(args, held: dict[str, dict]) -> dict:
         "details": det_report,
         "effect_banks": {f: {str(k): v for k, v in sorted(recs.items())} for f, recs in banks.items()},
         "team": team_layout,
+        "gallery": {kind: {str(i): [t, T.label_units(face, t, 0)] for i, (t, _c) in sorted(g.items())}
+                    for kind, g in gallery.items()},
         "parts": {str(i): {"name": part_names[i], "units": part_units[i], "caption": part_caps.get(i)}
                   for i in sorted(part_units)},
         "barks": bark_report, "bark_weapons": {f"0x{o:X}": t for o, t in sorted(wnames.items())},

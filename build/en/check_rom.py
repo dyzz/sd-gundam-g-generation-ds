@@ -39,6 +39,10 @@ literals, the atlas cells, the stage files and the char-DB.
                     units ({01} lead blank, two-byte cells), last pen + 12 <= 88 px / 11 codes; each
                     caption word (b6f base) reads 5 lines closed by 00 03, each as laid out, two-byte
                     cells, last pen + 12 <= 80 px / 10 codes
+  en_gallery        the 54 EV titles (440 -> 43f) and every character / unit library record
+                    (322 -> 323, b38 -> b39): its id, name and series read back as laid out ({01}
+                    blanks, two-byte cells), last pen + 12 within the budget (EV / series 104 px,
+                    character 88, unit 112), <= one code per 8 px
   en_conditions     every g_CondTexts word: pointer < 0x02190000, its two lines read back as laid
                     out, two-byte cells, each line's last pen + 12 <= 200 px and <= 18 codes
   en_labels         every re-aimed UI label site: pointer < 0x02190000, reads back as its laid-out
@@ -75,7 +79,7 @@ from utils import en_text as T  # noqa: E402
 from utils.extract import layout as XL  # noqa: E402
 sys.path.insert(0, str(REPO / "build/en"))
 from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, COND_CODES, COND_PX, COND_TABLE, CAVE0, CAVE1, CELL,
-                       PART_CAP_CODES, PART_CAP_PX, PART_NAME_CODES, PART_NAME_PX,  # noqa: E402
+                       GALLERY_PX, PART_CAP_CODES, PART_CAP_PX, PART_NAME_CODES, PART_NAME_PX,  # noqa: E402
                        LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
                        TOKEN_BASE, bl, free_one_byte)
 
@@ -544,6 +548,46 @@ def main(argv=None) -> int:
             o = e + 2
         if rows != want["caption"]:
             fail("en_parts", f"caption {i}: reads back {rows!r}")
+
+    # ---- gallery: EV titles (440 -> 43f), library names and series (322 -> 323, b38 -> b39)
+    res["en_gallery"] = []
+    gal = lay.get("gallery", {})
+    jgal = json.loads((REPO / "data/jp/gallery.json").read_text())
+
+    def gal_read(bank, off, kind, ident, want):
+        e = off
+        while bank[e]:
+            e += 2 if bank[e] >= 0xE0 else 1
+        toks = tokens(bank[off:e])
+        got = [None if t == 1 else cell_of.get(t, "?") for t in toks]
+        if any(1 < t < 0xE0 for t in toks) or got != want[1]:
+            fail("en_gallery", f"{kind} {ident}: reads back {got!r}, laid out {want[1]!r}")
+        pen = end = 0
+        for t in toks:
+            if t == 1:
+                pen += 8
+            else:
+                end, pen = pen + 12, pen + adv(t)
+        if end > GALLERY_PX[kind] or len(toks) > GALLERY_PX[kind] // 8:
+            fail("en_gallery", f"{kind} {ident}: {end} px / {len(toks)} codes")
+
+    if gal:
+        cat, bank = bytes(rom.getFileByName(XL.EV_GALLERY_CATALOG_FILE)), bytes(rom.getFileByName(XL.EV_GALLERY_TITLE_FILE))
+        for i in range(XL.EV_GALLERY_COUNT):
+            off = struct.unpack_from("<I", cat, len(XL.EV_GALLERY_CATALOG_HEADER) + 8 * i + 4)[0]
+            gal_read(bank, off, "ev", i + 1, gal["ev"][str(i + 1)])
+        for kind, section, meta_f, bank_f, id_off in (
+                ("character", "characters", XL.CHAR_GALLERY_METADATA_FILE, XL.CHAR_GALLERY_STRING_FILE, XL.CHAR_GALLERY_ROSTER_ID),
+                ("unit", "units", XL.UNIT_GALLERY_METADATA_FILE, XL.UNIT_GALLERY_STRING_FILE, XL.UNIT_GALLERY_ROSTER_ID)):
+            meta, bank = bytes(rom.getFileByName(meta_f)), bytes(rom.getFileByName(bank_f))
+            for i, r in enumerate(jgal[section]["records"]):
+                rec = (i + 1) * XL.GALLERY_METADATA_STRIDE
+                name_off, series_off = struct.unpack_from("<II", meta, rec)
+                rid = struct.unpack_from("<H", meta, rec + id_off)[0]
+                if rid != r["char_id" if kind == "character" else "utid"]:
+                    fail("en_gallery", f"{meta_f} record {i}: id {rid}"); continue
+                gal_read(bank, name_off, kind, rid, gal[kind][str(rid)])
+                gal_read(bank, series_off, "series", r["series_id"], gal["series"][r["series_id"]])
 
     # ---- win / lose conditions: g_CondTexts words, two lines each
     res["en_conditions"] = []
