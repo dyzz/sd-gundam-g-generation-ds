@@ -1,14 +1,14 @@
 {
  "file": "_STGX5B.bin",
  "source_size": 47652,
- "built_size": 50341,
+ "built_size": 50359,
  "edits": [
   {
    "jp_offset": "0x1641",
    "jp_len": 100,
    "kind": "dialogue",
-   "zh_text": "あいうえおかダチッツテ{01}デ、トドナ。つネハバパ·々ビブベミメちっぞャー（ルでロ尉ど{00}·{00}！か、Mさのな、{00}{01}！@{00}M避ぬな、{00}{01}ぁ可恶、这帮家伙算什么！刚打倒就又涌上{00}来！！",
-   "zh_hex": "15161718191a1b6566676869016a026b6c6d032e6f70717204077375777a7c2c2d297e080a8230848632000400061b0213f0313302000106de001398303302000115e8c8e9b502ec14e97ae94ae835eb3ee369e808e7ece886e9d0e853e95de3e5e5bce7f300ea4ce7ece7ec0000"
+   "zh_text": "あいうえおかダチッツテ{01}デ、トドナ。つネハバパ·々ビブベミメちっぞャー（ルでロ尉ど{00}·{00}！か、Mさのな、{00}{01}！@{00}M避ぬな、{00}{01}ぁ可恶、这帮家伙到底是什么！{00}刚打倒就又涌上来！！",
+   "zh_hex": "15161718191a1b6566676869016a026b6c6d032e6f70717204077375777a7c2c2d297e080a8230848632000400061b0213f0313302000106de001398303302000115e8c8e9b502ec14e97ae94ae835e88be986ea2be369e808e7ec00e886e9d0e853e95de3e5e5bce7f3ea4ce7ece7ec0000"
   },
   {
    "jp_offset": "0x16d7",
@@ -714,8 +714,8 @@
    "jp_offset": "0x29bd",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "……不、没什么大不了的事",
-   "zh_hex": "150909e7f502ea91e369e808e91fe7f5e812eb01e8140000"
+   "zh_text": "……没、没什么{00}并没有发生什么大事",
+   "zh_hex": "150909ea9102ea91e369e80800e981ea91ea39e8bdeaede369e808e91fe8140000"
   },
   {
    "jp_offset": "0x29fa",
@@ -805,8 +805,8 @@
    "jp_offset": "0x2c74",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "那家伙真是怪物！",
-   "zh_hex": "15ec30e94ae835eb0cea2be4cbeacee7ec000000"
+   "zh_text": "那家伙简直是个怪物！！",
+   "zh_hex": "15ec30e94ae835eb3deb08ea2be7fce4cbeacee7ece7ec0000"
   },
   {
    "jp_offset": "0x2cad",

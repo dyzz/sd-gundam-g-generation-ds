@@ -1,7 +1,7 @@
 {
  "file": "_STGSP4S.bin",
  "source_size": 41516,
- "built_size": 44540,
+ "built_size": 44556,
  "edits": [
   {
    "jp_offset": "0x3b3a",
@@ -70,8 +70,8 @@
    "jp_offset": "0x49c4",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "难道是……",
-   "zh_hex": "15ec68ec2bea2b09090000"
+   "zh_text": "难道、那些家伙……",
+   "zh_hex": "15ec68ec2b02ec30e81ae94ae83509090000"
   },
   {
    "jp_offset": "0x49ea",
@@ -1267,8 +1267,8 @@
    "jp_offset": "0x88e1",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "连同隆德·贝尔队一起、向木星帝国投降",
-   "zh_hex": "15ec18e8d1ec63e9a3e7e1ebe7e959ec56e7f0ebf402e8d4ea3dea2ae978e8f5e9d7ec5e0000"
+   "zh_text": "然后、请您连同隆德·贝尔队{00}一起向木星帝国投降",
+   "zh_hex": "15eac4e8d302ebe0e4d8ec18e8d1ec63e9a3e7e1ebe7e959ec5600e7f0ebf4e8d4ea3dea2ae978e8f5e9d7ec5e0000"
   },
   {
    "jp_offset": "0x8918",

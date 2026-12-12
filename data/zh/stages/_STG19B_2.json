@@ -1,7 +1,7 @@
 {
  "file": "_STG19B_2.bin",
  "source_size": 32024,
- "built_size": 35602,
+ "built_size": 35623,
  "edits": [
   {
    "jp_offset": "0x110b",
@@ -63,15 +63,15 @@
    "jp_offset": "0x12a1",
    "jp_len": 8,
    "kind": "dialogue",
-   "zh_text": "你们……！",
-   "zh_hex": "15e847e82c0909e7ec0000"
+   "zh_text": "向你们！",
+   "zh_hex": "15e8d4e847e82ce7ec0000"
   },
   {
    "jp_offset": "0x12a9",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "认清真相！",
-   "zh_hex": "15ebd1e5c2eb0ceb09e7ec0000"
+   "zh_text": "挑明所谓的真相！",
+   "zh_hex": "15e9e6ea28e9cce70aeb01eb0ceb09e7ec0000"
   },
   {
    "jp_offset": "0x12d1",
@@ -245,8 +245,8 @@
    "jp_offset": "0x1717",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "我……我到底算是什么！？",
-   "zh_hex": "15e9c70909e9c7e88be986eb3eea2be369e808e7ec05000000000000"
+   "zh_text": "我……你说我到底是什么！？",
+   "zh_hex": "15e9c70909e847ebdfe9c7e88be986ea2be369e808e7ec0500000000"
   },
   {
    "jp_offset": "0x1749",
@@ -700,8 +700,8 @@
    "jp_offset": "0x21c2",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "……时间到了吗、看来、是你捡回了一条{00}命、穆",
-   "zh_hex": "150909ea26ec55e88be812e8d602eb0bea4c02ea2be847e52de8f1e812e7f0ea4b00e8e002eb2e00000000"
+   "zh_text": "……时间到了吗{00}看来你捡回了一条命啊、穆·拉·弗拉格",
+   "zh_hex": "150909ea26ec55e88be812e8d600eb0bea4ce847e52de8f1e812e7f0ea4be8e0e41702eb2ee7e1e9dee7e1e990e9deea5f0000"
   },
   {
    "jp_offset": "0x220e",
@@ -1001,8 +1001,8 @@
    "jp_offset": "0x28bf",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "武力解决毫无意义",
-   "zh_hex": "15ea78e894ebcce877e59dea23e9bee8090000"
+   "zh_text": "靠武力解决、什么也带不来",
+   "zh_hex": "15ec77ea78e894ebcce87702e369e808e80ee49ce7f5ea4c0000"
   },
   {
    "jp_offset": "0x28d2",

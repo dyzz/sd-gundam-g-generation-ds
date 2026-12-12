@@ -1,7 +1,7 @@
 {
  "file": "_STGSP6S.bin",
  "source_size": 36540,
- "built_size": 38018,
+ "built_size": 38031,
  "edits": [
   {
    "jp_offset": "0x17b9",
@@ -624,8 +624,8 @@
    "jp_offset": "0x268d",
    "jp_len": 12,
    "kind": "dialogue",
-   "zh_text": "正有此意",
-   "zh_hex": "15ea75ea39ea76e9be0000"
+   "zh_text": "当然、正有此意！",
+   "zh_hex": "15e996eac402ea75ea39ea76e9bee7ec0000"
   },
   {
    "jp_offset": "0x26a4",
@@ -825,8 +825,8 @@
    "jp_offset": "0x76ab",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "呼哈哈哈哈！好眼力啊、臭小子！！",
-   "zh_hex": "15e8dfe8e3e8e3e8e3e8e3e7ece92beb0de894e41702e6b1e957e938e7ece7ec0000"
+   "zh_text": "呼{01}呼哈哈哈哈哈！{00}好眼力啊、臭小子！！",
+   "zh_hex": "15e8df01e8dfe8e3e8e3e8e3e8e3e8e3e7ec00e92beb0de894e41702e6b1e957e938e7ece7ec0000"
   },
   {
    "jp_offset": "0x76cf",

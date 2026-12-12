@@ -1,7 +1,7 @@
 {
  "file": "_STGX4B.bin",
  "source_size": 37732,
- "built_size": 40406,
+ "built_size": 40429,
  "edits": [
   {
    "jp_offset": "0x13a1",
@@ -119,8 +119,8 @@
    "jp_offset": "0x172a",
    "jp_len": 12,
    "kind": "dialogue",
-   "zh_text": "什、什么……",
-   "zh_hex": "15e36902e369e80809090000"
+   "zh_text": "什、什么啊……？",
+   "zh_hex": "15e36902e369e808e4170909050000"
   },
   {
    "jp_offset": "0x1762",
@@ -455,8 +455,8 @@
    "jp_offset": "0x1fbe",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "别犟了、多蒙！",
-   "zh_hex": "15e88ae5f2e81202e91eebaae7ec000000"
+   "zh_text": "别犟了、多蒙！！",
+   "zh_hex": "15e88ae5f2e81202e91eebaae7ece7ec0000"
   },
   {
    "jp_offset": "0x1fea",
@@ -1330,8 +1330,8 @@
    "jp_offset": "0x3567",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "寻常人就驾驭不了吗？",
-   "zh_hex": "15e47de97ce822e95dec8ae798e7f5e812e8d6050000"
+   "zh_text": "也就是说、寻常人驾驭不了吗",
+   "zh_hex": "15e80ee95dea2bebdf02e47de97ce822ec8ae798e7f5e812e8d60000"
   },
   {
    "jp_offset": "0x3598",
@@ -1428,8 +1428,8 @@
    "jp_offset": "0x37ce",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "……什么呀",
-   "zh_hex": "150909e369e808e3f80000"
+   "zh_text": "……你在说什么啊",
+   "zh_hex": "150909e847e8faebdfe369e808e4170000"
   },
   {
    "jp_offset": "0x37f0",
@@ -1456,8 +1456,8 @@
    "jp_offset": "0x3838",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "OZ动向也令人在意、越早越好",
-   "zh_hex": "15e7d1e7dae898e8d4e80ee82ae822e8fae9be02ebf6e558ebf6e92b000000"
+   "zh_text": "OZ的动向也令人在意{00}还是越早越好……",
+   "zh_hex": "15e7d1e7daeb01e898e8d4e80ee82ae822e8fae9be00ec13ea2bebf6e558ebf6e92b09090000"
   },
   {
    "jp_offset": "0x38a1",

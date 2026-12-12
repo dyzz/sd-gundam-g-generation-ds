@@ -1,7 +1,7 @@
 {
  "file": "_STGX1_2.bin",
  "source_size": 47920,
- "built_size": 51385,
+ "built_size": 51401,
  "edits": [
   {
    "jp_offset": "0x12b3",
@@ -455,8 +455,8 @@
    "jp_offset": "0x1ea9",
    "jp_len": 12,
    "kind": "dialogue",
-   "zh_text": "怎么会……",
-   "zh_hex": "15e4c5e808e8360909000000"
+   "zh_text": "怎、怎么会这样……",
+   "zh_hex": "15e4c502e4c5e808e836ec14ea5c09090000"
   },
   {
    "jp_offset": "0x1ed0",
@@ -1855,8 +1855,8 @@
    "jp_offset": "0x9ca1",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "已可发射",
-   "zh_hex": "15e970e8c8e8bde9530000"
+   "zh_text": "已经可以发射了",
+   "zh_hex": "15e970eb54e8c8e82be8bde953e8120000"
   },
   {
    "jp_offset": "0x9cd1",
@@ -2016,8 +2016,8 @@
    "jp_offset": "0xa22a",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "请你随我们走",
-   "zh_hex": "15ebe0e847ec64e9c7e82cebf30000"
+   "zh_text": "就请你跟我们走吧",
+   "zh_hex": "15e95debe0e847ebf9e9c7e82cebf3e8d90000"
   },
   {
    "jp_offset": "0xa254",

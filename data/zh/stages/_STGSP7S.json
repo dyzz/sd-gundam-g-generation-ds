@@ -1,7 +1,7 @@
 {
  "file": "_STGSP7S.bin",
  "source_size": 51388,
- "built_size": 56513,
+ "built_size": 56522,
  "edits": [
   {
    "jp_offset": "0xb78",
@@ -848,8 +848,8 @@
    "jp_offset": "0x7bd6",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "哼哼哈哈哈",
-   "zh_hex": "15e40fe40fe8e3e8e3e8e30000"
+   "zh_text": "哼哼{01}哈哈哈哈哈！！",
+   "zh_hex": "15e40fe40f01e8e3e8e3e8e3e8e3e8e3e7ece7ec0000"
   },
   {
    "jp_offset": "0x7be3",

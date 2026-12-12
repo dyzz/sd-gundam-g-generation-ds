@@ -1,7 +1,7 @@
 {
  "file": "_STGSP1A.bin",
  "source_size": 34832,
- "built_size": 37571,
+ "built_size": 37586,
  "edits": [
   {
    "jp_offset": "0x150e",
@@ -819,8 +819,8 @@
    "jp_offset": "0x28f6",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "那不过是示威罢了",
-   "zh_hex": "15ec30e7f5ec0eea2beb1de934e683e812000000"
+   "zh_text": "那也不过是一种示威行动罢了",
+   "zh_hex": "15ec30e80ee7f5ec0eea2be7f0eb27eb1de934ebbbe898e683e8120000"
   },
   {
    "jp_offset": "0x290a",
@@ -980,8 +980,8 @@
    "jp_offset": "0x2ce9",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "才不是！",
-   "zh_hex": "15e4fae7f5ea2be7ec0000"
+   "zh_text": "我不是问这个！",
+   "zh_hex": "15e9c7e7f5ea2bec54ec14e7fce7ec0000"
   },
   {
    "jp_offset": "0x2cf4",

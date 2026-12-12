@@ -1,7 +1,7 @@
 {
  "file": "_STG22B.bin",
  "source_size": 65456,
- "built_size": 70387,
+ "built_size": 70401,
  "edits": [
   {
    "jp_offset": "0x1752",
@@ -203,8 +203,8 @@
    "jp_offset": "0x1c73",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "那么、作战开始！",
-   "zh_hex": "15ec30e80802e846e9c9e98ce931e7ec000000"
+   "zh_text": "那么、现在开始作战！",
+   "zh_hex": "15ec30e80802eadfe8fae98ce931e846e9c9e7ec0000"
   },
   {
    "jp_offset": "0x1ca1",
@@ -2275,8 +2275,8 @@
    "jp_offset": "0x5057",
    "jp_len": 39,
    "kind": "dialogue",
-   "zh_text": "将此成果活用于后世、是我们今后的使命",
-   "zh_hex": "15e954ea76e9c6ea52ea9ceaeee817e8d3e7f802ea2be9c7e82ce825e8d3eb01e848e8e0000000"
+   "zh_text": "接下来、将这一结果活用于后世、{00}便是我们今后的使命",
+   "zh_hex": "15e9f1e7f4ea4c02e954ec14e7f0eb55ea52ea9ceaeee817e8d3e7f80200e84cea2be9c7e82ce825e8d3eb01e848e8e00000"
   },
   {
    "jp_offset": "0x5099",
@@ -2989,8 +2989,8 @@
    "jp_offset": "0xe656",
    "jp_len": 37,
    "kind": "dialogue",
-   "zh_text": "除了这憎恨的眼与心、和开枪的手指、{00}你们一无所有！",
-   "zh_hex": "15ec60e812ec14e9c3e4d0eb01eb0de7f6e9a402e8e1e98cea53eb01aee9e40200e847e82c87ea23e9ccea3906000000000000000000000000000000000000"
+   "zh_text": "这些人有的只是这憎恨的眼与心、{00}和开枪的手指罢了！",
+   "zh_hex": "15ec14e81ae822ea39eb01e8c5ea2bec14e9c3e4d0eb01eb0de7f6e9a40200e8e1e98cea53eb01aee9e4e683e8120600000000000000000000000000000000"
   },
   {
    "jp_offset": "0xe685",

@@ -1,7 +1,7 @@
 {
  "file": "_STGSP6B.bin",
  "source_size": 36288,
- "built_size": 38708,
+ "built_size": 38714,
  "edits": [
   {
    "jp_offset": "0x17fa",
@@ -357,15 +357,15 @@
    "jp_offset": "0x2094",
    "jp_len": 39,
    "kind": "dialogue",
-   "zh_text": "而且、刚才那一战、还给了他们进军地球{00}圈的借口",
-   "zh_hex": "15eb6fe34f02e886e4faec30e7f0e9c902ec13eb56e812e828e82cec16e872e8fceae500e8f7eb01e38fe8c200000000000000"
+   "zh_text": "而且、刚才那一战还给了他们{00}让舰队开进地球圈的借口",
+   "zh_hex": "15eb6fe34f02e886e4faec30e7f0e9c9ec13eb56e812e828e82c00ebd3eb88ec56e98cec16e8fceae5e8f7eb01e38fe8c20000"
   },
   {
    "jp_offset": "0x20bb",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "若木星帝国当真露出獠牙……",
-   "zh_hex": "15e6c0ea3dea2ae978e8f5e996eb0cec72e87fe603eacb09090000"
+   "zh_text": "万一木星帝国就这样亮出獠牙……",
+   "zh_hex": "15e7f1e7f0ea3dea2ae978e8f5e95dec14ea5ce820e87fe603eacb09090000"
   },
   {
    "jp_offset": "0x20f7",
@@ -721,8 +721,8 @@
    "jp_offset": "0x73af",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "呼哈哈哈哈！好眼力啊、臭小子！！",
-   "zh_hex": "15e8dfe8e3e8e3e8e3e8e3e7ece92beb0de894e41702e6b1e957e938e7ece7ec000000000000"
+   "zh_text": "呼{01}呼哈哈哈哈哈！{00}好眼力啊、臭小子！！",
+   "zh_hex": "15e8df01e8dfe8e3e8e3e8e3e8e3e8e3e7ec00e92beb0de894e41702e6b1e957e938e7ece7ec0000"
   },
   {
    "jp_offset": "0x73ed",

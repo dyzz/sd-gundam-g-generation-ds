@@ -1,7 +1,7 @@
 {
  "file": "_STG17B.bin",
  "source_size": 41236,
- "built_size": 43789,
+ "built_size": 43808,
  "edits": [
   {
    "jp_offset": "0x114e",
@@ -481,8 +481,8 @@
    "jp_offset": "0x1cce",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "这种反复、要持续到几时才完！？",
-   "zh_hex": "15ec14eb27e8bce91b02ebc5e9e3eb5ae88be3b6ea26e4fae941e7ec050000"
+   "zh_text": "我们到底要这样反复下去、{00}到什么时候才算完！？",
+   "zh_hex": "15e9c7e82ce88be986ebc5ec14ea5ce8bce91be7f4e8b70200e88be369e808ea26e854e4faeb3ee941e7ec050000"
   },
   {
    "jp_offset": "0x1d09",
@@ -685,8 +685,8 @@
    "jp_offset": "0x2150",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "我们非走不可",
-   "zh_hex": "15e9c7e82cec76ebf3e7f5e8c80000"
+   "zh_text": "毕竟我们非走不可",
+   "zh_hex": "15e59ce656e9c7e82cec76ebf3e7f5e8c80000"
   },
   {
    "jp_offset": "0x2166",

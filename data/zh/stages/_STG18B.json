@@ -1,7 +1,7 @@
 {
  "file": "_STG18B.bin",
  "source_size": 44228,
- "built_size": 47247,
+ "built_size": 47258,
  "edits": [
   {
    "jp_offset": "0x1618",
@@ -679,8 +679,8 @@
    "jp_offset": "0x2697",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "无意向你解释",
-   "zh_hex": "15ea23e9bee8d4e847ebcce7630000"
+   "zh_text": "我无意向你解释",
+   "zh_hex": "15e9c7ea23e9bee8d4e847ebcce7630000"
   },
   {
    "jp_offset": "0x26ba",
@@ -1134,8 +1134,8 @@
    "jp_offset": "0x31d7",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "那么、杰克斯·马吉斯……",
-   "zh_hex": "15ec30e80802ea4de862ea1c04ec87e8d0ea1c0909000000"
+   "zh_text": "那么、杰克斯·马吉斯、{00}我就把你……",
+   "zh_hex": "15ec30e80802ea4de862ea1c04ec87e8d0ea1c0200e9c7e95de9d6e84709090000"
   },
   {
    "jp_offset": "0x320e",

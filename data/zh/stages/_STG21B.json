@@ -1,7 +1,7 @@
 {
  "file": "_STG21B.bin",
  "source_size": 71024,
- "built_size": 76047,
+ "built_size": 76115,
  "edits": [
   {
    "jp_offset": "0x1930",
@@ -406,8 +406,8 @@
    "jp_offset": "0x245f",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "阿兹拉埃尔理事！这样太危险了！",
-   "zh_hex": "15ec5be86ee9dee907e959e606e814e7ecec14ea5ce921e8afec61e812e7ec00000000"
+   "zh_text": "阿兹拉埃尔理事！{00}再这样下去太危险了！",
+   "zh_hex": "15ec5be86ee9dee907e959e606e814e7ec00e871ec14ea5ce7f4e8b7e921e8afec61e812e7ec0000"
   },
   {
    "jp_offset": "0x2471",
@@ -658,8 +658,8 @@
    "jp_offset": "0x2c74",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "阿兹拉埃尔理事！这样太危险了！",
-   "zh_hex": "15ec5be86ee9dee907e959e606e814e7ecec14ea5ce921e8afec61e812e7ec00000000"
+   "zh_text": "阿兹拉埃尔理事！{00}再这样下去太危险了！",
+   "zh_hex": "15ec5be86ee9dee907e959e606e814e7ec00e871ec14ea5ce7f4e8b7e921e8afec61e812e7ec0000"
   },
   {
    "jp_offset": "0x2c86",
@@ -889,8 +889,8 @@
    "jp_offset": "0x343d",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "可恶啊……！！",
-   "zh_hex": "15e8c8e9b5e4170909e7ece7ec00000000"
+   "zh_text": "唔、可恶啊啊啊……！！",
+   "zh_hex": "15e8e702e8c8e9b5e417e417e4170909e7ece7ec0000"
   },
   {
    "jp_offset": "0x344e",
@@ -1197,8 +1197,8 @@
    "jp_offset": "0x3e3e",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "唔！这点小事！",
-   "zh_hex": "15e8e7e7ecec14eac1e957e814e7ec000000"
+   "zh_text": "唔！{01}这点小事算什么！！",
+   "zh_hex": "15e8e7e7ec01ec14eac1e957e814eb3ee369e808e7ece7ec0000"
   },
   {
    "jp_offset": "0x3e7f",
@@ -1358,8 +1358,8 @@
    "jp_offset": "0x4213",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "终归是血染的宿命！！事到如今、我绝不{00}逃避！",
-   "zh_hex": "15eb53e995ea2bebbae57ceb01e94de8e0e7ece7ece814e88be92ce82502e9c7eb57e7f500ec20ec2de7ec0000000000"
+   "zh_text": "终归是血染的宿命！！{00}事到如今、我也不打算逃避！",
+   "zh_hex": "15eb53e995ea2bebbae57ceb01e94de8e0e7ece7ec00e814e88be92ce82502e9c7e80ee7f5e9d0eb3eec20ec2de7ec0000"
   },
   {
    "jp_offset": "0x4231",
@@ -1519,8 +1519,8 @@
    "jp_offset": "0x4642",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "灭绝人类！？别开玩笑了、克鲁泽！！",
-   "zh_hex": "15eabaeb57e822eb43e7ec05e88ae98ce604eb38e81202e862ec94ea97e7ece7ec00000000"
+   "zh_text": "说什么灭绝人类！？{00}别开玩笑了、克鲁泽！！",
+   "zh_hex": "15ebdfe369e808eabaeb57e822eb43e7ec0500e88ae98ce604eb38e81202e862ec94ea97e7ece7ec0000"
   },
   {
    "jp_offset": "0x465a",
@@ -1533,8 +1533,8 @@
    "jp_offset": "0x46aa",
    "jp_len": 12,
    "kind": "dialogue",
-   "zh_text": "哼、我的梦！？",
-   "zh_hex": "15e40f02e9c7eb01ea65e7ec050000"
+   "zh_text": "哼、你说是我的梦！？",
+   "zh_hex": "15e40f02e847ebdfea2be9c7eb01ea65e7ec050000"
   },
   {
    "jp_offset": "0x46b6",
@@ -1694,8 +1694,8 @@
    "jp_offset": "0x4a89",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "一旦知晓、谁都会想！想成为像你这样的{00}人！",
-   "zh_hex": "15e7f0e556eb10e56202ebe3ec35e836e4e4e7ece4e4e9c6e803e85ae847ec14ea5ceb0100e822e7ec000000"
+   "zh_text": "一旦知晓、谁都会这么想吧！{00}想成为像你这样的人！",
+   "zh_hex": "15e7f0e556eb10e56202ebe3ec35e836ec14e808e4e4e8d9e7ec00e4e4e9c6e803e85ae847ec14ea5ceb01e822e7ec0000"
   },
   {
    "jp_offset": "0x4aa5",
@@ -1750,8 +1750,8 @@
    "jp_offset": "0x4c29",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "谁也不懂！！",
-   "zh_hex": "15ebe3e80ee7f5e4f0e7ece7ec0000"
+   "zh_text": "谁都不会懂的！！",
+   "zh_hex": "15ebe3ec35e7f5e836e4f0eb01e7ece7ec0000"
   },
   {
    "jp_offset": "0x4c67",
@@ -1911,8 +1911,8 @@
    "jp_offset": "0x506e",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "那件兵器名为创世纪、{00}是巨型伽马射线激光装置",
-   "zh_hex": "15ec30e82dcee8ece8d2e803e887e7f8eb4d0200ea2be96ee906e83cec87aceb51eab7e861ebc2eb65000000000000"
+   "zh_text": "那件兵器名为创世纪、{00}据说是巨型伽马射线激光照射装置",
+   "zh_hex": "15ec30e82dcee8ece8d2e803e887e7f8eb4d0200e9edebdfea2be96ee906e83cec87aceb51eab7e861eac5e953ebc2eb650000"
   },
   {
    "jp_offset": "0x50a6",
@@ -2765,8 +2765,8 @@
    "jp_offset": "0xfe64",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "再说、必要时正义高达的自爆装置也能派{00}上用场",
-   "zh_hex": "15e871ebdf02e9a5ebc5ea26ea75e809ec8fec0deb01abeac7ebc2eb65e80eeb7cea9d00b2d8e8fd0000000000"
+   "zh_text": "而且、真到了紧要关头、{00}正义高达的自爆装置应该也能派上用场",
+   "zh_hex": "15eb6fe34f02eb0ce88be812eb4aebc5e868e9240200ea75e809ec8fec0deb01abeac7ebc2eb65e985ebdce80eeb7cea9db2d8e8fd0000"
   },
   {
    "jp_offset": "0xfeaf",
@@ -2842,8 +2842,8 @@
    "jp_offset": "0x10089",
    "jp_len": 38,
    "kind": "dialogue",
-   "zh_text": "若目标是宇宙构造物倒还好……一旦射向{00}地面便是大惨剧",
-   "zh_hex": "15e6c0eb07ea59ea2be93ee944ea50ec28eacee853ec13e92b0909e7f0e556e953e8d400e8fcec78e84cea2be91fe4e0e8910000000000000000000000"
+   "zh_text": "若目标是宇宙中的构造物倒还好……{00}一旦射向地面、便是一场大惨剧",
+   "zh_hex": "15e6c0eb07ea59ea2be93ee944e7fdeb01ea50ec28eacee853ec13e92b090900e7f0e556e953e8d4e8fcec7802e84cea2be7f0e8fde91fe4e0e8910000"
   },
   {
    "jp_offset": "0x100af",
@@ -2961,8 +2961,8 @@
    "jp_offset": "0x10394",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "再说、必要时正义高达的自爆装置也能派{00}上用场",
-   "zh_hex": "15e871ebdf02e9a5ebc5ea26ea75e809ec8fec0deb01abeac7ebc2eb65e80eeb7cea9d00b2d8e8fd0000000000"
+   "zh_text": "而且、真到了紧要关头、{00}正义高达的自爆装置应该也能派上用场",
+   "zh_hex": "15eb6fe34f02eb0ce88be812eb4aebc5e868e9240200ea75e809ec8fec0deb01abeac7ebc2eb65e985ebdce80eeb7cea9db2d8e8fd0000"
   },
   {
    "jp_offset": "0x103df",

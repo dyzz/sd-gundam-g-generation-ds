@@ -234,6 +234,9 @@ Editorial:
   record and the file's `built_size` up to the 0x13400 cap. 2026-12-12: 354 lines that the
   old budget had compressed were rewritten from the JP this way (found by comparing each
   line with the recomp's unconstrained zh-Hans: 783 at ≤70% of its length, the rest kept).
+  Second pass the same day: 715 more candidates (<75% of the recomp, or <85% with an old
+  budget slack of ≤3 B and <55% of the JP's length; credit cards excluded), 186 rewritten.
+  `_STG21A` is left with 70 B under the cap.
 * Barks and cut-in quotes are not byte-bound either: `build/rewrite_lines.py check "…"`
   tests a line (glyphs, pages of 2 × 18 codes split by `{00}。` / `{00}{02}`, the old
   line's other escapes such as the weapon insert kept) and `apply rewrites.json` writes

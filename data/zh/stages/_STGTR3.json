@@ -1,7 +1,7 @@
 {
  "file": "_STGTR3.bin",
  "source_size": 19788,
- "built_size": 20425,
+ "built_size": 20439,
  "edits": [
   {
    "jp_offset": "0x109e",
@@ -126,8 +126,8 @@
    "jp_offset": "0x12d6",
    "jp_len": 37,
    "kind": "dialogue",
-   "zh_text": "部分『ID指令』会影响整个指挥范围、",
-   "zh_hex": "15ec34e8830ce7cbe7c6e9e4e82a0de836e99ae8e4ea12e7fce9e4e9e7eb94e8f4020000"
+   "zh_text": "此外、部分『ID指令』会影响{00}指挥范围内的全部单位、",
+   "zh_hex": "15ea76e91d02ec34e8830ce7cbe7c6e9e4e82a0de836e99ae8e400e9e4e9e7eb94e8f4e86feb01e864ec34e8a9e83e020000"
   },
   {
    "jp_offset": "0x12fb",

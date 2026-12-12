@@ -1,7 +1,7 @@
 {
  "file": "_STG24A.bin",
  "source_size": 50712,
- "built_size": 53532,
+ "built_size": 53555,
  "edits": [
   {
    "jp_offset": "0x1765",
@@ -497,8 +497,8 @@
    "jp_offset": "0x2570",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "对、只要有父亲造的V2高达……！",
-   "zh_hex": "15e95002e8c5ebc5ea39e5eae821ec28eb01e7d7e7bbec8fec0d0909e7ec000000000000"
+   "zh_text": "对了、只要有父亲为我造的{00}V2高达……！",
+   "zh_hex": "15e950e81202e8c5ebc5ea39e5eae821e803e9c7ec28eb0100e7d7e7bbec8fec0d0909e7ec0000"
   },
   {
    "jp_offset": "0x25bc",
@@ -1267,8 +1267,8 @@
    "jp_offset": "0x9aca",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "绝不会再让那家伙和瑟拉的悲剧重演！！",
-   "zh_hex": "15eb57e7f5e836e871ebd3ec30e94ae835e8e1eae9e9deeb01e9b9e891ec3deab506060000000000"
+   "zh_text": "我绝不会再让那家伙的……{00}像瑟拉那样的悲剧重演！！",
+   "zh_hex": "15e9c7eb57e7f5e836e871ebd3ec30e94ae835eb01090900e85aeae9e9deec30ea5ceb01e9b9e891ec3deab506060000"
   },
   {
    "jp_offset": "0x9ae8",
@@ -1624,8 +1624,8 @@
    "jp_offset": "0xa3f3",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "今后我们月之民、也愿作为良邻、{00}全力相助",
-   "zh_hex": "15e825e8d3e9c7e82cea38e80aea8602e80ee4e9e846e803eb8be75f0200e864e894eb09e89900000000"
+   "zh_text": "当然、我们月之民今后也会作为良邻、{00}不遗余力地协助",
+   "zh_hex": "15e996eac402e9c7e82cea38e80aea86e825e8d3e80ee836e846e803eb8be75f0200e7f5ec2ce844e894e8fce3d6e8990000"
   },
   {
    "jp_offset": "0xa436",
@@ -1722,8 +1722,8 @@
    "jp_offset": "0xa6bf",
    "jp_len": 34,
    "kind": "dialogue",
-   "zh_text": "只是为今后也能维持和平、想借诸位之力{00}罢了",
-   "zh_hex": "15e8c5ea2be803e825e8d3e80eeb7ceb5ce9e3e8e1e97f02e4e4e38fe702e83ee80ae89400e683e8120000000000000000"
+   "zh_text": "我们只是为了今后也能维持和平、{00}想借助诸位的力量罢了",
+   "zh_hex": "15e9c7e82ce8c5ea2be803e812e825e8d3e80eeb7ceb5ce9e3e8e1e97f0200e4e4e38fe899e702e83eeb01e894ec3fe683e8120000"
   },
   {
    "jp_offset": "0xa6eb",

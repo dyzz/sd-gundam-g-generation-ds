@@ -1,7 +1,7 @@
 {
  "file": "_STG13A.bin",
  "source_size": 59480,
- "built_size": 65361,
+ "built_size": 65375,
  "edits": [
   {
    "jp_offset": "0x1354",
@@ -1169,8 +1169,8 @@
    "jp_offset": "0x3213",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "通告各部队！",
-   "zh_hex": "15ec26e3fae8ceec34ec56e7ec0000"
+   "zh_text": "那么、通告各部队！",
+   "zh_hex": "15ec30e80802ec26e3fae8ceec34ec56e7ec0000"
   },
   {
    "jp_offset": "0x3222",
@@ -1288,8 +1288,8 @@
    "jp_offset": "0x361a",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "外表虽是个年幼少女、实则堪称一种生体{00}零件……",
-   "zh_hex": "15e91debbdebb3ea2be7fce980e4a0e958e92a02e947e885e43fe64ae7f0eb27eaede84200ec6de82d09090000000000000000"
+   "zh_text": "外表虽是个年幼少女、{00}实际上该说是一种生体零件……",
+   "zh_hex": "15e91debbdebb3ea2be7fce980e4a0e958e92a0200e947ec5ce7f3ebdcebdfea2be7f0eb27eaede842ec6de82d090900000000"
   },
   {
    "jp_offset": "0x3656",
@@ -1820,8 +1820,8 @@
    "jp_offset": "0xac06",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "唔哇、我……我岂能在这种地方完蛋……",
-   "zh_hex": "15e8e7e40802e9c70909e9c7e48ceb7ce8faec14eb27e8fcea1ee941e6d8090900000000000000"
+   "zh_text": "我、我……{00}岂是会在这种地方完蛋的男人……",
+   "zh_hex": "15e9c702e9c7090900e48cea2be836e8faec14eb27e8fcea1ee941e6d8eb01eaf4e82209090000"
   },
   {
    "jp_offset": "0xac52",
@@ -2702,8 +2702,8 @@
    "jp_offset": "0xc24f",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "松永阁下说得对",
-   "zh_hex": "15ea4eea88e774e7f4ebdfe9a0e950000000"
+   "zh_text": "确实正如松永阁下所言啊",
+   "zh_hex": "15eb17e947ea75e92cea4eea88e774e7f4e9ccebcde4170000"
   },
   {
    "jp_offset": "0xc261",
@@ -3031,8 +3031,8 @@
    "jp_offset": "0xc9ca",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "这些装备……",
-   "zh_hex": "15ec14e81aebc2e91a09090000"
+   "zh_text": "这么多装备……",
+   "zh_hex": "15ec14e808e91eebc2e91a09090000"
   },
   {
    "jp_offset": "0xc9d7",

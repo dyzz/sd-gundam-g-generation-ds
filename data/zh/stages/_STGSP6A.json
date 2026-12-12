@@ -1,7 +1,7 @@
 {
  "file": "_STGSP6A.bin",
  "source_size": 39928,
- "built_size": 41744,
+ "built_size": 41754,
  "edits": [
   {
    "jp_offset": "0x1822",
@@ -378,8 +378,8 @@
    "jp_offset": "0x578b",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "哈哈哈哈哈哈！看穿了啊、小子！！",
-   "zh_hex": "15e8e3e8e3e8e3e8e3e8e3e8e3e7eceb0beb31e812e41702e957e938e7ece7ec0000"
+   "zh_text": "呼{01}呼哈哈哈哈哈！{00}好眼力啊、臭小子！！",
+   "zh_hex": "15e8df01e8dfe8e3e8e3e8e3e8e3e8e3e7ec00e92beb0de894e41702e6b1e957e938e7ece7ec0000"
   },
   {
    "jp_offset": "0x57c9",
@@ -1323,8 +1323,8 @@
    "jp_offset": "0x9460",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "只能战了……",
-   "zh_hex": "15e8c5eb7ce9c9e81209090000"
+   "zh_text": "只能……战斗了呢",
+   "zh_hex": "15e8c5eb7c0909e9c9ea16e812e3fd0000"
   },
   {
    "jp_offset": "0x946d",

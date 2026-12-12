@@ -1,7 +1,7 @@
 {
  "file": "_STGSP7B.bin",
  "source_size": 52604,
- "built_size": 57085,
+ "built_size": 57129,
  "edits": [
   {
    "jp_offset": "0x178a",
@@ -952,8 +952,8 @@
    "jp_offset": "0x7f2e",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "哼哼哈哈哈",
-   "zh_hex": "15e40fe40fe8e3e8e3e8e30000"
+   "zh_text": "哼哼{01}哈哈哈哈哈！！",
+   "zh_hex": "15e40fe40f01e8e3e8e3e8e3e8e3e8e3e7ece7ec0000"
   },
   {
    "jp_offset": "0x7f3b",
@@ -1155,8 +1155,8 @@
    "jp_offset": "0x83d1",
    "jp_len": 14,
    "kind": "dialogue",
-   "zh_text": "他们竟……！",
-   "zh_hex": "15e828e82ce6560909e7ec000000"
+   "zh_text": "可那些家伙竟然……！！",
+   "zh_hex": "15e8c8ec30e81ae94ae835e656eac40909e7ece7ec0000"
   },
   {
    "jp_offset": "0x83df",
@@ -1519,8 +1519,8 @@
    "jp_offset": "0x904d",
    "jp_len": 12,
    "kind": "dialogue",
-   "zh_text": "随时欢迎",
-   "zh_hex": "15ec64ea26e58fe749000000"
+   "zh_text": "到时候、欢迎你们来",
+   "zh_hex": "15e88bea26e85402e58fe749e847e82cea4c0000"
   },
   {
    "jp_offset": "0x907e",
@@ -1652,8 +1652,8 @@
    "jp_offset": "0x941a",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "接下来要忙着收拾局面、有阵子怕是见不{00}上面了……",
-   "zh_hex": "15e9f1e7f4ea4cebc5e4c2e629ea05e524e961ec7802ea39e777e938e4c6ea2bebc6e7f500e7f3ec78e8120909000000"
+   "zh_text": "虽然接下来要忙着收拾局面、{00}有好一阵子怕是见不到面了……",
+   "zh_hex": "15ebb3eac4e9f1e7f4ea4cebc5e4c2e629ea05e524e961ec780200ea39e92be7f0e777e938e4c6ea2bebc6e7f5e88bec78e81209090000"
   },
   {
    "jp_offset": "0x9445",
@@ -2338,8 +2338,8 @@
    "jp_offset": "0xb6b3",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "各位……多关照",
-   "zh_hex": "15e8cee83e0909e91ee868eac50000"
+   "zh_text": "各位、还请……多多关照",
+   "zh_hex": "15e8cee83e02ec13ebe00909e91ee91ee868eac50000"
   },
   {
    "jp_offset": "0xb6f1",
@@ -2373,8 +2373,8 @@
    "jp_offset": "0xb84b",
    "jp_len": 14,
    "kind": "dialogue",
-   "zh_text": "真的……好吗？",
-   "zh_hex": "15eb0ceb010909e92be8d6050000"
+   "zh_text": "真的……这样好吗？",
+   "zh_hex": "15eb0ceb010909ec14ea5ce92be8d6050000"
   },
   {
    "jp_offset": "0xb8c6",

@@ -1,7 +1,7 @@
 {
  "file": "_STG06.bin",
  "source_size": 59668,
- "built_size": 62637,
+ "built_size": 62639,
  "edits": [
   {
    "jp_offset": "0x16f5",
@@ -609,8 +609,8 @@
    "jp_offset": "0x287c",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "强尼莱汀……我……",
-   "zh_hex": "15e994e95feb9fea8909098b090900000000"
+   "zh_text": "强尼……莱汀……我……",
+   "zh_hex": "15e994e95f0909eb9fea8909098b09090000"
   },
   {
    "jp_offset": "0x28ac",
@@ -2625,8 +2625,8 @@
    "jp_offset": "0xdb5f",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "新人类竟连这事都知道？",
-   "zh_hex": "15ea1db4eb43e656ec18ec14a9ec35eb10ec2b0500000000"
+   "zh_text": "新人类连这种事都能知道吗？",
+   "zh_hex": "15ea1db4eb43ec18ec14eb27a9ec35eb7ceb10ec2be8d6050000"
   },
   {
    "jp_offset": "0xdb94",

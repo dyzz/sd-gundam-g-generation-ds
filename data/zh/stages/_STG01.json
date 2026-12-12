@@ -1,7 +1,7 @@
 {
  "file": "_STG01.bin",
  "source_size": 41784,
- "built_size": 45348,
+ "built_size": 45361,
  "edits": [
   {
    "jp_offset": "0x1251",
@@ -959,8 +959,8 @@
    "jp_offset": "0x2818",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "看来是被瓦肯那家伙摆了一道",
-   "zh_hex": "15eb0bd9ea2bebbfeaeceb74ec30e94ae835e540e81287ec2b00000000000000"
+   "zh_text": "看来是被那个叫瓦肯的家伙摆了一道",
+   "zh_hex": "15eb0bd9ea2bebbfec30e7fce8c6eaeceb74eb01e94ae835e540e81287ec2b0000"
   },
   {
    "jp_offset": "0x2831",
@@ -1554,8 +1554,8 @@
    "jp_offset": "0x362e",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "完全没问题",
-   "zh_hex": "15e941e864ea91ec54ec830000"
+   "zh_text": "……完全没问题",
+   "zh_hex": "150909e941e864ea91ec54ec830000"
   },
   {
    "jp_offset": "0x3656",
@@ -1603,8 +1603,8 @@
    "jp_offset": "0x3704",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "确认吗？",
-   "zh_hex": "15eb17ebd1e8d605000000"
+   "zh_text": "您要确认吗？",
+   "zh_hex": "15e4d8ebc5eb17ebd1e8d6050000"
   },
   {
    "jp_offset": "0x371c",
@@ -2086,8 +2086,8 @@
    "jp_offset": "0x95ca",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "唔哇啊啊！",
-   "zh_hex": "15e8e7e408e417e417e7ec0000"
+   "zh_text": "呜、呜哇啊啊啊！！",
+   "zh_hex": "15e3fc02e3fce408e417e417e417e7ece7ec0000"
   },
   {
    "jp_offset": "0x9606",

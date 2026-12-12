@@ -1,7 +1,7 @@
 {
  "file": "_STG20A.bin",
  "source_size": 72052,
- "built_size": 76776,
+ "built_size": 76830,
  "edits": [
   {
    "jp_offset": "0x1780",
@@ -28,8 +28,8 @@
    "jp_offset": "0x189e",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "绝不可能！我方的情报管理万无一失！！",
-   "zh_hex": "15eb57e7f5e8c8eb7ce7ece9c7ea1eeb01e9bae9daeb3fe606e7f1ea23e7f0e923e7ece7ec00000000"
+   "zh_text": "那才更不可能！{00}我方的情报管理理应万无一失！！",
+   "zh_hex": "15ec30e4faea35e7f5e8c8eb7ce7ec00e9c7ea1eeb01e9bae9daeb3fe606e606e985e7f1ea23e7f0e923e7ece7ec0000"
   },
   {
    "jp_offset": "0x18d6",
@@ -637,8 +637,8 @@
    "jp_offset": "0x2793",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "这是……蕾柯亚·朗特吗？",
-   "zh_hex": "15ec14ea2b0909ebacea57e819e7e1ea3aead0e8d60500000000"
+   "zh_text": "这是……蕾柯亚·朗特干的？",
+   "zh_hex": "15ec14ea2b0909ebacea57e819e7e1ea3aead0e97eeb01050000"
   },
   {
    "jp_offset": "0x27c8",
@@ -889,8 +889,8 @@
    "jp_offset": "0x2dc9",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "为何退不了！？",
-   "zh_hex": "15e803e843ec1ee7f5e812e7ec05000000"
+   "zh_text": "退不了……这是为什么！？",
+   "zh_hex": "15ec1ee7f5e8120909ec14ea2be803e369e808e7ec050000"
   },
   {
    "jp_offset": "0x2dfb",
@@ -1232,8 +1232,8 @@
    "jp_offset": "0x36a8",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "只要打倒奥古、这份难受就会消失吗？",
-   "zh_hex": "15e8c5ebc5e9d0e853e929e8c302ec14e830ec68e3e8e95de836eaa7e923e8d605000000"
+   "zh_text": "只、只要打倒奥古、{00}这种难受的感觉就会消失吗？",
+   "zh_hex": "15e8c502e8c5ebc5e9d0e853e929e8c30200ec14eb27ec68e3e8eb01e9c0ebcae95de836eaa7e923e8d6050000"
   },
   {
    "jp_offset": "0x36df",
@@ -1491,8 +1491,8 @@
    "jp_offset": "0x3c24",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "我们是姐妹啊",
-   "zh_hex": "15e9c7e82cea2be932e92ee417000000"
+   "zh_text": "因为我们是姐妹啊",
+   "zh_hex": "15e8f2e803e9c7e82cea2be932e92ee4170000"
   },
   {
    "jp_offset": "0x3c59",
@@ -1547,8 +1547,8 @@
    "jp_offset": "0x3d6b",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "我也陪着你、普露兹、{00}今后两人就在一起了哦",
-   "zh_hex": "158be80ee77ae629e84702ea2fec72e86e0200a2e8d3e351b4e95de8fa87ebf4e812e40d00000000000000"
+   "zh_text": "我也陪着你、普露兹、{00}以后我们两个就在一起了、对吧？",
+   "zh_hex": "158be80ee77ae629e84702ea2fec72e86e0200e82be8d3e9c7e82ce351e7fce95de8fa87ebf4e81202e950e8d9050000"
   },
   {
    "jp_offset": "0x3dab",
@@ -1764,8 +1764,8 @@
    "jp_offset": "0x4206",
    "jp_len": 35,
    "kind": "dialogue",
-   "zh_text": "如此拘泥于眼前的你、{00}没有引领世界的资格",
-   "zh_hex": "15e92cea76e51ae5b0e817eb0de88feb01e8470200ea91ea39e98fec82e7f8eaf6eb01ebeeea5f00000000"
+   "zh_text": "如此拘泥于眼前之事的你、{00}看来没有引领世界的资格",
+   "zh_hex": "15e92cea76e51ae5b0e817eb0de88fe80ae814eb01e8470200eb0bea4cea91ea39e98fec82e7f8eaf6eb01ebeeea5f0000"
   },
   {
    "jp_offset": "0x4229",
@@ -2730,8 +2730,8 @@
    "jp_offset": "0x58d0",
    "jp_len": 37,
    "kind": "dialogue",
-   "zh_text": "无数涌来的部队中、不知哪支带着核……{00}棘手",
-   "zh_hex": "15ea23ea11e5bcea4ceb01ec34ec56e7fd02e7f5eb10e40eea04e49ce629ea5d090900e583e9ce00000000"
+   "zh_text": "无数涌来的部队中、不知哪支带着核……{00}真棘手啊",
+   "zh_hex": "15ea23ea11e5bcea4ceb01ec34ec56e7fd02e7f5eb10e40eea04e49ce629ea5d090900eb0ce583e9cee4170000"
   },
   {
    "jp_offset": "0x58f5",
@@ -2793,8 +2793,8 @@
    "jp_offset": "0x5aab",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "阿尔黛西亚！你怎么在这！？",
-   "zh_hex": "15ec5be959ec9eebc4e819e7ece847e4c5e808e8faec14e7ec0500000000"
+   "zh_text": "唔！{01}阿尔黛西亚！！{00}你怎么会在这里！？",
+   "zh_hex": "15e8e7e7ec01ec5be959ec9eebc4e819e7ece7ec00e847e4c5e808e836e8faec14ec3ce7ec050000"
   },
   {
    "jp_offset": "0x5ad7",
@@ -3227,8 +3227,8 @@
    "jp_offset": "0x6608",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "这次轮到我了",
-   "zh_hex": "15ec14ea71ec01e88be9c7e8120000"
+   "zh_text": "所以、这次轮到我了",
+   "zh_hex": "15e9cce82b02ec14ea71ec01e88be9c7e8120000"
   },
   {
    "jp_offset": "0x6638",

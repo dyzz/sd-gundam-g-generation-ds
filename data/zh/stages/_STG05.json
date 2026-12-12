@@ -1,7 +1,7 @@
 {
  "file": "_STG05.bin",
  "source_size": 73388,
- "built_size": 76446,
+ "built_size": 76505,
  "edits": [
   {
    "jp_offset": "0x3f2",
@@ -238,15 +238,15 @@
    "jp_offset": "0x1b66",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "能与真红闪电并肩作战、是我的荣幸",
-   "zh_hex": "15eb7ce7f6eb0ceb4bec52eaf3e981e69de846e9c902ea2be9c7eb01eb9ae49e0000"
+   "zh_text": "彼此彼此、能与真红闪电并肩作战、{00}是我的荣幸",
+   "zh_hex": "15e4b8ea76e4b8ea7602eb7ce7f6eb0ceb4bec52eaf3e981e69de846e9c90200ea2be9c7eb01eb9ae49e0000"
   },
   {
    "jp_offset": "0x1b7d",
    "jp_len": 9,
    "kind": "dialogue",
-   "zh_text": "请关照",
-   "zh_hex": "15ebe0e868eac50000"
+   "zh_text": "请多关照",
+   "zh_hex": "15ebe0e91ee868eac50000"
   },
   {
    "jp_offset": "0x1bab",
@@ -763,8 +763,8 @@
    "jp_offset": "0x2ae4",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "该讨伐的敌人、就在那座要塞中！！",
-   "zh_hex": "15ebdcebd2e832eb01ea0be82202e95de8faec30e98aebc5e911e7fde7ece7ec0000"
+   "zh_text": "我们该讨伐的敌人、就在那座要塞中！！",
+   "zh_hex": "15e9c7e82cebdcebd2e832eb01ea0be82202e95de8faec30e98aebc5e911e7fde7ece7ec0000"
   },
   {
    "jp_offset": "0x2b41",
@@ -784,8 +784,8 @@
    "jp_offset": "0x2b78",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "你这么说啊",
-   "zh_hex": "15e847ec14e808ebdfe4170000"
+   "zh_text": "……你是这么说的啊",
+   "zh_hex": "150909e847ea2bec14e808ebdfeb01e4170000"
   },
   {
    "jp_offset": "0x2bc7",
@@ -1064,8 +1064,8 @@
    "jp_offset": "0x31af",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "什么！不下令弃舰、就要全灭！？",
-   "zh_hex": "15e369e808e7ece7f5e7f4e82ae98deb8802e95debc5e864eabae7ec050000"
+   "zh_text": "……什么！不下令弃舰、就要全灭！？",
+   "zh_hex": "150909e369e808e7ece7f5e7f4e82ae98deb8802e95debc5e864eabae7ec050000"
   },
   {
    "jp_offset": "0x31c6",
@@ -1309,8 +1309,8 @@
    "jp_offset": "0x377e",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "就是这样",
-   "zh_hex": "15e95dea2bec14ea5c0000"
+   "zh_text": "……就是这么回事",
+   "zh_hex": "150909e95dea2bec14e808e8f1e8140000"
   },
   {
    "jp_offset": "0x3793",
@@ -1813,8 +1813,8 @@
    "jp_offset": "0x435c",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "你懂吧、哈曼？",
-   "zh_hex": "15e847e4f0e8d902e8e3ea36050000"
+   "zh_text": "你能体谅我吧、哈曼？",
+   "zh_hex": "15e847eb7ce842e704e9c7e8d902e8e3ea36050000"
   },
   {
    "jp_offset": "0x4389",
@@ -2198,8 +2198,8 @@
    "jp_offset": "0x4cc2",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "这战场上……难道没有爱娜吗……",
-   "zh_hex": "15ec14e9c9e8fdb20909ec68ec2bea91ea39eac9e935e8d60909000000"
+   "zh_text": "爱娜没有出现在这个战场上吗……",
+   "zh_hex": "15eac9e935ea91ea39e87feadfe8faec14e7fce9c9e8fdb2e8d609090000"
   },
   {
    "jp_offset": "0x4cd9",
@@ -2289,8 +2289,8 @@
    "jp_offset": "0x4f0f",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "我看不会",
-   "zh_hex": "15e9c7eb0be7f5e8360000"
+   "zh_text": "……我可不这么认为",
+   "zh_hex": "150909e9c7e8c8e7f5ec14e808ebd1e8030000"
   },
   {
    "jp_offset": "0x4f35",
@@ -2324,8 +2324,8 @@
    "jp_offset": "0x5018",
    "jp_len": 12,
    "kind": "dialogue",
-   "zh_text": "哼、别说笑",
-   "zh_hex": "15e40f02e88aebdfeb380000"
+   "zh_text": "哼……别开玩笑了",
+   "zh_hex": "15e40f0909e88ae98ce604eb38e8120000"
   },
   {
    "jp_offset": "0x5045",
@@ -2772,8 +2772,8 @@
    "jp_offset": "0x5b4e",
    "jp_len": 35,
    "kind": "dialogue",
-   "zh_text": "雷比尔已死、此战若能立功、我们的地位{00}便更稳固",
-   "zh_hex": "15ec6eea84e959e970a702ea76e9c9e6c0eb7ceb33e895028be82ceb01bfe83e00e84cea35eb2de4330000000000"
+   "zh_text": "如今雷比尔也已战死、{00}若在此立下战果、我们的地位便能更稳固",
+   "zh_hex": "15e92ce825ec6eea84e959e80ee970e9c9a70200e6c0e8faea76eb33e7f4e9c9ea52028be82ceb01bfe83ee84ceb7cea35eb2de4330000"
   },
   {
    "jp_offset": "0x5b8f",

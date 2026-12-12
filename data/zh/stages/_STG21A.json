@@ -1,7 +1,7 @@
 {
  "file": "_STG21A.bin",
  "source_size": 76284,
- "built_size": 78671,
+ "built_size": 78778,
  "edits": [
   {
    "jp_offset": "0x16c8",
@@ -154,8 +154,8 @@
    "jp_offset": "0x1b13",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "很是遗憾、恕难从命啊、迪安娜女王！",
-   "zh_hex": "15e4baea2bec2ce4ef02e4cfec68e826e8e0e41702ec1ae940e935e92aeadce7ec0000"
+   "zh_text": "很遗憾、您这番话{00}恕我难以从命啊、迪安娜女王！",
+   "zh_hex": "15e4baec2ce4ef02e4d8ec14e610e6fc00e4cfe9c7ec68e82be826e8e0e41702ec1ae940e935e92aeadce7ec0000"
   },
   {
    "jp_offset": "0x1b4f",
@@ -266,8 +266,8 @@
    "jp_offset": "0x1db7",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "定要打倒它！办法是有的！！",
-   "zh_hex": "15e945ebc5e9d0e853e93de7ece3c8ea93ea2bea39eb01e7ece7ec0000"
+   "zh_text": "我一定会打倒它！办法是有的！！",
+   "zh_hex": "15e9c7e7f0e945e836e9d0e853e93de7ece3c8ea93ea2bea39eb01e7ece7ec0000"
   },
   {
    "jp_offset": "0x1df5",
@@ -392,8 +392,8 @@
    "jp_offset": "0x209b",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "区区一两架MS、用ν高达击落！",
-   "zh_hex": "15e8a3e8a3e7f0e351ea54e7cfe7d402eaeee7e3ec8fec0de880eba6e7ec0000"
+   "zh_text": "区区一两架MS！{00}我就用ν高达把它击落！",
+   "zh_hex": "15e8a3e8a3e7f0e351ea54e7cfe7d4e7ec00e9c7e95deaeee7e3ec8fec0de9d6e93de880eba6e7ec0000"
   },
   {
    "jp_offset": "0x20dd",
@@ -413,8 +413,8 @@
    "jp_offset": "0x214d",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "那叫倒X的MS、是危险之物！",
-   "zh_hex": "15ec30e8c6e853e7d9eb01e7cfe7d402ea2be8afec61e80aeacee7ec0000"
+   "zh_text": "那架叫倒X的MS、{00}是很危险的东西！",
+   "zh_hex": "15ec30ea54e8c6e853e7d9eb01e7cfe7d40200ea2be4bae8afec61eb01e7faebc4e7ec0000"
   },
   {
    "jp_offset": "0x2166",
@@ -735,8 +735,8 @@
    "jp_offset": "0x2953",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "这种死法、满足吗！？谁会高兴！？",
-   "zh_hex": "15ec14eb27ea7aea9302e5d1e72ce8d6e7ec05ebe3e836ec8fe869e7ec050000"
+   "zh_text": "这种死法、你满意吗！？谁会高兴啊！？",
+   "zh_hex": "15ec14eb27ea7aea9302e847e5d1e9bee8d6e7ec05ebe3e836ec8fe869e417e7ec050000"
   },
   {
    "jp_offset": "0x2971",
@@ -805,8 +805,8 @@
    "jp_offset": "0x2aa8",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "……全都把本小姐当成傻子！",
-   "zh_hex": "150909e864ec35e9d6ea40e957e932e996e9c6e39ce938e7ec0000"
+   "zh_text": "……你们全都把本小姐当傻瓜耍啊啊！",
+   "zh_hex": "150909e847e82ce864ec35e9d6ea40e957e932e996e39ceaebe68ee417e417e7ec0000"
   },
   {
    "jp_offset": "0x2af1",
@@ -840,8 +840,8 @@
    "jp_offset": "0x2b9e",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "哦！竟敢露面啊！哈利·奥德！！",
-   "zh_hex": "15e40d06e656e54fec72ec78e41706e8e3e88904e929e9a306060000"
+   "zh_text": "哦！{01}你还真敢出来啊！{00}哈利·奥德啊啊！",
+   "zh_hex": "15e40d0601e847ec13eb0ce54fe87fea4ce4170600e8e3e88904e929e9a3e417e417060000"
   },
   {
    "jp_offset": "0x2bdf",
@@ -1036,8 +1036,8 @@
    "jp_offset": "0x30a2",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "卡、卡迪珍娜！？",
-   "zh_hex": "15e8ac02e8acec1aeae2e935e7ec050000"
+   "zh_text": "卡、卡迪珍娜……！？",
+   "zh_hex": "15e8ac02e8acec1aeae2e9350909e7ec050000"
   },
   {
    "jp_offset": "0x30ca",
@@ -1141,8 +1141,8 @@
    "jp_offset": "0x3333",
    "jp_len": 10,
    "kind": "dialogue",
-   "zh_text": "真可怜的人！",
-   "zh_hex": "15eb0ce8c8e4c8eb01e822e7ec0000"
+   "zh_text": "真是个可怜的人……！",
+   "zh_hex": "15eb0cea2be7fce8c8e4c8eb01e8220909e7ec0000"
   },
   {
    "jp_offset": "0x333d",
@@ -1246,8 +1246,8 @@
    "jp_offset": "0x356a",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "敌战力全灭！金卡拉姆舰队也已驱逐！",
-   "zh_hex": "15ea0be9c9e894e864eabae7ecec40e8ace9dee930eb88ec56e80ee970e79ae751e7ec0000"
+   "zh_text": "敌方战力已歼灭！{00}金卡拉姆舰队也已彻底驱逐！",
+   "zh_hex": "15ea0bea1ee9c9e894e970e597eabae7ec00ec40e8ace9dee930eb88ec56e80ee970e99be986e79ae751e7ec0000"
   },
   {
    "jp_offset": "0x359d",
@@ -1267,8 +1267,8 @@
    "jp_offset": "0x35e4",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "啊哈哈哈！",
-   "zh_hex": "15e417e8e3e8e3e8e3e7ec0000"
+   "zh_text": "啊哈哈哈哈哈哈！！",
+   "zh_hex": "15e417e8e3e8e3e8e3e8e3e8e3e8e3e7ece7ec0000"
   },
   {
    "jp_offset": "0x3616",
@@ -1904,8 +1904,8 @@
    "jp_offset": "0x44aa",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "见你这决意、我也下定决心了",
-   "zh_hex": "15ebc6e847ec14e877e9be02e9c7e80ee7f4e945e877e9a4e8120000"
+   "zh_text": "看到你的决意、{00}我也终于下定了决心",
+   "zh_hex": "15eb0be88be847eb01e877e9be0200e9c7e80eeb53e817e7f4e945e812e877e9a40000"
   },
   {
    "jp_offset": "0x44c5",
@@ -2044,8 +2044,8 @@
    "jp_offset": "0xf816",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "哈哈！好力量啊、基拉·大和！",
-   "zh_hex": "15e8e3e8e306e92bdaec3fe41702e90ae9de04bee8e1060000"
+   "zh_text": "哈哈哈哈！{00}好力量啊、基拉·大和！！",
+   "zh_hex": "15e8e3e8e3e8e3e8e30600e92bdaec3fe41702e90ae9de04bee8e106e7ec0000"
   },
   {
    "jp_offset": "0xf84b",
@@ -2128,8 +2128,8 @@
    "jp_offset": "0xf9ba",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "我就为此而战！",
-   "zh_hex": "15e9c7e95de803ea76eb6fe9c9e7ec0000"
+   "zh_text": "我正是为此而战的！！",
+   "zh_hex": "15e9c7ea75ea2be803ea76eb6fe9c9eb01e7ece7ec0000"
   },
   {
    "jp_offset": "0xf9f2",
@@ -2548,8 +2548,8 @@
    "jp_offset": "0x10532",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "Z怎么了！？到底发生了什么！？",
-   "zh_hex": "15e7dae4c5e808e812e7ec05e88be986e8bdeaede812e369e808e7ec050000"
+   "zh_text": "Z它……怎么了！？{00}到底发生了什么！？",
+   "zh_hex": "15e7dae93d0909e4c5e808e812e7ec0500e88be986e8bdeaede812e369e808e7ec050000"
   },
   {
    "jp_offset": "0x10580",
@@ -2926,8 +2926,8 @@
    "jp_offset": "0x10f1c",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "机会来了！集中攻击倒X！！",
-   "zh_hex": "15ea43e836d9e81206ec6bc09ee880e853e7d906060000"
+   "zh_text": "好、就是现在！{00}集中攻击倒X！",
+   "zh_hex": "15e92b02e95dea2beadfe8fa0600ec6bc09ee880e853e7d9060000"
   },
   {
    "jp_offset": "0x10f67",
