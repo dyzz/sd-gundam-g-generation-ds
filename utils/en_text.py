@@ -356,6 +356,86 @@ def fit_name(face: Face, name: str, rules, px: int, codes: int) -> str:
     return s
 
 
+# ID-command names: every surface truncates the stored line at runtime by code count, on a JP
+# field of 8 px a code (docs/TEXT_SYSTEM.md, ID-command names; decomp call sites):
+#   pre-battle current ID (bfx_H)            8 codes, field 64 px
+#   配属, map detail lower, BackStage, pilot  9 codes; a line of more than 9 codes gets the ～ tile
+#     page, unit list (mui_C/H, bs_D/H)       64 px after the text start, over the 9th code
+#   map unit detail upper (mui_A)            14 codes; over 14, ～ 104 px after the start
+#   map ID menu (rest_B)                     15 codes, field 120 px
+# The trampoline draws a code's whole 12 px cell from its pen, so a field of F px holds codes
+# whose last pen is <= F - 12; under a ～ the codes drawn must end by the tile.
+ID_SURFACES = (8, 9, 14, 15)
+ID_CODES = ID_SURFACES[-1]
+
+
+def id_step_ok(k: int, end: bool, px: int, w: int) -> bool:
+    """placing code number k (1-based) of width w at pen px; end: it is the last code"""
+    if k <= 8 and (end or k == 8) and px > 52:
+        return False
+    if k == 9 and (px > 60 if end else px + w > 64):
+        return False
+    if 10 <= k <= 13 and end and px > 100:
+        return False
+    if k == 14 and (px > 100 if end else px + w > 104):
+        return False
+    return not (k == 15 and px > 108)
+
+
+def id_ok(widths: list[int]) -> bool:
+    px = 0
+    for k, w in enumerate(widths, 1):
+        if k > ID_CODES or not id_step_ok(k, k == len(widths), px, w):
+            return False
+        px += w
+    return True
+
+
+def id_name_cells(face: Face, s: str, cells) -> list[str]:
+    """the cells of an ID name's stored prefix (at most ID_CODES codes), every surface within
+    id_step_ok, chosen to show the most characters on each surface (a cut at a word gap counts
+    3 more)"""
+    import functools
+    n = len(s)
+    lens = sorted({len(c) for c in cells})
+
+    def gain(pos: int) -> int:
+        return pos + (3 if pos == n or s[pos - 1] in " ,.!?…" or s[pos] == " " else 0)
+
+    @functools.lru_cache(maxsize=None)
+    def best(pos: int, k: int, px: int):
+        if pos == n:
+            return sum(gain(n) for N in ID_SURFACES if N > k), ()
+        if k == ID_CODES:
+            return 0, ()
+        top = None
+        for L in lens:
+            c = s[pos:pos + L]
+            if len(c) < L or c not in cells:
+                continue
+            w = face.width(c)
+            if not id_step_ok(k + 1, pos + L == n, px, w):
+                continue
+            sc, rest = best(pos + L, k + 1, px + w)
+            if k + 1 in ID_SURFACES:
+                sc += gain(pos + L)
+            if top is None or sc > top[0]:
+                top = (sc, (c,) + rest)
+        return top if top is not None else (-10**9, ())
+
+    sc, path = best(0, 0, 0)
+    if sc < 0 or not path:
+        raise ValueError(f"no ID-name cells for {s!r}")
+    return list(path)
+
+
+def id_shown(face: Face, cells: list[str]) -> dict[int, str]:
+    """what each surface shows (before its ～); raises if the cells break id_step_ok"""
+    if not id_ok([face.width(c) for c in cells]):
+        raise ValueError(f"{''.join(cells)!r} overruns an ID surface")
+    return {N: "".join(cells[:N]) for N in ID_SURFACES}
+
+
 def plate_fits(face: Face, s: str) -> bool:
     return name_fits(face, s, PLATE_PX, PLATE_CODES)
 

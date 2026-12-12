@@ -215,6 +215,33 @@ the same Japanese). Each is reflowed like dialogue and uses the macros.
 * The offset table (0x0216EEA8) and size word are derived from the rebuilt file.
 * The dictionary liveness scan leaves out files the English rewrites (`ENGLISH_FILES`).
 
+## ID-command names
+
+`data/en/idnames.json` holds the English line of each of the 1,410 IDCmdTable records (640
+distinct Japanese lines, from the recomp, by the Japanese text).
+
+As in Japanese, the whole line is stored and each surface truncates it at runtime by code
+count (decomp call sites):
+
+| surface | codes | field |
+|---|---|---|
+| pre-battle current ID (`bfx_H`) | 8 | 64 px |
+| 配属, map detail lower, BackStage, pilot page, unit list (`mui_C/H`, `bs_D/H`) | 9 | 72 px; a line of more than 9 codes gets a ～ tile 64 px after the start, over the 9th code (配属 draws 8 + ～) |
+| map unit detail upper (`mui_A`) | 14 | over 14 codes, ～ at 104 px |
+| map ID menu (`rest_B`) | 15 | 120 px |
+
+`en_text.id_step_ok` holds those rules. The last cell's pen + 12 must stay within the field,
+and the codes drawn under a ～ must end before the tile, so no half letter shows next to it.
+`id_name_cells` picks the cells: at most 15 codes, the most characters on each surface, and a
+cut at a word gap counts 3 more.
+
+Last build: 636 lines; 56 shown whole on the 8-code row, 72 on the 9-code rows, 276 on the
+14-code row and 311 in the ID menu.
+* The English names need about 17 KB. The Simplified bank is 10 KB.
+* The rest goes into Japanese name strings the Simplified build no longer points at
+  (`jp_name_regions`). It takes every ID, pilot, unit and weapon name of `data/jp` whose bytes
+  are still the JP bytes and that no ARM9 word points into: 13.4 KB.
+
 ## Gates
 
 `build/en/check_rom.py` reads everything back from the built ROM:
@@ -228,7 +255,7 @@ the same Japanese). Each is reflowed like dialogue and uses the macros.
 | `en_dialogue_rows` | every laid-out block is in its stage file; every row, with macros expanded through the ROM's own dictionary, reads back as its laid-out text, is ≤ 216 px (by the ROM's own table) and ≤ 32 codes; ≤ 2 rows a page |
 | `en_choices` | option count equals the JP's, each in `0C … 0D`, each ≤ 192 px |
 | `en_cutins` | 1dc.bin matches its offset table and size word; every English record reads back as its rows; pages fit `msg[0x40]`; records ≤ 255 B |
-| `en_names` | every re-aimed pilot / unit / weapon pointer: in its band, decodes to its fitted text, two-byte cells only, last cell's pen x + 12 within the field |
+| `en_names` | every re-aimed pilot / unit / weapon / ID-name pointer: in its band, decodes to its fitted text, two-byte cells only, last cell's pen x + 12 within the field; ID names within `id_ok` on every truncating surface |
 | `en_stage_cap` | every stage file ≤ 0x13400 |
 
 ## Last build (2026-12-12)
@@ -271,7 +298,7 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 * event text and briefings;
 * battle barks (0.bin, 1.bin, 1dd, 1de, c4f; 13,208 runs, about 9,100 distinct Japanese lines, the recomp has about 290);
 * bios;
-* ID names (636), summaries (120) and details: the 64 px / 8-code ID surfaces need short forms; the BackStage 1db descriptions (5 lines × 9 codes);
+* ID summaries (120, 64 px) and details (map menu 3 × 208 px; BackStage 1db, 5 lines × 9 codes);
 * every menu.
 
 Each of these needs its own pass, because each surface has its own width.

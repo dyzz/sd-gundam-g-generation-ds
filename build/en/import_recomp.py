@@ -9,7 +9,8 @@ Sources, in order:
     block anywhere with the same Japanese bytes (the route-end messages repeat in every stage);
   * names: work/names.tsv pilot rows, by cid, then by the Japanese name;
   * unit and weapon names: work/names.tsv unit / weapon rows, by the Japanese name;
-  * ID cut-in quotes: work/id-commands.tsv cutin rows, by record, then by the Japanese text.
+  * ID cut-in quotes: work/id-commands.tsv cutin rows, by record, then by the Japanese text;
+  * ID-command names: work/id-commands.tsv idname rows, by the Japanese text.
 
 `draft` and `todo` entries are rewritten; `edited` and `reviewed` entries are never touched.
 --check writes nothing: it lists todo, orphan and changed-Japanese entries and exits 1 if any
@@ -171,6 +172,26 @@ def build_cutins(recomp: Path) -> dict:
     return {"language": "en", "source": "data/jp/cutins.json", "entries": entries}
 
 
+def build_id_names(recomp: Path) -> dict:
+    """ID-command names (IDCmdTable +0, the signature line): work/id-commands.tsv idname rows,
+    by the Japanese text (the 1,410 records hold 640 distinct lines)"""
+    by_ja = {}
+    for r in tsv(recomp / "local/i18n/work/id-commands.tsv"):
+        if r["key"].startswith("idname") and r["en"]:
+            by_ja.setdefault(r["ja"], r["en"])
+    entries = []
+    for ch in json.loads((JP / "characters.json").read_text())["characters"]:
+        for i in ch.get("ids", []):
+            if not i.get("name"):
+                continue
+            ja = i["name"]["text"]
+            en = by_ja.get(ja)
+            entries.append({"key": f"ids[idn={i['idn']}]", "jp": ja, "jp_sha256": sha(ja),
+                            "status": "draft" if en else "todo",
+                            "origin": "recomp:work" if en else "", "text": en or ""})
+    return {"language": "en", "source": "data/jp/characters.json ids[].name", "entries": entries}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--jp", required=True, type=Path)
@@ -182,6 +203,7 @@ def main(argv=None) -> int:
     fresh[EN / "characters.json"] = build_names(args.recomp)
     fresh[EN / "names.json"] = build_unit_weapon_names(args.recomp)
     fresh[EN / "cutins.json"] = build_cutins(args.recomp)
+    fresh[EN / "idnames.json"] = build_id_names(args.recomp)
     problems, todo, total = [], 0, 0
     for path, doc in fresh.items():
         old = json.loads(path.read_text()) if path.exists() else None

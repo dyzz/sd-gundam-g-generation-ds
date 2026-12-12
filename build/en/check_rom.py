@@ -23,7 +23,9 @@ literals, the atlas cells, the stage files and the char-DB.
   en_names          every re-aimed font0 name (pilot char-DB +4, unit master +0, weapon
                     sub-records): pointer < 0x02190000 (weapons: inside the ARM9), decodes to its fitted text, two-byte
                     cells only, last cell's pen x + 12 within the field (pilot 80 px / 10,
-                    unit 104 / 13, weapon 96 / 12)
+                    unit 104 / 13, weapon 96 / 12); ID names (IDCmdTable +0): <= 15 codes and
+                    utils/en_text.id_ok: every truncating surface (8 / 9 / 14 / 15 codes)
+                    within its field, and the codes under a ～ tile ending before it
   en_stage_cap      every stage file <= 0x13400
 """
 from __future__ import annotations
@@ -249,6 +251,10 @@ def main(argv=None) -> int:
         text = "".join(cell_of.get(t, "?") for t in toks)
         # the last 12 px cell is drawn whole from its pen x on an opaque box
         px = sum(adv(t) for t in toks[:-1]) + 12
+        if kind == "idname":       # every truncating surface, ～ tiles included
+            if not T.id_ok([adv(t) for t in toks]):
+                fail("en_names", f"idname site {site_hex}: {text!r} overruns an ID surface")
+            px = 0
         if text != want or px > px_cap or len(toks) > code_cap:
             fail("en_names", f"{kind} site {site_hex}: {text!r} {px} px {len(toks)} codes")
 
