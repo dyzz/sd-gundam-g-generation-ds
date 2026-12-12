@@ -234,6 +234,18 @@ Editorial:
   record and the file's `built_size` up to the 0x13400 cap. 2026-12-12: 354 lines that the
   old budget had compressed were rewritten from the JP this way (found by comparing each
   line with the recomp's unconstrained zh-Hans: 783 at ≤70% of its length, the rest kept).
+* Barks and cut-in quotes are not byte-bound either: `build/rewrite_lines.py check "…"`
+  tests a line (glyphs, pages of 2 × 18 codes split by `{00}。` / `{00}{02}`, the old
+  line's other escapes such as the weapon insert kept) and `apply rewrites.json` writes
+  the bark edits' `zh` (the record grows at build time, `utils/data_files.bark_layout`)
+  or a cut-in group's `zh` + `zh_hex`. Briefing / event rows keep their row count:
+  `build/rewrite_briefing.py check "row1 / row2"` tests a row (18 codes, two-byte
+  hanzi, no NUL byte) and `apply rewrites.json --rom ZH.nds` rewrites a pointer row's
+  briefing-bank string in place when only that row draws it and it fits, otherwise
+  places the string in free bank space and re-aims the row (an inline row of ≥4 B
+  becomes a pointer row). 2026-12-12: 60 barks (80 slots), 25 cut-in quotes (28
+  groups) and 14 event rows rewritten from the JP (candidates: barks ≤45% of the JP's
+  length, cut-ins ≤80% and event rows ≤75% of the recomp zh-Hans; the rest kept).
 * Speech-register: drop Japanese politeness suffixes; person names without honorifics;
   standard renderings for battle idioms (くらえ！→接招！/看招！; 行くぞ！→上！),
   onomatopoeia conventions (くっ→唔).

@@ -858,7 +858,7 @@ def start_new_game(emu: Emulator, out: Path | None = None):
     emu.wait(INTRO_CRAWL_S)
 
 
-def grind_to_deploy(emu: Emulator, out: Path, max_steps: int = 120,
+def grind_to_deploy(emu: Emulator, out: Path, max_steps: int = 400,
                     join_second_option: bool = True, tag: str = "grind"):
     """Advance the (long, scripted) first-stage intro with A presses until the
     deploy map (bottom-screen luma > 95).  On the ally-JOIN choice box (detected

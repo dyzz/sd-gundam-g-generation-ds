@@ -1,13 +1,13 @@
 {
  "_about": "Self-check hashes: every built component and the final ROM must match. source_rom is the Japanese cartridge dump the build starts from.",
  "components": {
-  "0.bin": "1f470008b27647adea47cfe4d85391b93df377c4",
+  "0.bin": "38284041c1153d4bb585954da475aaf285048d6a",
   "1.bin": "86469763bbc370b4ee044f3cae374a6b7a4af05f",
   "1da.bin": "4e509cbb94026924c04b940bac33bb83e9fb6cb3",
   "1db.bin": "ad3dec90e9e599086e9ec10c41fcccb6521a13bf",
-  "1dc.bin": "fbdd0ac7051e116b138d2508c0bc898cee8b67b6",
+  "1dc.bin": "17fbeb8a892de50560f5493f0b341afe60fdb287",
   "1dd.bin": "b1bb4dd46b6a51654cf8c922aeced4f382a091ef",
-  "1de.bin": "fead78074212ff96cc23c423d436dccd95ab5b69",
+  "1de.bin": "53284cee104ad48f0e0ec9a4adfbdfa400286242",
   "1df.bin": "791eb3157e880cec1151f15b2b83710a016f558c",
   "1e0.bin": "832a8f7070922b7e6151e21e208b9598682bff77",
   "31e.bin": "aba4cea7480872b222d67958e891089b1b89b1c1",
@@ -118,11 +118,11 @@
   "_STGXXA.bin": "c43e028b71af8f2d14bbc45e7fdfdee1789bab60",
   "_STGXXB.bin": "4934245fec6261b4d295359bbbea7518cdf59821",
   "_STGXXS.bin": "d4af987b048170cb090c0c14dcf926b1be58c7b1",
-  "arm9": "e9ceb2fd5780ce5529a1e06bafc05dbbaabbc596",
+  "arm9": "2b7fc155a636c01e143545a6a060245475b4a42c",
   "b6e.bin": "3213e2cf1e7135dd0461f4301a8c9768aa5e00e3",
   "b6f.bin": "00b756c2101c9f73594f5a08cd92816f8952c54d",
   "c4b.bin": "80cd627ba8fc21b5e3d1dea38f807c8ac1fc35b7",
-  "c4f.bin": "cd964269d7f30d8dcebf4928045de18a10f80441",
+  "c4f.bin": "f1ad7f68e6dbde91a018d50f808d42426b0b4593",
   "c31.bin": "ff967a39ea0b8c115c66562d46fe4558dde3ec22",
   "3d4.bin": "24098201250508fe2d240b04b4cd5bb51fe0353a",
   "3d6.bin": "03a51ab2051dcf5a99a07733bafc9228ce08d7dd",
@@ -213,11 +213,11 @@
   "c2c.bin": "efbfe3a743d6b1bf1b129b0e37cd6419d6eef878"
  },
  "output_rom": {
-  "sha1": "03767fda032da90add9742dee848c3c81d4ec76d",
-  "size": 30214504
+  "sha1": "e215cd11c028ea1312fa895fc4c08932e420b4f5",
+  "size": 30215016
  },
  "output_rom_padded": {
-  "sha1": "f0517068b6b47f400e7d871c89240945a6876272",
+  "sha1": "5889ae6f6b0dce709cefa3f1903980023aa79e04",
   "size": 33554432
  },
  "source_rom": {
