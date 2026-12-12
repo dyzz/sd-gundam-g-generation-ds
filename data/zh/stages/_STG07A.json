@@ -1,7 +1,7 @@
 {
  "file": "_STG07A.bin",
  "source_size": 46016,
- "built_size": 49963,
+ "built_size": 50001,
  "edits": [
   {
    "jp_offset": "0x148a",
@@ -252,8 +252,8 @@
    "jp_offset": "0x1a6a",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "哼、不堪一击、一触即溃啊！",
-   "zh_hex": "15e40f02e7f5e43fe7f0e88002e7f0e6f0e8b0e5cae417e7ec0000000000"
+   "zh_text": "哼、真是不堪一击……{00}所谓一触即溃、说的就是这个吧！",
+   "zh_hex": "15e40f02eb0cea2be7f5e43fe7f0e880090900e9cce70ae7f0e6f0e8b0e5ca02ebdfeb01e95dea2bec14e7fce8d9e7ec0000"
   },
   {
    "jp_offset": "0x1aad",
@@ -560,8 +560,8 @@
    "jp_offset": "0x220e",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "哼……终究你我价值观不同",
-   "zh_hex": "15e40f0909eb53eb2fe847e9c7e82ee856ebc7e7f5e8d10000000000"
+   "zh_text": "哼……看来你我的价值观终究不同",
+   "zh_hex": "15e40f0909eb0bea4ce847e9c7eb01e82ee856ebc7eb53eb2fe7f5e8d10000"
   },
   {
    "jp_offset": "0x222a",
@@ -798,8 +798,8 @@
    "jp_offset": "0x28cc",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "没错！这账、定要如数讨回！",
-   "zh_hex": "15ea91ec4ae7ecec14e71602e945ebc5e92cea11ebd2e8f1e7ec0000"
+   "zh_text": "没错！这笔账一定要如数讨回来！",
+   "zh_hex": "15ea91ec4ae7ecec14e65ae716e7f0e945ebc5e92cea11ebd2e8f1ea4ce7ec0000"
   },
   {
    "jp_offset": "0x2905",
@@ -1673,8 +1673,8 @@
    "jp_offset": "0x3e0a",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "但……对蜉蝣自己又如何呢？",
-   "zh_hex": "15e83d0909e950e6dce6deeb83e96fe3e5e92ce843e3fd0500000000"
+   "zh_text": "不过……对蜉蝣自己来说、{00}又会怎么想呢？",
+   "zh_hex": "15e7f5ec0e0909e950e6dce6deeb83e96fea4cebdf0200e3e5e836e4c5e808e4e4e3fd050000"
   },
   {
    "jp_offset": "0x3e26",

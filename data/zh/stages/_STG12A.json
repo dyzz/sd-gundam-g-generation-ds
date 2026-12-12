@@ -1,7 +1,7 @@
 {
  "file": "_STG12A.bin",
  "source_size": 64204,
- "built_size": 69710,
+ "built_size": 69734,
  "edits": [
   {
    "jp_offset": "0x15ea",
@@ -161,8 +161,8 @@
    "jp_offset": "0x1a2c",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "啊、不……玩什么的……抱歉、我很忙",
-   "zh_hex": "15e41702e7f50909e604e369e808eb010909e50de594028be4bae4c20000000000"
+   "zh_text": "啊、不……说什么陪你玩……{00}不好意思啊、我可是很忙的",
+   "zh_hex": "15e41702e7f50909ebdfe369e808e77ae847e604090900e7f5e92be9bee4c9e417028be8c8ea2be4bae4c2eb010000"
   },
   {
    "jp_offset": "0x1a4d",
@@ -1876,8 +1876,8 @@
    "jp_offset": "0x4704",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "可普露也一样重要",
-   "zh_hex": "15e8c8ea2fec72e80ee7f0ea5cec3debc500000000"
+   "zh_text": "可是、普露对我来说{00}也一样重要",
+   "zh_hex": "15e8c8ea2b02ea2fec72e950e9c7ea4cebdf00e80ee7f0ea5cec3debc50000"
   },
   {
    "jp_offset": "0x4719",

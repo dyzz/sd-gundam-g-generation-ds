@@ -1,7 +1,7 @@
 {
  "file": "_STG18A.bin",
  "source_size": 40064,
- "built_size": 42370,
+ "built_size": 42381,
  "edits": [
   {
    "jp_offset": "0x11ca",
@@ -350,8 +350,8 @@
    "jp_offset": "0x1a65",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "真能用吗？那个村雨凤？",
-   "zh_hex": "15eb0ceb7cd8e8d605ec30e7fcea48ec6ce87c050000"
+   "zh_text": "真的能用吗？{00}那个叫村雨凤的家伙？",
+   "zh_hex": "15eb0ceb01eb7cd8e8d60500ec30e7fce8c6ea48ec6ce87ceb01e94ae835050000"
   },
   {
    "jp_offset": "0x1a9c",

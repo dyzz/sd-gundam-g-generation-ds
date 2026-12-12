@@ -1,7 +1,7 @@
 {
  "file": "_STG14A.bin",
  "source_size": 41340,
- "built_size": 45285,
+ "built_size": 45312,
  "edits": [
   {
    "jp_offset": "0x14c0",
@@ -399,8 +399,8 @@
    "jp_offset": "0x20d0",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "说什么胡话！我就是我！",
-   "zh_hex": "15ebdfe369e808eb7ae6fce7ece9c7e95dea2be9c7e7ec00000000"
+   "zh_text": "你在说什么莫名其妙的话！{00}我就是我！",
+   "zh_hex": "15e847e8faebdfe369e808eb9ee8d2e86be456eb01e6fce7ec00e9c7e95dea2be9c7e7ec0000"
   },
   {
    "jp_offset": "0x211d",
@@ -777,8 +777,8 @@
    "jp_offset": "0x2ae0",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "那就要靠你们了！",
-   "zh_hex": "15ec30e95debc5ec77e847e82ce812e7ec000000"
+   "zh_text": "想办法搞定这些、不就是你们的事吗！",
+   "zh_hex": "15e4e4e3c8ea93e53de945ec14e81a02e7f5e95dea2be847e82ceb01e814e8d6e7ec0000"
   },
   {
    "jp_offset": "0x2b0f",

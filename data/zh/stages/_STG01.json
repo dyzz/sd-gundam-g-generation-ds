@@ -1,7 +1,7 @@
 {
  "file": "_STG01.bin",
  "source_size": 41784,
- "built_size": 45340,
+ "built_size": 45348,
  "edits": [
   {
    "jp_offset": "0x1251",
@@ -630,8 +630,8 @@
    "jp_offset": "0x20fe",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "得趁现在打倒……",
-   "zh_hex": "15e9a0e72beadfe8fae9d0e8530909000000"
+   "zh_text": "必须趁现在把他打倒……",
+   "zh_hex": "15e9a5e789e72beadfe8fae9d6e828e9d0e85309090000"
   },
   {
    "jp_offset": "0x213c",
@@ -1610,8 +1610,8 @@
    "jp_offset": "0x371c",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "『确认一下』{00}『知道了不用问』",
-   "zh_hex": "150ceb17ebd187890d000ceb10ec2be812e7f5d8ec540d00000000"
+   "zh_text": "『确认一下』{00}『已经清楚、不用听了』",
+   "zh_hex": "150ceb17ebd187890d000ce970eb54e5c2e58902e7f5d8e3f2e8120d0000"
   },
   {
    "jp_offset": "0x3769",

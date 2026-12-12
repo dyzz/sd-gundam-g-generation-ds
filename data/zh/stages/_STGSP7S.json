@@ -1,7 +1,7 @@
 {
  "file": "_STGSP7S.bin",
  "source_size": 51388,
- "built_size": 56485,
+ "built_size": 56513,
  "edits": [
   {
    "jp_offset": "0xb78",
@@ -925,8 +925,8 @@
    "jp_offset": "0x7d47",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "别来妨碍我！！",
-   "zh_hex": "15e88aea4ce92deb18e9c7e7ece7ec0000"
+   "zh_text": "别来妨碍老夫啊啊！！",
+   "zh_hex": "15e88aea4ce92deb18eb6ce922e417e417e7ece7ec0000"
   },
   {
    "jp_offset": "0x7d7e",
@@ -1226,8 +1226,8 @@
    "jp_offset": "0x83b5",
    "jp_len": 40,
    "kind": "dialogue",
-   "zh_text": "那一定意味着、在迎来新时代之前、{00}趁我们还是人、仍有能做的事……",
-   "zh_hex": "15ec30e7f0e945e9bee3fee62902e8fae749ea4cea1dea26e829e80ae88f0200e72be9c7e82cec13ea2be82202e36dea39eb7ce859eb01e814090900000000000000000000"
+   "zh_text": "那一定意味着、在迎来新时代之前、{00}趁人还是『人类』时、仍有能做的事……",
+   "zh_hex": "15ec30e7f0e945e9bee3fee62902e8fae749ea4cea1dea26e829e80ae88f0200e72be822ec13ea2b0ce822eb430dea2602e36dea39eb7ce859eb01e8140909000000000000"
   },
   {
    "jp_offset": "0x83dd",
@@ -1674,8 +1674,8 @@
    "jp_offset": "0x95b3",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "推动提坦斯、和平地解散……",
-   "zh_hex": "15e9f3e898e9f6e905ea1c02e8e1e97fbfebcca4090900000000000000"
+   "zh_text": "引导提坦斯以和平的方式解散……",
+   "zh_hex": "15e98fe951e9f6e905ea1ce82be8e1e97feb01ea1ee98eebcca409090000"
   },
   {
    "jp_offset": "0x95d4",
@@ -2409,8 +2409,8 @@
    "jp_offset": "0xb81f",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "制作协力",
-   "zh_hex": "15e88ce846e3d6da0000"
+   "zh_text": "制作协力{00}{01}{00}冈崎{01}昭行",
+   "zh_hex": "15e88ce846e3d6da000100e3aae96901e55febbb0000"
   },
   {
    "jp_offset": "0xb84f",
@@ -2493,8 +2493,8 @@
    "jp_offset": "0xbc4e",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "然后、想去确认",
-   "zh_hex": "15eac4e8d302e4e4e8b7eb17ebd1000000"
+   "zh_text": "然后、我想亲自去确认看看",
+   "zh_hex": "15eac4e8d302e9c7e4e4e821eb83e8b7eb17ebd1eb0beb0b0000"
   },
   {
    "jp_offset": "0xbc69",
@@ -2542,8 +2542,8 @@
    "jp_offset": "0xbde7",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "想想人原本到底是什么……{00}反正时间多的是",
-   "zh_hex": "15e4e4e4e4e822e8b6ea40e88be986ea2be369e808090900e8bcea75ea26ec55e91eeb01ea2b00000000000000000000"
+   "zh_text": "想想人原本到底是什么……{00}为此、时间要多少有多少",
+   "zh_hex": "15e4e4e4e4e822e8b6ea40e88be986ea2be369e808090900e803ea7602ea26ec55ebc5e91ee958ea39e91ee958000000"
   },
   {
    "jp_offset": "0xbe35",

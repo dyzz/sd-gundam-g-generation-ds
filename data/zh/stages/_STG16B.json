@@ -1,7 +1,7 @@
 {
  "file": "_STG16B.bin",
  "source_size": 55744,
- "built_size": 61017,
+ "built_size": 61132,
  "edits": [
   {
    "jp_offset": "0x148c",
@@ -385,8 +385,8 @@
    "jp_offset": "0x1d88",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "哼……史特洛果然力不从心",
-   "zh_hex": "15e40f0909e8caead0ea99ea52eac4e894e7f5e826e9a4000000"
+   "zh_text": "哼……看来这担子对史特洛{00}果然还是太重了",
+   "zh_hex": "15e40f0909eb0bea4cec14e512e938e950e8caead0ea9900ea52eac4ec13ea2be921ec3de8120000"
   },
   {
    "jp_offset": "0x1dce",
@@ -595,8 +595,8 @@
    "jp_offset": "0x227f",
    "jp_len": 37,
    "kind": "dialogue",
-   "zh_text": "同为禁忌之徒、{00}为各自的目的相残也是一乐！",
-   "zh_hex": "15e8d1e803eb21e4bee80ae99f0200e803e8ceabeb01eb07eb01eb09ea7ce80eea2be7f0e358e7ec000000"
+   "zh_text": "那么、同为染指禁忌之人、{00}为各自目的互相厮杀也是一乐！",
+   "zh_hex": "15ec30e80802e8d1e803e57ce9e4eb21e4bee80ae8220200e803e8ceabeb07eb01e363eb09e3e4ea44e80eea2be7f0e358e7ec0000"
   },
   {
    "jp_offset": "0x22a4",
@@ -756,8 +756,8 @@
    "jp_offset": "0x2622",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "侍从说、他往地下去了……",
-   "zh_hex": "15e383e826ebdf02e828e99ce8fce7f4e8b7e8120909000000000000"
+   "zh_text": "城里的人说、{00}他往地下去了……",
+   "zh_hex": "15e908ec3ceb01e822ebdf0200e828e99ce8fce7f4e8b7e81209090000"
   },
   {
    "jp_offset": "0x2659",
@@ -1127,8 +1127,8 @@
    "jp_offset": "0x307a",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "好吧……这次就上你的当",
-   "zh_hex": "15e92be8d90909ec14ea71e95de7f3e847eb01e996000000"
+   "zh_text": "……好吧{00}这次就顺着你的意思来",
+   "zh_hex": "150909e92be8d900ec14ea71e95dec7ee629e847eb01e9bee4c9ea4c0000"
   },
   {
    "jp_offset": "0x3092",
@@ -1148,8 +1148,8 @@
    "jp_offset": "0x30e1",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "要回PLANT？",
-   "zh_hex": "15ebc58ce7d2e7cee7c3e7d0e7d505000000"
+   "zh_text": "那么、你是要回PLANT？",
+   "zh_hex": "15ec30e80802e847ea2bebc58ce7d2e7cee7c3e7d0e7d5050000"
   },
   {
    "jp_offset": "0x310c",
@@ -1239,8 +1239,8 @@
    "jp_offset": "0x32a4",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "可我得去、不能这样下去",
-   "zh_hex": "15e8c8e9c7e9a0e8b702e7f5eb7cec14ea5ce7f4e8b7000000"
+   "zh_text": "……可是、我必须去{00}不能就这样放着不管",
+   "zh_hex": "150909e8c8ea2b02e9c7e9a5e789e8b700e7f5eb7ce95dec14ea5cea08e629e7f5eb3f0000"
   },
   {
    "jp_offset": "0x32bd",
@@ -1736,8 +1736,8 @@
    "jp_offset": "0x9d06",
    "jp_len": 36,
    "kind": "dialogue",
-   "zh_text": "那我便甘犯大罪、示以暴走之惨状！",
-   "zh_hex": "15ec30e9c7e84ce609e5f3e91fe68402eb1de82bea34ebf3e80ae4e0ead2e7ec00000000"
+   "zh_text": "既然如此、我便甘犯大罪、{00}让众人看清暴走尽头的惨状吧！",
+   "zh_hex": "15e555eac4e92cea7602e9c7e84ce609e5f3e91fe6840200ebd3e833e822eb0be5c2ea34ebf3e960e924eb01e4e0ead2e8d9e7ec0000"
   },
   {
    "jp_offset": "0x9d74",
@@ -1939,8 +1939,8 @@
    "jp_offset": "0xa60e",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "乖乖投降便罢！",
-   "zh_hex": "15e35ae35ae9d7ec5ee84ce683e7ec0000000000"
+   "zh_text": "现在就在这里乖乖投降便罢！",
+   "zh_hex": "15eadfe8fae95de8faec14ec3ce35ae35ae9d7ec5ee84ce683e7ec0000"
   },
   {
    "jp_offset": "0xa622",
@@ -1967,8 +1967,8 @@
    "jp_offset": "0xa6a4",
    "jp_len": 36,
    "kind": "dialogue",
-   "zh_text": "我半句都没下令！是他擅自妄为！",
-   "zh_hex": "15e9c7e8a7e3e9ec35ea91e7f4e82ae7ecea2be828e548eb83e454e803e7ec0000000000"
+   "zh_text": "我一句话都没下过令！{00}是、是那个人擅自策划的！！",
+   "zh_hex": "15e9c7e7f0e3e9e6fcec35ea91e7f4ec0ee82ae7ec00ea2b02ea2bec30e7fce822e548eb83e65ee3bceb01e7ece7ec0000"
   },
   {
    "jp_offset": "0xa6ee",
@@ -2114,8 +2114,8 @@
    "jp_offset": "0xaa8e",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "趁∀未再添罪、乖乖受死吧！",
-   "zh_hex": "15e72be7e9ea3ee871e5c1e68402e35ae35ae3e8ea7ae8d9e7ec000000000000"
+   "zh_text": "在让∀背负更多罪过之前、{00}乖乖受死吧！",
+   "zh_hex": "15e8faebd3e7e9eb76ebe8ea35e91ee684ec0ee80ae88f0200e35ae35ae3e8ea7ae8d9e7ec0000"
   },
   {
    "jp_offset": "0xaad3",
@@ -2177,8 +2177,8 @@
    "jp_offset": "0xac6c",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "哈哈、还用说！",
-   "zh_hex": "15e8e3e8e302ec13eaeeebdfe7ec000000"
+   "zh_text": "哈哈哈哈、这还用问！！",
+   "zh_hex": "15e8e3e8e3e8e3e8e302ec14ec13eaeeec54e7ece7ec0000"
   },
   {
    "jp_offset": "0xac7d",
@@ -2261,8 +2261,8 @@
    "jp_offset": "0xae41",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "（竟被抢了先……）",
-   "zh_hex": "150ae656ebbfe50be812b809090b000000"
+   "zh_text": "（没想到竟被他抢先说了……）",
+   "zh_hex": "150aea91e4e4e88be656ebbfe828e50be860ebdfe81209090b0000"
   },
   {
    "jp_offset": "0xae7a",

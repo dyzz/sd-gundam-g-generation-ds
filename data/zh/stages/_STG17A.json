@@ -1,7 +1,7 @@
 {
  "file": "_STG17A.bin",
  "source_size": 48476,
- "built_size": 52890,
+ "built_size": 52933,
  "edits": [
   {
    "jp_offset": "0x14ec",
@@ -301,8 +301,8 @@
    "jp_offset": "0x1c2d",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "哼……史特洛果然力不从心",
-   "zh_hex": "15e40f0909e8caead0ea99ea52eac4e894e7f5e826e9a4000000"
+   "zh_text": "哼……看来这担子对史特洛{00}果然还是太重了",
+   "zh_hex": "15e40f0909eb0bea4cec14e512e938e950e8caead0ea9900ea52eac4ec13ea2be921ec3de8120000"
   },
   {
    "jp_offset": "0x1c73",
@@ -511,8 +511,8 @@
    "jp_offset": "0x2164",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "好胆量！我喜欢！",
-   "zh_hex": "15e92beb75ec3f068be421e58f0600000000000000"
+   "zh_text": "哈哈哈、好胆量！{00}我中意你！",
+   "zh_hex": "15e8e3e8e3e8e302e92beb75ec3f06008be7fde9bee847060000"
   },
   {
    "jp_offset": "0x2179",
@@ -959,8 +959,8 @@
    "jp_offset": "0x81d6",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "……不妙！此舰若被毁……！",
-   "zh_hex": "150909e7f5e456e7ecea76eb88e6c0ebbfea800909e7ec000000"
+   "zh_text": "……不好！{00}要是这艘舰被击沉的话……！",
+   "zh_hex": "150909e7f5e92be7ec00ebc5ea2bec14e6b9eb88ebbfe880ea8eeb01e6fc0909e7ec0000"
   },
   {
    "jp_offset": "0x857e",
@@ -1918,8 +1918,8 @@
    "jp_offset": "0x9fad",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "所以才叫罗拉",
-   "zh_hex": "15e9cce82be4fae8c6eb63e9de0000"
+   "zh_text": "正因如此、我才叫你来的、罗拉",
+   "zh_hex": "15ea75e8f2e92cea7602e9c7e4fae8c6e847ea4ceb0102eb63e9de0000"
   },
   {
    "jp_offset": "0x9fbc",

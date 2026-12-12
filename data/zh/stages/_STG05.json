@@ -1,7 +1,7 @@
 {
  "file": "_STG05.bin",
  "source_size": 73388,
- "built_size": 76265,
+ "built_size": 76446,
  "edits": [
   {
    "jp_offset": "0x3f2",
@@ -84,8 +84,8 @@
    "jp_offset": "0x1797",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "如今、联邦舰队半数、{00}已被太阳射线消灭于宇宙！",
-   "zh_hex": "15e92ca202eb72d1eb88ec56e8a7ea110200e970ebbfe921ec58aceb51eaa7eabae817e93ee94406000000000000"
+   "zh_text": "如今、地球联邦军舰队的半数、{00}已被太阳射线消灭于宇宙！",
+   "zh_hex": "15e92ca202e8fceae5eb72d1e872eb88ec56eb01e8a7ea110200e970ebbfe921ec58aceb51eaa7eabae817e93ee944060000"
   },
   {
    "jp_offset": "0x1818",
@@ -350,8 +350,8 @@
    "jp_offset": "0x1d8b",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "随波逐流就好",
-   "zh_hex": "15ec64ea95e751ea9ee95de92b000000"
+   "zh_text": "人只要顺应潮流就好……",
+   "zh_hex": "15e822e8c5ebc5ec7ee985e5d9ea9ee95de92b09090000"
   },
   {
    "jp_offset": "0x1d9b",
@@ -805,8 +805,8 @@
    "jp_offset": "0x2c24",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "木马已被击退、联邦已不足为惧",
-   "zh_hex": "15ea3dec87e970ebbfe880ec1e02eb72ec31e970e7f5e72ce803e4df0000"
+   "zh_text": "既然已成功击退木马、{00}联邦已再无值得警惕的敌人",
+   "zh_hex": "15e555eac4e970e9c6e895e880ec1eea3dec870200eb72ec31e970e871ea23e856e9a0ebcfe4dceb01ea0be8220000"
   },
   {
    "jp_offset": "0x2c41",
@@ -826,8 +826,8 @@
    "jp_offset": "0x2c9b",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "也罢、只击退眼前之敌、现有兵力足矣",
-   "zh_hex": "15e80ee68302e8c5e880ec1eeb0de88fe80aea0b02eadfea39e86ae894e72ce6330000"
+   "zh_text": "不过也罢、若只是击败眼前之敌、{00}现有兵力应该就够了",
+   "zh_hex": "15e7f5ec0ee80ee68302e6c0e8c5ea2be880ebe9eb0de88fe80aea0b0200eadfea39e86ae894e985ebdce95de448e8120000"
   },
   {
    "jp_offset": "0x2cf4",
@@ -980,8 +980,8 @@
    "jp_offset": "0x3010",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "是吗、既然联邦赢了……",
-   "zh_hex": "15ea2be8d602e555eac4eb72ec31ebf1e81209090000"
+   "zh_text": "是吗、联邦要是赢了的话……",
+   "zh_hex": "15ea2be8d602eb72ec31ebc5ea2bebf1e812eb01e6fc09090000"
   },
   {
    "jp_offset": "0x3048",
@@ -1288,8 +1288,8 @@
    "jp_offset": "0x36c6",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "唔！我、太放肆了吗？",
-   "zh_hex": "15e8e7e7ece9c702e921ea08e697e812e8d6050000"
+   "zh_text": "啊！{00}我、我是不是……太放肆了？",
+   "zh_hex": "15e417e7ec00e9c702e9c7ea2be7f5ea2b0909e921ea08e697e812050000"
   },
   {
    "jp_offset": "0x3703",
@@ -1379,15 +1379,15 @@
    "jp_offset": "0x392c",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "不……那个是……",
-   "zh_hex": "15e7f50909ec30e7fcea2b0909000000"
+   "zh_text": "啊、不……那个是、那个……",
+   "zh_hex": "15e41702e7f50909ec30e7fcea2b02ec30e7fc09090000"
   },
   {
    "jp_offset": "0x3969",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "是『等这仗打完、就在一起』……之类的{00}吗？",
-   "zh_hex": "15ea2b0ceb3aec14e36ee9d0e94102e95de8fae7f0ebf40d0909e80aeb43eb0100e8d6050000"
+   "zh_text": "『等这仗打完、我们就在一起吧』{00}……之类的？",
+   "zh_hex": "150ceb3aec14e36ee9d0e94102e9c7e82ce95de8fae7f0ebf4e8d90d000909e80aeb43eb01050000"
   },
   {
    "jp_offset": "0x39a2",
@@ -1449,15 +1449,15 @@
    "jp_offset": "0x3ae4",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "不是那样……那个……",
-   "zh_hex": "15e7f5ea2bec30ea5c0909ec30e7fc0909000000"
+   "zh_text": "啊、不……{00}那倒不是……那个……",
+   "zh_hex": "15e41702e7f5090900ec30e853e7f5ea2b0909ec30e7fc09090000"
   },
   {
    "jp_offset": "0x3b18",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "不是的话没事",
-   "zh_hex": "15e7f5ea2beb01e6fcea91e8140000"
+   "zh_text": "……不是的话、那就没问题了",
+   "zh_hex": "150909e7f5ea2beb01e6fc02ec30e95dea91ec54ec83e8120000"
   },
   {
    "jp_offset": "0x3b28",
@@ -1561,8 +1561,8 @@
    "jp_offset": "0x3d25",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "等这仗打完、我们俩就一起生活吧",
-   "zh_hex": "15eb3aec14e36ee9d0e94102e9c7e82ce38ce95de7f0ebf4eaedea9ce8d90000"
+   "zh_text": "等这场仗打完、我们一起生活吧{00}……就我们两个人",
+   "zh_hex": "15eb3aec14e8fde36ee9d0e94102e9c7e82ce7f0ebf4eaedea9ce8d9000909e95de9c7e82ce351e7fce8220000"
   },
   {
    "jp_offset": "0x3d65",
@@ -1673,8 +1673,8 @@
    "jp_offset": "0x3ffe",
    "jp_len": 41,
    "kind": "dialogue",
-   "zh_text": "开着那颜色的MS、看来你已经告别{00}『红』了吧？",
-   "zh_hex": "15e98ce629ec30e78eeb8ceb01131402eb0bd9e847e970eb54e3fae88a000ceb4b0de812e8d9050000000000"
+   "zh_text": "开着那种颜色的MS、就是说{00}你已经把『红』的名号让出来了？",
+   "zh_hex": "15e98ce629ec30eb27e78eeb8ceb01131402e95dea2bebdf00e847e970eb54e9d60ceb4b0deb01e8d2e8ccebd3e87fea4ce812050000"
   },
   {
    "jp_offset": "0x4045",
@@ -1694,8 +1694,8 @@
    "jp_offset": "0x408e",
    "jp_len": 36,
    "kind": "dialogue",
-   "zh_text": "虽说为对抗联邦、可连夏亚大佐都『弃{00}红』了",
-   "zh_hex": "15ebb3ebdfe803e950e509eb72ec3102e8c8ec18e91ce819e91fe841ec350ce98d00eb4b0de8120000"
+   "zh_text": "虽说是为了对抗联邦、{00}可那位夏亚大佐竟然『弃红』了",
+   "zh_hex": "15ebb3ebdfea2be803e812e950e509eb72ec310200e8c8ec30e83ee91ce819e91fe841e656eac40ce98deb4b0de8120000"
   },
   {
    "jp_offset": "0x40b2",
@@ -1722,8 +1722,8 @@
    "jp_offset": "0x411c",
    "jp_len": 40,
    "kind": "dialogue",
-   "zh_text": "今后、这『真红闪电』、连大佐的『红』{00}也一并扛起",
-   "zh_hex": "15e825e8d302ec140ceb0ceb4bec52eaf30d02ec18e91fe841eb010ceb4b0d00e80ee7f0e981e4fbebf40000"
+   "zh_text": "今后就由这『真红闪电』{00}连大佐那份『红』一并扛起",
+   "zh_hex": "15e825e8d3e95deaf0ec140ceb0ceb4bec52eaf30d00ec18e91fe841ec30e8300ceb4b0de7f0e981e4fbebf40000"
   },
   {
    "jp_offset": "0x4144",
@@ -1827,8 +1827,8 @@
    "jp_offset": "0x43ae",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "你懂就好、哈曼",
-   "zh_hex": "15e847e4f0e95de92b02e8e3ea360000"
+   "zh_text": "你能理解、我很高兴、哈曼",
+   "zh_hex": "15e847eb7ce606ebcc02e9c7e4baec8fe86902e8e3ea360000"
   },
   {
    "jp_offset": "0x440b",
@@ -1995,8 +1995,8 @@
    "jp_offset": "0x481e",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "那驾驶员……是所罗门那家伙吗！？",
-   "zh_hex": "15ec30ec8aec89e8dc0909ea2be9cceb63ec51ec30e94ae835e8d6e7ec050000"
+   "zh_text": "那个驾驶员……{00}是在所罗门出现的那家伙吗！？",
+   "zh_hex": "15ec30e7fcec8aec89e8dc090900ea2be8fae9cceb63ec51e87feadfeb01ec30e94ae835e8d6e7ec050000"
   },
   {
    "jp_offset": "0x4853",
@@ -2296,8 +2296,8 @@
    "jp_offset": "0x4f35",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "就是如此",
-   "zh_hex": "15e95dea2be92cea760000"
+   "zh_text": "那么、就是这么回事",
+   "zh_hex": "15ec30e80802e95dea2bec14e808e8f1e8140000"
   },
   {
    "jp_offset": "0x4f64",
@@ -2730,8 +2730,8 @@
    "jp_offset": "0x5a57",
    "jp_len": 34,
    "kind": "dialogue",
-   "zh_text": "唯有活着、才能亲手抓住那份荣光……",
-   "zh_hex": "15e413ea39ea9ce62902e4faeb7ce821e9cee508e840ec30e830eb9ae86109090000"
+   "zh_text": "直到亲手抓住那份{00}唯有活着才能得到的荣光为止……",
+   "zh_hex": "15eb08e88be821e9cee508e840ec30e83000e413ea39ea9ce629e4faeb7ce9a0e88beb01eb9ae861e803ea7409090000"
   },
   {
    "jp_offset": "0x5a79",
@@ -2758,8 +2758,8 @@
    "jp_offset": "0x5b0b",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "部分舰艇脱离了阿·巴瓦·库",
-   "zh_hex": "15ec34e883eb88e6b8eb80eb23e812ec5be7e1e971eaece7e1e9840000"
+   "zh_text": "看来有部分舰艇{00}从阿·巴瓦·库脱离了",
+   "zh_hex": "15eb0bea4cea39ec34e883eb88e6b800e826ec5be7e1e971eaece7e1e984eb80eb23e8120000"
   },
   {
    "jp_offset": "0x5b45",
@@ -2814,8 +2814,8 @@
    "jp_offset": "0x5c57",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "果然是基连……想拿S区的联邦军、给我{00}陪葬",
-   "zh_hex": "15ea52eac4ea2be90aec180909e4e4e525e7d4e8a3eb01eb72ec31e87202eb56e9c700e77ae6cd0000"
+   "zh_text": "果然是基连那家伙……{00}打算连同S区的联邦军一起埋葬我吗",
+   "zh_hex": "15ea52eac4ea2be90aec18ec30e94ae835090900e9d0eb3eec18e8d1e7d4e8a3eb01eb72ec31e872e7f0ebf4e43ce6cde9c7e8d60000"
   },
   {
    "jp_offset": "0x5c94",

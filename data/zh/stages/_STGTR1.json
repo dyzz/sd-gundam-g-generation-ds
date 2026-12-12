@@ -1,7 +1,7 @@
 {
  "file": "_STGTR1.bin",
  "source_size": 25772,
- "built_size": 27783,
+ "built_size": 27796,
  "edits": [
   {
    "jp_offset": "0x10d5",
@@ -140,8 +140,8 @@
    "jp_offset": "0x1424",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "近接与射击的区别",
-   "zh_hex": "1596b7e7f6ace880eb01e8a3e88a000000000000"
+   "zh_text": "{01}{01}『近接』与『射击』的区别",
+   "zh_hex": "1501010c96b70de7f60cace8800deb01e8a3e88a0000"
   },
   {
    "jp_offset": "0x1436",
@@ -182,8 +182,8 @@
    "jp_offset": "0x1516",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "那就看你身手了",
-   "zh_hex": "15ec30e95deb0be847ebfce9cee812000000"
+   "zh_text": "那就让我见识见识你的身手吧",
+   "zh_hex": "15ec30e95debd3e9c7ebc6ebd9ebc6ebd9e847eb01ebfce9cee8d90000"
   },
   {
    "jp_offset": "0x1528",

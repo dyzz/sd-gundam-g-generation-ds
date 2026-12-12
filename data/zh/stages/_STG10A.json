@@ -1,7 +1,7 @@
 {
  "file": "_STG10A.bin",
  "source_size": 58972,
- "built_size": 64859,
+ "built_size": 64893,
  "edits": [
   {
    "jp_offset": "0x15d6",
@@ -14,8 +14,8 @@
    "jp_offset": "0x15fe",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "还要4、5个小时左右",
-   "zh_hex": "15ec13ebc5e7bd02e7bee7fce957ea26e497e8cb0000000000"
+   "zh_text": "大概还要4到5个小时吧",
+   "zh_hex": "15e91fea6bec13ebc5e7bde88be7bee7fce957ea26e8d90000"
   },
   {
    "jp_offset": "0x1638",
@@ -637,8 +637,8 @@
    "jp_offset": "0x2671",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "可恶、没空等、立即出击！",
-   "zh_hex": "15e8c8e9b502ea91eb30eb3a02eb33e8b0e87fe880e7ec00000000"
+   "zh_text": "可恶、没时间等了！{00}就这样出击！",
+   "zh_hex": "15e8c8e9b502ea91ea26ec55eb3ae812e7ec00e95dec14ea5ce87fe880e7ec0000"
   },
   {
    "jp_offset": "0x26b1",
@@ -819,8 +819,8 @@
    "jp_offset": "0x2b51",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "你也来欺负我！？",
-   "zh_hex": "15e847e80eea4ce591ebe8e9c7e7ec050000"
+   "zh_text": "你也是来欺负我的吗！？",
+   "zh_hex": "15e847e80eea2bea4ce591ebe8e9c7eb01e8d6e7ec050000"
   },
   {
    "jp_offset": "0x2b88",
@@ -1169,8 +1169,8 @@
    "jp_offset": "0x3305",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "求你、凤、清醒过来！",
-   "zh_hex": "15e5a2e84702e87c02e5c2ec3aec0eea4ce7ec000000"
+   "zh_text": "求你了！{00}快清醒过来吧、凤！！",
+   "zh_hex": "15e5a2e847e812e7ec00e4c3e5c2ec3aec0eea4ce8d902e87ce7ece7ec0000"
   },
   {
    "jp_offset": "0x3336",
@@ -2751,8 +2751,8 @@
    "jp_offset": "0xcd68",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "嗯？啊啊、好、可以退下了",
-   "zh_hex": "15e42505e417e41702e92b02e8c8e82bec1ee7f4e81200000000"
+   "zh_text": "嗯？{01}啊、啊啊、{00}说得也是、已经可以退下了",
+   "zh_hex": "15e4250501e41702e417e4170200ebdfe9a0e80eea2b02e970eb54e8c8e82bec1ee7f4e8120000"
   },
   {
    "jp_offset": "0xcd9d",

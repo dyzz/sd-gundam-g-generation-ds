@@ -1,7 +1,7 @@
 {
  "file": "_STG13B.bin",
  "source_size": 44300,
- "built_size": 47959,
+ "built_size": 47979,
  "edits": [
   {
    "jp_offset": "0x14aa",
@@ -301,8 +301,8 @@
    "jp_offset": "0x1bde",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "说出『我』、便是铁证",
-   "zh_hex": "15ebdfe87f0ce9c70d02e84cea2bec43ebd70000000000000000"
+   "zh_text": "会说出『我』这个字、便是最好的证据",
+   "zh_hex": "15e836ebdfe87f0ce9c70dec14e7fce93902e84cea2bea37e92beb01ebd7e9ed0000"
   },
   {
    "jp_offset": "0x1bf8",
@@ -938,8 +938,8 @@
    "jp_offset": "0x2bbf",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "虽与父别、你并不孤单",
-   "zh_hex": "15ebb3e7f6e5eae88a02e847e981e7f5e468e8a9000000"
+   "zh_text": "虽然要和父亲分别了、{00}但你并不孤单",
+   "zh_hex": "15ebb3eac4ebc5e8e1e5eae821e883e88ae8120200e83de847e981e7f5e468e8a90000"
   },
   {
    "jp_offset": "0x2bf1",

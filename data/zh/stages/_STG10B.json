@@ -1,7 +1,7 @@
 {
  "file": "_STG10B.bin",
  "source_size": 52568,
- "built_size": 56518,
+ "built_size": 56567,
  "edits": [
   {
    "jp_offset": "0x15ae",
@@ -238,8 +238,8 @@
    "jp_offset": "0x1ce8",
    "jp_len": 49,
    "kind": "dialogue",
-   "zh_text": "『独眼巨人』……『启动倒计时』",
-   "zh_hex": "150cead5eb0de96ee8220d09090ce8dae898e853ebd0ea260d0000"
+   "zh_text": "——独眼巨人——{00}倒计时{01}××××",
+   "zh_hex": "15e7e4e7e4ead5eb0de96ee822e7e4e7e400e853ebd0ea2601e00fe00fe00fe00f0000"
   },
   {
    "jp_offset": "0x1d3b",
@@ -1113,8 +1113,8 @@
    "jp_offset": "0x3404",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "你也有种种隐情……",
-   "zh_hex": "15e847e80eea39eb27eb27ec65e9ba09090000"
+   "zh_text": "看来你也有不少难言之隐啊……",
+   "zh_hex": "15eb0bea4ce847e80eea39e7f5e958ec68ebcde80aec65e41709090000"
   },
   {
    "jp_offset": "0x3418",
@@ -1190,8 +1190,8 @@
    "jp_offset": "0x36ec",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "你们平安就好",
-   "zh_hex": "15e847e82ce97fe940e95de92b0000"
+   "zh_text": "你们也平安无事、那就再好不过了",
+   "zh_hex": "15e847e82ce80ee97fe940ea23e81402ec30e95de871e92be7f5ec0ee8120000"
   },
   {
    "jp_offset": "0x36fb",
@@ -1239,8 +1239,8 @@
    "jp_offset": "0x383f",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "纵使归队、军事法庭……",
-   "zh_hex": "15e66fe848e995ec5602e872e814ea93e4a809090000"
+   "zh_text": "就算回归原部队、也是军事法庭……",
+   "zh_hex": "15e95deb3ee8f1e995e8b6ec34ec5602e80eea2be872e814ea93e4a809090000"
   },
   {
    "jp_offset": "0x3870",
@@ -1967,8 +1967,8 @@
    "jp_offset": "0x4df8",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "……先吃点东西",
-   "zh_hex": "150909b8e3eceac1e7faebc400000000"
+   "zh_text": "……现在先吃点东西吧",
+   "zh_hex": "150909eadfe8fab8e3eceac1e7faebc4e8d90000"
   },
   {
    "jp_offset": "0x4e09",

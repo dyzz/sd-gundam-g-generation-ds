@@ -1,7 +1,7 @@
 {
  "file": "_STG08A.bin",
  "source_size": 54800,
- "built_size": 59133,
+ "built_size": 59158,
  "edits": [
   {
    "jp_offset": "0x1705",
@@ -903,8 +903,8 @@
    "jp_offset": "0xa52a",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "星、星之屑尚未功成、我竟……！！",
-   "zh_hex": "15ea2a02ea2ae80ae489e95bea3ee895e9c602e9c7e6560909e7ece7ec0000"
+   "zh_text": "还、还没亲眼看到星之屑成就……{00}……唔！！",
+   "zh_hex": "15ec1302ec13ea91e821eb0deb0be88bea2ae80ae489e9c6e95d0909000909e8e7e7ece7ec0000"
   },
   {
    "jp_offset": "0xa666",
@@ -1099,8 +1099,8 @@
    "jp_offset": "0xab28",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "别让它启动！！",
-   "zh_hex": "15e88aebd3e93de8dae898e7ece7ec0000"
+   "zh_text": "绝不能让他们用那东西！！",
+   "zh_hex": "15eb57e7f5eb7cebd3e828e82ceaeeec30e7faebc4e7ece7ec0000"
   },
   {
    "jp_offset": "0xab5e",
@@ -1113,8 +1113,8 @@
    "jp_offset": "0xab8e",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "呵呵……哈哈……",
-   "zh_hex": "15e8dee8de0909e8e3e8e309090000"
+   "zh_text": "呵呵……{00}啊哈哈哈哈……",
+   "zh_hex": "15e8dee8de090900e417e8e3e8e3e8e3e8e309090000"
   },
   {
    "jp_offset": "0xab9d",

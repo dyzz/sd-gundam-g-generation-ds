@@ -1,7 +1,7 @@
 {
  "file": "_STGX5A.bin",
  "source_size": 40816,
- "built_size": 43407,
+ "built_size": 43497,
  "edits": [
   {
    "jp_offset": "0x13ea",
@@ -70,8 +70,8 @@
    "jp_offset": "0x159f",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "唔！！警、警备队！！",
-   "zh_hex": "15e8e7e7ece7ecebcf02ebcfe91aec56e7ece7ec000000"
+   "zh_text": "唔！！{00}叫、叫警备队来！！",
+   "zh_hex": "15e8e7e7ece7ec00e8c602e8c6ebcfe91aec56ea4ce7ece7ec0000"
   },
   {
    "jp_offset": "0x15d3",
@@ -350,8 +350,8 @@
    "jp_offset": "0x1c21",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "唔……有点不妙呢",
-   "zh_hex": "15e8e70909ea39eac1e7f5e456e3fd000000"
+   "zh_text": "唔……{00}说不定、有那么一点不妙",
+   "zh_hex": "15e8e7090900ebdfe7f5e94502ea39ec30e808e7f0eac1e7f5e4560000"
   },
   {
    "jp_offset": "0x1c58",
@@ -434,8 +434,8 @@
    "jp_offset": "0x1eba",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "嚯……看来你下了决心啊",
-   "zh_hex": "15e42e0909eb0bd9e84789e812e877e9a4e41700000000"
+   "zh_text": "嚯……{00}看来你是下定决心才来的嘛",
+   "zh_hex": "15e42e090900eb0bd9e847ea2b89e945e877e9a4e4faea4ceb01e4270000"
   },
   {
    "jp_offset": "0x1edb",
@@ -938,8 +938,8 @@
    "jp_offset": "0x2bd9",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "随口说的啦",
-   "zh_hex": "15ec64e8c2ebdfeb01e41a0000"
+   "zh_text": "啊、没什么、我自言自语而已",
+   "zh_hex": "15e41702ea91e369e80802e9c7eb83ebcdeb83e6ffeb6fe9700000"
   },
   {
    "jp_offset": "0x2be6",
@@ -973,8 +973,8 @@
    "jp_offset": "0x2c69",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "……这样啊。蒂珐说好、就好办了",
-   "zh_hex": "150909ec14ea5ce41703eba9eae3ebdfe92b02e95de92be3c8e812000000"
+   "zh_text": "……这样啊。蒂珐说好的话、{00}那事情就好办了",
+   "zh_hex": "150909ec14ea5ce41703eba9eae3ebdfe92beb01e6fc0200ec30e814e9bae95de92be3c8e8120000"
   },
   {
    "jp_offset": "0x2c87",
@@ -1036,8 +1036,8 @@
    "jp_offset": "0x2e01",
    "jp_len": 37,
    "kind": "dialogue",
-   "zh_text": "本想狠下心来出击、却被她一声呼唤、弄{00}成那副惨样……！！",
-   "zh_hex": "15d2e4e4e5f789e9a4d9afe88002e3deebbfe45387e918e8dfe41202e4ae00e9c6ec30e893e4e0ea5c090906060000000000000000000000000000"
+   "zh_text": "本想狠下心来出击、{00}却被她一声呼唤弄成那副惨样……！！",
+   "zh_hex": "15d2e4e4e5f789e9a4d9afe8800200e3deebbfe45387e918e8dfe412e4aee9c6ec30e893e4e0ea5c09090606000000000000000000000000000000"
   },
   {
    "jp_offset": "0x2e41",
@@ -1085,8 +1085,8 @@
    "jp_offset": "0x2f78",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "真是的、蜜安说得对、看着真悬",
-   "zh_hex": "15eb0cea2beb0102ebb6e940ebdfe9a0e95002eb0be629eb0ce4d9000000"
+   "zh_text": "真是的、蜜安说得没错{00}看着真叫人提心吊胆",
+   "zh_hex": "15eb0cea2beb0102ebb6e940ebdfe9a0ea91ec4a00eb0be629eb0ce8c6e822e9f6e9a4e3edeb750000"
   },
   {
    "jp_offset": "0x2fb1",
@@ -1113,8 +1113,8 @@
    "jp_offset": "0x3026",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "嘛、现在的你、几年也赢不了艾因",
-   "zh_hex": "15e42702eadfe8faeb01e84702e3b6e980e80eebf1e7f5e812eb8de8f200000000"
+   "zh_text": "嘛、现在的你不管花多少年{00}都赢不了艾因的",
+   "zh_hex": "15e42702eadfe8faeb01e847e7f5eb3fe6bde91ee958e98000ec35ebf1e7f5e812eb8de8f2eb010000"
   },
   {
    "jp_offset": "0x3062",
@@ -1169,8 +1169,8 @@
    "jp_offset": "0x7f9a",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "……不妙！此舰若被击沉……！",
-   "zh_hex": "150909e7f5e45606ea76eb88e6c0ebbfe880ea8e090906000000"
+   "zh_text": "……不妙！{00}这艘舰要是被击沉的话……！",
+   "zh_hex": "150909e7f5e4560600ec14e6b9eb88ebc5ea2bebbfe880ea8eeb01e6fc0909060000"
   },
   {
    "jp_offset": "0x809e",
@@ -1323,8 +1323,8 @@
    "jp_offset": "0x8424",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "毕竟奥古舰队也在逼近",
-   "zh_hex": "15e59ce656e929e8c3eb88ec56e80ee8fae757ec1100000000"
+   "zh_text": "毕竟据说奥古的舰队也在逼近",
+   "zh_hex": "15e59ce656e9edebdfe929e8c3eb01eb88ec56e80ee8fae757ec110000"
   },
   {
    "jp_offset": "0x843d",
@@ -1813,8 +1813,8 @@
    "jp_offset": "0x8f5d",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "拿手的洗脑、暗示什么的、搞定就行",
-   "zh_hex": "15e525aeeb01ea98eb7e02ea33eb1de369e808eb0102e53de945e95d9f00000000"
+   "zh_text": "用你们拿手的洗脑或者暗示、{00}想办法搞定不就好了",
+   "zh_hex": "15eaeee847e82ce525aeeb01ea98eb7ee9c8eb6eea33eb1d0200e4e4e3c8ea93e53de945e7f5e95de92be8120000"
   },
   {
    "jp_offset": "0x8f99",

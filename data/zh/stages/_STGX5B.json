@@ -1,7 +1,7 @@
 {
  "file": "_STGX5B.bin",
  "source_size": 47652,
- "built_size": 50309,
+ "built_size": 50341,
  "edits": [
   {
    "jp_offset": "0x1641",
@@ -329,8 +329,8 @@
    "jp_offset": "0x1f59",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "那家伙……要来！？",
-   "zh_hex": "15ec30e94ae8350909ebc5ea4ce7ec05000000"
+   "zh_text": "那混蛋……要过来是吧！？",
+   "zh_hex": "15ec30eaaae6d80909ebc5ec0eea4cea2be8d9e7ec050000"
   },
   {
    "jp_offset": "0x1f6c",
@@ -553,8 +553,8 @@
    "jp_offset": "0x251f",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "可恶、没完没了！",
-   "zh_hex": "15e8c8e9b502ea91e941ea91e812e7ec000000"
+   "zh_text": "可恶！{00}这样下去没完没了！",
+   "zh_hex": "15e8c8e9b5e7ec00ec14ea5ce7f4e8b7ea91e941ea91e812e7ec0000"
   },
   {
    "jp_offset": "0x256b",
@@ -742,8 +742,8 @@
    "jp_offset": "0x2a81",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "老夫竟会失手……失策！！",
-   "zh_hex": "15eb6ce922e656e836e923e9ce0909e923e65ee7ece7ec00000000"
+   "zh_text": "老、老夫竟会落于人后……{00}……失策！！",
+   "zh_hex": "15eb6c02eb6ce922e656e836eba6e817e822e8d30909000909e923e65ee7ece7ec0000"
   },
   {
    "jp_offset": "0x2acb",
@@ -987,8 +987,8 @@
    "jp_offset": "0x30be",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "那就、多关照！",
-   "zh_hex": "15ec30e95d02e91ee868eac5e7ec0000"
+   "zh_text": "就是这么回事、请多关照！",
+   "zh_hex": "15e95dea2bec14e808e8f1e81402ebe0e91ee868eac5e7ec0000"
   },
   {
    "jp_offset": "0x30e9",

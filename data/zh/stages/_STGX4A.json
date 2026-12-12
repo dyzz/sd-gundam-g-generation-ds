@@ -1,7 +1,7 @@
 {
  "file": "_STGX4A.bin",
  "source_size": 39904,
- "built_size": 42096,
+ "built_size": 42120,
  "edits": [
   {
    "jp_offset": "0x1358",
@@ -252,8 +252,8 @@
    "jp_offset": "0x1a26",
    "jp_len": 11,
    "kind": "dialogue",
-   "zh_text": "数量不多",
-   "zh_hex": "15ea11ec3fe7f5e91e0000"
+   "zh_text": "这点数量不算什么",
+   "zh_hex": "15ec14eac1ea11ec3fe7f5eb3ee369e8080000"
   },
   {
    "jp_offset": "0x1a6a",
@@ -518,8 +518,8 @@
    "jp_offset": "0x20fa",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "刚才说过了吧？那只是人偶",
-   "zh_hex": "15e886e4faebdfec0ee812e8d905ec30e8c5ea2be822e395000000"
+   "zh_text": "……刚才不也说过了吗？{00}那只是个人偶而已",
+   "zh_hex": "150909e886e4fae7f5e80eebdfec0ee812e8d60500ec30e8c5ea2be7fce822e395eb6fe9700000"
   },
   {
    "jp_offset": "0x2130",
@@ -1141,8 +1141,8 @@
    "jp_offset": "0x2fe7",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "……没心情提旧事",
-   "zh_hex": "150909ea91e9a4e9bae9f6ea25a900000000"
+   "zh_text": "……我现在没心情谈往事",
+   "zh_hex": "150909e9c7eadfe8faea91e9a4e9bae705e99ca90000"
   },
   {
    "jp_offset": "0x2ff9",

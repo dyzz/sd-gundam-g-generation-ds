@@ -1,7 +1,7 @@
 {
  "file": "_STG04B.bin",
  "source_size": 40960,
- "built_size": 43058,
+ "built_size": 43158,
  "edits": [
   {
    "jp_offset": "0x1395",
@@ -229,8 +229,8 @@
    "jp_offset": "0x1997",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "不、你看嘛！「难缠的家伙」{00}之类的……",
-   "zh_hex": "15e7f502e847eb0be42706e7eaec68e67eeb01e94ae835e7eb00e80aeb43eb0109090000000000"
+   "zh_text": "不、你看！{00}你刚才说什么『难缠的家伙』来着……",
+   "zh_hex": "15e7f502e847eb0b0600e847e886e4faebdfe369e8080cec68e67eeb01e94ae8350dea4ce62909090000"
   },
   {
    "jp_offset": "0x19ce",
@@ -481,8 +481,8 @@
    "jp_offset": "0x1ee7",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "哎……总算收拾妥了",
-   "zh_hex": "15e4090909e9b0eb3eea05e524e458e8120000"
+   "zh_text": "哎呀呀……{00}总算是收拾完了吧",
+   "zh_hex": "15e409e3f8e3f8090900e9b0eb3eea2bea05e524e941e812e8d90000"
   },
   {
    "jp_offset": "0x1f20",
@@ -565,8 +565,8 @@
    "jp_offset": "0x20bf",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "此刻后退、只会助敌扬名……！",
-   "zh_hex": "15ea76e3bfe8d3ec1e02e8c5e836e899ea0be4fee8d20909e7ec0000"
+   "zh_text": "我们此刻后退的话、{00}只会让敌人扬名……！！",
+   "zh_hex": "15e9c7e82cea76e3bfe8d3ec1eeb01e6fc0200e8c5e836ebd3ea0be822e4fee8d20909e7ece7ec0000"
   },
   {
    "jp_offset": "0x2103",
@@ -715,8 +715,8 @@
    "jp_offset": "0x23f1",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "话说、你还真不简单啊",
-   "zh_hex": "15e6fcebdf02e847ec13eb0ce7f5eb3de8a9e4170000"
+   "zh_text": "话说回来、{00}你还真是个不容小觑的家伙啊",
+   "zh_hex": "15e6fcebdfe8f1ea4c0200e847ec13eb0cea2be7fce7f5e94be957e6efeb01e94ae835e4170000"
   },
   {
    "jp_offset": "0x240c",
@@ -1065,8 +1065,8 @@
    "jp_offset": "0x2d70",
    "jp_len": 35,
    "kind": "dialogue",
-   "zh_text": "与其哀叹死者、莫如顾念活人……",
-   "zh_hex": "15e7f6e86be407e3ebea7aeb6e02eb9ee92cec7fe9aaea9ce82209090000"
+   "zh_text": "与其哀叹死去的人、{00}更该关心活着的人……吗",
+   "zh_hex": "15e7f6e86be407e3ebea7ae8b7eb01e8220200ea35ebdce868e9a4ea9ce629eb01e8220909e8d60000"
   },
   {
    "jp_offset": "0x2d93",
@@ -1093,8 +1093,8 @@
    "jp_offset": "0x2e10",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "……是啊、先看向下一战吧",
-   "zh_hex": "150909ea2be41702e860eb0be8d4e7f4e7f0e9c9e8d90000"
+   "zh_text": "……说得也是{00}眼下、就先看向下一场战斗吧",
+   "zh_hex": "150909ebdfe9a0e80eea2b00eb0de7f402e95de860eb0be8d4e7f4e7f0e8fde9c9ea16e8d90000"
   },
   {
    "jp_offset": "0x2e2d",
@@ -1513,8 +1513,8 @@
    "jp_offset": "0x94d1",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "怎么？这么一脸认真？",
-   "zh_hex": "15e4c5e80805ec14e808e7f0e6a6ebd1eb0c050000"
+   "zh_text": "……干嘛？{00}摆出这么严肃的表情？",
+   "zh_hex": "150909e97ee4270500e540e87fec14e808e352e696eb01ebbde9ba050000"
   },
   {
    "jp_offset": "0x950c",
@@ -1611,15 +1611,15 @@
    "jp_offset": "0x9752",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "听士兵说、你俩似乎很亲密",
-   "zh_hex": "15e3f2e916e86aebdf02e847e38ce37de356e4bae821e94e0000"
+   "zh_text": "我听士兵说了、{00}你俩看上去相当亲密啊",
+   "zh_hex": "15e9c7e3f2e916e86aebdfe8120200e847e38ceb0be7f3e8b7eb09e996e821e94ee4170000"
   },
   {
    "jp_offset": "0x976d",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "简直像个恋爱少女……",
-   "zh_hex": "15eb3deb08e85ae7fce4cdeac9e958e92a09090000"
+   "zh_text": "还说你就像个恋爱中的少女一样……",
+   "zh_hex": "15ec13ebdfe847e95de85ae7fce4cdeac9e7fdeb01e958e92ae7f0ea5c09090000"
   },
   {
    "jp_offset": "0x979d",

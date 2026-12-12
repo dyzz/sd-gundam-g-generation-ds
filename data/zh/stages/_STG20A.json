@@ -1,7 +1,7 @@
 {
  "file": "_STG20A.bin",
  "source_size": 72052,
- "built_size": 76732,
+ "built_size": 76776,
  "edits": [
   {
    "jp_offset": "0x1780",
@@ -273,8 +273,8 @@
    "jp_offset": "0x1e96",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "搬出扎比家这种过去遗物的家伙、{00}事到如今……",
-   "zh_hex": "15e53eafe9cfea84e94aec14eb27ec0ee8b7ec2ceaceeb01e94ae8350200a9e88be92ca20909000000000000000000"
+   "zh_text": "搬出扎比家这种过去遗物的人、{00}事到如今还想说什么……",
+   "zh_hex": "15e53eafe9cfea84e94aec14eb27ec0ee8b7ec2ceaceeb01e8220200a9e88be92ca2ec13e4e4ebdfe369e80809090000"
   },
   {
    "jp_offset": "0x1ec1",
@@ -434,8 +434,8 @@
    "jp_offset": "0x2281",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "啊、请稍等舰长！战场中央有不明战舰！",
-   "zh_hex": "15e41702ebe0e64beb3aeb88ec50e7ece9c9e8fde7fde449ea39e7f5ea28e9c9eb88e7ec00000000"
+   "zh_text": "啊、请等一下、舰长！{00}战场中央有艘所属不明的战舰！",
+   "zh_hex": "15e41702ebe0eb3ae7f0e7f402eb88ec50e7ec00e9c9e8fde7fde449ea39e6b9e9cce965e7f5ea28eb01e9c9eb88e7ec0000"
   },
   {
    "jp_offset": "0x22d3",
@@ -1169,8 +1169,8 @@
    "jp_offset": "0x3506",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "『和捷度在一起会很开心、你为何就不懂{00}呢？』",
-   "zh_hex": "150ce8e1e9eee989e8fae7f0ebf4e836e4bae98ce9a402e847e803e843e95de7f5e4f000e3fd050d0000000000"
+   "zh_text": "『和捷度在一起{00}{01}会觉得好舒服、你为什么不明白呢？』",
+   "zh_hex": "150ce8e1e9eee989e8fae7f0ebf40001e836ebcae9a0e92beb86e56c02e847e803e369e808e7f5ea28eafee3fd050d0000"
   },
   {
    "jp_offset": "0x3557",
@@ -1911,8 +1911,8 @@
    "jp_offset": "0x4559",
    "jp_len": 35,
    "kind": "dialogue",
-   "zh_text": "不惜在人间散播争斗与憎恨、也要去建立{00}吗！？",
-   "zh_hex": "15e7f5e4dee8fae822ec55ea0fea01e813ea16e7f6e9c3e4d002e80eebc5e8b7e4aceb3300e8d6e7ec0500000000"
+   "zh_text": "不惜在人们之间散播争斗与憎恨、{00}也要去建立吗！？",
+   "zh_hex": "15e7f5e4dee8fae822e82ce80aec55ea0fea01e813ea16e7f6e9c3e4d00200e80eebc5e8b7e4aceb33e8d6e7ec050000"
   },
   {
    "jp_offset": "0x4597",
@@ -2555,8 +2555,8 @@
    "jp_offset": "0x54dd",
    "jp_len": 34,
    "kind": "dialogue",
-   "zh_text": "话说世道正乱……正是我们大显身手之时",
-   "zh_hex": "15e6fcebdfe7f8ec2bea75e8110909ea75ea2b8be82cbeea2cebfcaee80aea2600000000000000000000"
+   "zh_text": "话虽如此、世间正是一片混沌……{00}正好让我们的登场更添光彩",
+   "zh_hex": "15e6fcebb3e92cea7602e7f8ec55ea75ea2be7f0e5eeeaaaea8f090900ea75e92bebd38be82ceb01eafde8fdea35e5c1e861e4b60000"
   },
   {
    "jp_offset": "0x551a",
@@ -2863,8 +2863,8 @@
    "jp_offset": "0x5c40",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "哪怕同归于尽也无妨……我抱着这份觉悟{00}而来",
-   "zh_hex": "15e40ee4c6e8d1e995e817e960e80eea23e92d0909e9c7e50de629ec14e830ebcae9b700eb6fea4c00000000"
+   "zh_text": "哪怕同归于尽也无妨……{00}我是抱着这份觉悟来到这里的",
+   "zh_hex": "15e40ee4c6e8d1e995e817e960e80eea23e92d090900e9c7ea2be50de629ec14e830ebcae9b7ea4ce88bec14ec3ceb010000"
   },
   {
    "jp_offset": "0x5c7c",
@@ -3417,8 +3417,8 @@
    "jp_offset": "0x1078f",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "明白、我试试！",
-   "zh_hex": "15ea28eafe02e9c7ebdaebdae7ec000000"
+   "zh_text": "知道了、我想办法试试！！",
+   "zh_hex": "15eb10ec2be81202e9c7e4e4e3c8ea93ebdaebdae7ece7ec0000"
   },
   {
    "jp_offset": "0x107cf",

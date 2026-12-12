@@ -1,7 +1,7 @@
 {
  "file": "_STGSP5S.bin",
  "source_size": 36260,
- "built_size": 37951,
+ "built_size": 37995,
  "edits": [
   {
    "jp_offset": "0x1421",
@@ -581,8 +581,8 @@
    "jp_offset": "0x1e05",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "全员备战、迎击木星帝国！",
-   "zh_hex": "15e864e8dce91ae9c902e749e880ea3dea2ae978e8f5e7ec0000"
+   "zh_text": "全体人员为与木星帝国的战斗、{00}抓紧做好准备！",
+   "zh_hex": "15e864e842e822e8dce803e7f6ea3dea2ae978e8f5eb01e9c9ea160200e508eb4ae859e92be879e91ae7ec0000"
   },
   {
    "jp_offset": "0x66a6",
@@ -858,8 +858,8 @@
    "jp_offset": "0x6cb5",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "你的算计……奉陪！",
-   "zh_hex": "15e847eb01eb3eebd00909e44ee77a060000"
+   "zh_text": "你的算计……我就奉陪到底！！",
+   "zh_hex": "15e847eb01eb3eebd00909e9c7e95de44ee77ae88be98606e7ec0000"
   },
   {
    "jp_offset": "0x6ccc",
@@ -1701,8 +1701,8 @@
    "jp_offset": "0x7aeb",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "或许、从那时起……",
-   "zh_hex": "15e9c8e6f502e826ec30ea26ebf409090000"
+   "zh_text": "可是、说不定从那时候起……",
+   "zh_hex": "15e8c8ea2b02ebdfe7f5e945e826ec30ea26e854ebf409090000"
   },
   {
    "jp_offset": "0x7afe",
@@ -2117,8 +2117,8 @@
    "jp_offset": "0x8179",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "我说、不要地球！",
-   "zh_hex": "158bebdf02e7f5ebc5bf95060000000000"
+   "zh_text": "我说了、我才不要什么地球！",
+   "zh_hex": "158bebdfe81202e9c7e4fae7f5ebc5e369e808bf95060000"
   },
   {
    "jp_offset": "0x8195",

@@ -1,7 +1,7 @@
 {
  "file": "_STG17B.bin",
  "source_size": 41236,
- "built_size": 43775,
+ "built_size": 43789,
  "edits": [
   {
    "jp_offset": "0x114e",
@@ -306,8 +306,8 @@
    "jp_offset": "0x1862",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "现在不能说、说了也没人信",
-   "zh_hex": "15eadfe8fae7f5eb7cebdf02ebdfe812e80eea91e822e84f0000"
+   "zh_text": "现在还不能说{00}说了你们也不会信吧",
+   "zh_hex": "15eadfe8faec13e7f5eb7cebdf00ebdfe812e847e82ce80ee7f5e836e84fe8d90000"
   },
   {
    "jp_offset": "0x1898",
@@ -474,8 +474,8 @@
    "jp_offset": "0x1cb0",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "被打了就还手、还手又挨打！",
-   "zh_hex": "15ebbfe9d0e812e95dec13e9ce02ec13e9cee3e5e529e9d0e7ec0000"
+   "zh_text": "被打了就还手……{00}还了手又再挨打！",
+   "zh_hex": "15ebbfe9d0e812e95dec13e9ce090900ec13e812e9cee3e5e871e529e9d0e7ec0000"
   },
   {
    "jp_offset": "0x1cce",

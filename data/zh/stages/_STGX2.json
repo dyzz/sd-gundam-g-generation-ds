@@ -1,7 +1,7 @@
 {
  "file": "_STGX2.bin",
  "source_size": 38448,
- "built_size": 41784,
+ "built_size": 41801,
  "edits": [
   {
    "jp_offset": "0x10ed",
@@ -1036,8 +1036,8 @@
    "jp_offset": "0x68a9",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "『力保西玛』{00}『自己无能为力』",
-   "zh_hex": "150ce894e84eebc4eadd0d000ceb83e96fea23eb7ce803e8940d0000"
+   "zh_text": "『替西玛说情』{00}『……我什么也做不了』",
+   "zh_hex": "150ce56aebc4eaddebdfe9ba0d000c0909e9c7e369e808e80ee859e7f5e8120d0000"
   },
   {
    "jp_offset": "0x68f2",
@@ -1120,8 +1120,8 @@
    "jp_offset": "0x6aa5",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "那、没问题吧？",
-   "zh_hex": "15ec3002ea91ec54ec83e8d905000000"
+   "zh_text": "那么、就没有任何问题了吧？",
+   "zh_hex": "15ec30e80802e95dea91ea39e82fe843ec54ec83e812e8d9050000"
   },
   {
    "jp_offset": "0x6ab5",

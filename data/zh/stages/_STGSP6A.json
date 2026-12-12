@@ -1,7 +1,7 @@
 {
  "file": "_STGSP6A.bin",
  "source_size": 39928,
- "built_size": 41671,
+ "built_size": 41744,
  "edits": [
   {
    "jp_offset": "0x1822",
@@ -189,8 +189,8 @@
    "jp_offset": "0x4852",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "不妙！此舰若被击沉……！",
-   "zh_hex": "15e7f5e456e7ecea76eb88e6c0ebbfe880ea8e0909e7ec0000"
+   "zh_text": "……不妙！{00}这艘舰要是被击沉的话……！",
+   "zh_hex": "150909e7f5e456e7ec00ec14e6b9eb88ebc5ea2bebbfe880ea8eeb01e6fc0909e7ec0000"
   },
   {
    "jp_offset": "0x53b2",
@@ -350,15 +350,15 @@
    "jp_offset": "0x56e3",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "这就救你出来！",
-   "zh_hex": "15ec14e95dea0ce847e87fea4ce7ec0000"
+   "zh_text": "马上就把你从那里救出来！！",
+   "zh_hex": "15ec87e7f3e95de9d6e847e826ec30ec3cea0ce87fea4ce7ece7ec0000"
   },
   {
    "jp_offset": "0x571a",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "什么！？那台MA……",
-   "zh_hex": "15e369e8080605ec30e8c913e7c309090000"
+   "zh_text": "怎么回事……！？{00}那架机动装甲……",
+   "zh_hex": "15e4c5e808e8f1e8140909060500ec30ea54ea43e898ebc2eaf109090000"
   },
   {
    "jp_offset": "0x572d",
@@ -581,8 +581,8 @@
    "jp_offset": "0x5d0a",
    "jp_len": 35,
    "kind": "dialogue",
-   "zh_text": "那一战、给了他们进军地球圈的借口",
-   "zh_hex": "15ec30e7f0e9c902eb56e812e828e82cec16e872e8fceae5e8f7eb01e38fe8c20000"
+   "zh_text": "刚才那一战、让他们得到了{00}派舰队进入地球圈的借口",
+   "zh_hex": "15e886e4faec30e7f0e9c902ebd3e828e82ce9a0e88be81200ea9deb88ec56ec16e863e8fceae5e8f7eb01e38fe8c20000"
   },
   {
    "jp_offset": "0x5d4e",
@@ -1057,8 +1057,8 @@
    "jp_offset": "0x68a2",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "否则做不出那种事……！",
-   "zh_hex": "15e8d8e885e859e7f5e87fec30eb27e8140909e7ec0000"
+   "zh_text": "否则他怎么可能{00}做出那么过分的事……！",
+   "zh_hex": "15e8d8e885e828e4c5e808e8c8eb7c00e859e87fec30e808ec0ee883eb01e8140909e7ec0000"
   },
   {
    "jp_offset": "0x68d5",
@@ -1071,8 +1071,8 @@
    "jp_offset": "0x68f9",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "喂、托比亚！所以……",
-   "zh_hex": "15e41d02e9d1ea84e81906e9cce82b0909000000"
+   "zh_text": "喂、托比亚——！所以、所以……",
+   "zh_hex": "15e41d02e9d1ea84e819e7e4e7e406e9cce82b02e9cce82b09090000"
   },
   {
    "jp_offset": "0x690e",

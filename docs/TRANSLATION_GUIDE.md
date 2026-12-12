@@ -228,7 +228,12 @@ Hard constraints (unrenderable if violated — the encoder rejects them):
 
 Editorial:
 * Boxes are 2 lines × 18 cells; write full natural lines to that budget — no telegraphic
-  compaction, no forced JP line structure. `▼` marks page waits.
+  compaction, no forced JP line structure. `▼` marks page waits. A stage record is not
+  bound to its old byte length: `build/rewrite_dialogue.py check "…"` tests a line (glyphs,
+  two rows of 18 codes) and `apply rewrites.json --jp JP.nds` encodes it, growing the
+  record and the file's `built_size` up to the 0x13400 cap. 2026-12-12: 354 lines that the
+  old budget had compressed were rewritten from the JP this way (found by comparing each
+  line with the recomp's unconstrained zh-Hans: 783 at ≤70% of its length, the rest kept).
 * Speech-register: drop Japanese politeness suffixes; person names without honorifics;
   standard renderings for battle idioms (くらえ！→接招！/看招！; 行くぞ！→上！),
   onomatopoeia conventions (くっ→唔).

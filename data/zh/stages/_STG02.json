@@ -1,7 +1,7 @@
 {
  "file": "_STG02.bin",
  "source_size": 39476,
- "built_size": 42255,
+ "built_size": 42271,
  "edits": [
   {
    "jp_offset": "0x1245",
@@ -434,8 +434,8 @@
    "jp_offset": "0x1c92",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "万事休矣……",
-   "zh_hex": "15e7f1e814e377e63309090000000000"
+   "zh_text": "这就是所谓的万事休矣吗……",
+   "zh_hex": "15ec14e95dea2be9cce70aeb01e7f1e814e377e633e8d609090000"
   },
   {
    "jp_offset": "0x1cc7",
@@ -588,8 +588,8 @@
    "jp_offset": "0x20f2",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "唔……竟会这样！",
-   "zh_hex": "15e8e70909e656e836ec14ea5ce7ec0000"
+   "zh_text": "唔……{00}怎么会这样！！",
+   "zh_hex": "15e8e7090900e4c5e808e836ec14ea5ce7ece7ec0000"
   },
   {
    "jp_offset": "0x211e",

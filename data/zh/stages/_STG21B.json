@@ -1,7 +1,7 @@
 {
  "file": "_STG21B.bin",
  "source_size": 71024,
- "built_size": 75972,
+ "built_size": 76047,
  "edits": [
   {
    "jp_offset": "0x1930",
@@ -931,8 +931,8 @@
    "jp_offset": "0x352b",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "别垂死挣扎了！",
-   "zh_hex": "15e88ae438ea7ae528e9cfe812e7ec0000"
+   "zh_text": "事到如今、还垂死挣扎什么！",
+   "zh_hex": "15e814e88be92ce82502ec13e438ea7ae528e9cfe369e808e7ec0000"
   },
   {
    "jp_offset": "0x3590",
@@ -1785,15 +1785,15 @@
    "jp_offset": "0x4d0e",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "在此杀了你！",
-   "zh_hex": "15e8faea76ea44e812e847e7ec0000"
+   "zh_text": "我要在这里杀了你……！",
+   "zh_hex": "15e9c7ebc5e8faec14ec3cea44e812e8470909e7ec0000"
   },
   {
    "jp_offset": "0x4d4f",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "哼……你不也是黑暗的一部分吗！",
-   "zh_hex": "15e40f0909e847e7f5e80eea2bec9cea33eb01e7f0ec34e883e8d6e7ec00000000"
+   "zh_text": "哼……说这话的你、{00}不也是黑暗的一部分吗！",
+   "zh_hex": "15e40f0909ebdfec14e6fceb01e8470200e7f5e80eea2bec9cea33eb01e7f0ec34e883e8d6e7ec0000"
   },
   {
    "jp_offset": "0x4d66",
@@ -1848,8 +1848,8 @@
    "jp_offset": "0x4eec",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "刚才那道光！？",
-   "zh_hex": "15e886e4faec30ec2be8610605000000"
+   "zh_text": "怎么回事！？{01}刚才那道光！！",
+   "zh_hex": "15e4c5e808e8f1e814e7ec0501e886e4faec30ec2be86106e7ec0000"
   },
   {
    "jp_offset": "0x4f39",
@@ -2611,8 +2611,8 @@
    "jp_offset": "0xfac6",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "啊、唔……！药……失效了……！！",
-   "zh_hex": "15e41702e8e70909e7eceb9b0909e923ea0ae8120909e7ece7ec000000000000"
+   "zh_text": "啊、呃…唔……！{00}药…效……过了……！！",
+   "zh_hex": "15e41702e8db09e8e70909e7ec00eb9b09ea0a0909ec0ee8120909e7ece7ec0000"
   },
   {
    "jp_offset": "0xfb06",
@@ -2793,15 +2793,15 @@
    "jp_offset": "0xff44",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "作战就是、从内部停止、{00}乃至摧毁创世纪！",
-   "zh_hex": "15e846e9c9e95dea2b02e826e86fec34e393ea740200e807eb84e9fcea80e887e7f8eb4de7ec00000000000000"
+   "zh_text": "按从内部让创世纪停止运转、{00}乃至将其摧毁的作战计划行动！",
+   "zh_hex": "15e9e5e826e86fec34ebd3e887e7f8eb4de393ea74ec10ebff0200e807eb84e954e86be9fcea80eb01e846e9c9ebd0e3bcebbbe898e7ec0000"
   },
   {
    "jp_offset": "0xff7a",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "OZ的巴尔吉要塞、{00}就是被它抹消的吗……",
-   "zh_hex": "15e7d1e7daeb01e971e959e8d0ebc5e9110200e95dea2bebbfe93de50eeaa7eb01e8d60909000000"
+   "zh_text": "OZ的巴尔吉要塞、{00}就是被那东西抹得无影无踪的吗……",
+   "zh_hex": "15e7d1e7daeb01e971e959e8d0ebc5e9110200e95dea2bebbfec30e7faebc4e50ee9a0ea23e99aea23e735eb01e8d609090000"
   },
   {
    "jp_offset": "0xffb1",
@@ -2989,8 +2989,8 @@
    "jp_offset": "0x10435",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "作战就是、从内部停止、{00}乃至摧毁创世纪！",
-   "zh_hex": "15e846e9c9e95dea2b02e826e86fec34e393ea740200e807eb84e9fcea80e887e7f8eb4de7ec00000000000000"
+   "zh_text": "按从内部让创世纪停止运转、{00}乃至将其摧毁的作战计划行动！",
+   "zh_hex": "15e9e5e826e86fec34ebd3e887e7f8eb4de393ea74ec10ebff0200e807eb84e954e86be9fcea80eb01e846e9c9ebd0e3bcebbbe898e7ec0000"
   },
   {
    "jp_offset": "0x1046a",

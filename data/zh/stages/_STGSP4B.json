@@ -1,7 +1,7 @@
 {
  "file": "_STGSP4B.bin",
  "source_size": 39600,
- "built_size": 42320,
+ "built_size": 42329,
  "edits": [
   {
    "jp_offset": "0x43aa",
@@ -350,8 +350,8 @@
    "jp_offset": "0x5bd9",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "明、明明命中了、为什么……！？",
-   "zh_hex": "15ea2802ea28ea28e8e0e7fde81202e803e369e8080909e7ec0500000000"
+   "zh_text": "攻、攻击明明命中了、{00}为什么……！？",
+   "zh_hex": "15ea0702ea07e880ea28ea28e8e0e7fde8120200e803e369e8080909e7ec050000"
   },
   {
    "jp_offset": "0x5c1e",
@@ -1498,8 +1498,8 @@
    "jp_offset": "0x7717",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "连同预防者一起、向木星帝国投降",
-   "zh_hex": "15ec18e8d1ec81ec57eb6ee7f0ebf402e8d4ea3dea2ae978e8f5e9d7ec5e000000000000"
+   "zh_text": "然后、请您连同预防者一起、{00}向木星帝国投降",
+   "zh_hex": "15eac4e8d302ebe0e4d8ec18e8d1ec81ec57eb6ee7f0ebf40200e8d4ea3dea2ae978e8f5e9d7ec5e0000"
   },
   {
    "jp_offset": "0x774c",

@@ -1,7 +1,7 @@
 {
  "file": "_STG06.bin",
  "source_size": 59668,
- "built_size": 62565,
+ "built_size": 62637,
  "edits": [
   {
    "jp_offset": "0x16f5",
@@ -245,8 +245,8 @@
    "jp_offset": "0x1f1b",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "理由够充分吧？",
-   "zh_hex": "15e606eaf0e448e85fe883e8d9050000"
+   "zh_text": "这难道不是再充分不过的理由吗？",
+   "zh_hex": "15ec14ec68ec2be7f5ea2be871e85fe883e7f5ec0eeb01e606eaf0e8d6050000"
   },
   {
    "jp_offset": "0x1f47",
@@ -392,8 +392,8 @@
    "jp_offset": "0x226e",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "趁这机会把她清算了、倒也痛快",
-   "zh_hex": "15e72bec14ea43e836e9d6e453e5c2eb3ee81202e853e80ee619e4c30000"
+   "zh_text": "趁这机会把那笔账清算了、{00}倒也是件乐事",
+   "zh_hex": "15e72bec14ea43e836e9d6ec30e65ae716e5c2eb3ee8120200e853e80eea2be82de358e8140000"
   },
   {
    "jp_offset": "0x22b4",
@@ -658,8 +658,8 @@
    "jp_offset": "0x29e4",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "至今我仍会梦见！一遍、又一遍！！",
-   "zh_hex": "15eb84e825e9c7e36de836ea65ebc6e7ece7f0e75802e3e5e7f0e758e7ece7ec0000"
+   "zh_text": "我到现在还会梦见！{00}一次又一次！{01}反反复复！！",
+   "zh_hex": "15e9c7e88beadfe8faec13e836ea65ebc6e7ec00e7f0ea71e3e5e7f0ea71e7ec01e8bce8bce91be91be7ece7ec0000"
   },
   {
    "jp_offset": "0x29fe",
@@ -1183,8 +1183,8 @@
    "jp_offset": "0x9ac4",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "我不是命你、在房间里禁足吗？",
-   "zh_hex": "15e9c7e7f5ea2be8e0e84702e8fae4f7ec55ec3ceb21e72ce8d6050000"
+   "zh_text": "我不是命令过你待在房间里禁足吗？",
+   "zh_hex": "15e9c7e7f5ea2be8e0e82aec0ee847e99ee8fae4f7ec55ec3ceb21e72ce8d6050000"
   },
   {
    "jp_offset": "0x9afc",
@@ -1253,8 +1253,8 @@
    "jp_offset": "0x9c28",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "哼……这就是爱！？",
-   "zh_hex": "15e40f0909ec14e95dea2beac9e7ec050000"
+   "zh_text": "哼……你想说这是爱吗！？",
+   "zh_hex": "15e40f0909e847e4e4ebdfec14ea2beac9e8d6e7ec050000"
   },
   {
    "jp_offset": "0x9c3b",
@@ -1526,8 +1526,8 @@
    "jp_offset": "0xa1d3",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "一切……都结束了",
-   "zh_hex": "15e7f0e3ba0909ec35eb55ea4ae8120000"
+   "zh_text": "这下……一切都结束了吧",
+   "zh_hex": "15ec14e7f40909e7f0e3baec35eb55ea4ae812e8d90000"
   },
   {
    "jp_offset": "0xa1ff",
@@ -1911,8 +1911,8 @@
    "jp_offset": "0xab79",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "『为西玛说情』{00}『自己无能为力』",
-   "zh_hex": "150ce803ebc4eaddebdfe9ba0d000cabe96fea23eb7ce803da0d0000"
+   "zh_text": "『为西玛说情』{00}『……我什么也做不了』",
+   "zh_hex": "150ce803ebc4eaddebdfe9ba0d000c0909e9c7e369e808e80ee859e7f5e8120d0000"
   },
   {
    "jp_offset": "0xabc2",
@@ -2205,8 +2205,8 @@
    "jp_offset": "0xb21a",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "至少想帮上点忙",
-   "zh_hex": "15eb84e958e4e4e97ae7f3eac1e4c20000"
+   "zh_text": "就想着、至少也能帮上点忙嘛",
+   "zh_hex": "15e95de4e4e62902eb84e958e80eeb7ce97ae7f3eac1e4c2e4270000"
   },
   {
    "jp_offset": "0xb26b",

@@ -1,7 +1,7 @@
 {
  "file": "_STG22B.bin",
  "source_size": 65456,
- "built_size": 70356,
+ "built_size": 70387,
  "edits": [
   {
    "jp_offset": "0x1752",
@@ -1407,8 +1407,8 @@
    "jp_offset": "0x3b06",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "够了吧、萨拉议长",
-   "zh_hex": "15e448e812e8d902eba5e9deebd4ec50000000"
+   "zh_text": "已经够了、结束吧、萨拉议长",
+   "zh_hex": "15e970eb54e448e81202eb55ea4ae8d902eba5e9deebd4ec500000"
   },
   {
    "jp_offset": "0x3b34",
@@ -2443,8 +2443,8 @@
    "jp_offset": "0x5562",
    "jp_len": 14,
    "kind": "dialogue",
-   "zh_text": "房间找了吗？",
-   "zh_hex": "15e4f7ec55e506e812e8d6050000"
+   "zh_text": "她房间之类的地方、找过了吗？",
+   "zh_hex": "15e453e4f7ec55e80aeb43eb01e8fcea1e02e506ec0ee812e8d6050000"
   },
   {
    "jp_offset": "0x558b",
@@ -2828,8 +2828,8 @@
    "jp_offset": "0xdf53",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "事到如今……！",
-   "zh_hex": "15e814e88be92ce8250909e7ec000000"
+   "zh_text": "既然如此、事已至此……！",
+   "zh_hex": "15e555eac4e92cea7602e814e970eb84ea760909e7ec0000"
   },
   {
    "jp_offset": "0xdf97",

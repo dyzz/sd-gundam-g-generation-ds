@@ -1,7 +1,7 @@
 {
  "file": "_STGSP7A.bin",
  "source_size": 57224,
- "built_size": 60583,
+ "built_size": 60805,
  "edits": [
   {
    "jp_offset": "0x1790",
@@ -514,8 +514,8 @@
    "jp_offset": "0x2264",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "『木星军刚刚提出投降！』",
-   "zh_hex": "150cea3dea2ae872e886e886e9f6e87fe9d7ec5ee7ec0d0000"
+   "zh_text": "『我们刚刚收到了木星军{00}提出的投降请求！』",
+   "zh_hex": "150ce9c7e82ce886e886ea05e88be812ea3dea2ae87200e9f6e87feb01e9d7ec5eebe0e5a2e7ec0d0000"
   },
   {
    "jp_offset": "0x2280",
@@ -657,8 +657,8 @@
    "jp_offset": "0x7614",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "压根没想遵守",
-   "zh_hex": "15e8b5ea5eea91e4e4e75ce93f0000"
+   "zh_text": "我们从一开始就没打算遵守",
+   "zh_hex": "15e9c7e82ce826e7f0e98ce931e95dea91e9d0eb3ee75ce93f0000"
   },
   {
    "jp_offset": "0x7639",
@@ -688,15 +688,15 @@
    "jp_offset": "0x767f",
    "jp_len": 12,
    "kind": "dialogue",
-   "zh_text": "我等亦然",
-   "zh_hex": "15e9c7eb3ae366eac40000"
+   "zh_text": "这一点、我等也是一样",
+   "zh_hex": "15ec14e7f0eac102e9c7eb3ae80eea2be7f0ea5c0000"
   },
   {
    "jp_offset": "0x768b",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "48小时后、我等……",
-   "zh_hex": "15e7bde7c1e957ea26e8d302e9c7eb3a09090000"
+   "zh_text": "从此刻起48小时后、我等将……",
+   "zh_hex": "15e826ea76e3bfebf4e7bde7c1e957ea26e8d302e9c7eb3ae95409090000"
   },
   {
    "jp_offset": "0x769f",
@@ -735,8 +735,8 @@
    "jp_offset": "0x772a",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "『此战将令地表六成归于死灭！』",
-   "zh_hex": "150cea76e9c9e954e82ae8fcebbde3a6e9c6e995e817ea7aeabae7ec0d0000"
+   "zh_text": "『此次作战将令地表的60%{00}{01}归于死灭！』",
+   "zh_hex": "150cea76ea71e846e9c9e954e82ae8fcebbdeb01e7bfe7b9e7b40001e995e817ea7aeabae7ec0d0000"
   },
   {
    "jp_offset": "0x774b",
@@ -749,8 +749,8 @@
    "jp_offset": "0x776d",
    "jp_len": 43,
    "kind": "dialogue",
-   "zh_text": "『只要他们在、{00}宇宙之民便无缘自然之恩！』",
-   "zh_hex": "150ce8c5ebc5e828e82ce8fa0200e93ee944e80aea86e84cea23e67deb83eac4e80ae9b3e7ec0d0000"
+   "zh_text": "『只要他们还存在、我们宇宙之民{00}就永远无法享受自然的恩赐！』",
+   "zh_hex": "150ce8c5ebc5e828e82cec13e93ae8fa02e9c7e82ce93ee944e80aea8600e95dea88ec17ea23ea93e81ee3e8eb83eac4eb01e9b3e723e7ec0d0000"
   },
   {
    "jp_offset": "0x7798",
@@ -770,15 +770,15 @@
    "jp_offset": "0x77b4",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "『这场大破坏皆因联邦无能！！』",
-   "zh_hex": "150cec14e8fde91feb16e901e61be8f2eb72ec31ea23eb7ce7ece7ec0d0000"
+   "zh_text": "『要知道、招致这场大破坏的{00}正是联邦的无能！！』",
+   "zh_hex": "150cebc5eb10ec2b02e51ce6b2ec14e8fde91feb16e901eb0100ea75ea2beb72ec31eb01ea23eb7ce7ece7ec0d0000"
   },
   {
    "jp_offset": "0x77d5",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "『化怒为力！然后……！』",
-   "zh_hex": "150ce8a1e9ade803e894e7eceac4e8d30909e7ec0d0000"
+   "zh_text": "『把愤怒化为力量吧！！{00}然后……！』",
+   "zh_hex": "150ce9d6e9c1e9ade8a1e803e894ec3fe8d9e7ece7ec00eac4e8d30909e7ec0d0000"
   },
   {
    "jp_offset": "0x77ee",
@@ -877,8 +877,8 @@
    "jp_offset": "0x796f",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "拿命来偿还！！",
-   "zh_hex": "15e525e8e0d9e397ec1306060000000000"
+   "zh_text": "就用你们的命来偿还！",
+   "zh_hex": "15e95deaeee847e82ceb01e8e0d9e397ec13060000"
   },
   {
    "jp_offset": "0x79ac",
@@ -1265,8 +1265,8 @@
    "jp_offset": "0x8007",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "别来妨碍我！！",
-   "zh_hex": "15e88aea4ce92deb18e9c7e7ece7ec0000"
+   "zh_text": "别来妨碍老夫啊啊！！",
+   "zh_hex": "15e88aea4ce92deb18eb6ce922e417e417e7ece7ec0000"
   },
   {
    "jp_offset": "0x8038",
@@ -1308,8 +1308,8 @@
    "jp_offset": "0x80ce",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "我军……我军遭到攻击！！",
-   "zh_hex": "15e9c7e8720909e9c7e872e75be88bea07e880e7ece7ec0000"
+   "zh_text": "我、我军……{00}我军正遭到攻击！！",
+   "zh_hex": "15e9c702e9c7e872090900e9c7e872ea75e75be88bea07e880e7ece7ec0000"
   },
   {
    "jp_offset": "0x80fe",
@@ -1498,8 +1498,8 @@
    "jp_offset": "0x83fc",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "只恨那一人或许就能了结！！",
-   "zh_hex": "15e8c5e4d0ec30e7f0e822e9c8e6f5e95deb7ce812eb55e7ece7ec0000"
+   "zh_text": "只要恨那家伙一个人、{00}或许就能了结了！！",
+   "zh_hex": "15e8c5ebc5e4d0ec30e94ae835e7f0e7fce8220200e9c8e6f5e95deb7ce812eb55e812e7ece7ec0000"
   },
   {
    "jp_offset": "0x841a",
@@ -1533,8 +1533,8 @@
    "jp_offset": "0x8494",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "所以要毁灭！毁灭否定我的一切！！",
-   "zh_hex": "15e9cce82bebc5ea80eaba06ea80eabae8d8e9458beb0187e3ba060600000000"
+   "zh_text": "所以我要毁灭！{00}毁灭一切企图否定我的东西！！",
+   "zh_hex": "15e9cce82be9c7ebc5ea80eaba0600ea80eabae7f0e3bae372e8f6e8d8e9458beb01e7faebc406060000"
   },
   {
    "jp_offset": "0x84b5",
@@ -1677,8 +1677,8 @@
    "jp_offset": "0x86f7",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "我渴求的……",
-   "zh_hex": "15e9c7e5c9e5a2eb0109090000"
+   "zh_text": "我、我一心渴求的……",
+   "zh_hex": "15e9c702e9c7e7f0e9a4e5c9e5a2eb0109090000"
   },
   {
    "jp_offset": "0x8712",
@@ -1882,8 +1882,8 @@
    "jp_offset": "0x8baa",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "然后、想去确认",
-   "zh_hex": "15eac4e8d302e4e4e8b7eb17ebd10000"
+   "zh_text": "然后、我想亲自去确认看看",
+   "zh_hex": "15eac4e8d302e9c7e4e4e821eb83e8b7eb17ebd1eb0beb0b0000"
   },
   {
    "jp_offset": "0x8bc5",
@@ -1951,8 +1951,8 @@
    "jp_offset": "0x8d43",
    "jp_len": 31,
    "kind": "dialogue",
-   "zh_text": "想想人原本到底是什么……{00}反正时间多的是",
-   "zh_hex": "15e4e4e4e4e822e8b6ea40e88be986ea2be369e808090900e8bcea75ea26ec55e91eeb01ea2b0000"
+   "zh_text": "想想人原本到底是什么……{00}为此、时间要多少有多少",
+   "zh_hex": "15e4e4e4e4e822e8b6ea40e88be986ea2be369e808090900e803ea7602ea26ec55ebc5e91ee958ea39e91ee9580000"
   },
   {
    "jp_offset": "0x8d8b",
@@ -2252,8 +2252,8 @@
    "jp_offset": "0x93b0",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "我们也不能、总停留在过去",
-   "zh_hex": "15e9c7e82ce80ee7f5eb7c02e9b0e393eaf7e8faec0ee8b70000"
+   "zh_text": "总不能只有我们、{00}还一直停留在过去吧",
+   "zh_hex": "15e9b0e7f5eb7ce8c5ea39e9c7e82c0200ec13e7f0eb08e393eaf7e8faec0ee8b7e8d90000"
   },
   {
    "jp_offset": "0x93ec",
@@ -2752,8 +2752,8 @@
    "jp_offset": "0xb86f",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "制作协力",
-   "zh_hex": "15e88ce846e3d6da0000"
+   "zh_text": "制作协力{00}{01}{00}冈崎{01}昭行",
+   "zh_hex": "15e88ce846e3d6da000100e3aae96901e55febbb0000"
   },
   {
    "jp_offset": "0xb89f",
@@ -3133,8 +3133,8 @@
    "jp_offset": "0xc729",
    "jp_len": 38,
    "kind": "dialogue",
-   "zh_text": "不过、我会按自己的节奏、不慌不忙地走{00}下去",
-   "zh_hex": "15e7f5ec0e028be836e9e5abe96feb01eb8ee44f02e7f5e4ebe7f5e4c2bfebf30089e8b7000000000000"
+   "zh_text": "不过、我只要按我的方式走下去就好{00}不慌不忙……按自己的步调",
+   "zh_hex": "15e7f5ec0e028be8c5ebc5e9e5e9c7eb01ea1ee98eebf3e7f4e8b7e95de92b00e7f5e4ebe7f5e4c20909e9e5abe96feb01ea77ebe40000"
   },
   {
    "jp_offset": "0xc759",
@@ -3485,8 +3485,8 @@
    "jp_offset": "0xce9e",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "事到如今、也变不回克瓦特罗了……",
-   "zh_hex": "15e814e88be92ce82502e80ee8bfe7f5e8f1e862eaecead0eb63e81209090000"
+   "zh_text": "更何况事到如今、{00}我也变不回克瓦特罗了……",
+   "zh_hex": "15ea35e843e878e814e88be92ce8250200e9c7e80ee8bfe7f5e8f1e862eaecead0eb63e81209090000"
   },
   {
    "jp_offset": "0xcebc",
@@ -4080,8 +4080,8 @@
    "jp_offset": "0xda85",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "来我家当主夫？",
-   "zh_hex": "15ea4ce9c7e94ae996e804e922050000"
+   "zh_text": "来我家当家庭主夫怎么样？",
+   "zh_hex": "15ea4ce9c7e94ae996e94ae4a8e804e922e4c5e808ea5c050000"
   },
   {
    "jp_offset": "0xdab6",

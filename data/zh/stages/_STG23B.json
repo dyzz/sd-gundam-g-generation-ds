@@ -1,7 +1,7 @@
 {
  "file": "_STG23B.bin",
  "source_size": 30044,
- "built_size": 33092,
+ "built_size": 33119,
  "edits": [
   {
    "jp_offset": "0x1398",
@@ -1281,8 +1281,8 @@
    "jp_offset": "0x3328",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "传达心意、无需言语",
-   "zh_hex": "15e837ec0de9a4e9be02ea23ec6febcde6ff000000"
+   "zh_text": "要传达心意、根本不需要什么言语",
+   "zh_hex": "15ebc5e837ec0de9a4e9be02ea5eea40e7f5ec6febc5e369e808ebcde6ff0000"
   },
   {
    "jp_offset": "0x333d",
@@ -1533,8 +1533,8 @@
    "jp_offset": "0x694a",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "不是『军团』、而是『我』",
-   "zh_hex": "15e7f5ea2b0ce872e8f30d02eb6fea2b0ce9c70d0000"
+   "zh_text": "它说的不是『军团』、而是『我』",
+   "zh_hex": "15e93debdfeb01e7f5ea2b0ce872e8f30d02eb6fea2b0ce9c70d0000"
   },
   {
    "jp_offset": "0x6960",
@@ -1659,8 +1659,8 @@
    "jp_offset": "0x6bd5",
    "jp_len": 24,
    "kind": "dialogue",
-   "zh_text": "我们以黑历史为本而生",
-   "zh_hex": "15e9c7e82ce82bec9ce8b4e8cae803ea40eb6feaed000000"
+   "zh_text": "说我们是以黑历史为本{00}创造出来的",
+   "zh_hex": "15ebdfe9c7e82cea2be82bec9ce8b4e8cae803ea4000e887ec28e87fea4ceb010000"
   },
   {
    "jp_offset": "0x6c2c",

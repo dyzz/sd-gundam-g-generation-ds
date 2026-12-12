@@ -1,7 +1,7 @@
 {
  "file": "_STG04A.bin",
  "source_size": 43612,
- "built_size": 45436,
+ "built_size": 45474,
  "edits": [
   {
    "jp_offset": "0x12a1",
@@ -1424,8 +1424,8 @@
    "jp_offset": "0x8a8a",
    "jp_len": 16,
    "kind": "dialogue",
-   "zh_text": "将是一场恶战",
-   "zh_hex": "15e954ea2be7f0e8fde9b5e9c90000"
+   "zh_text": "看来会是一场恶战啊",
+   "zh_hex": "15eb0bea4ce836ea2be7f0e8fde9b5e9c9e4170000"
   },
   {
    "jp_offset": "0x8ab5",
@@ -1529,8 +1529,8 @@
    "jp_offset": "0x8d31",
    "jp_len": 22,
    "kind": "dialogue",
-   "zh_text": "怎么？这么一脸认真？",
-   "zh_hex": "15e4c5e80805ec14e808e7f0e6a6ebd1eb0c050000"
+   "zh_text": "……干嘛？{00}摆出这么严肃的表情？",
+   "zh_hex": "150909e97ee4270500e540e87fec14e808e352e696eb01ebbde9ba050000"
   },
   {
    "jp_offset": "0x8d6c",
@@ -1627,15 +1627,15 @@
    "jp_offset": "0x8fb2",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "听士兵说、你俩似乎很亲密",
-   "zh_hex": "15e3f2e916e86aebdf02e847e38ce37de356e4bae821e94e0000"
+   "zh_text": "我听士兵说了、{00}你俩看上去相当亲密啊",
+   "zh_hex": "15e9c7e3f2e916e86aebdfe8120200e847e38ceb0be7f3e8b7eb09e996e821e94ee4170000"
   },
   {
    "jp_offset": "0x8fcd",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "简直像个恋爱少女……",
-   "zh_hex": "15eb3deb08e85ae7fce4cdeac9e958e92a09090000"
+   "zh_text": "还说你就像个恋爱中的少女一样……",
+   "zh_hex": "15ec13ebdfe847e95de85ae7fce4cdeac9e7fdeb01e958e92ae7f0ea5c09090000"
   },
   {
    "jp_offset": "0x8ffd",

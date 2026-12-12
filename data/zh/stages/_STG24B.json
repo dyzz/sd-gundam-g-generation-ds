@@ -1,7 +1,7 @@
 {
  "file": "_STG24B.bin",
  "source_size": 46952,
- "built_size": 49495,
+ "built_size": 49530,
  "edits": [
   {
    "jp_offset": "0x1731",
@@ -497,8 +497,8 @@
    "jp_offset": "0x2507",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "为了不再有你这样的孩子……！！",
-   "zh_hex": "15e803e812e7f5e871ea39e847ec14ea5ceb01e46ae9380909e7ece7ec00000000"
+   "zh_text": "为了不再出现像你这样的孩子……！！",
+   "zh_hex": "15e803e812e7f5e871e87feadfe85ae847ec14ea5ceb01e46ae9380909e7ece7ec0000"
   },
   {
    "jp_offset": "0x2549",
@@ -826,8 +826,8 @@
    "jp_offset": "0x2dea",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "『PLANT……』",
-   "zh_hex": "150ce7d2e7cee7c3e7d0e7d509090d000000"
+   "zh_text": "『现在、PLANT……』",
+   "zh_hex": "150ceadfe8fa02e7d2e7cee7c3e7d0e7d509090d0000"
   },
   {
    "jp_offset": "0x2e01",
@@ -966,8 +966,8 @@
    "jp_offset": "0x8446",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "同样出自黑历史、∀高达却不会输！",
-   "zh_hex": "15e8d1ea5ce87feb83ec9ce8b4e8ca02e7e9ec8fec0de3dee7f5e836e73fe7ec0000000000"
+   "zh_text": "即使同样是黑历史造出的MS、{00}∀高达的话就能做到！",
+   "zh_hex": "15e8b0e848e8d1ea5cea2bec9ce8b4e8caec28e87feb01e7cfe7d40200e7e9ec8fec0deb01e6fce95deb7ce859e88be7ec0000"
   },
   {
    "jp_offset": "0x848d",
@@ -994,8 +994,8 @@
    "jp_offset": "0x84e8",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "不够的部分……！{00}就用大小姐的声援补上！",
-   "zh_hex": "15e7f5e448eb01cccd09090600e95dd8bee957e932eb01e918e9f8ebbcb2060000000000000000000000"
+   "zh_text": "不够的部分啊啊……！{00}再加上大小姐的声援来补啊啊！",
+   "zh_hex": "15e7f5e448eb01cccde417e41709090600e871e896e7f3bee957e932eb01e918e9f8ea4cebbce417e417060000"
   },
   {
    "jp_offset": "0x853b",
@@ -2051,8 +2051,8 @@
    "jp_offset": "0xafd3",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "制作协力",
-   "zh_hex": "15e88ce846e3d6da0000"
+   "zh_text": "制作协力{00}{01}{00}冈崎{01}昭行",
+   "zh_hex": "15e88ce846e3d6da000100e3aae96901e55febbb0000"
   },
   {
    "jp_offset": "0xb003",

@@ -1,14 +1,14 @@
 {
  "file": "_STGTR2.bin",
  "source_size": 25340,
- "built_size": 26025,
+ "built_size": 26153,
  "edits": [
   {
    "jp_offset": "0x1152",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "那就开始吧",
-   "zh_hex": "15ec30e95de98ce931e8d90000"
+   "zh_text": "那么、差不多该开始了",
+   "zh_hex": "15ec30e80802e499e7f5e91eebdce98ce931e8120000"
   },
   {
    "jp_offset": "0x115f",
@@ -112,22 +112,22 @@
    "jp_offset": "0x13df",
    "jp_len": 35,
    "kind": "dialogue",
-   "zh_text": "『间接』攻击时、对方无法反击与回避",
-   "zh_hex": "150cec55e9f10dea07e880ea2602e950ea1eea23ea93e8bce880e7f6e8f1ec2d0000"
+   "zh_text": "用『间接』攻击时、{00}对方无法『反击』或『回避』、",
+   "zh_hex": "15eaee0cec55e9f10dea07e880ea260200e950ea1eea23ea930ce8bce8800de9c80ce8f1ec2d0d020000"
   },
   {
    "jp_offset": "0x1402",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "可改为执行『散开』指令",
-   "zh_hex": "15e8c8ea06e803e9d2ebbb0cea0fe98c0de9e4e82a0000"
+   "zh_text": "取而代之、可以执行{00}名为『散开』的指令",
+   "zh_hex": "15e8beeb6fe829e80a02e8c8e82be9d2ebbb00e8d2e8030cea0fe98c0deb01e9e4e82a0000"
   },
   {
    "jp_offset": "0x141d",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "『散开』需周围有空格才可选用",
-   "zh_hex": "150cea0fe98c0dec6fe8dde8f4ea39eb30ea5fe4fae8c8ec23eaee0000"
+   "zh_text": "『散开』是周围有空格时{00}才能选择的指令、",
+   "zh_hex": "150cea0fe98c0dea2be8dde8f4ea39eb30ea5fea2600e4faeb7cec23e9e1eb01e9e4e82a020000"
   },
   {
    "jp_offset": "0x143e",
@@ -140,8 +140,8 @@
    "jp_offset": "0x1483",
    "jp_len": 36,
    "kind": "dialogue",
-   "zh_text": "敌方组队时、基本就用『间接』瓦解",
-   "zh_hex": "15ea0bea1ee672ec56ea2602e90aea40e95deaee0cec55e9f10deaecebcc0000"
+   "zh_text": "敌人组成『小队』时、{00}基本做法就是用『间接』来瓦解",
+   "zh_hex": "15ea0be822e672e9c60ce957ec560dea260200e90aea40e859ea93e95dea2beaee0cec55e9f10dea4ceaecebcc0000"
   },
   {
    "jp_offset": "0x14cc",
@@ -329,8 +329,8 @@
    "jp_offset": "0x18c3",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "『捕获』失败时、双方都会受损",
-   "zh_hex": "150ce9eaeba10de923ebe9ea2602e8bbea1eec35e836e3e8e9eb0000"
+   "zh_text": "『捕获』失败时、{00}己方与对方都会受到伤害",
+   "zh_hex": "150ce9eaeba10de923ebe9ea260200e96fea1ee7f6e950ea1eec35e836e3e8e88be838e9490000"
   },
   {
    "jp_offset": "0x18f5",
@@ -546,15 +546,15 @@
    "jp_offset": "0x1d1c",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "在此选择『分解』、",
-   "zh_hex": "15e8faea76ec23e9e10ce883ebcc0d020000"
+   "zh_text": "在这里选择『分解』指令、",
+   "zh_hex": "15e8faec14ec3cec23e9e10ce883ebcc0de9e4e82a020000"
   },
   {
    "jp_offset": "0x1d2f",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "分解刚捕获的机体、获得『零件』",
-   "zh_hex": "15e883ebcce886e9eaeba1eb01ea43e84202eba1e9a00cec6de82d0d0000"
+   "zh_text": "就能分解刚才捕获的机体、{00}获得『零件』",
+   "zh_hex": "15e95deb7ce883ebcce886e4fae9eaeba1eb01ea43e8420200eba1e9a00cec6de82d0d0000"
   },
   {
    "jp_offset": "0x1d5c",
@@ -567,8 +567,8 @@
    "jp_offset": "0x1d70",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "被『分解』的单位就此消失",
-   "zh_hex": "15ebbf0ce883ebcc0deb01e8a9e83ee95dea76eaa7e9230000"
+   "zh_text": "那就是被『分解』的单位会就此消失",
+   "zh_hex": "15ec30e95dea2bebbf0ce883ebcc0deb01e8a9e83ee836e95dea76eaa7e9230000"
   },
   {
    "jp_offset": "0x1d8c",
@@ -588,8 +588,8 @@
    "jp_offset": "0x1dcf",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "是『改造』开发新单位的素材",
-   "zh_hex": "15ea2b0cea06ec280de98ce8bdea1de8a9e83eeb01eb48ea470000"
+   "zh_text": "将成为用『改造』指令{00}开发新单位的素材",
+   "zh_hex": "15e954e9c6e803eaee0cea06ec280de9e4e82a00e98ce8bdea1de8a9e83eeb01eb48ea470000"
   },
   {
    "jp_offset": "0x1dec",
@@ -602,8 +602,8 @@
    "jp_offset": "0x1dfe",
    "jp_len": 35,
    "kind": "dialogue",
-   "zh_text": "在『MS开发』下的『系统图』中确认",
-   "zh_hex": "15e8fa0ce7cfe7d4e98ce8bd0de7f4eb010ceb47eb58e8f60de7fdeb17ebd10000"
+   "zh_text": "可以在『MS开发』菜单下的{00}『系统图』中确认",
+   "zh_hex": "15e8c8e82be8fa0ce7cfe7d4e98ce8bd0de6c8e8a9e7f4eb01000ceb47eb58e8f60de7fdeb17ebd10000"
   },
   {
    "jp_offset": "0x1e21",
@@ -616,8 +616,8 @@
    "jp_offset": "0x1e32",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "可用『强化』提升单位能力",
-   "zh_hex": "15e8c8eaee0ce994e8a10de9f6e8a6e8a9e83eeb7ce8940000"
+   "zh_text": "也可以用『强化』来提升单位的能力",
+   "zh_hex": "15e80ee8c8e82beaee0ce994e8a10dea4ce9f6e8a6e8a9e83eeb01eb7ce8940000"
   },
   {
    "jp_offset": "0x1e4d",
@@ -630,8 +630,8 @@
    "jp_offset": "0x1e6e",
    "jp_len": 33,
    "kind": "dialogue",
-   "zh_text": "活用这些『改造』和『强化』、{00}增强部队、",
-   "zh_hex": "15ea9ceaeeec14e81a0cea06ec280de8e10ce994e8a10d0200e913e994ec34ec56020000"
+   "zh_text": "灵活运用这些『改造』和『强化』等、{00}来增强部队实力、",
+   "zh_hex": "15eabdea9cec10eaeeec14e81a0cea06ec280de8e10ce994e8a10deb3a0200ea4ce913e994ec34ec56e947e894020000"
   },
   {
    "jp_offset": "0x1e8f",

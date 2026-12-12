@@ -1,7 +1,7 @@
 {
  "file": "_STGSP2A.bin",
  "source_size": 37628,
- "built_size": 40429,
+ "built_size": 40457,
  "edits": [
   {
    "jp_offset": "0x1556",
@@ -266,8 +266,8 @@
    "jp_offset": "0x1be9",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "是、是！那位小姐她……",
-   "zh_hex": "15ea2b02ea2be7ecec30e83ee957e932e4530909000000"
+   "zh_text": "啊！是、是……！{00}那么、那位小姐她……",
+   "zh_hex": "15e417e7ecea2b02ea2b0909e7ec00ec30e80802ec30e83ee957e932e45309090000"
   },
   {
    "jp_offset": "0x1c1b",
@@ -385,8 +385,8 @@
    "jp_offset": "0x1f06",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "无需再战……撤！",
-   "zh_hex": "15ea23ec6fe871e9c90909e9ffe7ec00000000"
+   "zh_text": "没必要再打下去了……撤退！",
+   "zh_hex": "15ea91e9a5ebc5e871e9d0e7f4e8b7e8120909e9ffec1ee7ec0000"
   },
   {
    "jp_offset": "0x1f62",
@@ -483,8 +483,8 @@
    "jp_offset": "0x2225",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "你为何就不懂！",
-   "zh_hex": "15e847e803e843e95de7f5e4f0e7ec000000"
+   "zh_text": "你为何就是不明白这一点！",
+   "zh_hex": "15e847e803e843e95dea2be7f5ea28eafeec14e7f0eac1e7ec0000"
   },
   {
    "jp_offset": "0x2252",

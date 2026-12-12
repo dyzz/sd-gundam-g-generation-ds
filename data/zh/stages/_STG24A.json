@@ -1,7 +1,7 @@
 {
  "file": "_STG24A.bin",
  "source_size": 50712,
- "built_size": 53479,
+ "built_size": 53532,
  "edits": [
   {
    "jp_offset": "0x1765",
@@ -448,8 +448,8 @@
    "jp_offset": "0x23b0",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "接招吧、军团！",
-   "zh_hex": "15b7e51ce8d902e872e8f30600000000000000"
+   "zh_text": "上！你们这些军团的家伙！",
+   "zh_hex": "15e7f3e7ece847e82cec14e81ae872e8f3eb01e94ae835060000"
   },
   {
    "jp_offset": "0x23e4",
@@ -777,8 +777,8 @@
    "jp_offset": "0x2d00",
    "jp_len": 13,
    "kind": "dialogue",
-   "zh_text": "『PLANT……』",
-   "zh_hex": "150ce7d2e7cee7c3e7d0e7d509090d000000"
+   "zh_text": "『现在、PLANT……』",
+   "zh_hex": "150ceadfe8fa02e7d2e7cee7c3e7d0e7d509090d0000"
   },
   {
    "jp_offset": "0x2d17",
@@ -1001,8 +1001,8 @@
    "jp_offset": "0x940e",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "同样出自黑历史、∀高达却不会输！",
-   "zh_hex": "15e8d1ea5ce87feb83ec9ce8b4e8ca02e7e9ec8fec0de3dee7f5e836e73fe7ec0000000000"
+   "zh_text": "即使同样是黑历史造出的MS、{00}∀高达的话就能做到！",
+   "zh_hex": "15e8b0e848e8d1ea5cea2bec9ce8b4e8caec28e87feb01e7cfe7d40200e7e9ec8fec0deb01e6fce95deb7ce859e88be7ec0000"
   },
   {
    "jp_offset": "0x9455",
@@ -1029,8 +1029,8 @@
    "jp_offset": "0x94b0",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "不够的部分……！{00}就用大小姐的声援补上！",
-   "zh_hex": "15e7f5e448eb01cccd09090600e95dd8bee957e932eb01e918e9f8ebbcb2060000000000000000000000"
+   "zh_text": "不够的部分啊啊……！{00}再加上大小姐的声援来补啊啊！",
+   "zh_hex": "15e7f5e448eb01cccde417e41709090600e871e896e7f3bee957e932eb01e918e9f8ea4cebbce417e417060000"
   },
   {
    "jp_offset": "0x9503",
@@ -1512,8 +1512,8 @@
    "jp_offset": "0xa13c",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "『刚才起就这样自称』",
-   "zh_hex": "150ce886e4faebf4e95dec14ea5ceb83e64a0d00000000"
+   "zh_text": "『从刚才起、你就一直这样称呼自己』",
+   "zh_hex": "150ce826e886e4faebf402e847e95de7f0eb08ec14ea5ce64ae8dfeb83e96f0d0000"
   },
   {
    "jp_offset": "0xa153",
@@ -1547,8 +1547,8 @@
    "jp_offset": "0xa1dd",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "『你不是工具』",
-   "zh_hex": "150ce847e7f5ea2be96de86c0d00000000"
+   "zh_text": "『因为你不是工具』",
+   "zh_hex": "150ce8f2e803e847e7f5ea2be96de86c0d0000"
   },
   {
    "jp_offset": "0xa1ee",
@@ -2240,8 +2240,8 @@
    "jp_offset": "0xbe23",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "制作协力",
-   "zh_hex": "15e88ce846e3d6da0000"
+   "zh_text": "制作协力{00}{01}{00}冈崎{01}昭行",
+   "zh_hex": "15e88ce846e3d6da000100e3aae96901e55febbb0000"
   },
   {
    "jp_offset": "0xbe53",

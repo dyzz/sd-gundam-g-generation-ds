@@ -122,13 +122,13 @@ clone of `build/`, `utils/`, `data/` and `test/`. `/work/` is git-ignored.
      each glyph token takes the cell of the Taiwan character at its place.
    * **Stage dialogue.** Unchanged characters keep the fork's tokens and only the changed
      run is encoded anew, in 2-byte cells. A record that still fits is padded with `{00}` to
-     its old length (at least the two that end it). A longer one grows by whole words (so
-     the header tables stay 4-byte aligned), and the stage builder moves everything after
-     it (`STAGE_FORMAT.md` §4). Each file keeps 256 B under the 0x13400 cap, and its
-     `built_size` takes the growth. A row over 18 codes gets its breaks back where the
-     Simplified line had them, or is refilled: after the row's last punctuation mark, else
-     in even rows, and no row starts with a closing mark. A record that grows may gain a
-     row. A tutorial banner's leading `{01}` run and `{SLOT:n}` cells keep their bytes.
+     its old length (at least the two that end it). A longer one grows, and the stage builder moves
+     everything after it (`STAGE_FORMAT.md` §4): by the bytes it needs, or by whole words
+     in front of a 4-byte-aligned header table (only `_STG05` and `_STGSP7S` have dialogue
+     there). The file's `built_size` takes the growth, up to the 0x13400 cap. A row over 18 codes gets its breaks back where the
+     Simplified line had them, or is refilled within the box's two rows: after
+     punctuation first, then after a particle (的 了 是 …), else in even rows; no row
+     starts with a closing mark. A tutorial banner's leading `{01}` run and `{SLOT:n}` cells keep their bytes.
    * **Pool-B briefing strings.** A shorter string is re-encoded the same way and NUL-padded
      in place, unless a pointer lands inside it. An event_text record whose lines all point
      at those strings is annotated with what they hold.
@@ -183,7 +183,7 @@ Last build (2026-12-12):
 * static gates (run in the clone) pass 70/75;
 * `payload_text_consistency`, `bio_line_geometry` and `special_team_dialogue` pass;
 * every stage dialogue line carries its Taiwan text; 466 records were re-encoded, and the
-  stage files grew 288 B in all;
+  stage files grew 136 B over the Simplified edition;
 * 39 name records moved to new homes, 52 fit their entry;
 * 96 strings still show their Simplified cell forms (briefing and event text, barks,
   cut-in quotes, a few weapon names and captions).
@@ -235,14 +235,17 @@ Output: `sd-gundam-g-generation-zh-hant-hk.nds`; the clone is `work/zh-hant-hk/`
   裡→裏, 著→着 …), with its `left_out` list (群 stays 群). `draft.py` and `make_names.py`
   apply it last.
 
-Last build (2026-12-12): boot smoke 5/5, dialogue grind passes, static gates 70/75.
-`term_sweeps` passes here. Every stage dialogue line carries its HK text: 763 records
-re-encoded, the stage files grew 524 B. 49 name records moved, 47 fit their entry, and 165
-strings keep cell forms. Four failures are the Simplified-specific gates listed under
-"ROM". The fifth, `translation_coverage`, counts bytes as kana from any 0x15 to the next
-`00 00`. Once a file has grown, some relocated pointers read `0x0233_15xx`, and the scan runs
-on into bytecode: `_STG13A` grew 8 B and "gained" 1,212 kana, while `_STG10A` "lost" 546. The
-dialogue records hold no more kana bytes than the Simplified edition's.
+Last build (2026-12-12): boot smoke 5/5, static gates 71/75 (`term_sweeps` passes here).
+Every stage dialogue line carries its HK text: 763 records re-encoded, the stage files grew
+264 B over the Simplified edition. 49 name records moved, 47 fit their entry, and 165
+strings keep cell forms. The four failures are the Simplified-specific gates listed under
+"ROM".
+
+`translation_coverage` counts bytes as kana from any 0x15 to the next `00 00`. Once a
+file has grown, a relocated pointer can read `0x0233_15xx` and send that scan into
+bytecode, so the count can move by a thousand with no text change (`_STG13A` once grew 8 B
+and "gained" 1,212 kana). Compare the kana bytes of the dialogue records themselves before
+reading a drop there as untranslated text.
 
 ## Review
 

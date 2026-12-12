@@ -1,7 +1,7 @@
 {
  "file": "_STGX4B.bin",
  "source_size": 37732,
- "built_size": 40352,
+ "built_size": 40406,
  "edits": [
   {
    "jp_offset": "0x13a1",
@@ -70,8 +70,8 @@
    "jp_offset": "0x153d",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "可恶、又出现了！没完没了！",
-   "zh_hex": "15e8c8e9b502e3e5e87feadfe812e7ecea91e941ea91e812e7ec000000"
+   "zh_text": "可恶、又冒出来了！！{00}这样下去没完没了啊！",
+   "zh_hex": "15e8c8e9b502e3e5e3abe87fea4ce812e7ece7ec00ec14ea5ce7f4e8b7ea91e941ea91e812e417e7ec0000"
   },
   {
    "jp_offset": "0x1575",
@@ -308,8 +308,8 @@
    "jp_offset": "0x1ca3",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "……抱歉、多蒙又先冲出去了……",
-   "zh_hex": "150909e50de59402e91eebaae3e5b8e876afe8b7e812090900000000"
+   "zh_text": "……抱歉、{00}多蒙又一个人抢先冲出去了……",
+   "zh_hex": "150909e50de5940200e91eebaae3e5e7f0e7fce822e50bb8e876afe8b7e81209090000"
   },
   {
    "jp_offset": "0x1cda",
@@ -567,8 +567,8 @@
    "jp_offset": "0x233c",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "未战先慌、算什么！",
-   "zh_hex": "15ea3ee9c9e860e4eb02eb3ee369e808e7ec0000"
+   "zh_text": "还没开打就被敌人震住、像什么话！",
+   "zh_hex": "15ec13ea91e98ce9d0e95debbfea0be822ec70e84002e85ae369e808e6fce7ec0000"
   },
   {
    "jp_offset": "0x2350",
@@ -602,8 +602,8 @@
    "jp_offset": "0x23e5",
    "jp_len": 14,
    "kind": "dialogue",
-   "zh_text": "那颜色也……",
-   "zh_hex": "15ec30e78eeb8ce80e0909000000"
+   "zh_text": "而且总觉得颜色也……",
+   "zh_hex": "15eb6fe34fe9b0ebcae9a0e78eeb8ce80e09090000"
   },
   {
    "jp_offset": "0x240e",
@@ -1057,15 +1057,15 @@
    "jp_offset": "0x2ef2",
    "jp_len": 37,
    "kind": "dialogue",
-   "zh_text": "拼到最后、胜出的高达之国、{00}便握有主导权",
-   "zh_hex": "15e523e88bea37e8d302eb78e87feb01ec8fec0de80ae8f50200e84ce537ea39e804e951ea450000"
+   "zh_text": "让它们彼此交战、{00}最后胜出的高达之国将获得主导权",
+   "zh_hex": "15ebd3e93de82ce4b8ea76e365e9c90200ea37e8d3eb78e87feb01ec8fec0de80ae8f5e954eba1e9a0e804e951ea450000"
   },
   {
    "jp_offset": "0x2f38",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "您……真懂行呢……",
-   "zh_hex": "15e4d80909eb0ce4f09fe3fd0909000000"
+   "zh_text": "您……您可真懂行呢……",
+   "zh_hex": "15e4d80909e4d8e8c8eb0ce4f09fe3fd09090000"
   },
   {
    "jp_offset": "0x2f6e",

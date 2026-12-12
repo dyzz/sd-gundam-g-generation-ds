@@ -274,12 +274,13 @@ def rows_fit(data: bytes) -> bool:
 BREAK_AFTER = set("、，。！？…—）』」：；,.!?")
 OPENERS = set("『「（(")
 CLOSERS = set("、，。！？』」）：；,.!?")
+PARTICLES = set("的了是在和與与就也都而著着過过吧呢嗎吗啊")
 
 
 def rebreak(simp: str, text: str, more_rows: bool = False) -> str | None:
     """``text`` with its {00} row breaks where ``simp`` has them (same length without
-    breaks), else filled greedily to 18 codes a row with as many rows as ``simp`` (or as
-    many as it takes, with ``more_rows``: a record that may grow); None
+    breaks), else refilled within as many rows as ``simp`` (at least the two of a box,
+    with ``more_rows``: a record that may grow); None
     where that does not work or ``text`` carries other escapes."""
     sp, tp = pieces_of(simp), [p for p in pieces_of(text) if p != "{00}"]
     if any(p.startswith("{") and p != "{01}" for p in tp):
@@ -296,38 +297,28 @@ def rebreak(simp: str, text: str, more_rows: bool = False) -> str | None:
                 i += 1
     else:
         rows = sp.count("{00}") + 1
-        if more_rows:
-            rows = max(rows, -(-len(tp) // ROW_CODES))
+        if more_rows:               # a record that may grow fills a whole box: two rows
+            rows = max(rows, 2)
         if len(tp) > rows * ROW_CODES:
             return None
         k = 0
         while len(tp) - k > ROW_CODES:
             left = -(-(len(tp) - k) // ROW_CODES)           # rows the rest needs
-            cut = None
-            # after the row's last punctuation mark, if the rest still fits the rows left
-            # (or one more, in a record that may grow) and is more than closing marks
-            for spare in ((0, 1) if more_rows else (0,)):
-                for j in range(k + ROW_CODES, k + 3, -1):
-                    if (tp[j - 1] in BREAK_AFTER and len(tp) - j <= (left - 1 + spare) * ROW_CODES
-                            and any(x not in BREAK_AFTER for x in tp[j:])):
-                        cut = j
-                        break
-                if cut is not None:
-                    break
-            if cut is None:                                 # else even rows
-                cut = k + -(-(len(tp) - k) // left)
-            while cut - 1 > k and (tp[cut] in CLOSERS or tp[cut - 1] in OPENERS):
-                cut -= 1                    # no row opens on a closing mark or ends on 『
+            even = (len(tp) - k) / left
+            best = None
+            # any cut that keeps this row within 18 codes and the rest within the rows it
+            # needs: after punctuation first, then after a particle, then the most even
+            for j in range(max(k + 1, len(tp) - (left - 1) * ROW_CODES), k + ROW_CODES + 1):
+                if tp[j] in CLOSERS or tp[j - 1] in OPENERS:
+                    continue                # no row opens on a closing mark or ends on 『
+                score = (2 if tp[j - 1] in BREAK_AFTER and any(x not in BREAK_AFTER for x in tp[j:])
+                         else 1 if tp[j - 1] in PARTICLES else 0, -abs((j - k) - even))
+                if best is None or score > best[0]:
+                    best = (score, j)
+            cut = best[1] if best else k + ROW_CODES
             out += tp[k:cut] + ["{00}"]
             k = cut
         out += tp[k:]
-        if out.count("{00}") + 1 > rows and not more_rows:
-            # no room for the row a punctuation break costs: plain full rows
-            out = []
-            for k, p in enumerate(tp):
-                if k and k % ROW_CODES == 0:
-                    out.append("{00}")
-                out.append(p)
     return "".join(out)
 
 
@@ -416,8 +407,9 @@ def reencode_dialogue(raw: bytes, simp: str, text: str, simp_cm, cm,
         return reencode_dialogue(raw, simp, lead + again, simp_cm, cm, rewrap=False, room=room)
     grow = len(head) + len(out) + 2 - len(raw)      # {00}{00} ends the text (one is a row break)
     if grow > 0:
-        # whole words, so a header table after the record stays 4-byte aligned
-        grow = -(-grow // 4) * 4
+        # in front of a header table, whole words: the table stays 4-byte aligned
+        word = room[2] if len(room) > 2 else 4
+        grow = -(-grow // word) * word
         if room is None or grow > room[0]:
             return None
         room[0] -= grow
@@ -715,7 +707,22 @@ def name_home(work: Path, caves: Caves, rec: dict, text: str) -> str | None:
     return "names moved"
 
 
-def materialize(work: Path, caves: "Caves | None" = None) -> dict:
+def stage_tables(jp: str) -> dict[str, int]:
+    """Per stage file (by stem), the end of its last 4-byte-aligned header table in the JP
+    file: a record before it grows by whole words, one after it by the bytes it needs."""
+    import struct
+    import ndspy.rom
+    from utils.stage_text import ALIGNED_TABLE_SLOTS, STAGE_RAM_BASE
+    rom = ndspy.rom.NintendoDSRom.fromFile(jp)
+    out = {}
+    for f in (REPO / "data/zh/stages").glob("*.json"):
+        d = rom.getFileByName(f.stem + ".bin")
+        tabs = [struct.unpack_from("<I", d, s)[0] - STAGE_RAM_BASE for s in ALIGNED_TABLE_SLOTS]
+        out[f.stem] = max([t for t in tabs if 0 <= t < len(d)], default=0)
+    return out
+
+
+def materialize(work: Path, caves: "Caves | None" = None, tables: dict | None = None) -> dict:
     form = cell_forms()
     tp = TokenPatcher()
     from utils import text_codec as T
@@ -730,11 +737,14 @@ def materialize(work: Path, caves: "Caves | None" = None) -> dict:
         bios = BIO_KIND.get(rel.as_posix())
         # a stage file grows up to the script-buffer cap (less a margin for the builder's
         # table-alignment bytes)
-        room = ([STG_CAP - doc["built_size"] - 256, 0]
+        room = ([STG_CAP - doc["built_size"], 0, 4]
                 if isinstance(doc, dict) and "built_size" in doc else None)
         for e in Z.load_corpus(rel)["entries"]:
             parent, last = Z.locate(doc, e["key"])
             simp = parent[last]
+            if room is not None and isinstance(parent, dict) and "jp_offset" in parent:
+                end = (tables or {}).get(path.stem, 1 << 30)
+                room[2] = 4 if int(parent["jp_offset"], 16) < end else 1
             if rel.as_posix() == "event_text.json":
                 # line by line: a pointer line draws its pool-B string as materialized, an
                 # inline line is patched in place or keeps its bytes
@@ -887,7 +897,7 @@ def main() -> int:
 
     # pass 1: the Traditional text over the make_font code table
     clone(WORK)
-    counts, tp = materialize(WORK, Caves(WORK, jp, zh))
+    counts, tp = materialize(WORK, Caves(WORK, jp, zh), stage_tables(jp))
     print("text:", counts)
     print("alias tokens re-aimed:", resolve_aliases(WORK, tp.promoted))
     cm = json.loads((FONT / "charmap.json").read_text(encoding="utf-8"))

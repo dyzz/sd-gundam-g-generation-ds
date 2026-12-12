@@ -1,7 +1,7 @@
 {
  "file": "_STGX3B.bin",
  "source_size": 36896,
- "built_size": 39759,
+ "built_size": 39770,
  "edits": [
   {
    "jp_offset": "0x12cd",
@@ -336,8 +336,8 @@
    "jp_offset": "0x1b1e",
    "jp_len": 15,
    "kind": "dialogue",
-   "zh_text": "啊、头好痛……",
-   "zh_hex": "15e41702e924e92be6190909000000"
+   "zh_text": "啊！{00}头、头好痛……呜呜",
+   "zh_hex": "15e417e7ec00e92402e924e92be6190909e3fce3fc0000"
   },
   {
    "jp_offset": "0x1b48",
@@ -532,8 +532,8 @@
    "jp_offset": "0x1fe7",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "唔……！什么！？头好痛……",
-   "zh_hex": "15e8e7090906e369e8080605e924e92be6190909000000"
+   "zh_text": "唔……！{00}什、什么！？头好痛……",
+   "zh_hex": "15e8e709090600e36902e369e8080605e924e92be61909090000"
   },
   {
    "jp_offset": "0x2026",

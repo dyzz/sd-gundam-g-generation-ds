@@ -1,7 +1,7 @@
 {
  "file": "_STGSP5A.bin",
  "source_size": 35236,
- "built_size": 37047,
+ "built_size": 37087,
  "edits": [
   {
    "jp_offset": "0x1441",
@@ -218,8 +218,8 @@
    "jp_offset": "0x1a1f",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "联系军本部求援",
-   "zh_hex": "15eb72eb47e872ea40ec34e5a2e9f80000"
+   "zh_text": "联络军本部、请求支援吧",
+   "zh_hex": "15eb72e677e872ea40ec3402ebe0e5a2ea04e9f8e8d90000"
   },
   {
    "jp_offset": "0x1a4b",
@@ -737,8 +737,8 @@
    "jp_offset": "0x6f3d",
    "jp_len": 32,
    "kind": "dialogue",
-   "zh_text": "只顾悲伤、会辜负那人的付出",
-   "zh_hex": "15e8c5ec7fe9b9e83802e836e741ebe8ec30e822eb01e36fe87f0000"
+   "zh_text": "只顾悲伤的话、{00}那个人所做的一切就白费了……",
+   "zh_hex": "15e8c5ec7fe9b9e838eb01e6fc0200ec30e7fce822e9cce859eb01e7f0e3bae95deafeebece81209090000"
   },
   {
    "jp_offset": "0x6f5d",
@@ -1122,8 +1122,8 @@
    "jp_offset": "0x785b",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "但说不定那时起……",
-   "zh_hex": "15e83debdfe7f5e945ec30ea26ebf409090000"
+   "zh_text": "可是、说不定从那时候起……",
+   "zh_hex": "15e8c8ea2b02ebdfe7f5e945e826ec30ea26e854ebf409090000"
   },
   {
    "jp_offset": "0x786e",
@@ -1423,8 +1423,8 @@
    "jp_offset": "0x7ee9",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "我不需要地球！",
-   "zh_hex": "15e9c7e7f5ec6febc5e8fceae5e7ec0000"
+   "zh_text": "我说了、我才不要什么地球！",
+   "zh_hex": "15e9c7ebdfe81202e9c7e4fae7f5ebc5e369e808e8fceae5e7ec0000"
   },
   {
    "jp_offset": "0x7f15",

@@ -1,7 +1,7 @@
 {
  "file": "_STGSP4S.bin",
  "source_size": 41516,
- "built_size": 44500,
+ "built_size": 44540,
  "edits": [
   {
    "jp_offset": "0x3b3a",
@@ -350,8 +350,8 @@
    "jp_offset": "0x50a1",
    "jp_len": 21,
    "kind": "dialogue",
-   "zh_text": "明、明明命中了、为什么……！？",
-   "zh_hex": "15ea2802ea28ea28e8e0e7fde81202e803e369e8080909e7ec050000"
+   "zh_text": "攻、攻击明明命中了、{00}为什么……！？",
+   "zh_hex": "15ea0702ea07e880ea28ea28e8e0e7fde8120200e803e369e8080909e7ec050000"
   },
   {
    "jp_offset": "0x50e6",
@@ -987,8 +987,8 @@
    "jp_offset": "0x649b",
    "jp_len": 25,
    "kind": "dialogue",
-   "zh_text": "……了解、立刻准备出击",
-   "zh_hex": "150909e812ebcc02eb33e3bfe879e91ae87fe8800000"
+   "zh_text": "……明白了、那我立刻去做好出击准备",
+   "zh_hex": "150909ea28eafee81202ec30e9c7eb33e3bfe8b7e859e92be87fe880e879e91a0000"
   },
   {
    "jp_offset": "0x64ce",
@@ -1554,8 +1554,8 @@
    "jp_offset": "0x8f83",
    "jp_len": 26,
    "kind": "dialogue",
-   "zh_text": "连同预防者一起、向木星帝国投降",
-   "zh_hex": "15ec18e8d1ec81ec57eb6ee7f0ebf402e8d4ea3dea2ae978e8f5e9d7ec5e0000"
+   "zh_text": "然后、请您连同预防者一起、{00}向木星帝国投降",
+   "zh_hex": "15eac4e8d302ebe0e4d8ec18e8d1ec81ec57eb6ee7f0ebf40200e8d4ea3dea2ae978e8f5e9d7ec5e0000"
   },
   {
    "jp_offset": "0x8fb8",
@@ -1757,8 +1757,8 @@
    "jp_offset": "0x93ec",
    "jp_len": 18,
    "kind": "dialogue",
-   "zh_text": "话虽难以置信……",
-   "zh_hex": "15e6fcebb3ec68e82beb65e84f09090000"
+   "zh_text": "虽说一时之间、实在难以置信……",
+   "zh_hex": "15ebb3ebdfe7f0ea26e80aec5502e947e8faec68e82beb65e84f09090000"
   },
   {
    "jp_offset": "0x93fe",

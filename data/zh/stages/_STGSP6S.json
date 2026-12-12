@@ -1,7 +1,7 @@
 {
  "file": "_STGSP6S.bin",
  "source_size": 36540,
- "built_size": 37962,
+ "built_size": 38018,
  "edits": [
   {
    "jp_offset": "0x17b9",
@@ -210,8 +210,8 @@
    "jp_offset": "0x1be3",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "此令恕难从命！",
-   "zh_hex": "15ea76e82ae4cfec68e826e8e0060000"
+   "zh_text": "……这个命令恕难从命！",
+   "zh_hex": "150909ec14e7fce8e0e82ae4cfec68e826e8e0060000"
   },
   {
    "jp_offset": "0x1c11",
@@ -509,8 +509,8 @@
    "jp_offset": "0x23ca",
    "jp_len": 35,
    "kind": "dialogue",
-   "zh_text": "若战火之雨、{00}再次落在无辜的人们头上……",
-   "zh_hex": "15e6c0e9c9eab9e80aec6c0200e871ea71eba6e8faea23e741eb01b4e82ce924b209090000"
+   "zh_text": "若战火之焰再次降临在{00}那些本不该遭到攻击的人们头上……",
+   "zh_hex": "15e6c0e9c9eab9e80ae5e5e871ea71ec5ee7ffe8fa00ec30e81aea40e7f5ebdce75be88bea07e880eb01b4e82ce924b209090000"
   },
   {
    "jp_offset": "0x23ed",
@@ -549,15 +549,15 @@
    "jp_offset": "0x24b1",
    "jp_len": 30,
    "kind": "dialogue",
-   "zh_text": "无妨、我们只做认定该做的事",
-   "zh_hex": "15ea23e92d028be82ce8c5e859ebd1e945ebdce859eb01a90000"
+   "zh_text": "无妨、我们只是去做{00}自己坚信该做的事罢了",
+   "zh_hex": "15ea23e92d028be82ce8c5ea2be8b7e85900eb83e96fe903e84febdce859eb01a9e683e8120000"
   },
   {
    "jp_offset": "0x24f0",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "胜算虽低、只能干了",
-   "zh_hex": "15eb78eb3eebb3e83f02e8c5eb7ce97ee8120000"
+   "zh_text": "胜算嘛……虽然不高、但也只能上了",
+   "zh_hex": "15eb78eb3ee4270909ebb3eac4e7f5ec8f02e83de80ee8c5eb7ce7f3e8120000"
   },
   {
    "jp_offset": "0x2512",
@@ -582,8 +582,8 @@
    "jp_offset": "0x2587",
    "jp_len": 23,
    "kind": "dialogue",
-   "zh_text": "杜加奇若恨地球……",
-   "zh_hex": "15ea49e896e926e6c0e4d0bf9509090000"
+   "zh_text": "如果说杜加奇憎恨地球的话……",
+   "zh_hex": "15e92cea52ebdfea49e896e926e9c3e4d0bf95eb01e6fc09090000"
   },
   {
    "jp_offset": "0x259e",
