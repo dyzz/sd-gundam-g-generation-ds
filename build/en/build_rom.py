@@ -37,6 +37,7 @@ sys.path.insert(0, str(REPO))
 import ndspy.rom  # noqa: E402
 
 from utils import capacity, stage_text  # noqa: E402
+from utils import en_dict as D  # noqa: E402
 from utils import en_text as T  # noqa: E402
 from utils import idcmd_names as IN  # noqa: E402
 
@@ -316,14 +317,63 @@ def build(args, held: dict[str, dict]) -> dict:
     for c, s in slot_of.items():
         tab2[s - en_lo] = face.width(c)
 
-    def enc(s: str, one_byte: bool = True) -> bytes:
+    face.one_byte = frozenset(code1)
+    face.only = frozenset(code1) | frozenset(slot_of)
+
+    def cell(c: str, one_byte: bool = True) -> bytes:
+        if one_byte and c in code1:
+            return bytes((code1[c],))
+        tok = slot_of[c] + TOKEN_BASE
+        return bytes((tok >> 8, tok & 0xFF))
+
+    def plain(s: str, one_byte: bool = True) -> bytes:
+        return b"".join(cell(c, one_byte) for c in T.cells_of(face, s, one_byte))
+
+    # ---- dictionary macros (utils/en_dict.py): free DICT_TEXT entries take English phrases
+    dct = D.Dict(arm9.b)
+    live, live_src = D.live_entries(bytes(arm9.b), zrom, jrom)
+    free_ids = [i for i in range(dct.n) if i not in live and (i & 0xFF) not in (0x00, 0x15)]
+    runs = D.free_runs(dct, live)
+    rows = [ln for _kind, pages, _ in blocks.values() for p in pages for ln in p]
+
+    def cost(ph: str) -> int:
+        try:
+            return len(plain(ph))
+        except ValueError:
+            return 0                       # no cells cover it: never a macro
+    room = sum(e - s for s, e in runs)
+    picked = D.choose(rows, cost, budget=room * 97 // 100, max_ids=len(free_ids))
+    payload = {ph: plain(ph) + b"\0" for ph in picked}
+    at_dict = D.pack(payload, runs)
+    picked = [ph for ph in picked if ph in at_dict]
+    macro_id = dict(zip(picked, free_ids))
+    empty = next(dct.span[k][1] - 1 for k in sorted(live))       # a live entry's terminator
+    for s0, e0 in runs:
+        arm9.b[s0:e0] = bytes(e0 - s0)
+    for i in range(dct.n):
+        if i not in live:
+            struct.pack_into("<H", arm9.b, dct.base + 2 * i, empty - dct.base)
+    for ph, i in macro_id.items():
+        arm9.b[at_dict[ph]:at_dict[ph] + len(payload[ph])] = payload[ph]
+        struct.pack_into("<H", arm9.b, dct.base + 2 * i, at_dict[ph] - dct.base)
+    macros = T.Macros(face, macro_id)
+    mstats = collections.Counter()
+
+    def enc(s: str, one_byte: bool = True, limit: int = T.ROW_CODES) -> bytes:
+        if not one_byte:
+            return plain(s, one_byte)
+        units = T.units_of(face, s, True, macros)
+        if T.codes_of(units, macros) > limit:
+            mstats["rows_without_macros"] += 1
+            return plain(s)
         out = bytearray()
-        for c in T.cells_of(face, s, one_byte):
-            if one_byte and c in code1:
-                out.append(code1[c])
-            else:
-                tok = slot_of[c] + TOKEN_BASE
+        for u in units:
+            if isinstance(u, T.Macro):
+                tok = D.F_BASE + macro_id[u]
                 out += bytes((tok >> 8, tok & 0xFF))
+                mstats["macro_uses"] += 1
+            else:
+                out += cell(u)
         return bytes(out)
 
     # ---- advance caves, literals, tables
@@ -376,11 +426,12 @@ def build(args, held: dict[str, dict]) -> dict:
             kind, pages, lead = blocks[key]
             blob = bytearray()
             if kind == "choice":
-                blob += b"\x15" + b"".join(b"\x0c" + enc(p[0]) + b"\x0d\0" for p in pages) + b"\0"
+                blob += b"\x15" + b"".join(b"\x0c" + enc(p[0], limit=T.ROW_CODES - 2) + b"\x0d\0"
+                                         for p in pages) + b"\0"
                 stats["choices"] += 1
             else:
                 for p in pages:
-                    blob += b"\x15" + b"\x01" * lead + enc(p[0]) + b"\0"
+                    blob += b"\x15" + b"\x01" * lead + enc(p[0], limit=T.ROW_CODES - lead) + b"\0"
                     if len(p) == 2:
                         blob += enc(p[1]) + b"\0"
                     blob += b"\0"
@@ -421,6 +472,10 @@ def build(args, held: dict[str, dict]) -> dict:
         "name_bytes_by_region": dict(collections.Counter(
             k for p in blobs for k, s, e in regions if s <= at[p] < e)),
         "largest_stage": max(per_stage.items(), key=lambda kv: kv[1]),
+        "dict": {"entries": dct.n, "live": len(live), "free_ids": len(free_ids),
+                 "live_refs_by_source": {k: len(v) for k, v in sorted(live_src.items())},
+                 "free_bytes": room, "macros": len(macro_id),
+                 "payload_bytes": sum(len(payload[p]) for p in macro_id), **mstats},
         **stats, "held_zh_stages": held, "patches": arm9.log,
     }
     args.report.mkdir(parents=True, exist_ok=True)
@@ -429,6 +484,7 @@ def build(args, held: dict[str, dict]) -> dict:
         "one_byte": {c: s for c, s in sorted(code1.items(), key=lambda kv: kv[1])},
         "slots": {c: s for c, s in sorted(slot_of.items(), key=lambda kv: kv[1])},
         "plates": {str(c): p for c, p in sorted(plates.items())},
+        "macros": {str(i): ph for ph, i in sorted(macro_id.items(), key=lambda kv: kv[1])},
         "stage_bytes": per_stage, "blocks": report_blocks,
     }, ensure_ascii=False, indent=0))
     return summary

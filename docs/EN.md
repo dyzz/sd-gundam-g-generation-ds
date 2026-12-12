@@ -146,41 +146,51 @@ Each stage file is rebuilt with `stage_text.build_stage_file`, which relocates p
 checks alignment, and must stay within 0x13400.
 
 **When a stage does not fit.** The JP keeps a stage's dialogue small with dictionary macros,
-and the rest of the file is large. A stage whose English overruns the cap keeps all of its
-dialogue in Simplified, and the build runs again without it. Its Simplified bytes then decide
-which one-byte codes are free. `summary.json` lists such stages under `held_zh_stages`,
-with each one's overrun and its longest blocks.
+and the rest of the file is large. Without macros, `_STG21A` (the largest stage, 66 KB that
+is not dialogue) and `_STG98` (the most dialogue, the story-all-clear talk) overran the cap
+by about 1.5 KB each. The English build now has macros of its own (next section). A stage
+that still overruns keeps all of its dialogue in Simplified, and the build runs again without
+it. `summary.json` lists such stages under `held_zh_stages`, with each one's overrun and its
+longest blocks. As of 2026-12-12 no stage is held.
 
-On 2026-12-12 two stages do not fit:
+## Dictionary macros
 
-| stage | English size | over the cap | note |
-|---|---|---|---|
-| `_STG21A` | 80,387 B | 1,539 B | still about 800 B over with unlimited two-byte cells |
-| `_STG98` | 80,249 B | 1,401 B | about 450 B over with unlimited two-byte cells; this is the reachable story-all-clear dialogue |
+`utils/en_dict.py`. Font1 expands a code ≥ 0xF000 into entry `code − 0xF000` of
+`g_TextMacroTables[1]` (DICT_TEXT, 0x0212D770). The table holds 4,080 u16 offsets, then
+0-terminated strings. `Text_PushCode` / `Text_ParseString` (inf_E.c:836–862) are its only
+readers. The only path that pushes a code from code is `%C` in `Text_FormatAndDraw`
+(bs_A.c:605), and no format string in the game uses it.
 
-Every stage carries the same route-end message (about 1.1 KB in English).
+**Which entries are free.** An entry is live if text the English build keeps references it,
+directly or through another live entry. The sources are every text the code reads with font1
+or with an unproven font, following the code-derived inventory
+(`text/inventory/code_text_sources.tsv` in the sdgundam repo):
+* every `data/zh` source, including the dialogue that English replaces;
+* the JP bytes the fork keeps, and every ARM9 pointer string;
+* the ARM9 script library (0x02194000–0x021AE000) and string pool, scanned end to end as text;
+* the text data files (barks, cut-ins, bios, names, EV titles), scanned end to end;
+* every display block a linear or candidate scan finds in the JP stage bytes outside the
+  fork's edits, including unreachable templates;
+* any entry holding a byte an ARM9 word points at (entry 682).
 
-Ways to close the gap:
-* trim the longest lines of these stages in the corpus (as `edited` entries);
-* JP-band slots for font1-only cells, with a second table for them;
-* new `DICT_TEXT` macros, which first needs proof of which entries are dead, because
-  `Text_Printf %C` pushes codes from code.
+Result: 789 entries live, 3,291 free, with 14,913 payload bytes in 555 runs. Gaps between
+entries are kept, including the font1 code table at 0x02133EC4.
 
-## Names
+**Filling them.**
+* Phrases are whole words, optionally with their trailing space. They are picked greedily over
+  all English rows by bytes saved (`n × (cost − 2) − (cost + 1)`), in rounds of 64, and stop
+  when no phrase saves 8 bytes.
+* Phrases are packed best fit into the free runs. They take free entry numbers whose low byte
+  is not 0x00 or 0x15.
+* Every other free entry points at an empty string, and every free byte not used is zeroed.
+* The row DP (`en_text.units_of`) may cover a phrase starting at a word start with one macro:
+  2 bytes, which still count as the macro's own codes. A row whose codes would pass the
+  limit is encoded without macros.
+* Cells are limited to those that already have a code (`Face.only`), so a macro boundary
+  never needs a new cell.
 
-* **Plate limits.** The speaker plate is `Text_SetString(…, 0xA)` on font0 over 10 tiles,
-  so a name may be at most 80 px and at most 10 codes.
-* **No sharing with the Simplified bytes.** A Simplified name's bytes may be shared with
-  other strings, so English names are never written over a string another pointer reaches
-  into.
-* **Where names go.** Every distinct plate string is placed best-fit, longest first:
-  1. into the Simplified name strings that only char-DB pointers reach. The unused rest of
-     each is zeroed;
-  2. then into the free tails of `retired_atlas_tail_labels` (after the advance table),
-     `idcmd_detail_overflow` and the ID-name bank.
-
-  All of these lie below `0x02190000`, the band limit `name_pointer_band` enforces.
-* **Dummy records.** JP dummy records with junk pointers are left alone.
+On 2026-12-12 this gave 1,761 macros (14,464 B) and 56,674 uses. `_STG21A` came to 77,689 B,
+1,159 B under the cap.
 
 ## Gates
 
@@ -191,7 +201,8 @@ Ways to close the gap:
 | `en_patches` | the advance BLs, row clamps and show-all counts are in place |
 | `en_free_slots` | every English ZH-band slot was `zh_empty` in the Simplified ROM, and every one-byte code is free (re-scanned) |
 | `en_atlas_cells` | each English slot draws its cell, and its table byte is the cell's width |
-| `en_dialogue_rows` | every laid-out block is in its stage file; every row ≤ 216 px (by the ROM's own table) and ≤ 32 codes; ≤ 2 rows a page |
+| `en_dict` | no kept text reaches a macro entry (live set recomputed from the built ROM, never larger than the Simplified ROM's); every live entry keeps its offset and bytes; every macro reads back as its phrase; English rows reference macros only |
+| `en_dialogue_rows` | every laid-out block is in its stage file; every row, with macros expanded through the ROM's own dictionary, reads back as its laid-out text, is ≤ 216 px (by the ROM's own table) and ≤ 32 codes; ≤ 2 rows a page |
 | `en_choices` | option count equals the JP's, each in `0C … 0D`, each ≤ 192 px |
 | `en_names` | each translated char-DB pointer < 0x02190000 and decodes to its plate string, two-byte cells only, ≤ 80 px, ≤ 10 codes |
 | `en_stage_cap` | every stage file ≤ 0x13400 |
@@ -201,20 +212,21 @@ Ways to close the gap:
 Base: the Simplified ROM from fork `98f7d66`.
 
 **Dialogue:**
-* 99 of 101 stages are English;
-* 24,862 of 26,339 dialogue lines in 25,019 pages, 165 blocks split;
+* all 101 stages are English;
+* 25,989 of 26,339 dialogue lines in 26,150 pages, 169 blocks split;
 * the 8 choices keep their option count;
-* 233 lines are `todo` and keep their Simplified bytes;
-* `_STG21A` and `_STG98` are held in Simplified.
+* 350 lines are `todo` and keep their Simplified bytes;
+* 1,761 dictionary macros; largest stage `_STG21A` at 77,689 B.
 
-**Cells:** 129 one-byte and 839 two-byte; 754 multi-letter cells allowed.
+**Cells:** 130 one-byte and 839 two-byte; 754 multi-letter cells allowed.
 
 **Names:** 562 names as 285 strings. They went into Simplified name bytes (199), the atlas
 tail (54) and the ID-detail tail (32).
 
 **Checks:**
-* all 7 gates pass;
-* mds-runner new game: the STG00 opening, 70 pages through the choice and the first battle,
+* all 8 gates pass. Corrupting one byte of a macro fails `en_dict` and 609 rows of
+  `en_dialogue_rows`;
+* mds-runner new game, before and after macros: the STG00 opening, 70 pages through the choice and the first battle, reads the same and
   draws English with the one-byte cells, choice brackets and English plates.
 
 ## Build

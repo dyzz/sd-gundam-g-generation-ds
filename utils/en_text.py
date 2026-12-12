@@ -29,6 +29,7 @@ class Face:
         self.font = ImageFont.truetype(str(ttf), 12)
         self.allowed: frozenset[str] | None = None   # two-byte multi-letter cells the inventory may use
         self.one_byte: frozenset[str] = frozenset()   # cells drawn at one-byte codes (font1 only)
+        self.only: frozenset[str] | None = None      # once codes are assigned: the cells that have one
 
     def _raster(self, ch: str):
         im = Image.new("1", (16, 16), 0)
@@ -78,15 +79,38 @@ class Face:
         return shadowed_cell(["".join(r) for r in rows])
 
 
-def cells_of(face: Face, s: str, one_byte: bool = True) -> list[str]:
+class Macro(str):
+    """a dictionary macro inside an encoded row: one F-ref code (2 bytes) that the game
+    expands into the macro's own cells"""
+
+
+class Macros:
+    """English dictionary macros, matched at word starts: text -> entry index"""
+
+    def __init__(self, face: "Face", index: dict[str, int]):
+        self.index = dict(index)
+        self.codes = {m: len(cells_of(face, m)) for m in index}
+        self.by_word: dict[str, list[str]] = {}
+        for m in sorted(index, key=len, reverse=True):
+            self.by_word.setdefault(m.split(" ", 1)[0], []).append(m)
+
+    def at(self, s: str, i: int) -> list[str]:
+        if i and s[i - 1] != " ":
+            return []
+        j = s.find(" ", i)
+        return [m for m in self.by_word.get(s[i:] if j < 0 else s[i:j], ()) if s.startswith(m, i)]
+
+
+def units_of(face: Face, s: str, one_byte: bool = True, macros: Macros | None = None) -> list[str]:
     """the cheapest cells covering s: fewest bytes, then fewest codes. A cell is 1..3 letters
     and <= 12px. A multi-letter cell must be allowed (face.allowed) or a one-byte cell
     (face.one_byte, 1 byte instead of 2). one_byte=False: font0 text (names), which draws
-    one-byte codes from renderB and so may only use two-byte cells."""
+    one-byte codes from renderB and so may only use two-byte cells. With macros, a Macro
+    unit (2 bytes, its own cells' codes) may cover a phrase that starts at a word start."""
     n = len(s)
     inf = (10 ** 9, 0)
     best = [(0, 0)] + [inf] * n
-    back = [0] * (n + 1)
+    back: list[tuple[int, bool]] = [(0, False)] * (n + 1)
     one = face.one_byte if one_byte else frozenset()
     for i in range(n):
         if best[i] == inf:
@@ -99,14 +123,33 @@ def cells_of(face: Face, s: str, one_byte: bool = True) -> list[str]:
                 break
             if k > 1 and c not in one and face.allowed is not None and c not in face.allowed:
                 continue
+            if face.only is not None and c not in face.only:
+                continue
             cost = (best[i][0] + (1 if c in one else 2), best[i][1] + 1)
             if cost < best[i + k]:
-                best[i + k], back[i + k] = cost, k
+                best[i + k], back[i + k] = cost, (k, False)
+        if macros is not None:
+            for m in macros.at(s, i):
+                cost = (best[i][0] + 2, best[i][1] + macros.codes[m])
+                if cost < best[i + len(m)]:
+                    best[i + len(m)], back[i + len(m)] = cost, (len(m), True)
+    if best[n] == inf:
+        raise ValueError(f"no cells cover {s!r}")
     out, j = [], n
     while j:
-        out.append(s[j - back[j]:j])
-        j -= back[j]
+        k, is_macro = back[j]
+        out.append(Macro(s[j - k:j]) if is_macro else s[j - k:j])
+        j -= k
     return out[::-1]
+
+
+def cells_of(face: Face, s: str, one_byte: bool = True) -> list[str]:
+    """units_of without macros: the cells a string is drawn with"""
+    return units_of(face, s, one_byte)
+
+
+def codes_of(units: list[str], macros: Macros | None) -> int:
+    return sum(macros.codes[u] if isinstance(u, Macro) else 1 for u in units)
 
 
 # ---------------------------------------------------------------- reflow

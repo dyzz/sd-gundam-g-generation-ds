@@ -10,8 +10,12 @@ literals, the atlas cells, the stage files and the char-DB.
   en_free_slots     every English ZH-band slot was zh_empty in the Simplified ROM, and every
                     English one-byte code is drawn by no other atlas-path text
   en_atlas_cells    every English slot holds exactly the cell its letters draw
-  en_dialogue_rows  every English row: <= 216 px by the ROM's own advance table, <= 32 codes;
-                    <= 2 rows a page; every laid-out block is in its stage file
+  en_dialogue_rows  every English row, macros expanded through the ROM's own dictionary,
+                    reads back as its laid-out text: <= 216 px by the ROM's own advance
+                    table, <= 32 codes; <= 2 rows a page; every block is in its stage file
+  en_dict           macro entries are free (no kept text reaches them, recomputed from this
+                    ROM), every live entry keeps its offset and bytes, every macro reads
+                    back as its phrase, and English rows reference macros only
   en_choices        a choice keeps the JP option count, each option in 0x0C..0x0D
   en_names          translated char-DB names: pointer < 0x02190000, <= 80 px, <= 10 codes
   en_stage_cap      every stage file <= 0x13400
@@ -30,6 +34,7 @@ sys.path.insert(0, str(REPO))
 import ndspy.rom  # noqa: E402
 
 from utils import capacity  # noqa: E402
+from utils import en_dict as D  # noqa: E402
 from utils import en_text as T  # noqa: E402
 sys.path.insert(0, str(REPO / "build/en"))
 from build_rom import (ADV_SITES, ATLAS_OFF, CAVE0, CAVE1, CELL, CHARDB, CHARDB_N,  # noqa: E402
@@ -37,11 +42,18 @@ from build_rom import (ADV_SITES, ATLAS_OFF, CAVE0, CAVE1, CELL, CHARDB, CHARDB_
                        TOKEN_BASE, bl, free_one_byte)
 
 
-def tokens(b: bytes) -> list[int]:
+def tokens(b: bytes, d: D.Dict | None = None, refs: set | None = None) -> list[int]:
+    """codes as the game pushes them: a macro (>= 0xF000) expands through d"""
     out, i = [], 0
     while i < len(b):
         if b[i] >= 0xE0:
-            out.append((b[i] << 8 | b[i + 1]) - TOKEN_BASE)
+            t = b[i] << 8 | b[i + 1]
+            if t >= D.F_BASE and d is not None:
+                if refs is not None:
+                    refs.add(t - D.F_BASE)
+                out += tokens(d.body[t - D.F_BASE], d)
+            else:
+                out.append(t - TOKEN_BASE)
             i += 2
         else:
             out.append(b[i])           # one-byte code: an English cell, or 0x01 / 0x0C / 0x0D
@@ -106,6 +118,25 @@ def main(argv=None) -> int:
         if adv(s) != face.width(c):
             fail("en_atlas_cells", f"slot {s} advance {adv(s)} != {face.width(c)}")
 
+    # ---- dictionary
+    res["en_dict"] = []
+    dz, dn = D.Dict(zrom.arm9), D.Dict(a)
+    live_zh, _ = D.live_entries(bytes(zrom.arm9), zrom, jrom)
+    live_now, _ = D.live_entries(a, rom, jrom)
+    macros = {int(k): ph for k, ph in lay["macros"].items()}
+    for k in sorted(live_now - live_zh):     # it may shrink: English names drop a few references
+        fail("en_dict", f"entry {k} is live here but was free in the Simplified ROM")
+    for k in sorted(live_now & set(macros)):
+        fail("en_dict", f"macro entry {k} is reached by kept text")
+    for k in sorted(live_zh):
+        if dn.offs[k] != dz.offs[k] or dn.body[k] != dz.body[k]:
+            fail("en_dict", f"live entry {k} changed")
+    for k, ph in macros.items():
+        toks = tokens(dn.body[k])
+        if "".join(cell_of.get(t, "\x00") for t in toks) != ph:
+            fail("en_dict", f"macro {k} does not read back as {ph!r}")
+    seen: set[int] = set()
+
     # ---- dialogue
     res["en_dialogue_rows"], res["en_choices"], res["en_stage_cap"] = [], [], []
     files = {}
@@ -131,6 +162,7 @@ def main(argv=None) -> int:
             if len(segs) != jn or not all(s[0] == 0x0C and s[-1] == 0x0D for s in segs):
                 fail("en_choices", f"{key}: {len(segs)} options, JP {jn}")
             rows = [s[1:-1] for s in segs]
+            want = [p[0] for p in blk["pages"]]
             px_cap, code_cap = T.ROW_PX - 24, T.ROW_CODES - 2
         else:
             rows = []
@@ -140,12 +172,20 @@ def main(argv=None) -> int:
                 if not 1 <= len(lines) <= 2:
                     fail("en_dialogue_rows", f"{key}: a page of {len(lines)} rows")
                 rows += lines
+            want = [ln for p in blk["pages"] for ln in p]
             px_cap, code_cap = T.ROW_PX, T.ROW_CODES
-        for r in rows:
-            toks = tokens(r)
+        if len(rows) != len(want):
+            fail("en_dialogue_rows", f"{key}: {len(rows)} rows, laid out {len(want)}")
+        for r, w in zip(rows, want):
+            toks = tokens(r, dn, seen)
             px = sum(adv(t) for t in toks)
             if px > px_cap or len(toks) > code_cap:
                 fail("en_dialogue_rows", f"{key}: {px} px {len(toks)} codes")
+            text = "".join(cell_of.get(t, "\x00") for t in toks if t != 0x01)
+            if text != w:
+                fail("en_dialogue_rows", f"{key}: reads back {text!r}, laid out {w!r}")
+    for k in sorted(seen - set(macros)):
+        fail("en_dict", f"English rows reference entry {k}, not a macro")
 
     # ---- names
     res["en_names"] = []
