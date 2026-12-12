@@ -42,6 +42,8 @@ from utils import en_dict as D  # noqa: E402
 from utils import en_text as T  # noqa: E402
 from utils import idcmd_details as ID  # noqa: E402
 from utils import idcmd_names as IN  # noqa: E402
+from utils import en_barks as BK  # noqa: E402
+from utils.extract.gamerom import GameROM  # noqa: E402
 
 ZH = REPO / "data/zh"
 JP = REPO / "data/jp"
@@ -180,6 +182,32 @@ def load_command_boxes() -> dict[int, list[str]]:
     """didx -> the five English lines of its 1db box"""
     doc = json.loads((EN / "command_effects.json").read_text())
     return {int(k): [doc["lines"][x] if x else "" for x in v] for k, v in doc["records"].items()}
+
+
+BARK_WEAPON_PX, BARK_WEAPON_CODES = 144, 20    # a 31e name: two thirds of a 216 px row
+
+
+def load_barks() -> dict[str, str]:
+    """JP segment key (en_barks.seg_key) -> English"""
+    doc = json.loads((EN / "barks.json").read_text())["entries"]
+    return {e["jp"]: T.normalize(e["text"]) for e in doc if e["status"] in USED and e["text"].strip()}
+
+
+def load_bark_weapons(face, g, jrom) -> dict[int, str]:
+    """31e JP name offset -> fitted English"""
+    doc = json.loads((EN / "names.json").read_text())["entries"]
+    en = {BK.name_key(e["jp"]): (e.get("short") or e["text"]) for e in doc
+          if e["key"].startswith("weapon:") and e["status"] in USED and e["text"].strip()}
+    out = {}
+    for off, jp in BK.jp_weapon_names(g, bytes(jrom.getFileByName("31e.bin"))).items():
+        t = BK.WEAPON_EXTRA.get(jp) or en.get(BK.name_key(jp))
+        if t is None:
+            raise SystemExit(f"31e@0x{off:X}: no English for {jp!r}")
+        t = T.fit_name(face, T.normalize(t), T.WEAPON_RULES, BARK_WEAPON_PX, BARK_WEAPON_CODES)
+        if not T.name_fits(face, t, BARK_WEAPON_PX, BARK_WEAPON_CODES):
+            raise SystemExit(f"31e {jp!r}: {t!r} over {BARK_WEAPON_PX} px")
+        out[off] = t
+    return out
 
 
 def load_unit_weapon_names(face) -> dict[int, tuple[str, str, int, int]]:
@@ -413,6 +441,15 @@ def build(args, held: dict[str, dict]) -> dict:
     id_texts = sorted(set(id_lines.values()))
     boxes = load_command_boxes()
     box_lines = sorted({ln for v in boxes.values() for ln in v if ln})
+    g = GameROM(str(args.jp))
+    bark_recs = BK.jp_records(g, jrom)
+    barks = load_barks()
+    bark_keys = {BK.seg_key(sg) for recs in bark_recs.values() for _raw, segs in recs for sg in segs}
+    missing = sorted(k for k in bark_keys if k.strip() and k not in barks)
+    if missing:
+        raise SystemExit(f"{len(missing)} bark segments have no English, e.g. {missing[:3]}")
+    barks = {k: t for k, t in barks.items() if k in bark_keys}
+    wnames = load_bark_weapons(face, g, jrom)
 
     # ---- free codes, then the cell inventory
     rep = capacity.glyph_report(bytes(arm9.b), bytes(jrom.arm9), jp_file=jrom.getFileByName)
@@ -420,7 +457,7 @@ def build(args, held: dict[str, dict]) -> dict:
     english = {(st, off) for st, d in stages.items() for off in d}
     free1 = free_one_byte(bytes(arm9.b), jrom, english)
     paragraphs = ([T.normalize(t) for st in stages.values() for t in st.values()] + list(cutins.values())
-                  + detail_lines)
+                  + detail_lines + [" ".join(t.split(BK.W)) for t in barks.values()] + list(wnames.values()))
     names_list = sorted({t for _k, t, _p, _c in sites.values()} | set(box_lines))
     fits = [(t, px, codes) for _k, t, px, codes in sites.values()] + [(t, BOX_PX, BOX_CODES) for t in box_lines]
     inv = inventory(face, paragraphs)
@@ -459,6 +496,12 @@ def build(args, held: dict[str, dict]) -> dict:
     lines = [ln for kind, pages, _ in blocks.values() for p in pages for ln in p]
     lines += [ln for pages in cut_pages.values() for p in pages for ln in p]
     lines += detail_lines
+    wide = (BK.W, max(face.width(t) for t in wnames.values()),
+            max(len(T.cells_of(face, t)) for t in wnames.values()))
+    bark_pages = {k: T.paginate(face, t, wide) for k, t in barks.items()}
+    lines += [part for pages in bark_pages.values() for p in pages for ln in p for part in ln.split(BK.W)
+              if part.strip()]
+    lines += list(wnames.values())
     inv = inventory(face, lines)
     used1 = [c for c in inv if c in face.one_byte]
     inv2 = collections.Counter({c: n for c, n in inv.items() if c not in face.one_byte})
@@ -500,7 +543,7 @@ def build(args, held: dict[str, dict]) -> dict:
 
     # ---- dictionary macros (utils/en_dict.py): free DICT_TEXT entries take English phrases
     dct = D.Dict(arm9.b)
-    live, live_src = D.live_entries(bytes(arm9.b), zrom, jrom)
+    live, live_src = D.live_entries(bytes(arm9.b), zrom, jrom, D.ENGLISH_FILES)
     free_ids = [i for i in range(dct.n) if i not in live and (i & 0xFF) not in (0x00, 0x15)]
     runs = D.free_runs(dct, live)
     rows = lines
@@ -625,6 +668,64 @@ def build(args, held: dict[str, dict]) -> dict:
             struct.pack_into("<I", arm9.b, tab + 4 * (1 + didx), word)
         struct.pack_into("<I", arm9.b, tab + 4 * (1 + len(box_recs)), len(box_file))
 
+    # ---- battle barks (utils/en_barks): every record rebuilt from its JP segments, the files
+    # repacked, their arm9 offset tables and resource-size words rewritten; 31e's names
+    wenc = {off: enc(t) for off, t in wnames.items()}
+    wmax = max(map(len, wenc.values()))
+    w_codes = max(len(T.units_of(face, t, True, macros)) for t in wnames.values())
+    jp31e = bytes(jrom.getFileByName("31e.bin"))
+    f31e = BK.weapon_list_file(jp31e, wenc.__getitem__)
+    zrom.setFileByName("31e.bin", f31e)
+    struct.pack_into("<I", arm9.b, XL.FILE_SIZE_TABLE + 4 * 0x31E, len(f31e))
+
+    def bark_row(r: str) -> bytes:
+        parts = r.split(BK.W)
+        if len(parts) > 1 and sum(len(T.units_of(face, x, True, macros)) for x in parts) + w_codes * (len(parts) - 1) > T.ROW_CODES:
+            raise SystemExit(f"bark row {r!r}: over {T.ROW_CODES} codes with the longest weapon name")
+        return b"\0\x04".join(enc(x) for x in parts)
+
+    bark_report, bark_sizes = {}, {}
+    for f, recs in bark_recs.items():
+        data, offs = bytearray(), []
+        for raw, segs in recs:
+            offs.append(len(data))
+            if not segs:
+                data += raw
+                continue
+            out = []
+            for sg in segs:
+                k = BK.seg_key(sg)
+                pages = []
+                for p in (bark_pages[k] if k in bark_pages else [[""]]):
+                    rows = [bark_row(r) for r in p]
+                    if BK.page_bytes(rows, wmax) > BK.PAGE_BYTES:
+                        pages += [[r] for r in rows]
+                    else:
+                        pages.append(rows)
+                for p in pages:
+                    if BK.page_bytes(p, wmax) > BK.PAGE_BYTES:
+                        raise SystemExit(f"{f}: bark {k!r}: a row overflows BtlLine.line")
+                out.append((sg["face"], sg["speaker"], pages))
+                if k in bark_pages:
+                    bark_report[k] = bark_pages[k]
+                    stats["bark_segments"] += 1
+            rec = BK.record(out)
+            if len(rec) > XL.BARK_RECORD_MAX[f]:
+                raise SystemExit(f"{f} record {len(offs) - 1}: {len(rec)} B over {XL.BARK_RECORD_MAX[f]} B")
+            data += rec
+        offs.append(len(data))
+        if len(data) > XL.BARK_FILE_MAX.get(f, 1 << 30):
+            raise SystemExit(f"{f}: {len(data)} B over its load buffer {XL.BARK_FILE_MAX[f]} B")
+        tab, width = XL.BARK_OFFTABS[f]
+        fmt = "<I" if width == 4 else "<H"
+        if struct.unpack_from(fmt, arm9.b, tab)[0] != len(offs) + 1:      # [count][count-1 words]
+            raise SystemExit(f"{f}: {len(offs)} offsets, the table counts {struct.unpack_from(fmt, arm9.b, tab)[0]}")
+        for i, o in enumerate(offs):
+            struct.pack_into(fmt, arm9.b, tab + width * (1 + i), o)
+        struct.pack_into("<I", arm9.b, XL.FILE_SIZE_TABLE + 4 * int(f[:-4], 16), len(data))
+        zrom.setFileByName(f, bytes(data))
+        bark_sizes[f] = len(data)
+
     # ---- ID cut-in quotes (1dc.bin) and their offset table
     q = json.loads((ZH / "files/battle/cutin_quotes.json").read_text())
     bank, offs, cut_report = bytearray(), [], {}
@@ -728,6 +829,8 @@ def build(args, held: dict[str, dict]) -> dict:
         "name_bytes_by_region": dict(collections.Counter(
             k for p in blobs for k, s, e in regions if s <= at[p] < e)),
         "detail_pool_free": detail_free,
+        "bark_files": bark_sizes, "bark_weapon_names": {"names": len(wnames), "file": len(f31e),
+                                                         "max_px": wide[1], "max_bytes": wmax},
         "command_box_file": {"bytes": len(box_file), "slot": BOX_SLOT, "moved": len(box_moved)},
         "id_names": {"records": len(id_lines), "lines": len(id_cells),
                      "whole_on": {N: sum(len("".join(c)) == len(t) and len(c) <= N
@@ -750,6 +853,7 @@ def build(args, held: dict[str, dict]) -> dict:
         "stage_bytes": per_stage, "blocks": report_blocks, "cutins": cut_report,
         "details": det_report,
         "command_boxes": {str(d): v for d, v in sorted(boxes.items())},
+        "barks": bark_report, "bark_weapons": {f"0x{o:X}": t for o, t in sorted(wnames.items())},
         "id_names": {t: T.id_shown(face, c) for t, c in sorted(id_cells.items())},
     }, ensure_ascii=False, indent=0))
     return summary

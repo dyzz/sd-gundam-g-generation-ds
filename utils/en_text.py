@@ -182,7 +182,14 @@ def _join(at) -> str:
     return "".join((j if i else "") + t for i, (t, j) in enumerate(at))
 
 
-def line_ok(face: Face, s: str, px: int = ROW_PX, codes: int = ROW_CODES, one_byte: bool = True) -> bool:
+def line_ok(face: Face, s: str, px: int = ROW_PX, codes: int = ROW_CODES, one_byte: bool = True,
+            wide: tuple[str, int, int] | None = None) -> bool:
+    """wide = (token, px, codes): each token in s is drawn as a run of that width and code count
+    (a bark's weapon-name insert); a cell may not join across it, so it costs one code more"""
+    if wide and wide[0] in s:
+        n, r = s.count(wide[0]), s.replace(wide[0], "")
+        return (face.width(r) + n * wide[1] <= px
+                and (len(cells_of(face, r, one_byte)) if r else 0) + n * (wide[2] + 1) <= codes)
     return face.width(s) <= px and len(cells_of(face, s, one_byte)) <= codes
 
 
@@ -195,7 +202,13 @@ def break_penalty(word: str) -> int:
     return 30
 
 
-def paginate(face: Face, text: str) -> list[list[str]]:
+def _width(face: Face, s: str, wide) -> int:
+    if wide and wide[0] in s:
+        return face.width(s.replace(wide[0], "")) + s.count(wide[0]) * wide[1]
+    return face.width(s)
+
+
+def paginate(face: Face, text: str, wide: tuple[str, int, int] | None = None) -> list[list[str]]:
     """pages of 1..2 lines. Fewest pages first; then page breaks at sentence ends, then clause
     ends; pages filled; no scrap of a last page or of a second line. Each page fills line 1,
     then wraps."""
@@ -208,13 +221,13 @@ def paginate(face: Face, text: str) -> list[list[str]]:
     def page(i: int, j: int):
         seg = at[i:j]
         whole = _join(seg)
-        if line_ok(face, whole):
+        if line_ok(face, whole, wide=wide):
             return (whole,)
         k = 1
-        while k < len(seg) and line_ok(face, _join(seg[:k + 1])):
+        while k < len(seg) and line_ok(face, _join(seg[:k + 1]), wide=wide):
             k += 1
         l1, l2 = _join(seg[:k]), _join(seg[k:])
-        if not line_ok(face, l1) or not line_ok(face, l2):
+        if not line_ok(face, l1, wide=wide) or not line_ok(face, l2, wide=wide):
             return None
         return (l1, l2)
 
@@ -228,9 +241,9 @@ def paginate(face: Face, text: str) -> list[list[str]]:
             if p is None:          # a longer run never fits again
                 break
             cost = 1000
-            if len(p) == 2 and face.width(p[1]) < ROW_PX // 5:
+            if len(p) == 2 and _width(face, p[1], wide) < ROW_PX // 5:
                 cost += 20
-            used = sum(face.width(ln) for ln in p)
+            used = sum(_width(face, ln, wide) for ln in p)
             if j != n:
                 cost += break_penalty(at[j - 1][0]) + round(40 * (1 - used / (2 * ROW_PX)))
             elif i != 0 and used < ROW_PX // 2:

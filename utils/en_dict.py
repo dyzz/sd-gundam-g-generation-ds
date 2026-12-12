@@ -36,7 +36,7 @@ MACRO_TABLES = 0x16B868                     # g_TextMacroTables (file offset): [
 F_BASE = 0xF000
 ARM9_TEXT = ((0x194000, 0x1AE000),          # ARM9 script library (BackStage, EV, unlock notes)
              (0x14ACAA, 0x14B58C))          # ARM9 string pool
-ENGLISH_FILES = ("1dc.bin",)                 # data files the English build rewrites
+ENGLISH_FILES = ("1dc.bin", "0.bin", "1.bin", "1dd.bin", "1de.bin", "c4f.bin", "31e.bin")  # rewritten whole by the English build
 EXTRA_TEXT_FILES = ("322.bin", "323.bin", "b38.bin", "b39.bin", "43f.bin", "440.bin")
 ZH_STAGES = Path(__file__).resolve().parents[1] / "data/zh/stages"
 

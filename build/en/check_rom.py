@@ -22,6 +22,12 @@ literals, the atlas cells, the stage files and the char-DB.
                     IDCmd_PlayCutIn's msg[0x40], each record <= 255 B (u8 size)
   en_iddetails      every English map-menu detail read through DETAIL_OFFTAB (macros expanded)
                     equals its laid-out lines: at most 3, each <= 208 px and <= 32 codes
+  en_barks          31e: JP's index, every name reads back as laid out, size word; each bark
+                    file: its table count and size word, every record within its reader
+                    (<= 252 B, c4f 88; c4f / 1dd files within their buffers), textless JP records
+                    unchanged; walked as BtlLine_Next does, each segment keeps its face and
+                    plate and reads back as its laid-out rows; <= 2 rows a page, a page with the
+                    longest weapon name within BtlLine.line[0x80], a row with it <= 216 px / 32 codes
   en_command_boxes  1db.bin fills its 0x2404 status-screen slot; through both reader tables every
                     didx reads back its five laid-out lines (file or ARM9), two-byte cells, each
                     line's last pen + 12 <= 72 px and <= 9 codes
@@ -48,7 +54,10 @@ sys.path.insert(0, str(REPO))
 import ndspy.rom  # noqa: E402
 
 from utils import capacity  # noqa: E402
+from utils import en_barks as BK  # noqa: E402
 from utils import en_dict as D  # noqa: E402
+from utils.extract.gamerom import GameROM  # noqa: E402
+from utils.extract.walkers import bark_offsets, weapon_list_index  # noqa: E402
 from utils import en_text as T  # noqa: E402
 from utils.extract import layout as XL  # noqa: E402
 sys.path.insert(0, str(REPO / "build/en"))
@@ -143,7 +152,7 @@ def main(argv=None) -> int:
         fail("en_dict", f"entry {k} is live here but was free in the Simplified ROM")
     for k in sorted(live_now & set(macros)):
         fail("en_dict", f"macro entry {k} is reached by kept text")
-    for k in sorted(live_zh):
+    for k in sorted(live_now):               # what only rewritten files reached may be reused
         if dn.offs[k] != dz.offs[k] or dn.body[k] != dz.body[k]:
             fail("en_dict", f"live entry {k} changed")
     for k, ph in macros.items():
@@ -258,6 +267,101 @@ def main(argv=None) -> int:
             fail("en_iddetails", f"didx {didx}: reads back {got!r}, laid out {want!r}")
     for k in sorted(seen - set(macros)):
         fail("en_dict", f"English details reference entry {k}, not a macro")
+
+    # ---- battle barks and 31e, through the English tables
+    res["en_barks"] = []
+    g = GameROM(str(args.jp))
+    text = lambda b: "".join(cell_of.get(t, "\x00") for t in tokens(b, dn, seen))   # noqa: E731
+    w31 = bytes(rom.getFileByName("31e.bin"))
+    jp31 = bytes(jrom.getFileByName("31e.bin"))
+    if struct.unpack_from("<I", a, XL.FILE_SIZE_TABLE + 4 * 0x31E)[0] != len(w31):
+        fail("en_barks", "31e size word")
+    if len(weapon_list_index(w31)) != len(weapon_list_index(jp31)):
+        fail("en_barks", "31e index length differs from JP")
+    wname = {}
+    for o_jp, o_en in zip(weapon_list_index(jp31), weapon_list_index(w31)):
+        raw = w31[o_en:w31.index(b"\0", o_en)]
+        want = lay["bark_weapons"][f"0x{o_jp:X}"]
+        if text(raw) != want:
+            fail("en_barks", f"31e 0x{o_jp:X} reads {text(raw)!r}, laid out {want!r}")
+        wname[want] = (len(raw), sum(adv(t) for t in tokens(raw, dn)), len(tokens(raw, dn)))
+    wbytes = max(v[0] for v in wname.values())
+    wpx = max(v[1] for v in wname.values())
+    wcodes = max(v[2] for v in wname.values())
+    jrecs = BK.jp_records(g, jrom)
+    for f, recs in jrecs.items():
+        data = bytes(rom.getFileByName(f))
+        if struct.unpack_from("<I", a, XL.FILE_SIZE_TABLE + 4 * int(f[:-4], 16))[0] != len(data):
+            fail("en_barks", f"{f} size word")
+        if len(data) > XL.BARK_FILE_MAX.get(f, 1 << 30):
+            fail("en_barks", f"{f}: {len(data)} B over its load buffer")
+        offs = bark_offsets(a, f, len(data))
+        if len(offs) != len(recs) + 1:
+            fail("en_barks", f"{f}: {len(offs) - 1} records, JP has {len(recs)}")
+            continue
+        for i, ((raw, segs), o, e) in enumerate(zip(recs, offs, offs[1:])):
+            rec = data[o:e]
+            if (e - o) & 0xFF != e - o or e - o > XL.BARK_RECORD_MAX[f]:
+                fail("en_barks", f"{f} #{i}: {e - o} B")
+            if not segs:
+                if rec != raw:
+                    fail("en_barks", f"{f} #{i}: a textless record changed")
+                continue
+            # walk it as BtlLine_Next does: (face, speaker, rows) per page
+            got, face_, spk, row, page, k, more = [], None, None, bytearray(), [], 0, True
+            while more:
+                c = rec[k]
+                if c == 0:
+                    op = rec[k + 1]
+                    k += 2
+                    if op in (1, 2):
+                        got.append((face_, spk, page))
+                        page, more = [], op == 2
+                        if more:
+                            while rec[k] == 0 and rec[k + 1] == 0:
+                                k += 2
+                    elif op == 3:
+                        page.append(bytes(row))
+                        row = bytearray()
+                    elif op == 4:
+                        row += b"\0\x04"
+                    elif op in (5, 6):
+                        v = rec[k] | rec[k + 1] << 8
+                        k += 2
+                        face_, spk = (v, spk) if op == 5 else (face_, v)
+                else:
+                    n = 2 if c >= 0xE0 else 1
+                    row += rec[k:k + n]
+                    k += n
+            want_pages = []
+            for sg in segs:
+                pages = lay["barks"].get(BK.seg_key(sg), [[""]])
+                want_pages.append((sg["face"], sg["speaker"], [r for p in pages for r in p]))
+            gi = 0
+            for fc, sp, rows in want_pages:
+                acc = []
+                while gi < len(got) and len(acc) < len(rows):
+                    gf, gs, prow = got[gi]
+                    if (gf, gs) != (fc, sp if sp is not None else gs):
+                        break
+                    acc += prow
+                    if 2 + sum(len(r) for r in prow) + len(prow) + sum(r.count(b"\0\x04") for r in prow) * wbytes > BK.PAGE_BYTES:
+                        fail("en_barks", f"{f} #{i}: a page overflows BtlLine.line")
+                    if len(prow) > 2:
+                        fail("en_barks", f"{f} #{i}: a page of {len(prow)} rows")
+                    gi += 1
+                read = [BK.W.join(text(x) for x in r.split(b"\0\x04")) for r in acc]
+                if read != rows:
+                    fail("en_barks", f"{f} #{i}: reads {read!r}, laid out {rows!r}")
+                for r in acc:
+                    parts = r.split(b"\0\x04")
+                    nw = len(parts) - 1
+                    px = sum(adv(t) for x in parts for t in tokens(x, dn)) + nw * wpx
+                    codes = sum(len(tokens(x, dn)) for x in parts) + nw * wcodes
+                    if px > T.ROW_PX or codes > T.ROW_CODES:
+                        fail("en_barks", f"{f} #{i}: row {text(r)!r} is {px} px / {codes} codes")
+            if gi != len(got):
+                fail("en_barks", f"{f} #{i}: {len(got) - gi} pages left over")
 
     # ---- 1db ID-command boxes, through both reader tables
     res["en_command_boxes"] = []

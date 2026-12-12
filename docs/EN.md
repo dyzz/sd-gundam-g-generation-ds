@@ -271,6 +271,55 @@ codes in 80 px columns.
   0x2404 slot. Records that do not fit go to a name region; both table copies hold
   (RAM - reader base) mod 2**32 for them.
 
+## Battle barks and their weapon names
+
+**Files and records.** Barks live in 0.bin (23 lines per character), 1.bin (battle-demo
+scripts), 1dd.bin, 1de.bin (unit intros) and c4f.bin. Each record is a BtlLine script
+(`utils/en_barks.py`, decomp `BtlLine_Next`):
+* `00 05 face` and `00 06 plate` open a segment;
+* `00 03` closes a row and `00 04` inserts the current weapon's name;
+* `00 02` closes a page with more to follow, `00 01` the last page.
+
+A page goes through `BtlLine.line[0x80]` into the message window, which gives 2 rows of
+216 px / 32 codes.
+
+**Translation unit and sources.** The unit is the segment, keyed by its Japanese (rows
+" / ", pages " // "). `data/en/barks.json` has 6,599 distinct segments:
+* 251 from the recomp's battle quotes;
+* 6,126 drafted from the Japanese, in 12 batches under the style rules in `docs/EN-barks-style.md`;
+* 222 drafted from the Simplified Chinese. These are the debug placeholders
+  (「…セリフ@@@」, 「チーム攻撃 固定応答セリフ」) that the Simplified patch filled with real
+  lines; the 13 it left as text are literal ("Char Aznable 4", …).
+
+**Build.** The build rewrites every record from its JP structure:
+* each segment keeps its face and plate;
+* its English is paginated afresh (`en_text.paginate`, the weapon insert measured as the
+  longest 31e name);
+* pages close with `00 02` / `00 01`, and the record is padded to 4 bytes;
+* textless JP records are kept byte for byte;
+* the files are repacked, and their arm9 offset tables and resource-size words rewritten.
+
+**Limits.** A record stays ≤ 252 B, or 88 B in c4f. c4f is loaded whole into 1,960 B and 1dd
+into 1 KB; 0, 1 and 1de are read one record at a time. 1.bin is also read one record at a
+time (`BtlScript_LoadText` → `File_LoadPart`), so its size is free.
+
+**31e.bin**, the weapon names the insert draws:
+* the English battle weapon names, fitted to 144 px / 20 codes (230 names, 3,092 B of the
+  0x1000 buffer);
+* seven JP spellings the name table misses are in `en_barks.WEAPON_EXTRA`.
+
+The bark files and 31e are in `en_dict.ENGLISH_FILES`. A dictionary entry only they
+reached in Simplified is free for macros.
+
+**Review.** These drafts are first passes and should be read in context. The drafting notes
+flagged:
+* romanised attack names (Domon, Master Asia);
+* formation names (Ghingham);
+* ranks (隊長, 大佐 outside Char);
+* the JP typo 愛ける for 受ける;
+* the 『』 inner voices (kept as double quotes);
+* "Nu Gundam" / "Uso" spelled in ASCII.
+
 ## Gates
 
 `build/en/check_rom.py` reads everything back from the built ROM:
@@ -285,6 +334,7 @@ codes in 80 px columns.
 | `en_choices` | option count equals the JP's, each in `0C … 0D`, each ≤ 192 px |
 | `en_cutins` | 1dc.bin matches its offset table and size word; every English record reads back as its rows; pages fit `msg[0x40]`; records ≤ 255 B |
 | `en_iddetails` | every map-menu detail read through DETAIL_OFFTAB (macros expanded) equals its lines; ≤ 3 lines, each ≤ 208 px and ≤ 32 codes |
+| `en_barks` | 31e keeps JP's index, every name reads back, size word; each bark file matches its table count and size word, records within their readers, c4f / 1dd within their buffers, textless records unchanged; walked as `BtlLine_Next` does, every segment keeps its face and plate and reads back as its laid-out rows; ≤ 2 rows a page; a page with the longest weapon name fits `line[0x80]`; a row with it ≤ 216 px / 32 codes |
 | `en_command_boxes` | 1db.bin is 0x2404 B; through both reader tables every didx reads back its five lines (file or ARM9), two-byte cells, each line ≤ 72 px / 9 codes |
 | `en_names` | every re-aimed pilot / unit / weapon / ID-name / ID-summary pointer: in its band, decodes to its fitted text, two-byte cells only, last cell's pen x + 12 within the field; ID names within `id_ok` on every truncating surface |
 | `en_stage_cap` | every stage file ≤ 0x13400 |
@@ -327,7 +377,6 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 ## Not yet English
 
 * event text and briefings;
-* battle barks (0.bin, 1.bin, 1dd, 1de, c4f; 13,208 runs, about 9,100 distinct Japanese lines, the recomp has about 290);
 * bios;
 * every menu.
 
