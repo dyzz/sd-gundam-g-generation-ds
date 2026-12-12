@@ -133,6 +133,7 @@ DATA_FILE_TABLES = {
     "37c.bin": "graphics/37c.json",
     "380.bin": "graphics/380.json",
     "385.bin": "graphics/385.json",
+    "45b.bin": "graphics/45b.json",
     "421.bin": "graphics/421.json",
     "496.bin": "graphics/496.json",
     "474.bin": "graphics/474.json",

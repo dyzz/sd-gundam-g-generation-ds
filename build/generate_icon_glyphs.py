@@ -19,7 +19,8 @@ edited canvas.
 
 380 also carries copies of the 艦長 and 戦闘 / マップ badges whose translated
 forms already exist in 388 (舰长) and 38d (战斗 / 地图); those blocks are copied
-from the rebuilt 388 / 38d canvases.
+from the rebuilt 388 / 38d canvases. 45b (the status page's PILOT / MF / 艦長
+class badges) takes the inner glyph box of the same 舰长.
 
     python build/generate_icon_glyphs.py --jp jp.nds
 """
@@ -202,6 +203,10 @@ TARGETS = {
             "the 16px 間 badge 间, and the 艦長 / 戦闘 / マップ badges copied from "
             "the translated 388 (舰长) and 38d (战斗/地图).",
             {"実→实": 1, "単→单": 1, "間→间": 1, "間→间 (16px)": 1}),
+    "45b": ("Status-page class badges (BG tiles; SubDetail_Init loads it at 0x20,0x18 and "
+            "the pilot page copies the class row from 0x28,0x18 + 2 * class): the 艦長 glyphs "
+            "copied from the translated 388 (舰长); its frame is one row taller than 380's, "
+            "so only the inner glyph box is copied.", {}),
     "421": ("Unit-info icon sheet (BG tiles): 実/単/間 icons redrawn 实/单/间 and "
             "the 16px 間 badge 间.",
             {"実→实": 1, "単→单": 1, "間→间": 1, "間→间 (16px)": 1}),
@@ -222,6 +227,7 @@ TARGETS = {
 # 380 badge blocks (x, y, w, h) and the translated resource that holds the
 # identical JP block.
 BADGES = (("380", (64, 32, 32, 16), "388"),
+          ("45b", (66, 34, 28, 11), "388"),
           ("380", (96, 32, 64, 16), "38d"))
 
 
