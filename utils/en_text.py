@@ -315,8 +315,39 @@ def name_fits(face: Face, s: str, px: int, codes: int) -> bool:
     return w <= px and n <= codes
 
 
+# Short forms for names too wide for their field, after the usual Gundam shorthand: "Mega Cannon"
+# for mega particle cannon, MP for mass production, FA for full armor, MG for machine gun,
+# Twin for 連装, PS Down for Phase Shift Down, the official kit names where Bandai has one
+# (Muramasa Blaster).  Checked before the rules.
+NAME_SHORT = {
+    "Aegis Gundam/Phase Shift Down": "Aegis (PS Down)",
+    "Aile Strike/Phase Shift Down": "Aile Strike (PS Down)",
+    "Strike Rouge/Phase Shift Down": "Rouge (PS Down)",
+    "Gundam X/Satellite Cannon": "Gundam X (Satellite)",
+    "High Mobility Type Gelgoog": "High Mobility Gelgoog",
+    "Xeku Eins/Type 1 Armament": "Xeku Eins (Type 1)",
+    "Xeku Eins/Type 2 Armament": "Xeku Eins (Type 2)",
+    "Mass Production Type Bawoo": "Bawoo MP Type",
+    "Qubeley Mass Production Type": "Qubeley MP Type",
+    "F91 Mass Production Type": "F91 MP Type",
+    "Musai Late Production Type": "Musai (Late Type)",
+    "Beam Rifle with Bayonet": "Bayonet Beam Rifle",
+    "Wired Mega Arm Cannon": "Wired Arm Cannon",
+    "Secondary Mega Particle Cannon": "Sub Mega Cannon",
+    "2-Barrel Mega Particle Cannon": "Twin Mega Cannon",
+    "Beam Muramasa Blaster": "Muramasa Blaster",
+    "Destruction Manipulator": "Crusher Manipulator",
+    "Large Missile Launcher": "Lg. Missile Launcher",
+    "Sniper Beam Launcher": "Sniper Launcher",
+    "Dual Hyper Velocity Shield Cannon": "Twin HV Shield Gun",
+    "3-Barrel Beam Cannon": "Triple Beam Cannon",
+}
+
+
 def fit_name(face: Face, name: str, rules, px: int, codes: int) -> str:
-    """apply rules, in order, until the name fits; may still not fit"""
+    """the name, its NAME_SHORT form, or rules applied in order until it fits; may still not fit"""
+    if not name_fits(face, name, px, codes) and name in NAME_SHORT:
+        return NAME_SHORT[name]
     s = name
     for a, b in rules:
         if name_fits(face, s, px, codes):
