@@ -126,6 +126,46 @@ def _english_labels(table: dict, stock: dict, en: dict, face, fonts, where: str)
     return out
 
 
+def split_shared(jp: bytes, groups: list[dict]) -> bytes:
+    """A pack whose ``groups`` (``parts`` showing ``tiles``) get copies of those tiles of their own,
+    so one word can cross columns other buttons share (216: 全機射撃 / 近接 / 回避 share x 16-39).
+    The copies go after the pack's chars (the chars block is recompressed, in place when it fits,
+    else after the end of the file, table[0] re-pointed); each re-mapped part gets a plain block
+    (w, h, 0, u16 values) after the end of the file and its table entry is re-pointed."""
+    first = min(i for g in groups for i in g["parts"])
+    last = max(i for g in groups for i in g["parts"])
+    src = P.source_contract(jp, first, last)
+    chr_data, parts, _ = M.load(jp, src)
+    chars = bytearray(chr_data)
+    out = bytearray(jp)
+    table = struct.unpack_from("<I", jp, 0)[0]
+    blocks = {}
+    for g in groups:
+        new = {}
+        for t in g["tiles"]:
+            new[t] = len(chars) // M.TILE_BYTES
+            chars += chr_data[t * M.TILE_BYTES:(t + 1) * M.TILE_BYTES]
+        for i in g["parts"]:
+            w, h, values = parts[i]
+            vals = [v & ~0x3FF | new[v & 0x3FF] if v & 0x3FF in new else v for v in values]
+            blocks[i] = struct.pack("<BBH", w, h, 0) + struct.pack(f"<{w * h}H", *vals)
+    offset = int(src["graphics_offset"], 0)
+    capacity = int(src["graphics_descriptor"], 0) & 0xFFFF
+    packed = M.compress_lzss_optimal(bytes(chars))
+    if len(packed) <= capacity:
+        out[offset:offset + 4 + capacity] = M.compress_into(capacity, bytes(chars))
+    else:
+        out += bytes(-len(out) % 4)
+        struct.pack_into("<I", out, table, len(out))
+        out += struct.pack("<I", 0x80000000 | len(packed)) + packed
+    for i, b in sorted(blocks.items()):
+        out += bytes(-len(out) % 4)
+        struct.pack_into("<I", out, table + 4 * i, len(out))
+        out += b
+    out += bytes(-len(out) % 4)
+    return bytes(out)
+
+
 def build(jrom, zarm9: bytearray, fonts: dict[str, str]) -> tuple[dict[str, bytes], dict]:
     """English pack files and the two ARM9 writers' bytes patched into ``zarm9``"""
     global LINE
@@ -176,6 +216,8 @@ def build(jrom, zarm9: bytearray, fonts: dict[str, str]) -> tuple[dict[str, byte
     files = dict(spec["files"], **doc.get("pack_files", {}))   # + packs the Simplified left JP (4d7)
     for name, entry in files.items():
         jp = bytes(jrom.getFileByName(name))
+        if name in doc.get("pack_split", {}):
+            jp = split_shared(jp, doc["pack_split"][name])
         src = P.source_contract(jp, entry["first_part"], entry["last_part"])
         _, _, stock = M.load(jp, src)
         entry = dict(entry, labels=entry["labels"] + doc.get("pack_extra", {}).get(name, []))

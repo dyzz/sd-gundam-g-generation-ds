@@ -14,7 +14,7 @@
   digits: each label is a 16 px sprite with its 8 px ◎/○/△/× mark (or 回避's value)
   straight after it and no gap before the next label, so the free columns go to the left and
   the word sits against its own mark. The ◎ / ○ marks (anims 2 / 3) read as @ / o next to Latin
-  words, so they are redrawn as ★ / ●; △ / × stay.
+  words, so they are redrawn as ★ / ●; × becomes the label face's x (owner choice 2026-12-13); △ stays.
 * 4d5.bin, the event-EXP pop-up: イベント -> EVENT before the JP EXP letters, upright Chakra
   Petch Bold capitals at the EXP letters' height, each squeezed to the room left of EXP
   over five (about the EXP letters' own width) with a fixed gap,, painted per
@@ -167,7 +167,7 @@ def terrain_legend(jrom, fonts, doc) -> tuple[bytes, dict]:
                 set_pixel(tiles, bank.gfx_off, *o, 0 if k is None else
                           doc["fill"] if k == "f" else doc["shadow"])
         layout[lab["jp"]] = lab["en"]
-    for anim, rows in doc.get("marks", {}).items():   # ◎ / ○ redrawn so they do not read as @ / o
+    for anim, rows in doc.get("marks", {}).items():   # ◎ / ○ redrawn so they do not read as @ / o; × as x
         cell = bank.anims[int(anim)][0]
         box = bank.cell_box(cell)
         _, owner, _ = bank.compose(cell, box, bytes(tiles))

@@ -679,7 +679,9 @@ from the JP bytes (the Simplified versions are not used):
   is on empty terrain.
   The words sit 2 px lower than the JP glyphs, so they centre on the marks, the + and the
   digits. ◎ / ○ read as @ / o next to Latin letters, so anims 2 / 3 are redrawn as ★ / ●;
-  △ / × stay.
+  × (anim 5, impassable) becomes the label face's lowercase x (owner choice 2026-12-13); △
+  stays. The marks rank adaptation (g_AdaptIcon {3,3,0,1,2}): ★ best, ● normal, △ poor, x
+  impassable.
 * `4d5` event-EXP pop-up: EVENT before the JP EXP, Chakra Petch Bold capitals, one mask per
   letter squeezed to about the EXP letters' width with a fixed gap, coloured per row from the
   EXP letters by the Simplified generator's `paint` (both the 96 px pop-up and the 104 px flash).
@@ -699,8 +701,14 @@ its writer), the buttons as one or more hand-drawn masks per label (drop shadow 
 * **Shared tiles.** These writers change tiles in place. A command button's text is the four
   tiles x 16–48 (the ends are shared by every button); 隊列 and 個別 also share x 40–48, so
   Form / Solo stay in 16–40 and both clear that column alike. 216's 全機 buttons share their
-  first five columns: "All" is drawn there identically (right-aligned in x 16–38), Fire /
-  Melee / Avoid left-aligned from x 41, so the three rows start alike and keep one gap.
+  first five columns, so "All Fire" / "All Melee" / "All Avoid" could not be centred as one
+  word. `pack_split` (bg_menus.split_shared) gives 近接 (parts 11 / 12 / 25) and 回避
+  (13 / 14 / 26) copies of the six shared tiles. The copies go after the pack's chars: the
+  block is recompressed, or moved after the end of the file. The re-mapped parts get plain
+  blocks after the end of the file. On the command screen (`BtlTgtInfo_DrawFixBG`) the chars
+  end at VRAM tile 182 and 183–265 are empty, so the 12 tiles fit. Every button is then one
+  word centred on the button (x 8–72), as Individual and Team Attack are. Checked in the
+  emulator: menu, weapon list, STAND BY and the battle.
   488's 装甲 tiles: PS / TP / LM in their own columns, "Arm" at one place.
 * **Small faces.** 215 (WAIT / OK) and 210 (START!) use Fusion Pixel 8 px: the 待機 button's
   top and bottom rows repeat one tile, so the word has to sit in its middle row. `face_rows`

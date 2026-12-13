@@ -350,8 +350,12 @@
      "Solo"
     ],
     "room": [
-     16,
-     64
+     8,
+     72
+    ],
+    "centre": [
+     8,
+     72
     ]
    },
    "8": {
@@ -360,174 +364,90 @@
      "Solo"
     ],
     "room": [
-     16,
-     64
+     8,
+     72
+    ],
+    "centre": [
+     8,
+     72
     ]
    },
    "9": {
-    "words": [
-     {
-      "en": "All",
-      "room": [
-       16,
-       38
-      ],
-      "centre": [
-       16,
-       40
-      ],
-      "align": "right"
-     },
-     {
-      "en": [
-       "Fire",
-       "Fire\u0001",
-       "Fire\u0001\u0001"
-      ],
-      "room": [
-       41,
-       64
-      ],
-      "align": "left"
-     }
+    "en": [
+     "All Fire"
+    ],
+    "room": [
+     8,
+     72
+    ],
+    "centre": [
+     8,
+     72
     ]
    },
    "10": {
-    "words": [
-     {
-      "en": "All",
-      "room": [
-       16,
-       38
-      ],
-      "centre": [
-       16,
-       40
-      ],
-      "align": "right"
-     },
-     {
-      "en": [
-       "Fire",
-       "Fire\u0001",
-       "Fire\u0001\u0001"
-      ],
-      "room": [
-       41,
-       64
-      ],
-      "align": "left"
-     }
+    "en": [
+     "All Fire"
+    ],
+    "room": [
+     8,
+     72
+    ],
+    "centre": [
+     8,
+     72
     ]
    },
    "11": {
-    "words": [
-     {
-      "en": "All",
-      "room": [
-       16,
-       38
-      ],
-      "centre": [
-       16,
-       40
-      ],
-      "align": "right"
-     },
-     {
-      "en": [
-       "Melee",
-       "Melee\u0001",
-       "Melee\u0001\u0001"
-      ],
-      "room": [
-       41,
-       64
-      ],
-      "align": "left"
-     }
+    "en": [
+     "All Melee"
+    ],
+    "room": [
+     8,
+     72
+    ],
+    "centre": [
+     8,
+     72
     ]
    },
    "12": {
-    "words": [
-     {
-      "en": "All",
-      "room": [
-       16,
-       38
-      ],
-      "centre": [
-       16,
-       40
-      ],
-      "align": "right"
-     },
-     {
-      "en": [
-       "Melee",
-       "Melee\u0001",
-       "Melee\u0001\u0001"
-      ],
-      "room": [
-       41,
-       64
-      ],
-      "align": "left"
-     }
+    "en": [
+     "All Melee"
+    ],
+    "room": [
+     8,
+     72
+    ],
+    "centre": [
+     8,
+     72
     ]
    },
    "13": {
-    "words": [
-     {
-      "en": "All",
-      "room": [
-       16,
-       38
-      ],
-      "centre": [
-       16,
-       40
-      ],
-      "align": "right"
-     },
-     {
-      "en": [
-       "Avoid",
-       "Evade"
-      ],
-      "room": [
-       41,
-       64
-      ],
-      "align": "left"
-     }
+    "en": [
+     "All Avoid"
+    ],
+    "room": [
+     8,
+     72
+    ],
+    "centre": [
+     8,
+     72
     ]
    },
    "14": {
-    "words": [
-     {
-      "en": "All",
-      "room": [
-       16,
-       38
-      ],
-      "centre": [
-       16,
-       40
-      ],
-      "align": "right"
-     },
-     {
-      "en": [
-       "Avoid",
-       "Evade"
-      ],
-      "room": [
-       41,
-       64
-      ],
-      "align": "left"
-     }
+    "en": [
+     "All Avoid"
+    ],
+    "room": [
+     8,
+     72
+    ],
+    "centre": [
+     8,
+     72
     ]
    },
    "15": {
@@ -535,11 +455,19 @@
     "room": [
      8,
      72
+    ],
+    "centre": [
+     8,
+     72
     ]
    },
    "16": {
     "en": "Team Attack",
     "room": [
+     8,
+     72
+    ],
+    "centre": [
      8,
      72
     ]
@@ -1103,5 +1031,39 @@
     }
    ]
   }
+ },
+ "pack_split": {
+  "216.bin": [
+   {
+    "parts": [
+     11,
+     12,
+     25
+    ],
+    "tiles": [
+     55,
+     56,
+     57,
+     61,
+     62,
+     63
+    ]
+   },
+   {
+    "parts": [
+     13,
+     14,
+     26
+    ],
+    "tiles": [
+     55,
+     56,
+     57,
+     61,
+     62,
+     63
+    ]
+   }
+  ]
  }
 }
