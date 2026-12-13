@@ -1,0 +1,161 @@
+{
+ "what": "English for the bold italic BG titles (build/en/italic_titles.py). from: index of the Simplified title; render: the English; keep null drops the Simplified kept piece.",
+ "font": {
+  "embolden": 1
+ },
+ "files": {
+  "437.bin": {
+   "titles": [
+    {
+     "from": 0,
+     "render": "Mode",
+     "font": {
+      "maxw": 36
+     },
+     "gap": 3
+    }
+   ]
+  },
+  "444.bin": {
+   "titles": [
+    {
+     "from": 0,
+     "render": "Mode",
+     "font": {
+      "maxw": 36
+     },
+     "gap": 3
+    }
+   ]
+  },
+  "439.bin": {
+   "titles": [
+    {
+     "from": 0,
+     "render": "EV Gallery",
+     "font": {
+      "maxw": 110
+     }
+    }
+   ]
+  },
+  "43a.bin": {
+   "titles": [
+    {
+     "from": 0,
+     "render": "Character Profiles",
+     "font": {
+      "maxw": 150
+     }
+    }
+   ]
+  },
+  "442.bin": {
+   "titles": [
+    {
+     "from": 0,
+     "render": "Unit Profiles",
+     "font": {
+      "maxw": 138
+     }
+    }
+   ]
+  },
+  "c35.bin": {
+   "titles": [
+    {
+     "from": 0,
+     "render": "Session Clear",
+     "font": {
+      "maxw": 124
+     }
+    },
+    {
+     "from": 1,
+     "render": "Clear",
+     "font": {
+      "maxw": 104
+     },
+     "gap": 3
+    },
+    {
+     "from": 2,
+     "render": "Bonus",
+     "font": {
+      "maxw": 104
+     },
+     "gap": 3
+    },
+    {
+     "from": 3,
+     "render": "Supply Points",
+     "font": {
+      "maxw": 104
+     }
+    },
+    {
+     "from": 4,
+     "render": "Clear Time",
+     "font": {
+      "maxw": 104
+     }
+    },
+    {
+     "from": 5,
+     "render": "Captured",
+     "font": {
+      "maxw": 104
+     }
+    },
+    {
+     "from": 6,
+     "render": "Items",
+     "font": {
+      "maxw": 104
+     }
+    }
+   ]
+  },
+  "c2f.bin": {
+   "titles": [
+    {
+     "from": 0,
+     "render": "Level Up",
+     "font": {
+      "maxw": 66
+     }
+    }
+   ]
+  },
+  "4a5.bin": {
+   "titles": [
+    {
+     "from": 0,
+     "box": [
+      9,
+      29,
+      88,
+      47
+     ],
+     "render": "Win Conditions",
+     "font": {
+      "maxw": 74
+     }
+    },
+    {
+     "from": 1,
+     "box": [
+      9,
+      109,
+      88,
+      127
+     ],
+     "render": "Loss Conditions",
+     "font": {
+      "maxw": 74
+     }
+    }
+   ]
+  }
+ }
+}

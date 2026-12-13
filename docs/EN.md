@@ -578,6 +578,17 @@ FULL EVADE), the hub R-tab 431 (Dev. Tree) and the status-mark plates 476 (bgres
   commonest non-text index over all buttons (the bar: per column); fill 15, ring 1. Tiles two
   buttons share are unshared first (100 tiles, inserted before the palettes).
 
+## Bold italic titles
+
+`build/en/italic_titles.py` + `data/en/italic_titles.json` run the Simplified generator's
+`paint_title` (build/generate_italic_titles.py: clear box, gradient ramp, kept Latin pieces,
+slanted kerning, repack inside the tile budget) with English text in Chakra Petch Bold:
+BGM / SE Mode, EV Gallery, Character / Unit Profiles, Session Clear and its six captions
+(Clear EXP, Bonus EXP, Supply Points, Clear Time, Captured, Items), Level Up!, Win / Loss
+Conditions. The letter size is fixed per title height (capitals-to-descenders fill the JP ink
+rows) and `font.maxw` squeezes a title across where the box or the tile budget is short;
+`gap` (an optional key of the generator, default 0) adds a word space before a kept piece.
+
 ## BG menu buttons
 
 `build/en/bg_menus.py` with `data/en/bg_menus.json`: the START menu, the turn-end prompt and
@@ -673,8 +684,8 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 ## Not yet English
 
-* image text drawn by the fork's other generators: italic-title labels, icon glyphs (the CAPT
-  badge, weapon marks), 478 / 48a, 4d5;
+* image text drawn by the fork's other generators: icon glyphs (the CAPT badge, weapon
+  marks), 478 / 48a, 4d5;
 * 350 `todo` dialogue lines (about 150 real lines the recomp lacks).
 
 Each of these needs its own pass, because each surface has its own width.

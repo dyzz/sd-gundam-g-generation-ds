@@ -190,7 +190,7 @@ def paint_title(canvas, title: dict, font_path: Path, cfg: dict) -> dict:
             right = {}
             for (x, y) in placed:
                 right[y] = max(right.get(y, x), x)
-            shift = max(right[y] + 2 - x for (x, y) in piece if y in right)
+            shift = max(right[y] + 2 + int(title.get("gap", 0)) - x for (x, y) in piece if y in right)
         for (x, y), v in piece.items():
             placed[(x + shift, y)] = v
     lo, hi = min(x for x, _ in placed), max(x for x, _ in placed)
