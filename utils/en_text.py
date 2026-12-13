@@ -574,7 +574,8 @@ def plate_name(face: Face, name: str) -> str:
 
 
 # ---------------------------------------------------------------- UI labels
-# A label may hold "{01}" (the JP blank code: 12 px in font1, 8 px in font0) and "{PAD:n}"
+# A label may hold "{01}" (the JP blank code: 12 px in font1, 8 px in font0), "{-}" (a cell
+# break: the text either side is cut into cells apart, to set a word in an exact code count) and "{PAD:n}"
 # (blanks and 3 px space cells up to pen x n, rounded up to the space step), for the readers
 # that wrap a text sprite at a fixed pixel or draw digits over a gap (docs/EN.md, UI labels).
 BLANK = None                    # the 0x01 code in a label's units
@@ -592,6 +593,8 @@ def _label_parts(s: str):
         tag = s[j + 1:k]
         if tag == "01":
             yield ("blank", 0)
+        elif tag == "-":
+            pass                # a cell break: the text either side is cut into cells apart
         elif tag.startswith("PAD:"):
             yield ("pad", int(tag[4:]))
         else:

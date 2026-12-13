@@ -41,8 +41,7 @@ literals, the atlas cells, the stage files and the char-DB.
   en_parts          hangar parts 0..29: each name word (b6e base, wrapping) reads back as its list
                     units ({01} lead blank, two-byte cells), last pen + 12 <= 88 px / 11 codes; each
                     caption word (b6f base) reads 5 lines closed by 00 03, each as laid out, two-byte
-                    cells, last pen + 12 <= 80 px / 10 codes, {01}-padded to a pen of 73+ (all 10
-                    columns written)
+                    cells, last pen + 12 <= 80 px / 10 codes
   en_gallery        the 54 EV titles (440 -> 43f) and every character / unit library record
                     (322 -> 323, b38 -> b39): its id, name and series read back as laid out ({01}
                     blanks, two-byte cells), last pen + 12 within the budget (EV / series 104 px,
@@ -68,7 +67,9 @@ literals, the atlas cells, the stage files and the char-DB.
                     out, two-byte cells, each line's last pen + 12 <= 200 px and <= 18 codes
   en_labels         every re-aimed UI label site: pointer < 0x02190000, reads back as its laid-out
                     units (two-byte cells and 0x01 blanks only), last cell's pen x + 12 and its code
-                    count within that site's reader (by the ROM's own advance table)
+                    count within that site's reader (by the ROM's own advance table); the
+                    rect-copied shield types (BOXED_SITES): pen plus the zero-code pads to n within
+                    the box
   en_names          every re-aimed font0 name (pilot char-DB +4, unit master +0, weapon
                     sub-records, ID summary +8): pointer < 0x02190000 (weapons: inside the ARM9),
                     decodes to its fitted text, two-byte
@@ -81,7 +82,6 @@ literals, the atlas cells, the stage files and the char-DB.
 from __future__ import annotations
 
 import argparse
-import itertools
 import json
 import struct
 import sys
@@ -101,7 +101,7 @@ from utils import en_text as T  # noqa: E402
 from utils.extract import layout as XL  # noqa: E402
 from utils.stage_text import STAGE_RAM_BASE as STAGE_RAM  # noqa: E402
 sys.path.insert(0, str(REPO / "build/en"))
-from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, COND_CODES, COND_PX, COND_TABLE, CAVE0, CAVE1, CELL,
+from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, BOXED_SITES, COND_CODES, COND_PX, COND_TABLE, CAVE0, CAVE1, CELL,
                        BIOS, BIO_AUX, BIO_CAP, BIO_DST, POOL_B, GALLERY_PX, SYS_LISTS, PART_CAP_CODES, PART_CAP_PX, PART_NAME_CODES, PART_NAME_PX,  # noqa: E402
                        LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
                        TOKEN_BASE, TAB2, COMMIT_SITES, WIDEN, CHOICE_MARKS, bl, cave_commit, free_one_byte)
@@ -579,6 +579,8 @@ def main(argv=None) -> int:
                 end, pen = pen + 12, pen + adv(t)
         if end > px_cap or len(got) > code_cap:
             fail("en_labels", f"{text!r} site {site_hex}: {end} px / {len(got)} codes over {px_cap} / {code_cap}")
+        if int(site_hex, 16) in BOXED_SITES and pen + blank * max(0, code_cap - len(got)) > px_cap:
+            fail("en_labels", f"{text!r} site {site_hex}: pen {pen} + zero-code pads pass the {px_cap} px box")
 
     # ---- hangar parts: list names (b6e base) and captions (b6f base), wrapping words
     res["en_parts"] = []
@@ -619,12 +621,8 @@ def main(argv=None) -> int:
             e, toks = two_byte_line(o, "en_parts", "caption")
             if a[e + 1] != 3:
                 fail("en_parts", f"caption {i}: a line not closed by 00 03"); break
-            pad = len(toks) - len(list(itertools.dropwhile(lambda t: t == 1, reversed(toks))))
-            toks, n_codes = toks[:len(toks) - pad], len(toks)
             if any(t < 0xE0 for t in toks):
                 fail("en_parts", f"caption {i}: a one-byte code")
-            if sum(adv(t) for t in toks) + 8 * pad < PART_CAP_PX - 7 or n_codes > PART_CAP_CODES:
-                fail("en_parts", f"caption {i}: a line leaves columns of the last caption")
             if toks and (sum(adv(t) for t in toks[:-1]) + 12 > PART_CAP_PX or len(toks) > PART_CAP_CODES):
                 fail("en_parts", f"caption {i}: a line over {PART_CAP_PX} px / {PART_CAP_CODES} codes")
             rows.append("".join(cell_of.get(t, "?") for t in toks))

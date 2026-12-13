@@ -136,11 +136,17 @@ two-byte cell set would cut about 5% more. The page count does not change.
   atlas pixels, with no reader.
 
 Other code patches, with the old bytes asserted:
-* **Commit columns.** `Text_CommitToSubBg` and `Text_CommitToMainBg` map
-  `cols = (penX + 7) >> 3` (the value left by the Simplified clamp caves at 0x12C4A and 0x134AE).
+* **Commit columns.** `Text_CommitToSubBg`, `Text_CommitToMainBg` and `TextWork_CommitMain32`
+  (the buffered text: part captions, the 相性 list, map unit info) map
+  `cols = (penX + 7) >> 3` (the value left by the Simplified clamp caves at 0x12C4A, 0x134AE
+  and 0x1359A).
   English cells advance less than 8 px a code, so a line could map fewer columns than JP did,
   and the map cells after it kept other strings' tiles. That caused the stray strokes beside
-  the formation screen's truncated ID lines and after "Lv 18". BLs at 0x12C50 and 0x134B4 go to
+  the formation screen's truncated ID lines and after "Lv 18", the right of a short part
+  caption, and after "Johnny Ridden" in the 相性 list (9 codes, 69 px: 9 columns; the 10th kept
+  the last pilot's entry, which now pointed at the bottom of his own "Jo"). The Simplified
+  clamps there cap these lines at 10 / 13 columns, above their code counts. BLs at 0x12C50,
+  0x134B4 and 0x135A0 go to
   a 16-byte cave right after `tab2`. It raises `cols` to `tw->count` (what JP mapped for the
   same codes), then does the two instructions it replaced. The stored "Lv" label pads with
   {01} (renderB blank) to its JP 8 codes.
@@ -487,11 +493,7 @@ JP 予備 spares (30–39) keep their Simplified-build words, by the owner rulin
 * **Captions.** `BstgList_DrawPartCaption` copies 5 lines, each closed by `00 03`, and draws
   each with `Text_DrawStringBuffered(.., 10)` in 0x14 tiles: ≤ 80 px / 10 codes. Captions are
   wrapped greedily at 72 px / 9 codes, which leaves room for the cell restriction, and padded
-  to 5 lines. A word too long for a row breaks after a hyphen. `TextWork_CommitMain32` copies
-  and maps only `(pen + 7) >> 3` columns, so a short line kept the last caption's map entries
-  past its end, and those columns showed other tiles. Each line therefore ends in `{01}`
-  blanks that take the pen to 73 px or more, so all 10 columns are written. Blank lines get
-  10 blanks. The wrap and the cell restriction count those codes. Each caption word at PART_CAP_OFFTAB + 4 (i + 1) is `(RAM − PART_CAP_RAM) mod
+  to 5 lines. A short line maps all 10 columns through the commit cave (see Advance). Each caption word at PART_CAP_OFFTAB + 4 (i + 1) is `(RAM − PART_CAP_RAM) mod
   2^32`.
 
 To make room, `name_regions` also reclaims the Simplified win / lose condition strings, both
@@ -620,6 +622,12 @@ semantic tables: 35 `atlas_graphics` (hub menus, breadcrumbs, tabs, badges, sort
   get English groups (`add`). 3bc's map terrain legend (索敵 map list) gets the same: its
   宇宙 / 地上 / 要塞 are labels added in `add` (Space / Ground / Fortress) beside the Simplified
   殖民地 (Colony).
+* **Shield types.** The unit list draws ノーマル / ビームS / ビームC with
+  `Text_SetString(.., 4)` into tiles 8 apart and copies each as a 4 x 2 tile rect.
+  Text_SetString pads to 4 codes with code 0 (8 px), so "Norm" (21 px, 2 codes) set 37 px and
+  5 columns, and its second row took BeamS's first tile (a stray stroke under "Norm"). The
+  labels are cut into exactly 4 cells (`{-}`, a cell break: N o r m, B e a mS), 21 / 28 px.
+  `BOXED_SITES` in the build and `en_labels` check the pen with its pads against the box.
 * **Words.** 進撃 (the Ops submenu item that starts the mission) is "Sortie", as in its
   breadcrumb. On the 配属 buttons (38f, 31 px) 搭載 / 解除 / 移動 are "Load / Unload / Move":
   "Remove" is 32 px.
