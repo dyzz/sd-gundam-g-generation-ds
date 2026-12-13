@@ -100,19 +100,7 @@ def _keys(cell, box):
                 yield o.slot + j, (o.w, o.h, j, cell.slots[o.slot + j])
 
 
-def _key(o, j: int, t: int, by_place: bool = False, cell=None) -> tuple:
-    """a tile slot of an animation: (w, h, j, tile). With ``by_place`` a blank tile 0 adds the
-    sprite's place and the cell's slot list, for drawings that show tile 0 in several sprites at
-    once (b72 anim 8: four 64x64 sprites) or in frames lettered differently (b72 anims 0-3:
-    frames 0-3 yellow, 4-11 orange); off by default, as a sliding banner (4a2) would copy it
-    per frame"""
-    if by_place and t == 0:
-        return (o.w, o.h, j, t, o.x, o.y, tuple(cell.slots))
-    return (o.w, o.h, j, t)
-
-
-def unshare(tiles: bytearray, boxes: dict[int, list[tuple[int, tuple, int, tuple]]],
-            by_place: bool = False) -> int:
+def unshare(tiles: bytearray, boxes: dict[int, list[tuple[int, tuple, int, tuple]]]) -> int:
     """``boxes``: anim -> [(cell, box, word, ink box)]. A tile whose users would get different pixels (slots
     in different words, at different places in a word, or outside every box) gives each painted
     group but one a copy of its own; returns the number of tiles appended."""
@@ -128,14 +116,14 @@ def unshare(tiles: bytearray, boxes: dict[int, list[tuple[int, tuple, int, tuple
                     t = cell.slots[o.slot + j]
                     b = ink if t == 0 else box          # a blank tile 0 matters only under ink
                     if x < b[2] and x + 8 > b[0] and y < b[3] and y + 8 > b[1]:
-                        sig[(ai, _key(o, j, t, by_place, cell))] = (wid, x - box[0], y - box[1])
+                        sig[(ai, (o.w, o.h, j, t))] = (wid, x - box[0], y - box[1])
     groups = defaultdict(lambda: defaultdict(set))   # tile -> signature -> {(anim, key)}
     for ai, cells in enumerate(bank.anims):
         for c in cells:
             for o in c.oams:
                 for j in range((o.w // 8) * (o.h // 8)):
                     t = c.slots[o.slot + j]
-                    k = (ai, _key(o, j, t, by_place, c))
+                    k = (ai, (o.w, o.h, j, t))
                     groups[t][sig.get(k, ("out",))].add(k)
     pick: dict[tuple[int, tuple], int] = {}
     for t, by in groups.items():
@@ -174,41 +162,26 @@ def unshare(tiles: bytearray, boxes: dict[int, list[tuple[int, tuple, int, tuple
         raise ValueError("tile number too large")
     tiles[bank.pal_off:bank.pal_off] = extra
     struct.pack_into("<I", tiles, 0x0C, bank.pal_off + len(extra))
-    # The new slot lists (bare tokens) go after the bank's end, or, when a cell lies more than
-    # 64 KB before it (b72), just before the tile block: every cell and slot list of a bank lies
-    # before gfx_off, so only gfx_off / pal_off move.
+    lists: dict[tuple, int] = {}
     data = bytes(tiles)
-    changed = []                                     # (cell offset, slots)
     for ai in boxes:
         for ci, c in enumerate(bank.anims[ai]):
             slots = list(c.slots)
             for o in c.oams:
                 for j in range((o.w // 8) * (o.h // 8)):
-                    k = (ai, _key(o, j, c.slots[o.slot + j], by_place, c))
+                    k = (ai, (o.w, o.h, j, c.slots[o.slot + j]))
                     if k in new:
                         slots[o.slot + j] = new[k]
-            if slots != list(c.slots):
-                changed.append((_cell_offset(data, ai, ci), tuple(slots)))
-    block, at = bytearray(), {}
-    for _co, key in changed:
-        if key not in at:
-            at[key] = len(block)
-            block += struct.pack(f"<{len(key)}H", *key)
-    block += bytes(-len(block) % 4)
-    base = len(tiles)
-    if any(not 0 < base + at[key] - co < 0x10000 for co, key in changed):
-        gfx = struct.unpack_from("<I", tiles, 8)[0]
-        if any(co >= gfx or co + 10 + 2 > gfx for co, _ in changed):
-            raise ValueError("a changed cell lies past the tile block")
-        base = gfx
-        tiles[gfx:gfx] = block
-        struct.pack_into("<II", tiles, 8, gfx + len(block), bank.pal_off + len(extra) + len(block))
-    else:
-        tiles += block
-    for co, key in changed:
-        if not 0 < base + at[key] - co < 0x10000:
-            raise ValueError(f"slot list out of reach of the cell at 0x{co:X}")
-        struct.pack_into("<H", tiles, co + 10, base + at[key] - co)
+            if slots == list(c.slots):
+                continue
+            key = tuple(slots)
+            if key not in lists:
+                lists[key] = len(tiles)
+                tiles += struct.pack(f"<{len(slots)}H", *slots)
+            co = _cell_offset(data, ai, ci)
+            if not 0 < lists[key] - co < 0x10000:
+                raise ValueError(f"slot list out of reach of anim {ai}/{ci}")
+            struct.pack_into("<H", tiles, co + 10, lists[key] - co)
     tiles += bytes(-len(tiles) % 4)
     return len(made)
 
@@ -268,71 +241,6 @@ def _layout(w: dict, fonts: dict, name: str):
     return en, mask, left, top
 
 
-def _paint_glow(bank: ObjBank, tiles: bytearray, style: dict, g: dict, written: dict) -> None:
-    """a word drawn in layers, as the JP brush lettering of the attack banks (b72): ``inner``
-    indices for the mask pixels 1, 2, ... rings in from its edge, then ``fill``; ``outer``
-    indices for the rings 1, 2, ... outside it (8-neighbour rings); the rest of the box clear"""
-    cell = bank.anims[g["anim"]][g["cell"]]
-    full = bank.cell_box(cell)
-    _image, owner, _ = bank.compose(cell, full, tiles, skip_tile0=True)
-    fx, fy = full[0], full[1]
-    bx0, by0, bx1, by1 = (v - o for v, o in zip(g["box"], (fx, fy, fx, fy)))
-    W, H = bx1 - bx0, by1 - by0
-    cx0, cy0 = g["core"][0] - fx - bx0, g["core"][1] - fy - by0
-    M = [[False] * W for _ in range(H)]
-    for y, row in enumerate(g["mask"]):
-        for x, v in enumerate(row):
-            if v == "#":
-                if not (0 <= cx0 + x < W and 0 <= cy0 + y < H):
-                    raise ValueError(f"{g['zh']}: glyph leaves the box")
-                M[cy0 + y][cx0 + x] = True
-    ring = [(dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy]
-
-    def rings(inside: bool, n: int) -> dict:
-        """(x, y) -> ring number 1..n of the pixels on that side of the mask edge"""
-        out, front = {}, {(x, y) for y in range(H) for x in range(W) if M[y][x] != inside}
-        for k in range(1, n + 1):
-            nxt = set()
-            for x, y in front:
-                for dx, dy in ring:
-                    X, Y = x + dx, y + dy
-                    if 0 <= X < W and 0 <= Y < H and M[Y][X] == inside and (X, Y) not in out:
-                        out[(X, Y)] = k
-                        nxt.add((X, Y))
-            front = nxt
-        return out
-
-    inner, outer = list(style.get("inner", [])), list(style["outer"])
-    rin, rout = rings(True, len(inner)), rings(False, len(outer))
-    new = [[0] * W for _ in range(H)]
-    for y in range(H):
-        for x in range(W):
-            if M[y][x]:
-                k = rin.get((x, y))
-                new[y][x] = inner[k - 1] if k else int(style.get("fill", 15))
-            elif (x, y) in rout:
-                new[y][x] = outer[rout[(x, y)] - 1]
-    lost = 0
-    writes: dict = {}
-    for y in range(H):
-        for x in range(W):
-            o = owner[by0 + y][bx0 + x]
-            if o is None:
-                lost += bool(new[y][x])
-                continue
-            if writes.get(o, new[y][x]) != new[y][x]:
-                raise ValueError(f"{g['zh']}: tile {o[0]} pixel {o[1:]} needs two values")
-            writes[o] = new[y][x]
-    if lost:
-        raise ValueError(f"{g['zh']}: {lost} pixels fall where no tile is shown")
-    for o, v in writes.items():
-        if written.get(o, (v, None))[0] != v:
-            raise ValueError(f"{g['zh']}: tile {o[0]} pixel {o[1:]} written twice differently")
-    for (t, yy, xx), v in writes.items():
-        G.set_pixel(tiles, bank.gfx_off, t, yy, xx, v)
-        written[(t, yy, xx)] = (v, g["zh"])
-
-
 def build(jrom, fonts: dict[str, str]) -> tuple[dict[str, bytes], dict]:
     doc = json.loads(EN_DOC.read_text(encoding="utf-8"))
     out, report = {}, {}
@@ -346,14 +254,11 @@ def build(jrom, fonts: dict[str, str]) -> tuple[dict[str, bytes], dict]:
         boxes = defaultdict(list)
         for wid, (w, (_en, mask, left, top)) in enumerate(zip(entry["words"], lay)):
             bx = w["box"]
-            st = dict(entry.get("style", {}), **w.get("style", {}))
-            m = max(2, len(st.get("outer", [])) if st.get("glow") else 2)  # outline / glow reach
-            ink = (max(bx[0], left - m), max(bx[1], top - m),
-                   min(bx[2], left + max(len(r) for r in mask) + m), min(bx[3], top + len(mask) + m))
+            ink = (max(bx[0], left - 2), max(bx[1], top - 2),
+                   min(bx[2], left + max(len(r) for r in mask) + 2), min(bx[3], top + len(mask) + 2))
             for ai in w["anims"]:
                 boxes[ai].append((w["cell"], tuple(w["box"]), wid, ink))
-        added = unshare(tiles, boxes, entry.get("blank_by_place", False)) \
-            if entry.get("unshare", True) else 0
+        added = unshare(tiles, boxes) if entry.get("unshare", True) else 0
         written: dict = {}
         drawn = []
         for w, (en, mask, left, top) in zip(entry["words"], lay):
@@ -365,10 +270,7 @@ def build(jrom, fonts: dict[str, str]) -> tuple[dict[str, bytes], dict]:
                      "source": "mask", "mask": mask, "allow_lost": w.get("allow_lost", 0),
                      "keep_edge": w.get("keep_edge", 0)}
                 style = dict(entry.get("style", {}), **w.get("style", {}))
-                if style.get("glow"):
-                    _paint_glow(bank, tiles, style, g, written)
-                else:
-                    G.paint(bank, tiles, {"style": style}, g, None, b"", {}, written)
+                G.paint(bank, tiles, {"style": style}, g, None, b"", {}, written)
             drawn.append([en, w["anims"], w["cell"], w["box"], mw, len(mask)])
         out[name] = bytes(tiles)
         report[name] = {"words": drawn, "tiles_added": added, "size": len(tiles)}
