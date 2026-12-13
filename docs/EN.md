@@ -799,6 +799,6 @@ I-over-D, neither text.
 475 (the ID Atk / Def / Spc badges, already English) is loaded at row 0xA of the team / ship
 panel (sub mode 14), which reads only rows 0–7 (476 and 474), so no screen shows it either.
 
-The pilot name also appears outside the plate (rosters, the status panel). Those screens are
-at least as wide as the plate (the Simplified names reach about 84 px there), but each needs
-a look in the emulator.
+The pilot name also appears outside the plate. Seen in the emulator (2026-12-13): the Organize
+list roster gives it 88 px (x 8 to the level icon at x 96) and the status panel 88 px (x 62 to
+PILOT); the longest English pilot name is 79 px ("Sr. Gov't Official A"), so all fit.
