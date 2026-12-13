@@ -649,14 +649,20 @@ rows) and `font.maxw` squeezes a title across where the box or the tile budget i
 `build/en/battle_labels.py` + `data/en/battle_labels.json` redraw three battle-screen files
 from the JP bytes (the Simplified versions are not used):
 
-* `478` force-HUD faction table: Ship / You / Ally / Foe in MuzaiPixel 12 px, fill 15 with a
-  1 px shadow of 2. A row label has x 144-159 only: the tile left of it is shared with the
-  blank fourth row, and the tile from x 160 is one tile in all three rows (it held 軍's right
-  half and is now plain face). Player / Enemy (26 px) and Own (16 px + shadow) do not fit.
+* `478` force-HUD faction table: Ship / MS / Player / Ally / Foe in MuzaiPixel 12 px, fill 15
+  with a 1 px shadow of 2; the JP ＭＳ art is redrawn in the same face. The row labels start on
+  the cell's inner edge (x 142), so "Player" (26 px) fits the 25 px face; its shadow is clipped
+  at the border. The JP map shares tiles between the rows: the blank fourth row's left tile,
+  and the x 160 column, one tile for all three rows. So `_retile` re-encodes the whole canvas
+  into the file's own 55 tiles, reusing flipped tiles (48 needed). The file keeps its size,
+  because 478 fills its sub mode 6 cache slot (0x022AAA58–0x022AB748) exactly.
 * `48a` terrain legend: Eva / All / Gen / Spc / Air / Gnd / Wtr, one 16 px sprite per column
   (回避's 24 px over two sprites), right-aligned: each label's mark (◎ ○ △ ×) or the
   evasion value follows straight after it, and the next label starts right after the mark. Shown on the map's bottom screen with the faction table when the cursor
   is on empty terrain.
+  The words sit 2 px lower than the JP glyphs, so they centre on the marks, the + and the
+  digits. ◎ / ○ read as @ / o next to Latin letters, so anims 2 / 3 are redrawn as ★ / ●;
+  △ / × stay.
 * `4d5` event-EXP pop-up: EVENT before the JP EXP, Chakra Petch Bold capitals, one mask per
   letter squeezed to about the EXP letters' width with a fixed gap, coloured per row from the
   EXP letters by the Simplified generator's `paint` (both the 96 px pop-up and the 104 px flash).

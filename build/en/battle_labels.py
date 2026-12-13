@@ -1,17 +1,20 @@
 """English for the battle screen's image text (data/en/battle_labels.json), drawn from the JP files:
 
 * 478.bin, the force-HUD faction table (engine-B BG, tile map + raw 4bpp): 戦艦 / 自軍 / 友軍 / 敵軍
-  -> Ship / You / Ally / Foe. Each cell's face is cleared to its face index and the word
-  (MuzaiPixel 12 px) is drawn in the JP colours: fill 15 with a 1 px dark 2 shadow right, below
-  and diagonal. The row labels have x 144-159: the tile left of it is shared with the blank fourth
-  row (the Simplified build's 我 sits there for the same reason) and the tile from x 160 on is
-  one tile in all three rows (軍's right half), so it is cleared to the face everywhere. Written in place through the
-  screen map (generate_icon_glyphs._write_back: a shared tile that now differs is an error).
+  -> Ship / MS / Player / Ally / Foe (the JP ＭＳ art redrawn in the same face). Each cell's face is
+  cleared to its face index and the word (MuzaiPixel 12 px) is drawn in the JP colours: fill 15 with
+  a 1 px dark 2 shadow right, below and diagonal. The row labels start on the cell's inner edge
+  (x 142) so "Player" (26 px) fits the 25 px face; the shadow is clipped at the border. The JP map
+  shares tiles between the rows (the blank fourth row, 軍's right half), so the canvas is
+  re-encoded into the file's own 55 tiles with flip reuse (``_retile``; 478 fills its cache slot,
+  so the file keeps its size).
 * 48a.bin, the terrain legend (OBJ cell 0): 回避 / 万 / 汎 / 宇 / 飛 / 地 / 水 -> Eva / All / Gen /
   Spc / Air / Gnd / Wtr, one 16 px sprite each (回避 24 px over two), same colours and shadow,
-  right-aligned: each label is a 16 px sprite with its 8 px ◎/○/△/× mark (or 回避's value)
+  right-aligned, 2 px lower than the JP glyphs so the words centre on the marks, the + and the
+  digits: each label is a 16 px sprite with its 8 px ◎/○/△/× mark (or 回避's value)
   straight after it and no gap before the next label, so the free columns go to the left and
-  the word sits against its own mark.
+  the word sits against its own mark. The ◎ / ○ marks (anims 2 / 3) read as @ / o next to Latin
+  words, so they are redrawn as ★ / ●; △ / × stay.
 * 4d5.bin, the event-EXP pop-up: イベント -> EVENT before the JP EXP letters, upright Chakra
   Petch Bold capitals at the EXP letters' height, each squeezed to the room left of EXP
   over five (about the EXP letters' own width) with a fixed gap,, painted per
@@ -86,13 +89,61 @@ def faction_table(jrom, fonts, doc) -> tuple[bytes, dict]:
         for y in range(cy0, cy1):
             for x in range(cx0, cx1):
                 canvas[y][x] = doc["face"]
-        for (x, y), k in _placed(lab["en"], fonts["pixel12"], lab["box"], lab["top"]).items():
-            canvas[y][x] = doc["fill"] if k == "f" else doc["shadow"]
+        clip = lab.get("clip_x", 1 << 30)
+        for (x, y), k in _placed(lab["en"], fonts["pixel12"], lab["box"], lab["top"],
+                                 lab.get("align", "center")).items():
+            if x < clip:
+                canvas[y][x] = doc["fill"] if k == "f" else doc["shadow"]
         layout[lab["jp"]] = lab["en"]
     try:
-        return G._write_back(data, canvas), layout
+        return _retile(data, canvas), layout
     except ValueError as e:
         raise ValueError(f"{name}: {e}") from None
+
+
+def _retile(data: bytes, canvas) -> bytes:
+    """Re-encode ``canvas`` into the resource's own tile budget: every screen cell gets the first
+    tile equal to it under some flip (tile 0's pixels stay tile 0), keeping each entry's palette.
+    The file keeps its size (478 fills its sub mode 6 cache slot exactly), so the cells that the
+    JP map shares between rows (the blank fourth row, 軍's right half) can differ."""
+    _, tm = SG.decode_index_canvas(data)
+    W = tm.width_tiles
+    count = tm.gfx_len // 32
+    tiles: list[tuple] = []
+    index: dict[tuple, tuple[int, int]] = {}
+
+    def add(t):
+        n = len(tiles)
+        tiles.append(t)
+        rows = [list(r) for r in t]
+        for fl, v in ((0, rows), (0x400, [r[::-1] for r in rows]), (0x800, rows[::-1]),
+                      (0xC00, [r[::-1] for r in rows[::-1]])):
+            index.setdefault(tuple(map(tuple, v)), (n, fl))
+    t0 = data[tm.gfx_offset:tm.gfx_offset + 32]
+    add(tuple(tuple((t0[y * 4 + x // 2] >> (4 if x & 1 else 0)) & 0xF for x in range(8)) for y in range(8)))
+    entries = []
+    for cell, entry in enumerate(tm.entries):
+        cx, cy = cell % W, cell // W
+        t = tuple(tuple(canvas[cy * 8 + y][cx * 8:cx * 8 + 8]) for y in range(8))
+        if t not in index:
+            add(t)
+        n, fl = index[t]
+        entries.append(entry & 0xF000 | fl | n)
+    if len(tiles) > count:
+        raise ValueError(f"needs {len(tiles)} tiles, the file holds {count}")
+    buf = bytearray(data)
+    for i, e in enumerate(entries):
+        buf[tm.screen_offset + 2 * i:tm.screen_offset + 2 * i + 2] = e.to_bytes(2, "little")
+    gfx = bytearray(tm.gfx_len)
+    for n, t in enumerate(tiles):
+        for y in range(8):
+            for x in range(8):
+                gfx[n * 32 + y * 4 + x // 2] |= t[y][x] << (4 if x & 1 else 0)
+    buf[tm.gfx_offset:tm.gfx_offset + tm.gfx_len] = gfx
+    out = bytes(buf)
+    if SG.decode_index_canvas(out)[0] != canvas:
+        raise AssertionError("re-encoded tiles do not reproduce the canvas")
+    return out
 
 
 def terrain_legend(jrom, fonts, doc) -> tuple[bytes, dict]:
@@ -116,6 +167,21 @@ def terrain_legend(jrom, fonts, doc) -> tuple[bytes, dict]:
                 set_pixel(tiles, bank.gfx_off, *o, 0 if k is None else
                           doc["fill"] if k == "f" else doc["shadow"])
         layout[lab["jp"]] = lab["en"]
+    for anim, rows in doc.get("marks", {}).items():   # ◎ / ○ redrawn so they do not read as @ / o
+        cell = bank.anims[int(anim)][0]
+        box = bank.cell_box(cell)
+        _, owner, _ = bank.compose(cell, box, bytes(tiles))
+        mask = [[c == "#" for c in r] for r in rows]
+        px = {(x, y): "f" for y, r in enumerate(mask) for x, v in enumerate(r) if v}
+        for (x, y) in [k for k, v in px.items() if v == "f"]:
+            for d in ((1, 0), (0, 1), (1, 1)):
+                px.setdefault((x + d[0], y + d[1]), "s")
+        for y in range(box[3] - box[1]):
+            for x in range(box[2] - box[0]):
+                k = px.get((x, y))
+                set_pixel(tiles, bank.gfx_off, *owner[y][x], 0 if k is None else
+                          doc["fill"] if k == "f" else doc["shadow"])
+        layout[doc["mark_names"][anim]] = doc["mark_en"][anim]
     return bytes(tiles), layout
 
 
