@@ -56,6 +56,9 @@ INK = {"#": 0xE, "+": 0xD, "*": 0xC, "r": 0xB, "w": 0xF}
 
 
 def _rows(spec: str) -> list[list[int]]:
+    bad = set(spec) - set(INK) - set(".|")
+    if bad:
+        raise ValueError(f"pict: unknown colour letter(s) {''.join(sorted(bad))!r} (use . # + * r w)")
     return [[INK.get(c, 0) for c in r] for r in spec.split("|")]
 
 
@@ -155,7 +158,10 @@ def _glyphs(jrom, doc, fonts):
         jp = _jp_mask(canvas, x, y, w, h)
         left, right = g.get("pad", [0, 0])
         if "pict" in g:
-            m = _rows("|".join(g["pict"]))
+            try:
+                m = _rows("|".join(g["pict"]))
+            except ValueError as e:
+                raise ValueError(f"{g['key']}: {e}") from None
         elif "big" in g:
             m = big(g["big"], fonts["pixel12"])
         elif "stack" in g:

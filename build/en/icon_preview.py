@@ -6,7 +6,9 @@ resource (cleared box, ink, the automatic 0xA outline), cut from the glyph's own
 painted with the icon row of BG palette 0x46B; then the whole status-page icon sheet (496.bin)
 before and after. Scale with --scale (default 8).
 
-    python build/en/icon_preview.py --jp jp.nds --muzai MZPX.ttf --out icons.png
+    python build/en/icon_preview.py --jp jp.nds --muzai MZPX.ttf --out icons.png [--glyphs alt.json]
+
+Errors (a drawing larger than its box, an unknown colour letter) stop it with the glyph's key.
 """
 from __future__ import annotations
 
@@ -41,9 +43,13 @@ def main() -> int:
     ap.add_argument("--muzai", required=True, help="MuzaiPixel TTF (for 'big' glyphs)")
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--scale", type=int, default=8)
+    ap.add_argument("--glyphs", type=Path, help="an alternative icon_glyphs.json to preview "
+                    "(default data/en/icon_glyphs.json)")
     ap.add_argument("--label-font", help="a TTF with CJK for the labels (default: Fusion Pixel 12 px "
                     "beside the repo)")
     args = ap.parse_args()
+    if args.glyphs:
+        IG.EN_DOC = args.glyphs.resolve()
     rom = ndspy.rom.NintendoDSRom.fromFile(str(args.jp))
     pal, s = palette(rom), args.scale
     doc = json.loads(IG.EN_DOC.read_text(encoding="utf-8"))
