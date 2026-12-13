@@ -787,9 +787,10 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 An audit on 2026-12-13 compared every NitroFS file of the JP, Simplified and English images:
 no file keeps Simplified bytes, and every BG canvas, packed button set and UI OBJ bank that
-all three leave identical was rendered and read. What stays JP on purpose: the title screen's
-copyright line (42c) and the attack-animation brush kanji (b72 石破天驚: owner ruling
-2026-12-13, lettering like this stays as drawn); the mecha / ship sprite banks hold no text.
+all three leave identical was rendered and read. What stays JP on purpose, both by owner ruling
+2026-12-13: the title screen's licence notice (42c, © 創通エージェンシー・サンライズ…; kept as the
+licensors wrote it) and the attack-animation brush kanji (b72 石破天驚; lettering like this stays
+as drawn). The mecha / ship sprite banks hold no text. Nothing else is left to translate.
 
 The 外 glyph of the icon sheets (380 tile 0x31, 421 tile 18) has an English X too (icon_glyphs
 `外`), though no screen shows it: 380 is loaded only at column 0x20, row 0 (mui_G, cmd_E, bs_H)
