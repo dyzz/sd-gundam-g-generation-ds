@@ -41,7 +41,8 @@ literals, the atlas cells, the stage files and the char-DB.
   en_parts          hangar parts 0..29: each name word (b6e base, wrapping) reads back as its list
                     units ({01} lead blank, two-byte cells), last pen + 12 <= 88 px / 11 codes; each
                     caption word (b6f base) reads 5 lines closed by 00 03, each as laid out, two-byte
-                    cells, last pen + 12 <= 80 px / 10 codes
+                    cells, last pen + 12 <= 80 px / 10 codes, {01}-padded to a pen of 73+ (all 10
+                    columns written)
   en_gallery        the 54 EV titles (440 -> 43f) and every character / unit library record
                     (322 -> 323, b38 -> b39): its id, name and series read back as laid out ({01}
                     blanks, two-byte cells), last pen + 12 within the budget (EV / series 104 px,
@@ -80,6 +81,7 @@ literals, the atlas cells, the stage files and the char-DB.
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import struct
 import sys
@@ -617,8 +619,12 @@ def main(argv=None) -> int:
             e, toks = two_byte_line(o, "en_parts", "caption")
             if a[e + 1] != 3:
                 fail("en_parts", f"caption {i}: a line not closed by 00 03"); break
+            pad = len(toks) - len(list(itertools.dropwhile(lambda t: t == 1, reversed(toks))))
+            toks, n_codes = toks[:len(toks) - pad], len(toks)
             if any(t < 0xE0 for t in toks):
                 fail("en_parts", f"caption {i}: a one-byte code")
+            if sum(adv(t) for t in toks) + 8 * pad < PART_CAP_PX - 7 or n_codes > PART_CAP_CODES:
+                fail("en_parts", f"caption {i}: a line leaves columns of the last caption")
             if toks and (sum(adv(t) for t in toks[:-1]) + 12 > PART_CAP_PX or len(toks) > PART_CAP_CODES):
                 fail("en_parts", f"caption {i}: a line over {PART_CAP_PX} px / {PART_CAP_CODES} codes")
             rows.append("".join(cell_of.get(t, "?") for t in toks))

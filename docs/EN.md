@@ -487,7 +487,11 @@ JP 予備 spares (30–39) keep their Simplified-build words, by the owner rulin
 * **Captions.** `BstgList_DrawPartCaption` copies 5 lines, each closed by `00 03`, and draws
   each with `Text_DrawStringBuffered(.., 10)` in 0x14 tiles: ≤ 80 px / 10 codes. Captions are
   wrapped greedily at 72 px / 9 codes, which leaves room for the cell restriction, and padded
-  to 5 lines. Each caption word at PART_CAP_OFFTAB + 4 (i + 1) is `(RAM − PART_CAP_RAM) mod
+  to 5 lines. A word too long for a row breaks after a hyphen. `TextWork_CommitMain32` copies
+  and maps only `(pen + 7) >> 3` columns, so a short line kept the last caption's map entries
+  past its end, and those columns showed other tiles. Each line therefore ends in `{01}`
+  blanks that take the pen to 73 px or more, so all 10 columns are written. Blank lines get
+  10 blanks. The wrap and the cell restriction count those codes. Each caption word at PART_CAP_OFFTAB + 4 (i + 1) is `(RAM − PART_CAP_RAM) mod
   2^32`.
 
 To make room, `name_regions` also reclaims the Simplified win / lose condition strings, both
@@ -613,7 +617,12 @@ semantic tables: 35 `atlas_graphics` (hub menus, breadcrumbs, tabs, badges, sort
   used to cover. The Latin ＭＳ of ＭＳ開発 (BackStage tab 3d3; breadcrumbs 3a8 / 42e / 433)
   was JP pixel art. `label_set` widens 开发's clear box over it, and the pair is lettered as one
   word, "MS Dev." (`MS开发` in `global`). 3e4's 通常 / 高速 buttons (same hanzi, left Japanese by the Simplified build)
-  get English groups (`add`).
+  get English groups (`add`). 3bc's map terrain legend (索敵 map list) gets the same: its
+  宇宙 / 地上 / 要塞 are labels added in `add` (Space / Ground / Fortress) beside the Simplified
+  殖民地 (Colony).
+* **Words.** 進撃 (the Ops submenu item that starts the mission) is "Sortie", as in its
+  breadcrumb. On the 配属 buttons (38f, 31 px) 搭載 / 解除 / 移動 are "Load / Unload / Move":
+  "Remove" is 32 px.
 
 ## OBJ banners and pop-ups
 

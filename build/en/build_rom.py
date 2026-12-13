@@ -429,6 +429,25 @@ PART_CAP_PX, PART_CAP_CODES = 80, 10       # BstgList_DrawPartCaption: Text_Draw
 PART_CAP_WRAP = (PART_CAP_PX - 8, PART_CAP_CODES - 1)
 
 
+def cap_pad(face, r: str) -> int:
+    """{01} blanks a caption line needs: TextWork_CommitMain32 copies and maps only
+    (pen + 7) >> 3 columns, so a shorter line leaves the last caption's map entries on the
+    rest (showing other tiles); 8 px blanks take the pen to 73+ and all 10 columns are written"""
+    pen = sum(face.width(c) for c in T.cells_of(face, r, False))
+    return max(0, -(-(PART_CAP_PX - 7 - pen) // 8))
+
+
+def cap_fits(face, r: str) -> bool:
+    return (label_fits(face, 0, r, *PART_CAP_WRAP)
+            and len(T.cells_of(face, r, False)) + cap_pad(face, r) <= PART_CAP_CODES)
+
+
+def cap_set(face, r: str) -> bool:
+    """a caption line as set: within 80 px, and its cells plus the {01} pad within 10 codes"""
+    return (label_fits(face, 0, r, PART_CAP_PX, PART_CAP_CODES)
+            and len(T.cells_of(face, r, False)) + cap_pad(face, r) <= PART_CAP_CODES)
+
+
 def load_parts(face) -> tuple[dict[int, str], dict[int, list[str]]]:
     """part index -> its list name ("{01}" + the first fitting candidate), and -> its 5 caption lines"""
     names, caps = {}, {}
@@ -443,13 +462,20 @@ def load_parts(face) -> tuple[dict[int, str], dict[int, list[str]]]:
             raise SystemExit(f"part {i}: no name candidate fits {PART_NAME_PX} px / {PART_NAME_CODES} codes")
         names[i] = "{01}" + fit[0]
         rows = [""]
+        words = []                       # a word too long for a row breaks after its hyphens
         for w in e["caption"].split():
-            c = (rows[-1] + " " + w).strip()
-            if label_fits(face, 0, c, *PART_CAP_WRAP) or not rows[-1]:
+            if cap_fits(face, w) or "-" not in w:
+                words.append((" ", w))
+            else:
+                parts = re.findall(r"[^-]*-|[^-]+$", w)
+                words += [(" ", parts[0])] + [("", x) for x in parts[1:]]
+        for sep, w in words:
+            c = (rows[-1] + sep + w).strip()
+            if cap_fits(face, c) or not rows[-1]:
                 rows[-1] = c
             else:
                 rows.append(w)
-        if len(rows) > XL.PART_CAPTION_LINES or not all(label_fits(face, 0, r, *PART_CAP_WRAP) for r in rows):
+        if len(rows) > XL.PART_CAPTION_LINES or not all(cap_fits(face, r) for r in rows):
             raise SystemExit(f"part {i} caption needs {rows}")
         caps[i] = rows + [""] * (XL.PART_CAPTION_LINES - len(rows))
     return names, caps
@@ -866,8 +892,7 @@ def build(args, held: dict[str, dict]) -> dict:
             unfit += [r for rows in conds.values() for r in rows if not label_fits(face, 1, r, COND_PX, COND_CODES)]
             unfit += [seg for t in part_names.values() if not label_fits(face, 0, t, PART_NAME_PX, PART_NAME_CODES)
                       for seg in T.label_segments(t)]
-            unfit += [r for rows in part_caps.values() for r in rows
-                      if not label_fits(face, 0, r, PART_CAP_PX, PART_CAP_CODES)]
+            unfit += [r for rows in part_caps.values() for r in rows if not cap_set(face, r)]
             unfit += [t for kind, g in gallery.items() for t, _c in g.values() if not gallery_fits(face, kind, t)]
             unfit += [seg for f, rows in sys_lists.items() for t in rows.values()
                       if not label_fits(face, *SYS_LISTS[f][:1], t, *SYS_LISTS[f][1:]) for seg in T.label_segments(t)]
@@ -894,7 +919,7 @@ def build(args, held: dict[str, dict]) -> dict:
                 raise SystemExit(f"part name {t!r} no longer fits")
         for rows in part_caps.values():
             for r in rows:
-                if not label_fits(face, 0, r, PART_CAP_PX, PART_CAP_CODES):
+                if not cap_set(face, r):
                     raise SystemExit(f"part caption line {r!r} no longer fits")
         for kind, g in gallery.items():
             for t, _c in g.values():
@@ -1184,8 +1209,12 @@ def build(args, held: dict[str, dict]) -> dict:
     part_units = {i: T.label_units(face, t, 0) for i, t in part_names.items()}
     for i, units in part_units.items():
         blobs[f"\x06{i}"] = b"".join(b"\x01" if u is T.BLANK else cell(u, False) for u in units) + b"\0"
+    def cap_row(r: str) -> bytes:
+        if not cap_set(face, r):
+            raise SystemExit(f"part caption line {r!r}: no codes left to pad to {PART_CAP_PX} px")
+        return plain(r, False) + b"\x01" * cap_pad(face, r)
     for i, rows in part_caps.items():
-        blobs[f"\x07{i}"] = b"".join(plain(r, False) + b"\0\x03" for r in rows)
+        blobs[f"\x07{i}"] = b"".join(cap_row(r) + b"\0\x03" for r in rows)
     regions = name_regions(bytes(arm9.b), ZH, bytes(jrom.arm9), cave_free, set(sites), pools[1][0],
                            {COND_TABLE + 4 * i: 2 for i in conds})
     if events:

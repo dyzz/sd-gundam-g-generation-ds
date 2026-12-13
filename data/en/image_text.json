@@ -1,5 +1,5 @@
 {
- "about": "English image text. structured: the atlas / settings / save-load label tables (data/zh/files/graphics/*.json), relettered whole in MuzaiPixel 12px with the JP drop shadow by build/en/image_text.py. global maps the Simplified label text to English candidates, longest first; the first that fits the label's box is drawn. files overrides per file (by Simplified text), merge joins the per-glyph boxes of one word (the first box takes the union), left marks breadcrumb labels drawn from their box's left edge, widen gives a label more clear width (px) where the face continues. limit caps a file's label width (px), to keep lettering off a shared tile column; a word up to 2 px over its room loses them from letter gaps of 2+ px (its shadow keeps a blank column). label_set merges fields into a label (by index) before lettering, e.g. clear_indices for old ink the Simplified text used to cover, or a new text and clear box (MS开发: the JP MS letters are relettered with 开发 as one word); add appends settings button groups the Simplified build left in Japanese (通常/高速: same hanzi), dropping their preserve_regions. tables adds label tables (same form as data/zh/files/graphics) for files the Simplified left in JP, e.g. 398 未配属.",
+ "about": "English image text. structured: the atlas / settings / save-load label tables (data/zh/files/graphics/*.json), relettered whole in MuzaiPixel 12px with the JP drop shadow by build/en/image_text.py. global maps the Simplified label text to English candidates, longest first; the first that fits the label's box is drawn. files overrides per file (by Simplified text), merge joins the per-glyph boxes of one word (the first box takes the union), left marks breadcrumb labels drawn from their box's left edge, widen gives a label more clear width (px) where the face continues. limit caps a file's label width (px), to keep lettering off a shared tile column; a word up to 2 px over its room loses them from letter gaps of 2+ px (its shadow keeps a blank column). label_set merges fields into a label (by index) before lettering, e.g. clear_indices for old ink the Simplified text used to cover, or a new text and clear box (MS开发: the JP MS letters are relettered with 开发 as one word); add appends settings button groups the Simplified build left in Japanese (通常/高速: same hanzi), dropping their preserve_regions, and labels likewise left (3bc map terrain legend 宇宙 / 地上 / 要塞). tables adds label tables (same form as data/zh/files/graphics) for files the Simplified left in JP, e.g. 398 未配属.",
  "status": "draft",
  "structured": {
   "global": {
@@ -11,12 +11,11 @@
     "Map"
    ],
    "搭载": [
-    "Assign",
-    "Load"
+    "Load",
+    "Assign"
    ],
    "解除": [
-    "Remove",
-    "Free"
+    "Unload"
    ],
    "移动": [
     "Move"
@@ -101,7 +100,6 @@
     "Scout"
    ],
    "进击": [
-    "Advance",
     "Sortie",
     "Go"
    ],
@@ -272,6 +270,16 @@
    ],
    "MS开发": [
     "MS Dev."
+   ],
+   "宇宙": [
+    "Space"
+   ],
+   "地上": [
+    "Ground"
+   ],
+   "要塞": [
+    "Fortress",
+    "Fort"
    ]
   },
   "files": {
@@ -485,6 +493,55 @@
      3,
      6,
      7
+    ]
+   },
+   "3bc": {
+    "labels": [
+     {
+      "text": "宇宙",
+      "x": 7,
+      "y": 2,
+      "clear_indices": [
+       1
+      ],
+      "clear": {
+       "x": 5,
+       "y": 2,
+       "width": 41,
+       "height": 12,
+       "sample_x": 2
+      }
+     },
+     {
+      "text": "地上",
+      "x": 7,
+      "y": 18,
+      "clear_indices": [
+       1
+      ],
+      "clear": {
+       "x": 5,
+       "y": 18,
+       "width": 41,
+       "height": 12,
+       "sample_x": 2
+      }
+     },
+     {
+      "text": "要塞",
+      "x": 7,
+      "y": 50,
+      "clear_indices": [
+       1
+      ],
+      "clear": {
+       "x": 5,
+       "y": 50,
+       "width": 41,
+       "height": 12,
+       "sample_x": 2
+      }
+     }
     ]
    }
   },

@@ -141,6 +141,7 @@ def english_tables(face: T.Face, doc: dict) -> tuple[dict[str, dict], dict, list
         extra = st.get("add", {}).get(name)
         if extra:
             t["button_groups"] = t.get("button_groups", []) + extra.get("button_groups", [])
+            t["labels"] = t.get("labels", []) + copy.deepcopy(extra.get("labels", []))
             t["preserve_regions"] = [r for i, r in enumerate(t.get("preserve_regions", []))
                                      if i not in extra.get("drop_preserve", [])]
         merged_into = {}
