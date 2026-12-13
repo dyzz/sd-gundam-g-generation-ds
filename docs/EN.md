@@ -361,6 +361,13 @@ stat label).
   * **Digit overlays.** The "learn at level" label gets its level drawn from x + 24, so
     the label is "Lv{PAD:24}". "At Lv" ran into the digits in the emulator.
   * **The 200-units caption.** A "200" sprite covers 72 to 108 px of line 1.
+  * **Hangar STATUS stamps** (`BstgHangar_DrawFixedLabels`, table 0x021B5138, 24 px stamps
+    copied next to 8 px digits). 装甲 and the terrain class follow a value with no gap, so
+    their hangar sites are "{PAD:4}Arm", "{PAD:4}Gen" and so on. The shield-type stamp is
+    copied over the last tile of the 盾 stamp, so 盾 is "Sh" and the type is "{PAD:4}Norm".
+    The list screen's copies (table 0x021B50F0) allow 2 codes, too few for a pad.
+* HP in both STATUS tables is one JP code ({F0:2900}), a wide pre-drawn ＨＰ cell. The
+  English entry draws "HP" in the label face like the labels beside it.
 * Prefix and truncation reuse get their own string at that site: the 換装 preview draws
   only 2 codes of 移動＋1 ("Mv"), and the level-up window draws 6 codes of
   IDコマンドなし ("ID Cmd"). On the map overview the session number covers the label from
@@ -584,7 +591,9 @@ semantic tables: 35 `atlas_graphics` (hub menus, breadcrumbs, tabs, badges, sort
   `limit` 24 keeps every word off the tabs' shared right column (Buy / Sell / Fix / Mod / Tune /
   Scrap). The Simplified tile-count and hash fingerprints are dropped from the English copies.
 * **Fixes.** 433's dim breadcrumb also clears index 6 (`label_set`), which the Simplified text
-  used to cover. 3e4's 通常 / 高速 buttons (same hanzi, left Japanese by the Simplified build)
+  used to cover. The Latin ＭＳ of ＭＳ開発 (BackStage tab 3d3; breadcrumbs 3a8 / 42e / 433)
+  was JP pixel art. `label_set` widens 开发's clear box over it, and the pair is lettered as one
+  word, "MS Dev." (`MS开发` in `global`). 3e4's 通常 / 高速 buttons (same hanzi, left Japanese by the Simplified build)
   get English groups (`add`).
 
 ## OBJ banners and pop-ups
@@ -603,6 +612,9 @@ FULL EVADE), the hub R-tab 431 (Dev. Tree) and the status-mark plates 476 (bgres
   share, cannot carry two different letters: `unshare` gives every drawn place but one a copy
   (a blank tile 0 only under ink), inserted at the end of the tile block, before the palettes
   (`pal_off` moves), and the changed cells get bare-token slot lists after the palettes.
+  A blank run (token 0x4000 | x, then a count) is kept as it was: the game does not copy tile
+  0 into those slots, and 42d's tile 0 is not blank (it holds the strip under PRESS START,
+  which showed once the run became tile-0 tokens).
 * **File sizes.** The field work area (`Res_LoadToWorkPad` 0x0201F4E0) moves on by the size in
   `g_FileSizes` (u32 per `%x.bin` id at 0x0216BCD4), not the file's: a grown 4a2 lost its tail
   to 4a1, 4a1 to 4a3. `build_rom.fix_file_sizes` writes every resized file's length (also the
@@ -687,7 +699,8 @@ its writer), the buttons as one or more hand-drawn masks per label (drop shadow 
 * **Shared tiles.** These writers change tiles in place. A command button's text is the four
   tiles x 16–48 (the ends are shared by every button); 隊列 and 個別 also share x 40–48, so
   Form / Solo stay in 16–40 and both clear that column alike. 216's 全機 buttons share their
-  first five columns: "All" is drawn there identically, Fire / Melee / Avoid in x 41–64.
+  first five columns: "All" is drawn there identically (right-aligned in x 16–38), Fire /
+  Melee / Avoid left-aligned from x 41, so the three rows start alike and keep one gap.
   488's 装甲 tiles: PS / TP / LM in their own columns, "Arm" at one place.
 * **Small faces.** 215 (WAIT / OK) and 210 (START!) use Fusion Pixel 8 px: the 待機 button's
   top and bottom rows repeat one tile, so the word has to sit in its middle row. `face_rows`

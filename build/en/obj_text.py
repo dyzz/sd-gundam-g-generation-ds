@@ -100,6 +100,43 @@ def _keys(cell, box):
                 yield o.slot + j, (o.w, o.h, j, cell.slots[o.slot + j])
 
 
+def _blank_runs(data: bytes, co: int, need: int) -> list[tuple[int, int, int]]:
+    """(first slot, count, token) of every blank run (token 0x4000 | x, then a count) in the slot
+    list of the cell at ``co``. The game does not copy tile 0 there: 42d's tile 0 is not blank
+    (it holds the strip under PRESS START), so a rewritten list keeps these runs verbatim"""
+    off = struct.unpack_from("<H", data, co + 10)[0]
+    p, n, out = co + off, 0, []
+    while n < need and p + 2 <= len(data):
+        t = struct.unpack_from("<H", data, p)[0]
+        p += 2
+        if t & 0x8000:
+            n += struct.unpack_from("<H", data, p)[0]
+            p += 2
+        elif t & 0x4000:
+            c = struct.unpack_from("<H", data, p)[0]
+            p += 2
+            out.append((n, c, t))
+            n += c
+        else:
+            n += 1
+    return out
+
+
+def _encode(slots: list[int], blanks: list[tuple[int, int, int]]) -> bytes:
+    """a slot list as single-tile tokens, with each blank run that is still all 0 kept as a run"""
+    keep = {a: (c, t) for a, c, t in blanks if not any(slots[a:a + c])}
+    out, i = bytearray(), 0
+    while i < len(slots):
+        if i in keep:
+            c, t = keep[i]
+            out += struct.pack("<2H", t, c)
+            i += c
+        else:
+            out += struct.pack("<H", slots[i])
+            i += 1
+    return bytes(out)
+
+
 def unshare(tiles: bytearray, boxes: dict[int, list[tuple[int, tuple, int, tuple]]]) -> int:
     """``boxes``: anim -> [(cell, box, word, ink box)]. A tile whose users would get different pixels (slots
     in different words, at different places in a word, or outside every box) gives each painted
@@ -174,11 +211,11 @@ def unshare(tiles: bytearray, boxes: dict[int, list[tuple[int, tuple, int, tuple
                         slots[o.slot + j] = new[k]
             if slots == list(c.slots):
                 continue
-            key = tuple(slots)
+            co = _cell_offset(data, ai, ci)
+            key = _encode(slots, _blank_runs(data, co, len(slots)))
             if key not in lists:
                 lists[key] = len(tiles)
-                tiles += struct.pack(f"<{len(slots)}H", *slots)
-            co = _cell_offset(data, ai, ci)
+                tiles += key
             if not 0 < lists[key] - co < 0x10000:
                 raise ValueError(f"slot list out of reach of anim {ai}/{ci}")
             struct.pack_into("<H", tiles, co + 10, lists[key] - co)
