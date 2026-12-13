@@ -357,6 +357,18 @@ def _draw_text(
             elif pixels[y][x] in clear_indices:
                 pixels[y][x] = fallback_background
 
+    if static_graphics.TEXT_RENDERER is not None:   # a whole-string renderer (the English build)
+        rows = static_graphics.TEXT_RENDERER(text)
+        if len(rows[0]) > x1 - x0 or len(rows) > y1 - y0:
+            raise ValueError(f"{where}: {text!r} does not fit {box}")
+        tx = x0 + (x1 - x0 - len(rows[0])) // 2
+        ty = y0 + (y1 - y0 - len(rows)) // 2
+        for y, row in enumerate(rows):
+            for x, value in enumerate(row):
+                if value:
+                    pixels[ty + y][tx + x] = stroke if value == 1 else shadow
+        return
+
     text_width = len(text) * static_graphics.ATLAS_CELL
     text_height = static_graphics.ATLAS_CELL
     if text_width > x1 - x0 or text_height > y1 - y0:

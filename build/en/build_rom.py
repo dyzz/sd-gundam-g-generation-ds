@@ -1302,6 +1302,10 @@ def build(args, held: dict[str, dict]) -> dict:
     for f, data in obj_files.items():
         zrom.setFileByName(f, data)
     stats["obj_files"] = len(obj_files)
+    import bg_menus as BG
+    bg_files, bg_layout = BG.build(jrom, arm9.b, image_fonts(args))
+    for f, data in bg_files.items():
+        zrom.setFileByName(f, data)
 
     # ---- ID cut-in quotes (1dc.bin) and their offset table
     q = json.loads((ZH / "files/battle/cutin_quotes.json").read_text())
@@ -1442,6 +1446,7 @@ def build(args, held: dict[str, dict]) -> dict:
         "events": ev_report, "pool_b_used": len(pool),
         "image_labels": img_layout,
         "obj_labels": obj_layout,
+        "bg_menus": bg_layout,
         "bios": {f: {str(i): pages for i, pages in sorted(recs.items())} for f, recs in bio_layout.items()},
         "gallery": {kind: {str(i): [t, T.label_units(face, t, 0)] for i, (t, _c) in sorted(g.items())}
                     for kind, g in gallery.items()},

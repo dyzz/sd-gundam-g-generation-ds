@@ -1,0 +1,728 @@
+{
+ "what": "English for the BG menu art (build/en/bg_menus.py): the START menu / turn-end prompt / yes-no (ARM9 battle_system_menu), the unit command buttons (ARM9 map_command_menu) and the packed buttons of data/zh/pack_menu_labels.json. A label: en (string or candidates), room [x0, x1] the word must stay in, font pixel12 (MuzaiPixel) or pixel8 (Fusion Pixel 8 px); centred on the Japanese ink.",
+ "battle_system": {
+  "menu": {
+   "end_turn": "End Turn",
+   "save": "Save",
+   "load": "Load",
+   "settings": "Settings",
+   "full_map": "Full Map",
+   "win_conditions": "Objectives",
+   "unit_list": "Unit List"
+  },
+  "prompt": "End your turn?",
+  "yes": "Yes",
+  "no": "No"
+ },
+ "map_command_menu": {
+  "12": {
+   "en": "Move",
+   "room": [
+    16,
+    48
+   ],
+   "area": [
+    16,
+    0,
+    48,
+    16
+   ]
+  },
+  "14": {
+   "en": "Attack",
+   "room": [
+    16,
+    48
+   ],
+   "area": [
+    16,
+    0,
+    48,
+    16
+   ]
+  },
+  "15": {
+   "en": [
+    "Ranged",
+    "Range"
+   ],
+   "room": [
+    16,
+    48
+   ],
+   "area": [
+    16,
+    0,
+    48,
+    16
+   ]
+  },
+  "16": {
+   "en": [
+    "Capture",
+    "Capture\u0001",
+    "Capture\u0001\u0001"
+   ],
+   "room": [
+    16,
+    48
+   ],
+   "area": [
+    16,
+    0,
+    48,
+    16
+   ]
+  },
+  "17": {
+   "en": [
+    "Form"
+   ],
+   "room": [
+    16,
+    40
+   ],
+   "area": [
+    16,
+    0,
+    48,
+    16
+   ],
+   "centre": [
+    16,
+    41
+   ]
+  },
+  "19": {
+   "en": "Launch",
+   "room": [
+    16,
+    48
+   ],
+   "area": [
+    16,
+    0,
+    48,
+    16
+   ]
+  },
+  "20": {
+   "en": "Equip",
+   "room": [
+    16,
+    48
+   ],
+   "area": [
+    16,
+    0,
+    48,
+    16
+   ]
+  },
+  "21": {
+   "en": "Info",
+   "room": [
+    16,
+    48
+   ],
+   "area": [
+    16,
+    0,
+    48,
+    16
+   ]
+  },
+  "22": {
+   "en": "Confirm",
+   "room": [
+    16,
+    48
+   ],
+   "area": [
+    16,
+    0,
+    48,
+    16
+   ]
+  },
+  "61": {
+   "en": [
+    "Solo",
+    "Each"
+   ],
+   "room": [
+    16,
+    40
+   ],
+   "area": [
+    16,
+    0,
+    48,
+    16
+   ],
+   "centre": [
+    16,
+    41
+   ]
+  },
+  "68": {
+   "en": [
+    "Normal Attack",
+    "Normal Atk"
+   ],
+   "room": [
+    16,
+    80
+   ],
+   "area": [
+    16,
+    0,
+    80,
+    16
+   ]
+  },
+  "69": {
+   "en": "Team Attack",
+   "room": [
+    16,
+    80
+   ],
+   "area": [
+    16,
+    0,
+    80,
+    16
+   ]
+  }
+ },
+ "pack": {
+  "486.bin": {
+   "29": {
+    "en": [
+     "Launch",
+     "Go"
+    ],
+    "room": [
+     8,
+     32
+    ],
+    "area": [
+     6,
+     0,
+     34,
+     24
+    ]
+   },
+   "33": {
+    "en": "Move",
+    "room": [
+     8,
+     32
+    ],
+    "area": [
+     6,
+     0,
+     34,
+     24
+    ]
+   }
+  },
+  "215.bin": {
+   "21": {
+    "en": [
+     "WAIT",
+     "Wait"
+    ],
+    "room": [
+     8,
+     40
+    ],
+    "centre": [
+     8,
+     44
+    ],
+    "font": "pixel8",
+    "y": 8,
+    "area": [
+     8,
+     6,
+     40,
+     19
+    ],
+    "clear": [
+     8,
+     6,
+     40,
+     19
+    ],
+    "clear_more": [
+     [
+      40,
+      8,
+      44,
+      16
+     ]
+    ],
+    "face_rows": "auto"
+   },
+   "25": {
+    "en": "OK",
+    "room": [
+     8,
+     48
+    ],
+    "font": "pixel8",
+    "face_rows": "auto"
+   }
+  },
+  "216.bin": {
+   "7": {
+    "en": [
+     "Individual",
+     "Solo"
+    ],
+    "room": [
+     16,
+     64
+    ]
+   },
+   "8": {
+    "en": [
+     "Individual",
+     "Solo"
+    ],
+    "room": [
+     16,
+     64
+    ]
+   },
+   "9": {
+    "words": [
+     {
+      "en": "All",
+      "room": [
+       16,
+       38
+      ],
+      "centre": [
+       16,
+       40
+      ],
+      "align": "right"
+     },
+     {
+      "en": [
+       "Fire",
+       "Fire\u0001",
+       "Fire\u0001\u0001"
+      ],
+      "room": [
+       41,
+       64
+      ],
+      "centre": [
+       41,
+       64
+      ]
+     }
+    ]
+   },
+   "10": {
+    "words": [
+     {
+      "en": "All",
+      "room": [
+       16,
+       38
+      ],
+      "centre": [
+       16,
+       40
+      ],
+      "align": "right"
+     },
+     {
+      "en": [
+       "Fire",
+       "Fire\u0001",
+       "Fire\u0001\u0001"
+      ],
+      "room": [
+       41,
+       64
+      ],
+      "centre": [
+       41,
+       64
+      ]
+     }
+    ]
+   },
+   "11": {
+    "words": [
+     {
+      "en": "All",
+      "room": [
+       16,
+       38
+      ],
+      "centre": [
+       16,
+       40
+      ],
+      "align": "right"
+     },
+     {
+      "en": [
+       "Melee",
+       "Melee\u0001",
+       "Melee\u0001\u0001"
+      ],
+      "room": [
+       41,
+       64
+      ],
+      "centre": [
+       41,
+       64
+      ]
+     }
+    ]
+   },
+   "12": {
+    "words": [
+     {
+      "en": "All",
+      "room": [
+       16,
+       38
+      ],
+      "centre": [
+       16,
+       40
+      ],
+      "align": "right"
+     },
+     {
+      "en": [
+       "Melee",
+       "Melee\u0001",
+       "Melee\u0001\u0001"
+      ],
+      "room": [
+       41,
+       64
+      ],
+      "centre": [
+       41,
+       64
+      ]
+     }
+    ]
+   },
+   "13": {
+    "words": [
+     {
+      "en": "All",
+      "room": [
+       16,
+       38
+      ],
+      "centre": [
+       16,
+       40
+      ],
+      "align": "right"
+     },
+     {
+      "en": [
+       "Evade",
+       "Evade\u0001",
+       "Avoid"
+      ],
+      "room": [
+       41,
+       64
+      ],
+      "centre": [
+       41,
+       64
+      ]
+     }
+    ]
+   },
+   "14": {
+    "words": [
+     {
+      "en": "All",
+      "room": [
+       16,
+       38
+      ],
+      "centre": [
+       16,
+       40
+      ],
+      "align": "right"
+     },
+     {
+      "en": [
+       "Evade",
+       "Evade\u0001",
+       "Avoid"
+      ],
+      "room": [
+       41,
+       64
+      ],
+      "centre": [
+       41,
+       64
+      ]
+     }
+    ]
+   },
+   "15": {
+    "en": "Team Attack",
+    "room": [
+     8,
+     72
+    ]
+   },
+   "16": {
+    "en": "Team Attack",
+    "room": [
+     8,
+     72
+    ]
+   }
+  },
+  "210.bin": {
+   "3": {
+    "en": [
+     "START!",
+     "Fight!"
+    ],
+    "room": [
+     8,
+     52
+    ],
+    "font": "pixel8",
+    "face_rows": "auto"
+   }
+  },
+  "488.bin": {
+   "12": {
+    "en": "B Coat",
+    "room": [
+     2,
+     32
+    ],
+    "font": "pixel8",
+    "centre": [
+     2,
+     33
+    ]
+   },
+   "19": {
+    "en": "Image",
+    "room": [
+     2,
+     32
+    ],
+    "font": "pixel8",
+    "centre": [
+     2,
+     33
+    ]
+   },
+   "15": {
+    "en": "Wings",
+    "room": [
+     2,
+     38
+    ],
+    "font": "pixel8"
+   },
+   "20": {
+    "en": "DG Cell",
+    "room": [
+     2,
+     38
+    ],
+    "font": "pixel8"
+   },
+   "23": {
+    "en": "Realm D",
+    "room": [
+     2,
+     38
+    ],
+    "font": "pixel8"
+   },
+   "24": {
+    "en": [
+     "ABC Mtl",
+     "ABC"
+    ],
+    "room": [
+     2,
+     38
+    ],
+    "font": "pixel8"
+   },
+   "14": {
+    "en": [
+     "M.Bfly",
+     "MBfly"
+    ],
+    "room": [
+     2,
+     38
+    ],
+    "font": "pixel8"
+   },
+   "16": {
+    "font": "pixel8",
+    "words": [
+     {
+      "en": "PS",
+      "room": [
+       2,
+       16
+      ],
+      "align": "right"
+     },
+     {
+      "en": "Arm",
+      "room": [
+       18,
+       38
+      ],
+      "align": "left"
+     }
+    ]
+   },
+   "17": {
+    "font": "pixel8",
+    "words": [
+     {
+      "en": "TP",
+      "room": [
+       2,
+       16
+      ],
+      "align": "right"
+     },
+     {
+      "en": "Arm",
+      "room": [
+       18,
+       38
+      ],
+      "align": "left"
+     }
+    ]
+   },
+   "22": {
+    "font": "pixel8",
+    "words": [
+     {
+      "en": "LM",
+      "room": [
+       2,
+       16
+      ],
+      "align": "right"
+     },
+     {
+      "en": "Arm",
+      "room": [
+       18,
+       38
+      ],
+      "align": "left"
+     }
+    ]
+   }
+  },
+  "214.bin": {
+   "28": {
+    "en": [
+     "Scatter",
+     "Scatter\u0001",
+     "Scatter\u0001\u0001",
+     "Spread",
+     "Split"
+    ],
+    "room": [
+     8,
+     40
+    ]
+   },
+   "31": {
+    "en": "Hold",
+    "room": [
+     8,
+     40
+    ]
+   }
+  }
+ },
+ "pack_extra": {
+  "488.bin": [
+   {
+    "part": 14,
+    "jp": "月光蝶",
+    "zh": "月光蝶",
+    "background": "marker",
+    "clear": [
+     2,
+     4,
+     38,
+     14
+    ],
+    "draw": []
+   },
+   {
+    "part": 16,
+    "jp": "PS装甲",
+    "zh": "PS装甲",
+    "background": "marker",
+    "clear": [
+     2,
+     4,
+     38,
+     14
+    ],
+    "draw": []
+   },
+   {
+    "part": 17,
+    "jp": "TP装甲",
+    "zh": "TP装甲",
+    "background": "marker",
+    "clear": [
+     2,
+     4,
+     38,
+     14
+    ],
+    "draw": []
+   },
+   {
+    "part": 22,
+    "jp": "LM装甲",
+    "zh": "LM装甲",
+    "background": "marker",
+    "clear": [
+     2,
+     4,
+     38,
+     14
+    ],
+    "draw": []
+   }
+  ]
+ }
+}

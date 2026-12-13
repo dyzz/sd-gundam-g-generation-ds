@@ -629,6 +629,20 @@ def main(argv=None) -> int:
             fail("en_images", f"{f} differs from its English OBJ rebuild")
     if json.loads(json.dumps(obj_layout)) != lay.get("obj_labels"):
         fail("en_images", "the OBJ words differ from the build's layout")
+    import bg_menus as BG
+    a9 = bytearray(rom.arm9)
+    bg_files, bg_layout = BG.build(jrom, a9, image_fonts(args))
+    if bytes(a9) != bytes(rom.arm9):
+        fail("en_images", "the ARM9 START / command menu art differs from its English rebuild")
+    for f, data in bg_files.items():
+        if bytes(rom.getFileByName(f)) != data:
+            fail("en_images", f"{f} differs from its English button rebuild")
+    for k, v in bg_layout.items():
+        for part, text in (v.get("labels", []) if isinstance(v, dict) else v):
+            if any(ord(c) > 0x7E for c in text):
+                fail("en_images", f"{k} part {part}: {text!r} is not English")
+    if json.loads(json.dumps(bg_layout)) != lay.get("bg_menus"):
+        fail("en_images", "the BG menu words differ from the build's layout")
 
     # en_file_sizes: g_FileSizes holds every resource's real length (else the next load overwrites its tail)
     res["en_file_sizes"] = []

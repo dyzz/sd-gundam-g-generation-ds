@@ -563,6 +563,26 @@ FULL EVADE), the hub R-tab 431 (Dev. Tree) and the status-mark plates 476 (bgres
   Simplified ROM's grown 210 / 42b / 489, which carry the same latent fault); gate
   `en_file_sizes`.
 
+## BG menu buttons
+
+`build/en/bg_menus.py` with `data/en/bg_menus.json`: the START menu, the turn-end prompt and
+yes / no (ARM9 `battle_system_menu`), the unit command buttons (ARM9 `map_command_menu`) and
+the packed buttons 486 / 215 / 216 / 210 / 214 / 488. Each Simplified writer runs on the JP
+bytes with English: the START menu through `TEXT_RENDERER` (whole MuzaiPixel words, re-tiled by
+its writer), the buttons as one or more hand-drawn masks per label (drop shadow added by
+`map_command_menu.paint_labels`), centred on the JP ink, clear box = JP ink ∪ English.
+
+* **Shared tiles.** These writers change tiles in place. A command button's text is the four
+  tiles x 16–48 (the ends are shared by every button); 隊列 and 個別 also share x 40–48, so
+  Form / Solo stay in 16–40 and both clear that column alike. 216's 全機 buttons share their
+  first five columns: "All" is drawn there identically, Fire / Melee / Avoid in x 41–64.
+  488's 装甲 tiles: PS / TP / LM in their own columns, "Arm" at one place.
+* **Small faces.** 215 (WAIT / OK) and 210 (START!) use Fusion Pixel 8 px: the 待機 button's
+  top and bottom rows repeat one tile, so the word has to sit in its middle row. `face_rows`
+  "auto" refills each row with the button's own commonest face colour; `clear_more` adds a
+  box (map_command_menu, both new keys unused by the Simplified tables).
+* **Icons** (実 / 単 / 間 weapon marks in 215 / 488) keep their JP art.
+
 ## Cheat page
 
 The Simplified patch's 金手指 page (QoL cave, `data/patches/qol/cheat.c`) draws 17 strings
@@ -591,7 +611,7 @@ addresses and re-aims each entry as a UI label site (gate `en_labels`).
 | `en_gallery` | the 54 EV titles (440 → 43f) and every character / unit library record (322 → 323, b38 → b39): id, name and series read back as laid out (`{01}` blanks, two-byte cells), last pen + 12 within the budget, ≤ one code per 8 px |
 | `en_bios` | both bio loader literals load to 0x06410000; every record through both offset tables reads back, by `Prof_DrawBioPage`'s own scan, as its laid-out pages (macros expanded), lines ≤ 216 px / 18 codes, ≤ 6 a page; sentinel and size word match the file |
 | `en_events` | every English event entry: one `0x15` page of the Simplified length, rows inline or pointer lines into pool B (no 00 byte in the address, 0x01 pads, macro-free pool row), read back as laid out, ≤ 216 px / 32 codes |
-| `en_images` | every structured image-label file (atlas / settings / save-load) and every OBJ banner file in the ROM equals its English rebuild; every label is English (ASCII) and within its room, as laid out |
+| `en_images` | every structured image-label file (atlas / settings / save-load) and every OBJ banner file, the START / command-menu ARM9 art and every packed button file in the ROM equals its English rebuild; every label is English (ASCII) and within its room, as laid out |
 | `en_file_sizes` | `g_FileSizes` (0x0216BCD4) holds every `%x.bin` resource's real length |
 | `en_lists` | 44a / b40 (through their ARM9 offset tables) and b74: every English entry reads back as laid out (`{01}` blanks, two-byte cells), last pen + 12 and codes within its list's budget |
 | `en_conditions` | every `g_CondTexts` word: pointer below 0x02190000, both lines read back as laid out, two-byte cells, each line ≤ 200 px / 18 codes |
@@ -638,8 +658,8 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 ## Not yet English
 
-* image text drawn by the fork's other generators: pack-menu / sprite / italic-title labels,
-  icon glyphs (the CAPT badge), 42d / 478 / 48a, 4d5;
+* image text drawn by the fork's other generators: sprite / italic-title labels,
+  icon glyphs (the CAPT badge, weapon marks), 42d / 478 / 48a, 4d5;
 * 350 `todo` dialogue lines (about 150 real lines the recomp lacks).
 
 Each of these needs its own pass, because each surface has its own width.

@@ -185,6 +185,13 @@ def paint_labels(table: dict, stock: dict, *, atlas: bytes,
             for x in range(x0, x1):
                 if surface[y][x] in ink:
                     surface[y][x] = face_rows[y - y0] if face_rows else base[y][x]
+        more = [tuple(_int(v) for v in r) for r in label.get("clear_more", [])]
+        for mx0, my0, mx1, my1 in more:     # further boxes refilled from the background
+            for y in range(my0, my1):
+                for x in range(mx0, mx1):
+                    if surface[y][x] in ink:
+                        surface[y][x] = (face_rows[y - y0] if face_rows and y0 <= y < y1
+                                         else base[y][x])
         clip = bool(label.get("clip"))
         for item in label["draw"]:
             if isinstance(item, dict):
@@ -202,7 +209,8 @@ def paint_labels(table: dict, stock: dict, *, atlas: bytes,
                         surface[py][px] = stroke if value == 1 else shadow
         if any(surface[y][x] != stock[index][y][x]
                for y in range(len(surface)) for x in range(len(surface[0]))
-               if not (x0 <= x < x1 and y0 <= y < y1)):
+               if not (x0 <= x < x1 and y0 <= y < y1)
+               and not any(a <= x < c and b <= y < d for a, b, c, d in more)):
             raise ValueError(f"{what}: glyphs spill outside the clear box")
         edits.append((what, index, surface, {_int(v) for v in label["variants"]}))
     return edits
