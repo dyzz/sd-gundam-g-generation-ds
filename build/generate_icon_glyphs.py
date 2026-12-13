@@ -17,10 +17,10 @@ change); a tile shared with an unchanged cell, or two cells asking one tile
 for different pixels, is an error.  The result must re-decode to exactly the
 edited canvas.
 
-380 also carries copies of the 艦長 and 戦闘 / マップ badges whose translated
-forms already exist in 388 (舰长) and 38d (战斗 / 地图); those blocks are copied
-from the rebuilt 388 / 38d canvases. 45b (the status page's PILOT / MF / 艦長
-class badges) takes the inner glyph box of the same 舰长.
+The captain badge 艦長 (388 ship-info panel, 380 assign page, 45b status-page
+class badges) is redrawn 舰长 from Fusion Pixel 12px bitmaps (KANCHO_ROWS). 380
+also carries a copy of the 戦闘 / マップ badges whose translated forms exist in
+38d (战斗 / 地图); that block is copied from the rebuilt 38d canvas.
 
     python build/generate_icon_glyphs.py --jp jp.nds
 """
@@ -200,13 +200,14 @@ TARGETS = {
     "385": ("Weapon-row template (BG tiles; sibling of 37c): the 実 icon redrawn 实.",
             {"実→实": 1}),
     "380": ("Assign-page icon sheet (BG tiles): 実/単/間 icons redrawn 实/单/间, "
-            "the 16px 間 badge 间, and the 艦長 / 戦闘 / マップ badges copied from "
-            "the translated 388 (舰长) and 38d (战斗/地图).",
+            "the 16px 間 badge 间, the 艦長 badge redrawn 舰长 (Fusion Pixel 12px) and "
+            "the 戦闘 / マップ badges copied from the translated 38d (战斗/地图).",
             {"実→实": 1, "単→单": 1, "間→间": 1, "間→间 (16px)": 1}),
     "45b": ("Status-page class badges (BG tiles; SubDetail_Init loads it at 0x20,0x18 and "
-            "the pilot page copies the class row from 0x28,0x18 + 2 * class): the 艦長 glyphs "
-            "copied from the translated 388 (舰长); its frame is one row taller than 380's, "
-            "so only the inner glyph box is copied.", {}),
+            "the pilot page copies the class row from 0x28,0x18 + 2 * class): the 艦長 badge "
+            "redrawn 舰长 (Fusion Pixel 12px).", {}),
+    "388": ("Ship-info panel (BG tiles): the captain badge 艦長 redrawn 舰长 (Fusion Pixel 12px).",
+            {}),
     "421": ("Unit-info icon sheet (BG tiles): 実/単/間 icons redrawn 实/单/间 and "
             "the 16px 間 badge 间.",
             {"実→实": 1, "単→单": 1, "間→间": 1, "間→间 (16px)": 1}),
@@ -224,11 +225,29 @@ TARGETS = {
             {"場→场 (caption)": 1}),
 }
 
+# The captain badge 艦長 -> 舰长 in its three copies (388 ship-info panel, 380 assign page,
+# 45b status-page class badges): the 28 x 11 inner glyph box (x, y) is redrawn from Fusion
+# Pixel 12px (OFL-1.1, data/font/OFL-FusionPixel.txt) bitmaps, stroke 8 on the badge face 3.
+# 45b's frame is one row taller, so its box starts a row higher.
+KANCHO_ROWS = (
+    "...#..#####.....#.....#.....",
+    "..###.#...#.....#....#......",
+    "..#.#.#...#.....#...#.......",
+    "..###.#.#.#.....#.##........",
+    "..#.#.#.#.#.....#...........",
+    ".####.#.#.#...###########...",
+    "..#.#.#.#.#.....#..#........",
+    "..###.#.#.......#...#.......",
+    "..#.#..#.#.#....#....#......",
+    "..#.#.#..#.#....#.#...#.....",
+    ".#.###...###....##.....##...",
+)
+KANCHO_BOXES = {"388": (66, 3), "380": (66, 35), "45b": (66, 34)}
+KANCHO_FACE, KANCHO_STROKE = 0x3, 0x8
+
 # 380 badge blocks (x, y, w, h) and the translated resource that holds the
 # identical JP block.
-BADGES = (("380", (64, 32, 32, 16), "388"),
-          ("45b", (66, 34, 28, 11), "388"),
-          ("380", (96, 32, 64, 16), "38d"))
+BADGES = (("380", (96, 32, 64, 16), "38d"),)
 
 
 def _is_stroke(v: int, style: str = "outline") -> bool:
@@ -346,6 +365,13 @@ def main() -> int:
                 raise SystemExit(f"{name}: {key} found {len(hits)}x, expected {count}: {hits}")
             for x, y in hits:
                 _replace(canvas, x, y, new, style)
+        if name in KANCHO_BOXES:
+            kx, ky = KANCHO_BOXES[name]
+            box = [row[kx:kx + 28] for row in canvas[ky:ky + 11]]
+            if {v for row in box for v in row} != {KANCHO_FACE, KANCHO_STROKE}:
+                raise SystemExit(f"{name}: the captain badge box at {kx},{ky} is not stroke-on-face")
+            for r, line in enumerate(KANCHO_ROWS):
+                canvas[ky + r][kx:kx + 28] = [KANCHO_STROKE if c == "#" else KANCHO_FACE for c in line]
         for target, (bx, by, bw, bh), source in BADGES:
             if target != name:
                 continue
