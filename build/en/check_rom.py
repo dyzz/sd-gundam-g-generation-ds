@@ -43,6 +43,9 @@ literals, the atlas cells, the stage files and the char-DB.
                     (322 -> 323, b38 -> b39): its id, name and series read back as laid out ({01}
                     blanks, two-byte cells), last pen + 12 within the budget (EV / series 104 px,
                     character 88, unit 112), <= one code per 8 px
+  en_lists          44a / b40 (through their ARM9 offset tables) and b74 (its own): every English
+                    entry reads back as laid out ({01} blanks, two-byte cells), last pen + 12 and
+                    codes within 156 px / 13 (44a, mode1), 88 / 15 (b40), 48 / 5 (b74)
   en_conditions     every g_CondTexts word: pointer < 0x02190000, its two lines read back as laid
                     out, two-byte cells, each line's last pen + 12 <= 200 px and <= 18 codes
   en_labels         every re-aimed UI label site: pointer < 0x02190000, reads back as its laid-out
@@ -79,7 +82,7 @@ from utils import en_text as T  # noqa: E402
 from utils.extract import layout as XL  # noqa: E402
 sys.path.insert(0, str(REPO / "build/en"))
 from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, COND_CODES, COND_PX, COND_TABLE, CAVE0, CAVE1, CELL,
-                       GALLERY_PX, PART_CAP_CODES, PART_CAP_PX, PART_NAME_CODES, PART_NAME_PX,  # noqa: E402
+                       GALLERY_PX, SYS_LISTS, PART_CAP_CODES, PART_CAP_PX, PART_NAME_CODES, PART_NAME_PX,  # noqa: E402
                        LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
                        TOKEN_BASE, bl, free_one_byte)
 
@@ -588,6 +591,33 @@ def main(argv=None) -> int:
                     fail("en_gallery", f"{meta_f} record {i}: id {rid}"); continue
                 gal_read(bank, name_off, kind, rid, gal[kind][str(rid)])
                 gal_read(bank, series_off, "series", r["series_id"], gal["series"][r["series_id"]])
+
+    # ---- system name lists (44a / b40 through their ARM9 tables, b74 through its own)
+    res["en_lists"] = []
+    from utils.extract.system_text import NAME_FILES
+    for f, rows in lay.get("system_lists", {}).items():
+        mode, px_cap, code_cap = SYS_LISTS[f]
+        data = bytes(rom.getFileByName(f))
+        kind_, table_off, words, _s, _l = NAME_FILES[f]
+        for k, (text, want) in rows.items():
+            k = int(k)
+            off = (struct.unpack_from("<I", a, table_off + 4 * (k + 1))[0] if kind_ == "arm9_table"
+                   else struct.unpack_from("<I", data, 4 * k)[0])
+            e = off
+            while data[e]:
+                e += 2 if data[e] >= 0xE0 else 1
+            toks = tokens(data[off:e])
+            got = [None if t == 1 else cell_of.get(t, "?") for t in toks]
+            if any(1 < t < 0xE0 for t in toks) or got != want:
+                fail("en_lists", f"{f}[{k}]: reads back {got!r}, laid out {want!r}")
+            blank, pen, end = (12 if mode == 1 else 8), 0, 0
+            for t in toks:
+                if t == 1:
+                    pen += blank
+                else:
+                    end, pen = pen + 12, pen + adv(t)
+            if end > px_cap or len(toks) > code_cap:
+                fail("en_lists", f"{f}[{k}] {text!r}: {end} px / {len(toks)} codes")
 
     # ---- win / lose conditions: g_CondTexts words, two lines each
     res["en_conditions"] = []

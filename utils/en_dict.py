@@ -37,7 +37,11 @@ F_BASE = 0xF000
 ARM9_TEXT = ((0x194000, 0x1AE000),          # ARM9 script library (BackStage, EV, unlock notes)
              (0x14ACAA, 0x14B58C))          # ARM9 string pool
 ENGLISH_FILES = ("1dc.bin", "0.bin", "1.bin", "1dd.bin", "1de.bin", "c4f.bin", "31e.bin",
-                 "322.bin", "323.bin", "b38.bin", "b39.bin", "43f.bin", "440.bin")  # rewritten whole by the English build
+                 "322.bin", "323.bin", "b38.bin", "b39.bin", "43f.bin", "440.bin",
+                 "44a.bin", "b40.bin", "b74.bin")  # rewritten whole by the English build
+#: name lists the English build rewrites but whose "hex" entries (JP bytes) it keeps: only those
+#: entries are scanned (every "zh" entry has English)
+KEPT_HEX_LISTS = ("44a.bin", "b40.bin", "b74.bin")
 EXTRA_TEXT_FILES = ("322.bin", "323.bin", "b38.bin", "b39.bin", "43f.bin", "440.bin")
 ZH_STAGES = Path(__file__).resolve().parents[1] / "data/zh/stages"
 
@@ -111,6 +115,11 @@ def live_entries(arm9: bytes, rom, jrom, english_files: tuple[str, ...] = ()) ->
     files = [n for n, rel in data_files.DATA_FILE_TABLES.items() if not rel.startswith("graphics/")]
     for name in files + list(EXTRA_TEXT_FILES):
         if name in english_files:
+            if name in KEPT_HEX_LISTS:
+                table = json.loads((ZH_STAGES.parent / f"files/system/{name[:-4]}.json").read_text())
+                for e in table["entries"]:
+                    if "hex" in e:
+                        d.refs(bytes.fromhex(e["hex"]), src["text_files"])
             continue
         _runs(d, bytes(rom.getFileByName(name)), src["text_files"])
     for raw in stage_leftovers(jrom).values():

@@ -1,0 +1,369 @@
+{
+ "about": "System name lists rebuilt by utils/system_text.build_name_file with the English payloads: 44a free-battle stage names (FreeBattle_DrawStageNames, mode1, 13 codes from x 0x10: 156 px), b40 dev-tree system names (BstgTree_InitSelectList, mode0, the ~88 px column, 15 codes), b74 SE names (SeMode_DrawNamePage, mode0, 5 codes in a 48 px column). Each entry takes the first candidate that fits; an index not listed keeps its Simplified-table entry (the JP {01}, ？？？？, SEED and macro entries). 1ea BGM titles stay JP (owner ruling 2026-12-06).",
+ "files": {
+  "44a.bin": {
+   "0": [
+    "Space near Konpeito",
+    "Konpeito Space",
+    "Konpeito"
+   ],
+   "1": [
+    "Green Noa"
+   ],
+   "2": [
+    "Frontier Side"
+   ],
+   "3": [
+    "L-3 X18999"
+   ],
+   "4": [
+    "Garden of Thorns",
+    "Thorn Garden"
+   ],
+   "5": [
+    "Orb Coast"
+   ],
+   "7": [
+    "Special Drill (Preventers)",
+    "Drill: Preventers"
+   ],
+   "8": [
+    "Special Drill (Londo Bell)",
+    "Drill: Londo Bell"
+   ],
+   "9": [
+    "Special Drill (Gundam Alliance)",
+    "Drill: Gundams"
+   ]
+  },
+  "b40.bin": {
+   "0": [
+    "Zeon Zaku Line",
+    "Zeon Zaku"
+   ],
+   "1": [
+    "Zeon Dom Line",
+    "Zeon Dom"
+   ],
+   "2": [
+    "Zeon Gelgoog Line",
+    "Zeon Gelgoog"
+   ],
+   "3": [
+    "Zeon Psycommu Line",
+    "Zeon Psycommu",
+    "Zeon NT"
+   ],
+   "4": [
+    "Titans Line",
+    "Titans"
+   ],
+   "5": [
+    "Psycho Gundam Line",
+    "Psycho Gundam",
+    "Psycho G"
+   ],
+   "6": [
+    "EFF GM Line",
+    "EFF GM"
+   ],
+   "7": [
+    "EFF Gundam Line",
+    "EFF Gundam"
+   ],
+   "8": [
+    "AE GP Line",
+    "AE GP"
+   ],
+   "9": [
+    "AEUG Line",
+    "AEUG"
+   ],
+   "10": [
+    "Zeon Large MA Line",
+    "Zeon Large MA",
+    "Zeon MA"
+   ],
+   "11": [
+    "Neo Zeon Gaza Line",
+    "Neo Zeon Gaza",
+    "N.Zeon Gaza"
+   ],
+   "12": [
+    "Jupitris Line",
+    "Jupitris"
+   ],
+   "13": [
+    "Taurus Line",
+    "Taurus"
+   ],
+   "14": [
+    "ZAFT Line",
+    "ZAFT"
+   ]
+  },
+  "b74.bin": {
+   "1": [
+    "MG 1"
+   ],
+   "2": [
+    "MG 2"
+   ],
+   "3": [
+    "MG 3"
+   ],
+   "4": [
+    "AA MG"
+   ],
+   "5": [
+    "Vulcan"
+   ],
+   "6": [
+    "Bazooka",
+    "Bazook."
+   ],
+   "7": [
+    "Missile"
+   ],
+   "8": [
+    "Cannon"
+   ],
+   "9": [
+    "Beam S"
+   ],
+   "10": [
+    "Beam M"
+   ],
+   "11": [
+    "Beam L"
+   ],
+   "12": [
+    "HiMega",
+    "Mega"
+   ],
+   "13": [
+    "Laser"
+   ],
+   "14": [
+    "Beams"
+   ],
+   "15": [
+    "Wired"
+   ],
+   "16": [
+    "Launch"
+   ],
+   "17": [
+    "Bit"
+   ],
+   "18": [
+    "Funnel"
+   ],
+   "19": [
+    "MelPose",
+    "Melee"
+   ],
+   "20": [
+    "BSPose S",
+    "BS-S"
+   ],
+   "21": [
+    "BSPose L",
+    "BS-L"
+   ],
+   "22": [
+    "GunPose",
+    "Aim"
+   ],
+   "23": [
+    "Open S"
+   ],
+   "24": [
+    "Open L"
+   ],
+   "25": [
+    "Heat"
+   ],
+   "26": [
+    "Claw"
+   ],
+   "27": [
+    "Fight"
+   ],
+   "28": [
+    "Shock"
+   ],
+   "29": [
+    "BS S"
+   ],
+   "30": [
+    "BS L"
+   ],
+   "31": [
+    "Moonlit",
+    "Moon"
+   ],
+   "32": [
+    "Energy"
+   ],
+   "33": [
+    "M Wave"
+   ],
+   "34": [
+    "MG Hit"
+   ],
+   "35": [
+    "Dmg M"
+   ],
+   "36": [
+    "Dmg L"
+   ],
+   "37": [
+    "Blast X"
+   ],
+   "38": [
+    "Blast S"
+   ],
+   "39": [
+    "Bomb M"
+   ],
+   "40": [
+    "Blast L"
+   ],
+   "41": [
+    "Blasts"
+   ],
+   "42": [
+    "Thrust S",
+    "Vern S"
+   ],
+   "43": [
+    "Thrust L",
+    "Vern L"
+   ],
+   "44": [
+    "Ship Mv"
+   ],
+   "45": [
+    "Morph"
+   ],
+   "46": [
+    "Whiff"
+   ],
+   "47": [
+    "Dodge"
+   ],
+   "48": [
+    "Barrier"
+   ],
+   "49": [
+    "PS Arm.",
+    "PS"
+   ],
+   "50": [
+    "Mirage"
+   ],
+   "51": [
+    "Punch"
+   ],
+   "52": [
+    "Alarm"
+   ],
+   "53": [
+    "Rumble"
+   ],
+   "54": [
+    "Aim"
+   ],
+   "55": [
+    "Gunshot",
+    "Shot"
+   ],
+   "56": [
+    "Spark"
+   ],
+   "57": [
+    "NT 1"
+   ],
+   "58": [
+    "NT 2"
+   ],
+   "59": [
+    "NT 3"
+   ],
+   "60": [
+    "Resonate",
+    "Reson."
+   ],
+   "61": [
+    "Aura"
+   ],
+   "62": [
+    "Meikyo"
+   ],
+   "63": [
+    "Shuffle"
+   ],
+   "65": [
+    "Monitor"
+   ],
+   "66": [
+    "MS Walk"
+   ],
+   "67": [
+    "Steps"
+   ],
+   "68": [
+    "Door"
+   ],
+   "69": [
+    "Boot"
+   ],
+   "71": [
+    "OK 1"
+   ],
+   "72": [
+    "OK 2"
+   ],
+   "73": [
+    "OK 3"
+   ],
+   "74": [
+    "Cancel"
+   ],
+   "75": [
+    "Cursor 1",
+    "Curs 1"
+   ],
+   "76": [
+    "Cursor 2",
+    "Curs 2"
+   ],
+   "77": [
+    "Scroll"
+   ],
+   "78": [
+    "Window"
+   ],
+   "79": [
+    "Error 1",
+    "Err 1"
+   ],
+   "80": [
+    "Error 2",
+    "Err 2"
+   ],
+   "81": [
+    "Lv Up"
+   ],
+   "82": [
+    "ID Use"
+   ],
+   "83": [
+    "Preempt",
+    "First"
+   ]
+  }
+ },
+ "status": "draft"
+}

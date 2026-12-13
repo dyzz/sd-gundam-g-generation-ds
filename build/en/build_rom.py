@@ -387,6 +387,25 @@ def load_gallery(face) -> dict[str, dict]:
     return out
 
 
+SYS_LISTS = {"44a.bin": (1, 156, 13), "b40.bin": (0, 88, 15), "b74.bin": (0, 48, 5)}   # mode, px, codes
+
+
+def load_system_lists(face) -> dict[str, dict[int, str]]:
+    doc = json.loads((EN / "system_lists.json").read_text())
+    if doc["status"] not in USED:
+        return {}
+    out = {}
+    for f, rows in doc["files"].items():
+        m, px, codes = SYS_LISTS[f]
+        out[f] = {}
+        for k, cands in rows.items():
+            fit = [c for c in cands if label_fits(face, m, c, px, codes)]
+            if not fit:
+                raise SystemExit(f"{f}[{k}]: none of {cands} fits {px} px / {codes} codes")
+            out[f][int(k)] = fit[0]
+    return out
+
+
 def load_unit_weapon_names(face) -> dict[int, tuple[str, str, int, int]]:
     """name pointer site -> (kind, fitted English, px, codes) for the unit (master table +0)
     and weapon (sub-record) names"""
@@ -622,6 +641,7 @@ def build(args, held: dict[str, dict]) -> dict:
     conds = load_conditions(face)
     part_names, part_caps = load_parts(face)
     gallery = load_gallery(face)
+    sys_lists = load_system_lists(face)
     details = load_id_details(face)
     detail_lines = [r for rows in details.values() for r in rows]
     id_lines = load_id_names()
@@ -651,7 +671,8 @@ def build(args, held: dict[str, dict]) -> dict:
                         | {r for rows in conds.values() for r in rows if r}
                         | {seg for t in part_names.values() for seg in T.label_segments(t)}
                         | {r for rows in part_caps.values() for r in rows if r}
-                        | {t for g in gallery.values() for t, _c in g.values()})
+                        | {t for g in gallery.values() for t, _c in g.values()}
+                        | {seg for rows in sys_lists.values() for t in rows.values() for seg in T.label_segments(t)})
     fits = [(t, px, codes) for _k, t, px, codes in sites.values()] + sorted(bank_lines)
     inv = inventory(face, paragraphs)
     for _ in range(3):        # the most used cells take the one-byte codes; re-split, repeat
@@ -683,6 +704,8 @@ def build(args, held: dict[str, dict]) -> dict:
             unfit += [r for rows in part_caps.values() for r in rows
                       if not label_fits(face, 0, r, PART_CAP_PX, PART_CAP_CODES)]
             unfit += [t for kind, g in gallery.items() for t, _c in g.values() if not gallery_fits(face, kind, t)]
+            unfit += [seg for f, rows in sys_lists.items() for t in rows.values()
+                      if not label_fits(face, *SYS_LISTS[f][:1], t, *SYS_LISTS[f][1:]) for seg in T.label_segments(t)]
             if not unfit:
                 break
             if len(forced) >= budget:
@@ -712,6 +735,10 @@ def build(args, held: dict[str, dict]) -> dict:
             for t, _c in g.values():
                 if not gallery_fits(face, kind, t):
                     raise SystemExit(f"gallery {kind} {t!r} no longer fits")
+        for f, rows in sys_lists.items():
+            for t in rows.values():
+                if not label_fits(face, SYS_LISTS[f][0], t, *SYS_LISTS[f][1:]):
+                    raise SystemExit(f"{f} {t!r} no longer fits")
     blocks, errors = lay_out_all(face, jrom, stages, plates)
     if errors:
         raise SystemExit("layout failed:\n  " + "\n  ".join(errors))
@@ -989,6 +1016,30 @@ def build(args, held: dict[str, dict]) -> dict:
         zrom.setFileByName(n, data)
     stats["gallery_strings"] = len(gal_enc)
 
+    # ---- system name lists (utils/system_text rebuilds each file; English entries as hex)
+    from utils import system_text as ST
+    from utils.extract.system_text import NAME_FILES
+    sys_layout = {}
+    for f, rows in sys_lists.items():
+        m = SYS_LISTS[f][0]
+        table = ST.load_name_table(f, REPO / "data")
+        units = {k: T.label_units(face, t, m) for k, t in rows.items()}
+        for e in table["entries"]:
+            if e["index"] in rows:
+                raw = b"".join(b"\x01" if u is T.BLANK else cell(u, False) for u in units[e["index"]])
+                for key in ("zh", "hex"):
+                    e.pop(key, None)
+                e["hex"] = raw.hex()
+        data, offsets = ST.build_name_file(table)
+        layout_kind, table_off, words, _surface, _limit = NAME_FILES[f]
+        if layout_kind == "arm9_table":
+            new = [words, *offsets, len(data)]
+            if len(new) != words or struct.unpack_from("<I", arm9.b, table_off)[0] != words:
+                raise SystemExit(f"{f}: ARM9 offset table shape differs")
+            struct.pack_into(f"<{words}I", arm9.b, table_off, *new)
+        zrom.setFileByName(f, data)
+        sys_layout[f] = {str(k): [rows[k], units[k]] for k in sorted(rows)}
+
     # ---- battle barks (utils/en_barks): every record rebuilt from its JP segments, the files
     # repacked, their arm9 offset tables and resource-size words rewritten; 31e's names
     wenc = {off: enc(t) for off, t in wnames.items()}
@@ -1181,6 +1232,7 @@ def build(args, held: dict[str, dict]) -> dict:
         "details": det_report,
         "effect_banks": {f: {str(k): v for k, v in sorted(recs.items())} for f, recs in banks.items()},
         "team": team_layout,
+        "system_lists": sys_layout,
         "gallery": {kind: {str(i): [t, T.label_units(face, t, 0)] for i, (t, _c) in sorted(g.items())}
                     for kind, g in gallery.items()},
         "parts": {str(i): {"name": part_names[i], "units": part_units[i], "caption": part_caps.get(i)}

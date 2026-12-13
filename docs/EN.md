@@ -456,6 +456,23 @@ Each string takes the first candidate whose last cell ends within the reader's b
 series 104 px, character 88, unit 112) with ≤ one code per 8 px. These files also join
 `en_dict.ENGLISH_FILES`, so the dictionary live scan skips them.
 
+## System name lists
+
+`data/en/system_lists.json` holds candidates per entry for three lists.
+`utils/system_text.build_name_file` rebuilds each list from the Simplified table, with each
+English entry swapped in as `hex`. The ARM9 offset tables of 44a / b40 are rewritten.
+
+| list | reader | mode | budget |
+|---|---|---|---|
+| 44a, free-battle stage names | `FreeBattle_DrawStageNames` | mode1 | 156 px / 13 codes |
+| b40, dev-tree system names | `BstgTree_InitSelectList` | mode0 | 88 px / 15 codes (the column box) |
+| b74, SE names | `SeMode_DrawNamePage` | mode0 | 48 px / 5 codes |
+
+* Entries kept as JP bytes stay: the `{01}`, ？？？？, SEED and macro entries.
+* 1ea, the BGM titles, stays JP by the owner ruling of 2026-12-06.
+* The three lists join `en_dict.ENGLISH_FILES`. The dictionary live scan reads only their
+  kept `hex` entries (`KEPT_HEX_LISTS`).
+
 ## Gates
 
 `build/en/check_rom.py` reads everything back from the built ROM:
@@ -475,6 +492,7 @@ series 104 px, character 88, unit 112) with ≤ one code per 8 px. These files a
 | `en_effect_banks` | 1da / 1db / 1df / 1e0 each fill their status-screen slot; through both reader tables every record reads back its laid-out lines (file or ARM9), two-byte cells, each line ≤ 72 px / 9 codes (1da, 1db) or 208 px / 26 codes (1df, 1e0) |
 | `en_parts` | parts 0–29: each name word (b6e base, wrapping) reads back as its units (`{01}` blank, two-byte cells), last pen + 12 ≤ 88 px / 11 codes; each caption word (b6f base) reads 5 lines closed by `00 03`, as laid out, two-byte cells, ≤ 80 px / 10 codes |
 | `en_gallery` | the 54 EV titles (440 → 43f) and every character / unit library record (322 → 323, b38 → b39): id, name and series read back as laid out (`{01}` blanks, two-byte cells), last pen + 12 within the budget, ≤ one code per 8 px |
+| `en_lists` | 44a / b40 (through their ARM9 offset tables) and b74: every English entry reads back as laid out (`{01}` blanks, two-byte cells), last pen + 12 and codes within its list's budget |
 | `en_conditions` | every `g_CondTexts` word: pointer below 0x02190000, both lines read back as laid out, two-byte cells, each line ≤ 200 px / 18 codes |
 | `en_labels` | every re-aimed UI label site: pointer below 0x02190000, reads back as its laid-out units (two-byte cells and 0x01 blanks), last cell's pen x + 12 and the code count within that site's budget, by the ROM's own advance table |
 | `en_names` | every re-aimed pilot / unit / weapon / ID-name / ID-summary / skill / special-defence / terrain pointer: in its band, decodes to its fitted text, two-byte cells only, last cell's pen x + 12 within the field; ID names within `id_ok` on every truncating surface; the 18 `g_SpDefNames` entries differ in their first 4 bytes, and every special-defence name matches one |
@@ -519,8 +537,6 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 * event text and briefings;
 * bios;
-* the free-battle /
-  dev-tree / sound lists;
 * image text (graphics files, OBJ / pack / sprite / italic labels).
 
 Each of these needs its own pass, because each surface has its own width.
