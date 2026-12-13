@@ -82,6 +82,10 @@ def cave_commit() -> bytes:
 # cave layout in the retired atlas tail
 CAVE1, CAVE0, LITS, TAB1 = CAVE_OFF, CAVE_OFF + 0x28, CAVE_OFF + 0x48, CAVE_OFF + 0x58
 TAB2 = TAB1 + 0xE0                        # one byte per one-byte code, then the ZH-band range
+# A choice option is wrapped in codes 0x0C / 0x0D (T.is_choice), drawn as 『 』. No other font1
+# text of the English ROM uses them (every JP / Simplified text with 『』 is English now; the
+# inner voices are double quotes), so their atlas cells become Latin brackets.
+CHOICE_MARKS = {0x0C: "[", 0x0D: "]"}
 ONE_BYTE_RANGE = range(0x16, 0xE0)        # kana and up; 0x00..0x15 are controls and punctuation
 FONT1_CODE_TABLE = 0x16B870 + 4           # g_TextCodeTables[1]: digits, signs (runtime-built text)
 
@@ -940,6 +944,9 @@ def build(args, held: dict[str, dict]) -> dict:
     tab1 = bytearray([12]) * 0xE0
     for c, s in code1.items():
         tab1[s] = face.width(c)
+    for code, ch in CHOICE_MARKS.items():   # the choice option markers: 『 』 -> [ ]
+        arm9.b[ATLAS_OFF + code * CELL:ATLAS_OFF + (code + 1) * CELL] = face.cell_bytes(ch)
+        tab1[code] = face.width(ch)
     tab2 = bytearray([12]) * (en_hi - en_lo)
     for c, s in slot_of.items():
         tab2[s - en_lo] = face.width(c)

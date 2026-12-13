@@ -446,7 +446,8 @@ flagged:
 * formation names (Ghingham);
 * ranks (隊長, 大佐 outside Char);
 * the JP typo 愛ける for 受ける;
-* the 『』 inner voices (kept as double quotes);
+* the 『』 inner voices (kept as double quotes); the choice option markers 0x0C / 0x0D draw
+  as `[` `]` (`CHOICE_MARKS`: no other font1 text uses those cells now);
 * "Nu Gundam" / "Uso" spelled in ASCII.
 
 ## Special TEAM attacks
@@ -790,14 +791,13 @@ all three leave identical was rendered and read. What stays JP on purpose: the t
 copyright line (42c) and attack-animation kanji (b72 石破天驚); the mecha / ship sprite banks
 hold no text.
 
-Two glyphs of the icon sheets keep their JP pixels because no screen shows them. 380 is
-loaded only at column 0x20, row 0 (mui_G, cmd_E, bs_H), and no `SubBgMap_CopyRect` reads its
-tile 0x31 (x 136–143). 421 is loaded only at row 0x18 (bfx_H, bfx2_E), and the copies read
-only tiles 0–3 and 7–10, never tile 15 (x 120, a star) or 17.
+The 外 glyph of the icon sheets (380 tile 0x31, 421 tile 18) has an English X too (icon_glyphs
+`外`), though no screen shows it: 380 is loaded only at column 0x20, row 0 (mui_G, cmd_E, bs_H)
+and no `SubBgMap_CopyRect` reads its tile 0x31; 421 is loaded only at row 0x18 (bfx_H, bfx2_E)
+and the copies read only tiles 0–3 and 7–10. 421's tile 15 is a star and tile 14 a small
+I-over-D, neither text.
 475 (the ID Atk / Def / Spc badges, already English) is loaded at row 0xA of the team / ship
 panel (sub mode 14), which reads only rows 0–7 (476 and 474), so no screen shows it either.
-
-Choices still show the JP `『』` brackets, because 0x0C and 0x0D are shared JP cells.
 
 The pilot name also appears outside the plate (rosters, the status panel). Those screens are
 at least as wide as the plate (the Simplified names reach about 84 px there), but each needs
