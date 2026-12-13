@@ -74,9 +74,10 @@ data/en/characters.json      one entry per char-DB record (cid)
 Import of 2026-12-12: 26,339 dialogue lines, 350 of them `todo`. On 2026-12-13, 52 of them
 turned out to be mixed blocks the recomp has (now drafted through `text_at`), and 293 were
 written by hand (`claude`): lines the recomp lacks, the STG98 epilogues and test-stage labels,
-and the developer placeholders (`（適当なセリフ）` → "(Placeholder line)"). Five stay `todo`:
-the two `no_line` blocks and three broken developer strings (STGX6A_2 0x1025 / 0x240c,
-STGXXB 0x2c03). All 562 names are drafted. Also on 2026-12-13: the 520 script-edit lines above
+and the developer placeholders (`（適当なセリフ）` → "(Placeholder line)"). The last five
+(the two `no_line` ellipsis blocks and three broken developer strings: STGX6A_2 0x1025 /
+0x240c, STGXXB 0x2c03, JP bytes that are not real text) were written by hand on 2026-12-13
+from the Simplified ("...", "Ah, ah!", "My mission..."): no `todo` is left. All 562 names are drafted. Also on 2026-12-13: the 520 script-edit lines above
 (drafted from the recomp) and the 3 STG98 gasps (`claude`).
 
 ## Glyphs
@@ -720,11 +721,9 @@ Base: the Simplified ROM from fork `98f7d66`.
 
 **Dialogue:**
 * all 101 stages are English;
-* 26,334 of 26,339 dialogue lines and the 523 script-edit lines, 26,857 blocks in 27,020 pages,
+* all 26,339 dialogue lines and the 523 script-edit lines, 26,862 blocks in 27,025 pages,
   171 blocks split;
 * the 8 choices keep their option count;
-* 5 lines are `todo` and keep their Simplified bytes (two command-only blocks, three broken
-  developer strings);
 * 1,779 dictionary macros; largest stage `_STG21A` at 77,774 B.
 
 **Cells:** 130 one-byte and 839 two-byte; 754 multi-letter cells allowed.
@@ -757,7 +756,6 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 * two unidentified glyphs of the icon sheets (380 x137, 421 x121) keep their JP pixels; the
   icon pictograms await the pixel-art pass (`docs/EN-ICONS.md`);
-* 5 `todo` dialogue blocks with no real line (see "Corpus").
 
 Each of these needs its own pass, because each surface has its own width.
 
