@@ -4,7 +4,8 @@
     python build/en/import_recomp.py --jp JP.nds [--recomp ~/sdgundam-recomp] [--check]
 
 Sources, in order:
-  * stage dialogue: recomp local/i18n/work/stages/<STG>.tsv (id = jp_offset), then
+  * stage dialogue: recomp local/i18n/work/stages/<STG>.tsv (id = jp_offset, or the line start
+    ``text_at`` of a mixed block, see ``text_at``), then
     content/locales/en/stages/<STG>.tsv (offset = jp_offset or jp_offset + 1), then any other
     block anywhere with the same Japanese bytes (the route-end messages repeat in every stage);
   * names: work/names.tsv pilot rows, by cid, then by the Japanese name;
@@ -58,6 +59,25 @@ def stage_sources(recomp: Path, stem: str) -> tuple[dict[int, str], dict[int, st
     return work, content
 
 
+STAGE_RAM_BASE, STAGE_SPAN = 0x0232C800, 0x40000
+
+
+def text_at(raw: bytes, off: int) -> int | None | str:
+    """the JP offset of the line in a mixed block, else None. 55 Simplified records start at a
+    0x15 that is an operand byte (``06 15 02``): script commands follow, with pointer operands
+    ``13 <u32 into the stage buffer> xx``, and the real line is the 0x15 after the last of them,
+    running to the block end (the recomp keys it there: all 52 it has agree). "none": the block
+    is commands only (STG03_2 0xa6d0), there is no line to translate"""
+    ptrs = [i for i in range(1, len(raw) - 5) if raw[i] == 0x13
+            and STAGE_RAM_BASE <= int.from_bytes(raw[i + 1:i + 5], "little") < STAGE_RAM_BASE + STAGE_SPAN]
+    if not ptrs:
+        return None
+    k = ptrs[-1] + 6
+    while k < len(raw) and raw[k] != 0x15:
+        k += 1
+    return off + k if k < len(raw) else "none"
+
+
 def save(path: Path, doc: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
@@ -72,6 +92,8 @@ def merge(old: dict | None, fresh: list[dict]) -> tuple[list[dict], list[str]]:
         if p and p["status"] in KEEP:
             if p["jp_sha256"] != e["jp_sha256"]:
                 stale.append(e["key"])
+            if "text_at" in e:          # derived from the JP bytes, not a hand choice
+                p["text_at"] = e["text_at"]
             out.append(p)
         else:
             out.append(e)
@@ -91,15 +113,23 @@ def build_stages(jrom, recomp: Path) -> dict[Path, dict]:
                 continue
             off = int(e["jp_offset"], 16)
             raw = bytes(jp[off:off + e["jp_len"]])
-            en, origin = work.get(off), "recomp:work"
+            head = text_at(raw, off)
+            en, origin = work.get(off) or (work.get(head) if isinstance(head, int) else None), \
+                "recomp:work"
             if not en:
                 en, origin = content.get(off) or content.get(off + 1), "recomp:content"
+            if head == "none":
+                en = None
             ent = {"key": f"edits[jp_offset={e['jp_offset']}]", "jp_sha256": sha(raw),
                    "status": "draft" if en else "todo", "origin": origin if en else "",
                    "text": en or ""}
+            if head == "none":
+                ent["no_line"] = True
+            elif head:
+                ent["text_at"] = hex(head)
             if en:
                 by_raw.setdefault(raw, en)
-            else:
+            elif head != "none":
                 pending.append((ent, raw))
             entries.append(ent)
         docs[EN / f"stages/{src.name}"] = {"language": "en", "source": f"data/zh/stages/{src.name}",

@@ -35,7 +35,17 @@ data/en/characters.json      one entry per char-DB record (cid)
   * `recomp:content`: sdgundam-recomp `content/locales/en/stages`;
   * `same-jp`: copied from another block with the same Japanese bytes (the route-end messages
     repeat in every stage);
-  * `recomp:cid` / `recomp:ja`: recomp `work/names.tsv`, matched by cid or by Japanese name.
+  * `recomp:cid` / `recomp:ja`: recomp `work/names.tsv`, matched by cid or by Japanese name;
+  * `claude`: written for this patch where the recomp has no line (status `edited`).
+* `text_at` marks a **mixed block**. 55 Simplified records start at a 0x15 that is really an
+  operand byte (`06 15 02`), so live script commands follow, including pointer operands
+  `13 <u32 into the stage buffer> xx`. The real line is the 0x15 after the last of them and runs
+  to the block end. The build keeps the bytes before `text_at` verbatim and replaces only the line;
+  `utils/stage_text.apply_edits` relocates the kept pointers. The import finds `text_at` from the
+  JP bytes (`import_recomp.text_at`), and the recomp keys these lines there (all 52 it has
+  agree). `no_line` marks the two command-only blocks (STG03_2 0xa6d0, STGFB1 0x2311): they stay
+  `todo` and keep their bytes. Replacing a whole mixed block would drop its commands without an
+  error, so a new mixed block must get `text_at` before it gets text.
 * The recomp tables are read with `csv.QUOTE_NONE`: a field may start with `"` (the 『』 inner
   voices), and the default dialect took such a field as quoted and dropped its quotes (806
   lines, fixed 2026-12-13). Weapon names whose JP has no brackets drop the recomp's quotes.
@@ -51,9 +61,12 @@ data/en/characters.json      one entry per char-DB record (cid)
 | `python build/en/import_recomp.py --jp JP.nds [--recomp DIR]` | drafts `todo`/`draft` entries from sdgundam-recomp |
 | `python build/en/import_recomp.py --jp JP.nds --check` | writes nothing; exits 1 if a hand-edited entry is stale or orphaned |
 
-Import of 2026-12-12: 26,339 dialogue lines, 350 of them `todo`. Most of those are developer
-test strings (`あいうえお…`) and STG98; about 150 are real lines the recomp table lacks. All
-562 names are drafted.
+Import of 2026-12-12: 26,339 dialogue lines, 350 of them `todo`. On 2026-12-13, 52 of them
+turned out to be mixed blocks the recomp has (now drafted through `text_at`), and 293 were
+written by hand (`claude`): lines the recomp lacks, the STG98 epilogues and test-stage labels,
+and the developer placeholders (`（適当なセリフ）` → "(Placeholder line)"). Five stay `todo`:
+the two `no_line` blocks and three broken developer strings (STGX6A_2 0x1025 / 0x240c,
+STGXXB 0x2c03). All 562 names are drafted.
 
 ## Glyphs
 
@@ -687,7 +700,8 @@ Base: the Simplified ROM from fork `98f7d66`.
 * all 101 stages are English;
 * 25,989 of 26,339 dialogue lines in 26,150 pages, 169 blocks split;
 * the 8 choices keep their option count;
-* 350 lines are `todo` and keep their Simplified bytes;
+* 5 lines are `todo` and keep their Simplified bytes (two command-only blocks, three broken
+  developer strings);
 * 1,761 dictionary macros; largest stage `_STG21A` at 77,689 B.
 
 **Cells:** 130 one-byte and 839 two-byte; 754 multi-letter cells allowed.
@@ -720,7 +734,7 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 * two unidentified glyphs of the icon sheets (380 x137, 421 x121) keep their JP pixels; the
   icon pictograms await the pixel-art pass (`docs/EN-ICONS.md`);
-* 350 `todo` dialogue lines (about 150 real lines the recomp lacks).
+* 5 `todo` dialogue blocks with no real line (see "Corpus").
 
 Each of these needs its own pass, because each surface has its own width.
 

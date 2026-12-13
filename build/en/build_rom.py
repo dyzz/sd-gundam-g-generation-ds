@@ -135,6 +135,19 @@ def load_corpus():
     return stages, names
 
 
+def load_heads() -> dict[tuple[str, int], int]:
+    """(stage, block offset) -> the JP offset where its line starts, for the mixed blocks: the
+    Simplified record starts at a 0x15 that is an operand byte, so the bytes before the line are
+    live script commands (pointer operands included) and are kept verbatim; the English replaces
+    the line only (utils/stage_text.apply_edits relocates the kept operands)"""
+    heads = {}
+    for p in sorted((EN / "stages").glob("_STG*.json")):
+        for e in json.loads(p.read_text())["entries"]:
+            if "text_at" in e:
+                heads[(p.stem, int(e["key"].split("=")[1].rstrip("]"), 16))] = int(e["text_at"], 16)
+    return heads
+
+
 def load_cutins() -> dict[int, str]:
     doc = json.loads((EN / "cutins.json").read_text())["entries"]
     return {int(e["key"].split("=")[1].rstrip("]")): T.normalize(e["text"])
@@ -549,6 +562,7 @@ def layout_block(face: T.Face, raw: bytes, text: str):
 
 def lay_out_all(face, jrom, stages, plates):
     out, errors = {}, []
+    heads = load_heads()
     for src in sorted((ZH / "stages").glob("_STG*.json")):
         en = stages.get(src.stem, {})
         jp = jrom.getFileByName(src.stem + ".bin")
@@ -556,7 +570,11 @@ def lay_out_all(face, jrom, stages, plates):
             off = int(e["jp_offset"], 16)
             if e["kind"] != "dialogue" or off not in en:
                 continue
-            raw = bytes(jp[off:off + e["jp_len"]])
+            start = heads.get((src.stem, off), off)
+            if not off <= start < off + e["jp_len"] or jp[start] != 0x15:
+                errors.append(f"{src.stem} 0x{off:X}: text_at 0x{start:X} is not a 0x15 in the block")
+                continue
+            raw = bytes(jp[start:off + e["jp_len"]])
             try:
                 out[(src.stem, off)] = layout_block(face, raw, en[off])
             except ValueError as x:
@@ -1364,6 +1382,7 @@ def build(args, held: dict[str, dict]) -> dict:
     # ---- stage files
     per_stage, report_blocks = {}, {}
     overflow = {}
+    heads = load_heads()
     for src in sorted((ZH / "stages").glob("_STG*.json")):
         if src.stem in held:
             stats["dialogue"] += sum(e["kind"] == "dialogue" for e in json.loads(src.read_text())["edits"])
@@ -1381,7 +1400,8 @@ def build(args, held: dict[str, dict]) -> dict:
                 stats["kept_zh"] += 1
                 continue
             kind, pages, lead = blocks[key]
-            blob = bytearray()
+            off = int(e["jp_offset"], 16)
+            blob = bytearray(jp[off:heads.get(key, off)])   # a mixed block's live commands
             if kind == "choice":
                 blob += b"\x15" + b"".join(b"\x0c" + enc(p[0], limit=T.ROW_CODES - 2) + b"\x0d\0"
                                          for p in pages) + b"\0"
@@ -1398,6 +1418,8 @@ def build(args, held: dict[str, dict]) -> dict:
             e["zh_hex"] = blob.hex()
             mine[f"{src.stem}@{e['jp_offset']}"] = {"kind": kind, "pages": pages, "lead": lead,
                                                      "hex": blob.hex()}
+            if key in heads:                        # the kept command bytes before the line
+                mine[f"{src.stem}@{e['jp_offset']}"]["head"] = heads[key] - off
         sd.pop("built_size", None)
         stage_text.STAGE_BUFFER_SIZE, buf = 0x40000, stage_text.STAGE_BUFFER_SIZE
         try:

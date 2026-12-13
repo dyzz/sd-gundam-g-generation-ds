@@ -92,6 +92,7 @@ from utils.extract.gamerom import GameROM  # noqa: E402
 from utils.extract.walkers import bark_offsets, weapon_list_index  # noqa: E402
 from utils import en_text as T  # noqa: E402
 from utils.extract import layout as XL  # noqa: E402
+from utils.stage_text import STAGE_RAM_BASE as STAGE_RAM  # noqa: E402
 sys.path.insert(0, str(REPO / "build/en"))
 from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, COND_CODES, COND_PX, COND_TABLE, CAVE0, CAVE1, CELL,
                        BIOS, BIO_AUX, BIO_CAP, BIO_DST, POOL_B, GALLERY_PX, SYS_LISTS, PART_CAP_CODES, PART_CAP_PX, PART_NAME_CODES, PART_NAME_PX,  # noqa: E402
@@ -211,7 +212,28 @@ def main(argv=None) -> int:
             if len(files[stem]) > STG_CAP:
                 fail("en_stage_cap", f"{stem} {len(files[stem])} B")
         raw = bytes.fromhex(blk["hex"])
-        if raw not in files[stem]:
+        head = blk.get("head", 0)
+        if head:   # a mixed block: JP commands, then the line; the build relocates their pointers
+            o = int(off, 16)
+            jhead = bytes(jrom.getFileByName(stem + ".bin")[o:o + head])
+            if raw[:head] != jhead:
+                fail("en_dialogue_rows", f"{key}: the kept head is not the JP command bytes")
+            raw, f, ok, at = raw[head:], files[stem], False, -1
+            jfile = bytes(jrom.getFileByName(stem + ".bin"))   # i = the opcode, may be at o - 1
+            ptr = [i for i in range(-1, head - 4) if jfile[o + i] == 0x13 and STAGE_RAM <= int.from_bytes(
+                jfile[o + i + 1:o + i + 5], "little") < STAGE_RAM + STG_CAP]
+            while (at := f.find(raw, at + 1)) >= head:
+                got = f[at - head:at]
+                skip = {i + 1 + k for i in ptr for k in range(4)}
+                if all(got[i] == jhead[i] for i in range(head) if i not in skip) and all(
+                        STAGE_RAM <= int.from_bytes(f[at - head + i + 1:at - head + i + 5], "little")
+                        < STAGE_RAM + len(f) for i in ptr):
+                    ok = True
+                    break
+            if not ok:
+                fail("en_dialogue_rows", f"{key}: line not found after its JP commands")
+                continue
+        elif raw not in files[stem]:
             fail("en_dialogue_rows", f"{key}: block not found in the stage file")
             continue
         pages = [p for p in raw.split(b"\x15") if p]
