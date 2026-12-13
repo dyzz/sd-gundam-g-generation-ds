@@ -47,7 +47,7 @@ def tsv(path: Path) -> list[dict]:
     if not path.exists():
         return []
     with path.open(newline="") as fh:
-        return list(csv.DictReader(fh, delimiter="\t"))
+        return list(csv.DictReader(fh, delimiter="\t", quoting=csv.QUOTE_NONE))   # a field may start with "
 
 
 def stage_sources(recomp: Path, stem: str) -> tuple[dict[int, str], dict[int, str]]:
@@ -148,6 +148,8 @@ def build_unit_weapon_names(recomp: Path) -> dict:
     entries = []
     for dom, ja in seen:
         en = by.get((dom, ja)) or by.get((dom, ja.replace("·", "・")))
+        if en and not any(q in ja for q in "「」『』\"＂"):
+            en = en.replace('"', "")       # the recomp's quoted weapon names: no quotes in the JP
         entries.append({"key": f"{dom}:{ja}", "jp": ja, "jp_sha256": sha(ja),
                         "status": "draft" if en else "todo", "origin": "recomp:ja" if en else "",
                         "text": en or ""})
