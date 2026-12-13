@@ -272,11 +272,15 @@ count (decomp call sites):
 
 `en_text.id_step_ok` holds those rules. The last cell's pen + 12 must stay within the field,
 and the codes drawn under a ～ must end before the tile, so no half letter shows next to it.
-`id_name_cells` picks the cells: at most 15 codes, the most characters on each surface, and a
-cut at a word gap counts 3 more.
+`id_name_cells` picks the cells: at most 15 codes and the most characters on each surface. A
+cut at a word gap counts 3 more. On the 8-code battle row, which cuts with no ～ tile, it counts
+6 more ("Know your place!!" shows "Know your", not "Know your pla"). That moves the cut to a
+word gap on 61 lines and costs the other surfaces a few letters.
 
-Last build: 636 lines; 56 shown whole on the 8-code row, 72 on the 9-code rows, 276 on the
-14-code row and 311 in the ID menu.
+Last build: 637 lines.
+* Shown whole: 50 on the 8-code row, 65 on the 9-code rows, 260 on the 14-code row and 297 in
+  the ID menu.
+* Cut inside a word on the 8-code row: 151 (212 before the 6-point bonus).
 * The English names need about 17 KB. The Simplified bank is 10 KB.
 * The rest goes into Japanese name strings the Simplified build no longer points at
   (`jp_name_regions`). It takes every ID, pilot, unit and weapon name of `data/jp` whose bytes

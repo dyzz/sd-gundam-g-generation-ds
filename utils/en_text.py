@@ -380,6 +380,7 @@ def fit_name(face: Face, name: str, rules, px: int, codes: int) -> str:
 # whose last pen is <= F - 12; under a ～ the codes drawn must end by the tile.
 ID_SURFACES = (8, 9, 14, 15)
 ID_CODES = ID_SURFACES[-1]
+ID_WORD_CUT = {8: 6}            # word-gap bonus per surface (default 3): the battle row has no ～
 
 
 def id_step_ok(k: int, end: bool, px: int, w: int) -> bool:
@@ -407,18 +408,20 @@ def id_ok(widths: list[int]) -> bool:
 def id_name_cells(face: Face, s: str, cells) -> list[str]:
     """the cells of an ID name's stored prefix (at most ID_CODES codes), every surface within
     id_step_ok, chosen to show the most characters on each surface (a cut at a word gap counts
-    3 more)"""
+    3 more; on the 8-code battle row, which cuts without a ～ tile, 6 more, so a line there
+    rather stops after a whole word unless that costs more than a few letters)"""
     import functools
     n = len(s)
     lens = sorted({len(c) for c in cells})
 
-    def gain(pos: int) -> int:
-        return pos + (3 if pos == n or s[pos - 1] in " ,.!?…" or s[pos] == " " else 0)
+    def gain(pos: int, N: int) -> int:
+        gap = pos == n or s[pos - 1] in " ,.!?…" or s[pos] == " "
+        return pos + (ID_WORD_CUT.get(N, 3) if gap else 0)
 
     @functools.lru_cache(maxsize=None)
     def best(pos: int, k: int, px: int):
         if pos == n:
-            return sum(gain(n) for N in ID_SURFACES if N > k), ()
+            return sum(gain(n, N) for N in ID_SURFACES if N > k), ()
         if k == ID_CODES:
             return 0, ()
         top = None
@@ -431,7 +434,7 @@ def id_name_cells(face: Face, s: str, cells) -> list[str]:
                 continue
             sc, rest = best(pos + L, k + 1, px + w)
             if k + 1 in ID_SURFACES:
-                sc += gain(pos + L)
+                sc += gain(pos + L, k + 1)
             if top is None or sc > top[0]:
                 top = (sc, (c,) + rest)
         return top if top is not None else (-10**9, ())
