@@ -38,7 +38,7 @@ ARM9_TEXT = ((0x194000, 0x1AE000),          # ARM9 script library (BackStage, EV
              (0x14ACAA, 0x14B58C))          # ARM9 string pool
 ENGLISH_FILES = ("1dc.bin", "0.bin", "1.bin", "1dd.bin", "1de.bin", "c4f.bin", "31e.bin",
                  "322.bin", "323.bin", "b38.bin", "b39.bin", "43f.bin", "440.bin",
-                 "44a.bin", "b40.bin", "b74.bin")  # rewritten whole by the English build
+                 "44a.bin", "b40.bin", "b74.bin", "324.bin", "c4b.bin")  # rewritten whole by the English build
 #: name lists the English build rewrites but whose "hex" entries (JP bytes) it keeps: only those
 #: entries are scanned (every "zh" entry has English)
 KEPT_HEX_LISTS = ("44a.bin", "b40.bin", "b74.bin")
@@ -97,11 +97,16 @@ def stage_leftovers(jrom) -> dict[str, bytes]:
     return out
 
 
-def live_entries(arm9: bytes, rom, jrom, english_files: tuple[str, ...] = ()) -> tuple[set[int], dict[str, set[int]]]:
+def live_entries(arm9: bytes, rom, jrom, english_files: tuple[str, ...] = (),
+                 english_spans: tuple[tuple[int, int], ...] = ()) -> tuple[set[int], dict[str, set[int]]]:
     """(live entries, direct references by source) of the DICT_TEXT in arm9; rom supplies
     the data files (the Simplified ROM, or a built English ROM, whose English_files hold
-    English that may use the macros and are left out)"""
+    English that may use the macros and are left out); english_spans: arm9 [lo, hi) spans of
+    English event pages, left out of the script-library scan"""
     arm9 = bytes(arm9)
+    scan = bytearray(arm9)
+    for lo, hi in english_spans:
+        scan[lo:hi] = bytes(hi - lo)
     d = Dict(arm9)
     src: dict[str, set[int]] = collections.defaultdict(set)
     for _label, raw in capacity.jp_kept(jrom.getFileByName):
@@ -111,7 +116,7 @@ def live_entries(arm9: bytes, rom, jrom, english_files: tuple[str, ...] = ()) ->
     for _label, raw, _path in capacity.pointer_strings(arm9):
         d.refs(raw, src["pointer_strings"])
     for lo, hi in ARM9_TEXT:
-        _runs(d, arm9, src["arm9_text"], lo, hi)
+        _runs(d, bytes(scan), src["arm9_text"], lo, hi)
     files = [n for n, rel in data_files.DATA_FILE_TABLES.items() if not rel.startswith("graphics/")]
     for name in files + list(EXTRA_TEXT_FILES):
         if name in english_files:

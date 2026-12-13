@@ -635,3 +635,68 @@ def label_span(face: Face, units: list, mode: int) -> tuple[int, int]:
             end = max(end, pen + 12)
             pen += face.width(u)
     return end, len(units)
+
+
+# ---------------------------------------------------------------- encyclopedia bios
+BIO_PX, BIO_CODES, BIO_LINES = 216, 18, 6      # Prof_DrawBioPage: TextSprite_RenderMain(2, 0x12), 6 lines
+
+
+def bio_lines(face: Face, text: str) -> list[str]:
+    """greedy fill of one bio page's text, breaks at spaces / after em dashes"""
+    rows: list[list] = [[]]
+    for a in atoms(normalize(text)):
+        cand = rows[-1] + [a]
+        if line_ok(face, _join(cand), BIO_PX, BIO_CODES) or not rows[-1]:
+            rows[-1] = cand
+        else:
+            rows.append([(a[0], "")])
+    out = [_join(r) for r in rows]
+    for ln in out:
+        if not line_ok(face, ln, BIO_PX, BIO_CODES):
+            raise ValueError(f"a word does not fit a bio line: {ln!r}")
+    return out
+
+
+#: words whose period is no sentence end (a page break after "Dr." splits a name)
+_ABBREV = {"Dr.", "Mr.", "Mrs.", "Ms.", "Lt.", "Col.", "Gen.", "Capt.", "Maj.", "Adm.", "Sgt.", "Cmdr.",
+           "St.", "vs.", "No.", "Mt.", "Prof.", "Jr.", "Sr.", "e.g.", "i.e.", "approx.", "Lt.Cmdr."}
+
+
+def _sentences(text: str) -> list[str]:
+    out, cur = [], []
+    for w in normalize(text).split(" "):
+        cur.append(w)
+        bare = w.lstrip('"\'(')
+        if bare in _ABBREV or (len(bare) == 2 and bare[0].isupper() and bare[1] == "."):
+            continue
+        if w.rstrip('"\')').endswith((".", "!", "?", "...")):
+            out.append(" ".join(cur))
+            cur = []
+    if cur:
+        out.append(" ".join(cur))
+    return out
+
+
+def bio_pages(face: Face, pages: list[str]) -> list[list[str]]:
+    """each source page (a JP page break) starts a page; a page over BIO_LINES lines is split at
+    sentence ends where a run of sentences fills at most BIO_LINES lines, else by lines"""
+    out = []
+    for text in pages:
+        if not text.strip():
+            continue
+        cur: list[str] = []
+        for s in _sentences(text):
+            cand = " ".join(cur + [s])
+            if len(bio_lines(face, cand)) <= BIO_LINES:
+                cur.append(s)
+                continue
+            if cur:
+                out.append(bio_lines(face, " ".join(cur)))
+            ls = bio_lines(face, s)
+            while len(ls) > BIO_LINES:
+                out.append(ls[:BIO_LINES])
+                ls = bio_lines(face, " ".join(ls[BIO_LINES:]))
+            cur = [" ".join(ls)]
+        if cur:
+            out.append(bio_lines(face, " ".join(cur)))
+    return out

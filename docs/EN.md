@@ -36,6 +36,9 @@ data/en/characters.json      one entry per char-DB record (cid)
   * `same-jp`: copied from another block with the same Japanese bytes (the route-end messages
     repeat in every stage);
   * `recomp:cid` / `recomp:ja`: recomp `work/names.tsv`, matched by cid or by Japanese name.
+* The recomp tables are read with `csv.QUOTE_NONE`: a field may start with `"` (the 『』 inner
+  voices), and the default dialect took such a field as quoted and dropped its quotes (806
+  lines, fixed 2026-12-13). Weapon names whose JP has no brackets drop the recomp's quotes.
 * Line breaks (`\n`) only mirror the Japanese and are ignored, because the build refills every
   line. `{01}` (the Japanese full-width blank) reads as a space.
 * A name entry may carry `"short"`: the form the 80 px speaker plate shows. Without it, the
@@ -473,6 +476,49 @@ English entry swapped in as `hex`. The ARM9 offset tables of 44a / b40 are rewri
 * The three lists join `en_dict.ENGLISH_FILES`. The dictionary live scan reads only their
   kept `hex` entries (`KEPT_HEX_LISTS`).
 
+## Encyclopedia bios
+
+`data/en/bios.json` holds the 274 character and 239 unit bios from the recomp
+(`local/i18n/work/bios-*.tsv`, id `charN` / `unitN` = bio index N), each as its JP pages (`\p`).
+
+* **Reader.** `Prof_DrawBioPage` draws 6 lines a page through `TextSprite_RenderMain(2, 0x12)`:
+  font1, 216 px, 18 codes after macro expansion. Lines end `00 04`, pages `00 07`, the record
+  `00 01`. One-byte cells and macros work, as in dialogue.
+* **Layout** (`T.bio_pages`). Each JP page starts a page; its text fills lines greedily. A page
+  over 6 lines splits at sentence ends (abbreviations such as Dr. / Lt. are no end), a
+  sentence over 6 lines by lines.
+* **Load buffer.** `Omake_LoadCharBio` / `LoadUnitBio` copy a record to `g_AuxWorkBuf`
+  (0x0641C000, OBJ VRAM bank B) + 0x3DBC / + 0x3E50. Bank B ends at 0x06420000, which capped
+  records at 580 / 432 B; 28 English bios run longer (up to 888 B). With the 32 B OBJ boundary
+  (DISPCNT) sprites address only the first 32 KB of the bank, and 0x06408700..0x0641C000 was
+  zero on both profile screens. The literal of each loader (arm9 0x9B194 / 0x9B130) becomes
+  −0xC000: a record loads to 0x06410000 and may run 48 KB. The 322 list and the unit palette
+  data at `g_AuxWorkBuf` stay apart. Emulator: the 888 B and 732 B records load whole and page.
+* `g_ProfChrBioPart` / `g_ProfUnitBioPart` hold 1-based part numbers; the offset tables start
+  one word before `XL.CHAR_BIO_OFFTAB`.
+
+## Event text
+
+`data/en/event_text.json` holds the 1306 story pages embedded in arm9: EV scenes, briefings,
+chapter text (`data/zh/event_text.json` spans). English from the recomp
+`content/locales/en/event-text.tsv`, by the JP blocks inside each span joined; 8 more by offset
+from `work/stages` (the fork's JP decoder reads 捉 as 抑 + `{00}` there).
+
+* **One page each.** An entry is a `0x15` page of two rows inside the script stream, locked to
+  its length. 33 recomp texts needed two pages; they carry a shorter `edited` text (the recomp
+  text stays in `recomp`).
+* **Rows.** A row is inline (bytes + `00`) or a pointer line `[u32][0x01 pads]00` into pool B,
+  which the briefing hook (cave 0x18F480) follows. Each entry takes the mix that uses the least
+  pool B; the slack goes into the last pointer line's pads, or as trailing blanks after an
+  inline row. A pool string never starts at an address ending in 00.
+* **Pool B.** 0x02121000..+0x9AA0 held only Simplified event rows; the stage-title fragment
+  above stays. English uses about 25.7 KB of 39.6 KB; the rest is name region `pool-b`.
+* **No macros in pool rows.** `Text_PushCode` expands a macro through `Text_ParseString`, whose
+  hooked prologue sees a source outside the event region and clears the saved line. The outer
+  parse then returns the pool terminator, and `MsgWin_DrawText` reads the page's second row
+  from the next pool string (seen in the emulator). Inline rows use macros.
+* `en_dict.live_entries` leaves English event spans out of the script-library scan.
+
 ## Gates
 
 `build/en/check_rom.py` reads everything back from the built ROM:
@@ -492,6 +538,8 @@ English entry swapped in as `hex`. The ARM9 offset tables of 44a / b40 are rewri
 | `en_effect_banks` | 1da / 1db / 1df / 1e0 each fill their status-screen slot; through both reader tables every record reads back its laid-out lines (file or ARM9), two-byte cells, each line ≤ 72 px / 9 codes (1da, 1db) or 208 px / 26 codes (1df, 1e0) |
 | `en_parts` | parts 0–29: each name word (b6e base, wrapping) reads back as its units (`{01}` blank, two-byte cells), last pen + 12 ≤ 88 px / 11 codes; each caption word (b6f base) reads 5 lines closed by `00 03`, as laid out, two-byte cells, ≤ 80 px / 10 codes |
 | `en_gallery` | the 54 EV titles (440 → 43f) and every character / unit library record (322 → 323, b38 → b39): id, name and series read back as laid out (`{01}` blanks, two-byte cells), last pen + 12 within the budget, ≤ one code per 8 px |
+| `en_bios` | both bio loader literals load to 0x06410000; every record through both offset tables reads back, by `Prof_DrawBioPage`'s own scan, as its laid-out pages (macros expanded), lines ≤ 216 px / 18 codes, ≤ 6 a page; sentinel and size word match the file |
+| `en_events` | every English event entry: one `0x15` page of the Simplified length, rows inline or pointer lines into pool B (no 00 byte in the address, 0x01 pads, macro-free pool row), read back as laid out, ≤ 216 px / 32 codes |
 | `en_lists` | 44a / b40 (through their ARM9 offset tables) and b74: every English entry reads back as laid out (`{01}` blanks, two-byte cells), last pen + 12 and codes within its list's budget |
 | `en_conditions` | every `g_CondTexts` word: pointer below 0x02190000, both lines read back as laid out, two-byte cells, each line ≤ 200 px / 18 codes |
 | `en_labels` | every re-aimed UI label site: pointer below 0x02190000, reads back as its laid-out units (two-byte cells and 0x01 blanks), last cell's pen x + 12 and the code count within that site's budget, by the ROM's own advance table |
@@ -535,8 +583,6 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 ## Not yet English
 
-* event text and briefings;
-* bios;
 * image text (graphics files, OBJ / pack / sprite / italic labels).
 
 Each of these needs its own pass, because each surface has its own width.

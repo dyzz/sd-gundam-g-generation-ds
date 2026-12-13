@@ -406,6 +406,45 @@ def load_system_lists(face) -> dict[str, dict[int, str]]:
     return out
 
 
+#: encyclopedia bio banks: file -> (data/en/bios.json key, ARM9 offset table, records, size word,
+#: Omake_Load*Bio's literal of the offset from g_AuxWorkBuf, its JP value).
+#: The JP loads a record to g_AuxWorkBuf (0x0641C000, OBJ VRAM bank B) + 0x3DBC / + 0x3E50, so a
+#: record had to end by 0x06420000 (580 / 432 B); English bios run to ~880 B. With the 32 B OBJ
+#: boundary sprites address only the first 32 KB of the bank, and 0x06408700..0x0641C000 was
+#: zero on both profile screens (emulator dump), so the literal becomes -0xC000: a record loads
+#: to 0x06410000 and may run to 0x0641C000 (the list / palette data at g_AuxWorkBuf stays apart)
+BIOS = {"324.bin": ("characters", XL.CHAR_BIO_OFFTAB, XL.CHAR_BIO_N, XL.CHAR_BIO_SIZE_WORD, 0x9B194, 0x3DBC),
+        "c4b.bin": ("units", XL.UNIT_BIO_OFFTAB, XL.UNIT_BIO_N, XL.UNIT_BIO_SIZE_WORD, 0x9B130, 0x3E50)}
+BIO_AUX, BIO_DST = 0x0641C000, 0x06410000
+BIO_CAP = BIO_AUX - BIO_DST
+
+
+#: event text (EV scenes, briefings, chapter cards): data/zh/event_text.json entries, one
+#: 0x15 page each, byte-locked inside the script stream. A row is inline (bytes + 00) or a
+#: pointer line [u32 into pool B][0x01 pads]00 that the briefing hook (cave 0x18F480) follows.
+#: Pool B below the stage-title fragment (zh/placements/stage_titles.json, from +0x9AA0) holds
+#: only Simplified event rows, which English replaces whole; what it leaves is a name region.
+#: A pool row carries no macro: Text_PushCode expands one through Text_ParseString, whose
+#: hooked prologue sees a source outside the event region and clears the saved line, so the
+#: outer parse would return the pool terminator and the page's next row would be read from pool B
+
+POOL_B = (0x02121000, 0x02121000 + 0x9AA0)
+
+
+def load_events() -> dict[int, tuple[int, str]]:
+    doc = json.loads((EN / "event_text.json").read_text())
+    if doc["status"] not in USED:
+        return {}
+    return {int(e["offset"], 16): (e["length"], e["text"]) for e in doc["entries"] if e["status"] in USED}
+
+
+def load_bios() -> dict[str, dict[int, list[str]]]:
+    doc = json.loads((EN / "bios.json").read_text())
+    if doc["status"] not in USED:
+        return {}
+    return {f: {e["index"]: e["pages"] for e in doc[key]} for f, (key, *_r) in BIOS.items()}
+
+
 def load_unit_weapon_names(face) -> dict[int, tuple[str, str, int, int]]:
     """name pointer site -> (kind, fitted English, px, codes) for the unit (master table +0)
     and weapon (sub-record) names"""
@@ -642,6 +681,8 @@ def build(args, held: dict[str, dict]) -> dict:
     part_names, part_caps = load_parts(face)
     gallery = load_gallery(face)
     sys_lists = load_system_lists(face)
+    bios = load_bios()
+    events = load_events()
     details = load_id_details(face)
     detail_lines = [r for rows in details.values() for r in rows]
     id_lines = load_id_names()
@@ -665,7 +706,9 @@ def build(args, held: dict[str, dict]) -> dict:
     english = {(st, off) for st, d in stages.items() for off in d}
     free1 = free_one_byte(bytes(arm9.b), jrom, english)
     paragraphs = ([T.normalize(t) for st in stages.values() for t in st.values()] + list(cutins.values()) + list(team.values())
-                  + detail_lines + [" ".join(t.split(BK.W)) for t in barks.values()] + list(wnames.values()))
+                  + detail_lines + [" ".join(t.split(BK.W)) for t in barks.values()] + list(wnames.values())
+                  + [T.normalize(p) for recs in bios.values() for pages in recs.values() for p in pages]
+                  + [T.normalize(t) for _l, t in events.values()])
     names_list = sorted({t for _k, t, _p, _c in sites.values()} | {t for t, _p, _c in bank_lines}
                         | {seg for _m, t, _p, _c in labels.values() for seg in T.label_segments(t)} | {" "}
                         | {r for rows in conds.values() for r in rows if r}
@@ -754,6 +797,15 @@ def build(args, held: dict[str, dict]) -> dict:
     lines += list(wnames.values())
     team_pages = {o: T.paginate(face, t) for o, t in team.items()}
     lines += [ln for pages in team_pages.values() for p in pages for ln in p]
+    bio_layout = {f: {i: T.bio_pages(face, pages) for i, pages in recs.items()} for f, recs in bios.items()}
+    lines += [ln for recs in bio_layout.values() for pages in recs.values() for p in pages for ln in p]
+    ev_rows = {}
+    for o, (_n, t) in events.items():
+        pages = T.paginate(face, T.normalize(t))
+        if len(pages) != 1:
+            raise SystemExit(f"event 0x{o:X}: {len(pages)} pages, the entry holds one: {t!r}")
+        ev_rows[o] = pages[0]
+    lines += [ln for rows in ev_rows.values() for ln in rows]
     inv = inventory(face, lines)
     used1 = [c for c in inv if c in face.one_byte]
     inv2 = collections.Counter({c: n for c, n in inv.items() if c not in face.one_byte})
@@ -901,6 +953,61 @@ def build(args, held: dict[str, dict]) -> dict:
                 bank_moved[f][rec] = f"\x02{f}:{len(bank_moved[f])}"
     stats["effect_bank_records"] = {f: len(v) for f, v in banks.items()}
 
+    # ---- event text: each entry one page of inline rows / pointer lines, the same length
+    pool, pool_at, ev_fail, ev_report = bytearray(), {}, [], {}
+
+    def pool_put(b: bytes) -> int:
+        if b not in pool_at:
+            if (POOL_B[0] + len(pool)) & 0xFF == 0:       # a pointer may hold no 00 byte
+                pool.append(0)
+            pool_at[b] = POOL_B[0] + len(pool)
+            pool.extend(b)
+        return pool_at[b]
+    for o in sorted(ev_rows):
+        n = events[o][0]
+        cur = bytes(arm9.b[o:o + n])
+        if cur[:1] != b"\x15" or cur[-2:] != b"\0\0":
+            raise SystemExit(f"event 0x{o:X}: not a 0x15 ... 00 00 page in the Simplified ROM")
+        rows = [enc(r) for r in ev_rows[o]]
+        prows = [plain(r) for r in ev_rows[o]]          # pool rows: no macros (see POOL_B)
+        room = n - 2
+        best = None
+        for mask in range(1 << len(rows)):
+            src = sum(5 if mask >> k & 1 else len(r) + 1 for k, r in enumerate(rows))
+            if src > room:
+                continue
+            cost = sum(len(prows[k]) + 1 for k in range(len(rows)) if mask >> k & 1 and prows[k] + b"\0" not in pool_at)
+            if best is None or (cost, bin(mask).count("1")) < best[0]:
+                best = ((cost, bin(mask).count("1")), mask, src)
+        if best is None:
+            ev_fail.append(f"0x{o:X} ({n} B): {ev_rows[o]!r} needs {sum(len(r) + 1 for r in rows)} B inline")
+            continue
+        _cost, mask, src = best
+        slack = room - src
+        ptrs = [k for k in range(len(rows)) if mask >> k & 1]
+        parts = []
+        for k, r in enumerate(rows):
+            if k in ptrs:
+                pad = slack if k == ptrs[-1] else 0
+                parts.append(struct.pack("<I", pool_put(prows[k] + b"\0")) + b"\x01" * pad + b"\0")
+            else:
+                pad = slack if not ptrs and k == len(rows) - 1 else 0    # trailing blanks, past the text
+                parts.append(r + b"\x01" * pad + b"\0")
+        blob = b"\x15" + b"".join(parts) + b"\0"
+        assert len(blob) == n
+        arm9.b[o:o + n] = blob
+        ev_report[f"0x{o:X}"] = ev_rows[o]
+        stats["event_pointer_rows"] += len(ptrs)
+    if ev_fail:
+        raise SystemExit(f"{len(ev_fail)} event entries do not fit:\n  " + "\n  ".join(ev_fail))
+    if len(pool) > POOL_B[1] - POOL_B[0]:
+        raise SystemExit(f"pool B: {len(pool)} B of event rows, room {POOL_B[1] - POOL_B[0]}")
+    stats["events"] = len(ev_report)
+    pb = POOL_B[0] - RAM
+    arm9.b[pb:pb + len(pool)] = pool
+    pool_free = (pb + len(pool) + 3) & ~3
+    arm9.b[pool_free:POOL_B[1] - RAM] = bytes(POOL_B[1] - RAM - pool_free)
+
     # ---- names
     def key(kind: str, t: str) -> str:
         return "\x01" + t if kind == "idname" else t       # an ID line has its own cells
@@ -952,6 +1059,8 @@ def build(args, held: dict[str, dict]) -> dict:
         blobs[f"\x07{i}"] = b"".join(plain(r, False) + b"\0\x03" for r in rows)
     regions = name_regions(bytes(arm9.b), ZH, bytes(jrom.arm9), cave_free, set(sites), pools[1][0],
                            {COND_TABLE + 4 * i: 2 for i in conds})
+    if events:
+        regions.append(("pool-b", pool_free, POOL_B[1] - RAM))
     if len(team_sites) == TEAM_N:      # every root re-aimed: the Simplified chains (after the EV fragments) are free
         regions.append(("zh-team", TEAM_ZH_BANK[0] + 0x30 - RAM, TEAM_ZH_BANK[1] - 4 - RAM))
     low = ({key(k, t) for k, t, _p, _c in sites.values() if k != "weapon"} | {f"\x03{m}{t}" for m, t, _p, _c in labels.values()}
@@ -1098,6 +1207,29 @@ def build(args, held: dict[str, dict]) -> dict:
         zrom.setFileByName(f, bytes(data))
         bark_sizes[f] = len(data)
 
+    # ---- encyclopedia bios: lines closed by 00 04, pages by 00 07, the record by 00 01
+    # (Prof_DrawBioPage); records 4-aligned, the ARM9 offset table and size word follow
+    over = []
+    for f, recs in bio_layout.items():
+        _key, offtab, n, size_word, lit, jp_ofs = BIOS[f]
+        arm9.patch(lit, struct.pack("<I", jp_ofs).hex(), struct.pack("<I", (BIO_DST - BIO_AUX) & 0xFFFFFFFF))
+        if sorted(recs) != list(range(n)):
+            raise SystemExit(f"{f}: English for {len(recs)} of {n} bios")
+        bank = bytearray()
+        for i in range(n):
+            struct.pack_into("<I", arm9.b, offtab + 4 * i, len(bank))
+            rec = b"\0\x07".join(b"\0\x04".join(enc(ln, limit=T.BIO_CODES) for ln in p) for p in recs[i]) + b"\0\x01"
+            rec += bytes(-len(rec) % 4)
+            if len(rec) > BIO_CAP:
+                over.append(f"{f}[{i}] {len(rec)} B > {BIO_CAP}")
+            bank += rec
+        struct.pack_into("<I", arm9.b, offtab + 4 * n, len(bank))
+        struct.pack_into("<I", arm9.b, size_word, len(bank))
+        zrom.setFileByName(f, bytes(bank))
+        stats["bios"] += n
+    if over:
+        raise SystemExit(f"{len(over)} bios over the load buffer:\n  " + "\n  ".join(over))
+
     # ---- ID cut-in quotes (1dc.bin) and their offset table
     q = json.loads((ZH / "files/battle/cutin_quotes.json").read_text())
     bank, offs, cut_report = bytearray(), [], {}
@@ -1233,6 +1365,8 @@ def build(args, held: dict[str, dict]) -> dict:
         "effect_banks": {f: {str(k): v for k, v in sorted(recs.items())} for f, recs in banks.items()},
         "team": team_layout,
         "system_lists": sys_layout,
+        "events": ev_report, "pool_b_used": len(pool),
+        "bios": {f: {str(i): pages for i, pages in sorted(recs.items())} for f, recs in bio_layout.items()},
         "gallery": {kind: {str(i): [t, T.label_units(face, t, 0)] for i, (t, _c) in sorted(g.items())}
                     for kind, g in gallery.items()},
         "parts": {str(i): {"name": part_names[i], "units": part_units[i], "caption": part_caps.get(i)}

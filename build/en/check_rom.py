@@ -43,6 +43,15 @@ literals, the atlas cells, the stage files and the char-DB.
                     (322 -> 323, b38 -> b39): its id, name and series read back as laid out ({01}
                     blanks, two-byte cells), last pen + 12 within the budget (EV / series 104 px,
                     character 88, unit 112), <= one code per 8 px
+  en_events         every English event entry (data/zh/event_text.json span): one 0x15 page of
+                    the Simplified length; each row inline or a pointer line ([u32 in pool B
+                    below the stage-title fragment, no 00 byte][0x01 pads]00, the pool row
+                    macro-free); reads back as
+                    laid out (macros expanded, trailing pad blanks dropped), ≤ 216 px (advance sum) / 32 codes
+  en_bios           both Omake_Load*Bio literals load to 0x06410000; through both offset tables
+                    every record (≤ 0xC000 B) reads back, by Prof_DrawBioPage's own scan, as its
+                    laid-out pages (macros expanded): lines ≤ 216 px (advance sum) / 18 codes, ≤ 6 a page;
+                    sentinel and size word match the file
   en_lists          44a / b40 (through their ARM9 offset tables) and b74 (its own): every English
                     entry reads back as laid out ({01} blanks, two-byte cells), last pen + 12 and
                     codes within 156 px / 13 (44a, mode1), 88 / 15 (b40), 48 / 5 (b74)
@@ -82,7 +91,7 @@ from utils import en_text as T  # noqa: E402
 from utils.extract import layout as XL  # noqa: E402
 sys.path.insert(0, str(REPO / "build/en"))
 from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, COND_CODES, COND_PX, COND_TABLE, CAVE0, CAVE1, CELL,
-                       GALLERY_PX, SYS_LISTS, PART_CAP_CODES, PART_CAP_PX, PART_NAME_CODES, PART_NAME_PX,  # noqa: E402
+                       BIOS, BIO_AUX, BIO_CAP, BIO_DST, POOL_B, GALLERY_PX, SYS_LISTS, PART_CAP_CODES, PART_CAP_PX, PART_NAME_CODES, PART_NAME_PX,  # noqa: E402
                        LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
                        TOKEN_BASE, bl, free_one_byte)
 
@@ -167,7 +176,9 @@ def main(argv=None) -> int:
     res["en_dict"] = []
     dz, dn = D.Dict(zrom.arm9), D.Dict(a)
     live_zh, _ = D.live_entries(bytes(zrom.arm9), zrom, jrom)
-    live_now, _ = D.live_entries(a, rom, jrom, D.ENGLISH_FILES)
+    zev_len = {int(e["offset"], 16): e["length"] for e in json.loads((REPO / "data/zh/event_text.json").read_text())["entries"]}
+    ev_spans = tuple((int(o, 16), int(o, 16) + zev_len[int(o, 16)]) for o in lay.get("events", {}))
+    live_now, _ = D.live_entries(a, rom, jrom, D.ENGLISH_FILES, ev_spans)
     macros = {int(k): ph for k, ph in lay["macros"].items()}
     for k in sorted(live_now - live_zh):     # it may shrink: English names drop a few references
         fail("en_dict", f"entry {k} is live here but was free in the Simplified ROM")
@@ -591,6 +602,96 @@ def main(argv=None) -> int:
                     fail("en_gallery", f"{meta_f} record {i}: id {rid}"); continue
                 gal_read(bank, name_off, kind, rid, gal[kind][str(rid)])
                 gal_read(bank, series_off, "series", r["series_id"], gal["series"][r["series_id"]])
+
+    # ---- event text: each entry one 0x15 page of the Simplified length, rows inline or pointer
+    # lines into pool B (the briefing hook's rule), read back as laid out
+    res["en_events"] = []
+    zev = {int(e["offset"], 16): e["length"] for e in json.loads((REPO / "data/zh/event_text.json").read_text())["entries"]}
+    for off_s, want in lay.get("events", {}).items():
+        o = int(off_s, 16)
+        n = zev[o]
+        blk = a[o:o + n]
+        if blk[:1] != b"\x15" or blk[-2:] != b"\0\0":
+            fail("en_events", f"{off_s}: not a 0x15 ... 00 00 page")
+            continue
+        got, i = [], 1
+        while i < n - 1 and blk[i]:
+            ptr = struct.unpack_from("<I", blk, i)[0] if i + 4 <= n else 0
+            e = i
+            if POOL_B[0] <= ptr < POOL_B[1]:
+                if 0 in blk[i:i + 4]:
+                    fail("en_events", f"{off_s}: pointer 0x{ptr:08X} holds a 00 byte")
+                e = blk.index(0, i + 4)
+                if set(blk[i + 4:e]) - {1}:
+                    fail("en_events", f"{off_s}: pointer line pads are not 0x01")
+                q = ptr - RAM
+                qe = a.index(0, q)
+                row = a[q:qe]
+                if D.F_BASE - TOKEN_BASE <= max(tokens(row), default=0):
+                    fail("en_events", f"{off_s}: a macro in a pool row (clears the briefing hook's saved line)")
+            else:
+                while blk[e]:
+                    e += 2 if blk[e] >= 0xE0 else 1
+                row = blk[i:e]
+            toks = tokens(row, dn, seen)
+            while toks and toks[-1] == 1:          # trailing pad blanks
+                toks.pop()
+            if 1 in toks or any(1 < t < 0x16 for t in toks):
+                fail("en_events", f"{off_s}: control code inside a row")
+            px = sum(adv(t) for t in toks)            # the dialogue rule (en_dialogue_rows)
+            if px > T.ROW_PX or len(toks) > T.ROW_CODES:
+                fail("en_events", f"{off_s}: a row of {px} px / {len(toks)} codes")
+            got.append("".join(cell_of.get(t, "\x00") for t in toks))
+            i = e + 1
+        if i != n - 1:
+            fail("en_events", f"{off_s}: the page ends at +{i}, not +{n - 1}")
+        if got != want:
+            fail("en_events", f"{off_s}: reads back {got!r}, laid out {want!r}")
+    for k in sorted(seen - set(macros)):
+        fail("en_dict", f"English event rows reference entry {k}, not a macro")
+
+    # ---- encyclopedia bios: the load literal, then every record through its offset table
+    res["en_bios"] = []
+    bseen: set[int] = set()
+    for f, recs in lay.get("bios", {}).items():
+        _key, offtab, n, size_word, lit, _jp = BIOS[f]
+        if struct.unpack_from("<I", a, lit)[0] != (BIO_DST - BIO_AUX) & 0xFFFFFFFF:
+            fail("en_bios", f"{f}: load literal at 0x{lit:X} is not {BIO_DST - BIO_AUX:#x}")
+        data = bytes(rom.getFileByName(f))
+        offs = struct.unpack_from(f"<{n + 1}I", a, offtab)
+        if offs[-1] != len(data) or struct.unpack_from("<I", a, size_word)[0] != len(data):
+            fail("en_bios", f"{f}: sentinel / size word differ from the file ({len(data)} B)")
+        for i in range(n):
+            rec = data[offs[i]:offs[i + 1]]
+            if len(rec) > BIO_CAP:
+                fail("en_bios", f"{f}[{i}]: {len(rec)} B over {BIO_CAP}")
+            pages, page, j = [], [], 0          # Prof_DrawBioPage's own scan
+            while True:
+                e = j
+                while rec[e]:
+                    e += 2 if rec[e] >= 0xE0 else 1
+                toks = tokens(rec[j:e], dn, bseen)
+                px = sum(adv(t) for t in toks)        # the dialogue rule
+                if px > T.BIO_PX or len(toks) > T.BIO_CODES:
+                    fail("en_bios", f"{f}[{i}]: a line of {px} px / {len(toks)} codes")
+                page.append("".join(cell_of.get(t, "\x00") for t in toks))
+                code, j = rec[e + 1], e + 2
+                if code == 4:
+                    continue
+                pages.append(page)
+                page = []
+                if code == 1:
+                    break
+                if code != 7:
+                    fail("en_bios", f"{f}[{i}]: control 00 {code:02x}")
+                    break
+            want = recs.get(str(i))
+            if want is not None and pages != want:
+                fail("en_bios", f"{f}[{i}]: reads back {pages!r}")
+            if any(len(p) > T.BIO_LINES for p in pages):
+                fail("en_bios", f"{f}[{i}]: a page over {T.BIO_LINES} lines")
+    for k in sorted(bseen - set(macros)):
+        fail("en_dict", f"English bios reference entry {k}, not a macro")
 
     # ---- system name lists (44a / b40 through their ARM9 tables, b74 through its own)
     res["en_lists"] = []
