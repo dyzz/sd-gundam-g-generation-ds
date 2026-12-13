@@ -1,0 +1,311 @@
+{
+ "what": "English for the whole-word sprite labels (build/en/sprite_text.py). A label: from (index of the Simplified label it copies: anim, cell, clear, layers, ...) and/or its own keys; words: en, font (banner = Chakra Petch Bold, pixel12, pixel8), cap height, box (centred) or x / y, maxw (squeeze), dy.",
+ "files": {
+  "424.bin": {
+   "labels": [
+    {
+     "from": 0,
+     "words": [
+      {
+       "en": "LEVEL UP",
+       "font": "banner",
+       "cap": 12,
+       "box": [
+        6,
+        10,
+        92,
+        22
+       ],
+       "maxw": 86
+      }
+     ]
+    }
+   ]
+  },
+  "425.bin": {
+   "labels": [
+    {
+     "from": 0,
+     "clear": {
+      "box": [
+       32,
+       13,
+       71,
+       26
+      ],
+      "mode": "text",
+      "text": [
+       11
+      ]
+     },
+     "words": [
+      {
+       "en": "SORTIE",
+       "font": "pixel12",
+       "cap": 12,
+       "box": [
+        33,
+        14,
+        70,
+        25
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "4b3.bin": {
+   "labels": [
+    {
+     "from": 0,
+     "clear": {
+      "box": [
+       -16,
+       -28,
+       15,
+       -12
+      ]
+     },
+     "words": [
+      {
+       "en": "CATCH",
+       "font": "banner",
+       "cap": 10,
+       "box": [
+        -14,
+        -26,
+        13,
+        -14
+       ],
+       "maxw": 27
+      }
+     ]
+    },
+    {
+     "from": 1,
+     "clear": {
+      "box": [
+       -16,
+       -28,
+       15,
+       -12
+      ]
+     },
+     "words": [
+      {
+       "en": "CATCH",
+       "font": "banner",
+       "cap": 10,
+       "box": [
+        -14,
+        -26,
+        13,
+        -14
+       ],
+       "maxw": 27
+      }
+     ]
+    },
+    {
+     "from": 2,
+     "clear": {
+      "box": [
+       -16,
+       -28,
+       15,
+       -12
+      ]
+     },
+     "words": [
+      {
+       "en": "CATCH",
+       "font": "banner",
+       "cap": 10,
+       "box": [
+        -14,
+        -26,
+        13,
+        -14
+       ],
+       "maxw": 27
+      }
+     ]
+    },
+    {
+     "jp": "成功",
+     "anim": 2,
+     "cell": 16,
+     "clear": {
+      "box": [
+       2,
+       -28,
+       30,
+       -12
+      ]
+     },
+     "layers": {
+      "core": 6,
+      "rings": [
+       {
+        "idx": 8,
+        "conn": 8,
+        "fill_holes": true
+       },
+       {
+        "idx": 13,
+        "conn": 8
+       }
+      ]
+     },
+     "words": [
+      {
+       "en": "OK!",
+       "font": "banner",
+       "cap": 10,
+       "box": [
+        4,
+        -26,
+        28,
+        -14
+       ],
+       "maxw": 24
+      }
+     ]
+    },
+    {
+     "jp": "失敗",
+     "anim": 3,
+     "cell": 10,
+     "clear": {
+      "box": [
+       1,
+       -28,
+       31,
+       -12
+      ]
+     },
+     "layers": {
+      "core": 2,
+      "rings": [
+       {
+        "idx": 5,
+        "conn": 8,
+        "fill_holes": true
+       },
+       {
+        "idx": 13,
+        "conn": 8
+       }
+      ]
+     },
+     "words": [
+      {
+       "en": "FAIL",
+       "font": "banner",
+       "cap": 10,
+       "box": [
+        3,
+        -26,
+        29,
+        -14
+       ],
+       "maxw": 26
+      }
+     ]
+    }
+   ]
+  },
+  "44f.bin": {
+   "labels": [
+    {
+     "from": 0,
+     "clear": {
+      "box": [
+       -56,
+       -16,
+       48,
+       16
+      ]
+     },
+     "words": [
+      {
+       "en": "FIRST STRIKE",
+       "font": "banner",
+       "cap": 13,
+       "box": [
+        -50,
+        -12,
+        44,
+        12
+       ],
+       "maxw": 94
+      }
+     ],
+     "allow_lost": 8
+    }
+   ]
+  },
+  "42b.bin": {
+   "labels": [
+    {
+     "from": 0,
+     "words": [
+      {
+       "en": "TOUCH TO START",
+       "font": "pixel12",
+       "cap": 12,
+       "box": [
+        -60,
+        2,
+        66,
+        14
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "48b.bin": {
+   "labels": [
+    {
+     "from": 0,
+     "words": [
+      {
+       "en": "SESSION CLEAR",
+       "font": "banner",
+       "cap": 18,
+       "box": [
+        -70,
+        -7,
+        46,
+        11
+       ],
+       "maxw": 116
+      }
+     ]
+    }
+   ]
+  },
+  "489.bin": {
+   "labels": [
+    {
+     "from": 0,
+     "words": [
+      {
+       "en": "GAME OVER",
+       "font": "banner",
+       "cap": 22,
+       "box": [
+        -98,
+        -13,
+        90,
+        9
+       ],
+       "maxw": 188
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -629,6 +629,20 @@ def main(argv=None) -> int:
             fail("en_images", f"{f} differs from its English OBJ rebuild")
     if json.loads(json.dumps(obj_layout)) != lay.get("obj_labels"):
         fail("en_images", "the OBJ words differ from the build's layout")
+    import sprite_text as SP
+    sp_files, sp_layout = SP.build(jrom, image_fonts(args), obj_files["426.bin"])
+    for f, data in sp_files.items():
+        if bytes(rom.getFileByName(f)) != data:
+            fail("en_images", f"{f} differs from its English sprite rebuild")
+    if json.loads(json.dumps(sp_layout)) != lay.get("sprite_labels"):
+        fail("en_images", "the sprite words differ from the build's layout")
+    import title_menu as TM
+    tm_files, tm_layout = TM.build(jrom, image_fonts(args))
+    for f, data in tm_files.items():
+        if bytes(rom.getFileByName(f)) != data:
+            fail("en_images", f"{f} differs from its English title-menu rebuild")
+    if json.loads(json.dumps(tm_layout)) != lay.get("title_menu"):
+        fail("en_images", "the title-menu words differ from the build's layout")
     import bg_menus as BG
     a9 = bytearray(rom.arm9)
     bg_files, bg_layout = BG.build(jrom, a9, image_fonts(args))

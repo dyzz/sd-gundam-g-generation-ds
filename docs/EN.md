@@ -563,6 +563,21 @@ FULL EVADE), the hub R-tab 431 (Dev. Tree) and the status-mark plates 476 (bgres
   Simplified ROM's grown 210 / 42b / 489, which carry the same latent fault); gate
   `en_file_sizes`.
 
+## Whole-word sprites and the title menu
+
+* `build/en/sprite_text.py` + `data/en/sprite_labels.json`: LEVEL UP (424 / c2c), SORTIE
+  (425), CATCH OK! / CATCH FAIL (4b3; 捕獲 is two 16 px sprites, too narrow for CAPTURE),
+  FIRST STRIKE (44f), TOUCH TO START (42b), SESSION CLEAR (48b), GAME OVER (489). Each label
+  is the Simplified one (layers, rims, gradient rows, unshare / slot repoint) with an English
+  `mask` glyph: Chakra Petch Bold for banners, MuzaiPixel for the small ones. Text stays off
+  tiles other animations show (424's decoration rows, 48b's reused tiles 2 / 3 / 60). 424's
+  撃破!! tiles are copied from the English 426.
+* `build/en/title_menu.py` + `data/en/title_menu.json`: the 42d title / bonus buttons (New
+  Game, Continue, Extras, Normal / Special Game, Profiles, Sound, Characters, Units, EV Gallery,
+  Back, PRESS START; BGM / SE keep their art). The face under the text is the per-pixel
+  commonest non-text index over all buttons (the bar: per column); fill 15, ring 1. Tiles two
+  buttons share are unshared first (100 tiles, inserted before the palettes).
+
 ## BG menu buttons
 
 `build/en/bg_menus.py` with `data/en/bg_menus.json`: the START menu, the turn-end prompt and
@@ -658,8 +673,8 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 ## Not yet English
 
-* image text drawn by the fork's other generators: sprite / italic-title labels,
-  icon glyphs (the CAPT badge, weapon marks), 42d / 478 / 48a, 4d5;
+* image text drawn by the fork's other generators: italic-title labels, icon glyphs (the CAPT
+  badge, weapon marks), 478 / 48a, 4d5;
 * 350 `todo` dialogue lines (about 150 real lines the recomp lacks).
 
 Each of these needs its own pass, because each surface has its own width.
