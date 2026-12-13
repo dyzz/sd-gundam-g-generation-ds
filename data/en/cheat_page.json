@@ -1,0 +1,23 @@
+{
+ "about": "The 金手指 (cheat) page of the Simplified patch's QoL cave (data/patches/qol/cheat.c): its 17 strings, in the cave's s_str order, drawn by Text_DrawStringMain in mode0 (renderB). build_rom finds s_str by the Simplified label addresses (data/zh/placements/atlas_tail_labels.json, key cheat_page) and re-aims each entry like a UI label site. px: room from the string's pen x to the next thing drawn on its row (hint 8 -> OK button at 200; title 16; rows 32 -> values at 192; values 192 -> 248; footers 32 -> 144 and 144 -> 248).",
+ "codes": 32,
+ "strings": [
+  {"name": "TITLE", "zh": "金手指", "px": 200, "text": ["Cheats"]},
+  {"name": "HINT", "zh": "SELECT键打开金手指", "px": 188, "text": ["SELECT: Cheats"]},
+  {"name": "L0", "zh": "补给点保持最大", "px": 152, "text": ["Max Supply Points", "Max Supply Pts"]},
+  {"name": "L1", "zh": "全部部件99件", "px": 152, "text": ["99 of Every Part", "99 of All Parts"]},
+  {"name": "L2", "zh": "我方SP不减", "px": 152, "text": ["Allied SP Never Drops", "Allied SP Kept", "No SP Loss"]},
+  {"name": "L3", "zh": "我方无限行动", "px": 152, "text": ["Allies Act Without Limit", "Unlimited Actions", "Endless Actions"]},
+  {"name": "L4", "zh": "经验值倍率", "px": 152, "text": ["EXP Multiplier", "EXP Rate"]},
+  {"name": "L5", "zh": "补给点收入倍率", "px": 152, "text": ["Supply Income Multiplier", "Supply Income Rate", "Income Rate"]},
+  {"name": "L6", "zh": "捕获必定成功", "px": 152, "text": ["Captures Always Succeed", "Sure Capture"]},
+  {"name": "OFF", "zh": "关", "px": 56, "text": ["Off"]},
+  {"name": "ON", "zh": "开", "px": 56, "text": ["On"]},
+  {"name": "M1", "zh": "1倍", "px": 56, "text": ["x1"]},
+  {"name": "M2", "zh": "2倍", "px": 56, "text": ["x2"]},
+  {"name": "M3", "zh": "3倍", "px": 56, "text": ["x3"]},
+  {"name": "M5", "zh": "5倍", "px": 56, "text": ["x5"]},
+  {"name": "FOOT", "zh": "B键返回", "px": 108, "text": ["B: Back"]},
+  {"name": "FOOT2", "zh": "存档时保存", "px": 104, "text": ["Kept When You Save", "Kept on Save"]}
+ ]
+}

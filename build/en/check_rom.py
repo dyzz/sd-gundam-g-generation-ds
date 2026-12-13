@@ -43,6 +43,8 @@ literals, the atlas cells, the stage files and the char-DB.
                     (322 -> 323, b38 -> b39): its id, name and series read back as laid out ({01}
                     blanks, two-byte cells), last pen + 12 within the budget (EV / series 104 px,
                     character 88, unit 112), <= one code per 8 px
+  en_images         every structured image-label table (atlas / settings / save-load) in the ROM
+                    equals its English rebuild; every label English, within its box
   en_events         every English event entry (data/zh/event_text.json span): one 0x15 page of
                     the Simplified length; each row inline or a pointer line ([u32 in pool B
                     below the stage-title fragment, no 00 byte][0x01 pads]00, the pool row
@@ -602,6 +604,20 @@ def main(argv=None) -> int:
                     fail("en_gallery", f"{meta_f} record {i}: id {rid}"); continue
                 gal_read(bank, name_off, kind, rid, gal[kind][str(rid)])
                 gal_read(bank, series_off, "series", r["series_id"], gal["series"][r["series_id"]])
+
+    # ---- image text: every structured label table rebuilt the same way, no label left Simplified
+    res["en_images"] = []
+    sys.path.insert(0, str(REPO / "build/en"))
+    import image_text as IT
+    img_files, img_chosen = IT.build_structured(face, jrom)
+    for f, data in img_files.items():
+        if bytes(rom.getFileByName(f)) != data:
+            fail("en_images", f"{f} differs from its English rebuild")
+    for k, (zh, en, w, room) in img_chosen.items():
+        if w > room or any(ord(c) > 0x7E for c in en):
+            fail("en_images", f"{k}: {en!r} {w} px in {room}")
+    if img_chosen != lay.get("image_labels"):
+        fail("en_images", "the labels differ from the build's layout")
 
     # ---- event text: each entry one 0x15 page of the Simplified length, rows inline or pointer
     # lines into pool B (the briefing hook's rule), read back as laid out

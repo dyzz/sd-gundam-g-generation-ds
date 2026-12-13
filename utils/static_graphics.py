@@ -25,6 +25,26 @@ from dataclasses import dataclass
 ATLAS_CELL = 12
 ATLAS_CELL_BYTES = 36
 
+#: The English build sets this: label text -> 12 rows of 0 / 1 (stroke) / 2 (shadow) of any
+#: width, drawn whole in place of the per-character atlas cells (repaint_atlas_text,
+#: settings_graphics, save_load_graphics). None: the atlas cells, as always.
+TEXT_RENDERER = None
+
+
+def text_glyphs(text: str, atlas: bytes, char_slots: dict, where: str):
+    """([(x offset, rows, slot)], width) of one label's lettering"""
+    if TEXT_RENDERER is not None:
+        rows = TEXT_RENDERER(text)
+        return [(0, rows, None)], (len(rows[0]) if rows else 0)
+    out = []
+    for i, char in enumerate(text):
+        try:
+            slot = int(char_slots[char])
+        except KeyError as exc:
+            raise ValueError(f"{where}: no two-byte atlas slot for {char!r}") from exc
+        out.append((i * ATLAS_CELL, _atlas_cell(atlas, slot), slot))
+    return out, len(text) * ATLAS_CELL
+
 
 def _u16(data: bytes, offset: int) -> int:
     return struct.unpack_from("<H", data, offset)[0]
@@ -403,10 +423,11 @@ def repaint_atlas_text(
             or sample_y + clear_height > tile_map.height
         ):
             raise ValueError(f"{where}: clear rectangle/sample is out of bounds")
+        glyphs, text_width = text_glyphs(text, atlas, char_slots, where)
         if (
             x < clear_x
             or y < clear_y
-            or x + len(text) * ATLAS_CELL > clear_x + clear_width
+            or x + text_width > clear_x + clear_width
             or y + ATLAS_CELL > clear_y + clear_height
         ):
             raise ValueError(f"{where}: atlas text does not fit its clear rectangle")
@@ -457,13 +478,8 @@ def repaint_atlas_text(
                 if canvas[target_y][target_x] in erase:
                     canvas[target_y][target_x] = background
 
-        for char_index, char in enumerate(text):
-            try:
-                slot = int(char_slots[char])
-            except KeyError as exc:
-                raise ValueError(f"{where}: no two-byte atlas slot for {char!r}") from exc
-            pixels = _atlas_cell(atlas, slot)
-            origin_x = x + char_index * ATLAS_CELL
+        for offset, pixels, slot in glyphs:
+            origin_x = x + offset
             for glyph_y, row in enumerate(pixels):
                 for glyph_x, value in enumerate(row):
                     target_x = origin_x + glyph_x

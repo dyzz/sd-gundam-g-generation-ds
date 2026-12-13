@@ -361,6 +361,20 @@ def _draw_label(
         canvas[y][x0:x1] = [background] * (x1 - x0)
 
     text = label["text"]
+    if static_graphics.TEXT_RENDERER is not None:
+        glyphs, text_width = static_graphics.text_glyphs(text, atlas, char_slots, where)
+        rows = glyphs[0][1]
+        if text_width > x1 - x0 or len(rows) > y1 - y0:
+            raise ValueError(f"{where}: {text!r} does not fit its box")
+        target_x = x0 + (0 if label.get("align") == "left" else (x1 - x0 - text_width) // 2)
+        target_y = y0 + (y1 - y0 - static_graphics.ATLAS_CELL) // 2
+        for glyph_y, row in enumerate(rows):
+            for glyph_x, value in enumerate(row):
+                if value == 1:
+                    canvas[target_y + glyph_y][target_x + glyph_x] = stroke
+                elif value == 2:
+                    canvas[target_y + glyph_y][target_x + glyph_x] = shadow
+        return x0, y0, x1, y1
     try:
         slots = [int(char_slots[char]) for char in text]
     except KeyError as exc:

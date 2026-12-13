@@ -70,22 +70,16 @@ def _draw_text(
 ) -> None:
     width = len(canvas[0])
     height = len(canvas)
+    glyphs, text_width = static_graphics.text_glyphs(text, atlas, char_slots, where)
     text_box = (
         x,
         y,
-        x + len(text) * static_graphics.ATLAS_CELL,
+        x + text_width,
         y + static_graphics.ATLAS_CELL,
     )
     _assert_bounds(text_box, width=width, height=height, where=where)
-    for char_index, char in enumerate(text):
-        try:
-            slot = int(char_slots[char])
-        except KeyError as exc:
-            raise ValueError(
-                f"{where}: no committed atlas slot for {char!r}"
-            ) from exc
-        glyph = static_graphics.atlas_cell(atlas, slot)
-        origin_x = x + char_index * static_graphics.ATLAS_CELL
+    for offset, glyph, slot in glyphs:
+        origin_x = x + offset
         for glyph_y, row in enumerate(glyph):
             for glyph_x, value in enumerate(row):
                 if value == 1:
@@ -249,7 +243,7 @@ def _paint_button(
     for row_index, row in enumerate(frame_rows):
         canvas[y + row_index][x:x + width] = row
 
-    text_width = len(text) * static_graphics.ATLAS_CELL
+    text_width = static_graphics.text_glyphs(text, atlas, char_slots, where)[1]
     if text_width > width:
         raise ValueError(
             f"{where}: {text!r} is {text_width}px wide; button is {width}px"

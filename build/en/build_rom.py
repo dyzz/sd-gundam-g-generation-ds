@@ -294,6 +294,28 @@ def load_labels(face) -> dict[int, tuple[int, str, int, int]]:
     return out
 
 
+def load_cheat_page(face, zarm9: bytes) -> dict[int, tuple[int, str, int, int]]:
+    """the QoL cave's 金手指 strings (data/en/cheat_page.json) as mode0 label sites: s_str is
+    found by the Simplified label addresses, in its own order"""
+    from utils import arm9_layout as AL
+    doc = json.loads((EN / "cheat_page.json").read_text())
+    pool = RAM + AL.ATLAS_TAIL_LABELS_BAND[0]
+    zh = {e["cheat_page"]: pool + int(e["offset"], 16)
+          for e in json.loads((ZH / "placements/atlas_tail_labels.json").read_text())["entries"]
+          if "cheat_page" in e}
+    table = b"".join(struct.pack("<I", zh[s["name"]]) for s in doc["strings"])
+    at = zarm9.find(table)
+    if at < 0 or zarm9.find(table, at + 1) >= 0:
+        raise SystemExit("cheat page: the cave's s_str table is not found once")
+    out = {}
+    for k, s in enumerate(doc["strings"]):
+        t = next((c for c in s["text"] if label_fits(face, 0, c, s["px"], doc["codes"])), None)
+        if t is None:
+            raise SystemExit(f"cheat page {s['name']}: no candidate fits {s['px']} px")
+        out[at + 4 * k] = (0, t, s["px"], doc["codes"])
+    return out
+
+
 COND_TABLE, COND_PX, COND_CODES = 0x16A418, 200, 18   # g_CondTexts; OpInfo_DrawText lines
 COND_WRAP = (COND_PX - 8, COND_CODES - 2)   # wrapped with room for the cell restriction to re-split
 
@@ -677,6 +699,7 @@ def build(args, held: dict[str, dict]) -> dict:
     sites.update(load_id_summaries(face))
     sites.update(load_ui_names(face, jrom))
     labels = load_labels(face)
+    labels.update(load_cheat_page(face, bytes(zrom.arm9)))
     conds = load_conditions(face)
     part_names, part_caps = load_parts(face)
     gallery = load_gallery(face)
@@ -1230,6 +1253,14 @@ def build(args, held: dict[str, dict]) -> dict:
     if over:
         raise SystemExit(f"{len(over)} bios over the load buffer:\n  " + "\n  ".join(over))
 
+    # ---- image text: the structured label tables, relettered in English (build/en/image_text.py)
+    sys.path.insert(0, str(REPO / "build/en"))
+    import image_text as IT
+    img_files, img_layout = IT.build_structured(face, jrom)
+    for f, data in img_files.items():
+        zrom.setFileByName(f, data)
+    stats["image_labels"] = len(img_layout)
+
     # ---- ID cut-in quotes (1dc.bin) and their offset table
     q = json.loads((ZH / "files/battle/cutin_quotes.json").read_text())
     bank, offs, cut_report = bytearray(), [], {}
@@ -1366,6 +1397,7 @@ def build(args, held: dict[str, dict]) -> dict:
         "team": team_layout,
         "system_lists": sys_layout,
         "events": ev_report, "pool_b_used": len(pool),
+        "image_labels": img_layout,
         "bios": {f: {str(i): pages for i, pages in sorted(recs.items())} for f, recs in bio_layout.items()},
         "gallery": {kind: {str(i): [t, T.label_units(face, t, 0)] for i, (t, _c) in sorted(g.items())}
                     for kind, g in gallery.items()},

@@ -519,6 +519,35 @@ from `work/stages` (the fork's JP decoder reads 捉 as 抑 + `{00}` there).
   from the next pool string (seen in the emulator). Inline rows use macros.
 * `en_dict.live_entries` leaves English event spans out of the script-library scan.
 
+## Image text (structured label tables)
+
+`data/en/image_text.json` reletters the 38 graphics files whose Simplified labels are
+semantic tables: 35 `atlas_graphics` (hub menus, breadcrumbs, tabs, badges, sort buttons),
+`settings_graphics` 3e3 / 3e4 and the save / load container c34; 158 labels.
+
+* **Same builders.** `build/en/image_text.py` copies each Simplified table, swaps every label
+  text for the first English candidate that fits its box, and runs the fork's own writer on the
+  JP file. `utils.static_graphics.TEXT_RENDERER` (None in the Simplified build, which stays byte
+  identical) makes the three writers letter a label whole: MuzaiPixel 12 px, stroke 1 and the JP
+  shadow 2 (right, below, below-right), English advances instead of 12 px cells.
+* **Room.** A label takes its clear rectangle (descriptions: from their pen x; settings buttons:
+  the 26 px face; save / load: the narrowest copy). `left` keeps breadcrumbs on their box's left
+  edge; `merge` joins 38f's per-glyph boxes. A word up to 2 px over loses them from letter gaps
+  of 2+ px (`\x01` marks in the layout), so a blank column stays for its shadow.
+* **Tiles.** Repacked files keep their tile capacity. 3b6 (hangar tabs) had one tile too many:
+  `limit` 24 keeps every word off the tabs' shared right column (Buy / Sell / Fix / Mod / Tune /
+  Scrap). The Simplified tile-count and hash fingerprints are dropped from the English copies.
+* **Fixes.** 433's dim breadcrumb also clears index 6 (`label_set`), which the Simplified text
+  used to cover. 3e4's 通常 / 高速 buttons (same hanzi, left Japanese by the Simplified build)
+  get English groups (`add`).
+
+## Cheat page
+
+The Simplified patch's 金手指 page (QoL cave, `data/patches/qol/cheat.c`) draws 17 strings
+through its `s_str` table with `Text_DrawStringMain` (mode0). `data/en/cheat_page.json` gives
+each its English and room; `build_rom.load_cheat_page` finds `s_str` by the Simplified label
+addresses and re-aims each entry as a UI label site (gate `en_labels`).
+
 ## Gates
 
 `build/en/check_rom.py` reads everything back from the built ROM:
@@ -540,6 +569,7 @@ from `work/stages` (the fork's JP decoder reads 捉 as 抑 + `{00}` there).
 | `en_gallery` | the 54 EV titles (440 → 43f) and every character / unit library record (322 → 323, b38 → b39): id, name and series read back as laid out (`{01}` blanks, two-byte cells), last pen + 12 within the budget, ≤ one code per 8 px |
 | `en_bios` | both bio loader literals load to 0x06410000; every record through both offset tables reads back, by `Prof_DrawBioPage`'s own scan, as its laid-out pages (macros expanded), lines ≤ 216 px / 18 codes, ≤ 6 a page; sentinel and size word match the file |
 | `en_events` | every English event entry: one `0x15` page of the Simplified length, rows inline or pointer lines into pool B (no 00 byte in the address, 0x01 pads, macro-free pool row), read back as laid out, ≤ 216 px / 32 codes |
+| `en_images` | every structured image-label file (atlas / settings / save-load) in the ROM equals its English rebuild; every label is English (ASCII) and within its room, as laid out |
 | `en_lists` | 44a / b40 (through their ARM9 offset tables) and b74: every English entry reads back as laid out (`{01}` blanks, two-byte cells), last pen + 12 and codes within its list's budget |
 | `en_conditions` | every `g_CondTexts` word: pointer below 0x02190000, both lines read back as laid out, two-byte cells, each line ≤ 200 px / 18 codes |
 | `en_labels` | every re-aimed UI label site: pointer below 0x02190000, reads back as its laid-out units (two-byte cells and 0x01 blanks), last cell's pen x + 12 and the code count within that site's budget, by the ROM's own advance table |
@@ -583,7 +613,9 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 ## Not yet English
 
-* image text (graphics files, OBJ / pack / sprite / italic labels).
+* image text drawn by the fork's generators: OBJ / pack-menu / sprite / italic-title labels,
+  icon glyphs (the CAPT badge), 42d / 478 / 48a, 4d5;
+* 350 `todo` dialogue lines (about 150 real lines the recomp lacks).
 
 Each of these needs its own pass, because each surface has its own width.
 
