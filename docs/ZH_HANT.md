@@ -197,7 +197,12 @@ The five failures are gates written for the Simplified edition:
   開 間 機 …, as the Simplified edition does for 上 下 中;
 * `unit_tests`.
 
-Image text (title menu, BackStage tiles, italic titles) is still the Simplified drawing.
+Image text (title menu, BackStage tiles, italic titles) is still the Simplified drawing, with
+one exception: the in-combat force table (478) shows 戰艦 / 我軍 / 友軍 / 敵軍. Pass 2 runs
+`build/zh_hant/make_force_hud.py` once the atlas is final. It redraws the Simplified glyphs
+from the clone's own atlas cells at the same places and re-encodes the file into its 55 tiles.
+The ROM build then warns that 478's hash differs from the Simplified manifest, as it does for
+the other redrawn files.
 
 ## Hong Kong edition
 
