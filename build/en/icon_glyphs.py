@@ -50,8 +50,13 @@ MICRO = {  # 3 x 5 capitals
 }
 
 
-def _rows(spec: str) -> list[list[bool]]:
-    return [[c == "#" for c in r] for r in spec.split("|")]
+# pict colours (BG palette 0x46B, the icon rows): '#' 0xE pale yellow (the stroke), '+' 0xD amber,
+# '*' 0xC orange (the JP inner shade), 'r' 0xB red, 'w' 0xF white; the outline 0xA is drawn around
+INK = {"#": 0xE, "+": 0xD, "*": 0xC, "r": 0xB, "w": 0xF}
+
+
+def _rows(spec: str) -> list[list[int]]:
+    return [[INK.get(c, 0) for c in r] for r in spec.split("|")]
 
 
 def micro(text: str) -> list[list[bool]]:
@@ -81,10 +86,10 @@ def _fit(mask, w, h, where):
     if mw > w or mh > h:
         raise ValueError(f"{where}: English {mw}x{mh} does not fit {w}x{h}")
     ox, oy = (w - mw) // 2, (h - mh + 1) // 2
-    out = [[False] * w for _ in range(h)]
+    out = [[0] * w for _ in range(h)]
     for y, r in enumerate(mask):
         for x, v in enumerate(r):
-            out[oy + y][ox + x] = v
+            out[oy + y][ox + x] = (STROKE if v is True else v) or 0
     return out
 
 
@@ -113,7 +118,8 @@ def _jp_mask(canvas, x, y, w, h):
 
 
 def _replace(canvas, x, y, new, where):
-    """clear the box to its background, draw ``new`` (bool rows) as strokes, redo the outline"""
+    """clear the box to its background, draw ``new`` (index rows, 0 = none) as ink, redo the outline
+    around the ink and every stroke the ring touches"""
     h, w = len(new), len(new[0])
     H, W = len(canvas), len(canvas[0])
     glyph = {0xA, 0xD} | {v for v in range(16) if _stroke(v)}
@@ -122,16 +128,20 @@ def _replace(canvas, x, y, new, where):
         around = Counter(canvas[yy][xx] for xx in range(max(0, x - 4), min(W, x + w + 4))
                          if canvas[yy][xx] not in glyph)
         bg[yy] = around.most_common(1)[0][0] if around else 0
+    ink = set()
     for r in range(h):
         for c in range(w):
-            canvas[y + r][x + c] = STROKE if new[r][c] else bg[y + r]
+            canvas[y + r][x + c] = new[r][c] or bg[y + r]
+            if new[r][c]:
+                ink.add((x + c, y + r))
+    inked = lambda xx, yy: (xx, yy) in ink or _stroke(canvas[yy][xx])
     for yy in range(max(0, y - 1), min(H, y + h + 1)):
         for xx in range(max(0, x - 1), min(W, x + w + 1)):
             v = canvas[yy][xx]
             inside = y <= yy < y + h and x <= xx < x + w
-            if _stroke(v) or not (inside or v in (0xA, 0xD)):
+            if inked(xx, yy) or not (inside or v in (0xA, 0xD)):
                 continue
-            near = any(0 <= yy + a < H and 0 <= xx + b < W and _stroke(canvas[yy + a][xx + b])
+            near = any(0 <= yy + a < H and 0 <= xx + b < W and inked(xx + b, yy + a)
                        for a in (-1, 0, 1) for b in (-1, 0, 1))
             canvas[yy][xx] = OUTLINE if near else bg[yy]
 
@@ -157,17 +167,33 @@ def _glyphs(jrom, doc, fonts):
     return out
 
 
+class _English(tuple):
+    """an English glyph in generate_icon_glyphs.GLYPHS: index rows plus the columns it adds left"""
+    left = 0
+
+
+_zh_replace = G._replace
+
+
+def _pack_replace(canvas, x, y, mask, style="outline"):
+    if isinstance(mask, _English):
+        return _replace(canvas, x - mask.left, y, [list(r) for r in mask], "pack icon")
+    return _zh_replace(canvas, x, y, mask, style)
+
+
 def register(jrom, fonts) -> dict[str, str]:
-    """English pairs in generate_icon_glyphs.GLYPHS for the pack buttons' icon pass:
-    {Simplified key: English key} for every Simplified glyph with an English twin of its size"""
+    """English pairs in generate_icon_glyphs.GLYPHS for the pack buttons' icon pass (which then
+    draws them through ``_pack_replace``): {Simplified key: English key} for every Simplified glyph
+    with an English twin"""
     doc = json.loads(EN_DOC.read_text(encoding="utf-8"))
     keys = {}
+    G._replace = _pack_replace
     for key, jp, new, pad, _ in _glyphs(jrom, doc, fonts):
-        if pad != (0, 0):
-            continue
         for zkey, (zjp, _) in list(G.GLYPHS.items()):
             if zjp == jp and not zkey.startswith("EN "):
-                G.GLYPHS["EN " + key] = (jp, tuple(tuple(r) for r in new))
+                en = _English(tuple(r) for r in new)
+                en.left = pad[0]
+                G.GLYPHS["EN " + key] = (jp, en)
                 keys[zkey] = "EN " + key
     return keys
 
@@ -186,7 +212,8 @@ def build(jrom, fonts: dict[str, str], en_file) -> tuple[dict[str, bytes], dict]
             for x, y in places.get(name, []):       # a copy whose ring touches a neighbour
                 if _jp_mask(canvas, x, y, len(mask[0]), len(mask)) != mask:
                     raise ValueError(f"{name} {key}: not at {x},{y}")
-                spots.append((x, y))
+                if (x, y) not in spots:
+                    spots.append((x, y))
             for x, y in spots:
                 _replace(canvas, x - left, y, new, f"{name} {key}")
                 counts[key] = counts.get(key, 0) + 1
@@ -210,7 +237,8 @@ def build(jrom, fonts: dict[str, str], en_file) -> tuple[dict[str, bytes], dict]
             for r in range(y1 - y0):            # the frame's shading stays where no letter is
                 for c in range(x1 - x0):
                     v = canvas[y0 + r][x0 + c]
-                    canvas[y0 + r][x0 + c] = b["stroke"] if m[r][c] else (
+                    canvas[y0 + r][x0 + c] = (b["stroke"] if m[r][c] is True or m[r][c] == STROKE
+                                              else m[r][c]) if m[r][c] else (
                         b["face"] if v == b["stroke"] else v)
             counts[b["en"]] = 1
         for target, (bx, by, bw, bh), source in G.BADGES:  # 戦闘 / マップ from the English 38d

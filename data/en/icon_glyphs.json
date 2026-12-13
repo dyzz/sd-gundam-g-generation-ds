@@ -1,5 +1,5 @@
 {
- "what": "English for the outlined icon glyphs (build/en/icon_glyphs.py). src: resource, x, y, w, h of the JP glyph (its 0xC/0xE stroke mask is searched in every target); pict: pictogram rows (# stroke), centred; big: MuzaiPixel 12 px capitals. Weapon rows: small gun = solid (B = beam), burst / crosshair / clip = attack / accuracy / ammo, bullet / sword + 1 / 3 = shooting / melee hitting one / three, arc = indirect; chevrons = evade, hourglass = wait, star = all-round; ID badges burst / shield / dots = attack / defence / other.",
+ "what": "English for the outlined icon glyphs (build/en/icon_glyphs.py). src: resource, x, y, w, h of the JP glyph (its 0xC/0xE stroke mask is searched in every target); pict: pictogram rows (# stroke), centred; big: MuzaiPixel 12 px capitals. Weapon rows: small gun = solid (B = beam), burst / crosshair / clip = attack / accuracy / ammo, bullet / sword + 1 / 3 = shooting / melee hitting one / three, MAP (16 px, the weapon rows' type mark of indirect weapons) / map pin (8 px) = indirect; chevrons = evade, hourglass = wait, star = all-round; ID badges burst / shield / dots = attack / defence / other.",
  "targets": [
   "37c",
   "380",
@@ -163,13 +163,12 @@
     11
    ],
    "pict": [
-    ".###..",
-    "#...#.",
-    "#...#.",
-    "#..###",
-    "#...#.",
-    "#.....",
-    "#....."
+    ".###.",
+    "#...#",
+    "#.#.#",
+    "#...#",
+    ".#.#.",
+    "..#.."
    ]
   },
   {
@@ -253,7 +252,27 @@
    "pict": [
     "##.##.##",
     "##.##.##"
-   ]
+   ],
+   "places": {
+    "474": [
+     [
+      163,
+      3
+     ]
+    ],
+    "496": [
+     [
+      171,
+      19
+     ]
+    ],
+    "421": [
+     [
+      123,
+      19
+     ]
+    ]
+   }
   },
   {
    "key": "万 (16px)",
@@ -307,13 +326,15 @@
     11
    ],
    "pict": [
-    "..#####....",
-    ".#.....#...",
-    "#.......#..",
-    "#.......#..",
-    "#.....#####",
-    "#......###.",
-    "#.......#.."
+    "#...#.###.###",
+    "##.##.#.#.#.#",
+    "#.#.#.###.###",
+    "#...#.#.#.#..",
+    "#...#.#.#.#.."
+   ],
+   "pad": [
+    1,
+    1
    ]
   },
   {
@@ -376,28 +397,6 @@
     ".#...#...",
     "#...#...."
    ]
-  },
-  {
-   "key": "ID 他",
-   "src": [
-    "421",
-    123,
-    19,
-    8,
-    11
-   ],
-   "pict": [
-    "##.##.##",
-    "##.##.##"
-   ],
-   "places": {
-    "474": [
-     [
-      163,
-      3
-     ]
-    ]
-   }
   }
  ],
  "captain": "CAPT",
