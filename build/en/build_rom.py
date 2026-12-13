@@ -1306,6 +1306,10 @@ def build(args, held: dict[str, dict]) -> dict:
     sp_files, sp_layout = SP.build(jrom, image_fonts(args), obj_files["426.bin"])
     for f, data in sp_files.items():
         zrom.setFileByName(f, data)
+    import icon_glyphs as IG
+    ig_files, ig_layout = IG.build(jrom, image_fonts(args), lambda f: bytes(zrom.getFileByName(f)))
+    for f, data in ig_files.items():
+        zrom.setFileByName(f, data)
     import title_menu as TM
     tm_files, tm_layout = TM.build(jrom, image_fonts(args))
     for f, data in tm_files.items():
@@ -1461,6 +1465,7 @@ def build(args, held: dict[str, dict]) -> dict:
         "bg_menus": bg_layout,
         "sprite_labels": sp_layout,
         "title_menu": tm_layout,
+        "icon_glyphs": ig_layout,
         "italic_titles": it_layout,
         "bios": {f: {str(i): pages for i, pages in sorted(recs.items())} for f, recs in bio_layout.items()},
         "gallery": {kind: {str(i): [t, T.label_units(face, t, 0)] for i, (t, _c) in sorted(g.items())}

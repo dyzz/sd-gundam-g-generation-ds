@@ -643,6 +643,13 @@ def main(argv=None) -> int:
             fail("en_images", f"{f} differs from its English title-menu rebuild")
     if json.loads(json.dumps(tm_layout)) != lay.get("title_menu"):
         fail("en_images", "the title-menu words differ from the build's layout")
+    import icon_glyphs as IG
+    ig_files, ig_layout = IG.build(jrom, image_fonts(args), lambda f: bytes(rom.getFileByName(f)))
+    for f, data in ig_files.items():
+        if bytes(rom.getFileByName(f)) != data:
+            fail("en_images", f"{f} differs from its English icon rebuild")
+    if json.loads(json.dumps(ig_layout)) != lay.get("icon_glyphs"):
+        fail("en_images", "the icon glyphs differ from the build's layout")
     import italic_titles as IT2
     it_files, it_layout = IT2.build(jrom, image_fonts(args))
     for f, data in it_files.items():

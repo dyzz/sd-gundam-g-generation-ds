@@ -169,6 +169,8 @@ def build(jrom, zarm9: bytearray, fonts: dict[str, str]) -> tuple[dict[str, byte
 
     # ---- packed buttons
     spec = json.loads((ZH / "pack_menu_labels.json").read_text(encoding="utf-8"))
+    import icon_glyphs as IG                # the weapon icons as pictograms (icon_glyphs.json)
+    icon_keys = IG.register(jrom, fonts)
     out = {}
     for name, entry in spec["files"].items():
         jp = bytes(jrom.getFileByName(name))
@@ -176,7 +178,7 @@ def build(jrom, zarm9: bytearray, fonts: dict[str, str]) -> tuple[dict[str, byte
         _, _, stock = M.load(jp, src)
         entry = dict(entry, labels=entry["labels"] + doc.get("pack_extra", {}).get(name, []))
         en = _english_labels(entry, stock, doc["pack"][name], face, fonts, name)
-        en["icons"] = {}
+        en["icons"] = {icon_keys[k]: n for k, n in entry.get("icons", {}).items()}
         en.pop("append_chars", None)
         try:
             data = P.build(name, en, jp, b"", {})

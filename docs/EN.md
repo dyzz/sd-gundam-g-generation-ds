@@ -544,7 +544,7 @@ semantic tables: 35 `atlas_graphics` (hub menus, breadcrumbs, tabs, badges, sort
 ## OBJ banners and pop-ups
 
 `build/en/obj_text.py` with `data/en/obj_labels.json` reletters eight sprite files: the phase
-banner 4a2 (PLAYER / ENEMY / ALLY / THIRD + PHASE) and TURN 4a1, the 撃破 copy 426 (DOWN!!),
+banner 4a2 (PLAYER / ENEMY / ALLY / OTHER + PHASE) and TURN 4a1, the 撃破 copy 426 (DOWN!!),
 HIT! / CRITICAL!! 217, HP HEAL 313, the map pop-ups 31f (SP DOWN, MOVE LOCK, ID LOCK, MERCY,
 FULL EVADE), the hub R-tab 431 (Dev. Tree) and the status-mark plates 476 (bgres).
 
@@ -577,6 +577,19 @@ FULL EVADE), the hub R-tab 431 (Dev. Tree) and the status-mark plates 476 (bgres
   Back, PRESS START; BGM / SE keep their art). The face under the text is the per-pixel
   commonest non-text index over all buttons (the bar: per column); fill 15, ring 1. Tiles two
   buttons share are unshared first (100 tiles, inserted before the palettes).
+
+## Icon glyphs
+
+`build/en/icon_glyphs.py` + `data/en/icon_glyphs.json` (proposal, under review with the owner):
+the 8 / 16 px outlined icons of the weapon rows, status and battle sheets (37c 380 385 421 474
+496 49f) become pictograms: small gun = solid (B stays), burst / crosshair / clip = attack /
+accuracy / ammo, bullet / sword + 1 / 3 = shooting / melee on one / three targets, arc arrow =
+indirect, chevrons / hourglass / star = evade / wait / all-round, ID badges burst / shield /
+dots. Each JP glyph is found by its 0xC / 0xE stroke mask (one-pixel ring clear of strokes,
+`places` where a neighbour touches it), the box is cleared to the row's background and the
+outline redrawn as the 8-neighbour ring. Also: 艦長 → CAPT (388 / 380 / 45b), 380's category
+badges, its 戦闘 / マップ block copied from the English 38d, the 登場作品 caption → Series
+(43c / 443), and the pack buttons' icons (215 / 488) through `register`.
 
 ## Bold italic titles
 
@@ -684,8 +697,8 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 ## Not yet English
 
-* image text drawn by the fork's other generators: icon glyphs (the CAPT badge, weapon
-  marks), 478 / 48a, 4d5;
+* image text drawn by the fork's other generators: 478 / 48a, 4d5; two unidentified glyphs of
+  the icon sheets (380 x137, 421 x121) keep their JP pixels;
 * 350 `todo` dialogue lines (about 150 real lines the recomp lacks).
 
 Each of these needs its own pass, because each surface has its own width.
