@@ -761,7 +761,79 @@
     "font": "pixel8",
     "face_rows": "auto"
    }
-  }
+  },
+  "211.bin": {
+   "25": {
+    "en": [
+     "ATTACK",
+     "Attack"
+    ],
+    "room": [
+     10,
+     62
+    ],
+    "area": [
+     9,
+     2,
+     63,
+     14
+    ],
+    "face_rows": "auto"
+   },
+   "27": {
+    "en": [
+     "CANCEL",
+     "Cancel",
+     "Stop"
+    ],
+    "room": [
+     9,
+     41
+    ],
+    "area": [
+     8,
+     2,
+     42,
+     14
+    ],
+    "face_rows": "auto"
+   }
+  },
+  "316.bin": {
+   "2": {
+    "en": [
+     "Shoot"
+    ],
+    "room": [
+     10,
+     37
+    ],
+    "area": [
+     9,
+     1,
+     38,
+     13
+    ],
+    "face_rows": "auto"
+   },
+   "3": {
+    "en": [
+     "Melee"
+    ],
+    "room": [
+     10,
+     37
+    ],
+    "area": [
+     9,
+     1,
+     38,
+     13
+    ],
+    "face_rows": "auto"
+   }
+  },
+  "212.bin": {}
  },
  "pack_extra": {
   "488.bin": [
@@ -888,6 +960,20 @@
    "避 (16px)": 1,
    "命": 1,
    "万 (16px b)": 2
+  },
+  "211.bin": {
+   "攻": 2,
+   "命": 4,
+   "実": 1,
+   "防": 1,
+   "他 (b)": 1
+  },
+  "212.bin": {
+   "間 (16px)": 1,
+   "待 (16px)": 1,
+   "ID Atk": 1,
+   "ID Def": 1,
+   "ID Spc": 1
   }
  },
  "pack_files": {
@@ -929,6 +1015,108 @@
       8,
       3,
       48,
+      13
+     ],
+     "draw": []
+    }
+   ]
+  },
+  "211.bin": {
+   "what": "Long-range attack confirmation (cmd_F BtlLongRangeAsk, 0x211 panel): 攻撃開始 / 中止 buttons (parts 25-26, 27-28 share tiles) and the weapon / ID icons.",
+   "first_part": 2,
+   "last_part": 38,
+   "palette_indices": {
+    "stroke": 15,
+    "shadow": 2
+   },
+   "background_parts": {
+    "72x2": [
+     25
+    ],
+    "48x2": [
+     27
+    ]
+   },
+   "icons": {},
+   "labels": [
+    {
+     "part": 25,
+     "jp": "攻撃開始",
+     "zh": "攻撃開始",
+     "background": "72x2",
+     "clear": [
+      9,
+      2,
+      63,
+      14
+     ],
+     "draw": []
+    },
+    {
+     "part": 27,
+     "jp": "中止",
+     "zh": "中止",
+     "background": "48x2",
+     "clear": [
+      8,
+      2,
+      42,
+      14
+     ],
+     "draw": []
+    }
+   ]
+  },
+  "212.bin": {
+   "what": "Long-range result screen (cmd_F, 0x212 panel): the 間 / 待 marks and the three ID badges (parts 12-16).",
+   "first_part": 2,
+   "last_part": 16,
+   "palette_indices": {
+    "stroke": 15,
+    "shadow": 2
+   },
+   "background_parts": {},
+   "icons": {},
+   "labels": []
+  },
+  "316.bin": {
+   "what": "Team-attack quote tabs (bsc_C, 0x316): 射撃 / 近接 (parts 2, 3).",
+   "first_part": 2,
+   "last_part": 3,
+   "palette_indices": {
+    "stroke": 15,
+    "shadow": 2
+   },
+   "background_parts": {
+    "40x2": [
+     2,
+     3
+    ]
+   },
+   "icons": {},
+   "labels": [
+    {
+     "part": 2,
+     "jp": "射撃",
+     "zh": "射撃",
+     "background": "40x2",
+     "clear": [
+      9,
+      1,
+      38,
+      13
+     ],
+     "draw": []
+    },
+    {
+     "part": 3,
+     "jp": "近接",
+     "zh": "近接",
+     "background": "40x2",
+     "clear": [
+      9,
+      1,
+      38,
       13
      ],
      "draw": []

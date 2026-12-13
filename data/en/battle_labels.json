@@ -1,5 +1,5 @@
 {
- "what": "Battle-screen image text: the force-HUD faction table (478, engine-B BG), the terrain legend (48a, OBJ) and the event-EXP pop-up (4d5, OBJ). Drawn by build/en/battle_labels.py from the JP files; widths are the surfaces' own (row label 16 px: x 160 on is one tile shared by the three rows, header 29 px, legend sprite 16 px).",
+ "what": "Battle-screen image text: the force-HUD faction table (478, engine-B BG), the terrain legend (48a, OBJ) and the event-EXP pop-up (4d5, OBJ). Drawn by build/en/battle_labels.py from the JP files; widths are the surfaces' own (row label 16 px: x 160 on is one tile shared by the three rows, header 29 px, legend sprite 16 px). 320: the special-defense names over a unit (bsc_D), names as ui_names spdef:*; 270 tiles at most (loaded at tile 0x2F2).",
  "faction_table": {
   "file": "478.bin",
   "fill": 15,
@@ -189,5 +189,79 @@
     "shade": null
    }
   ]
+ },
+ "spdef_labels": {
+  "file": "320.bin",
+  "tile_budget": 270,
+  "labels": {
+   "2": {
+    "jp": "完全回避",
+    "en": "Perfect Evasion"
+   },
+   "3": {
+    "jp": "I・フィールド",
+    "en": "I-Field"
+   },
+   "4": {
+    "jp": "月光蝶",
+    "en": "Moonlight Butterfly"
+   },
+   "5": {
+    "jp": "分身",
+    "en": "Afterimage"
+   },
+   "6": {
+    "jp": "光の翼",
+    "en": "Wings of Light"
+   },
+   "7": {
+    "jp": "バイオフィールド",
+    "en": "Bio Field"
+   },
+   "8": {
+    "jp": "ビームコート",
+    "en": "Beam Coat"
+   },
+   "9": {
+    "jp": "FFバリア",
+    "en": "FF Barrier"
+   },
+   "10": {
+    "jp": "フェイズシフト装甲",
+    "en": "Phase Shift Armor"
+   },
+   "11": {
+    "jp": "トランスフェイズ装甲",
+    "en": "Trans Phase Armor"
+   },
+   "12": {
+    "jp": "ABCマント",
+    "en": "ABC Mantle"
+   },
+   "13": {
+    "jp": "DG細胞",
+    "en": "DG Cells"
+   },
+   "14": {
+    "jp": "P・ディフェンサー",
+    "en": "Planet Defenser"
+   },
+   "15": {
+    "jp": "TP装甲/Gパンツァー",
+    "en": "TP Armor/G Panzer"
+   },
+   "16": {
+    "jp": "レルム・D",
+    "en": "Realm Defense"
+   },
+   "17": {
+    "jp": "ラミネート装甲",
+    "en": "Laminated Armor"
+   },
+   "18": {
+    "jp": "チーム防護",
+    "en": "Team Guard"
+   }
+  }
  }
 }

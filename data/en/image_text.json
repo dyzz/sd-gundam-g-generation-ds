@@ -271,7 +271,37 @@
     "Idle"
    ]
   },
-  "files": {},
+  "files": {
+   "46a": {
+    "搭載中": [
+     "Aboard",
+     "Loaded"
+    ],
+    "未行動": [
+     "Ready"
+    ],
+    "行動済": [
+     "Done",
+     "Moved"
+    ],
+    "撃破": [
+     "Downed",
+     "Lost",
+     "KO"
+    ],
+    "退却": [
+     "Retreat",
+     "Fled"
+    ]
+   },
+   "3ac": {
+    "完成!!": [
+     "Complete!",
+     "Done!!",
+     "Done!"
+    ]
+   }
+  },
   "merge": {
    "38f": [
     [
@@ -427,6 +457,111 @@
        "width": 36,
        "height": 12,
        "sample_x": 17
+      }
+     }
+    ]
+   },
+   "46a": {
+    "file": "46a.bin",
+    "what": "Map unit-list status tags (mui_G, 0x46A): 搭載中 / 未行動 / 行動済 / 撃破 / 退却, 16 px apart (the first in stroke 0xE / shadow 1). The Simplified left it JP.",
+    "format": "atlas_graphics",
+    "repack_tiles": true,
+    "palette_indices": {
+     "stroke": 15,
+     "shadow": 2
+    },
+    "labels": [
+     {
+      "text": "搭載中",
+      "x": 3,
+      "y": 2,
+      "clear": {
+       "x": 3,
+       "y": 2,
+       "width": 37,
+       "height": 12,
+       "sample_x": 40,
+       "fill": "row"
+      },
+      "palette_indices": {
+       "stroke": 14,
+       "shadow": 1
+      }
+     },
+     {
+      "text": "未行動",
+      "x": 3,
+      "y": 18,
+      "clear": {
+       "x": 3,
+       "y": 18,
+       "width": 37,
+       "height": 12,
+       "sample_x": 40,
+       "fill": "row"
+      }
+     },
+     {
+      "text": "行動済",
+      "x": 3,
+      "y": 34,
+      "clear": {
+       "x": 3,
+       "y": 34,
+       "width": 37,
+       "height": 12,
+       "sample_x": 40,
+       "fill": "row"
+      }
+     },
+     {
+      "text": "撃破",
+      "x": 3,
+      "y": 50,
+      "clear": {
+       "x": 3,
+       "y": 50,
+       "width": 37,
+       "height": 12,
+       "sample_x": 40,
+       "fill": "row"
+      }
+     },
+     {
+      "text": "退却",
+      "x": 3,
+      "y": 66,
+      "clear": {
+       "x": 3,
+       "y": 66,
+       "width": 37,
+       "height": 12,
+       "sample_x": 40,
+       "fill": "row"
+      }
+     }
+    ]
+   },
+   "3ac": {
+    "file": "3ac.bin",
+    "what": "Hangar development-complete badge 完成!! (bs_E, 0x3AC; flat two-colour). The Simplified left it JP.",
+    "format": "atlas_graphics",
+    "repack_tiles": true,
+    "palette_indices": {
+     "stroke": 8,
+     "shadow": null
+    },
+    "labels": [
+     {
+      "text": "完成!!",
+      "x": 13,
+      "y": 10,
+      "clear": {
+       "x": 13,
+       "y": 10,
+       "width": 33,
+       "height": 13,
+       "sample_x": 12
       }
      }
     ]

@@ -374,7 +374,9 @@ def repaint_atlas_text(
     ``clear.fill = "diagonal"`` rebuilds erased pixels along the face's '/'
     streaks instead of copying the sample column; ``clear.fill = "column"``
     takes the most common non-ink value of the pixel's own column inside the
-    clear rows (faces with a left-to-right gradient).
+    clear rows (faces with a left-to-right gradient); ``clear.fill = "row"``
+    the most common non-ink value of its own row inside the clear columns
+    (top-to-bottom gradients whose colours include an ink index).
     """
     canvas, tile_map = decode_index_canvas(source)
     original_canvas = [row[:] for row in canvas]
@@ -434,10 +436,22 @@ def repaint_atlas_text(
 
         diagonal = clear.get("fill") == "diagonal"
         column = clear.get("fill") == "column"
+        by_row = clear.get("fill") == "row"
         for target_y in range(clear_y, clear_y + clear_height):
             background_y = sample_y + target_y - clear_y
             background = canvas[background_y][sample_x]
-            if background in erase:
+            if by_row:
+                kept = [original_canvas[target_y][xx]
+                        for xx in range(clear_x, clear_x + clear_width)
+                        if original_canvas[target_y][xx] not in erase]
+                if not kept:            # a row whose face is the shadow index itself
+                    kept = [original_canvas[target_y][xx]
+                            for xx in range(clear_x, clear_x + clear_width)
+                            if original_canvas[target_y][xx] != stroke_index]
+                if not kept:
+                    raise ValueError(f"{where}: row {target_y} has no background pixel")
+                background = max(set(kept), key=lambda v: (kept.count(v), -v))
+            elif background in erase:
                 raise ValueError(
                     f"{where}: background sample ({sample_x}, {background_y}) "
                     f"uses text index {background}"

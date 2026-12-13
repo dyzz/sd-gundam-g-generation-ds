@@ -675,8 +675,16 @@ its writer), the buttons as one or more hand-drawn masks per label (drop shadow 
   待 避 万 and the three ID badges, with their exact match counts).
 * **Buttons the Simplified kept JP.** `map_command_extra` adds 交信 → Talk and 全体 → All to the
   command menu table; `pack_extra` adds 215's 回避 → EVADE; `pack_files` adds a whole table for
-  4d7 (ID select: 戻る → BACK, 取り消し → CANCEL). image_text.json `tables` likewise adds 398
-  (未配属 → Reserve, the formation pilot badge).
+  4d7 (ID select: 戻る → BACK, 取り消し → CANCEL), 211 (long-range attack confirmation: 攻撃開始 /
+  中止 → ATTACK / Cancel, plus its icons through `pack_icons`), 212 (long-range result: icons only)
+  and 316 (team-attack tabs: 射撃 / 近接 → Shoot / Melee). image_text.json `tables` likewise adds
+  398 (未配属 → Reserve, the formation pilot badge), 46a (map unit-list tags 搭載中 / 未行動 / 行動済
+  / 撃破 / 退却 → Aboard / Ready / Done / Downed / Retreat; `clear.fill = "row"`, a new
+  `static_graphics` fill for top-to-bottom gradients whose first row is the shadow index) and
+  3ac (hangar 完成!! → Done!!). icon_glyphs.json adds 38c (BackStage 攻 / 防 / 他 badges → ATK /
+  DEF / SPC) and 475 (the ID badges) to its targets; battle_labels.py redraws 320, the
+  special-defence names over a unit (names as ui_names `spdef:*`, tile set rebuilt within the
+  270 tiles from 0x2F2).
 
 ## Cheat page
 
@@ -753,6 +761,12 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 `work/en/layout.json` holds every block's pages, the slot map and the plates.
 
 ## Not yet English
+
+An audit on 2026-12-13 compared every NitroFS file of the JP, Simplified and English images:
+no file keeps Simplified bytes, and every BG canvas, packed button set and UI OBJ bank that
+all three leave identical was rendered and read. What stays JP on purpose: the title screen's
+copyright line (42c) and attack-animation kanji (b72 石破天驚); the mecha / ship sprite banks
+hold no text.
 
 * two unidentified glyphs of the icon sheets (380 x137, 421 x121) keep their JP pixels; the
   icon pictograms await the pixel-art pass (`docs/EN-ICONS.md`);

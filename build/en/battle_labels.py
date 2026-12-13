@@ -18,7 +18,10 @@
   row in the EXP letters' own fill and outline colours by build/generate_event_exp_label.py's
   ``paint``.
 
-The Simplified build draws its own versions of these three files (data/zh/files/graphics/); the
+* 320.bin, the special-defense names over a unit (完全回避, Iフィールド ... チーム防護; the
+  Simplified left it JP): ``spdef_labels``, every part redrawn and the tile set rebuilt.
+
+The Simplified build draws its own versions of the first three files (data/zh/files/graphics/); the
 English build starts again from the JP bytes.
 """
 from __future__ import annotations
@@ -137,11 +140,77 @@ def event_exp(jrom, fonts, doc) -> tuple[bytes, dict]:
     return bytes(tiles), {doc["jp"] + "EXP": doc["en"] + " EXP"}
 
 
+def spdef_labels(jrom, fonts: dict[str, str], spec: dict) -> tuple[bytes, dict]:
+    """320.bin, the special-defense / evasion names shown over a unit in battle (bsc_D
+    BtlScene_ShowSpDefLabel): one 13 x 2 cell BG part each, loaded at tile 0x2F2, so the whole
+    set has 0x400 - 0x2F2 = 270 tiles. Every part is redrawn: the word (MuzaiPixel 12 px ink)
+    in the JP row gradient (index = row + 1, clamped to 4..14) inside a 1 px ring of index 1,
+    centred on the fewest whole cells, centred in the part, on one baseline. The tiles are rebuilt from scratch
+    (blank tile 0, duplicates shared) and every part block rewritten raw in place."""
+    import struct
+    import generate_pack_labels as P
+    from utils import map_command_menu as M
+    sys.path.insert(0, str(REPO / "build" / "en"))
+    import image_text as IT
+    face = IT.T.Face(fonts["pixel12"])
+    jp = bytes(jrom.getFileByName(spec["file"]))
+    table = struct.unpack_from("<I", jp, 0)[0]
+    last = (len(jp) - table) // 4 - 1
+    src = P.source_contract(jp, 2, last)
+    _, parts, _ = M.load(jp, src)
+    words = {int(k): v for k, v in spec["labels"].items()}
+    if sorted(words) != sorted(parts):
+        raise SystemExit(f"320: labels {sorted(words)} != parts {sorted(parts)}")
+    tiles, index = [bytes(32)], {bytes(32): 0}
+    out = bytearray(jp)
+    layout = {}
+    for i, (w, h, values) in sorted(parts.items()):
+        if (w, h) != (13, 2):
+            raise SystemExit(f"320 part {i}: {w}x{h}")
+        ink = [[v == 1 for v in r] for r in IT.label_rows(face, words[i]["en"])]
+        rows = [y for y, r in enumerate(ink) if any(r)]
+        width = max(x for r in ink for x, v in enumerate(r) if v) + 1
+        cells = (width + 2 + 7) // 8
+        if cells > 13:
+            raise SystemExit(f"320 part {i}: {words[i]['en']!r} is {width} px")
+        x0 = (13 - cells) // 2 * 8 + (cells * 8 - width - 2) // 2 + 1
+        ref = [y for y, r in enumerate(IT.label_rows(face, "Ag")) if 1 in r]   # one baseline
+        y0 = 8 - (ref[0] + ref[-1] + 1) // 2
+        if rows[0] + y0 < 1 or rows[-1] + y0 > 14:
+            raise SystemExit(f"320 part {i}: {words[i]['en']!r} leaves rows 1-14")
+        px = [[0] * 104 for _ in range(16)]
+        for y in rows:
+            for x in range(width):
+                if ink[y][x]:
+                    px[y0 + y][x0 + x] = min(14, max(4, y0 + y + 1))
+        for y in range(16):
+            for x in range(104):
+                if not px[y][x] and any(0 <= y + dy < 16 and 0 <= x + dx < 104 and px[y + dy][x + dx] > 1
+                                        for dy in (-1, 0, 1) for dx in (-1, 0, 1)):
+                    px[y][x] = 1
+        new = []
+        for c, value in enumerate(values):
+            cx, cy = c % 13 * 8, c // 13 * 8
+            tile = bytes(px[cy + y][cx + 2 * k] | px[cy + y][cx + 2 * k + 1] << 4
+                         for y in range(8) for k in range(4))
+            if tile not in index:
+                index[tile] = len(tiles)
+                tiles.append(tile)
+            new.append(value & 0xF000 | index[tile])
+        at = struct.unpack_from("<I", jp, table + 4 * i)[0]
+        struct.pack_into("<BBH26H", out, at, 13, 2, 0, *new)
+        layout[i] = [words[i]["jp"], words[i]["en"], width]
+    if len(tiles) > spec["tile_budget"]:
+        raise SystemExit(f"320: {len(tiles)} tiles > {spec['tile_budget']}")
+    layout["tiles"] = len(tiles)
+    return P.store_chars("320.bin", bytes(out), src, b"".join(tiles), append=False), layout
+
+
 def build(jrom, fonts: dict[str, str]) -> tuple[dict[str, bytes], dict]:
     doc = json.loads(EN_DOC.read_text(encoding="utf-8"))
     files, layout = {}, {}
     for key, fn in (("faction_table", faction_table), ("terrain_legend", terrain_legend),
-                    ("event_exp", event_exp)):
+                    ("event_exp", event_exp), ("spdef_labels", spdef_labels)):
         data, lay = fn(jrom, fonts, doc[key])
         files[doc[key]["file"]] = data
         layout[doc[key]["file"][:-4]] = lay
