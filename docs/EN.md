@@ -46,6 +46,16 @@ data/en/characters.json      one entry per char-DB record (cid)
   agree). `no_line` marks the two command-only blocks (STG03_2 0xa6d0, STGFB1 0x2311): they stay
   `todo` and keep their bytes. Replacing a whole mixed block would drop its commands without an
   error, so a new mixed block must get `text_at` before it gets text.
+* **Script edits with a line.** The Simplified files 520 more mixed blocks as `"kind": "script"`
+  (its byte-relocation records), and their lines are Simplified too: the build used to apply
+  them as they are, so these lines read in Chinese. A pointer may start up to four bytes before
+  such a block (`13 [81 | 15 33 02]`, its first bytes a separate 1-byte edit). The import gives
+  each one whose bytes before the line are the JP bytes an entry with `text_at`
+  (`import_recomp.script_line`); all 520 are in the recomp. `zh_line: [start, end]` marks the 3
+  STG98 script edits whose Simplified rewrote JP subroutine calls into a gasp of its own
+  (`00 00 15 啊、啊…… 00 00`): the build keeps the Simplified bytes around the span and puts the
+  English line in it. Gate `en_stage_left` fails on any dialogue / script edit that still
+  carries a Simplified line and is not a `todo` entry.
 * The recomp tables are read with `csv.QUOTE_NONE`: a field may start with `"` (the 『』 inner
   voices), and the default dialect took such a field as quoted and dropped its quotes (806
   lines, fixed 2026-12-13). Weapon names whose JP has no brackets drop the recomp's quotes.
@@ -66,7 +76,8 @@ turned out to be mixed blocks the recomp has (now drafted through `text_at`), an
 written by hand (`claude`): lines the recomp lacks, the STG98 epilogues and test-stage labels,
 and the developer placeholders (`（適当なセリフ）` → "(Placeholder line)"). Five stay `todo`:
 the two `no_line` blocks and three broken developer strings (STGX6A_2 0x1025 / 0x240c,
-STGXXB 0x2c03). All 562 names are drafted.
+STGXXB 0x2c03). All 562 names are drafted. Also on 2026-12-13: the 520 script-edit lines above
+(drafted from the recomp) and the 3 STG98 gasps (`claude`).
 
 ## Glyphs
 
@@ -350,8 +361,12 @@ stat label).
   is the save list and the battle / map headers (mode0). Its tightest reader is the
   operation-info header, x 0x58 to the turn number at 0xC0, so ≤ 104 px / 10 codes. 14
   titles use their short form there ("OYW Nightmare"). +0x20 is the chapter card (mode1,
-  centred, ≤ 240 px / 20 codes). The stage-number prefixes (+0x0C / +0x1C) keep the
-  Simplified digits.
+  centred, ≤ 240 px / 20 codes). The stage-number prefixes (+0x0C / +0x1C; the decomp's
+  `infoTitleShort` +0x10 and `subtitle` +0x20, the table starting 4 bytes earlier at 0x0217555C)
+  are English labels too, all 202 sites: the Simplified kept 前 / 后 there ("03后"), so the halves
+  read 03-1 / 03-2, 15A-1 / 15A-2, 19B-1 / 19B-2, X1-1 / X1-2. Readers: the map header and the
+  save list draw ≤ 4 codes in 32 px (x 0x38 to the title at 0x58), the title card prints
+  "STAGE %s" in a 120 px window (budget 48 px / 4 codes, the JP's widest prefix).
 * Title cards centre at 0x80 − 6 × codes, so English titles sit a few pixels left of centre.
 
 ## Win / lose conditions
@@ -674,6 +689,7 @@ addresses and re-aims each entry as a UI label site (gate `en_labels`).
 | `en_atlas_cells` | each English slot draws its cell, and its table byte is the cell's width |
 | `en_dict` | no kept text reaches a macro entry (live set recomputed from the built ROM, never larger than the Simplified ROM's); every live entry keeps its offset and bytes; every macro reads back as its phrase; English rows reference macros only |
 | `en_dialogue_rows` | every laid-out block is in its stage file; every row, with macros expanded through the ROM's own dictionary, reads back as its laid-out text, is ≤ 216 px (by the ROM's own table) and ≤ 32 codes; ≤ 2 rows a page |
+| `en_stage_left` | no dialogue / script edit keeps a Simplified line unless it is a `todo` entry |
 | `en_choices` | option count equals the JP's, each in `0C … 0D`, each ≤ 192 px |
 | `en_cutins` | 1dc.bin matches its offset table and size word; every English record reads back as its rows; pages fit `msg[0x40]`; records ≤ 255 B |
 | `en_iddetails` | every map-menu detail read through DETAIL_OFFTAB (macros expanded) equals its lines; ≤ 3 lines, each ≤ 208 px and ≤ 32 codes |
@@ -698,11 +714,12 @@ Base: the Simplified ROM from fork `98f7d66`.
 
 **Dialogue:**
 * all 101 stages are English;
-* 25,989 of 26,339 dialogue lines in 26,150 pages, 169 blocks split;
+* 26,334 of 26,339 dialogue lines and the 523 script-edit lines, 26,857 blocks in 27,020 pages,
+  171 blocks split;
 * the 8 choices keep their option count;
 * 5 lines are `todo` and keep their Simplified bytes (two command-only blocks, three broken
   developer strings);
-* 1,761 dictionary macros; largest stage `_STG21A` at 77,689 B.
+* 1,779 dictionary macros; largest stage `_STG21A` at 77,774 B.
 
 **Cells:** 130 one-byte and 839 two-byte; 754 multi-letter cells allowed.
 

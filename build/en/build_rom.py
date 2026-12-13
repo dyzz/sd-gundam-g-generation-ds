@@ -148,6 +148,23 @@ def load_heads() -> dict[tuple[str, int], int]:
     return heads
 
 
+def load_zh_lines() -> dict[tuple[str, int], tuple[int, int]]:
+    """(stage, block offset) -> [start, end) of the line inside the Simplified bytes, for the 3
+    STG98 "script" edits whose Simplified rewrote JP subroutine calls into a line of its own: the
+    Simplified bytes around the line are kept, the line becomes English"""
+    out = {}
+    for p in sorted((EN / "stages").glob("_STG*.json")):
+        for e in json.loads(p.read_text())["entries"]:
+            if "zh_line" in e:
+                out[(p.stem, int(e["key"].split("=")[1].rstrip("]"), 16))] = tuple(e["zh_line"])
+    return out
+
+
+#: edit kinds whose line the English replaces ("script": a mixed block the Simplified filed as
+#: script, data/en entries with text_at or zh_line)
+TEXT_KINDS = ("dialogue", "script")
+
+
 def load_cutins() -> dict[int, str]:
     doc = json.loads((EN / "cutins.json").read_text())["entries"]
     return {int(e["key"].split("=")[1].rstrip("]")): T.normalize(e["text"])
@@ -562,13 +579,20 @@ def layout_block(face: T.Face, raw: bytes, text: str):
 
 def lay_out_all(face, jrom, stages, plates):
     out, errors = {}, []
-    heads = load_heads()
+    heads, zh_lines = load_heads(), load_zh_lines()
     for src in sorted((ZH / "stages").glob("_STG*.json")):
         en = stages.get(src.stem, {})
         jp = jrom.getFileByName(src.stem + ".bin")
         for e in json.loads(src.read_text())["edits"]:
             off = int(e["jp_offset"], 16)
-            if e["kind"] != "dialogue" or off not in en:
+            if e["kind"] not in TEXT_KINDS or off not in en:
+                continue
+            if (src.stem, off) in zh_lines:
+                a, b = zh_lines[(src.stem, off)]
+                try:
+                    out[(src.stem, off)] = layout_block(face, bytes.fromhex(e["zh_hex"])[a:b], en[off])
+                except ValueError as x:
+                    errors.append(f"{src.stem} 0x{off:X}: {x}")
                 continue
             start = heads.get((src.stem, off), off)
             if not off <= start < off + e["jp_len"] or jp[start] != 0x15:
@@ -596,7 +620,7 @@ def free_one_byte(arm9: bytes, jrom, english: set[tuple[str, int]]) -> list[int]
     gone = set()
     for src in (ZH / "stages").glob("_STG*.json"):
         for e in json.loads(src.read_text())["edits"]:
-            if e["kind"] == "dialogue" and (src.stem, int(e["jp_offset"], 16)) in english:
+            if e["kind"] in TEXT_KINDS and (src.stem, int(e["jp_offset"], 16)) in english:
                 gone.add(bytes.fromhex(e["zh_hex"]))
     expand = capacity._expanders(arm9)[1]
     drawn: set[int] = set()
@@ -1382,7 +1406,7 @@ def build(args, held: dict[str, dict]) -> dict:
     # ---- stage files
     per_stage, report_blocks = {}, {}
     overflow = {}
-    heads = load_heads()
+    heads, zh_lines = load_heads(), load_zh_lines()
     for src in sorted((ZH / "stages").glob("_STG*.json")):
         if src.stem in held:
             stats["dialogue"] += sum(e["kind"] == "dialogue" for e in json.loads(src.read_text())["edits"])
@@ -1393,15 +1417,23 @@ def build(args, held: dict[str, dict]) -> dict:
         mine = {}
         for e in sd["edits"]:
             key = (src.stem, int(e["jp_offset"], 16))
-            if e["kind"] != "dialogue":
+            if e["kind"] == "script" and key in blocks:
+                stats["script_lines"] += 1
+            elif e["kind"] != "dialogue":
                 continue
-            stats["dialogue"] += 1
+            else:
+                stats["dialogue"] += 1
             if key not in blocks:
                 stats["kept_zh"] += 1
                 continue
             kind, pages, lead = blocks[key]
             off = int(e["jp_offset"], 16)
-            blob = bytearray(jp[off:heads.get(key, off)])   # a mixed block's live commands
+            zh_span = zh_lines.get(key)
+            if zh_span:          # the Simplified's own line: its bytes around it are kept
+                zb = bytes.fromhex(e["zh_hex"])
+                blob = bytearray(zb[:zh_span[0]])
+            else:
+                blob = bytearray(jp[off:heads.get(key, off)])   # a mixed block's live commands
             if kind == "choice":
                 blob += b"\x15" + b"".join(b"\x0c" + enc(p[0], limit=T.ROW_CODES - 2) + b"\x0d\0"
                                          for p in pages) + b"\0"
@@ -1415,11 +1447,16 @@ def build(args, held: dict[str, dict]) -> dict:
                 stats["pages"] += len(pages)
                 stats["split"] += len(pages) > 1
             stats["english"] += 1
+            if zh_span:
+                blob += zb[zh_span[1]:]
             e["zh_hex"] = blob.hex()
             mine[f"{src.stem}@{e['jp_offset']}"] = {"kind": kind, "pages": pages, "lead": lead,
                                                      "hex": blob.hex()}
             if key in heads:                        # the kept command bytes before the line
                 mine[f"{src.stem}@{e['jp_offset']}"]["head"] = heads[key] - off
+            if zh_span:
+                mine[f"{src.stem}@{e['jp_offset']}"].update(
+                    zh_head=zb[:zh_span[0]].hex(), zh_tail=zb[zh_span[1]:].hex())
         sd.pop("built_size", None)
         stage_text.STAGE_BUFFER_SIZE, buf = 0x40000, stage_text.STAGE_BUFFER_SIZE
         try:

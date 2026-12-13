@@ -5,7 +5,7 @@
 
 Sources, in order:
   * stage dialogue: recomp local/i18n/work/stages/<STG>.tsv (id = jp_offset, or the line start
-    ``text_at`` of a mixed block, see ``text_at``), then
+    ``text_at`` of a mixed block, see ``text_at`` and ``script_line``), then
     content/locales/en/stages/<STG>.tsv (offset = jp_offset or jp_offset + 1), then any other
     block anywhere with the same Japanese bytes (the route-end messages repeat in every stage);
   * names: work/names.tsv pilot rows, by cid, then by the Japanese name;
@@ -78,6 +78,42 @@ def text_at(raw: bytes, off: int) -> int | None | str:
     return off + k if k < len(raw) else "none"
 
 
+def script_line(jp: bytes, off: int, e: dict) -> int | None:
+    """the JP offset of the line in a Simplified "script" edit that carries Simplified text, else
+    None. 520 such edits are mixed blocks too: pointer commands ``13 <u32> xx yy`` (the first
+    opcode may sit up to four bytes before the edit, its first bytes a separate 1-byte edit), then the line
+    from the 0x15 after the last of them to the block end. Only an edit whose bytes before that
+    0x15 are the JP bytes counts (the Simplified changed the line only)."""
+    zh = bytes.fromhex(e["zh_hex"])
+    if not any(b >= 0xE0 for b in zh) or e["jp_len"] < 6:
+        return None
+    n = e["jp_len"]
+    ptrs = [i for i in range(-4, n - 5) if jp[off + i] == 0x13
+            and STAGE_RAM_BASE <= int.from_bytes(jp[off + i + 1:off + i + 5], "little") < STAGE_RAM_BASE + STAGE_SPAN]
+    if not ptrs:
+        return None
+    k = ptrs[-1] + 6
+    while k < n and jp[off + k] != 0x15:
+        k += 1
+    if k >= n or zh[:k] != bytes(jp[off:off + k]) or not any(b >= 0xE0 for b in zh[k:]):
+        return None
+    return off + k
+
+
+def zh_line(e: dict) -> tuple[int, int] | None:
+    """[start, end) of the line in a Simplified "script" edit that rewrote JP commands into a
+    line of its own (3 in STG98: subroutine calls became ``00 00 15 <line> 00 00``): the build
+    keeps the Simplified bytes around it and replaces the line only"""
+    zh = bytes.fromhex(e["zh_hex"])
+    for i in range(len(zh) - 3):
+        if zh[i] == 0x15 and (i == 0 or zh[i - 2:i] == b"\0\0") and zh[i + 1] >= 0xE0:
+            k = i + 1
+            while k + 1 < len(zh) and zh[k:k + 2] != b"\0\0":
+                k += 2 if zh[k] >= 0xE0 else 1
+            return (i, k + 2) if zh[k:k + 2] == b"\0\0" else None
+    return None
+
+
 def save(path: Path, doc: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
@@ -92,8 +128,9 @@ def merge(old: dict | None, fresh: list[dict]) -> tuple[list[dict], list[str]]:
         if p and p["status"] in KEEP:
             if p["jp_sha256"] != e["jp_sha256"]:
                 stale.append(e["key"])
-            if "text_at" in e:          # derived from the JP bytes, not a hand choice
-                p["text_at"] = e["text_at"]
+            for k in ("text_at", "zh_line"):   # derived from the bytes, not a hand choice
+                if k in e:
+                    p[k] = e[k]
             out.append(p)
         else:
             out.append(e)
@@ -109,11 +146,19 @@ def build_stages(jrom, recomp: Path) -> dict[Path, dict]:
         work, content = stage_sources(recomp, stem)
         entries = []
         for e in json.loads(src.read_text())["edits"]:
-            if e["kind"] != "dialogue":
-                continue
             off = int(e["jp_offset"], 16)
+            span = None
+            if e["kind"] == "script":
+                head = script_line(jp, off, e)
+                if head is None and any(b >= 0xE0 for b in bytes.fromhex(e["zh_hex"])):
+                    span = zh_line(e)
+                if head is None and span is None:
+                    continue
+            elif e["kind"] != "dialogue":
+                continue
             raw = bytes(jp[off:off + e["jp_len"]])
-            head = text_at(raw, off)
+            if e["kind"] == "dialogue":
+                head = text_at(raw, off)
             en, origin = work.get(off) or (work.get(head) if isinstance(head, int) else None), \
                 "recomp:work"
             if not en:
@@ -123,6 +168,8 @@ def build_stages(jrom, recomp: Path) -> dict[Path, dict]:
             ent = {"key": f"edits[jp_offset={e['jp_offset']}]", "jp_sha256": sha(raw),
                    "status": "draft" if en else "todo", "origin": origin if en else "",
                    "text": en or ""}
+            if span:
+                ent["zh_line"] = list(span)
             if head == "none":
                 ent["no_line"] = True
             elif head:

@@ -13,6 +13,8 @@ literals, the atlas cells, the stage files and the char-DB.
   en_dialogue_rows  every English row, macros expanded through the ROM's own dictionary,
                     reads back as its laid-out text: <= 216 px by the ROM's own advance
                     table, <= 32 codes; <= 2 rows a page; every block is in its stage file
+  en_stage_left     every Simplified dialogue / script edit with a two-byte line is laid out in
+                    English (or is a todo entry of data/en/stages)
   en_dict           macro entries are free (no kept text reaches them, recomputed from this
                     ROM), every live entry keeps its offset and bytes, every macro reads
                     back as its phrase, and English rows reference macros only
@@ -213,14 +215,20 @@ def main(argv=None) -> int:
                 fail("en_stage_cap", f"{stem} {len(files[stem])} B")
         raw = bytes.fromhex(blk["hex"])
         head = blk.get("head", 0)
-        if head:   # a mixed block: JP commands, then the line; the build relocates their pointers
+        if "zh_head" in blk:   # a Simplified line of its own (STG98): its bytes around the line are kept
+            zh_h, zh_t = bytes.fromhex(blk["zh_head"]), bytes.fromhex(blk["zh_tail"])
+            if not (raw.startswith(zh_h) and raw.endswith(zh_t)) or raw not in files[stem]:
+                fail("en_dialogue_rows", f"{key}: block with the kept Simplified bytes not in the stage file")
+                continue
+            raw = raw[len(zh_h):len(raw) - len(zh_t)]
+        elif head:   # a mixed block: JP commands, then the line; the build relocates their pointers
             o = int(off, 16)
             jhead = bytes(jrom.getFileByName(stem + ".bin")[o:o + head])
             if raw[:head] != jhead:
                 fail("en_dialogue_rows", f"{key}: the kept head is not the JP command bytes")
             raw, f, ok, at = raw[head:], files[stem], False, -1
-            jfile = bytes(jrom.getFileByName(stem + ".bin"))   # i = the opcode, may be at o - 1
-            ptr = [i for i in range(-1, head - 4) if jfile[o + i] == 0x13 and STAGE_RAM <= int.from_bytes(
+            jfile = bytes(jrom.getFileByName(stem + ".bin"))   # i = the opcode, may be at o - 4 .. o - 1
+            ptr = [i for i in range(-4, head - 4) if jfile[o + i] == 0x13 and STAGE_RAM <= int.from_bytes(
                 jfile[o + i + 1:o + i + 5], "little") < STAGE_RAM + STG_CAP]
             while (at := f.find(raw, at + 1)) >= head:
                 got = f[at - head:at]
@@ -269,6 +277,21 @@ def main(argv=None) -> int:
                 fail("en_dialogue_rows", f"{key}: reads back {text!r}, laid out {w!r}")
     for k in sorted(seen - set(macros)):
         fail("en_dict", f"English rows reference entry {k}, not a macro")
+
+    # ---- Simplified text left in the stage files: every dialogue / script edit that carries a
+    # two-byte Simplified line is laid out in English, or is a todo entry of data/en/stages
+    res["en_stage_left"] = []
+    todo = {f"{f.stem}@{e['key'].split('=')[1].rstrip(']')}"
+            for f in (REPO / "data/en/stages").glob("_STG*.json")
+            for e in json.loads(f.read_text())["entries"] if e["status"] == "todo"}
+    for f in sorted((REPO / "data/zh/stages").glob("_STG*.json")):
+        for e in json.loads(f.read_text())["edits"]:
+            zb = bytes.fromhex(e["zh_hex"])
+            k = f"{f.stem}@{e['jp_offset']}"
+            if (e["kind"] in ("dialogue", "script") and b"\x15" in zb
+                    and any(b >= 0xE0 for b in zb[zb.index(b"\x15"):])
+                    and k not in lay["blocks"] and k not in todo):
+                fail("en_stage_left", f"{k} ({e['kind']}) keeps its Simplified bytes")
 
     # ---- ID cut-ins: the offset table read back from the ROM
     res["en_cutins"] = []
