@@ -1,5 +1,5 @@
 {
- "what": "English for the BG menu art (build/en/bg_menus.py): the START menu / turn-end prompt / yes-no (ARM9 battle_system_menu), the unit command buttons (ARM9 map_command_menu) and the packed buttons of data/zh/pack_menu_labels.json. A label: en (string or candidates), room [x0, x1] the word must stay in, font pixel12 (MuzaiPixel) or pixel8 (Fusion Pixel 8 px); centred on the Japanese ink.",
+ "what": "English for the BG menu art (build/en/bg_menus.py): the START menu / turn-end prompt / yes-no (ARM9 battle_system_menu), the unit command buttons (ARM9 map_command_menu) and the packed buttons of data/zh/pack_menu_labels.json. A label: en (string or candidates), room [x0, x1] the word must stay in, font pixel12 (MuzaiPixel) or pixel8 (Fusion Pixel 8 px); centred on the Japanese ink. map_command_extra: unit command buttons the Simplified kept as JP art (交信, 全体), as Simplified-style labels; pack_icons: per pack file, the icon_glyphs.json keys the Simplified kept (攻 命 弾 射 近 全 待 避 万 and the ID badges) and their expected match counts. pack_files: packed resources the Simplified left in JP, in pack_menu_labels form (4d7: the ID select's 戻る / 取り消し).",
  "battle_system": {
   "menu": {
    "end_turn": "End Turn",
@@ -193,6 +193,36 @@
     80,
     16
    ]
+  },
+  "18": {
+   "en": [
+    "Talk"
+   ],
+   "room": [
+    16,
+    48
+   ],
+   "area": [
+    16,
+    0,
+    48,
+    16
+   ]
+  },
+  "60": {
+   "en": [
+    "All"
+   ],
+   "room": [
+    16,
+    48
+   ],
+   "area": [
+    16,
+    0,
+    48,
+    16
+   ]
   }
  },
  "pack": {
@@ -258,9 +288,9 @@
     "clear_more": [
      [
       40,
-      8,
+      7,
       44,
-      16
+      17
      ]
     ],
     "face_rows": "auto"
@@ -272,6 +302,44 @@
      48
     ],
     "font": "pixel8",
+    "face_rows": "auto"
+   },
+   "17": {
+    "en": [
+     "EVADE",
+     "Evade",
+     "EVA"
+    ],
+    "room": [
+     8,
+     40
+    ],
+    "centre": [
+     8,
+     44
+    ],
+    "font": "pixel8",
+    "y": 8,
+    "area": [
+     8,
+     6,
+     40,
+     19
+    ],
+    "clear": [
+     8,
+     6,
+     40,
+     19
+    ],
+    "clear_more": [
+     [
+      40,
+      7,
+      44,
+      17
+     ]
+    ],
     "face_rows": "auto"
    }
   },
@@ -667,6 +735,32 @@
      40
     ]
    }
+  },
+  "4d7.bin": {
+   "18": {
+    "en": [
+     "BACK",
+     "Back"
+    ],
+    "room": [
+     10,
+     46
+    ],
+    "font": "pixel8",
+    "face_rows": "auto"
+   },
+   "20": {
+    "en": [
+     "CANCEL",
+     "Cancel"
+    ],
+    "room": [
+     10,
+     46
+    ],
+    "font": "pixel8",
+    "face_rows": "auto"
+   }
   }
  },
  "pack_extra": {
@@ -723,6 +817,123 @@
     ],
     "draw": []
    }
+  ],
+  "215.bin": [
+   {
+    "part": 17,
+    "jp": "回避",
+    "zh": "回避",
+    "background": "7x3",
+    "clear": [
+     8,
+     6,
+     40,
+     19
+    ],
+    "draw": []
+   }
   ]
+ },
+ "map_command_extra": [
+  {
+   "part": 18,
+   "jp": "交信",
+   "zh": "交信",
+   "background": "9x2",
+   "clear": [
+    17,
+    1,
+    40,
+    15
+   ],
+   "draw": [],
+   "variants": [
+    18,
+    29,
+    42,
+    53
+   ]
+  },
+  {
+   "part": 60,
+   "jp": "全体",
+   "zh": "全体",
+   "background": "9x2",
+   "clear": [
+    17,
+    1,
+    40,
+    15
+   ],
+   "draw": [],
+   "variants": [
+    60,
+    62,
+    64,
+    66
+   ]
+  }
+ ],
+ "pack_icons": {
+  "215.bin": {
+   "ID Atk": 1,
+   "ID Def": 1,
+   "ID Spc": 1,
+   "攻": 1,
+   "弾": 1,
+   "射": 3,
+   "全": 3,
+   "近": 3,
+   "待 (16px)": 1,
+   "避 (16px)": 1,
+   "命": 1,
+   "万 (16px b)": 2
+  }
+ },
+ "pack_files": {
+  "4d7.bin": {
+   "what": "ID command select (pre-battle, top screen): the 戻る and 取り消し buttons (parts 18-19, 20-22).",
+   "first_part": 2,
+   "last_part": 26,
+   "palette_indices": {
+    "stroke": 15,
+    "shadow": 2
+   },
+   "background_parts": {
+    "7x2": [
+     18,
+     20
+    ]
+   },
+   "icons": {},
+   "labels": [
+    {
+     "part": 18,
+     "jp": "戻る",
+     "zh": "戻る",
+     "background": "7x2",
+     "clear": [
+      14,
+      3,
+      42,
+      13
+     ],
+     "draw": []
+    },
+    {
+     "part": 20,
+     "jp": "取り消し",
+     "zh": "取り消し",
+     "background": "7x2",
+     "clear": [
+      8,
+      3,
+      48,
+      13
+     ],
+     "draw": []
+    }
+   ]
+  }
  }
 }

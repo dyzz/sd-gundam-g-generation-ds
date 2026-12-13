@@ -1,5 +1,5 @@
 {
- "about": "English image text. structured: the atlas / settings / save-load label tables (data/zh/files/graphics/*.json), relettered whole in MuzaiPixel 12px with the JP drop shadow by build/en/image_text.py. global maps the Simplified label text to English candidates, longest first; the first that fits the label's box is drawn. files overrides per file (by Simplified text), merge joins the per-glyph boxes of one word (the first box takes the union), left marks breadcrumb labels drawn from their box's left edge, widen gives a label more clear width (px) where the face continues. limit caps a file's label width (px), to keep lettering off a shared tile column; a word up to 2 px over its room loses them from letter gaps of 2+ px (its shadow keeps a blank column). label_set merges fields into a label (by index) before lettering, e.g. clear_indices for old ink the Simplified text used to cover; add appends settings button groups the Simplified build left in Japanese (通常/高速: same hanzi), dropping their preserve_regions.",
+ "about": "English image text. structured: the atlas / settings / save-load label tables (data/zh/files/graphics/*.json), relettered whole in MuzaiPixel 12px with the JP drop shadow by build/en/image_text.py. global maps the Simplified label text to English candidates, longest first; the first that fits the label's box is drawn. files overrides per file (by Simplified text), merge joins the per-glyph boxes of one word (the first box takes the union), left marks breadcrumb labels drawn from their box's left edge, widen gives a label more clear width (px) where the face continues. limit caps a file's label width (px), to keep lettering off a shared tile column; a word up to 2 px over its room loses them from letter gaps of 2+ px (its shadow keeps a blank column). label_set merges fields into a label (by index) before lettering, e.g. clear_indices for old ink the Simplified text used to cover; add appends settings button groups the Simplified build left in Japanese (通常/高速: same hanzi), dropping their preserve_regions. tables adds label tables (same form as data/zh/files/graphics) for files the Simplified left in JP, e.g. 398 未配属.",
  "status": "draft",
  "structured": {
   "global": {
@@ -264,6 +264,11 @@
    "高速": [
     "Fast",
     "High"
+   ],
+   "未配属": [
+    "Unassigned",
+    "Reserve",
+    "Idle"
    ]
   },
   "files": {},
@@ -398,6 +403,32 @@
      3,
      6,
      7
+    ]
+   }
+  },
+  "tables": {
+   "398": {
+    "file": "398.bin",
+    "what": "Unassigned status badge 未配属 (flat two-colour, no shadow; the Simplified left it JP). Same box as 39a 配属済, 80 px lower.",
+    "format": "atlas_graphics",
+    "repack_tiles": true,
+    "palette_indices": {
+     "stroke": 8,
+     "shadow": null
+    },
+    "labels": [
+     {
+      "text": "未配属",
+      "x": 18,
+      "y": 84,
+      "clear": {
+       "x": 18,
+       "y": 84,
+       "width": 36,
+       "height": 12,
+       "sample_x": 17
+      }
+     }
     ]
    }
   }

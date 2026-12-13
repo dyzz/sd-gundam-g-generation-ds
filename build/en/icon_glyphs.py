@@ -190,16 +190,16 @@ def _pack_replace(canvas, x, y, mask, style="outline"):
 def register(jrom, fonts) -> dict[str, str]:
     """English pairs in generate_icon_glyphs.GLYPHS for the pack buttons' icon pass (which then
     draws them through ``_pack_replace``): {Simplified key: English key} for every Simplified glyph
-    with an English twin"""
+    with an English twin; every English glyph is registered as "EN <key>" for bg_menus pack_icons"""
     doc = json.loads(EN_DOC.read_text(encoding="utf-8"))
     keys = {}
     G._replace = _pack_replace
     for key, jp, new, pad, _ in _glyphs(jrom, doc, fonts):
+        en = _English(tuple(r) for r in new)
+        en.left = pad[0]
+        G.GLYPHS["EN " + key] = (jp, en)      # also the glyphs the Simplified kept (pack_icons)
         for zkey, (zjp, _) in list(G.GLYPHS.items()):
             if zjp == jp and not zkey.startswith("EN "):
-                en = _English(tuple(r) for r in new)
-                en.left = pad[0]
-                G.GLYPHS["EN " + key] = (jp, en)
                 keys[zkey] = "EN " + key
     return keys
 

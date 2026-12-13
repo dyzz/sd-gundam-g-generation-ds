@@ -669,7 +669,13 @@ its writer), the buttons as one or more hand-drawn masks per label (drop shadow 
   top and bottom rows repeat one tile, so the word has to sit in its middle row. `face_rows`
   "auto" refills each row with the button's own commonest face colour; `clear_more` adds a
   box (map_command_menu, both new keys unused by the Simplified tables).
-* **Icons** (実 / 単 / 間 weapon marks in 215 / 488) keep their JP art.
+* **Icons.** Packs take icon_glyphs.json glyphs: the Simplified twins (実 / 単 / 間) through the
+  ZH `icons` table, and `pack_icons` adds the glyphs the Simplified kept (215: 攻 命 弾 射 近 全
+  待 避 万 and the three ID badges, with their exact match counts).
+* **Buttons the Simplified kept JP.** `map_command_extra` adds 交信 → Talk and 全体 → All to the
+  command menu table; `pack_extra` adds 215's 回避 → EVADE; `pack_files` adds a whole table for
+  4d7 (ID select: 戻る → BACK, 取り消し → CANCEL). image_text.json `tables` likewise adds 398
+  (未配属 → Reserve, the formation pilot badge).
 
 ## Cheat page
 

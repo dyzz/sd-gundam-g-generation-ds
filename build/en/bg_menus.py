@@ -159,6 +159,7 @@ def build(jrom, zarm9: bytearray, fonts: dict[str, str]) -> tuple[dict[str, byte
 
     # ---- unit command buttons (ARM9)
     mc = json.loads((ZH / "map_command_menu.json").read_text(encoding="utf-8"))
+    mc["labels"] += doc.get("map_command_extra", [])   # the buttons the Simplified kept (交信, 全体)
     _, _, stock = M.load(jarm9, mc["source"])
     en_mc = _english_labels(mc, stock, doc["map_command_menu"], face, fonts, "map command menu")
     g = int(mc["source"]["graphics_offset"], 0)
@@ -172,13 +173,16 @@ def build(jrom, zarm9: bytearray, fonts: dict[str, str]) -> tuple[dict[str, byte
     import icon_glyphs as IG                # the weapon icons as pictograms (icon_glyphs.json)
     icon_keys = IG.register(jrom, fonts)
     out = {}
-    for name, entry in spec["files"].items():
+    files = dict(spec["files"], **doc.get("pack_files", {}))   # + packs the Simplified left JP (4d7)
+    for name, entry in files.items():
         jp = bytes(jrom.getFileByName(name))
         src = P.source_contract(jp, entry["first_part"], entry["last_part"])
         _, _, stock = M.load(jp, src)
         entry = dict(entry, labels=entry["labels"] + doc.get("pack_extra", {}).get(name, []))
         en = _english_labels(entry, stock, doc["pack"][name], face, fonts, name)
         en["icons"] = {icon_keys[k]: n for k, n in entry.get("icons", {}).items()}
+        for k, n in doc.get("pack_icons", {}).get(name, {}).items():   # the icons the Simplified kept
+            en["icons"]["EN " + k] = n
         en.pop("append_chars", None)
         try:
             data = P.build(name, en, jp, b"", {})

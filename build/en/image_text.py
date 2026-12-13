@@ -123,11 +123,11 @@ def english_tables(face: T.Face, doc: dict) -> tuple[dict[str, dict], dict, list
     """the English copy of every structured table, the chosen texts, and what does not fit"""
     st = doc["structured"]
     out, chosen, fails = {}, {}, []
-    for path in sorted(ZH_GFX.glob("*.json")):
-        zt = json.loads(path.read_text(encoding="utf-8"))
+    tables = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(ZH_GFX.glob("*.json"))}
+    tables.update(st.get("tables", {}))     # files the Simplified left in JP, in the same table form
+    for name, zt in sorted(tables.items()):
         if zt.get("format") not in STRUCTURED:
             continue
-        name = path.stem
         t = copy.deepcopy(zt)
         # the Simplified output's fingerprints (tile counts, hashes); capacity is still checked
         t.pop("expected", None)
