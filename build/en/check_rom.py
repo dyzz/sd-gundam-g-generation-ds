@@ -43,6 +43,7 @@ literals, the atlas cells, the stage files and the char-DB.
                     (322 -> 323, b38 -> b39): its id, name and series read back as laid out ({01}
                     blanks, two-byte cells), last pen + 12 within the budget (EV / series 104 px,
                     character 88, unit 112), <= one code per 8 px
+  en_file_sizes     g_FileSizes (0x0216BCD4) matches every resource's length
   en_images         every structured image-label table (atlas / settings / save-load) in the ROM
                     equals its English rebuild; every label English, within its box
   en_events         every English event entry (data/zh/event_text.json span): one 0x15 page of
@@ -123,6 +124,8 @@ def main(argv=None) -> int:
     ap.add_argument("--jp", required=True, type=Path)
     ap.add_argument("--zh-rom", required=True, type=Path)
     ap.add_argument("--muzai", required=True, type=Path)
+    ap.add_argument("--chakra", required=True, type=Path)
+    ap.add_argument("--fusion8", required=True, type=Path)
     ap.add_argument("--report", type=Path, default=REPO / "work/en")
     args = ap.parse_args(argv)
     rom = ndspy.rom.NintendoDSRom.fromFile(str(args.rom))
@@ -618,6 +621,22 @@ def main(argv=None) -> int:
             fail("en_images", f"{k}: {en!r} {w} px in {room}")
     if img_chosen != lay.get("image_labels"):
         fail("en_images", "the labels differ from the build's layout")
+    import obj_text as OB
+    from build_rom import image_fonts
+    obj_files, obj_layout = OB.build(jrom, image_fonts(args))
+    for f, data in obj_files.items():
+        if bytes(rom.getFileByName(f)) != data:
+            fail("en_images", f"{f} differs from its English OBJ rebuild")
+    if json.loads(json.dumps(obj_layout)) != lay.get("obj_labels"):
+        fail("en_images", "the OBJ words differ from the build's layout")
+
+    # en_file_sizes: g_FileSizes holds every resource's real length (else the next load overwrites its tail)
+    res["en_file_sizes"] = []
+    from build_rom import FILE_SIZES, hex_files
+    a9 = bytes(rom.arm9)
+    for n in hex_files(rom):
+        if struct.unpack_from("<I", a9, FILE_SIZES + 4 * int(n[:-4], 16))[0] != len(rom.getFileByName(n)):
+            fail("en_file_sizes", f"{n}: g_FileSizes says {struct.unpack_from('<I', a9, FILE_SIZES + 4 * int(n[:-4], 16))[0]}, the file has {len(rom.getFileByName(n))}")
 
     # ---- event text: each entry one 0x15 page of the Simplified length, rows inline or pointer
     # lines into pool B (the briefing hook's rule), read back as laid out

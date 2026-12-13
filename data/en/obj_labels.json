@@ -1,0 +1,523 @@
+{
+ "about": "English OBJ-bank banners and pop-ups (build/en/obj_text.py). Per bank: style (as data/zh/obj_labels.json: the JP drawing's outline / shadow indices), words: en, anims (each animation that shows the word's tiles; shared tiles are written once per animation with the same pixels), cell (the drawing whose sprite coordinates box uses), box (cleared and relettered), font (banner: Chakra Petch Bold; pixel12: MuzaiPixel; pixel8: Fusion Pixel 8px), cap (cap height, px), align (center / left / right).",
+ "status": "draft",
+ "files": {
+  "4a2.bin": {
+   "what": "Phase banners 自軍/敵軍/友軍/第三軍 攻撃開始: the owner word in each animation's own tiles, PHASE in the 攻撃開始 tiles all four share.",
+   "style": {
+    "smooth_fill": true,
+    "outline": [
+     3
+    ],
+    "shadow": [
+     1,
+     2
+    ],
+    "shadow_offset": [
+     1,
+     1
+    ],
+    "shadow_dither": true,
+    "outline_diagonal": true
+   },
+   "words": [
+    {
+     "jp": "自軍",
+     "en": "PLAYER",
+     "anims": [
+      0
+     ],
+     "cell": 17,
+     "box": [
+      -92,
+      0,
+      -28,
+      32
+     ],
+     "cap": 20
+    },
+    {
+     "jp": "敵軍",
+     "en": "ENEMY",
+     "anims": [
+      1
+     ],
+     "cell": 17,
+     "box": [
+      -92,
+      0,
+      -28,
+      32
+     ],
+     "cap": 20
+    },
+    {
+     "jp": "友軍",
+     "en": "ALLY",
+     "anims": [
+      2
+     ],
+     "cell": 17,
+     "box": [
+      -92,
+      0,
+      -28,
+      32
+     ],
+     "cap": 20
+    },
+    {
+     "jp": "第三軍",
+     "en": "THIRD",
+     "anims": [
+      3
+     ],
+     "cell": 17,
+     "box": [
+      -92,
+      0,
+      -12,
+      32
+     ],
+     "cap": 20
+    },
+    {
+     "jp": "攻撃開始",
+     "en": "PHASE",
+     "anims": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "cell": 17,
+     "box": [
+      -12,
+      0,
+      92,
+      32
+     ],
+     "cap": 20
+    }
+   ]
+  },
+  "4a1.bin": {
+   "what": "Turn banner ターン (italic, one 64x32 sprite; its blank slots get tiles of their own).",
+   "style": {
+    "smooth_fill": true,
+    "outline": [
+     3
+    ],
+    "shadow": [
+     1,
+     2
+    ],
+    "shadow_offset": [
+     1,
+     1
+    ],
+    "shadow_dither": true,
+    "outline_diagonal": true
+   },
+   "words": [
+    {
+     "jp": "ターン",
+     "en": "TURN",
+     "anims": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "cell": 0,
+     "box": [
+      -70,
+      -22,
+      -6,
+      10
+     ],
+     "cap": 16,
+     "font": "italic"
+    }
+   ]
+  },
+  "426.bin": {
+   "what": "Defeat banner 撃破!!: 撃破 → DOWN on the two-tone block; the JP !! stays.",
+   "style": {
+    "outline": [
+     6,
+     7,
+     15
+    ],
+    "outline_diagonal": true
+   },
+   "words": [
+    {
+     "jp": "撃破",
+     "en": "DOWN",
+     "anims": [
+      0
+     ],
+     "cell": 0,
+     "box": [
+      13,
+      24,
+      44,
+      40
+     ],
+     "cap": 12,
+     "font": "pixel12"
+    }
+   ]
+  },
+  "217.bin": {
+   "what": "Battle damage pop-ups ヒット! / クリティカル!! (8px strips, Fusion Pixel 8px, yellow on a black ring).",
+   "style": {
+    "outline": [
+     1
+    ],
+    "outline_diagonal": true
+   },
+   "words": [
+    {
+     "jp": "ヒット!",
+     "en": "HIT!",
+     "anims": [
+      14
+     ],
+     "cell": 0,
+     "box": [
+      0,
+      4,
+      32,
+      12
+     ],
+     "cap": 8,
+     "font": "pixel8",
+     "dy": 1,
+     "align": "left",
+     "pad": 2
+    },
+    {
+     "jp": "クリティカル!!",
+     "en": "CRITICAL!!",
+     "anims": [
+      15
+     ],
+     "cell": 0,
+     "box": [
+      0,
+      4,
+      64,
+      12
+     ],
+     "cap": 8,
+     "font": "pixel8",
+     "dy": 1,
+     "align": "left",
+     "pad": 2
+    }
+   ]
+  },
+  "313.bin": {
+   "what": "Recovery pop-up HP回復: the JP HP stays, 回復 → HEAL (MuzaiPixel capitals).",
+   "style": {
+    "outline": [
+     1
+    ],
+    "outline_diagonal": false
+   },
+   "words": [
+    {
+     "jp": "回復",
+     "en": "HEAL",
+     "anims": [
+      0
+     ],
+     "cell": 0,
+     "box": [
+      21,
+      10,
+      48,
+      23
+     ],
+     "cap": 12,
+     "font": "pixel12"
+    }
+   ]
+  },
+  "31f.bin": {
+   "what": "Skill-effect pop-ups (MuzaiPixel capitals, outlined like the JP): SP減少-n keeps SP and the digits, 減少 → DOWN; 移動封印, ID封印, 手加減, 完全回避 whole.",
+   "style": {
+    "outline": [
+     1
+    ],
+    "outline_diagonal": true,
+    "clear_strays": true
+   },
+   "words": [
+    {
+     "jp": "減少",
+     "en": "DOWN",
+     "anims": [
+      0,
+      1,
+      2
+     ],
+     "cell": 0,
+     "box": [
+      24,
+      0,
+      56,
+      15
+     ],
+     "cap": 12,
+     "font": "pixel12"
+    },
+    {
+     "jp": "移動封印",
+     "en": [
+      "MOVE LOCK"
+     ],
+     "anims": [
+      3
+     ],
+     "cell": 0,
+     "box": [
+      0,
+      0,
+      64,
+      15
+     ],
+     "cap": 12,
+     "font": "pixel12"
+    },
+    {
+     "jp": "ID封印",
+     "en": [
+      "ID LOCK"
+     ],
+     "anims": [
+      4
+     ],
+     "cell": 0,
+     "box": [
+      0,
+      0,
+      48,
+      15
+     ],
+     "cap": 12,
+     "font": "pixel12"
+    },
+    {
+     "jp": "手加減",
+     "en": [
+      "MERCY"
+     ],
+     "anims": [
+      5
+     ],
+     "cell": 0,
+     "box": [
+      0,
+      0,
+      48,
+      15
+     ],
+     "cap": 12,
+     "font": "pixel12"
+    },
+    {
+     "jp": "完全回避",
+     "en": [
+      "FULL EVADE",
+      "EVADE"
+     ],
+     "anims": [
+      6
+     ],
+     "cell": 0,
+     "box": [
+      0,
+      0,
+      64,
+      15
+     ],
+     "cap": 12,
+     "font": "pixel12"
+    }
+   ]
+  },
+  "431.bin": {
+   "what": "Development-tree hint R 開発系統図: R stays, 開発系統図 → Dev. Tree (MuzaiPixel on the label's dark field).",
+   "style": {
+    "background": 1,
+    "fill": [
+     14
+    ]
+   },
+   "words": [
+    {
+     "jp": "開発系統図",
+     "en": "Dev. Tree",
+     "anims": [
+      0
+     ],
+     "cell": 0,
+     "box": [
+      17,
+      2,
+      78,
+      15
+     ],
+     "cap": 12,
+     "font": "pixel12",
+     "pad": 0
+    }
+   ]
+  },
+  "476.bin": {
+   "what": "Map status-marker block (sub-screen BG resource): every marker with kana or kanji redrawn in Fusion Pixel 8px with the block's stroke / shadow; I F, B F, FFB, TP/GP, P・D stay.",
+   "kind": "bgres",
+   "style": {
+    "stroke": 14,
+    "shadow": 10
+   },
+   "labels": [
+    {
+     "en": [
+      "B Coat"
+     ],
+     "box": [
+      82,
+      4,
+      118,
+      14
+     ],
+     "y": 5,
+     "jp": "Bコート"
+    },
+    {
+     "en": [
+      "M.Bfly",
+      "MBfly"
+     ],
+     "box": [
+      162,
+      4,
+      198,
+      14
+     ],
+     "y": 5,
+     "jp": "月光蝶"
+    },
+    {
+     "en": [
+      "Wings"
+     ],
+     "box": [
+      202,
+      4,
+      238,
+      14
+     ],
+     "y": 5,
+     "jp": "光の翼"
+    },
+    {
+     "en": [
+      "PS Arm"
+     ],
+     "box": [
+      2,
+      20,
+      38,
+      30
+     ],
+     "y": 21,
+     "jp": "PS装甲"
+    },
+    {
+     "en": [
+      "TP Arm"
+     ],
+     "box": [
+      42,
+      20,
+      78,
+      30
+     ],
+     "y": 21,
+     "jp": "TP装甲"
+    },
+    {
+     "en": [
+      "Image"
+     ],
+     "box": [
+      122,
+      20,
+      158,
+      30
+     ],
+     "y": 21,
+     "jp": "分身"
+    },
+    {
+     "en": [
+      "DG Cell"
+     ],
+     "box": [
+      162,
+      20,
+      198,
+      30
+     ],
+     "y": 21,
+     "jp": "DG細胞"
+    },
+    {
+     "en": [
+      "LM Arm"
+     ],
+     "box": [
+      2,
+      36,
+      38,
+      46
+     ],
+     "y": 37,
+     "jp": "LM装甲"
+    },
+    {
+     "en": [
+      "Realm D"
+     ],
+     "box": [
+      42,
+      36,
+      78,
+      46
+     ],
+     "y": 37,
+     "jp": "レルム・D"
+    },
+    {
+     "en": [
+      "ABC Mant",
+      "ABC Mtl"
+     ],
+     "box": [
+      82,
+      36,
+      118,
+      46
+     ],
+     "y": 37,
+     "jp": "ABCマント"
+    }
+   ]
+  }
+ }
+}

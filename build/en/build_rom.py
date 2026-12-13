@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import re
 import struct
 import sys
 from pathlib import Path
@@ -292,6 +293,42 @@ def load_labels(face) -> dict[int, tuple[int, str, int, int]]:
                 raise SystemExit(f"label {e['jp']!r} @{site_hex}: no candidate fits {px} px / {codes} codes")
             out[int(site_hex, 16)] = (e["mode"], t, px, codes)
     return out
+
+
+FILE_SIZES = 0x16BCD4  # g_FileSizes u32[id] (Res_GetFileSize 0x0201F678), id = the "%x.bin" name
+
+
+def hex_files(rom) -> list[str]:
+    names: list[str] = []
+
+    def walk(folder, prefix=""):
+        names.extend(prefix + f for f in folder.files)
+        for fn, sub in folder.folders:
+            walk(sub, prefix + fn + "/")
+    walk(rom.filenames)
+    return [n for n in names if re.fullmatch(r"[0-9a-f]+\.bin", n)]
+
+
+def fix_file_sizes(a9: bytearray, rom) -> list[str]:
+    """Write every resized file's length into g_FileSizes. The game reads a resource into the field
+    work area (Res_LoadToWorkPad 0x0201F4E0) and moves the work position on by the table's size, not
+    the file's: a file that grew has its tail overwritten by the next resource loaded (0x4A2's
+    appended tiles by 0x4A1, 0x4A1's by 0x4A3 in Map_ShowPhaseBanner). The Simplified ROM's grown
+    489 / 42b / 210 are fixed here too."""
+    fixed = []
+    for n in hex_files(rom):
+        at, size = FILE_SIZES + 4 * int(n[:-4], 16), len(rom.getFileByName(n))
+        if struct.unpack_from("<I", a9, at)[0] != size:
+            struct.pack_into("<I", a9, at, size)
+            fixed.append(n)
+    return fixed
+
+
+def image_fonts(args) -> dict[str, str]:
+    """the OFL faces the generated image text uses (build/en/obj_text.py)"""
+    return {"banner": str(args.chakra / "ChakraPetch-Bold.ttf"),
+            "italic": str(args.chakra / "ChakraPetch-BoldItalic.ttf"),
+            "pixel12": str(args.muzai), "pixel8": str(args.fusion8)}
 
 
 def load_cheat_page(face, zarm9: bytes) -> dict[int, tuple[int, str, int, int]]:
@@ -1260,6 +1297,11 @@ def build(args, held: dict[str, dict]) -> dict:
     for f, data in img_files.items():
         zrom.setFileByName(f, data)
     stats["image_labels"] = len(img_layout)
+    import obj_text as OB
+    obj_files, obj_layout = OB.build(jrom, image_fonts(args))
+    for f, data in obj_files.items():
+        zrom.setFileByName(f, data)
+    stats["obj_files"] = len(obj_files)
 
     # ---- ID cut-in quotes (1dc.bin) and their offset table
     q = json.loads((ZH / "files/battle/cutin_quotes.json").read_text())
@@ -1349,6 +1391,7 @@ def build(args, held: dict[str, dict]) -> dict:
     if overflow:
         return {"overflow": overflow}
 
+    stats["file_sizes"] = fix_file_sizes(arm9.b, zrom)
     zrom.arm9 = bytes(arm9.b)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     zrom.saveToFile(str(args.out))
@@ -1398,6 +1441,7 @@ def build(args, held: dict[str, dict]) -> dict:
         "system_lists": sys_layout,
         "events": ev_report, "pool_b_used": len(pool),
         "image_labels": img_layout,
+        "obj_labels": obj_layout,
         "bios": {f: {str(i): pages for i, pages in sorted(recs.items())} for f, recs in bio_layout.items()},
         "gallery": {kind: {str(i): [t, T.label_units(face, t, 0)] for i, (t, _c) in sorted(g.items())}
                     for kind, g in gallery.items()},
@@ -1414,6 +1458,10 @@ def main(argv=None) -> int:
     ap.add_argument("--jp", required=True, type=Path)
     ap.add_argument("--zh-rom", required=True, type=Path, help="the Simplified ROM build/build.py made")
     ap.add_argument("--muzai", required=True, type=Path, help="MuzaiPixel MZPXorig.ttf")
+    ap.add_argument("--chakra", required=True, type=Path,
+                    help="folder with ChakraPetch-Bold.ttf and ChakraPetch-BoldItalic.ttf (OFL)")
+    ap.add_argument("--fusion8", required=True, type=Path,
+                    help="Fusion Pixel 8px fusion-pixel-8px-proportional-zh_hans.ttf (OFL)")
     ap.add_argument("--out", type=Path, default=REPO / "sd-gundam-g-generation-en.nds")
     ap.add_argument("--report", type=Path, default=REPO / "work/en")
     args = ap.parse_args(argv)

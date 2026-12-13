@@ -541,6 +541,28 @@ semantic tables: 35 `atlas_graphics` (hub menus, breadcrumbs, tabs, badges, sort
   used to cover. 3e4's 通常 / 高速 buttons (same hanzi, left Japanese by the Simplified build)
   get English groups (`add`).
 
+## OBJ banners and pop-ups
+
+`build/en/obj_text.py` with `data/en/obj_labels.json` reletters eight sprite files: the phase
+banner 4a2 (PLAYER / ENEMY / ALLY / THIRD + PHASE) and TURN 4a1, the 撃破 copy 426 (DOWN!!),
+HIT! / CRITICAL!! 217, HP HEAL 313, the map pop-ups 31f (SP DOWN, MOVE LOCK, ID LOCK, MERCY,
+FULL EVADE), the hub R-tab 431 (Dev. Tree) and the status-mark plates 476 (bgres).
+
+* **Faces.** Banners: Chakra Petch Bold / Bold Italic (OFL, `--chakra`, licence
+  `data/font/OFL-ChakraPetch.txt`), rendered at 400 px, scaled to the cap height and
+  thresholded. Pop-ups: MuzaiPixel 12 px capitals; 8 px words (217, 476): Fusion Pixel 8 px
+  (`--fusion8`). Each word is painted through `generate_obj_labels.paint` with the Simplified
+  styles (gradient fill, outline, shadow).
+* **Shared tiles.** A tile one drawing shows in two places, or that two words or two banners
+  share, cannot carry two different letters: `unshare` gives every drawn place but one a copy
+  (a blank tile 0 only under ink), inserted at the end of the tile block, before the palettes
+  (`pal_off` moves), and the changed cells get bare-token slot lists after the palettes.
+* **File sizes.** The field work area (`Res_LoadToWorkPad` 0x0201F4E0) moves on by the size in
+  `g_FileSizes` (u32 per `%x.bin` id at 0x0216BCD4), not the file's: a grown 4a2 lost its tail
+  to 4a1, 4a1 to 4a3. `build_rom.fix_file_sizes` writes every resized file's length (also the
+  Simplified ROM's grown 210 / 42b / 489, which carry the same latent fault); gate
+  `en_file_sizes`.
+
 ## Cheat page
 
 The Simplified patch's 金手指 page (QoL cave, `data/patches/qol/cheat.c`) draws 17 strings
@@ -569,7 +591,8 @@ addresses and re-aims each entry as a UI label site (gate `en_labels`).
 | `en_gallery` | the 54 EV titles (440 → 43f) and every character / unit library record (322 → 323, b38 → b39): id, name and series read back as laid out (`{01}` blanks, two-byte cells), last pen + 12 within the budget, ≤ one code per 8 px |
 | `en_bios` | both bio loader literals load to 0x06410000; every record through both offset tables reads back, by `Prof_DrawBioPage`'s own scan, as its laid-out pages (macros expanded), lines ≤ 216 px / 18 codes, ≤ 6 a page; sentinel and size word match the file |
 | `en_events` | every English event entry: one `0x15` page of the Simplified length, rows inline or pointer lines into pool B (no 00 byte in the address, 0x01 pads, macro-free pool row), read back as laid out, ≤ 216 px / 32 codes |
-| `en_images` | every structured image-label file (atlas / settings / save-load) in the ROM equals its English rebuild; every label is English (ASCII) and within its room, as laid out |
+| `en_images` | every structured image-label file (atlas / settings / save-load) and every OBJ banner file in the ROM equals its English rebuild; every label is English (ASCII) and within its room, as laid out |
+| `en_file_sizes` | `g_FileSizes` (0x0216BCD4) holds every `%x.bin` resource's real length |
 | `en_lists` | 44a / b40 (through their ARM9 offset tables) and b74: every English entry reads back as laid out (`{01}` blanks, two-byte cells), last pen + 12 and codes within its list's budget |
 | `en_conditions` | every `g_CondTexts` word: pointer below 0x02190000, both lines read back as laid out, two-byte cells, each line ≤ 200 px / 18 codes |
 | `en_labels` | every re-aimed UI label site: pointer below 0x02190000, reads back as its laid-out units (two-byte cells and 0x01 blanks), last cell's pen x + 12 and the code count within that site's budget, by the ROM's own advance table |
@@ -603,9 +626,11 @@ tail (54) and the ID-detail tail (32).
 ```
 python build/build.py ...                       # the Simplified ROM first
 python build/en/import_recomp.py --jp JP.nds    # only when the recomp text changed
-python build/en/build_rom.py --jp JP.nds --zh-rom sd-gundam-g-generation-zh.nds --muzai MZPXorig.ttf
+python build/en/build_rom.py --jp JP.nds --zh-rom sd-gundam-g-generation-zh.nds --muzai MZPXorig.ttf \
+    --chakra CHAKRA_DIR --fusion8 fusion-pixel-8px-proportional-zh_hans.ttf
 python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
-    --zh-rom sd-gundam-g-generation-zh.nds --muzai MZPXorig.ttf
+    --zh-rom sd-gundam-g-generation-zh.nds --muzai MZPXorig.ttf \
+    --chakra CHAKRA_DIR --fusion8 fusion-pixel-8px-proportional-zh_hans.ttf
 ```
 
 `work/en/summary.json` holds the counts, the shortened names and the patch log.
@@ -613,7 +638,7 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 ## Not yet English
 
-* image text drawn by the fork's generators: OBJ / pack-menu / sprite / italic-title labels,
+* image text drawn by the fork's other generators: pack-menu / sprite / italic-title labels,
   icon glyphs (the CAPT badge), 42d / 478 / 48a, 4d5;
 * 350 `todo` dialogue lines (about 150 real lines the recomp lacks).
 
