@@ -605,16 +605,21 @@ FULL EVADE), the hub R-tab 431 (Dev. Tree) and the status-mark plates 476 (bgres
   (`pal_off` moves), and the changed cells get bare-token slot lists after the palettes.
 * **Attack lettering (b72).** God Gundam / Master Gundam's 石破天驚 (effno 0x47,
   `BtlWepFx_*_SekihaTenkyoken`) flies in four 64x64 brush kanji (anims 0–3 white with a yellow
-  edge, 4–7 and the four-corner anim 8 with a fire-gradient edge). English: SEKI / HA / TEN / KYO
+  edge in frames 0–3, then the orange tiles in frames 4–11 (cell 4); 4–7 and the four-corner
+  anim 8 with a fire-gradient edge). English: SEKI / HA / TEN / KYO
   (the bark says "Sekiha Tenkyo!!") in Chakra Petch Bold Italic, painted by `_paint_glow` in
   rings (`outer` [3, 1, 1] / `inner` [8, 14] orange, `outer` [10, 10] yellow). Anim 8 shows tile 0
-  in four sprites at once, so `blank_by_place` keys its tile-0 copies by sprite place. Its cells
+  in four sprites at once and anims 0–3 letter it differently per frame, so `blank_by_place`
+  keys tile-0 copies by sprite place and slot list. Its cells
   lie more than 64 KB before the bank's end, so `unshare` puts the new slot lists just before
   the tile block (every cell and slot list of a bank lies before `gfx_off`; gfx_off / pal_off
-  move). 247 tiles are added: 95,832 → 105,784 bytes. FX_RES holds 0x20A70 (133,744); both
+  move). 311 tiles are added: 95,832 → 107,832 bytes. FX_RES holds 0x20A70 (133,744); both
   loaders expect offset 0 (one resets the work offset, the other's second load wraps), and
   Master Gundam's b73 palette (192 bytes) follows. The game uploads each frame's own slot
   list to the sprite's tile base, so VRAM use is unchanged. Anims 9–13 decode identical to JP.
+  Seen in the emulator (08B, every MS map unit poked to Master Gundam 0x1EA, a Zeon Soldier pair
+  attacking with Sekiha): SEKI, HA, TEN, KYO fly in and the corners read SEKI TEN / HA KYO, then
+  the fist and the white-out play as in JP.
 * **File sizes.** The field work area (`Res_LoadToWorkPad` 0x0201F4E0) moves on by the size in
   `g_FileSizes` (u32 per `%x.bin` id at 0x0216BCD4), not the file's: a grown 4a2 lost its tail
   to 4a1, 4a1 to 4a3. `build_rom.fix_file_sizes` writes every resized file's length (also the

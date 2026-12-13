@@ -100,11 +100,15 @@ def _keys(cell, box):
                 yield o.slot + j, (o.w, o.h, j, cell.slots[o.slot + j])
 
 
-def _key(o, j: int, t: int, by_place: bool = False) -> tuple:
+def _key(o, j: int, t: int, by_place: bool = False, cell=None) -> tuple:
     """a tile slot of an animation: (w, h, j, tile). With ``by_place`` a blank tile 0 adds the
-    sprite's place, for a drawing that shows tile 0 in several sprites at once (b72 anim 8:
-    four 64x64 sprites); off by default, as a sliding banner (4a2) would copy it per frame"""
-    return (o.w, o.h, j, t) + ((o.x, o.y) if by_place and t == 0 else ())
+    sprite's place and the cell's slot list, for drawings that show tile 0 in several sprites at
+    once (b72 anim 8: four 64x64 sprites) or in frames lettered differently (b72 anims 0-3:
+    frames 0-3 yellow, 4-11 orange); off by default, as a sliding banner (4a2) would copy it
+    per frame"""
+    if by_place and t == 0:
+        return (o.w, o.h, j, t, o.x, o.y, tuple(cell.slots))
+    return (o.w, o.h, j, t)
 
 
 def unshare(tiles: bytearray, boxes: dict[int, list[tuple[int, tuple, int, tuple]]],
@@ -124,14 +128,14 @@ def unshare(tiles: bytearray, boxes: dict[int, list[tuple[int, tuple, int, tuple
                     t = cell.slots[o.slot + j]
                     b = ink if t == 0 else box          # a blank tile 0 matters only under ink
                     if x < b[2] and x + 8 > b[0] and y < b[3] and y + 8 > b[1]:
-                        sig[(ai, _key(o, j, t, by_place))] = (wid, x - box[0], y - box[1])
+                        sig[(ai, _key(o, j, t, by_place, cell))] = (wid, x - box[0], y - box[1])
     groups = defaultdict(lambda: defaultdict(set))   # tile -> signature -> {(anim, key)}
     for ai, cells in enumerate(bank.anims):
         for c in cells:
             for o in c.oams:
                 for j in range((o.w // 8) * (o.h // 8)):
                     t = c.slots[o.slot + j]
-                    k = (ai, _key(o, j, t, by_place))
+                    k = (ai, _key(o, j, t, by_place, c))
                     groups[t][sig.get(k, ("out",))].add(k)
     pick: dict[tuple[int, tuple], int] = {}
     for t, by in groups.items():
@@ -180,7 +184,7 @@ def unshare(tiles: bytearray, boxes: dict[int, list[tuple[int, tuple, int, tuple
             slots = list(c.slots)
             for o in c.oams:
                 for j in range((o.w // 8) * (o.h // 8)):
-                    k = (ai, _key(o, j, c.slots[o.slot + j], by_place))
+                    k = (ai, _key(o, j, c.slots[o.slot + j], by_place, c))
                     if k in new:
                         slots[o.slot + j] = new[k]
             if slots != list(c.slots):

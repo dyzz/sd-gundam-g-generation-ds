@@ -520,7 +520,7 @@
    ]
   },
   "b72.bin": {
-   "what": "God Gundam's 石破天驚 (Sekiha Tenkyoken) brush kanji, one 64x64 sprite per character: anims 0-3 fly in white with a yellow edge, 4-7 (and 8, all four in the corners) white with the fire-gradient edge. English: the romanised syllables SEKI / HA / TEN / KYO (the bark reads \"Sekiha Tenkyo!!\") in Chakra Petch Bold Italic, layered like the JP brush strokes (_paint_glow).",
+   "what": "God Gundam's 石破天驚 (Sekiha Tenkyoken) brush kanji, one 64x64 sprite per character: anims 0-3 fly in white with a yellow edge (frames 0-3; frames 4-11, cell 4, show the orange tiles), 4-7 (and 8, all four in the corners) white with the fire-gradient edge. English: the romanised syllables SEKI / HA / TEN / KYO (the bark reads \"Sekiha Tenkyo!!\") in Chakra Petch Bold Italic, layered like the JP brush strokes (_paint_glow).",
    "style": {
     "glow": true,
     "fill": 15
@@ -547,6 +547,34 @@
       "outer": [
        10,
        10
+      ]
+     }
+    },
+    {
+     "jp": "石",
+     "en": "SEKI",
+     "anims": [
+      0
+     ],
+     "cell": 4,
+     "box": [
+      56,
+      -64,
+      120,
+      0
+     ],
+     "cap": 28,
+     "pad": 4,
+     "font": "italic",
+     "style": {
+      "outer": [
+       3,
+       1,
+       1
+      ],
+      "inner": [
+       8,
+       14
       ]
      }
     },
@@ -606,6 +634,34 @@
      "jp": "破",
      "en": "HA",
      "anims": [
+      1
+     ],
+     "cell": 4,
+     "box": [
+      56,
+      16,
+      120,
+      80
+     ],
+     "cap": 28,
+     "pad": 4,
+     "font": "italic",
+     "style": {
+      "outer": [
+       3,
+       1,
+       1
+      ],
+      "inner": [
+       8,
+       14
+      ]
+     }
+    },
+    {
+     "jp": "破",
+     "en": "HA",
+     "anims": [
       5,
       8
      ],
@@ -658,6 +714,34 @@
      "jp": "天",
      "en": "TEN",
      "anims": [
+      2
+     ],
+     "cell": 4,
+     "box": [
+      -120,
+      -64,
+      -56,
+      0
+     ],
+     "cap": 28,
+     "pad": 4,
+     "font": "italic",
+     "style": {
+      "outer": [
+       3,
+       1,
+       1
+      ],
+      "inner": [
+       8,
+       14
+      ]
+     }
+    },
+    {
+     "jp": "天",
+     "en": "TEN",
+     "anims": [
       6,
       8
      ],
@@ -703,6 +787,34 @@
       "outer": [
        10,
        10
+      ]
+     }
+    },
+    {
+     "jp": "驚",
+     "en": "KYO",
+     "anims": [
+      3
+     ],
+     "cell": 4,
+     "box": [
+      -120,
+      16,
+      -56,
+      80
+     ],
+     "cap": 28,
+     "pad": 4,
+     "font": "italic",
+     "style": {
+      "outer": [
+       3,
+       1,
+       1
+      ],
+      "inner": [
+       8,
+       14
       ]
      }
     },
