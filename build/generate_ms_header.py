@@ -37,6 +37,25 @@ NOTE = (" The ＭＳ header is redrawn as MS in the English 12 px pixel face, fi
         "shadow 2 (build/generate_ms_header.py).")
 
 
+def _tile_regions(jp: bytes, zh: bytes) -> list[dict]:
+    """the byte difference as regions; in the tile block every changed 8x8 tile is stored whole
+    (test_force_hud_battleship_has_no_drop_shadow reads tiles out of single regions)"""
+    gfx = int.from_bytes(jp[8:10], "little")          # header: gfx offset u16 at 8 (0x610)
+    spans = []
+    for r in icons._regions(jp, zh):
+        a, b = int(r["offset"], 16), int(r["offset"], 16) + r["size"]
+        if b > gfx:                                    # widen to whole tiles
+            if a >= gfx:
+                a = gfx + (a - gfx) // 32 * 32
+            b = gfx + -(-(b - gfx) // 32) * 32
+        if spans and a <= spans[-1][1]:
+            spans[-1][1] = max(spans[-1][1], b)
+        else:
+            spans.append([a, b])
+    return [{"offset": hex(a), "size": b - a, "jp_hex": jp[a:b].hex(), "zh_hex": zh[a:b].hex()}
+            for a, b in spans]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--jp", required=True, type=Path, help="Japanese ROM")
@@ -72,7 +91,7 @@ def main() -> int:
     zh = BL._retile(bytes(cur), canvas)   # the header shares plain-face tiles with other cells
     if NOTE not in table["what"]:
         table["what"] += NOTE
-    table["regions"] = icons._regions(jp, zh)
+    table["regions"] = _tile_regions(jp, zh)
     OUT.write_text(json.dumps(table, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{OUT.relative_to(REPO)}: {len(table['regions'])} region(s), "
           f"{sum(r['size'] for r in table['regions'])} bytes")
