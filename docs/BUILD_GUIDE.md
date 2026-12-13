@@ -120,6 +120,25 @@ The writer joins character and unit names by runtime roster ID, rewrites only ow
 words, preserves all other metadata and fixed tails, reads back every record, and enforces
 the mode0/renderB-trampoline glyph identity plus 6/8/12px width budgets.
 
+### Phase 4b — profile lists in pinyin order (`utils/profile_index.py`)
+
+おまけ › プロフィール lists records 1.. of `322.bin` / `b38.bin` in file order, behind 12
+buttons whose sizes are two ARM9 tables (`g_ProfileRowCounts` 0x021B6350,
+`g_UnitRowCounts` 0x021B6360: [0] = 1, [1..12] the buttons column by column). The JP order
+is 50音. This step sorts the records by the pinyin in `data/zh/profile_index.json` (keyed by
+record id, so the Traditional builds sort the same), writes the 12 counts and redraws the
+`43a.bin` buttons (shared by both lists) with the letter labels stored there: A, B-C, D-E,
+F-G, H, J, K, L, M-P, Q-S, T-X, Y-Z. The manifest records the results as `profiles:arm9`,
+`profiles:322.bin`, `profiles:b38.bin`, `profiles:43a.bin`.
+* Unlock bits stay as they were. Every record lists itself as an alias. A base character
+  and its variant may list each other (オルガ・サブナック / オルガ（薬切れ）); then the record read is
+  the last that lists it. The step keeps each record on the bit it read in the JP order, or
+  on a bit the same arrivals set. Otherwise the variant follows its base: 士郎（强化） sits
+  after 天田士郎 under T-X.
+* After a profile name changes, run `build/generate_profile_index.py --jp jp.nds --muzai
+  MZPXorig.ttf` (macOS: it reads pinyin from Foundation's Mandarin-Latin transform).
+  `test/run_static.py` gate `profile_index` catches stale keys.
+
 ### Phase 5 — container assembly (`utils/rom.py` + ndspy)
 
 Replace `rom.arm9` and the 128 changed NitroFS files **by index** in the loaded Japanese

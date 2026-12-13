@@ -69,6 +69,7 @@ in-game failure the gate protects against.
   patch_literal_safety        cave scratch in the stage buffer / caves paving live JP data
                               (audits code_patches.json AND raw_regions.json writers)
   hp_format_liveness          blank battle HP readouts (the ISSUE-6 "D4"/"/D4" paving class)
+  profile_index               profile lists out of pinyin order / stale keys after a rename
 
 Options:
   --jp PATH             the Japanese source ROM (default: the copy in the repo root)
@@ -4656,6 +4657,9 @@ def gate_gallery_titles(rep, ctx):
         rep.add("gallery_titles", False, "JP source lacks one of six gallery resources")
         return
     expected = gallery_titles.build_gallery_files(source)
+    from utils import profile_index   # the profile lists ship in pinyin order
+    for name in profile_index.FILES.values():
+        expected[name] = profile_index.zh_sorted(name, expected[name], source[name])
     mismatches = [name for name, blob in expected.items() if ctx["cand_file"](name) != blob]
 
     # every gallery string is renderB name-face text: the SEED probe must draw
@@ -6083,8 +6087,37 @@ def gate_briefing_pointer_targets(rep, ctx):
             f"{n} pointer lines aim at pool-B string starts inside the hook window")
 
 
+def gate_profile_index(rep, ctx):
+    """The profile lists ship in pinyin order behind letter tabs (utils/profile_index.py).
+
+    data/zh/profile_index.json keys each record by id with the Simplified name it was
+    made from: a renamed character / unit needs build/generate_profile_index.py again.
+    The candidate's ARM9 count tables must be the ones the stored order gives.
+    """
+    from utils import profile_index as P
+    doc = P.zh_doc()
+    stale = []
+    zh = {"chars": {c["cid"]: c.get("zh") for c in json.loads(
+              (REPO / "data/zh/characters.json").read_text(encoding="utf-8"))["characters"]},
+          "units": {u["utid"]: u.get("zh") for u in json.loads(
+              (REPO / "data/zh/units.json").read_text(encoding="utf-8"))["units"]}}
+    for kind in P.FILES:
+        stale += [f"{kind}:{i}" for i, e in doc[kind].items() if zh[kind].get(int(i)) != e["name"]]
+    bad = []
+    for kind, name in P.FILES.items():
+        jp = ctx["jp_file"](name)
+        _, counts = P.reorder(jp, jp, kind, lambda i, k=kind: doc[k][str(i)]["key"], doc["groups"])
+        if ctx["a9"][P.COUNTS[kind]:P.COUNTS[kind] + 16] != counts:
+            bad.append(kind)
+    rep.add("profile_index", not stale and not bad,
+            f"{len(doc['groups'])} tabs {doc['groups']}"
+            + (f"; stale pinyin keys {stale[:8]}" if stale else "")
+            + (f"; ARM9 counts differ for {bad}" if bad else ""))
+
+
 GATES = [
     gate_audio_header,
+    gate_profile_index,
     gate_ui_text_dispatch,
     gate_nameplate_render_path,
     gate_dialogue_nameplate_geometry,

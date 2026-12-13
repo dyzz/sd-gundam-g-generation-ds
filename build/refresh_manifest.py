@@ -12,7 +12,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
-from utils import arm9_layout, data_files, gallery_titles, rom, stage_text  # noqa: E402
+from utils import arm9_layout, data_files, gallery_titles, profile_index, rom, stage_text  # noqa: E402
 
 
 def sha1(b: bytes) -> str:
@@ -71,6 +71,13 @@ def main():
             comps[name] = sha1(built)
             changed.append(name)
         rom.set_file(game, name, built)
+
+    built = profile_index.build_zh(game, rom.load_rom(src), rom)
+    for name, blob in built.items():
+        if comps.get(name) != sha1(blob):
+            comps[name] = sha1(blob)
+            changed.append(name)
+    profile_index.store_zh(game, built, rom)
 
     out = game.save()
     manifest['output_rom'] = {'sha1': sha1(out), 'size': len(out)}

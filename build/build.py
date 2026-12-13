@@ -38,7 +38,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-from utils import arm9_layout, data_files, gallery_titles, rom, stage_text  # noqa: E402
+from utils import arm9_layout, data_files, gallery_titles, profile_index, rom, stage_text  # noqa: E402
 
 
 def log(msg: str) -> None:
@@ -112,6 +112,13 @@ def main() -> int:
     for name, built in gallery_titles.build_gallery_files(gallery_source).items():
         check(name, built)
         rom.set_file(game, name, built)
+
+    # ---- 5. profile lists: pinyin order, letter tabs ------------------------
+    log("sorting the profile lists by pinyin (322 / b38, ARM9 counts, 43a tabs)")
+    built = profile_index.build_zh(game, rom.load_rom(args.source), rom)
+    for name, blob in built.items():
+        check(name, blob)
+    profile_index.store_zh(game, built, rom)
 
     # ---- 6. assemble + verify ----------------------------------------------
     log("assembling ROM container")

@@ -512,6 +512,25 @@ Each string takes the first candidate whose last cell ends within the reader's b
 series 104 px, character 88, unit 112) with ≤ one code per 8 px. These files also join
 `en_dict.ENGLISH_FILES`, so the dictionary live scan skips them.
 
+## Profile lists
+
+Both おまけ › プロフィール lists are in A–Z order of the names they show (pilot plates, fitted
+unit names), behind 12 letter tabs: A-B, C, D-F, G, H-J, K, L, M-N, O-R, S, T-V, W-Z.
+`utils/profile_index.py` does the Chinese builds' pinyin sort too; BUILD_GUIDE.md Phase 4b
+describes the files, the ARM9 counts and the unlock rule.
+* Sort key: lower-case letters and digits, words kept apart; ∀ / ν / α read "turn a" / "nu" /
+  "alpha", Ü reads u; a name with no letter (？？？) goes last.
+* Groups: 12 runs of A–Z, shared by both lists because both draw the 43a.bin buttons. The
+  runs keep the longest tab short (units G, 46 names), then even. A label names the first
+  and last letters that occur. `data/en/profile_index.json` stores them and the rows of
+  each label (MuzaiPixel 12px, the JP ink 15 / shadow 3). The build counts each tab again
+  from the shown names.
+* Art: the JP labels come out by the face's own diagonal (constant along x + y). Each label
+  is centred on its button. 43a.bin holds 122 tiles and the English title uses most of them,
+  so C sits 2 px left and T-V 1 px right; the build picks the fewest, smallest moves.
+* Gate `en_profiles`: the order and the ARM9 counts recomputed from the layout's names.
+  `en_gallery` finds records by id; `en_images` expects the tabs on 43a.
+
 ## System name lists
 
 `data/en/system_lists.json` holds candidates per entry for three lists.
@@ -756,10 +775,11 @@ addresses and re-aims each entry as a UI label site (gate `en_labels`).
 | `en_team` | each of the 15 TEAM roots, walked as `BtlLine_Next` does: every record keeps its face / plate and reads back as its laid-out rows; ≤ 2 rows a page within `line[0x80]`; a row ≤ 216 px / 32 codes |
 | `en_effect_banks` | 1da / 1db / 1df / 1e0 each fill their status-screen slot; through both reader tables every record reads back its laid-out lines (file or ARM9), two-byte cells, each line ≤ 72 px / 9 codes (1da, 1db) or 208 px / 26 codes (1df, 1e0) |
 | `en_parts` | parts 0–29: each name word (b6e base, wrapping) reads back as its units (`{01}` blank, two-byte cells), last pen + 12 ≤ 88 px / 11 codes; each caption word (b6f base) reads 5 lines closed by `00 03`, as laid out, two-byte cells, ≤ 80 px / 10 codes |
-| `en_gallery` | the 54 EV titles (440 → 43f) and every character / unit library record (322 → 323, b38 → b39): id, name and series read back as laid out (`{01}` blanks, two-byte cells), last pen + 12 within the budget, ≤ one code per 8 px |
+| `en_gallery` | the 54 EV titles (440 → 43f) and every character / unit library record (322 → 323, b38 → b39), found by id: id, name and series read back as laid out (`{01}` blanks, two-byte cells), last pen + 12 within the budget, ≤ one code per 8 px |
 | `en_bios` | both bio loader literals load to 0x06410000; every record through both offset tables reads back, by `Prof_DrawBioPage`'s own scan, as its laid-out pages (macros expanded), lines ≤ 216 px / 18 codes, ≤ 6 a page; sentinel and size word match the file |
 | `en_events` | every English event entry: one `0x15` page of the Simplified length, rows inline or pointer lines into pool B (no 00 byte in the address, 0x01 pads, macro-free pool row), read back as laid out, ≤ 216 px / 32 codes |
 | `en_images` | every structured image-label file (atlas / settings / save-load) and every OBJ banner file, the START / command-menu ARM9 art and every packed button file in the ROM equals its English rebuild; every label is English (ASCII) and within its room, as laid out |
+| `en_profiles` | 322.bin / b38.bin in A–Z order of the shown names (unlock bits unchanged); the ARM9 tab counts of the 12 groups |
 | `en_file_sizes` | `g_FileSizes` (0x0216BCD4) holds every `%x.bin` resource's real length |
 | `en_lists` | 44a / b40 (through their ARM9 offset tables) and b74: every English entry reads back as laid out (`{01}` blanks, two-byte cells), last pen + 12 and codes within its list's budget |
 | `en_conditions` | every `g_CondTexts` word: pointer below 0x02190000, both lines read back as laid out, two-byte cells, each line ≤ 200 px / 18 codes |

@@ -1501,6 +1501,20 @@ def build(args, held: dict[str, dict]) -> dict:
     if overflow:
         return {"overflow": overflow}
 
+    # ---- profile lists: A-Z by the shown name, letter tabs (utils/profile_index.py)
+    from utils import profile_index as PI
+    shown_unit = {u["utid"]: sites[int(u["name"]["ptr_site"], 16)][1]
+                  for u in json.loads((JP / "units.json").read_text())["units"]
+                  if int(u["name"]["ptr_site"], 16) in sites}
+    pf = {n: bytes(zrom.getFileByName(n)) for n in ("322.bin", "b38.bin", "43a.bin")}
+    pj = {n: bytes(jrom.getFileByName(n)) for n in ("322.bin", "b38.bin")}
+    stats["profile_index"] = PI.apply(
+        pf, pj, arm9.b, {"chars": lambda i: PI.sort_key(plates[i]),
+                         "units": lambda i: PI.sort_key(shown_unit[i])},
+        json.loads((EN / "profile_index.json").read_text()))
+    for n, data in pf.items():
+        zrom.setFileByName(n, data)
+
     stats["file_sizes"] = fix_file_sizes(arm9.b, zrom)
     zrom.arm9 = bytes(arm9.b)
     args.out.parent.mkdir(parents=True, exist_ok=True)

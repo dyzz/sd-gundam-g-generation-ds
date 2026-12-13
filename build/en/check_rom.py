@@ -46,6 +46,8 @@ literals, the atlas cells, the stage files and the char-DB.
                     (322 -> 323, b38 -> b39): its id, name and series read back as laid out ({01}
                     blanks, two-byte cells), last pen + 12 within the budget (EV / series 104 px,
                     character 88, unit 112), <= one code per 8 px
+  en_profiles       322.bin / b38.bin in A-Z order of the shown names (utils/profile_index.py,
+                    unlock bits unchanged), the ARM9 tab counts those 12 groups give
   en_file_sizes     g_FileSizes (0x0216BCD4) matches every resource's length
   en_images         every structured image-label table (atlas / settings / save-load) in the ROM
                     equals its English rebuild; every label English, within its box
@@ -655,12 +657,14 @@ def main(argv=None) -> int:
                 ("character", "characters", XL.CHAR_GALLERY_METADATA_FILE, XL.CHAR_GALLERY_STRING_FILE, XL.CHAR_GALLERY_ROSTER_ID),
                 ("unit", "units", XL.UNIT_GALLERY_METADATA_FILE, XL.UNIT_GALLERY_STRING_FILE, XL.UNIT_GALLERY_ROSTER_ID)):
             meta, bank = bytes(rom.getFileByName(meta_f)), bytes(rom.getFileByName(bank_f))
-            for i, r in enumerate(jgal[section]["records"]):
-                rec = (i + 1) * XL.GALLERY_METADATA_STRIDE
+            at = {struct.unpack_from("<H", meta, (j + 1) * XL.GALLERY_METADATA_STRIDE + id_off)[0]:
+                  (j + 1) * XL.GALLERY_METADATA_STRIDE for j in range(len(jgal[section]["records"]))}
+            for i, r in enumerate(jgal[section]["records"]):    # the lists are re-sorted A-Z
+                rid = r["char_id" if kind == "character" else "utid"]
+                if rid not in at:
+                    fail("en_gallery", f"{meta_f}: no record for id {rid}"); continue
+                rec = at[rid]
                 name_off, series_off = struct.unpack_from("<II", meta, rec)
-                rid = struct.unpack_from("<H", meta, rec + id_off)[0]
-                if rid != r["char_id" if kind == "character" else "utid"]:
-                    fail("en_gallery", f"{meta_f} record {i}: id {rid}"); continue
                 gal_read(bank, name_off, kind, rid, gal[kind][str(rid)])
                 gal_read(bank, series_off, "series", r["series_id"], gal["series"][r["series_id"]])
 
@@ -708,9 +712,30 @@ def main(argv=None) -> int:
         fail("en_images", "the icon glyphs differ from the build's layout")
     import italic_titles as IT2
     it_files, it_layout = IT2.build(jrom, image_fonts(args))
+    from utils import profile_index as PI
+    pdoc = json.loads((REPO / "data/en/profile_index.json").read_text())
+    it_files["43a.bin"] = PI.paint_tabs(it_files["43a.bin"], [pdoc["tabs"][g] for g in pdoc["groups"]])[0]
     for f, data in it_files.items():
         if bytes(rom.getFileByName(f)) != data:
             fail("en_images", f"{f} differs from its English italic-title rebuild")
+
+    # ---- profile lists: A-Z by the shown name, tab counts in ARM9
+    res["en_profiles"] = []
+    shown = {"chars": {int(c): t for c, t in lay["plates"].items()},
+             "units": {u["utid"]: lay["name_sites"][f"0x{int(u['name']['ptr_site'], 16):X}"][1]
+                       for u in json.loads((REPO / "data/jp/units.json").read_text())["units"]
+                       if f"0x{int(u['name']['ptr_site'], 16):X}" in lay["name_sites"]}}
+    for kind, f in PI.FILES.items():
+        mine, jp_f = bytes(rom.getFileByName(f)), bytes(jrom.getFileByName(f))
+        try:
+            want, counts = PI.reorder(mine, jp_f, kind, lambda i, k=kind: PI.sort_key(shown[k][i]),
+                                      pdoc["groups"])
+        except (KeyError, ValueError) as e:
+            fail("en_profiles", f"{f}: {e}"); continue
+        if want != mine:
+            fail("en_profiles", f"{f}: not in A-Z order")
+        if a[PI.COUNTS[kind]:PI.COUNTS[kind] + 16] != counts:
+            fail("en_profiles", f"{f}: ARM9 tab counts {list(a[PI.COUNTS[kind]:PI.COUNTS[kind] + 13])}")
     if json.loads(json.dumps(it_layout)) != lay.get("italic_titles"):
         fail("en_images", "the italic titles differ from the build's layout")
     import battle_labels as BL
