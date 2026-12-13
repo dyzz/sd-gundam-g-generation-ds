@@ -657,6 +657,13 @@ def main(argv=None) -> int:
             fail("en_images", f"{f} differs from its English italic-title rebuild")
     if json.loads(json.dumps(it_layout)) != lay.get("italic_titles"):
         fail("en_images", "the italic titles differ from the build's layout")
+    import battle_labels as BL
+    bl_files, bl_layout = BL.build(jrom, image_fonts(args))
+    for f, data in bl_files.items():
+        if bytes(rom.getFileByName(f)) != data:
+            fail("en_images", f"{f} differs from its English battle-label rebuild")
+    if json.loads(json.dumps(bl_layout, ensure_ascii=False)) != lay.get("battle_labels"):
+        fail("en_images", "the battle labels differ from the build's layout")
     import bg_menus as BG
     a9 = bytearray(rom.arm9)
     bg_files, bg_layout = BG.build(jrom, a9, image_fonts(args))

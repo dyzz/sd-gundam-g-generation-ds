@@ -1,0 +1,193 @@
+{
+ "what": "Battle-screen image text: the force-HUD faction table (478, engine-B BG), the terrain legend (48a, OBJ) and the event-EXP pop-up (4d5, OBJ). Drawn by build/en/battle_labels.py from the JP files; widths are the surfaces' own (row label 16 px: x 160 on is one tile shared by the three rows, header 29 px, legend sprite 16 px).",
+ "faction_table": {
+  "file": "478.bin",
+  "fill": 15,
+  "shadow": 2,
+  "face": 3,
+  "labels": [
+   {
+    "jp": "戦艦",
+    "en": "Ship",
+    "clear": [
+     170,
+     50,
+     199,
+     64
+    ],
+    "box": [
+     170,
+     50,
+     199,
+     64
+    ],
+    "top": 52
+   },
+   {
+    "jp": "自軍",
+    "en": "You",
+    "clear": [
+     143,
+     66,
+     167,
+     80
+    ],
+    "box": [
+     144,
+     66,
+     160,
+     80
+    ],
+    "top": 68
+   },
+   {
+    "jp": "友軍",
+    "en": "Ally",
+    "clear": [
+     143,
+     82,
+     167,
+     96
+    ],
+    "box": [
+     144,
+     82,
+     160,
+     96
+    ],
+    "top": 84
+   },
+   {
+    "jp": "敵軍",
+    "en": "Foe",
+    "clear": [
+     143,
+     98,
+     167,
+     112
+    ],
+    "box": [
+     144,
+     98,
+     160,
+     112
+    ],
+    "top": 100
+   }
+  ]
+ },
+ "terrain_legend": {
+  "file": "48a.bin",
+  "cell": [
+   0,
+   0
+  ],
+  "fill": 15,
+  "shadow": 2,
+  "top": 21,
+  "labels": [
+   {
+    "jp": "回避",
+    "en": "Eva",
+    "box": [
+     -88,
+     20,
+     -64,
+     36
+    ]
+   },
+   {
+    "jp": "万",
+    "en": "All",
+    "box": [
+     -32,
+     20,
+     -16,
+     36
+    ]
+   },
+   {
+    "jp": "汎",
+    "en": "Gen",
+    "box": [
+     -8,
+     20,
+     8,
+     36
+    ]
+   },
+   {
+    "jp": "宇",
+    "en": "Spc",
+    "box": [
+     16,
+     20,
+     32,
+     36
+    ]
+   },
+   {
+    "jp": "飛",
+    "en": "Air",
+    "box": [
+     40,
+     20,
+     56,
+     36
+    ]
+   },
+   {
+    "jp": "地",
+    "en": "Gnd",
+    "box": [
+     64,
+     20,
+     80,
+     36
+    ]
+   },
+   {
+    "jp": "水",
+    "en": "Wtr",
+    "box": [
+     88,
+     20,
+     104,
+     36
+    ]
+   }
+  ],
+  "align": "right"
+ },
+ "event_exp": {
+  "file": "4d5.bin",
+  "jp": "イベント",
+  "en": "EVENT",
+  "drawings": [
+   {
+    "cell": 0,
+    "exp_x": 62,
+    "rows": [
+     1,
+     15
+    ],
+    "cap": 14,
+    "embolden": 0.05,
+    "gap": 1,
+    "shade": 2
+   },
+   {
+    "cell": 16,
+    "exp_x": 68,
+    "rows": [
+     1,
+     23
+    ],
+    "cap": 22,
+    "embolden": 0.06,
+    "gap": 2,
+    "shade": null
+   }
+  ]
+ }
+}

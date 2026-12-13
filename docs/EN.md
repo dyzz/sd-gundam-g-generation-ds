@@ -603,6 +603,26 @@ Conditions. The letter size is fixed per title height (capitals-to-descenders fi
 rows) and `font.maxw` squeezes a title across where the box or the tile budget is short;
 `gap` (an optional key of the generator, default 0) adds a word space before a kept piece.
 
+## Battle labels
+
+`build/en/battle_labels.py` + `data/en/battle_labels.json` redraw three battle-screen files
+from the JP bytes (the Simplified versions are not used):
+
+* `478` force-HUD faction table: Ship / You / Ally / Foe in MuzaiPixel 12 px, fill 15 with a
+  1 px shadow of 2. A row label has x 144-159 only: the tile left of it is shared with the
+  blank fourth row, and the tile from x 160 is one tile in all three rows (it held 軍's right
+  half and is now plain face). Player / Enemy (26 px) and Own (16 px + shadow) do not fit.
+* `48a` terrain legend: Eva / All / Gen / Spc / Air / Gnd / Wtr, one 16 px sprite per column
+  (回避's 24 px over two sprites), right-aligned: each label's mark (◎ ○ △ ×) or the
+  evasion value follows straight after it, and the next label starts right after the mark. Shown on the map's bottom screen with the faction table when the cursor
+  is on empty terrain.
+* `4d5` event-EXP pop-up: EVENT before the JP EXP, Chakra Petch Bold capitals, one mask per
+  letter squeezed to about the EXP letters' width with a fixed gap, coloured per row from the
+  EXP letters by the Simplified generator's `paint` (both the 96 px pop-up and the 104 px flash).
+
+`python build/en/battle_labels.py --jp JP.nds --muzai MZPX.ttf --chakra CHAKRA_DIR --preview
+sheet.png` draws the JP / English sheet.
+
 ## BG menu buttons
 
 `build/en/bg_menus.py` with `data/en/bg_menus.json`: the START menu, the turn-end prompt and
@@ -698,8 +718,8 @@ python build/en/check_rom.py --rom sd-gundam-g-generation-en.nds --jp JP.nds \
 
 ## Not yet English
 
-* image text drawn by the fork's other generators: 478 / 48a, 4d5; two unidentified glyphs of
-  the icon sheets (380 x137, 421 x121) keep their JP pixels;
+* two unidentified glyphs of the icon sheets (380 x137, 421 x121) keep their JP pixels; the
+  icon pictograms await the pixel-art pass (`docs/EN-ICONS.md`);
 * 350 `todo` dialogue lines (about 150 real lines the recomp lacks).
 
 Each of these needs its own pass, because each surface has its own width.

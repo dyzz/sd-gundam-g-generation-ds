@@ -1318,6 +1318,10 @@ def build(args, held: dict[str, dict]) -> dict:
     it_files, it_layout = IT2.build(jrom, image_fonts(args))
     for f, data in it_files.items():
         zrom.setFileByName(f, data)
+    import battle_labels as BL
+    bl_files, bl_layout = BL.build(jrom, image_fonts(args))
+    for f, data in bl_files.items():
+        zrom.setFileByName(f, data)
     import bg_menus as BG
     bg_files, bg_layout = BG.build(jrom, arm9.b, image_fonts(args))
     for f, data in bg_files.items():
@@ -1467,6 +1471,7 @@ def build(args, held: dict[str, dict]) -> dict:
         "title_menu": tm_layout,
         "icon_glyphs": ig_layout,
         "italic_titles": it_layout,
+        "battle_labels": bl_layout,
         "bios": {f: {str(i): pages for i, pages in sorted(recs.items())} for f, recs in bio_layout.items()},
         "gallery": {kind: {str(i): [t, T.label_units(face, t, 0)] for i, (t, _c) in sorted(g.items())}
                     for kind, g in gallery.items()},
