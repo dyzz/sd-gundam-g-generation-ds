@@ -63,6 +63,22 @@ ROW_CLAMP = [(0x2BD76, "122d", "202d"), (0x2BD7A, "1225", "2025"),
              (0x2BDA2, "122c", "202c"), (0x2BDA6, "1224", "2024")]
 SHOW_ALL = [(o, "2425", "4025") for o in (0x2BB96, 0x2BBD0, 0x2BBFA)]
 ADV_SITES = {1: (0x13242, "30880c303080"), 0: (0x13266, "308808303080")}
+# Text_CommitToSubBg / Text_CommitToMainBg map cols = (penX + 7) >> 3 (after the Simplified
+# clamp caves at 0x12C4A / 0x134AE); English cells advance less than 8, so a line could map
+# fewer columns than its codes and leave stale map entries (other strings' tiles) at its end.
+# The cave raises cols to the code count -- the JP allocation for the same codes -- then does
+# the two replaced instructions (ldrh r0,[r5,#0xa]; str r0,[sp,#0xc]).
+COMMIT_SITES = [(0x12C50, "68890390"), (0x134B4, "68890390")]
+# BtlS_DrawFormationLine (0x0207ED3C, long-range defence order 散開 / 維持 in the battle panel):
+# tw->w and the code count share `movs r0, #2`; 8 gives the label 64 px (the row is empty to the
+# right; the buffer is cleared for 0x300 bytes = 12 tiles x 2 rows). labels.json sites match.
+WIDEN = [(0x7ED6A, "0220", "0820")]
+
+
+def cave_commit() -> bytes:
+    """r5 = tw, r7 = cols.  if cols < tw->count: cols = tw->count; r0 = tw->h; [sp+0xc] = r0"""
+    return struct.pack("<8H", 0x8B28, 0x4287, 0xDA00, 0x1C07,   # ldrh r0,[r5,#0x18]; cmp r7,r0; bge; adds r7,r0,#0
+                       0x8968, 0x9003, 0x4770, 0x46C0)          # ldrh r0,[r5,#0xa]; str r0,[sp,#0xc]; bx lr; nop
 # cave layout in the retired atlas tail
 CAVE1, CAVE0, LITS, TAB1 = CAVE_OFF, CAVE_OFF + 0x28, CAVE_OFF + 0x48, CAVE_OFF + 0x58
 TAB2 = TAB1 + 0xE0                        # one byte per one-byte code, then the ZH-band range
@@ -1003,9 +1019,13 @@ def build(args, held: dict[str, dict]) -> dict:
     for font, cave in ((1, CAVE1), (0, CAVE0)):
         site, old = ADV_SITES[font]
         arm9.patch(site, old, bl(RAM + site, RAM + cave) + b"\xc0\x46")
-    for off, old, new in ROW_CLAMP + SHOW_ALL:
+    for off, old, new in ROW_CLAMP + SHOW_ALL + WIDEN:
         arm9.patch(off, old, new)
     cave_free = (TAB2 + len(tab2) + 3) & ~3
+    arm9.b[cave_free:cave_free + 16] = cave_commit()
+    for site, old in COMMIT_SITES:
+        arm9.patch(site, old, bl(RAM + site, RAM + cave_free))
+    cave_free += 16
     if cave_free > CAVE_END:
         raise SystemExit("advance tables overrun the atlas tail")
 

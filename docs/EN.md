@@ -136,6 +136,18 @@ two-byte cell set would cut about 5% more. The page count does not change.
   atlas pixels, with no reader.
 
 Other code patches, with the old bytes asserted:
+* **Commit columns.** `Text_CommitToSubBg` and `Text_CommitToMainBg` map
+  `cols = (penX + 7) >> 3` (the value left by the Simplified clamp caves at 0x12C4A and 0x134AE).
+  English cells advance less than 8 px a code, so a line could map fewer columns than JP did,
+  and the map cells after it kept other strings' tiles. That caused the stray strokes beside
+  the formation screen's truncated ID lines and after "Lv 18". BLs at 0x12C50 and 0x134B4 go to
+  a 16-byte cave right after `tab2`. It raises `cols` to `tw->count` (what JP mapped for the
+  same codes), then does the two instructions it replaced. The stored "Lv" label pads with
+  {01} (renderB blank) to its JP 8 codes.
+* **Defence order.** `BtlS_DrawFormationLine` (0x0207ED3C) shows 散開 / 維持 under each
+  defending unit of a long-range battle in 2 tiles. `movs r0, #2` at 0x7ED6A is both `tw->w`
+  and the code count. 8 gives 64 px for "Spread" / "Hold": the row is empty to the right,
+  and the buffer is cleared for 0x300 bytes, which is 12 tiles × 2 rows.
 * `MsgWin_DrawText` row clamp 18 → 32 codes at 0x2BD76, 0x2BD7A, 0x2BDA2 and 0x2BDA6.
   `TextWork.codes[0x21]` holds 33. `Text_BlitGlyphRow` does not clip, so the build checks
   every row's width.
@@ -768,10 +780,12 @@ all three leave identical was rendered and read. What stays JP on purpose: the t
 copyright line (42c) and attack-animation kanji (b72 石破天驚); the mecha / ship sprite banks
 hold no text.
 
-* two unidentified glyphs of the icon sheets (380 x137, 421 x121) keep their JP pixels; the
-  icon pictograms await the pixel-art pass (`docs/EN-ICONS.md`);
-
-Each of these needs its own pass, because each surface has its own width.
+Two glyphs of the icon sheets keep their JP pixels because no screen shows them. 380 is
+loaded only at column 0x20, row 0 (mui_G, cmd_E, bs_H), and no `SubBgMap_CopyRect` reads its
+tile 0x31 (x 136–143). 421 is loaded only at row 0x18 (bfx_H, bfx2_E), and the copies read
+only tiles 0–3 and 7–10, never tile 15 (x 120, a star) or 17.
+475 (the ID Atk / Def / Spc badges, already English) is loaded at row 0xA of the team / ship
+panel (sub mode 14), which reads only rows 0–7 (476 and 474), so no screen shows it either.
 
 Choices still show the JP `『』` brackets, because 0x0C and 0x0D are shared JP cells.
 

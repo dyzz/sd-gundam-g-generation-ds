@@ -6,7 +6,8 @@
 
 Everything is read back from the ROM: the advance table and caves through the patched
 literals, the atlas cells, the stage files and the char-DB.
-  en_patches        the advance BLs, row clamps and show-all counts are in place
+  en_patches        the advance BLs, row clamps, show-all counts, widened fields and the commit-column
+                    cave (cols >= code count) are in place
   en_free_slots     every English ZH-band slot was zh_empty in the Simplified ROM, and every
                     English one-byte code is drawn by no other atlas-path text
   en_atlas_cells    every English slot holds exactly the cell its letters draw
@@ -99,7 +100,7 @@ sys.path.insert(0, str(REPO / "build/en"))
 from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, COND_CODES, COND_PX, COND_TABLE, CAVE0, CAVE1, CELL,
                        BIOS, BIO_AUX, BIO_CAP, BIO_DST, POOL_B, GALLERY_PX, SYS_LISTS, PART_CAP_CODES, PART_CAP_PX, PART_NAME_CODES, PART_NAME_PX,  # noqa: E402
                        LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
-                       TOKEN_BASE, bl, free_one_byte)
+                       TOKEN_BASE, TAB2, COMMIT_SITES, WIDEN, bl, cave_commit, free_one_byte)
 
 
 def tokens(b: bytes, d: D.Dict | None = None, refs: set | None = None) -> list[int]:
@@ -144,7 +145,7 @@ def main(argv=None) -> int:
 
     # ---- patches
     res["en_patches"] = []
-    for off, old, new in ROW_CLAMP + SHOW_ALL:
+    for off, old, new in ROW_CLAMP + SHOW_ALL + WIDEN:
         if a[off:off + 2].hex() != new:
             fail("en_patches", f"0x{off:X} = {a[off:off + 2].hex()}")
     for font, (site, _old) in ADV_SITES.items():
@@ -152,6 +153,12 @@ def main(argv=None) -> int:
         if a[site:site + 6] != bl(RAM + site, RAM + cave) + b"\xc0\x46":
             fail("en_patches", f"advance BL at 0x{site:X}")
     en_lo, en_n, tab2, tab1 = struct.unpack_from("<IIII", a, LITS)
+    commit_cave = (TAB2 + en_n + 3) & ~3          # right after tab2 (build_rom: cave_free)
+    if a[commit_cave:commit_cave + 16] != cave_commit():
+        fail("en_patches", f"commit cave at 0x{commit_cave:X}")
+    for site, _old in COMMIT_SITES:
+        if a[site:site + 4] != bl(RAM + site, RAM + commit_cave):
+            fail("en_patches", f"commit BL at 0x{site:X}")
     t2 = a[tab2 - RAM:tab2 - RAM + en_n]
     t1 = a[tab1 - RAM:tab1 - RAM + 0xE0]
 
