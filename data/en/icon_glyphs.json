@@ -363,22 +363,23 @@
     11
    ],
    "pict": [
-    ".rrrrrrrrrrr.",
-    "rrrrrrrrrrrrr",
-    "wrrrwrrwrrwwr",
-    "wwrwwrwrwrwrw",
-    "wrwrwrwrwrwrw",
-    "wrrrwrwwwrwwr",
-    "wrrrwrwrwrwrr",
-    "wrrrwrwrwrwrr",
-    "wrrrwrwrwrwrr",
-    "rrrrrrrrrrrrr",
-    ".rrrrrrrrrrr."
+    "..............",
+    "..............",
+    ".rrrrrrrrrrrr.",
+    "rwrrrwrrwrrwwr",
+    "rwwrwwrwrwrwrw",
+    "rwrwrwrwwwrwwr",
+    "rwrrrwrwrwrwrr",
+    "rwrrrwrwrwrwrr",
+    ".rrrrrrrrrrrr.",
+    "..............",
+    ".............."
    ],
    "pad": [
-    1,
+    2,
     1
-   ]
+   ],
+   "ring": true
   },
   {
    "key": "待 (16px)",
@@ -495,11 +496,11 @@
     13
    ],
    "pict": [
-    ".######.####..",
-    ".######....#..",
-    ".##+#....###..",
-    ".##........#..",
-    ".##.....####..",
+    "..##..#...#...",
+    ".#..#.#...#...",
+    ".####.#...#...",
+    ".#..#.#...#...",
+    ".#..#.###.###.",
     "..............",
     ".rrrrrrrrrrrr.",
     "rwrrrwrrwrrwwr",
@@ -512,7 +513,8 @@
    "pad": [
     1,
     2
-   ]
+   ],
+   "ring": true
   },
   {
    "key": "万 (16px b)",
@@ -524,11 +526,11 @@
     13
    ],
    "pict": [
-    ".######.####..",
-    ".######....#..",
-    ".##+#....###..",
-    ".##........#..",
-    ".##.....####..",
+    "..##..#...#...",
+    ".#..#.#...#...",
+    ".####.#...#...",
+    ".#..#.#...#...",
+    ".#..#.###.###.",
     "..............",
     ".rrrrrrrrrrrr.",
     "rwrrrwrrwrrwwr",
@@ -541,7 +543,8 @@
    "pad": [
     1,
     2
-   ]
+   ],
+   "ring": true
   },
   {
    "key": "外",

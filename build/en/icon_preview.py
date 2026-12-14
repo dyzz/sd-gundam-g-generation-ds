@@ -71,7 +71,7 @@ def main() -> int:
         name, x, y, w, h = spec["src"]
         jp = SG.decode_index_canvas(bytes(rom.getFileByName(name + ".bin")))[0]
         en = [row[:] for row in jp]
-        IG._replace(en, x - left, y, new, key)
+        IG._replace(en, x - left, y, new, key, key in IG.RING)
         box = (max(0, x - left - 2), max(0, y - 2), x + w + right + 2, y + h + 2)
         tiles.append((key, paint(jp, box), paint(en, box)))
     cw = max(t[1].width for t in tiles) * 2 + 3 * s

@@ -680,7 +680,8 @@ the 8 / 16 px outlined icons of the weapon rows, status and battle sheets (37c 3
 accuracy / ammo, gunman / sword, three dots for all = shooting / melee on one / all targets (owner
 2026-12-14: P and the pictograms replace the earlier small gun and R / M letters; the weapon
 rows then show one 16 x 16 picture per class, below), MAP (16 px,
-the dual-use 万 shows pistol 3 above it) / map pin (8 px) = indirect, chevrons / hourglass / star = evade / wait / all-round, ID badges burst / shield /
+the dual-use 万 shows ALL above it, both badges drawn by Codex 2026-12-14; their entries carry
+"ring": true, so the outline also goes into the ring outside the box where ink reaches its edge) / map pin (8 px) = indirect, chevrons / hourglass / star = evade / wait / all-round, ID badges burst / shield /
 dots. Each JP glyph is found by its 0xC / 0xE stroke mask (one-pixel ring clear of strokes,
 `places` where a neighbour touches it), the box is cleared to the row's background and the
 outline redrawn as the 8-neighbour ring. Also: 艦長 → CAPT (388 / 380 / 45b), 380's category

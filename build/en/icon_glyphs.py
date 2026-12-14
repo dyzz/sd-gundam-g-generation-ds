@@ -121,9 +121,11 @@ def _jp_mask(canvas, x, y, w, h):
     return tuple(tuple(_stroke(canvas[y + r][x + c]) for c in range(w)) for r in range(h))
 
 
-def _replace(canvas, x, y, new, where):
+def _replace(canvas, x, y, new, where, ring=False):
     """clear the box to its background, draw ``new`` (index rows, 0 = none) as ink, redo the outline
-    around the ink and every stroke the ring touches"""
+    around the ink and every stroke the ring touches. ``ring`` (a glyph's "ring": true, for ink
+    that reaches its box's edge): the one-pixel ring outside the box also gets the outline where it
+    shows plain background, not only where the JP glyph had its own outline"""
     h, w = len(new), len(new[0])
     H, W = len(canvas), len(canvas[0])
     glyph = {0xA, 0xD} | {v for v in range(16) if _stroke(v)}
@@ -143,6 +145,10 @@ def _replace(canvas, x, y, new, where):
         for xx in range(max(0, x - 1), min(W, x + w + 1)):
             v = canvas[yy][xx]
             inside = y <= yy < y + h and x <= xx < x + w
+            if ring and not inside and v == bg[yy] and not inked(xx, yy) and any(
+                    (xx + b, yy + a) in ink for a in (-1, 0, 1) for b in (-1, 0, 1)):
+                canvas[yy][xx] = OUTLINE        # ink on the box edge: its ring on plain background
+                continue
             if inked(xx, yy) or not (inside or v in (0xA, 0xD)):
                 continue
             near = any(0 <= yy + a < H and 0 <= xx + b < W and inked(xx + b, yy + a)
@@ -150,9 +156,14 @@ def _replace(canvas, x, y, new, where):
             canvas[yy][xx] = OUTLINE if near else bg[yy]
 
 
+RING: set[str] = set()      # keys with "ring": true (filled by _glyphs)
+
+
 def _glyphs(jrom, doc, fonts):
     """[(key, JP mask, English bool rows over the JP box widened by pad, pad)]"""
     out = []
+    RING.clear()
+    RING.update(g["key"] for g in doc["glyphs"] if g.get("ring"))
     for g in doc["glyphs"]:
         name, x, y, w, h = g["src"]
         canvas = SG.decode_index_canvas(bytes(jrom.getFileByName(name + ".bin")))[0]
@@ -177,6 +188,7 @@ def _glyphs(jrom, doc, fonts):
 class _English(tuple):
     """an English glyph in generate_icon_glyphs.GLYPHS: index rows plus the columns it adds left"""
     left = 0
+    ring = False
 
 
 _zh_replace = G._replace
@@ -184,7 +196,7 @@ _zh_replace = G._replace
 
 def _pack_replace(canvas, x, y, mask, style="outline"):
     if isinstance(mask, _English):
-        return _replace(canvas, x - mask.left, y, [list(r) for r in mask], "pack icon")
+        return _replace(canvas, x - mask.left, y, [list(r) for r in mask], "pack icon", mask.ring)
     return _zh_replace(canvas, x, y, mask, style)
 
 
@@ -198,6 +210,7 @@ def register(jrom, fonts) -> dict[str, str]:
     for key, jp, new, pad, _ in _glyphs(jrom, doc, fonts):
         en = _English(tuple(r) for r in new)
         en.left = pad[0]
+        en.ring = key in RING
         G.GLYPHS["EN " + key] = (jp, en)      # also the glyphs the Simplified kept (pack_icons)
         for zkey, (zjp, _) in list(G.GLYPHS.items()):
             if zjp == jp and not zkey.startswith("EN "):
@@ -222,7 +235,7 @@ def build(jrom, fonts: dict[str, str], en_file) -> tuple[dict[str, bytes], dict]
                 if (x, y) not in spots:
                     spots.append((x, y))
             for x, y in spots:
-                _replace(canvas, x - left, y, new, f"{name} {key}")
+                _replace(canvas, x - left, y, new, f"{name} {key}", key in RING)
                 counts[key] = counts.get(key, 0) + 1
         if name in G.KANCHO_BOXES:                       # 艦長 -> CAPT
             kx, ky = G.KANCHO_BOXES[name]
