@@ -39,7 +39,22 @@ LABELS = {
     'L4': '经验值倍率', 'L5': '补给点收入倍率', 'L6': '捕获必定成功',      # L0..L6: consecutive (rows)
     'OFF': '关', 'ON': '开',                                              # OFF, ON: indexed by the toggle
     'M1': '1倍', 'M2': '2倍', 'M3': '3倍', 'M5': '5倍',                   # indexed by the multiplier choice
-    'FOOT': 'B键返回', 'FOOT2': '存档时保存',
+    'FOOT': 'B键返回', 'FOOT2': '存档时保存', 'FOOT3': '方向键更改',
+    'TITLE2': '隐藏要素',
+    'PG1': '（LR）1／3', 'PG2': '（LR）2／3', 'PG3': '（LR）3／3',          # indexed by the page
+    'G0': 'EV／资料全开', 'G1': 'SP模式', 'G2': '已通关A线', 'G3': '已通关B线',  # G0..G7: page 2 rows
+    'G4': '已通关第三路线', 'G5': '已通关SP7', 'G6': '已通关A或B线', 'G7': '索敌次数',
+    'N0': '0', 'N1': '1', 'N2': '2', 'N3': '3', 'N4': '4', 'N5': '5', 'N6': '6', 'N7': '7',  # search count
+    'TITLE3': '隐藏角色与觉醒',
+    'P0': '巴尼·克莉丝', 'P1': '施泰纳队', 'P2': '天田士郎·爱娜', 'P3': '零·蕾拉',
+    'P4': '西玛', 'P5': '西格·蜜安', 'P6': '爱玛', 'P7': '普露',
+    'P8': '卡多·凯利', 'P9': '村雨凤', 'P10': '瑟拉', 'P11': '普露兹',
+    'P12': '蒙夏等三人', 'P13': '迪安娜', 'P14': '菲尔', 'P15': '哈曼',
+    'P16': '夏亚', 'P17': '多蒙', 'P18': '卡洛德', 'P19': '蒂珐',
+    'P20': '奥尔加等四人', 'P21': '东方不败', 'P22': '倒X', 'P23': '捷度觉醒',
+    'P24': '卡缪觉醒', 'P25': '卡缪真觉醒', 'P26': '西格攻击模式', 'P27': '希罗ZERO系统',
+    'P28': '卡洛德卫星加农炮', 'P29': '罗兰月光蝶',                                     # P0..P29: page 3 rows (s_done order)
+    'NO': '未获得', 'CHT': '金手指', 'YES': '已获得',                       # page 3 values: I_NO + cheated, I_YES
 }
 
 CHEAT_WHY = ('QoL cheat (金手指 page row, off by default; the cave reads its toggle byte at 0x0227E2C8+n on every '
@@ -104,6 +119,20 @@ TRAMPOLINES = [
 ]
 
 
+# (file offset, cave symbol, what, why): a Thumb literal word replaced by the cave symbol's address | 1
+LITERALS = [
+    (0x9B008, 'Cheat_GalleryGate',
+     "金手指 EV/图鉴全开: the GBA-link gate 0x0209B004's literal (Gba_GetLinkState) -> cave",
+     "QoL cheat (金手指 page 2 row, user request 2026-12-14 「EV/图鉴全开」; off by default). 0x0209B004 is "
+     "`ldr r3,[pc,#0]; bx r3` with the literal 0x020324DD (Gba_GetLinkState): the game's own all-galleries bypass "
+     "for a linked GBA cartridge. Its five callers are the EV viewer's visibility check and the count / visibility "
+     "checks of the character and mecha profiles (docs: sdgundam/docs/collector-mode.md). The literal now points "
+     "at Cheat_GalleryGate, which returns 1 when the toggle byte 0x0227E2CF is set and otherwise tail-calls "
+     "Gba_GetLinkState, so with the toggle off the behaviour is unchanged. The seen bits (0x0227CD68 / CE04 / "
+     "CE2C) are never written."),
+]
+
+
 def bl(src: int, dst: int) -> str:
     off = dst - (src + 4)
     assert -(1 << 22) <= off < (1 << 22) and off % 2 == 0
@@ -138,8 +167,8 @@ def place_labels() -> dict[str, int]:
     for name, text in LABELS.items():
         payload = tc.encode(text, cm, surface='bank') + b'\0'
         e = mine.get(name)
-        if e is not None and e['text'] == text and bytes.fromhex(e['payload_hex']) == payload:
-            continue
+        if e is not None and e['text'] == text:
+            continue        # its payload is renderB by now (build/encode_renderb_names.py): keep the slot
         if e is not None:
             doc['entries'].remove(e)
         used = max((int(x['offset'], 16) + len(x['payload_hex']) // 2 for x in doc['entries']), default=0)
@@ -198,6 +227,18 @@ def main() -> None:
             entries.append(e)
         assert e['old_hex'] == jp[off:off + 4].hex(), hex(off)
         e['new_hex'] = bl(0x02000000 + off, syms[sym])
+        e['what'] = f'{what} 0x{syms[sym]:08X}'
+        e['why'] = why
+        if off not in known:
+            regions['regions'].append({'lo': f'0x{off:06X}', 'hi': f'0x{off + 4:06X}', 'what': what})
+    for off, sym, what, why in LITERALS:
+        e = by_off.get(off)
+        if e is None:
+            e = {'file_offset': f'0x{off:X}', 'old_hex': jp[off:off + 4].hex(), 'new_hex': '', 'what': '',
+                 'why': why}
+            entries.append(e)
+        assert e['old_hex'] == jp[off:off + 4].hex(), hex(off)
+        e['new_hex'] = (syms[sym] | 1).to_bytes(4, 'little').hex()
         e['what'] = f'{what} 0x{syms[sym]:08X}'
         e['why'] = why
         if off not in known:

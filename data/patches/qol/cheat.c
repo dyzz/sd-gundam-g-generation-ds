@@ -1,6 +1,13 @@
 /* Cheat page (金手指) for SD Gundam G Generation DS (ASGJ), Chinese patch.
    Code cave at RAM 0x0212C3D8 (retired JP 12x12 atlas tail, after the tail-label pool). Thumb, ARMv5TE.
-   - SELECT on the 設定 screen (base and map START menu) opens a second page with 7 cheats.
+   - SELECT on the 設定 screen (base and map START menu) opens the cheat pages; L / R switch pages.
+     Page 1: 7 cheats. Page 2 (hidden elements): each row shows the current state and changes it -- EV / gallery
+     all open (the game's own GBA-link "all galleries" gate, 0x0209B004), SP mode and the route-clear story flags
+     the second-run branches test, and the search count that leads to the SP stages.
+     Page 3 (hidden characters and awakenings): 30 rows scrolled 8 at a time; a row is got when the story
+     flag(s) the joining / awakening stage sets are on (story_flags.h). A row the game gave stays locked; one
+     not got yet can be switched on: the cheat sets its first flag and remembers so in C_PBITS, and the result
+     tables of the next cleared stage (Stage_ApplyResultToRoster) then let the pilot join.
    - The 設定 screen shows the hint "SELECT键打开金手指" on its empty BG3 layer.
    - Settings are bytes in the system save record padding (g_SaveSystem 0x0227E218 + 0xB0); they persist
      with the next game save.
@@ -43,6 +50,8 @@ u32 Rand_Range(u32 n);
 #define PAD_LEFT 0x20
 #define PAD_UP 0x40
 #define PAD_DOWN 0x80
+#define PAD_R 0x100
+#define PAD_L 0x200
 
 #define SE_DECIDE 0x7A
 #define SE_CANCEL 0x7B
@@ -73,7 +82,14 @@ u32 Rand_Range(u32 n);
 #define MAPUNIT(u)     ((volatile u8*)(0x0228F490 + (u) * 0x5E))   /* +0 flags, +8 mapStat, +9 army, +A pilot */
 
 #define CHEAT ((volatile u8*)0x0227E2C8)
-enum { C_SUPPLY, C_PARTS, C_SP, C_ACTIONS, C_EXP, C_INCOME, C_CAPTURE, C_COUNT };
+enum { C_SUPPLY, C_PARTS, C_SP, C_ACTIONS, C_EXP, C_INCOME, C_CAPTURE, C_COUNT, C_GALLERY = C_COUNT, C_PBITS };
+/* C_PBITS..+3: one bit per page-3 row, set when the cheat (not the game) turned the row on */
+
+#define g_StoryFlags  ((volatile u8*)0x0227CDBC)    /* 256 bits, Flag_SetGlobal 0x0202D528 (story_flags.h) */
+#define g_SearchCount REG8(0x0227CC80)              /* search battles fought, 0..7 (Stage_GetRouteTitleNo) */
+#define SEARCH_MAX 7
+
+u32 Gba_GetLinkState(void);
 
 #include "strings.h"
 
@@ -178,10 +194,141 @@ __attribute__((naked)) void Cheat_IncomeHook(void) {
         "bx   r1\n");
 }
 
-/* ---------------------------------------------------------------- cheat page */
+/* 0x0209B004 (tail-calls Gba_GetLinkState through the literal at 0x0209B008, which now points here): the count
+   and visibility checks of the EV viewer and both profile galleries treat every entry as seen when it returns
+   1. The seen bits themselves are not touched, so turning the row off shows the real collection again. */
+u32 Cheat_GalleryGate(void) {
+    return CHEAT[C_GALLERY] ? 1 : Gba_GetLinkState();
+}
+
+/* ---------------------------------------------------------------- cheat pages */
 static u16 s_rowsSaved[ROWS_COUNT * 32];
 
-static u8 nvalues(s32 row) { return (row == C_EXP || row == C_INCOME) ? 4 : 2; }
+/* page 2 rows: what each one reads and writes */
+enum { K_CHEAT, K_FLAG, K_SEARCH };
+typedef struct Row { u8 kind, arg; } Row;
+static const Row s_hidden[] = {
+    { K_CHEAT, C_GALLERY },
+    { K_FLAG, 0x14 },                          /* FLAG_SP_MODE */
+    { K_FLAG, 0x15 },                          /* FLAG_EVER_CLEARED_ROUTE_A */
+    { K_FLAG, 0x16 },                          /* FLAG_EVER_CLEARED_ROUTE_B */
+    { K_FLAG, 0x17 },                          /* FLAG_EVER_CLEARED_ROUTE_SP */
+    { K_FLAG, 0x1B },                          /* FLAG_EVER_CLEARED_SP7 */
+    { K_FLAG, 0x53 },                          /* FLAG_GAME_CLEARED (route A or B; the 06 / X2 Cima choice) */
+    { K_SEARCH, 0 },
+};
+#define HIDDEN_COUNT ((s32)(sizeof s_hidden / sizeof s_hidden[0]))
+
+/* page 3 rows: got when flag a is on, or any flag b..hi (b = 0: none); the cheat sets a, unless shown only
+   (no reader of a: switching it on would do nothing) */
+typedef struct Done { u8 a, b, hi, shown_only; } Done;
+static const Done s_done[] = {
+    { 0x04, 0, 0 },                            /* Bernie & Chris: FLAG_CHRIS_JOINED (Bernie stays) */
+    { 0x03, 0, 0 },                            /* Cyclops team: FLAG_CYCLOPS_TEAM_JOINED */
+    { 0x08, 0, 0 },                            /* Shiro & Aina: FLAG_SHIRO_AINA_JOINED */
+    { 0x2D, 0, 0 },                            /* Zero & Leila: FLAG_ZERO_LEILA_JOINED */
+    { 0x09, 0x29, 0x29 },                      /* Cima: FLAG_CIMA_JOINED_X3A / FLAG_HELPED_CIMA */
+    { 0x07, 0x12, 0x12 },                      /* Sig & Mian: FLAG_SERA_SIEG_TALK / _SP */
+    { 0x26, 0, 0 },                            /* Emma: FLAG_EMMA_JOINED */
+    { 0x1C, 0, 0 },                            /* Ple: FLAG_PLE_JOINED */
+    { 0x1D, 0, 0 },                            /* Gato & Kelley: FLAG_GATO_KELLY_JOINED */
+    { 0x3D, 0, 0 },                            /* Four: FLAG_FOUR_JOINED */
+    { 0x3F, 0, 0 },                            /* Sera: FLAG_SERA_JOINED_X6A */
+    { 0x3E, 0, 0 },                            /* Ple-Two: FLAG_PURU_TWO_JOINED */
+    { 0x24, 0, 0 },                            /* Monsha, Bait, Adel: FLAG_BEIT_ADEL_MONSIA_JOINED */
+    { 0x58, 0, 0 },                            /* Dianna: FLAG_DIANA_JOINED_21A */
+    { 0x54, 0, 0 },                            /* Phil: FLAG_PHIL_JOINED */
+    { 0x28, 0x43, 0x43 },                      /* Haman: FLAG_HAMAN_JOINED / _22A */
+    { 0x47, 0, 0 },                            /* Char: FLAG_CHAR_JOINED_SP3A */
+    { 0x30, 0x55, 0x55 },                      /* Domon: FLAG_STG10B_FAST_CLEAR (X4B) / FLAG_DOMON_SP3B */
+    { 0x31, 0x32, 0x32 },                      /* Garrod: FLAG_STG13A_FAST_CLEAR / FLAG_STG11B_FAST_CLEAR */
+    { 0x35, 0, 0 },                            /* Tiffa: FLAG_TIFFA_JOINED */
+    { 0x40, 0, 0 },                            /* Orga, Clotho, Shani, Norma: FLAG_EXTENDED_TRIO_JOINED */
+    { 0x11, 0, 0 },                            /* Master Asia: FLAG_MASTER_ASIA_JOINED */
+    { 0x42, 0x4A, 0x50 },                      /* Turn X: FLAG_TURNX_ZECHS .. FLAG_TURNX_MATSUNAGA */
+    { 0x37, 0, 0 },                            /* Judau awakening: FLAG_JUDAU_HYPER */
+    { 0x38, 0, 0 },                            /* Kamille awakening: FLAG_KAMILLE_HYPER */
+    { 0x45, 0, 0 },                            /* Kamille true awakening: FLAG_KAMILLE_TRUE_HYPER */
+    { 0x39, 0, 0 },                            /* Sig attack mode: FLAG_SIEG_ATTACK_MODE */
+    { 0x48, 0, 0 },                            /* Heero ZERO system: FLAG_HEERO_ZERO_SYSTEM */
+    { 0x56, 0, 0 },                            /* Garrod satellite cannon: FLAG_GARROD_SATELLITE */
+    { 0x3B, 0, 0, 1 },                         /* Loran moonlight butterfly: FLAG_LORAN_MOONLIGHT (no reader) */
+};
+#define DONE_COUNT ((s32)(sizeof s_done / sizeof s_done[0]))
+#define PAGES 3
+#define VISIBLE 8
+
+static u8 flag_get(u8 f) { return (g_StoryFlags[f >> 3] >> (f & 7)) & 1; }
+
+static u8 done_get(s32 row) {
+    const Done* d = &s_done[row];
+    u8 f;
+    if (flag_get(d->a))
+        return 1;
+    if (d->b)
+        for (f = d->b; f <= d->hi; f++)
+            if (flag_get(f))
+                return 1;
+    return 0;
+}
+
+static u8 pbit_get(s32 row) { return (CHEAT[C_PBITS + (row >> 3)] >> (row & 7)) & 1; }
+
+static void flag_put(u8 f, u8 v) {
+    if (v)
+        g_StoryFlags[f >> 3] |= (u8)(1 << (f & 7));
+    else
+        g_StoryFlags[f >> 3] &= (u8)~(1 << (f & 7));
+}
+
+/* page 3: 1 = switched on by the cheat, 0 = not got (or got in play: see nvalues) */
+static u8 cheated(s32 row) { return pbit_get(row) && flag_get(s_done[row].a); }
+
+static s32 rows(s32 page) { return page == 2 ? DONE_COUNT : page ? HIDDEN_COUNT : C_COUNT; }
+
+static u8 nvalues(s32 page, s32 row) {
+    if (page == 2)
+        return (s_done[row].shown_only || (done_get(row) && !cheated(row))) ? 0 : 2;   /* got in play: locked */
+    if (page)
+        return s_hidden[row].kind == K_SEARCH ? SEARCH_MAX + 1 : 2;
+    return (row == C_EXP || row == C_INCOME) ? 4 : 2;
+}
+
+static u8 value_get(s32 page, s32 row) {
+    u8 a;
+    if (!page)
+        return CHEAT[row];
+    if (page == 2)
+        return cheated(row);
+    a = s_hidden[row].arg;
+    switch (s_hidden[row].kind) {
+    case K_FLAG: return flag_get(a);
+    case K_SEARCH: return g_SearchCount > SEARCH_MAX ? SEARCH_MAX : g_SearchCount;
+    default: return CHEAT[a];
+    }
+}
+
+static void value_set(s32 page, s32 row, u8 v) {
+    u8 a;
+    if (!page) {
+        CHEAT[row] = v;
+        return;
+    }
+    if (page == 2) {
+        flag_put(s_done[row].a, v);
+        if (v)
+            CHEAT[C_PBITS + (row >> 3)] |= (u8)(1 << (row & 7));
+        else
+            CHEAT[C_PBITS + (row >> 3)] &= (u8)~(1 << (row & 7));
+        return;
+    }
+    a = s_hidden[row].arg;
+    switch (s_hidden[row].kind) {
+    case K_FLAG: flag_put(a, v); break;
+    case K_SEARCH: g_SearchCount = v; break;
+    default: CHEAT[a] = v; break;
+    }
+}
 
 static void text_begin(TextWork* tw, u16 tile) {
     memset(tw, 0, sizeof *tw);
@@ -199,40 +346,51 @@ static void hint_draw(void) {
     Text_DrawStringMain(&tw, HINT_X, HINT_Y, s_str[I_HINT], 0);
 }
 
-static void page_draw(s32 sel) {
+static void page_draw(s32 page, s32 sel, s32 top) {
+    static const u8 s_title[PAGES] = { I_TITLE, I_TITLE2, I_TITLE3 };
+    static const u8 s_first[PAGES] = { I_L0, I_G0, I_P0 };
     TextWork tw;
     s32 i;
     Mem_Fill(3, 0, (void*)PAGE_MAP, 0x800, 0x20);
     text_begin(&tw, PAGE_TILE);
-    Text_DrawStringMain(&tw, 16, 24, s_str[I_TITLE], 0);
-    for (i = 0; i < C_COUNT; i++) {
-        u16 y = 48 + 16 * i;
-        u8 v = CHEAT[i];
+    Text_DrawStringMain(&tw, 16, 24, s_str[s_title[page]], 0);
+    Text_DrawStringMain(&tw, 160, 24, s_str[I_PG1 + page], 0);
+    for (i = top; i < rows(page) && i < top + VISIBLE; i++) {
+        u16 y = 48 + 16 * (i - top);
+        u8 v = value_get(page, i);
+        u8 n = nvalues(page, i);
         tw.colors[1] = (i == sel) ? INK_SEL : INK_NORMAL;
-        Text_DrawStringMain(&tw, 32, y, s_str[I_L0 + i], 0);
-        if (nvalues(i) == 4)
+        Text_DrawStringMain(&tw, 32, y, s_str[s_first[page] + i], 0);
+        if (page == 2)
+            Text_DrawStringMain(&tw, 192, y, s_str[n ? I_NO + (v & 1) : done_get(i) ? I_YES : I_NO], 0);
+        else if (n > 4)
+            Text_DrawStringMain(&tw, 192, y, s_str[I_N0 + v], 0);
+        else if (n == 4)
             Text_DrawStringMain(&tw, 192, y, s_str[I_M1 + (v & 3)], 0);
         else
             Text_DrawStringMain(&tw, 192, y, s_str[I_OFF + (v & 1)], 0);
     }
     tw.colors[1] = INK_NORMAL;
-    Text_DrawStringMain(&tw, 32, 176, s_str[I_FOOT], 0);
-    Text_DrawStringMain(&tw, 144, 176, s_str[I_FOOT2], 0);
+    Text_DrawStringMain(&tw, 16, 176, s_str[I_FOOT3], 0);   /* the d-pad left / right changes a value */
+    Text_DrawStringMain(&tw, 104, 176, s_str[I_FOOT], 0);
+    Text_DrawStringMain(&tw, 168, 176, s_str[I_FOOT2], 0);
 }
 
 static void CheatPage_Run(void) {
     u32 dispcnt = DISPCNT;
     u16 bg3cnt = BG3CNT;
-    s32 sel = 0;
+    s32 page = 0, sel = 0, top = 0;
     s32 i;
     for (i = 0; i < C_COUNT; i++)              /* a fresh record may hold anything outside the range */
-        if (CHEAT[i] >= nvalues(i))
+        if (CHEAT[i] >= nvalues(0, i))
             CHEAT[i] = 0;
+    if (CHEAT[C_GALLERY] > 1)
+        CHEAT[C_GALLERY] = 0;
     Sound_PlaySE(SE_DECIDE);
     BG3CNT = 0x1E00;                           /* priority 0, chars 0x06000000, map 0x0600F000, 32x32, 16 colours */
     BG3HOFS = 0;
     BG3VOFS = 0;
-    page_draw(sel);
+    page_draw(page, sel, top);
     for (i = 0; i < ROWS_COUNT * 32; i++) {   /* blank the option rows, keep the header tab */
         s_rowsSaved[i] = ROWS_MAP[ROWS_FIRST * 32 + i];
         ROWS_MAP[ROWS_FIRST * 32 + i] = 0;
@@ -247,19 +405,31 @@ static void CheatPage_Run(void) {
             Sound_PlaySE(SE_CANCEL);
             break;
         }
-        if (rep & PAD_UP) {
-            sel = sel ? sel - 1 : C_COUNT - 1;
+        if (t & (PAD_L | PAD_R)) {
+            page = (t & PAD_R) ? (page == PAGES - 1 ? 0 : page + 1) : (page ? page - 1 : PAGES - 1);
+            sel = 0;
+            top = 0;
+        } else if (rep & PAD_UP) {
+            sel = sel ? sel - 1 : rows(page) - 1;
         } else if (rep & PAD_DOWN) {
-            sel = (sel == C_COUNT - 1) ? 0 : sel + 1;
-        } else if (t & PAD_LEFT) {
-            CHEAT[sel] = CHEAT[sel] ? CHEAT[sel] - 1 : nvalues(sel) - 1;
-        } else if (t & (PAD_RIGHT | PAD_A)) {
-            CHEAT[sel] = (CHEAT[sel] + 1 >= nvalues(sel)) ? 0 : CHEAT[sel] + 1;
+            sel = (sel == rows(page) - 1) ? 0 : sel + 1;
+        } else if (nvalues(page, sel) == 0) {
+            continue;                          /* got in play: only the cursor moves */
+        } else if (rep & PAD_LEFT) {
+            u8 v = value_get(page, sel);
+            value_set(page, sel, v ? v - 1 : nvalues(page, sel) - 1);
+        } else if ((rep & PAD_RIGHT) || (t & PAD_A)) {
+            u8 v = value_get(page, sel);
+            value_set(page, sel, (v + 1 >= nvalues(page, sel)) ? 0 : v + 1);
         } else {
             continue;
         }
+        if (sel < top)
+            top = sel;
+        else if (sel >= top + VISIBLE)
+            top = sel - VISIBLE + 1;
         Sound_PlaySE(SE_CURSOR);
-        page_draw(sel);
+        page_draw(page, sel, top);
     }
     Mem_Fill(3, 0, (void*)PAGE_MAP, 0x800, 0x20);
     for (i = 0; i < ROWS_COUNT * 32; i++)

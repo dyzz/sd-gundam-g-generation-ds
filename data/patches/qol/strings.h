@@ -16,6 +16,61 @@
 #define I_M5 14 /* 5倍 */
 #define I_FOOT 15 /* B键返回 */
 #define I_FOOT2 16 /* 存档时保存 */
+#define I_FOOT3 17 /* 方向键更改 */
+#define I_TITLE2 18 /* 隐藏要素 */
+#define I_PG1 19 /* （LR）1／3 */
+#define I_PG2 20 /* （LR）2／3 */
+#define I_PG3 21 /* （LR）3／3 */
+#define I_G0 22 /* EV／资料全开 */
+#define I_G1 23 /* SP模式 */
+#define I_G2 24 /* 已通关A线 */
+#define I_G3 25 /* 已通关B线 */
+#define I_G4 26 /* 已通关第三路线 */
+#define I_G5 27 /* 已通关SP7 */
+#define I_G6 28 /* 已通关A或B线 */
+#define I_G7 29 /* 索敌次数 */
+#define I_N0 30 /* 0 */
+#define I_N1 31 /* 1 */
+#define I_N2 32 /* 2 */
+#define I_N3 33 /* 3 */
+#define I_N4 34 /* 4 */
+#define I_N5 35 /* 5 */
+#define I_N6 36 /* 6 */
+#define I_N7 37 /* 7 */
+#define I_TITLE3 38 /* 隐藏角色与觉醒 */
+#define I_P0 39 /* 巴尼·克莉丝 */
+#define I_P1 40 /* 施泰纳队 */
+#define I_P2 41 /* 天田士郎·爱娜 */
+#define I_P3 42 /* 零·蕾拉 */
+#define I_P4 43 /* 西玛 */
+#define I_P5 44 /* 西格·蜜安 */
+#define I_P6 45 /* 爱玛 */
+#define I_P7 46 /* 普露 */
+#define I_P8 47 /* 卡多·凯利 */
+#define I_P9 48 /* 村雨凤 */
+#define I_P10 49 /* 瑟拉 */
+#define I_P11 50 /* 普露兹 */
+#define I_P12 51 /* 蒙夏等三人 */
+#define I_P13 52 /* 迪安娜 */
+#define I_P14 53 /* 菲尔 */
+#define I_P15 54 /* 哈曼 */
+#define I_P16 55 /* 夏亚 */
+#define I_P17 56 /* 多蒙 */
+#define I_P18 57 /* 卡洛德 */
+#define I_P19 58 /* 蒂珐 */
+#define I_P20 59 /* 奥尔加等四人 */
+#define I_P21 60 /* 东方不败 */
+#define I_P22 61 /* 倒X */
+#define I_P23 62 /* 捷度觉醒 */
+#define I_P24 63 /* 卡缪觉醒 */
+#define I_P25 64 /* 卡缪真觉醒 */
+#define I_P26 65 /* 西格攻击模式 */
+#define I_P27 66 /* 希罗ZERO系统 */
+#define I_P28 67 /* 卡洛德卫星加农炮 */
+#define I_P29 68 /* 罗兰月光蝶 */
+#define I_NO 69 /* 未获得 */
+#define I_CHT 70 /* 金手指 */
+#define I_YES 71 /* 已获得 */
 static const u8* const volatile s_str[] = {
     (const u8*)0x0212B58A,
     (const u8*)0x0212B591,
@@ -34,4 +89,59 @@ static const u8* const volatile s_str[] = {
     (const u8*)0x0212B61E,
     (const u8*)0x0212B623,
     (const u8*)0x0212B62C,
+    (const u8*)0x0212BE27,
+    (const u8*)0x0212BC10,
+    (const u8*)0x0212BCB1,
+    (const u8*)0x0212BCC0,
+    (const u8*)0x0212BCCF,
+    (const u8*)0x0212BC37,
+    (const u8*)0x0212BC46,
+    (const u8*)0x0212BC4F,
+    (const u8*)0x0212BC5A,
+    (const u8*)0x0212BC65,
+    (const u8*)0x0212BC74,
+    (const u8*)0x0212BC81,
+    (const u8*)0x0212BC90,
+    (const u8*)0x0212BC99,
+    (const u8*)0x0212BC9C,
+    (const u8*)0x0212BC9F,
+    (const u8*)0x0212BCA2,
+    (const u8*)0x0212BCA5,
+    (const u8*)0x0212BCA8,
+    (const u8*)0x0212BCAB,
+    (const u8*)0x0212BCAE,
+    (const u8*)0x0212BCDE,
+    (const u8*)0x0212BCED,
+    (const u8*)0x0212BCFA,
+    (const u8*)0x0212BD03,
+    (const u8*)0x0212BD12,
+    (const u8*)0x0212BD1B,
+    (const u8*)0x0212BD20,
+    (const u8*)0x0212BD2B,
+    (const u8*)0x0212BD30,
+    (const u8*)0x0212BD35,
+    (const u8*)0x0212BD40,
+    (const u8*)0x0212BD47,
+    (const u8*)0x0212BD4C,
+    (const u8*)0x0212BD53,
+    (const u8*)0x0212BD5E,
+    (const u8*)0x0212BD65,
+    (const u8*)0x0212BD6A,
+    (const u8*)0x0212BD6F,
+    (const u8*)0x0212BD74,
+    (const u8*)0x0212BD79,
+    (const u8*)0x0212BD80,
+    (const u8*)0x0212BD85,
+    (const u8*)0x0212BD92,
+    (const u8*)0x0212BD9B,
+    (const u8*)0x0212BDA0,
+    (const u8*)0x0212BDA9,
+    (const u8*)0x0212BDB2,
+    (const u8*)0x0212BDBD,
+    (const u8*)0x0212BDCA,
+    (const u8*)0x0212BE01,
+    (const u8*)0x0212BDE8,
+    (const u8*)0x0212BE12,
+    (const u8*)0x0212BE19,
+    (const u8*)0x0212BE20,
 };

@@ -788,7 +788,7 @@ its writer), the buttons as one or more hand-drawn masks per label (drop shadow 
 
 ## Cheat page
 
-The Simplified patch's 金手指 page (QoL cave, `data/patches/qol/cheat.c`) draws 17 strings
+The Simplified patch's 金手指 page (QoL cave, `data/patches/qol/cheat.c`) draws 72 strings over three pages (L/R switch them)
 through its `s_str` table with `Text_DrawStringMain` (mode0). `data/en/cheat_page.json` gives
 each its English and room; `build_rom.load_cheat_page` finds `s_str` by the Simplified label
 addresses and re-aims each entry as a UI label site (gate `en_labels`).

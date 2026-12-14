@@ -267,6 +267,11 @@
    "what": "Save_LoadSlot keeps the own-battle-animation setting before game clear (A1)"
   },
   {
+   "lo": "0x08604E",
+   "hi": "0x086052",
+   "what": "读档: Save_ApplyCommonBody's Save_ApplyFormation call -> cave (drop owned slots with a bad mecha id)"
+  },
+  {
    "lo": "0x098DC8",
    "hi": "0x098DD8",
    "what": "ability learn-level getter bounds check (suppresses out-of-table garbage)"
@@ -275,6 +280,11 @@
    "lo": "0x09A1DC",
    "hi": "0x09A1E0",
    "what": "1dd bark loader literal: load buffer + return base re-aimed at the ledger 1dd buffer 0x0211BDFC"
+  },
+  {
+   "lo": "0x09B008",
+   "hi": "0x09B00C",
+   "what": "金手指 EV/图鉴全开: the GBA-link gate 0x0209B004's literal (Gba_GetLinkState) -> cave"
   },
   {
    "lo": "0x0A0400",
@@ -402,6 +412,31 @@
    "what": "cut-in quote offset table incl. the file-size sentinel (grown records repointed)"
   },
   {
+   "lo": "0x176D10",
+   "hi": "0x176D7C",
+   "what": "1e0.bin record-offset table copy 1 (packed effect bank, utils/data_files.bank_layout)"
+  },
+  {
+   "lo": "0x176D80",
+   "hi": "0x177168",
+   "what": "1df.bin record-offset table copy 1 (packed effect bank, utils/data_files.bank_layout)"
+  },
+  {
+   "lo": "0x17716C",
+   "hi": "0x177570",
+   "what": "1db.bin record-offset table copy 1 (packed effect bank, utils/data_files.bank_layout)"
+  },
+  {
+   "lo": "0x1775CC",
+   "hi": "0x1777CC",
+   "what": "1da.bin record-offset table copy 1 (packed effect bank, utils/data_files.bank_layout)"
+  },
+  {
+   "lo": "0x177960",
+   "hi": "0x177D64",
+   "what": "1db.bin record-offset table copy 2 (packed effect bank, utils/data_files.bank_layout)"
+  },
+  {
    "lo": "0x177E80",
    "hi": "0x177EAC",
    "what": "free-battle stage-name (44a.bin) offset-table words: ten string offsets + file size (rebuilt translated name list; count word unchanged)"
@@ -410,6 +445,21 @@
    "lo": "0x177EE0",
    "hi": "0x177F20",
    "what": "development-tree system-name (b40.bin) offset-table words: fifteen string offsets + file size (rebuilt translated name list; count word unchanged)"
+  },
+  {
+   "lo": "0x177F34",
+   "hi": "0x178134",
+   "what": "1da.bin record-offset table copy 2 (packed effect bank, utils/data_files.bank_layout)"
+  },
+  {
+   "lo": "0x178138",
+   "hi": "0x1781A4",
+   "what": "1e0.bin record-offset table copy 2 (packed effect bank, utils/data_files.bank_layout)"
+  },
+  {
+   "lo": "0x1781A8",
+   "hi": "0x178590",
+   "what": "1df.bin record-offset table copy 2 (packed effect bank, utils/data_files.bank_layout)"
   },
   {
    "lo": "0x1788D8",
@@ -525,51 +575,6 @@
    "lo": "0x1B6128",
    "hi": "0x1B6DA0",
    "what": "tail tables between the panel tables and the appended payload (pointer repoints)"
-  },
-  {
-   "lo": "0x1775CC",
-   "hi": "0x1777CC",
-   "what": "1da.bin record-offset table copy 1 (packed effect bank, utils/data_files.bank_layout)"
-  },
-  {
-   "lo": "0x177F34",
-   "hi": "0x178134",
-   "what": "1da.bin record-offset table copy 2 (packed effect bank, utils/data_files.bank_layout)"
-  },
-  {
-   "lo": "0x17716C",
-   "hi": "0x177570",
-   "what": "1db.bin record-offset table copy 1 (packed effect bank, utils/data_files.bank_layout)"
-  },
-  {
-   "lo": "0x177960",
-   "hi": "0x177D64",
-   "what": "1db.bin record-offset table copy 2 (packed effect bank, utils/data_files.bank_layout)"
-  },
-  {
-   "lo": "0x176D80",
-   "hi": "0x177168",
-   "what": "1df.bin record-offset table copy 1 (packed effect bank, utils/data_files.bank_layout)"
-  },
-  {
-   "lo": "0x1781A8",
-   "hi": "0x178590",
-   "what": "1df.bin record-offset table copy 2 (packed effect bank, utils/data_files.bank_layout)"
-  },
-  {
-   "lo": "0x176D10",
-   "hi": "0x176D7C",
-   "what": "1e0.bin record-offset table copy 1 (packed effect bank, utils/data_files.bank_layout)"
-  },
-  {
-   "lo": "0x178138",
-   "hi": "0x1781A4",
-   "what": "1e0.bin record-offset table copy 2 (packed effect bank, utils/data_files.bank_layout)"
-  },
-  {
-   "lo": "0x08604E",
-   "hi": "0x086052",
-   "what": "读档: Save_ApplyCommonBody's Save_ApplyFormation call -> cave (drop owned slots with a bad mecha id)"
   }
  ],
  "forbidden": [
