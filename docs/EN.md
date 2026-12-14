@@ -676,9 +676,10 @@ FULL EVADE), the hub R-tab 431 (Dev. Tree) and the status-mark plates 476 (bgres
 
 `build/en/icon_glyphs.py` + `data/en/icon_glyphs.json` (proposal, under review with the owner):
 the 8 / 16 px outlined icons of the weapon rows, status and battle sheets (37c 380 385 421 474
-496 49f) become pictograms: small gun = solid (B stays), burst / crosshair / clip = attack /
-accuracy / ammo, bullet / sword + 1 / 3 = shooting / melee on one / three targets, MAP (16 px) /
-map pin (8 px) = indirect, chevrons / hourglass / star = evade / wait / all-round, ID badges burst / shield /
+496 49f) become pictograms: P = physical (B stays), burst / crosshair / clip = attack /
+accuracy / ammo, pistol / sword + 1 / 3 = shooting / melee on one / three targets (owner
+2026-12-14: P and the pictograms replace the earlier small gun and R / M letters), MAP (16 px,
+the dual-use 万 shows pistol 3 above it) / map pin (8 px) = indirect, chevrons / hourglass / star = evade / wait / all-round, ID badges burst / shield /
 dots. Each JP glyph is found by its 0xC / 0xE stroke mask (one-pixel ring clear of strokes,
 `places` where a neighbour touches it), the box is cleared to the row's background and the
 outline redrawn as the 8-neighbour ring. Also: 艦長 → CAPT (388 / 380 / 45b), 380's category
