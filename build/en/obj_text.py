@@ -155,13 +155,20 @@ def unshare(tiles: bytearray, boxes: dict[int, list[tuple[int, tuple, int, tuple
                     if x < b[2] and x + 8 > b[0] and y < b[3] and y + 8 > b[1]:
                         sig[(ai, (o.w, o.h, j, t))] = (wid, x - box[0], y - box[1])
     groups = defaultdict(lambda: defaultdict(set))   # tile -> signature -> {(anim, key)}
+    data0 = bytes(tiles)
     for ai, cells in enumerate(bank.anims):
-        for c in cells:
+        for ci, c in enumerate(cells):
             for o in c.oams:
                 for j in range((o.w // 8) * (o.h // 8)):
                     t = c.slots[o.slot + j]
                     k = (ai, (o.w, o.h, j, t))
                     groups[t][sig.get(k, ("out",))].add(k)
+            # a run token 0x4000 | x, n shows tile x n times (ObjBank reads it as tile 0): x is
+            # used there unpainted, so a word drawn into x gets a copy (4a2: the phase banners'
+            # gap between the two words is 0x4002 runs; PLAYER drew into tile 2, the gap showed it)
+            for a, n, tok in _blank_runs(data0, _cell_offset(data0, ai, ci), len(c.slots)):
+                if tok & 0x3FFF:
+                    groups[tok & 0x3FFF][("out",)].add((ai, ("run", ci, a)))
     pick: dict[tuple[int, tuple], int] = {}
     for t, by in groups.items():
         if t == 0:                                   # never drawn by paint (skip_tile0): always a copy

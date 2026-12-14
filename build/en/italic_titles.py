@@ -10,6 +10,7 @@ Bold (OFL) sheared like the Simplified text.
 from __future__ import annotations
 
 import copy
+import dataclasses
 import json
 import sys
 from pathlib import Path
@@ -68,6 +69,38 @@ def _squeezed(text, height, font_path, cfg):
 GI.coverage = _squeezed
 
 
+def _ink_cells(canvas, title):
+    """the screen cells holding the title's ink (index above its background) inside its box"""
+    x0, y0, x1, y1 = title["box"]
+    bg = int(title["bg"])
+    return {(x // 8, y // 8) for y in range(y0, y1) for x in range(x0, x1) if canvas[y][x] > bg}
+
+
+def _ink_palettes(canvas, title, mapping) -> int | None:
+    """the BG palette of the cells the JP / Simplified title is drawn in (one per title)"""
+    pals = {mapping.entries[ty * mapping.width_tiles + tx] >> 12 for tx, ty in _ink_cells(canvas, title)}
+    if len(pals) != 1:
+        raise ValueError(f"{title['jp']}: ink in palettes {sorted(pals)}")
+    return pals.pop()
+
+
+def _repaint_palettes(canvas, title, mapping, entries, pal) -> list[list[int]]:
+    """The English can reach cells the JP left blank in another palette (the session-clear
+    captions' first columns are the frame's blue): give every cell with English ink the
+    title's palette. Only blank-in-JP cells move: a cell with other art in it is an error."""
+    moved = []
+    for tx, ty in sorted(_ink_cells(canvas, title)):
+        i = ty * mapping.width_tiles + tx
+        if entries[i] >> 12 != pal:
+            x0, y0, x1, y1 = title["box"]
+            if not (x0 <= tx * 8 and tx * 8 + 8 <= x1 and y0 <= ty * 8 and ty * 8 + 8 <= y1):
+                raise ValueError(f"{title['render']}: cell {tx},{ty} in palette {entries[i] >> 12} "
+                                 f"straddles the box edge")
+            entries[i] = (entries[i] & 0x0FFF) | pal << 12
+            moved.append([tx, ty])
+    return moved
+
+
 def build(jrom, fonts: dict[str, str]) -> tuple[dict[str, bytes], dict]:
     zh = json.loads((REPO / "data" / "zh" / "italic_titles.json").read_text(encoding="utf-8"))
     doc = json.loads(EN_DOC.read_text(encoding="utf-8"))
@@ -85,13 +118,21 @@ def build(jrom, fonts: dict[str, str]) -> tuple[dict[str, bytes], dict]:
         else:
             canvas, mapping = SG.decode_index_canvas(jp)
         done = []
+        entries = None if pack else list(mapping.entries)
         for spec in en["titles"]:
             title = copy.deepcopy(entry["titles"][spec["from"]]) if "from" in spec else {}
             title.update({k: v for k, v in spec.items() if k != "from"})
             if "keep" in spec and spec["keep"] is None:
                 title.pop("keep", None)
+            before = None if pack else _ink_palettes(canvas, title, mapping)
             info = GI.paint_title(canvas, title, font, cfg)
             done.append([title["render"], info["rows"], info["x"]])
+            if before:
+                moved = _repaint_palettes(canvas, title, mapping, entries, before)
+                if moved:
+                    done[-1].append({"palette": moved})
+        if entries is not None:
+            mapping = dataclasses.replace(mapping, entries=tuple(entries))
         if pack:
             new_chr = M.write_back(chr_data, parts, stock, [(name, pack["part"], canvas, None)])
             try:

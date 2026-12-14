@@ -185,10 +185,32 @@ def terrain_legend(jrom, fonts, doc) -> tuple[bytes, dict]:
     return bytes(tiles), layout
 
 
+def _own_corner(tiles: bytearray) -> None:
+    """The Simplified split points the enlarged drawing's blank top-left slot (cells 16 / 19) at tile
+    0, the small drawing's top-left: the Chinese leaves both blank there, the English E does not
+    (the small EVENT lost its E corner to the enlarged one). Here that slot gets a blank tile of
+    its own, appended before the palettes (pal_off moves, as obj_text.unshare)."""
+    import struct
+    bank = ObjBank(bytes(tiles))
+    new = bank.tile_count
+    cells = EE.cell_offsets(bytes(tiles))
+    for k, (_old, split) in EE.SLOT_RUNS.items():
+        runs = cells[k] + struct.unpack_from("<H", tiles, cells[k] + 10)[0]
+        if struct.unpack_from("<H", tiles, runs)[0] != 0 or bytes(tiles[runs:runs + len(bytes.fromhex(split.replace(" ", "")))]) \
+                != bytes.fromhex(split.replace(" ", "")):
+            raise ValueError(f"4d5 cell {k}: not the split run list")
+        struct.pack_into("<H", tiles, runs, new)
+    if max(cells) >= bank.gfx_off:
+        raise ValueError("4d5: a cell lies inside the tile block")
+    tiles[bank.pal_off:bank.pal_off] = bytes(32)
+    struct.pack_into("<I", tiles, 0x0C, bank.pal_off + 32)
+
+
 def event_exp(jrom, fonts, doc) -> tuple[bytes, dict]:
     name = doc["file"]
     tiles = bytearray(jrom.getFileByName(name))
     EE.split_shared_corner(tiles)
+    _own_corner(tiles)
     bank = ObjBank(bytes(tiles))
     used = []
     for d in doc["drawings"]:
