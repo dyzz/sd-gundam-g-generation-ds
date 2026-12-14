@@ -129,7 +129,8 @@ def _english_labels(table: dict, stock: dict, en: dict, face, fonts, where: str)
 
 def split_shared(jp: bytes, groups: list[dict]) -> bytes:
     """A pack whose ``groups`` (``parts`` showing ``tiles``) get copies of those tiles of their own,
-    so one word can cross columns other buttons share (216: 全機射撃 / 近接 / 回避 share x 16-39).
+    so one word can cross columns other buttons share (216: 全機射撃 / 近接 / 回避 share x 16-39);
+    "cells" gives single map cells a copy of their own (215 待機 shows tile 94 at x 1 and x 3).
     The copies go after the pack's chars (the chars block is recompressed, in place when it fits,
     else after the end of the file, table[0] re-pointed); each re-mapped part gets a plain block
     (w, h, 0, u16 values) after the end of the file and its table entry is re-pointed."""
@@ -143,12 +144,19 @@ def split_shared(jp: bytes, groups: list[dict]) -> bytes:
     blocks = {}
     for g in groups:
         new = {}
-        for t in g["tiles"]:
+        for t in g.get("tiles", []):
             new[t] = len(chars) // M.TILE_BYTES
+            chars += chr_data[t * M.TILE_BYTES:(t + 1) * M.TILE_BYTES]
+        cell_new = {}   # "cells": [x, y] map cells that get a copy of their own, though the same
+        for x, y in g.get("cells", []):     # tile shows elsewhere in the part (215 待機: tile 94 at x 1 and 3)
+            t = parts[g["parts"][0]][2][y * parts[g["parts"][0]][0] + x] & 0x3FF
+            cell_new[(x, y)] = len(chars) // M.TILE_BYTES
             chars += chr_data[t * M.TILE_BYTES:(t + 1) * M.TILE_BYTES]
         for i in g["parts"]:
             w, h, values = parts[i]
             vals = [v & ~0x3FF | new[v & 0x3FF] if v & 0x3FF in new else v for v in values]
+            for (x, y), n in cell_new.items():
+                vals[y * w + x] = vals[y * w + x] & ~0x3FF | n
             blocks[i] = struct.pack("<BBH", w, h, 0) + struct.pack(f"<{w * h}H", *vals)
     offset = int(src["graphics_offset"], 0)
     capacity = int(src["graphics_descriptor"], 0) & 0xFFFF

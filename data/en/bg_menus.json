@@ -1,5 +1,5 @@
 {
- "what": "English for the BG menu art (build/en/bg_menus.py): the START menu / turn-end prompt / yes-no (ARM9 battle_system_menu), the unit command buttons (ARM9 map_command_menu) and the packed buttons of data/zh/pack_menu_labels.json. A label: en (string or candidates), room [x0, x1] the word must stay in, font pixel12 (MuzaiPixel) or pixel8 (Fusion Pixel 8 px); centred on the Japanese ink. map_command_extra: unit command buttons the Simplified kept as JP art (交信, 全体), as Simplified-style labels; pack_icons: per pack file, the icon_glyphs.json keys the Simplified kept (攻 命 弾 射 近 全 待 避 万 and the ID badges) and their expected match counts. pack_files: packed resources the Simplified left in JP, in pack_menu_labels form (4d7: the ID select's 戻る / 取り消し).",
+ "what": "English for the BG menu art (build/en/bg_menus.py): the START menu / turn-end prompt / yes-no (ARM9 battle_system_menu), the unit command buttons (ARM9 map_command_menu) and the packed buttons of data/zh/pack_menu_labels.json. A label: en (string or candidates), room [x0, x1] the word must stay in, font pixel12 (MuzaiPixel) or pixel8 (Fusion Pixel 8 px); centred on the Japanese ink. map_command_extra: unit command buttons the Simplified kept as JP art (ＩＤ, 交信, 全体), as Simplified-style labels; pack_icons: per pack file, the icon_glyphs.json keys the Simplified kept (攻 命 弾 射 近 全 待 避 万 and the ID badges) and their expected match counts. pack_files: packed resources the Simplified left in JP, in pack_menu_labels form (4d7: the ID select's 戻る / 取り消し).",
  "battle_system": {
   "menu": {
    "end_turn": "End Turn",
@@ -26,6 +26,23 @@
     0,
     48,
     16
+   ]
+  },
+  "13": {
+   "en": "I D",
+   "room": [
+    16,
+    48
+   ],
+   "area": [
+    16,
+    0,
+    48,
+    16
+   ],
+   "centre": [
+    18,
+    45
    ]
   },
   "14": {
@@ -93,6 +110,21 @@
     41
    ]
   },
+  "18": {
+   "en": [
+    "Talk"
+   ],
+   "room": [
+    16,
+    48
+   ],
+   "area": [
+    16,
+    0,
+    48,
+    16
+   ]
+  },
   "19": {
    "en": "Launch",
    "room": [
@@ -134,6 +166,21 @@
   },
   "22": {
    "en": "Confirm",
+   "room": [
+    16,
+    48
+   ],
+   "area": [
+    16,
+    0,
+    48,
+    16
+   ]
+  },
+  "60": {
+   "en": [
+    "All"
+   ],
    "room": [
     16,
     48
@@ -193,36 +240,6 @@
     80,
     16
    ]
-  },
-  "18": {
-   "en": [
-    "Talk"
-   ],
-   "room": [
-    16,
-    48
-   ],
-   "area": [
-    16,
-    0,
-    48,
-    16
-   ]
-  },
-  "60": {
-   "en": [
-    "All"
-   ],
-   "room": [
-    16,
-    48
-   ],
-   "area": [
-    16,
-    0,
-    48,
-    16
-   ]
   }
  },
  "pack": {
@@ -258,6 +275,45 @@
    }
   },
   "215.bin": {
+   "15": {
+    "en": "I D",
+    "font": "pixel12",
+    "y": 1,
+    "centre": [
+     19,
+     40
+    ],
+    "face_rows": "auto"
+   },
+   "17": {
+    "en": [
+     "EVADE",
+     "Evade"
+    ],
+    "room": [
+     8,
+     48
+    ],
+    "centre": [
+     15,
+     41
+    ],
+    "font": "pixel12",
+    "y": 6,
+    "area": [
+     8,
+     6,
+     44,
+     19
+    ],
+    "clear": [
+     8,
+     6,
+     44,
+     19
+    ],
+    "face_rows": "auto"
+   },
    "21": {
     "en": [
      "WAIT",
@@ -265,33 +321,25 @@
     ],
     "room": [
      8,
-     40
+     48
     ],
     "centre": [
-     8,
-     44
+     15,
+     41
     ],
-    "font": "pixel8",
-    "y": 8,
+    "font": "pixel12",
+    "y": 6,
     "area": [
      8,
      6,
-     40,
+     44,
      19
     ],
     "clear": [
      8,
      6,
-     40,
+     44,
      19
-    ],
-    "clear_more": [
-     [
-      40,
-      7,
-      44,
-      17
-     ]
     ],
     "face_rows": "auto"
    },
@@ -301,45 +349,12 @@
      8,
      48
     ],
-    "font": "pixel8",
-    "face_rows": "auto"
-   },
-   "17": {
-    "en": [
-     "EVADE",
-     "Evade",
-     "EVA"
-    ],
-    "room": [
-     8,
-     40
-    ],
     "centre": [
-     8,
-     44
+     13,
+     43
     ],
-    "font": "pixel8",
-    "y": 8,
-    "area": [
-     8,
-     6,
-     40,
-     19
-    ],
-    "clear": [
-     8,
-     6,
-     40,
-     19
-    ],
-    "clear_more": [
-     [
-      40,
-      7,
-      44,
-      17
-     ]
-    ],
+    "font": "pixel12",
+    "y": 3,
     "face_rows": "auto"
    }
   },
@@ -800,6 +815,19 @@
   ],
   "215.bin": [
    {
+    "part": 15,
+    "jp": "ID",
+    "zh": "ID",
+    "background": "7x2",
+    "clear": [
+     19,
+     2,
+     41,
+     12
+    ],
+    "draw": []
+   },
+   {
     "part": 17,
     "jp": "回避",
     "zh": "回避",
@@ -815,6 +843,27 @@
   ]
  },
  "map_command_extra": [
+  {
+   "part": 13,
+   "jp": "ＩＤ",
+   "zh": "ID",
+   "background": "9x2",
+   "clear": [
+    17,
+    1,
+    47,
+    15
+   ],
+   "draw": [],
+   "variants": [
+    13,
+    24,
+    35,
+    37,
+    48,
+    59
+   ]
+  },
   {
    "part": 18,
    "jp": "交信",
@@ -1062,6 +1111,30 @@
      61,
      62,
      63
+    ]
+   }
+  ],
+  "215.bin": [
+   {
+    "parts": [
+     21,
+     22,
+     23,
+     24
+    ],
+    "tiles": [
+     78,
+     92
+    ],
+    "cells": [
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      2
+     ]
     ]
    }
   ]
