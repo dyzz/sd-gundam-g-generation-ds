@@ -44,6 +44,7 @@ from utils import en_text as T  # noqa: E402
 from utils import idcmd_details as ID  # noqa: E402
 from utils import idcmd_names as IN  # noqa: E402
 from utils import en_barks as BK  # noqa: E402
+from utils import talk_blocks as TB  # noqa: E402
 from utils.extract.gamerom import GameROM  # noqa: E402
 
 ZH = REPO / "data/zh"
@@ -75,6 +76,7 @@ COMMIT_SITES = [(0x12C50, "68890390"), (0x134B4, "68890390"),   # Text_CommitToS
 # right; the buffer is cleared for 0x300 bytes = 12 tiles x 2 rows). labels.json sites match.
 WIDEN = [(0x7ED6A, "0220", "0820")]
 from combo_icons import CODE as COMBO_CODE  # noqa: E402  (combined weapon-type icons)
+import talk_block as TK  # noqa: E402  (narration rows sized by pixels)
 
 
 def cave_commit() -> bytes:
@@ -591,8 +593,11 @@ def load_unit_weapon_names(face) -> dict[int, tuple[str, str, int, int]]:
 
 
 # ---------------------------------------------------------------- layout
-def layout_block(face: T.Face, raw: bytes, text: str):
-    """-> ("choice", [options]) | ("pages", [[l1, l2?], ...], lead cells)"""
+def layout_block(face: T.Face, raw: bytes, text: str, talk: int = 0):
+    """-> ("choice", [options]) | ("pages", [[l1, l2?], ...], lead cells) | ("talk", [[rows]], 0).
+    talk: the JP row count of a narration block (utils/talk_blocks.py), 0 for dialogue"""
+    if talk:
+        return ("talk", [T.talk_rows(face, T.normalize(text), talk)], 0)
     if T.is_choice(raw):
         opts = T.choice_options(text)
         if len(opts) != len([x for x in raw[1:].split(b"\0") if x]):
@@ -618,6 +623,7 @@ def lay_out_all(face, jrom, stages, plates):
     for src in sorted((ZH / "stages").glob("_STG*.json")):
         en = stages.get(src.stem, {})
         jp = jrom.getFileByName(src.stem + ".bin")
+        talk = {o: len(TB.rows(jp, o)) for o in TB.block_offsets(jp)}
         for e in json.loads(src.read_text())["edits"]:
             off = int(e["jp_offset"], 16)
             if e["kind"] not in TEXT_KINDS or off not in en:
@@ -625,7 +631,8 @@ def lay_out_all(face, jrom, stages, plates):
             if (src.stem, off) in zh_lines:
                 a, b = zh_lines[(src.stem, off)]
                 try:
-                    out[(src.stem, off)] = layout_block(face, bytes.fromhex(e["zh_hex"])[a:b], en[off])
+                    out[(src.stem, off)] = layout_block(face, bytes.fromhex(e["zh_hex"])[a:b], en[off],
+                                                        talk.get(heads.get((src.stem, off), off), 0))
                 except ValueError as x:
                     errors.append(f"{src.stem} 0x{off:X}: {x}")
                 continue
@@ -635,7 +642,7 @@ def lay_out_all(face, jrom, stages, plates):
                 continue
             raw = bytes(jp[start:off + e["jp_len"]])
             try:
-                out[(src.stem, off)] = layout_block(face, raw, en[off])
+                out[(src.stem, off)] = layout_block(face, raw, en[off], talk.get(start, 0))
             except ValueError as x:
                 errors.append(f"{src.stem} 0x{off:X}: {x}")
     return out, errors
@@ -1048,6 +1055,15 @@ def build(args, held: dict[str, dict]) -> dict:
     for site, old in COMMIT_SITES:
         arm9.patch(site, old, bl(RAM + site, RAM + cave_free))
     cave_free += 16
+    # Talk_DrawBlock / BtlTalk_DrawBlock sized by pixels (build/en/talk_block.py)
+    lits = (en_lo, en_hi - en_lo, RAM + TAB2, RAM + TAB1)
+    code, row_max, row_place = TK.caves(RAM + cave_free, lits)
+    arm9.b[cave_free:cave_free + len(code)] = code
+    talk_old = bytes(jrom.arm9)
+    for delta in (0, TK.DELTA):
+        for at, n, new in TK.call_sites(row_max, row_place, delta):
+            arm9.patch(at - RAM, talk_old[at - RAM:at - RAM + n].hex(), new)
+    cave_free = (cave_free + len(code) + 3) & ~3
     if cave_free > CAVE_END:
         raise SystemExit("advance tables overrun the atlas tail")
 
@@ -1484,6 +1500,9 @@ def build(args, held: dict[str, dict]) -> dict:
                 blob += b"\x15" + b"".join(b"\x0c" + enc(p[0], limit=T.ROW_CODES - 2) + b"\x0d\0"
                                          for p in pages) + b"\0"
                 stats["choices"] += 1
+            elif kind == "talk":         # one block, one sprite row each (Talk_DrawBlock)
+                blob += b"\x15" + b"".join(enc(r, limit=T.TALK_CODES) + b"\0" for r in pages[0]) + b"\0"
+                stats["talk_blocks"] += 1
             else:
                 for p in pages:
                     blob += b"\x15" + b"\x01" * lead + enc(p[0], limit=T.ROW_CODES - lead) + b"\0"

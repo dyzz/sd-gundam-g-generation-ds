@@ -261,6 +261,48 @@ def paginate(face: Face, text: str, wide: tuple[str, int, int] | None = None) ->
     return [list(p) for p in res[1]]
 
 
+# Talk_DrawBlock rows: one sprite row each. The JP sizes a row by codes (18 x 12 px, utils/talk_blocks.py);
+# the English ROM sizes it by pixels (build/en/talk_block.py), so a row is <= 216 px and <= 32 codes
+# (TextWork.codes[0x21])
+TALK_PX, TALK_CODES = 216, ROW_CODES
+
+
+def talk_rows(face: Face, text: str, max_rows: int) -> list[str]:
+    """a narration (talk) block: one block of at most max_rows rows (the JP row count: the script
+    places the block for it), each <= TALK_PX / TALK_CODES. Fewest rows, then the most even ones."""
+    at = atoms(text)
+    n = len(at)
+    if n == 0:
+        return [""]
+
+    @lru_cache(maxsize=None)
+    def best(i: int, left: int):
+        if i == n:
+            return (0, 0, ())
+        if left == 0:
+            return None
+        cand = None
+        for j in range(i + 1, n + 1):
+            row = _join(at[i:j])
+            if not line_ok(face, row, TALK_PX, TALK_CODES):
+                break
+            rest = best(j, left - 1)
+            if rest is None:
+                continue
+            slack = (TALK_PX - face.width(row)) ** 2
+            c = (rest[0] + 1, rest[1] + slack, (row,) + rest[2])
+            if cand is None or c[:2] < cand[:2]:
+                cand = c
+        return cand
+
+    res = best(0, max_rows)
+    if res is None:
+        need = len(wrap(face, text, TALK_PX))
+        raise ValueError(f"narration needs {need} rows of {TALK_PX} px / {TALK_CODES} codes, "
+                         f"the JP block has {max_rows}: {text!r}")
+    return list(res[2])
+
+
 def is_choice(raw: bytes) -> bool:
     """a JP choice block: every segment is wrapped in 0x0C..0x0D, and there are at least two"""
     segs = [x for x in raw[1:].split(b"\0") if x]

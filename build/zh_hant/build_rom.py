@@ -938,6 +938,12 @@ def main() -> int:
     (FONT / "rom").mkdir(exist_ok=True)
     for rel in KEEP:
         shutil.copy(WORK / rel, FONT / "rom" / Path(rel).name)
+    import ndspy.rom
+    from utils import talk_blocks as TB      # narration rows (gate talk_block_rows)
+    n, bad = TB.check_rom(ndspy.rom.NintendoDSRom.fromFile(jp), ndspy.rom.NintendoDSRom.fromFile(out))
+    if bad:
+        raise SystemExit("narration rows overflow Talk_DrawBlock:\n  " + "\n  ".join(bad[:20]))
+    print(f"narration: {n} blocks within the JP rows and 18 codes a row")
     print("TEAM pool pinned at", repin_team_pool(WORK, jp), "bytes in the clone's check")
     print(f"wrote {args.out}; its font tables copied to {(FONT / 'rom').relative_to(REPO)}")
     return 0

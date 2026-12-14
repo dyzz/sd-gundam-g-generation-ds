@@ -48,6 +48,10 @@ literals, the atlas cells, the stage files and the char-DB.
                     character 88, unit 112), <= one code per 8 px
   en_profiles       322.bin / b38.bin in A-Z order of the shown names (utils/profile_index.py,
                     unlock bits unchanged), the ARM9 tab counts those 12 groups give
+  en_talk_blocks    Talk_DrawBlock and its battle copy sized by pixels (build/en/talk_block.py: the
+                    caves after the commit cave, both call sites of each copy); every stage file
+                    keeps the JP's talk-block count, each block at most the JP's rows, each row
+                    (macros expanded) <= 216 px and <= 32 codes (TextWork.codes[0x21])
   en_file_sizes     g_FileSizes (0x0216BCD4) matches every resource's length
   en_images         every structured image-label table (atlas / settings / save-load) in the ROM
                     equals its English rebuild; every label English, within its box
@@ -105,6 +109,8 @@ from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, BOXED_SITES, COND_CODES, CON
                        BIOS, BIO_AUX, BIO_CAP, BIO_DST, POOL_B, GALLERY_PX, SYS_LISTS, PART_CAP_CODES, PART_CAP_PX, PART_NAME_CODES, PART_NAME_PX,  # noqa: E402
                        LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
                        TOKEN_BASE, TAB2, COMMIT_SITES, WIDEN, COMBO_CODE, CHOICE_MARKS, bl, cave_commit, free_one_byte)
+import talk_block as TK  # noqa: E402
+from utils import talk_blocks as TB  # noqa: E402
 
 
 def tokens(b: bytes, d: D.Dict | None = None, refs: set | None = None) -> list[int]:
@@ -215,6 +221,36 @@ def main(argv=None) -> int:
         if "".join(cell_of.get(t, "\x00") for t in toks) != ph:
             fail("en_dict", f"macro {k} does not read back as {ph!r}")
     seen: set[int] = set()
+
+    # ---- narration (talk blocks)
+    res["en_talk_blocks"] = []
+    talk_at = commit_cave + 16
+    code, row_max, row_place = TK.caves(RAM + talk_at, (en_lo, en_n, tab2, tab1))
+    if a[talk_at:talk_at + len(code)] != code:
+        fail("en_talk_blocks", f"talk caves at 0x{talk_at:X}")
+    for delta in (0, TK.DELTA):
+        for at, n, new in TK.call_sites(row_max, row_place, delta):
+            if a[at - RAM:at - RAM + n] != new:
+                fail("en_talk_blocks", f"call site 0x{at:X}")
+    n_talk = 0
+    for name in TB.stage_names(jrom):
+        jp, built = bytes(jrom.getFileByName(name)), bytes(rom.getFileByName(name))
+        jo, bo = TB.block_offsets(jp), TB.block_offsets(built)
+        if len(jo) != len(bo):
+            fail("en_talk_blocks", f"{name}: {len(bo)} talk blocks, JP has {len(jo)}")
+            continue
+        for j, b in zip(jo, bo):
+            n_talk += 1
+            jr, br = TB.rows(jp, j), TB.rows(built, b)
+            if len(br) > len(jr):
+                fail("en_talk_blocks", f"{name} JP 0x{j:X}: {len(br)} rows, JP has {len(jr)}")
+            for k, row in enumerate(br):
+                toks = tokens(row, dn)
+                px = sum(adv(t) for t in toks)
+                if px > TK.ROW_PX or len(toks) > T.TALK_CODES:
+                    fail("en_talk_blocks", f"{name} JP 0x{j:X} row {k + 1}: {px} px, {len(toks)} codes")
+    if n_talk != 175:
+        fail("en_talk_blocks", f"{n_talk} talk blocks, expected 175")
 
     # ---- dialogue
     res["en_dialogue_rows"], res["en_choices"], res["en_stage_cap"] = [], [], []

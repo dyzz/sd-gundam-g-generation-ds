@@ -2570,6 +2570,19 @@ def gate_caption_line_budget(rep, ctx):
                 f"{CAPTION_LINE_BYTES} bytes (buffer-safe)")
 
 
+def gate_talk_block_rows(rep, ctx):
+    """Talk_DrawBlock / BtlTalk_DrawBlock (narration, `04 00 15` blocks) draw each row into a
+    0x6C0-byte stack buffer: 18 codes (macros expanded).  A longer row overwrites the return
+    address -> abort (the English 2.0 stage 00 ending; issue #10 here).  Every block of every
+    stage file keeps the JP block count, at most the JP rows, each row <= 18 codes.  ROM-only:
+    run it on the Traditional ROMs too (utils/talk_blocks.py)."""
+    from utils import talk_blocks as TB
+    n, bad = TB.check_rom(ctx["jp"], ctx["cand"])
+    rep.add("talk_block_rows", not bad,
+            f"{len(bad)} narration row problem(s), e.g. {bad[0]}" if bad
+            else f"{n} narration blocks: JP row counts, every row <= {TB.ROW_CODES} codes")
+
+
 def gate_dialogue_row_codes(rep, ctx):
     """MsgWin_DrawText (0x0202BC74) draws a 0x15 dialogue block as two rows and
     clamps each row to 18 codes (n > 18 -> 18; macros expanded through the 0x0212D770
@@ -6148,6 +6161,7 @@ GATES = [
     gate_event_script_pointers,
     gate_stage_operand_relocation,
     gate_caption_line_budget,
+    gate_talk_block_rows,
     gate_dialogue_row_codes,
     gate_battle_voice_structure,
     gate_bark_framing,
