@@ -1,0 +1,148 @@
+<p align="center">
+  <img src="figs/readme/banner-zh.png" alt="SD高达 G世代 DS 汉化版：标题、剧情、攻击设定与战斗" width="880">
+</p>
+
+<p align="center"><b>SD高达 G世代 DS —— 2005 年任天堂 DS 游戏的中文与英文翻译补丁。</b></p>
+
+<p align="center">
+  <a href="README.md">English</a> · 简体中文
+</p>
+
+<p align="center">
+  <a href="https://sdgds.dreamquest.club/zh/">网站</a> ·
+  <a href="https://sdgds.dreamquest.club/zh/tools/patch/">在线打补丁</a> ·
+  <a href="https://github.com/dyzz/sd-gundam-g-generation-ds/releases">下载</a> ·
+  <a href="https://sdgds.dreamquest.club/zh/guide/">攻略</a> ·
+  <a href="https://sdgds.dreamquest.club/zh/story/">剧情</a> ·
+  <a href="https://sdgds.dreamquest.club/zh/library/people/">图鉴</a> ·
+  <a href="https://sdgds.dreamquest.club/zh/tools/save/">存档编辑器</a>
+</p>
+
+《SD高达 G世代 DS》（SDガンダム GGENERATION DS，万代，2005）的四个完整译本：简体中文、繁体中文
+（台湾用语）、繁体中文（香港用语）和英文。每个版本都是针对日版卡带的补丁：玩家看到的文字全部翻译，
+画成图片的菜单与标签逐一重绘，并修正了原版的若干 bug。
+
+> **需要自备日版 ROM。** 本仓库和下载包都不含任何游戏数据。补丁适用于未修改的日版卡带（游戏代码
+> ASGJ）：33,554,432 字节，CRC32 `F0EF3C40`，SHA-1 `12443b91297a57bcd2ace8da989c26ae635a79fd`。
+
+| 四个版本 | 浏览器里打补丁 | 修正原版 bug | 金手指 |
+| --- | --- | --- | --- |
+| 简体 · 繁體（台灣）· 繁體（香港）· EN | 不上传任何文件；也可用任意 xdelta 工具 | 七处，其中两处会卡死或崩溃 | 默认全关，在「设置」里分三页 |
+
+## 游戏画面
+
+以下均为简体中文版在 melonDS 中的截图。
+
+### 剧情与地图
+
+![剧情对话、单位指令、ID 指令、START 菜单与关卡信息](figs/readme/zh-map.png)
+
+### 战斗
+
+![小队指令、武器与 ID 选择、战斗台词与战斗](figs/readme/zh-battle.png)
+
+### 基地与 MS 开发
+
+![基地菜单、作战简报、索敌、列表、别动队、存档与设置](figs/readme/zh-base.png)
+
+![格纳库各标签与开发树](figs/readme/zh-msdev.png)
+
+### 附加
+
+![附加菜单、人物与机体资料、EV 回顾](figs/readme/zh-gallery.png)
+
+- 剧情对话、作战简报、战斗喊话、必杀技名台词、ID 指令及说明、图鉴传记全部翻译。
+- 标题、附加菜单、BackStage 各级菜单、格纳库、设置、存读档、战场 HUD 等图片文字全部重绘，
+  不新增 ROM 资源。
+- 人名、机体名、武器名跟随《超级机器人大战 64》《超级机器人大战 Z》的通行译名。
+- 两个繁体版是各自独立的译本，按台湾、香港用语分别校订，不是简体字形转换。
+- 保留日文：音乐鉴赏里的曲名、少数战斗动画里的毛笔字招式名、标题画面的版权行。
+
+## 与原版游戏的差异
+
+四个版本相同。
+
+**修正原版 bug**
+
+- 补修数量不能再加到付不起，补给点不再变成负数。
+- 处分不再卖掉别动队里的机体。
+- 索敌敌人等级不再回绕成 50 级。
+- 特别演习重打后，客串驾驶员正常复位。
+- 部件库存已满 99 时拒绝分解。
+- 20A 关阵营转换不再形成敌我混编格（原版会在收舰时冻结）。
+- 读档时清除格纳库里编号超出机体表的机体（这种存档原版一进基地就会崩溃）。
+
+**规则调整**
+
+- SP 关卡只需 1 次索敌即可出现（原版 3～4 次）。
+- 永恒号搭载 6 机，与其他战舰相同（原版 2 机）。
+- 捕获倒 X 不再要求驾驶员等级 30 以上。
+- 一周目即可关闭我军战斗动画，读档也保留玩家的选择。
+
+**金手指**（默认全部关闭）
+
+在基地或地图 START 菜单进入「设置」，按 SELECT 打开；L／R 翻页。
+
+1. **金手指**：补给点保持最大、全部部件 99 件、我方 SP 不减、我方无限行动、经验与收入倍率
+   （1／2／3／5 倍）、捕获必定成功。
+2. **隐藏要素**：EV 与资料全开、剧情旗标（SP 模式、各路线通关）、索敌次数。
+3. **隐藏角色与觉醒**：30 名隐藏驾驶员与觉醒。已获得的锁定显示；未获得的可以开启，在之后某关结束时加入。
+
+金手指设置随存档保存。
+
+## 如何打补丁
+
+- **在浏览器里**：打开[在线打补丁](https://sdgds.dreamquest.club/zh/tools/patch/)，拖入 ROM，选择版本并保存。
+  ROM 不会离开你的电脑。
+- **用补丁文件**：在 [Releases](https://github.com/dyzz/sd-gundam-g-generation-ds/releases) 下载所需版本，用
+  [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/)、Delta Patcher 或
+  `xdelta3 -d -s <日版 ROM> <补丁> <输出>` 应用 `.xdelta`。每个补丁都直接打在原始日版 ROM 上；
+  `checksums.txt` 列出每个打好补丁后 ROM 的哈希。
+
+可在 melonDS、DeSmuME 或烧录卡上游玩。
+
+**已知问题**：已在 melonDS 上测试，尚未在实机上测试。nds-bootstrap 2.3.0 及以上（TWiLight Menu++
+27.12.3 及以上）读取简报文本时可能令旧版汉化崩溃；本版已把这部分文本移开，但尚未在实机上验证。
+如仍崩溃，请附上加载器版本开 issue。
+
+## 参与改进翻译
+
+[剧情页面](https://sdgds.dreamquest.club/zh/story/)按关卡列出全部台词，日文原文与中英文并排。
+译文不顺、译名有误或遇到 bug，请到 [Issues](https://github.com/dyzz/sd-gundam-g-generation-ds/issues) 反馈。
+
+## 从源码构建
+
+仓库只含翻译数据、工具与文档，不含 ROM。需要 Python 3.12 与 `ndspy`：
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python build/build.py <日版 ROM> sd-gundam-g-generation-zh.nds   # 简体中文
+.venv/bin/python test/run_static.py sd-gundam-g-generation-zh.nds --jp <日版 ROM>
+```
+
+构建会校验输入 ROM 以及 `data/manifest.json` 中记录的每个中间哈希，不符即报错。英文版在中文 ROM
+之上构建（`build/en/build_rom.py`，见 [docs/EN.md](docs/EN.md)）；繁体版由各自语料构建
+（[docs/ZH_HANT.md](docs/ZH_HANT.md)）。
+
+| 文档 | 内容 |
+| --- | --- |
+| [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md) | 构建流程逐步讲解、如何修改一条翻译 |
+| [docs/ROM_STRUCTURE.md](docs/ROM_STRUCTURE.md) | NDS 容器、ARM9 布局、自动加载、地址表 |
+| [docs/TEXT_SYSTEM.md](docs/TEXT_SYSTEM.md) | 文本编码、字库图集、渲染器、字典 |
+| [docs/STAGE_FORMAT.md](docs/STAGE_FORMAT.md) | 关卡文件：对话块、指针、增长 |
+| [docs/TRANSLATION_GUIDE.md](docs/TRANSLATION_GUIDE.md) | 翻译规范、术语表、QA |
+| [docs/TESTING_APPROACH.md](docs/TESTING_APPROACH.md) | 静态门禁、模拟器测试、截图 |
+| [docs/HISTORY.md](docs/HISTORY.md) | v1.6 及之前简体中文版的说明与更新记录 |
+
+## 致谢
+
+- 简体中文译本源自 [cnut1648/sd-gundam-g-generation-ds](https://github.com/cnut1648/sd-gundam-g-generation-ds)，
+  本仓库在其基础上继续维护。
+- 英文版、繁体中文（台湾、香港）、图片重绘、金手指与 bug 修正：[dyzz](https://github.com/dyzz)。
+- 字体均采用 SIL Open Font License 1.1（许可文本见 `data/font/`）：Fusion Pixel 与 GameHanFont（中文）、
+  目哉像素 MuzaiPixel（人名与英文）、Chakra Petch（英文横幅）、Noto Sans CJK SC（斜体标题）。
+- 姊妹项目：[Marchwind 64](https://srw64.dreamquest.club/zh/)（超级机器人大战 64）与
+  [srwz.dreamquest.club](https://srwz.dreamquest.club/)。
+
+本作品为非官方爱好者翻译，与万代南梦宫、Sunrise、创通无关。SD Gundam G Generation DS © 创通 · Sunrise。
+请勿出售补丁或已打补丁的 ROM。
