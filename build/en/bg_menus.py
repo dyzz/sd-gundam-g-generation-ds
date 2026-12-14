@@ -25,6 +25,7 @@ sys.path.insert(0, str(REPO / "build"))
 sys.path.insert(0, str(REPO / "build" / "en"))
 
 import generate_pack_labels as P  # noqa: E402
+import combo_icons as CI  # noqa: E402
 import image_text as IT  # noqa: E402
 import obj_text as OT  # noqa: E402
 from utils import battle_system_graphics as BSG  # noqa: E402
@@ -232,6 +233,8 @@ def build(jrom, zarm9: bytearray, fonts: dict[str, str]) -> tuple[dict[str, byte
             if "capacity" not in str(e):
                 raise
             data = P.build(name, dict(en, append_chars=True), jp, b"", {})
+        if name in CI.PACKS:                    # the weapon-type pairs as one picture
+            data = CI.pack(name, data, entry["first_part"], entry["last_part"])
         out[name] = data
         report[name] = [[l["part"], l["zh"]] for l in en["labels"]]
     return out, report

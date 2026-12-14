@@ -34,6 +34,7 @@ sys.path.insert(0, str(REPO / "build" / "en"))
 
 import generate_icon_glyphs as G  # noqa: E402
 import obj_text as OT  # noqa: E402
+import combo_icons as CI  # noqa: E402
 from utils import static_graphics as SG  # noqa: E402
 
 EN_DOC = REPO / "data" / "en" / "icon_glyphs.json"
@@ -287,7 +288,8 @@ def build(jrom, fonts: dict[str, str], en_file) -> tuple[dict[str, bytes], dict]
                                 canvas[ty + r + dy][tx + c + dx] = cap["shadow"]
             counts[cap["en"]] = 1
         try:
-            out[name + ".bin"] = G._write_back(jp, canvas)
+            grown = CI.atlas(name, jp, canvas)     # combined weapon-type icons (combo_icons.py)
+            out[name + ".bin"] = grown if grown is not None else G._write_back(jp, canvas)
         except ValueError as e:
             raise ValueError(f"{name}: {e}") from None
         report[name] = counts

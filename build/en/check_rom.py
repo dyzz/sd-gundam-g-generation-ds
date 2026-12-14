@@ -104,7 +104,7 @@ sys.path.insert(0, str(REPO / "build/en"))
 from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, BOXED_SITES, COND_CODES, COND_PX, COND_TABLE, CAVE0, CAVE1, CELL,
                        BIOS, BIO_AUX, BIO_CAP, BIO_DST, POOL_B, GALLERY_PX, SYS_LISTS, PART_CAP_CODES, PART_CAP_PX, PART_NAME_CODES, PART_NAME_PX,  # noqa: E402
                        LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
-                       TOKEN_BASE, TAB2, COMMIT_SITES, WIDEN, CHOICE_MARKS, bl, cave_commit, free_one_byte)
+                       TOKEN_BASE, TAB2, COMMIT_SITES, WIDEN, COMBO_CODE, CHOICE_MARKS, bl, cave_commit, free_one_byte)
 
 
 def tokens(b: bytes, d: D.Dict | None = None, refs: set | None = None) -> list[int]:
@@ -149,7 +149,7 @@ def main(argv=None) -> int:
 
     # ---- patches
     res["en_patches"] = []
-    for off, old, new in ROW_CLAMP + SHOW_ALL + WIDEN:
+    for off, old, new in ROW_CLAMP + SHOW_ALL + WIDEN + COMBO_CODE:
         if a[off:off + 2].hex() != new:
             fail("en_patches", f"0x{off:X} = {a[off:off + 2].hex()}")
     for font, (site, _old) in ADV_SITES.items():

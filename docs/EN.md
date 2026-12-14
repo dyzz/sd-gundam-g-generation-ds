@@ -678,7 +678,8 @@ FULL EVADE), the hub R-tab 431 (Dev. Tree) and the status-mark plates 476 (bgres
 the 8 / 16 px outlined icons of the weapon rows, status and battle sheets (37c 380 385 421 474
 496 49f) become pictograms: P = physical (B stays), burst / crosshair / clip = attack /
 accuracy / ammo, pistol / sword + 1 / 3 = shooting / melee on one / three targets (owner
-2026-12-14: P and the pictograms replace the earlier small gun and R / M letters), MAP (16 px,
+2026-12-14: P and the pictograms replace the earlier small gun and R / M letters; the weapon
+rows then show one 16 x 16 picture per class, below), MAP (16 px,
 the dual-use 万 shows pistol 3 above it) / map pin (8 px) = indirect, chevrons / hourglass / star = evade / wait / all-round, ID badges burst / shield /
 dots. Each JP glyph is found by its 0xC / 0xE stroke mask (one-pixel ring clear of strokes,
 `places` where a neighbour touches it), the box is cleared to the row's background and the
@@ -686,6 +687,21 @@ outline redrawn as the 8-neighbour ring. Also: 艦長 → CAPT (388 / 380 / 45b)
 badges, its 戦闘 / マップ block copied from the English 38d, the 登場作品 caption → Series
 (43c / 443), and the pack buttons' icons (215 / 488) through `register`. Design brief for the
 pixel art, colours (`pict` letters) and the preview tool: `docs/EN-ICONS.md`.
+
+**Combined weapon-type icons** (`build/en/combo_icons.py`, pictures in icon_glyphs.json `combos`,
+designer brief in `docs/EN-ICONS.md`): the JP 射/近 + 単/全 cell pairs become one 16 x 16 picture
+(pistol or sword, a small 1 / 3 at its lower right). The left cell does not depend on the digit,
+so an atlas needs six cells: the JP four (pistol-left, pistol-3-right, sword-left,
+sword-1-right, so 近単 / 射全 copy right as they are) plus two new cells in blank map cells
+(496 grows 4 tiles: status page; 380: map unit panel, BackStage unit info / assign; 421: battle
+preview, team line), and `CODE` points the right-cell copy of 射単 / 近全 at them (StatusScr_DrawWeaponRow,
+MapSub15 lower list, both BackStage weapon lists, BtlS preview icons, the team-attack line).
+37c / 385 hold a static 射全 pair. Packs: 215's four 24 x 16 pair parts (upper icon per member)
+and 488's (enemy team's weapon on the lower screen, left JP until now) get new tiles from the
+pool only they (and 215's single 射 近 全 単) use and new map blocks after the file end; the
+weapon list rows (BtlSelectWeapon_DrawBG) are rewired to one branch per class, each copying its
+pair part at column 0x1B (that BG's rows 0xA-0x11 are cleared first, so the third column is free).
+Emulator: BackStage unit info and the pre-battle weapon screen (upper icons + list) checked.
 
 ## Bold italic titles
 
