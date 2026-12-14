@@ -677,7 +677,7 @@ FULL EVADE), the hub R-tab 431 (Dev. Tree) and the status-mark plates 476 (bgres
 `build/en/icon_glyphs.py` + `data/en/icon_glyphs.json` (proposal, under review with the owner):
 the 8 / 16 px outlined icons of the weapon rows, status and battle sheets (37c 380 385 421 474
 496 49f) become pictograms: P = physical (B stays), burst / crosshair / clip = attack /
-accuracy / ammo, pistol / sword + 1 / 3 = shooting / melee on one / three targets (owner
+accuracy / ammo, gunman / sword, three dots for all = shooting / melee on one / all targets (owner
 2026-12-14: P and the pictograms replace the earlier small gun and R / M letters; the weapon
 rows then show one 16 x 16 picture per class, below), MAP (16 px,
 the dual-use 万 shows pistol 3 above it) / map pin (8 px) = indirect, chevrons / hourglass / star = evade / wait / all-round, ID badges burst / shield /
@@ -690,7 +690,8 @@ pixel art, colours (`pict` letters) and the preview tool: `docs/EN-ICONS.md`.
 
 **Combined weapon-type icons** (`build/en/combo_icons.py`, pictures in icon_glyphs.json `combos`,
 designer brief in `docs/EN-ICONS.md`): the JP 射/近 + 単/全 cell pairs become one 16 x 16 picture
-(pistol or sword, a small 1 / 3 at its lower right). The left cell does not depend on the digit,
+(a gunman or a sword; three dots at the lower right for all targets, none for one; drawn by
+Codex 2026-12-14). The left cell does not depend on the mark,
 so an atlas needs six cells: the JP four (pistol-left, pistol-3-right, sword-left,
 sword-1-right, so 近単 / 射全 copy right as they are) plus two new cells in blank map cells
 (496 grows 4 tiles: status page; 380: map unit panel, BackStage unit info / assign; 421: battle
@@ -701,7 +702,8 @@ and 488's (enemy team's weapon on the lower screen, left JP until now) get new t
 pool only they (and 215's single 射 近 全 単) use and new map blocks after the file end; the
 weapon list rows (BtlSelectWeapon_DrawBG) are rewired to one branch per class, each copying its
 pair part at column 0x1B (that BG's rows 0xA-0x11 are cleared first, so the third column is free).
-Emulator: BackStage unit info and the pre-battle weapon screen (upper icons + list) checked.
+Emulator: status page, pre-battle weapon screen (upper icons, list, 488 enemy icons) and the
+battle lower screen checked; all-target cells checked statically in 496 / 380 / 421.
 
 ## Bold italic titles
 
