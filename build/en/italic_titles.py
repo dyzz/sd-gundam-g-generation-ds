@@ -10,6 +10,7 @@ Bold (OFL) sheared like the Simplified text.
 from __future__ import annotations
 
 import copy
+from collections import Counter
 import dataclasses
 import json
 import sys
@@ -67,13 +68,36 @@ def _squeezed(text, height, font_path, cfg):
     sharpen = cfg.get("sharpen")
     if sharpen:
         # the JP titles are hard-edged, one gradient colour a row: coverage below lo is
-        # background, above hi full ink, only the edge between keeps a darker step
+        # background, above hi full ink, only the edge between keeps a step toward the
+        # background (the palette runs yellow -> red by index, so that step is the red rim)
         lo, hi = map(float, sharpen)
         grid = [[0 if v < lo else 1 if v >= hi else (v - lo) / (hi - lo) for v in row] for row in grid]
     return grid
 
 
 GI.coverage = _squeezed
+
+
+def _ramp(canvas, box, bg, rows):
+    """Per-row gradient index for the English: the brightest index the JP row shows at least
+    twice (the most common one, GI.ramp, picked the red anti-aliased edges of the JP's top
+    rows, index 6, so the English cap tops came out red), and every row above the brightest one
+    takes it (the gradient starts at its top colour)."""
+    x0, _, x1, _ = box
+    out = []
+    for y in rows:
+        seen = Counter(v for v in canvas[y][x0:x1] if v != bg and v >= 5)
+        twice = [v for v, n in seen.items() if n >= 2] or list(seen)
+        out.append(max(twice) if twice else None)
+    for i in range(1, len(out)):
+        out[i] = out[i - 1] if out[i] is None else out[i]
+    for i in range(len(out) - 2, -1, -1):
+        out[i] = out[i + 1] if out[i] is None else out[i]
+    top = out.index(max(out))
+    return [out[top]] * top + out[top:]
+
+
+GI.ramp = _ramp
 
 
 def _ink_cells(canvas, title):
