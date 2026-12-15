@@ -78,6 +78,13 @@ WIDEN = [(0x7ED6A, "0220", "0820")]
 # StageClear_DrawResults (0x02039C00): "None" (no parts received) at x 0x80 sat flush against the
 # Items row's divider; `movs r1, #0x80` of that one call -> 0x88 (part names keep 0x80).
 RESULT_NONE_X = [(0x39DEA, "8021", "8821")]
+# Map_ShowPhaseBanner (0x02018DBC) loads each bank's whole tile block into main OBJ VRAM at fixed
+# tile bases: 4a2 (owner word + PHASE) at 0x100, 4a1 (TURN) at 0x1C8, the digits 4a3 at 0x1FA.
+# PLAYER / ENEMY take two more columns of the shared PHASE tiles (copies per animation), so 4a2
+# outgrows its 200 tiles; 4a1's base (literal 0x02018FB0, read only there) moves to 0x1D8:
+# 4a2 gets 216 tiles, 4a1 34 (it ends before 0x1FA). check_rom en_obj_vram holds the budgets.
+PHASE_VRAM = [(0x18FB0, "c8010000", "d8010000")]
+PHASE_VRAM_BANKS = (("4a2.bin", 0x100, 0x1D8), ("4a1.bin", 0x1D8, 0x1FA))
 from combo_icons import CODE as COMBO_CODE  # noqa: E402  (combined weapon-type icons)
 import talk_block as TK  # noqa: E402  (narration rows sized by pixels)
 
@@ -1051,7 +1058,7 @@ def build(args, held: dict[str, dict]) -> dict:
     for font, cave in ((1, CAVE1), (0, CAVE0)):
         site, old = ADV_SITES[font]
         arm9.patch(site, old, bl(RAM + site, RAM + cave) + b"\xc0\x46")
-    for off, old, new in ROW_CLAMP + SHOW_ALL + WIDEN + RESULT_NONE_X + COMBO_CODE:
+    for off, old, new in ROW_CLAMP + SHOW_ALL + WIDEN + RESULT_NONE_X + PHASE_VRAM + COMBO_CODE:
         arm9.patch(off, old, new)
     cave_free = (TAB2 + len(tab2) + 3) & ~3
     arm9.b[cave_free:cave_free + 16] = cave_commit()

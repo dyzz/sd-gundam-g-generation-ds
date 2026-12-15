@@ -53,6 +53,8 @@ literals, the atlas cells, the stage files and the char-DB.
                     keeps the JP's talk-block count, each block at most the JP's rows, each row
                     (macros expanded) <= 216 px and <= 32 codes (TextWork.codes[0x21])
   en_file_sizes     g_FileSizes (0x0216BCD4) matches every resource's length
+  en_obj_vram       the phase banner's banks fit the OBJ VRAM tiles Map_ShowPhaseBanner gives them
+                    (4a2 0x100-0x1D7, 4a1 0x1D8-0x1F9 with the PHASE_VRAM base patch)
   en_obj_runs       every changed OBJ bank keeps what its 0x4000 slot runs show (a run tile other
                     animations show unchanged, no JP run slot turned into tile 0;
                     utils.obj_bank.run_slot_faults)
@@ -111,7 +113,7 @@ sys.path.insert(0, str(REPO / "build/en"))
 from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, BOXED_SITES, COND_CODES, COND_PX, COND_TABLE, CAVE0, CAVE1, CELL,
                        BIOS, BIO_AUX, BIO_CAP, BIO_DST, POOL_B, GALLERY_PX, SYS_LISTS, PART_CAP_CODES, PART_CAP_PX, PART_NAME_CODES, PART_NAME_PX,  # noqa: E402
                        LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
-                       TOKEN_BASE, TAB2, COMMIT_SITES, WIDEN, RESULT_NONE_X, COMBO_CODE, CHOICE_MARKS, bl, cave_commit, free_one_byte)
+                       TOKEN_BASE, TAB2, COMMIT_SITES, WIDEN, RESULT_NONE_X, PHASE_VRAM, PHASE_VRAM_BANKS, COMBO_CODE, CHOICE_MARKS, bl, cave_commit, free_one_byte)
 import talk_block as TK  # noqa: E402
 from utils import talk_blocks as TB  # noqa: E402
 
@@ -158,9 +160,9 @@ def main(argv=None) -> int:
 
     # ---- patches
     res["en_patches"] = []
-    for off, old, new in ROW_CLAMP + SHOW_ALL + WIDEN + RESULT_NONE_X + COMBO_CODE:
-        if a[off:off + 2].hex() != new:
-            fail("en_patches", f"0x{off:X} = {a[off:off + 2].hex()}")
+    for off, old, new in ROW_CLAMP + SHOW_ALL + WIDEN + RESULT_NONE_X + PHASE_VRAM + COMBO_CODE:
+        if a[off:off + len(new) // 2].hex() != new:
+            fail("en_patches", f"0x{off:X} = {a[off:off + len(new) // 2].hex()}")
     for font, (site, _old) in ADV_SITES.items():
         cave = CAVE1 if font else CAVE0
         if a[site:site + 6] != bl(RAM + site, RAM + cave) + b"\xc0\x46":
@@ -810,6 +812,15 @@ def main(argv=None) -> int:
     for n in hex_files(rom):
         if struct.unpack_from("<I", a9, FILE_SIZES + 4 * int(n[:-4], 16))[0] != len(rom.getFileByName(n)):
             fail("en_file_sizes", f"{n}: g_FileSizes says {struct.unpack_from('<I', a9, FILE_SIZES + 4 * int(n[:-4], 16))[0]}, the file has {len(rom.getFileByName(n))}")
+
+    # en_obj_vram: a bank loads its whole tile block at a fixed base; a bigger block runs into the
+    # next bank's tiles (4a2 at 219 tiles: no turn digit, the banner late)
+    res["en_obj_vram"] = []
+    from utils.obj_bank import ObjBank as _OB
+    for n, lo, hi in PHASE_VRAM_BANKS:
+        t = _OB(bytes(rom.getFileByName(n))).tile_count
+        if lo + t > hi:
+            fail("en_obj_vram", f"{n}: {t} tiles from 0x{lo:X} pass 0x{hi:X}")
 
     # en_obj_runs: a 0x4000 | t run shows tile t (ObjBank's Cell.slots says 0): 4a2's gap tile
     # painted with PLAYER, 489's band ends turned into tile 0

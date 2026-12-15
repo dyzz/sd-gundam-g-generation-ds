@@ -662,6 +662,17 @@ FULL EVADE), the hub R-tab 431 (Dev. Tree) and the status-mark plates 476 (bgres
   to 4a1, 4a1 to 4a3. `build_rom.fix_file_sizes` writes every resized file's length (also the
   Simplified ROM's grown 210 / 42b / 489, which carry the same latent fault); gate
   `en_file_sizes`.
+* **OBJ VRAM.** `Map_ShowPhaseBanner` (0x02018DBC) uploads each bank's whole tile block at a
+  fixed tile base: 4a2 at 0x100, 4a1 at 0x1C8 (literal 0x02018FB0), the digits 4a3 at 0x1FA.
+  PLAYER and ENEMY (like OTHER) also paint the two columns of the shared PHASE tiles left of
+  x -12, so 4a2 grows to 211 tiles, past its 200; `build_rom.PHASE_VRAM` moves 4a1 to 0x1D8
+  (4a2 216 tiles, 4a1 34, still before the digits). ALLY keeps its own 64 px (8 more tiles
+  would pass 216). TURN keeps to the sprite's on-screen part (the sprite starts at screen
+  x -4 with 7 rows above the screen). Gate `en_obj_vram`.
+* **Testing from a savestate.** A state keeps the ARM9 of the ROM it was saved with, and with
+  it the file table: once a rebuilt file changes length, every later file is read from its old
+  ROM offset (4a3 read as a piece of 4a2: no turn digit) and `g_FileSizes` is stale. Make a new
+  state from the rebuilt ROM (boot, new game) before checking a resized file in the emulator.
 
 ## Whole-word sprites and the title menu
 

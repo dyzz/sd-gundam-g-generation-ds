@@ -3,7 +3,7 @@
  "status": "draft",
  "files": {
   "4a2.bin": {
-   "what": "Phase banners 自軍/敵軍/友軍/第三軍 攻撃開始: the owner word in each animation's own tiles, PHASE in the 攻撃開始 tiles all four share.",
+   "what": "Phase banners 自軍/敵軍/友軍/第三軍 攻撃開始: the owner word in each animation's own tiles, PHASE in the 攻撃開始 tiles all four share. PLAYER / ENEMY (like OTHER) also take the two columns of the shared PHASE tiles left of x -12 (unshare copies them per animation) and are right-aligned, PHASE keeps its box (it erases the JP 攻 there) right-aligned with pad 3, so it starts at x -1: a 12 px gap. ALLY fits its own 64 px. 4a2 grows to 211 tiles: build_rom PHASE_VRAM moves 4a1's VRAM base so it fits (check_rom en_obj_vram).",
    "style": {
     "smooth_fill": true,
     "outline": [
@@ -31,10 +31,11 @@
      "box": [
       -92,
       0,
-      -28,
+      -12,
       32
      ],
-     "cap": 20
+     "cap": 20,
+     "align": "right"
     },
     {
      "jp": "敵軍",
@@ -46,10 +47,11 @@
      "box": [
       -92,
       0,
-      -28,
+      -12,
       32
      ],
-     "cap": 20
+     "cap": 20,
+     "align": "right"
     },
     {
      "jp": "友軍",
@@ -64,7 +66,8 @@
       -28,
       32
      ],
-     "cap": 20
+     "cap": 20,
+     "align": "right"
     },
     {
      "jp": "第三軍",
@@ -79,7 +82,8 @@
       -12,
       32
      ],
-     "cap": 20
+     "cap": 20,
+     "align": "right"
     },
     {
      "jp": "攻撃開始",
@@ -97,12 +101,14 @@
       92,
       32
      ],
-     "cap": 20
+     "cap": 20,
+     "align": "right",
+     "pad": 3
     }
    ]
   },
   "4a1.bin": {
-   "what": "Turn banner ターン (italic, one 64x32 sprite; its blank slots get tiles of their own).",
+   "what": "Turn banner ターン (italic, one 64x32 sprite; its blank slots get tiles of their own). The sprite sits at screen x -4 with its top 7 rows above the screen: TURN keeps to x >= -66 and moves down 2 (dy), on screen where the JP ターン is (y 2-22).",
    "style": {
     "smooth_fill": true,
     "outline": [
@@ -131,13 +137,14 @@
      ],
      "cell": 0,
      "box": [
-      -70,
+      -66,
       -22,
       -6,
       10
      ],
-     "cap": 16,
-     "font": "italic"
+     "cap": 18,
+     "font": "italic",
+     "dy": 2
     }
    ]
   },
