@@ -1,7 +1,11 @@
 {
- "what": "English for the bold italic BG titles (build/en/italic_titles.py). from: index of the Simplified title; render: the English; keep null drops the Simplified kept piece.",
+ "what": "English for the bold italic BG titles (build/en/italic_titles.py). from: index of the Simplified title; render: the English; keep null drops the Simplified kept piece. font.sharpen [lo, hi]: coverage below lo drops, above hi is full ink (hard edges like the JP).",
  "font": {
-  "embolden": 1
+  "embolden": 1,
+  "sharpen": [
+   0.3,
+   0.7
+  ]
  },
  "files": {
   "437.bin": {

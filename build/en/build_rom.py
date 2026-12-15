@@ -75,6 +75,9 @@ COMMIT_SITES = [(0x12C50, "68890390"), (0x134B4, "68890390"),   # Text_CommitToS
 # tw->w and the code count share `movs r0, #2`; 8 gives the label 64 px (the row is empty to the
 # right; the buffer is cleared for 0x300 bytes = 12 tiles x 2 rows). labels.json sites match.
 WIDEN = [(0x7ED6A, "0220", "0820")]
+# StageClear_DrawResults (0x02039C00): "None" (no parts received) at x 0x80 sat flush against the
+# Items row's divider; `movs r1, #0x80` of that one call -> 0x88 (part names keep 0x80).
+RESULT_NONE_X = [(0x39DEA, "8021", "8821")]
 from combo_icons import CODE as COMBO_CODE  # noqa: E402  (combined weapon-type icons)
 import talk_block as TK  # noqa: E402  (narration rows sized by pixels)
 
@@ -1048,7 +1051,7 @@ def build(args, held: dict[str, dict]) -> dict:
     for font, cave in ((1, CAVE1), (0, CAVE0)):
         site, old = ADV_SITES[font]
         arm9.patch(site, old, bl(RAM + site, RAM + cave) + b"\xc0\x46")
-    for off, old, new in ROW_CLAMP + SHOW_ALL + WIDEN + COMBO_CODE:
+    for off, old, new in ROW_CLAMP + SHOW_ALL + WIDEN + RESULT_NONE_X + COMBO_CODE:
         arm9.patch(off, old, new)
     cave_free = (TAB2 + len(tab2) + 3) & ~3
     arm9.b[cave_free:cave_free + 16] = cave_commit()

@@ -63,7 +63,14 @@ def _squeezed(text, height, font_path, cfg):
     grid = [[small.getpixel((x, y)) / 255 for x in range(cols)] for y in range(height)]
     floor = float(cfg["min_coverage"])
     live = [x for x in range(cols) if any(row[x] >= floor for row in grid)]
-    return [row[live[0]:live[-1] + 1] for row in grid]
+    grid = [row[live[0]:live[-1] + 1] for row in grid]
+    sharpen = cfg.get("sharpen")
+    if sharpen:
+        # the JP titles are hard-edged, one gradient colour a row: coverage below lo is
+        # background, above hi full ink, only the edge between keeps a darker step
+        lo, hi = map(float, sharpen)
+        grid = [[0 if v < lo else 1 if v >= hi else (v - lo) / (hi - lo) for v in row] for row in grid]
+    return grid
 
 
 GI.coverage = _squeezed
