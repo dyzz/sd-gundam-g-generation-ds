@@ -648,9 +648,15 @@ FULL EVADE), the hub R-tab 431 (Dev. Tree) and the status-mark plates 476 (bgres
   share, cannot carry two different letters: `unshare` gives every drawn place but one a copy
   (a blank tile 0 only under ink), inserted at the end of the tile block, before the palettes
   (`pal_off` moves), and the changed cells get bare-token slot lists after the palettes.
-  A blank run (token 0x4000 | x, then a count) is kept as it was: the game does not copy tile
-  0 into those slots, and 42d's tile 0 is not blank (it holds the strip under PRESS START,
-  which showed once the run became tile-0 tokens).
+  A run (token 0x4000 | x, then a count) shows tile x that many times
+  (`SpriteS_CopyTilesBoundary` 0x0200D9E0), though `ObjBank`'s `Cell.slots` reads it as tile 0.
+  A run still all blank is kept as it was (42d's tile 0 is not blank: it holds the strip under
+  PRESS START, which showed once the run became tile-0 tokens); a run tile some word paints
+  over is counted as one more place of that tile, so it gets its own copy (4a2's gap tile 2,
+  under PLAYER and in the gaps of all four phase banners, drew a 3-bar sign there in v2.0.1).
+  The Simplified `generate_sprite_labels.unshare` reads runs the same way (489's GAME OVER band
+  ends were tile 0 in v2.0). Gates `en_obj_runs` / `obj_run_slots`
+  (`utils.obj_bank.run_slot_faults`).
 * **File sizes.** The field work area (`Res_LoadToWorkPad` 0x0201F4E0) moves on by the size in
   `g_FileSizes` (u32 per `%x.bin` id at 0x0216BCD4), not the file's: a grown 4a2 lost its tail
   to 4a1, 4a1 to 4a3. `build_rom.fix_file_sizes` writes every resized file's length (also the

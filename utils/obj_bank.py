@@ -12,8 +12,11 @@ Layout (ASGJ rev0, as decoded by sdgundam-recomp tools/hd/sdgds_hd/objbank.py):
           OAM entries are hardware-like (attr0, attr1, attr2, pad) with signed
           8-bit x/y from the sprite origin; attr2 & 0x3ff indexes the cell's
           slot list, attr2 >> 12 is the palette bank.  Slot runs are u16
-          tokens: 0x8000|t, n = tiles t..t+n-1; 0x4000, n = n blank slots; any
-          other value is that single tile.
+          tokens: 0x8000|t, n = tiles t..t+n-1; 0x4000|t, n = tile t n times;
+          any other value is that single tile.  ``Cell.slots`` reads a
+          0x4000 run as tile 0 (the committed generator tables were made that
+          way); the game copies tile t (SpriteS_CopyTilesBoundary 0x0200D9E0),
+          see ``game_slots`` and ``run_slot_faults``.
 
 Tiles are raw, so a repaint is a byte-for-byte rewrite of the tiles a drawing
 shows (``graphics`` regions); the cell/OAM structure never changes.
@@ -165,3 +168,55 @@ def set_pixel(tiles: bytearray, gfx_off: int, tile: int, y: int, x: int, value: 
         tiles[at] = (tiles[at] & 0x0F) | (value << 4)
     else:
         tiles[at] = (tiles[at] & 0xF0) | value
+
+
+def game_slots(data: bytes, cell_at: int, need: int) -> list[tuple[int, int | None]]:
+    """(tile, run base or None) per slot of the cell at ``cell_at``, as SpriteS_CopyTilesBoundary
+    reads the list: 0x8000 | t, n = tiles t .. t + n - 1; 0x4000 | t, n = tile t n times (run
+    base t); a bare t = tile t"""
+    p, out = cell_at + struct.unpack_from("<H", data, cell_at + 10)[0], []
+    while len(out) < need and p + 2 <= len(data):
+        t = struct.unpack_from("<H", data, p)[0]
+        p += 2
+        if t & 0xC000:
+            n = struct.unpack_from("<H", data, p)[0]
+            p += 2
+            b = t & 0x3FFF
+            out += [(b + k, None) for k in range(n)] if t & 0x8000 else [(b, b)] * n
+        else:
+            out.append((t, None))
+    return out[:need]
+
+
+def _cells(data: bytes, bank: ObjBank):
+    for ai, cells in enumerate(bank.anims):
+        a = 0x14 + 4 * ai + struct.unpack_from("<I", data, 0x14 + 4 * ai)[0]
+        tab = a + 0x18
+        for ci, c in enumerate(cells):
+            need = max((o.slot + (o.w // 8) * (o.h // 8) for o in c.oams), default=0)
+            yield ai, ci, game_slots(data, tab + 4 * ci + struct.unpack_from("<I", data, tab + 4 * ci)[0], need)
+
+
+def run_slot_faults(jp: bytes, new: bytes) -> list[str]:
+    """What a translated OBJ bank breaks in the 0x4000 runs of the JP one (both leaks came from
+    reading a run as tile 0):
+    * a run's tile t changed while drawings of more than one animation show t (4a2: PLAYER's
+      text in tile 2, the gap tile of every phase banner, drew a 3-bar sign into all four);
+    * a slot the JP fills from a run of tile t > 0 now shows tile 0 (489: the GAME OVER band's
+      end ramps turned into tile 0 once its slot list was rewritten from Cell.slots)."""
+    bj, bn = ObjBank(jp), ObjBank(new)
+    out, shown = [], {}
+    cells_new = {(ai, ci): s for ai, ci, s in _cells(new, bn)}
+    for (ai, ci), s in cells_new.items():
+        for t, _ in s:
+            shown.setdefault(t, set()).add(ai)
+    runs = {t for s in cells_new.values() for t, b in s if b is not None}
+    for t in sorted(runs):
+        if len(shown[t]) > 1 and new[bn.gfx_off + 32 * t:][:32] != jp[bj.gfx_off + 32 * t:][:32]:
+            out.append(f"run tile {t} changed, shown by animations {sorted(shown[t])}")
+    for ai, ci, s in _cells(jp, bj):
+        got = cells_new.get((ai, ci), [])
+        bad = [k for k, (t, b) in enumerate(s) if b and k < len(got) and got[k][0] == 0]
+        if bad:
+            out.append(f"anim {ai} cell {ci}: {len(bad)} slot(s) of a JP run now show tile 0 (first {bad[0]})")
+    return out

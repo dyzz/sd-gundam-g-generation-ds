@@ -31,6 +31,7 @@ in-game failure the gate protects against.
   map_command_menu_graphics  map command-menu label tiles differ from the JP-source rebuild
   code_image_parity           ANY unexplained arm9 byte change vs the JP source (combat!)
   unit_icon_bank_frozen       Turn A / unit thumbnails corrupted by misplaced text bytes
+  obj_run_slots               sprite leaks through 0x4000 slot runs (4a2 phase-banner sign, 489 band ends)
   dialogue_dict_frozen        the battle-entry freeze from a clobbered dialogue dictionary
   font_relocation             boot crash / unreadable text from a bad font relocation
   relocated_pointer_sanity    the off-by-N name-relocation pointer → mid-stage data abort
@@ -1702,6 +1703,34 @@ def gate_unit_icon_bank_frozen(rep, ctx):
             f"{changed} unit-thumbnail byte(s) differ from JP; first in slot {slot + 1:03d}, "
             f"tile {tile}, tile-byte {tile_byte} @0x{off:X}: "
             f"jp={jp[rel]:02x} got={got[rel]:02x}")
+
+
+def gate_obj_run_slots(rep, ctx):
+    """OBJ banks keep what their 0x4000 runs show (utils.obj_bank.run_slot_faults).
+
+    A slot-list token 0x4000 | t, n shows tile t n times (SpriteS_CopyTilesBoundary
+    0x0200D9E0), but ObjBank's Cell.slots reads it as tile 0.  Generators that trusted it
+    painted a run's tile that other animations also show (4a2's gap tile: a 3-bar sign in
+    every phase banner) or rewrote runs into tile-0 tokens (489: black blocks at both ends
+    of the 游戏结束 band, v2.0)."""
+    from utils.obj_bank import ObjBank, run_slot_faults
+    jp, bad, n = ctx["jp"], [], 0
+    for i in range(len(jp.files)):
+        name = jp.filenames.filenameOf(i)
+        if not name or not name.endswith(".bin"):
+            continue
+        j, c = ctx["jp_file"](name), ctx["cand_file"](name)
+        if c is None or j == c:
+            continue
+        try:
+            ObjBank(j), ObjBank(c)
+        except Exception:
+            continue
+        n += 1
+        bad += [f"{name}: {m}" for m in run_slot_faults(j, c)]
+    rep.add("obj_run_slots", not bad,
+            f"{n} changed OBJ bank(s), 0x4000 runs intact" if not bad
+            else f"{len(bad)} fault(s); first: {bad[0]}")
 
 
 def gate_dialogue_dict_frozen(rep, ctx):
@@ -6147,6 +6176,7 @@ GATES = [
     gate_map_command_menu_graphics,
     gate_code_image_parity,
     gate_unit_icon_bank_frozen,
+    gate_obj_run_slots,
     gate_dialogue_dict_frozen,
     gate_font_relocation,
     gate_relocated_pointer_sanity,
@@ -6477,6 +6507,15 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
         # offsets valid. The coupled writer oracle must still reject the image.
         d[4] ^= 0x01              # inside title 1; fixed prefix is e0 30 00
         return bytes(d)
+    def ink_4a2_gap_tile(d):
+        # the 0x4002 runs fill the gaps of all four phase banners with tile 2
+        gfx = struct.unpack_from("<I", d, 8)[0]
+        d[gfx + 2 * 32 + 12] ^= 0x11
+        return bytes(d)
+    expect_fail("paint into 4a2's run tile 2 (3-bar sign in every phase banner)",
+                ["obj_run_slots"],
+                lambda c: mut_file(c, "4a2.bin", ink_4a2_gap_tile))
+
     expect_fail("corrupt one rebuilt EV-gallery title token",
                 ["gallery_titles"],
                 lambda c: mut_file(c, "43f.bin", corrupt_gallery_title))

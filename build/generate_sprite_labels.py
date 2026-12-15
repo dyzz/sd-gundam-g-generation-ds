@@ -68,7 +68,7 @@ sys.path.insert(0, str(REPO / "build"))
 
 import generate_icon_glyphs as icons  # noqa: E402
 from utils import font_atlas, static_graphics  # noqa: E402
-from utils.obj_bank import ObjBank, set_pixel  # noqa: E402
+from utils.obj_bank import ObjBank, game_slots, set_pixel  # noqa: E402
 from utils.rom import load_rom  # noqa: E402
 
 SPEC = REPO / "data" / "zh" / "sprite_labels.json"
@@ -217,9 +217,12 @@ def unshare(name: str, tiles: bytearray, spec: dict) -> None:
     bank = ObjBank(bytes(tiles))
     ai, ref = spec["anim"], spec["cell"]
     cells = bank.anims[ai]
-    slots = list(cells[ref].slots)
-    if any(list(c.slots) != slots for c in cells):
+    if any(list(c.slots) != list(cells[ref].slots) for c in cells):
         raise SystemExit(f"{name}: anim {ai} cells do not share one slot list")
+    # as the game reads the list: a run token 0x4000 | x, n shows tile x n times (ObjBank reads
+    # tile 0). Counting it as 0 left 489's end ramps out of `used` (the text painted them, the
+    # band's ends showed it) and the bare-token copy below turned the runs into tile 0.
+    slots = [t for t, _ in game_slots(bytes(tiles), cell_offset(bank, ai, ref), len(cells[ref].slots))]
     x0, y0, x1, y1 = spec["box"]
     used = Counter(slots)
     pick = set()

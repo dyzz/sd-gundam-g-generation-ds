@@ -53,6 +53,9 @@ literals, the atlas cells, the stage files and the char-DB.
                     keeps the JP's talk-block count, each block at most the JP's rows, each row
                     (macros expanded) <= 216 px and <= 32 codes (TextWork.codes[0x21])
   en_file_sizes     g_FileSizes (0x0216BCD4) matches every resource's length
+  en_obj_runs       every changed OBJ bank keeps what its 0x4000 slot runs show (a run tile other
+                    animations show unchanged, no JP run slot turned into tile 0;
+                    utils.obj_bank.run_slot_faults)
   en_images         every structured image-label table (atlas / settings / save-load) in the ROM
                     equals its English rebuild; every label English, within its box
   en_events         every English event entry (data/zh/event_text.json span): one 0x15 page of
@@ -807,6 +810,22 @@ def main(argv=None) -> int:
     for n in hex_files(rom):
         if struct.unpack_from("<I", a9, FILE_SIZES + 4 * int(n[:-4], 16))[0] != len(rom.getFileByName(n)):
             fail("en_file_sizes", f"{n}: g_FileSizes says {struct.unpack_from('<I', a9, FILE_SIZES + 4 * int(n[:-4], 16))[0]}, the file has {len(rom.getFileByName(n))}")
+
+    # en_obj_runs: a 0x4000 | t run shows tile t (ObjBank's Cell.slots says 0): 4a2's gap tile
+    # painted with PLAYER, 489's band ends turned into tile 0
+    res["en_obj_runs"] = []
+    from utils.obj_bank import ObjBank, run_slot_faults
+    for i, jf in enumerate(jrom.files):
+        n = jrom.filenames.filenameOf(i)
+        ef = rom.getFileByName(n) if n else None
+        if ef is None or bytes(ef) == bytes(jf):
+            continue
+        try:
+            ObjBank(bytes(jf)), ObjBank(bytes(ef))
+        except Exception:
+            continue
+        for m in run_slot_faults(bytes(jf), bytes(ef)):
+            fail("en_obj_runs", f"{n}: {m}")
 
     # ---- event text: each entry one 0x15 page of the Simplified length, rows inline or pointer
     # lines into pool B (the briefing hook's rule), read back as laid out
