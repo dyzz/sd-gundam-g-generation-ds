@@ -30,8 +30,8 @@ _coverage = GI.coverage
 
 
 def _squeezed(text, height, font_path, cfg):
-    """Sheared coverage of ``text`` at the size where capitals-to-descenders ("Hgjpqy") fill
-    ``height`` rows, so every title of one height gets one letter size (the generator scales each
+    """Sheared coverage of ``text`` at the size where capitals-to-descenders ("Hgjpqy", or the
+    title's ``ref``) fill ``height`` rows, so every title of one height gets one letter size (the generator scales each
     string's own ink), scaled across to at most ``maxw`` columns."""
     from PIL import Image, ImageDraw, ImageFont
     s, emb, shear = int(cfg["oversample"]), int(cfg["embolden"]), float(cfg["shear"])
@@ -43,10 +43,13 @@ def _squeezed(text, height, font_path, cfg):
                                    stroke_width=emb, stroke_fill=255)
         return image
 
+    # ``ref``: the string whose ink fills ``height`` rows; "H" for a word with no descenders
+    # (Clear / Bonus beside the JP's EXP) gives its capitals the whole height
+    probe = cfg.get("ref", "Hgjpqy")
     target = height * s
-    ref = draw("Hgjpqy", target).getbbox()
+    ref = draw(probe, target).getbbox()
     size = round(target * target / (ref[3] - ref[1]))
-    ref = draw("Hgjpqy", size).getbbox()
+    ref = draw(probe, size).getbbox()
     image = draw(text, size)
     image = image.crop((0, ref[1], image.width, ref[1] + target))
     w, h = image.size
@@ -64,15 +67,7 @@ def _squeezed(text, height, font_path, cfg):
     grid = [[small.getpixel((x, y)) / 255 for x in range(cols)] for y in range(height)]
     floor = float(cfg["min_coverage"])
     live = [x for x in range(cols) if any(row[x] >= floor for row in grid)]
-    grid = [row[live[0]:live[-1] + 1] for row in grid]
-    sharpen = cfg.get("sharpen")
-    if sharpen:
-        # the JP titles are hard-edged, one gradient colour a row: coverage below lo is
-        # background, above hi full ink, only the edge between keeps a step toward the
-        # background (the palette runs yellow -> red by index, so that step is the red rim)
-        lo, hi = map(float, sharpen)
-        grid = [[0 if v < lo else 1 if v >= hi else (v - lo) / (hi - lo) for v in row] for row in grid]
-    return grid
+    return [row[live[0]:live[-1] + 1] for row in grid]
 
 
 GI.coverage = _squeezed

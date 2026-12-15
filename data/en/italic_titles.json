@@ -1,11 +1,7 @@
 {
- "what": "English for the bold italic BG titles (build/en/italic_titles.py). from: index of the Simplified title; render: the English; keep null drops the Simplified kept piece. font.sharpen [lo, hi]: coverage below lo drops, above hi is full ink (hard edges like the JP).",
+ "what": "English for the bold italic BG titles (build/en/italic_titles.py). from: index of the Simplified title; render: the English; keep null drops the Simplified kept piece. font.ref: the string whose ink fills the rows (default \"Hgjpqy\"; \"H,\" for words without descenders, so their capitals match the kept EXP).",
  "font": {
-  "embolden": 1,
-  "sharpen": [
-   0.3,
-   0.7
-  ]
+  "embolden": 1
  },
  "files": {
   "437.bin": {
@@ -78,7 +74,8 @@
      "from": 1,
      "render": "Clear",
      "font": {
-      "maxw": 104
+      "maxw": 104,
+      "ref": "H,"
      },
      "gap": 3
     },
@@ -86,7 +83,8 @@
      "from": 2,
      "render": "Bonus",
      "font": {
-      "maxw": 104
+      "maxw": 104,
+      "ref": "H,"
      },
      "gap": 3
     },
