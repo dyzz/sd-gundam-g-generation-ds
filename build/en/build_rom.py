@@ -87,6 +87,7 @@ PHASE_VRAM = [(0x18FB0, "c8010000", "d8010000")]
 PHASE_VRAM_BANKS = (("4a2.bin", 0x100, 0x1D8), ("4a1.bin", 0x1D8, 0x1FA))
 from combo_icons import CODE as COMBO_CODE  # noqa: E402  (combined weapon-type icons)
 import talk_block as TK  # noqa: E402  (narration rows sized by pixels)
+import turn_text as TT  # noqa: E402  (the "Turn 5" counter)
 
 
 def cave_commit() -> bytes:
@@ -1073,6 +1074,18 @@ def build(args, held: dict[str, dict]) -> dict:
     for delta in (0, TK.DELTA):
         for at, n, new in TK.call_sites(row_max, row_place, delta):
             arm9.patch(at - RAM, talk_old[at - RAM:at - RAM + n].hex(), new)
+    cave_free = (cave_free + len(code) + 3) & ~3
+    # the turn counter as one "Turn 5" string (build/en/turn_text.py)
+    turn_prefix = plain(TT.PREFIX, False)
+    turn_digits = [cell(d, False) for d in "0123456789"]
+    bad = TT.strings_fit(sum(face.width(c) for c in T.cells_of(face, TT.PREFIX, False)) + 2 * max(
+        face.width(d) for d in "0123456789"), len(turn_prefix) // 2 + 2)
+    if bad:
+        raise SystemExit(f"turn counter: {bad}")
+    code, turn_text = TT.cave(RAM + cave_free, turn_prefix, turn_digits)
+    arm9.b[cave_free:cave_free + len(code)] = code
+    for at, old, new in TT.sites(turn_text):
+        arm9.patch(at, old, new)
     cave_free = (cave_free + len(code) + 3) & ~3
     if cave_free > CAVE_END:
         raise SystemExit("advance tables overrun the atlas tail")

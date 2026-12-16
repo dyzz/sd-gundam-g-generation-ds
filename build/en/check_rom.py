@@ -11,6 +11,8 @@ literals, the atlas cells, the stage files and the char-DB.
   en_free_slots     every English ZH-band slot was zh_empty in the Simplified ROM, and every
                     English one-byte code is drawn by no other atlas-path text
   en_atlas_cells    every English slot holds exactly the cell its letters draw
+  en_turn           the turn counter's cave and three call sites (build/en/turn_text.py); it reads
+                    "Turn " + 0..9 and two digits fit both screens
   en_dialogue_rows  every English row, macros expanded through the ROM's own dictionary,
                     reads back as its laid-out text: <= 216 px by the ROM's own advance
                     table, <= 32 codes; <= 2 rows a page; every block is in its stage file
@@ -115,6 +117,7 @@ from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, BOXED_SITES, COND_CODES, CON
                        LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
                        TOKEN_BASE, TAB2, COMMIT_SITES, WIDEN, RESULT_NONE_X, PHASE_VRAM, PHASE_VRAM_BANKS, COMBO_CODE, CHOICE_MARKS, bl, cave_commit, free_one_byte)
 import talk_block as TK  # noqa: E402
+import turn_text as TT  # noqa: E402
 from utils import talk_blocks as TB  # noqa: E402
 
 
@@ -237,6 +240,24 @@ def main(argv=None) -> int:
         for at, n, new in TK.call_sites(row_max, row_place, delta):
             if a[at - RAM:at - RAM + n] != new:
                 fail("en_talk_blocks", f"call site 0x{at:X}")
+    # ---- the turn counter: cave, call sites, and its string as the cave assembles it
+    res["en_turn"] = []
+    turn_at = (talk_at + len(code) + 3) & ~3
+    n_pre = a[turn_at + 20:turn_at + 40].index(0)
+    digits = [a[turn_at + 2 * k:turn_at + 2 * k + 2] for k in range(10)]
+    prefix = a[turn_at + 20:turn_at + 20 + n_pre]
+    want, turn_text = TT.cave(RAM + turn_at, prefix, digits)
+    if a[turn_at:turn_at + len(want)] != want:
+        fail("en_turn", f"cave at 0x{turn_at:X}")
+    for at, _old, new in TT.sites(turn_text):
+        if a[at:at + len(new)] != new:
+            fail("en_turn", f"call site 0x{at:X}")
+    pre, dig = tokens(prefix), [tokens(d)[0] for d in digits]
+    read = "".join(cell_of.get(t, "\x00") for t in pre + dig)
+    if read != TT.PREFIX + "0123456789":
+        fail("en_turn", f"reads {read!r}")
+    for msg in TT.strings_fit(sum(map(adv, pre)) + 2 * max(map(adv, dig)), len(pre) + 2):
+        fail("en_turn", msg)
     n_talk = 0
     for name in TB.stage_names(jrom):
         jp, built = bytes(jrom.getFileByName(name)), bytes(rom.getFileByName(name))

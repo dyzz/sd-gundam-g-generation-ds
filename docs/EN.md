@@ -808,6 +808,14 @@ its writer), the buttons as one or more hand-drawn masks per label (drop shadow 
   2026-12-16. 46a's 撃破 and 退却 have strokes 0xC and 0xE, not the table's 15: each label
   carries its own `palette_indices`, or the old letters stay under the new ones (v2.0.2 bug).
 
+## Turn counter
+
+The JP draws the number and then ターン after it, so a plain label swap read "5Turn", with 8×16
+digits beside 12 px letters. `build/en/turn_text.py` adds a cave that writes one string, "Turn 5",
+in the label's own cells; the stage overview on the sub screen (`SubMode6_DrawTurn` 0x0203A8C4
+and its init) and the operation info page (`OpInfo_DrawText` 0x020397D8) draw it from a fixed left
+edge. The Chinese editions keep the JP order (5回合).
+
 ## Cheat page
 
 The Simplified patch's 金手指 page (QoL cave, `data/patches/qol/cheat.c`) draws 72 strings over three pages (L/R switch them)
@@ -822,6 +830,7 @@ addresses and re-aims each entry as a UI label site (gate `en_labels`).
 | gate | checks |
 |---|---|
 | `en_patches` | the advance BLs, row clamps and show-all counts are in place |
+| `en_turn` | the turn counter's cave and call sites (below); reads `Turn ` + 0–9, two digits fit both screens |
 | `en_free_slots` | every English ZH-band slot was `zh_empty` in the Simplified ROM, and every one-byte code is free (re-scanned) |
 | `en_atlas_cells` | each English slot draws its cell, and its table byte is the cell's width |
 | `en_dict` | no kept text reaches a macro entry (live set recomputed from the built ROM, never larger than the Simplified ROM's); every live entry keeps its offset and bytes; every macro reads back as its phrase; English rows reference macros only |
