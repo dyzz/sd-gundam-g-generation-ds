@@ -929,6 +929,7 @@ def main() -> int:
     run(WORK, "build/generate_cutin_labels.py", "--jp", jp, "--edition", "zh-hant")   # 4af, same
     run(WORK, "build/generate_spdef_labels.py", "--jp", jp, "--edition", "zh-hant")    # 320
     run(WORK, "build/generate_pack_labels.py", "--jp", jp, "--edition", "zh-hant")     # packed buttons
+    run(WORK, "build/zh_hant/make_title_menu.py", "--jp", jp)  # 42d title buttons, same
     scan = first
     for _ in range(3):                  # renderB slots: re-scan until the table holds
         glyphs = (WORK / "data/font/idname_glyphs.json").read_bytes()

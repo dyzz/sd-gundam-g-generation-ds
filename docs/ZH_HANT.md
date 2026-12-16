@@ -204,7 +204,13 @@ characters from data/zh-hant; a label with `keep_jp` (待機, 決定, 戦闘開�
 icons keep the JP drawing. The other two tables carry their own Traditional words, the same for
 Taiwan and Hong Kong. The status markers of 488 still have the Simplified 8 px masks.
 
-The other image text (title menu, OBJ and sprite labels, icon sheets, italic titles) is still the
+The title and bonus menu buttons (42d) are Traditional too: `build/zh_hant/make_title_menu.py`
+draws every word from the final atlas onto the JP frames with the English builder's
+`title_menu.draw`. Its tile copies make the file 24,580 bytes (JP 20,332), and the build registers
+the new length in `g_FileSizes` (`utils/rom.store_file_sizes`); with the old length the next file
+loaded overwrites the palettes.
+
+The other image text (OBJ and sprite labels, icon sheets, italic titles) is still the
 Simplified drawing, with one exception: the in-combat force table (478) shows 戰艦 / 我軍 / 友軍 / 敵軍. Pass 2 runs
 `build/zh_hant/make_force_hud.py` once the atlas is final. It redraws the Simplified glyphs
 from the clone's own atlas cells at the same places and re-encodes the file into its 55 tiles.

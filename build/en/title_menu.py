@@ -30,6 +30,13 @@ FILL, RING = 15, 1
 def build(jrom, fonts: dict[str, str]) -> tuple[dict[str, bytes], dict]:
     doc = json.loads(EN_DOC.read_text(encoding="utf-8"))
     face = IT.T.Face(fonts["pixel12"])
+    return draw(jrom, doc, lambda lab: [[1 if v == 1 else 0 for v in r]
+                                        for r in IT.label_rows(face, lab["en"])])
+
+
+def draw(jrom, doc: dict, word_rows, fill: int = FILL) -> tuple[dict[str, bytes], dict]:
+    """``word_rows(label)``: the word's ink as rows of 0 / 1. The Traditional editions draw their
+    own words here (build/zh_hant/make_title_menu.py); ``en`` is then just the label's name."""
     name = doc["file"]
     jp = bytes(jrom.getFileByName(name))
     tiles = bytearray(jp)
@@ -54,7 +61,7 @@ def build(jrom, fonts: dict[str, str]) -> tuple[dict[str, bytes], dict]:
     written: dict = {}
     report = []
     for lab in doc["labels"]:
-        rows = [[1 if v == 1 else 0 for v in r] for r in IT.label_rows(face, lab["en"])]
+        rows = word_rows(lab)
         while rows and not any(rows[-1]):
             rows.pop()
         while rows and not any(rows[0]):
@@ -87,7 +94,7 @@ def build(jrom, fonts: dict[str, str]) -> tuple[dict[str, bytes], dict]:
                     new[(x, y)] = v
             ink = {(tx + x, ty + y) for y, r in enumerate(rows) for x, v in enumerate(r) if v}
             for x, y in ink:
-                new[(x, y)] = FILL
+                new[(x, y)] = fill
             for x, y in ink:
                 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
                     p = (x + dx, y + dy)
