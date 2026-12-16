@@ -325,5 +325,112 @@
     "en": "Team Guard"
    }
   }
+ },
+ "cutin_effects": {
+  "file": "4af.bin",
+  "what": "Effect plates of the ID-command cut-in, by effect kind (utils/cutin_labels.py). Kinds 2-7, 0xC and 0x11 are 32 px labels followed by a number (ink up to 30 px); the others fill the plate (ink up to 62 px). SP (kind 2) keeps the JP drawing.",
+  "top": 4,
+  "labels": {
+   "0x01": {
+    "jp": "回復",
+    "en": "Recovery"
+   },
+   "0x03": {
+    "jp": "命中",
+    "en": "Acc"
+   },
+   "0x04": {
+    "jp": "回避",
+    "en": "Eva"
+   },
+   "0x05": {
+    "jp": "反応",
+    "en": "React"
+   },
+   "0x06": {
+    "jp": "威力",
+    "en": "Power"
+   },
+   "0x07": {
+    "jp": "装甲",
+    "en": "Armor"
+   },
+   "0x0c": {
+    "jp": "キル",
+    "en": "Kill"
+   },
+   "0x0d": {
+    "jp": "先制攻撃",
+    "en": "First Strike"
+   },
+   "0x0e": {
+    "jp": "ID消去",
+    "en": "ID Erase"
+   },
+   "0x0f": {
+    "jp": "捕獲UP!",
+    "en": "Capture UP!"
+   },
+   "0x10": {
+    "jp": "機動UP!",
+    "en": "Mobility UP!"
+   },
+   "0x11": {
+    "jp": "移動",
+    "en": "Move"
+   },
+   "0x12": {
+    "jp": "手加減",
+    "en": "Hold Back"
+   },
+   "0x13": {
+    "jp": "ダメージ軽減",
+    "en": "Damage Cut"
+   },
+   "0x14": {
+    "jp": "チーム防護",
+    "en": "Team Guard"
+   },
+   "0x15": {
+    "jp": "行動封印",
+    "en": "Action Seal"
+   },
+   "0x16": {
+    "jp": "散開封印",
+    "en": "Dispersal Seal"
+   },
+   "0x17": {
+    "jp": "強制散開",
+    "en": "Disperse"
+   },
+   "0x18": {
+    "jp": "足止め",
+    "en": "Move Seal"
+   },
+   "0x19": {
+    "jp": "ID封印",
+    "en": "ID Seal"
+   },
+   "0x1a": {
+    "jp": "クリティカル",
+    "en": "Critical"
+   },
+   "0x1b": {
+    "jp": "完全回避",
+    "en": "Perfect Eva"
+   },
+   "0x1c": {
+    "jp": "防御無効",
+    "en": "Negate Def"
+   },
+   "0x1d": {
+    "jp": "装甲無効",
+    "en": "Negate Armor"
+   },
+   "0x1f": {
+    "jp": "捨て身",
+    "en": "All-Out"
+   }
+  }
  }
 }

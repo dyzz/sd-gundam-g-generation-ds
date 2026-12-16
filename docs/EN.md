@@ -801,7 +801,12 @@ its writer), the buttons as one or more hand-drawn masks per label (drop shadow 
   3ac (hangar 完成!! → Done!!). icon_glyphs.json adds 38c (BackStage 攻 / 防 / 他 badges → ATK /
   DEF / SPC) and 475 (the ID badges) to its targets; battle_labels.py redraws 320, the
   special-defence names over a unit (names as ui_names `spdef:*`, tile set rebuilt within the
-  270 tiles from 0x2F2).
+  270 tiles from 0x2F2; utils/spdef_labels.py, shared with the Chinese editions), and 4af, the
+  effect plates of the ID-command cut-in (battle_labels.json `cutin_effects`: Acc +20%, Damage
+  Cut ...; utils/cutin_labels.py reads the clean plate back from the JP labels).
+  The Chinese editions have had their own 4d7 / 211 / 212 / 316 / 398 / 46a / 320 since
+  2026-12-16. 46a's 撃破 and 退却 have strokes 0xC and 0xE, not the table's 15: each label
+  carries its own `palette_indices`, or the old letters stay under the new ones (v2.0.2 bug).
 
 ## Cheat page
 

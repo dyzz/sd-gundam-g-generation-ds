@@ -42,7 +42,8 @@ if REGION not in ("tw", "hk"):
 CORPORA = {"tw": REPO / "data/zh-hant", "hk": REPO / "data/zh-hant-hk"}
 HANT = CORPORA[REGION]
 TABLES = HANT / "_tables"
-EXCLUDE = {"placements/relocation_ledger.json"}
+EXCLUDE = {"placements/relocation_ledger.json",
+           "cutin_labels.json", "spdef_labels.json"}    # carry their own Traditional words ("zh-hant")
 TEXT_KEYS = {"zh_text", "zh", "text", "lines", "source_zh", "draw", "ch", "render",
              "display_zh", "gallery_zh", "yes_text", "no_text"}
 ID_FIELDS = ("jp_offset", "offset", "utid", "cid", "slot", "index", "id", "jp")

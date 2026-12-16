@@ -1,0 +1,29 @@
+{
+ "what": "4af.bin, the effect plates of the ID-command cut-in, by effect kind. Drawn by build/generate_cutin_labels.py into files/graphics/4af.json: the words are 12 px atlas cells in the JP ink and outline on the JP plate (utils/cutin_labels.py). \"keep\" are the JP drawing's columns kept as they are (ID, UP!), \"left\" the first hanzi's x there; a kind that is not listed for an edition keeps the JP drawing, which already reads right (SP, 命中, 威力, ID封印 ...). Terms follow the ID-command summaries of each edition.",
+ "file": "4af.bin",
+ "top": 2,
+ "labels": {
+  "0x01": {"jp": "回復", "zh": "回复"},
+  "0x04": {"jp": "回避", "zh-hant": "迴避"},
+  "0x05": {"jp": "反応", "zh": "反应", "zh-hant": "反應"},
+  "0x07": {"jp": "装甲", "zh": "装甲", "zh-hant": "裝甲"},
+  "0x0C": {"jp": "キル", "zh": "击破", "zh-hant": "擊破"},
+  "0x0D": {"jp": "先制攻撃", "zh": "先制攻击", "zh-hant": "先制攻擊"},
+  "0x0E": {"jp": "ID消去", "zh": "消除", "zh-hant": "消除", "keep": [0, 28], "left": 29},
+  "0x0F": {"jp": "捕獲UP!", "zh": "捕获", "keep": [33, 64], "left": 8},
+  "0x10": {"jp": "機動UP!", "zh": "机动", "keep": [33, 64], "left": 8},
+  "0x11": {"jp": "移動", "zh": "移动"},
+  "0x12": {"jp": "手加減", "zh": "手下留情", "zh-hant": "手下留情"},
+  "0x13": {"jp": "ダメージ軽減", "zh": "伤害减轻", "zh-hant": "傷害減輕"},
+  "0x14": {"jp": "チーム防護", "zh": "全队防护", "zh-hant": "全隊防護"},
+  "0x15": {"jp": "行動封印", "zh": "行动封印"},
+  "0x16": {"jp": "散開封印", "zh": "散开封印"},
+  "0x17": {"jp": "強制散開", "zh": "强制散开"},
+  "0x18": {"jp": "足止め", "zh": "移动封印", "zh-hant": "移動封印"},
+  "0x1A": {"jp": "クリティカル", "zh": "暴击", "zh-hant": "爆擊"},
+  "0x1B": {"jp": "完全回避", "zh-hant": "完全迴避"},
+  "0x1C": {"jp": "防御無効", "zh": "防御无效", "zh-hant": "防禦無效"},
+  "0x1D": {"jp": "装甲無効", "zh": "装甲无效", "zh-hant": "裝甲無效"},
+  "0x1F": {"jp": "捨て身", "zh": "舍身", "zh-hant": "捨身"}
+ }
+}

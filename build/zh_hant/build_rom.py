@@ -926,6 +926,9 @@ def main() -> int:
     run(WORK, *atlas)
     run(WORK, "build/encode_idcmd_details.py")
     run(WORK, "build/zh_hant/make_force_hud.py", "--jp", jp)   # 478 labels from the final atlas
+    run(WORK, "build/generate_cutin_labels.py", "--jp", jp, "--edition", "zh-hant")   # 4af, same
+    run(WORK, "build/generate_spdef_labels.py", "--jp", jp, "--edition", "zh-hant")    # 320
+    run(WORK, "build/generate_pack_labels.py", "--jp", jp, "--edition", "zh-hant")     # packed buttons
     scan = first
     for _ in range(3):                  # renderB slots: re-scan until the table holds
         glyphs = (WORK / "data/font/idname_glyphs.json").read_bytes()

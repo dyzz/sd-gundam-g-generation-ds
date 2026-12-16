@@ -1,0 +1,89 @@
+{
+ "file": "46a.bin",
+ "what": "Map unit-list status tags (mui_G, 0x46A): 搭載中 / 未行動 / 行動済 / 撃破 / 退却 → 搭载中 / 未行动 / 已行动 / 击破 / 退却, 16 px apart (strokes: the first 0xE / shadow 1, 撃破 0xC, 退却 0xE).",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 15,
+  "shadow": 2
+ },
+ "labels": [
+  {
+   "text": "搭载中",
+   "x": 3,
+   "y": 2,
+   "clear": {
+    "x": 3,
+    "y": 2,
+    "width": 37,
+    "height": 12,
+    "sample_x": 40,
+    "fill": "row"
+   },
+   "palette_indices": {
+    "stroke": 14,
+    "shadow": 1
+   }
+  },
+  {
+   "text": "未行动",
+   "x": 3,
+   "y": 18,
+   "clear": {
+    "x": 3,
+    "y": 18,
+    "width": 37,
+    "height": 12,
+    "sample_x": 40,
+    "fill": "row"
+   }
+  },
+  {
+   "text": "已行动",
+   "x": 3,
+   "y": 34,
+   "clear": {
+    "x": 3,
+    "y": 34,
+    "width": 37,
+    "height": 12,
+    "sample_x": 40,
+    "fill": "row"
+   }
+  },
+  {
+   "text": "击破",
+   "x": 9,
+   "y": 50,
+   "clear": {
+    "x": 3,
+    "y": 50,
+    "width": 37,
+    "height": 12,
+    "sample_x": 40,
+    "fill": "row"
+   },
+   "palette_indices": {
+    "stroke": 12,
+    "shadow": 2
+   }
+  },
+  {
+   "text": "退却",
+   "x": 9,
+   "y": 66,
+   "clear": {
+    "x": 3,
+    "y": 66,
+    "width": 37,
+    "height": 12,
+    "sample_x": 40,
+    "fill": "row"
+   },
+   "palette_indices": {
+    "stroke": 14,
+    "shadow": 2
+   }
+  }
+ ]
+}

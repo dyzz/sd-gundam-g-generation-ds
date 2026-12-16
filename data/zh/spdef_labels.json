@@ -1,0 +1,24 @@
+{
+ "format": "spdef_labels",
+ "what": "320.bin: the special-defense names shown over a unit in battle (bsc_D). Drawn by build/generate_spdef_labels.py from the 12x12 atlas cells (utils/spdef_labels.py); the names are the ability names of ui.json. zh: Simplified; zh-hant: Traditional (Taiwan and Hong Kong alike). top: the first of the cells' 12 rows.",
+ "top": 2,
+ "labels": {
+  "2": {"jp": "完全回避", "zh": "完全回避", "zh-hant": "完全迴避"},
+  "3": {"jp": "I・フィールド", "zh": "I力场", "zh-hant": "I力場"},
+  "4": {"jp": "月光蝶", "zh": "月光蝶", "zh-hant": "月光蝶"},
+  "5": {"jp": "分身", "zh": "分身", "zh-hant": "分身"},
+  "6": {"jp": "光の翼", "zh": "光之翼", "zh-hant": "光之翼"},
+  "7": {"jp": "バイオフィールド", "zh": "生体力场", "zh-hant": "生體力場"},
+  "8": {"jp": "ビームコート", "zh": "光束涂层", "zh-hant": "光束塗層"},
+  "9": {"jp": "FFバリア", "zh": "FF屏障", "zh-hant": "FF屏障"},
+  "10": {"jp": "フェイズシフト装甲", "zh": "相位转移装甲", "zh-hant": "相位轉移裝甲"},
+  "11": {"jp": "トランスフェイズ装甲", "zh": "TP装甲", "zh-hant": "TP裝甲"},
+  "12": {"jp": "ABCマント", "zh": "ABC披风", "zh-hant": "ABC披風"},
+  "13": {"jp": "DG細胞", "zh": "DG细胞", "zh-hant": "DG細胞"},
+  "14": {"jp": "P・ディフェンサー", "zh": "行星防御器", "zh-hant": "行星防禦器"},
+  "15": {"jp": "TP装甲/Gパンツァー", "zh": "TP装甲／G装甲", "zh-hant": "TP裝甲／G裝甲"},
+  "16": {"jp": "レルム・D", "zh": "雷尔姆·D", "zh-hant": "雷爾姆·D"},
+  "17": {"jp": "ラミネート装甲", "zh": "层压装甲", "zh-hant": "層壓裝甲"},
+  "18": {"jp": "チーム防護", "zh": "全队防护", "zh-hant": "全隊防護"}
+ }
+}

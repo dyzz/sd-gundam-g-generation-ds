@@ -1,6 +1,6 @@
 {
  "format": "pack_menu_labels",
- "what": "BG-art button labels and small icons inside packed NitroFS resources (u32 table offset, then [0] LZSS chars, [1] palette, [2..] BG map parts). build/generate_pack_labels.py repaints them in the existing tiles (utils/map_command_menu.py: atlas or hand-drawn drop-shadow glyphs on the reconstructed button face; the 8px icon masks of build/generate_icon_glyphs.py), recompresses the chars into their original block and writes data/zh/files/graphics/<file>.json.",
+ "what": "BG-art button labels and small icons inside packed NitroFS resources (u32 table offset, then [0] LZSS chars, [1] palette, [2..] BG map parts). build/generate_pack_labels.py repaints them in the existing tiles (utils/map_command_menu.py: atlas or hand-drawn drop-shadow glyphs on the reconstructed button face; the 8px icon masks of build/generate_icon_glyphs.py), recompresses the chars into their original block and writes data/zh/files/graphics/<file>.json. keep_jp: the editions whose own text is the JP drawing; a Traditional build also keeps the JP icons (実 / 単 / 間).",
  "files": {
   "486.bin": {
    "what": "Launch / split-move unit selection (MoveSel, mui_A.c 0x486): the 発進 and 移動 buttons, four palette states each (parts 29-32, 33-36). 発進 is 发进 as in the map command menu.",
@@ -23,7 +23,7 @@
    "palette_indices": {"stroke": 15, "shadow": 2},
    "background_parts": {"7x3": [17, 21], "7x2": [15, 25]},
    "labels": [
-    {"part": 21, "jp": "待機", "zh": "待机", "background": "7x3", "clear": [31, 6, 43, 18],
+    {"part": 21, "jp": "待機", "keep_jp": ["zh-hant"], "zh": "待机", "background": "7x3", "clear": [31, 6, 43, 18],
      "draw": [{"x": 32, "y": 7, "mask": [
       "..#..###.",
       "..#..#.#.",
@@ -34,7 +34,7 @@
       "#.#..#.#.",
       "..#.#..#.",
       "..##...##"]}]},
-    {"part": 25, "jp": "決定", "zh": "决定", "background": "7x2", "clear": [13, 3, 16, 14],
+    {"part": 25, "jp": "決定", "keep_jp": ["zh-hant"], "zh": "决定", "background": "7x2", "clear": [13, 3, 16, 14],
      "draw": [{"x": 13, "y": 4, "mask": [
       "..",
       "#.",
@@ -86,7 +86,7 @@
    "append_chars": true,
    "background_parts": {"button": [3]},
    "labels": [
-    {"part": 3, "jp": "戦闘開始", "zh": "战斗开始", "background": "button", "clear": [11, 3, 43, 14],
+    {"part": 3, "jp": "戦闘開始", "keep_jp": ["zh-hant"], "zh": "战斗开始", "background": "button", "clear": [11, 3, 43, 14],
      "face_rows": [9, 8, 7, 6, 6, 6, 6, 6, 6, 7, 8],
      "draw": [{"x": 12, "y": 4, "mask": [
       "..#...#.#",
@@ -150,6 +150,47 @@
    "labels": [
     {"part": 28, "jp": "散開", "zh": "散开", "background": "face", "clear": [26, 2, 40, 14], "draw": [["开", 27, 2]]},
     {"part": 31, "jp": "維持", "zh": "维持", "background": "face", "clear": [10, 2, 24, 14], "draw": [["维", 11, 2]]}
+   ],
+   "icons": {}
+  },
+  "4d7.bin": {
+   "what": "ID command select (rest_B.c, pre-battle top screen): the 戻る and 取り消し buttons (parts 18-19, 20-22), Fusion Pixel 8px (OFL-1.1) bitmaps in the button's 9 px face.",
+   "first_part": 2, "last_part": 26, "palette_indices": {"stroke": 15, "shadow": 2},
+   "background_parts": {"7x2": [18, 20]},
+   "labels": [
+    {"part": 18, "jp": "戻る", "zh": "返回", "background": "7x2", "clear": [13, 3, 43, 13], "face_rows": [8, 7, 6, 6, 6, 6, 6, 6, 7, 8],
+     "draw": [{"x": 14, "y": 4, "mask": ["#....##", ".#.##..", "...####", "##.##.#", ".#.#.#.", ".##.#.#", "#.#####"]}, {"x": 34, "y": 4, "mask": ["#######", "#.....#", "#.###.#", "#.#.#.#", "#.###.#", "#.....#", "#######"]}]},
+    {"part": 20, "jp": "取り消し", "zh": "取消", "background": "7x2", "clear": [8, 3, 48, 13], "face_rows": [8, 7, 6, 6, 6, 6, 6, 6, 7, 8],
+     "draw": [{"x": 14, "y": 4, "mask": ["####...", ".#.####", ".###..#", ".####.#", ".#.#.#.", "#####.#", "...#..."]}, {"x": 34, "y": 4, "mask": ["#.#.#.#", "....#..", "#.#####", "..#...#", "#.#####", "#.#...#", "#.#..##"]}]}
+   ],
+   "icons": {}
+  },
+  "211.bin": {
+   "what": "Long-range attack confirmation (cmd_F BtlLongRangeAsk): 攻撃開始 (parts 25-26 share tiles) on the JP 12px grid (x 11 / 23 / 35 / 47) and the 実 icon. 中止 reads the same.",
+   "first_part": 2, "last_part": 38, "palette_indices": {"stroke": 15, "shadow": 2},
+   "background_parts": {"72x2": [25]},
+   "labels": [
+    {"part": 25, "jp": "攻撃開始", "zh": "攻击开始", "background": "72x2", "clear": [23, 2, 47, 14], "face_rows": [6, 6, 8, 8, 6, 6, 6, 6, 6, 6, 6, 7],
+     "draw": [["击", 23, 2], ["开", 35, 2]]}
+   ],
+   "icons": {"実→实": 1}
+  },
+  "212.bin": {
+   "what": "Long-range result screen (cmd_F): the 間 mark (part 12). 待 and the ID badges read the same.",
+   "first_part": 2, "last_part": 16, "palette_indices": {"stroke": 15, "shadow": 2},
+   "background_parts": {},
+   "labels": [
+
+   ],
+   "icons": {"間→间 (16px)": 1}
+  },
+  "316.bin": {
+   "what": "Team-attack quote tabs (bsc_C): 射撃 (part 2); the text is outlined all round. 近接 reads the same.",
+   "first_part": 2, "last_part": 3, "palette_indices": {"stroke": 15, "shadow": 2},
+   "background_parts": {"5x2": [2, 3]},
+   "labels": [
+    {"part": 2, "jp": "射撃", "zh": "射击", "background": "5x2", "clear": [25, 1, 39, 14], "face_rows": [7, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 5], "ring": true,
+     "draw": [["击", 26, 2]]}
    ],
    "icons": {}
   }

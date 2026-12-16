@@ -1,0 +1,24 @@
+{
+ "file": "398.bin",
+ "what": "Unassigned status badge 未配属 (flat two-colour, no shadow), in the face of 39a 已配属: same box, 80 px lower.",
+ "format": "atlas_graphics",
+ "repack_tiles": true,
+ "palette_indices": {
+  "stroke": 8,
+  "shadow": null
+ },
+ "labels": [
+  {
+   "text": "未配属",
+   "x": 18,
+   "y": 84,
+   "clear": {
+    "x": 18,
+    "y": 84,
+    "width": 36,
+    "height": 12,
+    "sample_x": 17
+   }
+  }
+ ]
+}

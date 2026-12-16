@@ -135,6 +135,15 @@ def _mask_glyph(rows: list[str]) -> list[list[int]]:
              for x in range(width + 1)] for y in range(height + 1)]
 
 
+def _ringed(glyph: list[list[int]]) -> list[list[int]]:
+    """The strokes of ``glyph`` one pixel down and right, the 8 neighbours of each as shadow."""
+    ink = {(x + 1, y + 1) for y, r in enumerate(glyph) for x, v in enumerate(r) if v == 1}
+    width, height = len(glyph[0]) + 2, len(glyph) + 2
+    return [[1 if (x, y) in ink else
+             2 if any((x + i, y + j) in ink for j in (-1, 0, 1) for i in (-1, 0, 1)) else 0
+             for x in range(width)] for y in range(height)]
+
+
 def load(source: bytes, src: dict) -> tuple[bytes, dict, dict]:
     """Validate the pristine source and return (tile set, parts, stock surfaces).
 
@@ -193,6 +202,7 @@ def paint_labels(table: dict, stock: dict, *, atlas: bytes,
                         surface[y][x] = (face_rows[y - y0] if face_rows and y0 <= y < y1
                                          else base[y][x])
         clip = bool(label.get("clip"))
+        ring = bool(label.get("ring"))      # the art outlines its text all round, no drop shadow
         for item in label["draw"]:
             if isinstance(item, dict):
                 glyph = _mask_glyph(item["mask"])
@@ -202,6 +212,8 @@ def paint_labels(table: dict, stock: dict, *, atlas: bytes,
                 if char not in char_slots:
                     raise ValueError(f"{what}: no atlas slot for {char!r}")
                 glyph = static_graphics.atlas_cell(atlas, int(char_slots[char]))
+            if ring:
+                glyph, gx, gy = _ringed(glyph), _int(gx) - 1, _int(gy) - 1
             for y, row in enumerate(glyph):
                 for x, value in enumerate(row):
                     px, py = _int(gx) + x, _int(gy) + y

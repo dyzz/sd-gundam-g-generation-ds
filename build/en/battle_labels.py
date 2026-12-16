@@ -24,6 +24,10 @@
 * 320.bin, the special-defense names over a unit (完全回避, Iフィールド ... チーム防護; the
   Simplified left it JP): ``spdef_labels``, every part redrawn and the tile set rebuilt.
 
+* 4af.bin, the effect plates of the ID-command cut-in (威力+20%, ダメージ軽減 ...):
+  ``cutin_effects``, MuzaiPixel 12 px words in the JP ink and outline on the JP plate, the
+  capitals' feet on the digits' baseline (utils/cutin_labels.py).
+
 The Simplified build draws its own versions of the first three files (data/zh/files/graphics/); the
 English build starts again from the JP bytes.
 """
@@ -41,6 +45,8 @@ sys.path.insert(0, str(REPO / "build" / "en"))
 import generate_event_exp_label as EE  # noqa: E402
 import generate_icon_glyphs as G  # noqa: E402
 import obj_text as OT  # noqa: E402
+from utils import cutin_labels as CL  # noqa: E402
+from utils import spdef_labels as SD  # noqa: E402
 from utils import static_graphics as SG  # noqa: E402
 from utils.obj_bank import ObjBank, set_pixel  # noqa: E402
 
@@ -229,76 +235,41 @@ def event_exp(jrom, fonts, doc) -> tuple[bytes, dict]:
 
 
 def spdef_labels(jrom, fonts: dict[str, str], spec: dict) -> tuple[bytes, dict]:
-    """320.bin, the special-defense / evasion names shown over a unit in battle (bsc_D
-    BtlScene_ShowSpDefLabel): one 13 x 2 cell BG part each, loaded at tile 0x2F2, so the whole
-    set has 0x400 - 0x2F2 = 270 tiles. Every part is redrawn: the word (MuzaiPixel 12 px ink)
-    in the JP row gradient (index = row + 1, clamped to 4..14) inside a 1 px ring of index 1,
-    centred on the fewest whole cells, centred in the part, on one baseline. The tiles are rebuilt from scratch
-    (blank tile 0, duplicates shared) and every part block rewritten raw in place."""
-    import struct
+    """320.bin, the special-defense names over a unit (utils/spdef_labels.py): MuzaiPixel 12 px
+    words, all on one baseline"""
     import generate_pack_labels as P
-    from utils import map_command_menu as M
     sys.path.insert(0, str(REPO / "build" / "en"))
     import image_text as IT
     face = IT.T.Face(fonts["pixel12"])
-    jp = bytes(jrom.getFileByName(spec["file"]))
-    table = struct.unpack_from("<I", jp, 0)[0]
-    last = (len(jp) - table) // 4 - 1
-    src = P.source_contract(jp, 2, last)
-    _, parts, _ = M.load(jp, src)
+    ref = [y for y, r in enumerate(IT.label_rows(face, "Ag")) if 1 in r]   # one baseline
+    top = 8 - (ref[0] + ref[-1] + 1) // 2
     words = {int(k): v for k, v in spec["labels"].items()}
-    if sorted(words) != sorted(parts):
-        raise SystemExit(f"320: labels {sorted(words)} != parts {sorted(parts)}")
-    tiles, index = [bytes(32)], {bytes(32): 0}
-    out = bytearray(jp)
-    layout = {}
-    for i, (w, h, values) in sorted(parts.items()):
-        if (w, h) != (13, 2):
-            raise SystemExit(f"320 part {i}: {w}x{h}")
-        ink = [[v == 1 for v in r] for r in IT.label_rows(face, words[i]["en"])]
-        rows = [y for y, r in enumerate(ink) if any(r)]
-        width = max(x for r in ink for x, v in enumerate(r) if v) + 1
-        cells = (width + 2 + 7) // 8
-        if cells > 13:
-            raise SystemExit(f"320 part {i}: {words[i]['en']!r} is {width} px")
-        x0 = (13 - cells) // 2 * 8 + (cells * 8 - width - 2) // 2 + 1
-        ref = [y for y, r in enumerate(IT.label_rows(face, "Ag")) if 1 in r]   # one baseline
-        y0 = 8 - (ref[0] + ref[-1] + 1) // 2
-        if rows[0] + y0 < 1 or rows[-1] + y0 > 14:
-            raise SystemExit(f"320 part {i}: {words[i]['en']!r} leaves rows 1-14")
-        px = [[0] * 104 for _ in range(16)]
-        for y in rows:
-            for x in range(width):
-                if ink[y][x]:
-                    px[y0 + y][x0 + x] = min(14, max(4, y0 + y + 1))
-        for y in range(16):
-            for x in range(104):
-                if not px[y][x] and any(0 <= y + dy < 16 and 0 <= x + dx < 104 and px[y + dy][x + dx] > 1
-                                        for dy in (-1, 0, 1) for dx in (-1, 0, 1)):
-                    px[y][x] = 1
-        new = []
-        for c, value in enumerate(values):
-            cx, cy = c % 13 * 8, c // 13 * 8
-            tile = bytes(px[cy + y][cx + 2 * k] | px[cy + y][cx + 2 * k + 1] << 4
-                         for y in range(8) for k in range(4))
-            if tile not in index:
-                index[tile] = len(tiles)
-                tiles.append(tile)
-            new.append(value & 0xF000 | index[tile])
-        at = struct.unpack_from("<I", jp, table + 4 * i)[0]
-        struct.pack_into("<BBH26H", out, at, 13, 2, 0, *new)
-        layout[i] = [words[i]["jp"], words[i]["en"], width]
-    if len(tiles) > spec["tile_budget"]:
-        raise SystemExit(f"320: {len(tiles)} tiles > {spec['tile_budget']}")
-    layout["tiles"] = len(tiles)
-    return P.store_chars("320.bin", bytes(out), src, b"".join(tiles), append=False), layout
+    data, facts = SD.repaint(
+        bytes(jrom.getFileByName(spec["file"])),
+        {i: ([[v == 1 for v in r] for r in IT.label_rows(face, w["en"])], top) for i, w in words.items()}, P)
+    layout = {i: [w["jp"], w["en"], facts["widths"][i]] for i, w in sorted(words.items())}
+    layout["tiles"] = facts["tiles"]
+    return data, layout
+
+
+def cutin_effects(jrom, fonts: dict[str, str], doc: dict) -> tuple[bytes, dict]:
+    """4af.bin: every effect label but SP redrawn on the JP plate"""
+    words, layout = {}, {}
+    for key, lab in doc["labels"].items():
+        mask = _word(lab["en"], fonts["pixel12"], 62)
+        words[int(key, 16)] = (mask, doc["top"])
+        layout[lab["jp"]] = [lab["en"], len(mask[0])]
+    if set(words) != set(CL.LABELS) - {2}:
+        raise ValueError("4af: the labels are not the effect kinds")
+    return CL.repaint(bytes(jrom.getFileByName(doc["file"])), words), layout
 
 
 def build(jrom, fonts: dict[str, str]) -> tuple[dict[str, bytes], dict]:
     doc = json.loads(EN_DOC.read_text(encoding="utf-8"))
     files, layout = {}, {}
     for key, fn in (("faction_table", faction_table), ("terrain_legend", terrain_legend),
-                    ("event_exp", event_exp), ("spdef_labels", spdef_labels)):
+                    ("event_exp", event_exp), ("spdef_labels", spdef_labels),
+                    ("cutin_effects", cutin_effects)):
         data, lay = fn(jrom, fonts, doc[key])
         files[doc[key]["file"]] = data
         layout[doc[key]["file"][:-4]] = lay

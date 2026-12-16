@@ -572,7 +572,7 @@
    },
    "46a": {
     "file": "46a.bin",
-    "what": "Map unit-list status tags (mui_G, 0x46A): 搭載中 / 未行動 / 行動済 / 撃破 / 退却, 16 px apart (the first in stroke 0xE / shadow 1). The Simplified left it JP.",
+    "what": "Map unit-list status tags (mui_G, 0x46A): 搭載中 / 未行動 / 行動済 / 撃破 / 退却, 16 px apart (strokes: the first 0xE / shadow 1, 撃破 0xC, 退却 0xE). The Simplified left it JP.",
     "format": "atlas_graphics",
     "repack_tiles": true,
     "palette_indices": {
@@ -634,6 +634,10 @@
        "height": 12,
        "sample_x": 40,
        "fill": "row"
+      },
+      "palette_indices": {
+       "stroke": 12,
+       "shadow": 2
       }
      },
      {
@@ -647,6 +651,10 @@
        "height": 12,
        "sample_x": 40,
        "fill": "row"
+      },
+      "palette_indices": {
+       "stroke": 14,
+       "shadow": 2
       }
      }
     ]
