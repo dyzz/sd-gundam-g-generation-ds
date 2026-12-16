@@ -102,9 +102,10 @@ FILE_JSONS = [
 def live_offsets(rom_path: Path) -> dict[str, set[int]]:
     """arm9-pointer-referenced offsets per arena bank (reachability oracle).
 
-    Records nobody points at are dead legacy copies — rendered by coverage
-    for completeness but excluded from defect gating (their garble is not
-    player-visible).  The id_command/unit_weapon gates walk the true table
+    Records nobody points at or into are dead legacy copies — rendered by
+    coverage for completeness but excluded from defect gating (their garble is
+    not player-visible). A pointer inside a record makes it live: the game
+    reads it from there.  The id_command/unit_weapon gates walk the true table
     paths separately."""
     import struct
     rom = rom_path.read_bytes()
@@ -353,7 +354,8 @@ def main() -> int:
             dead = False
             rel, _, off = src.partition("@")
             if rel in live and off.startswith("0x"):
-                dead = int(off, 16) not in live[rel]
+                at = int(off, 16)
+                dead = not any(at + i in live[rel] for i in range(len(data)))
             findings.append({"source": src, "surface": surface, "dead": dead,
                              "text": text[:60], "onscreen": onscreen,
                              "issues": sorted(set(issues))})
