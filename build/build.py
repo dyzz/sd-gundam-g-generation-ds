@@ -119,6 +119,7 @@ def main() -> int:
     for name, blob in built.items():
         check(name, blob)
     profile_index.store_zh(game, built, rom)
+    log(f"resource sizes registered: {' '.join(rom.store_file_sizes(game)) or 'none changed'}")
 
     # ---- 6. assemble + verify ----------------------------------------------
     log("assembling ROM container")

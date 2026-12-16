@@ -70,6 +70,7 @@ in-game failure the gate protects against.
   patch_literal_safety        cave scratch in the stage buffer / caves paving live JP data
                               (audits code_patches.json AND raw_regions.json writers)
   hp_format_liveness          blank battle HP readouts (the ISSUE-6 "D4"/"/D4" paving class)
+  resource_sizes              a grown file whose tail the next loaded resource overwrites
   profile_index               profile lists out of pinyin order / stale keys after a rename
 
 Options:
@@ -6157,9 +6158,20 @@ def gate_profile_index(rep, ctx):
             + (f"; ARM9 counts differ for {bad}" if bad else ""))
 
 
+def gate_resource_sizes(rep, ctx):
+    """Every g_FileSizes word is its resource's real length (utils/rom.py store_file_sizes)."""
+    from utils.rom import FILE_COUNT, stale_file_sizes
+    stale = stale_file_sizes(ctx["cand_file"], ctx["a9"])
+    rep.add("resource_sizes", not stale,
+            f"{FILE_COUNT} resource-size words" + (
+                "; stale: " + ", ".join(f"{n} {w} != {s}" for n, w, s in stale[:8]) if stale
+                else " match the files"))
+
+
 GATES = [
     gate_audio_header,
     gate_profile_index,
+    gate_resource_sizes,
     gate_ui_text_dispatch,
     gate_nameplate_render_path,
     gate_dialogue_nameplate_geometry,

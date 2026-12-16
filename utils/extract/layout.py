@@ -161,6 +161,7 @@ BARK_1DD_LOAD_LITERAL = 0x9A1DC          # file offset; loader 0x0209A0AC, also 
 BARK_1DD_BUFFER = (0x0211BDFC, 0x400)    # ledger pool bark_1dd_buffer
 BARK_FILE_MAX = {"c4f.bin": 0x023BFFA8 - 0x023BF800, "1dd.bin": BARK_1DD_BUFFER[1]}
 FILE_SIZE_TABLE = 0x16BCD4       # u32 resource size per file id (the hex file name)
+FILE_COUNT = 0xC50               # 0.bin .. c4f.bin, the table ends at 0x16EE14
 # record grammar: 00 05 <voiceset u16> 00 06 <char_id u16> <text runs...>
 # terminated 00 03 00 01 (sub-lines separated by 00 03 / 00 04 page controls)
 

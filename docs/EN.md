@@ -659,9 +659,9 @@ FULL EVADE), the hub R-tab 431 (Dev. Tree) and the status-mark plates 476 (bgres
   (`utils.obj_bank.run_slot_faults`).
 * **File sizes.** The field work area (`Res_LoadToWorkPad` 0x0201F4E0) moves on by the size in
   `g_FileSizes` (u32 per `%x.bin` id at 0x0216BCD4), not the file's: a grown 4a2 lost its tail
-  to 4a1, 4a1 to 4a3. `build_rom.fix_file_sizes` writes every resized file's length (also the
-  Simplified ROM's grown 210 / 42b / 489, which carry the same latent fault); gate
-  `en_file_sizes`.
+  to 4a1, 4a1 to 4a3. `build_rom.fix_file_sizes` writes every resized file's length; gate
+  `en_file_sizes`. The Chinese builds do the same since 2026-12-16 (`utils/rom.store_file_sizes`,
+  gate `resource_sizes`): their grown 210 / 42b / 489 ... had JP sizes through v2.0.2.
 * **OBJ VRAM.** `Map_ShowPhaseBanner` (0x02018DBC) uploads each bank's whole tile block at a
   fixed tile base: 4a2 at 0x100, 4a1 at 0x1C8 (literal 0x02018FB0), the digits 4a3 at 0x1FA.
   PLAYER and ENEMY (like OTHER) also paint the two columns of the shared PHASE tiles left of

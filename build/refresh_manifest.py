@@ -78,6 +78,7 @@ def main():
             comps[name] = sha1(blob)
             changed.append(name)
     profile_index.store_zh(game, built, rom)
+    rom.store_file_sizes(game)
 
     out = game.save()
     manifest['output_rom'] = {'sha1': sha1(out), 'size': len(out)}

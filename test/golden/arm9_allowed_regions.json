@@ -378,38 +378,8 @@
   },
   {
    "lo": "0x16BCD4",
-   "hi": "0x16BCDC",
-   "what": "resource-size words of 0.bin / 1.bin (grown bark banks)"
-  },
-  {
-   "lo": "0x16C444",
-   "hi": "0x16C448",
-   "what": "cut-in quote resource size word (grown quote bank)"
-  },
-  {
-   "lo": "0x16C448",
-   "hi": "0x16C450",
-   "what": "resource-size words of 1dd.bin / 1de.bin (grown bark banks)"
-  },
-  {
-   "lo": "0x16C94C",
-   "hi": "0x16C950",
-   "what": "resource-size word of 31e.bin (bark weapon-insert names, built index + names)"
-  },
-  {
-   "lo": "0x16C964",
-   "hi": "0x16C968",
-   "what": "character bio resource size word (grown 324.bin bank; mirrors the cut-in size word)"
-  },
-  {
-   "lo": "0x16EE00",
-   "hi": "0x16EE04",
-   "what": "unit bio resource size word (grown c4b.bin bank; mirrors the cut-in size word)"
-  },
-  {
-   "lo": "0x16EE10",
    "hi": "0x16EE14",
-   "what": "resource-size word of c4f.bin (grown bark bank)"
+   "what": "resource-size table g_FileSizes, one word per file id 0..C4F (grown files; gate resource_sizes holds every word to the real file length)"
   },
   {
    "lo": "0x16EEA8",

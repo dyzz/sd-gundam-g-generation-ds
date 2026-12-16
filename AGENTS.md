@@ -267,7 +267,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 
 `build/build.py` from a clean tree (strict manifest verify; refresh via
 `build/refresh_manifest.py` after intended data changes), then:
-1. `test/run_static.py <rom>` — ALL 78 gates (the last, `unit_tests`, runs `test/test_*.py`), including the ratchets
+1. `test/run_static.py <rom>` — ALL 79 gates (the last, `unit_tests`, runs `test/test_*.py`), including the ratchets
    (`translation_coverage`, `unit_weapon_names`, `id_command_names`,
    `bank_onebyte_regression`, `autoload_bank_loader_safety`),
    `pool_trampoline_tokens` (zero JP-band 2-byte

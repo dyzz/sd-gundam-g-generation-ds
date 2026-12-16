@@ -8,9 +8,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import struct
 from pathlib import Path
 
 import ndspy.rom
+
+from utils.extract.layout import FILE_COUNT, FILE_SIZE_TABLE
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
@@ -45,6 +48,30 @@ def get_file(rom: ndspy.rom.NintendoDSRom, name: str) -> bytes:
 
 def set_file(rom: ndspy.rom.NintendoDSRom, name: str, data: bytes) -> None:
     rom.files[file_index(rom, name)] = bytearray(data)
+
+
+def stale_file_sizes(get, arm9: bytes) -> list[tuple[str, int, int]]:
+    """(name, table word, real length) of every "%x.bin" resource whose g_FileSizes word is wrong;
+    ``get(name)`` returns a file's bytes."""
+    stale = []
+    for i in range(FILE_COUNT):
+        data = get(f"{i:x}.bin")
+        word = struct.unpack_from("<I", arm9, FILE_SIZE_TABLE + 4 * i)[0]
+        if word != len(data):
+            stale.append((f"{i:x}.bin", word, len(data)))
+    return stale
+
+
+def store_file_sizes(rom: ndspy.rom.NintendoDSRom) -> list[str]:
+    """Write the length of every resized resource into g_FileSizes; run once all files are final.
+    Res_LoadToWork 0x0201F538 moves its work position on by the table's size, not the file's, so
+    the next resource loaded overwrites the tail (the palettes) of one that grew."""
+    arm9 = bytearray(rom.arm9)
+    stale = stale_file_sizes(lambda name: get_file(rom, name), arm9)
+    for name, _, size in stale:
+        struct.pack_into("<I", arm9, FILE_SIZE_TABLE + 4 * int(name[:-4], 16), size)
+    rom.arm9 = arm9
+    return [name for name, _, _ in stale]
 
 
 def check_component(name: str, data: bytes, manifest: dict) -> None:
