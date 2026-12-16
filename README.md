@@ -127,10 +127,9 @@ Cheat settings are kept in your save.
 
 Play it in melonDS or DeSmuME, or on a flashcart.
 
-**Known issues.** Tested in melonDS; not yet on real hardware. nds-bootstrap 2.3.0 and later
-(TWiLight Menu++ 27.12.3 and later) could crash the earlier Chinese release while reading briefing
-text; this release moves that text out of the way, but the fix has not been run on hardware yet.
-If it crashes for you, please open an issue with your loader version.
+**Known issues.** nds-bootstrap 2.3.0 and later (TWiLight Menu++ 27.12.3 and later) could crash the
+earlier Chinese release while reading briefing text; this release moves that text out of the way.
+If it still crashes for you, please open an issue with your loader version.
 
 ## Help improve the translation
 
