@@ -774,7 +774,7 @@ its writer), the buttons as one or more hand-drawn masks per label (drop shadow 
 * **Shared tiles.** These writers change tiles in place. A command button's text is the four
   tiles x 16–48 (the ends are shared by every button); 隊列 and 個別 also share x 40–48, so
   Form / Solo stay in 16–40 and both clear that column alike. 216's 全機 buttons share their
-  first five columns, so "All Fire" / "All Melee" / "All Avoid" could not be centred as one
+  first five columns, so "All Shoot" / "All Melee" / "All Avoid" could not be centred as one
   word. `pack_split` (bg_menus.split_shared) gives 近接 (parts 11 / 12 / 25) and 回避
   (13 / 14 / 26) copies of the six shared tiles. The copies go after the pack's chars: the
   block is recompressed, or moved after the end of the file. The re-mapped parts get plain
