@@ -31,6 +31,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -75,6 +76,28 @@ HEX_FIELDS = ("zh_hex", "payload_hex", "hex")
 ATLAS_ONLY = ("stages/", "event_text.json", "files/barks/", "files/library/",
               "placements/briefing_blobs.json", "placements/idcmd_detail_pool.json",
               "placements/idcmd_detail_overflow.json")
+
+
+# Text the build (or the encoders of pass 1/2) encodes from its annotation into packed banks:
+# barks and effect records grow (utils/data_files.bark_layout / bank_layout), hangar texts and
+# the development-tree names are laid out anew, ID details and names go to their own banks.
+# A string of another length is simply taken; a bank that overflows fails the build.
+ENCODED_AT_BUILD = ("files/barks/", "files/battle/", "files/hangar/", "files/system/",
+                    "files/library/weapon_names.json",
+                    "idcmd_details.json", "team_attack.json", "system_text.json")
+
+
+# name pools the encoders refill from the records that point at them (units, characters, ui,
+# hangar texts): their own text is an annotation (the cheat page's labels are not: cheat_label)
+DERIVED_POOLS = tuple(f"placements/{p}.json" for p in (
+    "resident_caves", "atlas_tail_labels", "ui_names_bank", "post_dict_labels",
+    "battle_name_pool", "retired_atlas_labels"))
+
+
+def encoded_at_build(rel: str, key: str, parent) -> bool:
+    if rel == "characters.json":        # ID-command names: the idcmd_names bank
+        return ".ids[" in key and key.endswith("].name.zh") and "ptr" not in parent
+    return rel.startswith(ENCODED_AT_BUILD) and not rel.endswith("cutin_quotes.json")
 
 
 class TokenPatcher:
@@ -470,10 +493,9 @@ def pointed_inside(work: Path) -> set[int]:
     return out
 
 
-def reencode_pooled(raw: bytes, simp: str, text: str, simp_cm, cm) -> bytes | None:
-    """A NUL-ended pool string: unchanged characters keep their tokens, the changed run is
-    encoded anew, the rest NUL-padded to the old length.  None where the payload is not the
-    Simplified text token for token, or the result is longer."""
+def reencode_run(raw: bytes, simp: str, text: str, simp_cm, cm) -> bytes | None:
+    """A payload of another length: unchanged characters keep their tokens, the changed run is
+    encoded anew.  None where the payload is not the Simplified text token for token."""
     from difflib import SequenceMatcher
     from utils import text_codec as T
     while simp.endswith("{01}") and text.endswith("{01}"):
@@ -492,9 +514,96 @@ def reencode_pooled(raw: bytes, simp: str, text: str, simp_cm, cm) -> bytes | No
         if enc is None:
             return None
         out += enc
-    if len(out) > len(raw):
-        return None
-    return bytes(out) + bytes(len(raw) - len(out))
+    return bytes(out)
+
+
+class PoolB:
+    """Pool-B strings of another length.  A string that fits its entry stays there,
+    NUL-padded; a longer one moves to free room of the pool (the tail past the last entry,
+    or an entry another move vacated) and the one event_text line that names it is re-aimed.
+    Only strings an event_text pointer reaches at their start, and nothing else reaches, move."""
+
+    def __init__(self, work: Path):
+        from utils import text_codec as T
+        self.T, self.base = T, T.BRIEFING_POINTER_RANGE[0]
+        self.size = T.BRIEFING_POINTER_RANGE[1] - self.base
+        doc = json.loads((work / "data/zh/placements/briefing_blobs.json").read_text(encoding="utf-8"))
+        end = max(int(e["offset"], 16) + len(e["payload_hex"]) // 2 for e in doc["entries"])
+        self.free = [(end + 1, self.size)]
+        self.refs = Counter()
+        for e in json.loads((work / "data/zh/event_text.json").read_text(encoding="utf-8"))["entries"]:
+            for _, _, ptr in T.iter_event_lines(bytes.fromhex(e["payload_hex"])):
+                if ptr is not None:
+                    self.refs[ptr - self.base] += 1
+        self.other = set()
+        for f in ("placements/stage_titles.json", "ui.json"):
+            text = (work / "data/zh" / f).read_text(encoding="utf-8")
+            self.other |= {int(x, 16) - self.base for x in re.findall(r'"(0x[0-9A-Fa-f]+)"', text)}
+        self.want: list[tuple[dict, bytes]] = []
+        self.moved: dict[int, int] = {}
+
+    def movable(self, rec: dict) -> bool:
+        at = int(rec["offset"], 16)
+        n = len(rec["payload_hex"]) // 2
+        return (self.refs[at] == 1 and not any(self.refs[k] for k in range(at + 1, at + n))
+                and not any(k in self.other for k in range(at, at + n)))
+
+    def settle(self) -> None:
+        """Homes for the strings queued in ``want``, the longest first (each vacates room for
+        the next).  No home starts on a low byte 00 (the event block's own terminator)."""
+        for rec, data in sorted(self.want, key=lambda x: -len(x[1])):
+            need = len(data) + 1                # its NUL
+            for lo, hi in sorted(self.free, key=lambda r: r[1] - r[0]):
+                at = lo + (lo & 0xFF == 0)
+                if at + need <= hi:
+                    break
+            else:
+                raise SystemExit(f"pool B: no room for {rec['text']!r} ({need} B)")
+            self.free.remove((lo, hi))
+            self.free.append((at + need, hi))
+            old = int(rec["offset"], 16)
+            self.free.append((old, old + len(rec["payload_hex"]) // 2))
+            self.moved[old] = at
+            rec["offset"], rec["payload_hex"] = f"0x{at:X}", (data + b"\0").hex()
+
+    def reaim(self, work: Path) -> None:
+        path = work / "data/zh/event_text.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        for e in doc["entries"]:
+            raw = bytearray(bytes.fromhex(e["payload_hex"]))
+            for st, _, ptr in list(self.T.iter_event_lines(bytes(raw))):
+                if ptr is not None and ptr - self.base in self.moved:
+                    raw[st:st + 4] = (self.base + self.moved[ptr - self.base]).to_bytes(4, "little")
+                    e["payload_hex"] = bytes(raw).hex()
+        path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def cheat_label(work: Path, entries: list[dict], rec: dict, text: str, cm) -> None:
+    """A 金手指 page label of another length: only the cheat cave's address table names it.
+    It stays in place NUL-padded where it fits, else it moves past the pool's last entry and
+    the cave's one word for it (and its ``string_refs``) is re-aimed."""
+    from utils import arm9_layout as AL
+    from utils import text_codec as T
+    new, n = T.encode(text, cm, surface="bank") + b"\0", len(rec["payload_hex"]) // 2
+    if len(new) <= n:
+        rec["payload_hex"] = new.ljust(n, b"\0").hex()
+        return
+    lo, hi = AL.ATLAS_TAIL_LABELS_BAND
+    at = max(int(e["offset"], 16) + len(e["payload_hex"]) // 2 for e in entries)
+    if lo + at + len(new) > hi:
+        raise SystemExit(f"cheat page: no room for {text!r}")
+    path = work / "data/patches/code_patches.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    cave = next(e for e in doc["entries"] if "string_refs" in e)
+    old = 0x02000000 + lo + int(rec["offset"], 16)
+    home = 0x02000000 + lo + at
+    body, word = bytes.fromhex(cave["new_hex"]), old.to_bytes(4, "little")
+    if body.count(word) != 1 or int(cave["string_refs"][rec["cheat_page"]], 16) != old:
+        raise SystemExit(f"cheat page: {text!r} is not named once by the cave")
+    cave["new_hex"] = body.replace(word, home.to_bytes(4, "little")).hex()
+    cave["string_refs"][rec["cheat_page"]] = f"0x{home:08X}"
+    path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    rec["offset"], rec["payload_hex"] = f"0x{at:X}", new.hex()
 
 
 _BLOBS: dict[int, str] = {}
@@ -731,7 +840,9 @@ def materialize(work: Path, caves: "Caves | None" = None, tables: dict | None = 
     trad_cm = T.Charmap(FONT / "charmap.json")
     simp_cm = T.Charmap(REPO / "data/charmap.json")
     inner = pointed_inside(work)
+    pool_b = PoolB(work)
     counts = {"taiwan": 0, "same_bytes": 0}
+    kept: list[str] = []
     # event_text last: its pointer lines read the pool-B strings as materialized
     for rel in sorted(Z.sources(), key=lambda r: r.as_posix() == "event_text.json"):
         path = work / "data/zh" / rel
@@ -793,15 +904,41 @@ def materialize(work: Path, caves: "Caves | None" = None, tables: dict | None = 
                 parent["zh_hex"] = new.hex().upper() if any(ch in "ABCDEF" for ch in parent["zh_hex"]) else new.hex()
                 counts["taiwan"] += 1
                 counts["dialogue re-encoded"] = counts.get("dialogue re-encoded", 0) + 1
-            elif (rel.as_posix() == "placements/briefing_blobs.json" and len(e["text"]) < len(simp)
+            elif (rel.as_posix() == "placements/briefing_blobs.json"
                   and int(parent["offset"], 16) not in inner
-                  and (new := reencode_pooled(bytes.fromhex(parent["payload_hex"]), simp, e["text"],
-                                              simp_cm, trad_cm)) is not None):
-                # a shorter pool-B string: NUL-padded in place (no pointer lands inside it)
+                  and (new := reencode_run(bytes.fromhex(parent["payload_hex"]), simp, e["text"],
+                                           simp_cm, trad_cm)
+                       or encode_hanzi_two_byte(e["text"], trad_cm)) is not None
+                  and (len(new) <= len(parent["payload_hex"]) // 2 or pool_b.movable(parent))):
+                # a pool-B string of another length: NUL-padded in place (no pointer lands
+                # inside it), or given a new home once every string of the pool is known
+                old = len(parent["payload_hex"]) // 2
                 parent[last] = e["text"]
-                parent["payload_hex"] = new.hex().upper() if any(ch in "ABCDEF" for ch in parent["payload_hex"]) else new.hex()
                 counts["taiwan"] += 1
-                counts["pool strings re-encoded"] = counts.get("pool strings re-encoded", 0) + 1
+                if len(new) <= old:
+                    new += bytes(old - len(new))
+                    parent["payload_hex"] = new.hex().upper() if any(ch in "ABCDEF" for ch in parent["payload_hex"]) else new.hex()
+                    counts["pool strings re-encoded"] = counts.get("pool strings re-encoded", 0) + 1
+                else:
+                    pool_b.want.append((parent, new))
+                    counts["pool strings moved"] = counts.get("pool strings moved", 0) + 1
+            elif (rel.name == "cutin_quotes.json"
+                  and (new := reencode_run(bytes.fromhex(parent["zh_hex"]), simp, e["text"],
+                                           simp_cm, trad_cm)) is not None):
+                # a cut-in quote: the bank and its offset table are packed from the records
+                parent[last], parent["zh_hex"] = e["text"], new.hex()
+                counts["taiwan"] += 1
+                counts["quotes re-encoded"] = counts.get("quotes re-encoded", 0) + 1
+            elif rel.name == "atlas_tail_labels.json" and "cheat_page" in parent:
+                cheat_label(work, doc["entries"], parent, e["text"], trad_cm)
+                parent[last] = e["text"]
+                counts["taiwan"] += 1
+                counts["cheat page labels re-encoded"] = counts.get("cheat page labels re-encoded", 0) + 1
+            elif encoded_at_build(rel.as_posix(), e["key"], parent):
+                parent[last] = e["text"]
+                counts["taiwan"] += 1
+                counts["other length, encoded by the build"] = counts.get(
+                    "other length, encoded by the build", 0) + 1
             elif (caves is not None and isinstance(parent, dict) and isinstance(parent.get("ptr"), str)
                   and (home := name_home(work, caves, parent, e["text"])) is not None):
                 # a renderB name of another length, encoded from this text by the build
@@ -811,6 +948,12 @@ def materialize(work: Path, caves: "Caves | None" = None, tables: dict | None = 
             else:
                 parent[last] = "".join(form.get(c, c) for c in simp)
                 counts["same_bytes"] += 1
+                if not rel.as_posix().startswith(DERIVED_POOLS):
+                    kept.append(f"{rel}:{e['key']} {e['text']}")
+        if rel.as_posix() == "placements/briefing_blobs.json" and pool_b.want:
+            pool_b.settle()
+            pool_b.reaim(work)
+            doc["entries"].sort(key=lambda x: int(x["offset"], 16))
         if room is not None and room[1]:
             doc["built_size"] += room[1]
             counts["stage bytes grown"] = counts.get("stage bytes grown", 0) + room[1]
@@ -826,6 +969,8 @@ def materialize(work: Path, caves: "Caves | None" = None, tables: dict | None = 
         counts["name pointers re-aimed"] = reaim_pointers(work, caves.moved)
         counts["old name homes dropped"] = drop_vacated(work, set(caves.moved))
     counts["payload tokens"] = tp.counts
+    for line in kept:
+        print("KEPT in the Simplified wording:", line)
     counts["moved to the ZH band"] = "".join(c for c, x in tp.trad.items() if x in tp.promoted.values())
     return counts, tp
 

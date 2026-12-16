@@ -1,6 +1,7 @@
 {
  "_about": "Taiwan wording for the drafted Traditional text (build/zh_hant/draft.py), applied after OpenCC s2tw to every string except held names. rules: Traditional old -> new everywhere, in order (longer first). Taken from the corrections Super Robot Wars Z made by hand to its s2tw draft (srwz-zh corpus/zh-hant vs corpus/zh, 2026-11-21..12-04: wrong one-to-many picks, mainland wording, erhua) that occur in this game's text, and Z's franchise table (高達 -> 鋼彈). review: words whose Taiwan form depends on the sense; the draft keeps them and build/zh_hant/audit.py lists every occurrence for a hand decision.",
  "rules": [
+  {"old": "炮", "new": "砲", "why": "the weapon word of the reference tables (光束砲, 感應砲); s2tw keeps 炮"},
   {"old": "高達", "new": "鋼彈", "why": "Taiwan franchise name (Z regional-terms)"},
   {"old": "導彈", "new": "飛彈"},
   {"old": "數據", "new": "資料"},

@@ -1,6 +1,7 @@
 {
  "_about": "Hong Kong wording for the drafted Hong Kong text (build/zh_hant/draft.py, ZH_HANT_REGION=hk), applied after OpenCC s2tw to every string except held names, before the Hong Kong character forms (hk_characters.json). Written by build/zh_hant/make_terms_hk.py from the Taiwan rules and Super Robot Wars Z's regional vocabulary; see that tool.",
  "rules": [
+  {"old": "炮", "new": "砲", "why": "the weapon word of the reference tables (光束砲, 感應砲); s2tw keeps 炮"},
   {
    "old": "戰爭中、于",
    "new": "戰爭中、於"

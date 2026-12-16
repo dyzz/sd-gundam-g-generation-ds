@@ -129,9 +129,12 @@ clone of `build/`, `utils/`, `data/` and `test/`. `/work/` is git-ignored.
      Simplified line had them, or is refilled within the box's two rows: after
      punctuation first, then after a particle (的 了 是 …), else in even rows; no row
      starts with a closing mark. A tutorial banner's leading `{01}` run and `{SLOT:n}` cells keep their bytes.
-   * **Pool-B briefing strings.** A shorter string is re-encoded the same way and NUL-padded
-     in place, unless a pointer lands inside it. An event_text record whose lines all point
-     at those strings is annotated with what they hold.
+   * **Pool-B briefing strings.** A string that fits is re-encoded the same way and NUL-padded
+     in place, unless a pointer lands inside it. A longer one moves to free room of the pool
+     (past the last entry, or an entry another move vacated) and the one event_text line that
+     names it is re-aimed (`PoolB`). An event_text record whose lines all point at those
+     strings is annotated with what they hold. A row still takes 18 codes at most: break the
+     corpus line where it would be longer.
    * **Event text.** Line by line: a line that points at a pool-B string draws that string
      as materialized; an inline line is patched in place when its length holds, else keeps
      its bytes.
@@ -154,8 +157,16 @@ clone of `build/`, `utils/`, `data/` and `test/`. `/work/` is git-ignored.
      load buffer.
    * **Trampoline surfaces.** A Taiwan character that a trampoline (8px-path) surface draws
      moves into the ZH band.
-   * **Everything else.** A longer string, or one the steps above refuse, keeps the
-     Simplified bytes and shows their cell forms (handed cells draw their primary form).
+   * **Cut-in quotes.** A quote of another length is re-encoded; the bank and its offset table
+     are packed from the records.
+   * **Text the build encodes** (`ENCODED_AT_BUILD`: barks, battle and hangar texts, weapon
+     names, ID-command names and details, system text): taken at any length.
+   * **Cheat page labels** (`atlas_tail_labels.json` rows with `cheat_page`). Only the cheat
+     cave's address table names them: one that does not fit moves past the pool's last entry
+     and the table's word is re-aimed (`cheat_label`). The other rows of the name pools
+     (`DERIVED_POOLS`) are refilled from the records that point at them.
+   * **Everything else.** A string the steps above refuse keeps the Simplified bytes; the build
+     prints `KEPT in the Simplified wording: …` for each. There is none today in either region.
 2. **Pass 1.** Install the `make_font` table and run the fork's own encoders:
    `encode_idcmd_details`, `generate_idname_glyphs` (MuzaiPixel) and `encode_renderb_names`.
    Then build.
@@ -185,10 +196,14 @@ Last build (2026-12-12):
 * every stage dialogue line carries its Taiwan text; 466 records were re-encoded, and the
   stage files grew 136 B over the Simplified edition;
 * 39 name records moved to new homes, 52 fit their entry;
-* 96 strings still show their Simplified cell forms (briefing and event text, barks,
+* 96 strings still showed their Simplified cell forms (briefing and event text, barks,
   cut-in quotes, a few weapon names and captions).
 
-The five failures are gates written for the Simplified edition:
+Build of 2026-12-16: no string keeps the Simplified wording; 12 briefing strings moved, 13 fit
+in place; 470 dialogue records re-encoded (+144 B); static gates 74/80.
+
+The failures are gates written for the Simplified edition:
+* `profile_index`: the pinyin index of the Simplified gallery;
 * `untranslated_dialogue`: its allowlist names the staff-credit blocks by their Simplified
   text;
 * `term_sweeps`: the Simplified term sweep list;
@@ -274,8 +289,9 @@ Output: `sd-gundam-g-generation-zh-hant-hk.nds`; the clone is `work/zh-hant-hk/`
 Last build (2026-12-12): boot smoke 5/5, static gates 71/75 (`term_sweeps` passes here).
 Every stage dialogue line carries its HK text: 763 records re-encoded, the stage files grew
 264 B over the Simplified edition. 49 name records moved, 47 fit their entry, and 165
-strings keep cell forms. The four failures are the Simplified-specific gates listed under
-"ROM".
+strings kept cell forms. Build of 2026-12-16: none does; 24 briefing strings moved, 46 fit in
+place, 771 dialogue records re-encoded (+275 B), static gates 75/80. The failures are the
+Simplified-specific gates listed under "ROM".
 
 `translation_coverage` counts bytes as kana from any 0x15 to the next `00 00`. Once a
 file has grown, a relocated pointer can read `0x0233_15xx` and send that scan into
@@ -296,5 +312,9 @@ reading a drop there as untranslated text.
 
 These need a decision by eye:
 
-* 炮/砲: Z writes 砲 in most names but keeps 炮 in some, such as 雷射炮.
+* 炮/砲: both corpora write 砲 everywhere (`terms.json`; `test/test_zh_hant_corpora.py`).
+* Names where the Simplified record has no Japanese beside it (barks, cut-in quotes, ID names and
+  details, conditions, stage titles, gallery, captions, the cheat page): the draft could not see
+  them and left the plain conversion. They were set by hand on 2026-12-16; give a new string of
+  these surfaces the region's name yourself.
 * 回覆: every 回覆 in this game is the HP and EN recovery sense, so drafts write 回復; Taiwan 回覆 means "reply".
