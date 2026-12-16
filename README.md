@@ -94,6 +94,11 @@ The same in all four editions.
 - “Show ally battle animations” is available from the first playthrough, and loading a save keeps
   your choice.
 
+**Story fast-forward**
+
+- Hold R+A during a story scene: it plays at four times the speed and the dialogue turns its own
+  pages. Let go and it returns to normal. It works in the EV gallery too.
+
 **Cheat menu** — all off by default.
 
 ![The three cheat pages](figs/readme/en-cheats.png)

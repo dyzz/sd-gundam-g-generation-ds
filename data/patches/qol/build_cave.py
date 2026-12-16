@@ -1,6 +1,7 @@
-"""Compile the cheat-page cave (cheat.c) and write it, with its labels and trampolines, into the data.
+"""Compile the QoL cave (cheat.c, the cheat page; fastforward.c, the event fast-forward) and write it, with its
+labels and trampolines, into the data.
 
-Not part of the ROM build: build/build.py reads only the JSON this writes. Run it after editing cheat.c or a
+Not part of the ROM build: build/build.py reads only the JSON this writes. Run it after editing a source or a
 label below, then build/refresh_manifest.py (needs LLVM clang / ld.lld / llvm-objcopy / llvm-nm; paths
 overridable with $LLVM_BIN / $LLD):
 
@@ -15,6 +16,7 @@ The cave entry carries "string_refs" {name: RAM address}; gate cheat_page checks
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -31,6 +33,8 @@ LLVM = Path(os.environ.get('LLVM_BIN', '/opt/homebrew/opt/llvm/bin'))
 LLD = os.environ.get('LLD', '/opt/homebrew/bin/ld.lld')
 CAVE_LO, CAVE_HI = L.QOL_CAVE
 CAVE = 0x02000000 + CAVE_LO
+
+SOURCES = ('cheat.c', 'fastforward.c')
 
 LABELS = {
     'TITLE': '金手指',
@@ -118,6 +122,34 @@ TRAMPOLINES = [
      "Roster_RemoveShip do. Valid saves are untouched."),
 ]
 
+FAST_WHY = ('QoL event fast-forward (user request 2026-12-16 「先暂时只做快进，放到2.1」): while R + A are held during an '
+            'event the script plays at 4x speed and the text pages turn by themselves; no instruction is skipped. ')
+FAST_RUN = FAST_WHY + ('The cave notes that an event script is running, makes the replaced VM_Run call and clears the '
+                       'note; outside events R + A do nothing.')
+FAST_TALK = FAST_WHY + ('Talk window of the {0}. While the keys are held the page is drawn at once and is not held; '
+                        'otherwise the replaced call is made. The choice menu runs with fast-forward off.')
+TRAMPOLINES += [
+    (0x16DE8, 'Fast_WaitVBlank',
+     "快进: Sys_WaitVBlank's OS_WaitIrq call -> cave",
+     FAST_WHY + "Sys_WaitVBlank (0x02016DE0) is where every frame of the game waits. Three frames out of four do the "
+     "VBlank handler's work at once instead of waiting; Qol_Frame leaves those out, so the sound driver keeps its "
+     "60 calls a second. The event VM stack (0x022923F0, 0x4000 bytes, unchecked) is kept below its half: the "
+     "scripts' wait-for-SE loop leaves words on it every turn."),
+    (0x2D69C, 'Fast_RunEvent', "快进: Stage_RunVMScript's VM_Run call -> cave", FAST_RUN),
+    (0x2D6FA, 'Fast_RunEvent', "快进: EvView_RunScript's VM_Run call -> cave", FAST_RUN),
+    (0x2D774, 'Fast_RunEvent', "快进: EvView_RunMapEventScript's VM_Run call -> cave", FAST_RUN),
+    (0x2D7EE, 'Fast_RunEvent', "快进: Event_RunBackStageScript's VM_Run call -> cave", FAST_RUN),
+    (0x2D988, 'Fast_RunEvent', "快进: Event_Run's VM_Run call -> cave", FAST_RUN),
+]
+for _base, _speed, _choice, _key, _wait in (('map events', 0x2BB8A, 0x2BC1C, 0x2BC38, 0x2BC48),
+                                            ('BackStage events', 0x651B8, 0x6525A, 0x65276, 0x65286)):
+    TRAMPOLINES += [
+        (_speed, 'Fast_TextSpeed', f"快进: {_base}, Config_GetTextSpeed call -> cave", FAST_TALK.format(_base)),
+        (_choice, 'Fast_Choice', f"快进: {_base}, choice menu call -> cave", FAST_TALK.format(_base)),
+        (_key, 'Fast_WaitKey', f"快进: {_base}, page key wait call -> cave", FAST_TALK.format(_base)),
+        (_wait, 'Fast_WaitFrames', f"快进: {_base}, timed page wait call -> cave", FAST_TALK.format(_base)),
+    ]
+
 
 # (file offset, cave symbol, what, why): a Thumb literal word replaced by the cave symbol's address | 1
 LITERALS = [
@@ -132,6 +164,17 @@ LITERALS = [
      "CE2C) are never written."),
 ]
 
+# (file offset, cave symbol, what, why): `ldr r3,[pc,#0]; bx r3; .word symbol | 1` over the start of a function
+# the cave replaces as a whole (4-byte aligned)
+JUMPS = [
+    (0x2EE70, 'Fast_Dispatch',
+     "快进: EventCmd_Dispatch (native command 14:xx) -> cave",
+     FAST_WHY + "The commands that open a screen the player works with (14:A2, AC..AF, D6..D8) run with "
+     "fast-forward off. EventCmd_Dispatch (0x0202EE70) is called by VM_Run only; the detour sits here because the "
+     "VM region 0x32060..0x324A0 stays byte-identical (gate stage_script_integrity). The rest of the replaced "
+     "function is never reached."),
+]
+
 
 def bl(src: int, dst: int) -> str:
     off = dst - (src + 4)
@@ -140,6 +183,15 @@ def bl(src: int, dst: int) -> str:
     hi = 0xF000 | ((off >> 11) & 0x7FF)
     lo = 0xF800 | (off & 0x7FF)
     return hi.to_bytes(2, 'little').hex() + lo.to_bytes(2, 'little').hex()
+
+
+def bl_target(src: int, code: bytes) -> int | None:
+    """the address a Thumb `bl` at src calls; None for other instructions"""
+    hi, lo = int.from_bytes(code[:2], 'little'), int.from_bytes(code[2:4], 'little')
+    if hi >> 11 != 0x1E or lo >> 11 != 0x1F:
+        return None
+    off = (hi & 0x7FF) << 12 | (lo & 0x7FF) << 1
+    return src + 4 + (off - 0x800000 if off & 0x400000 else off)
 
 
 def jp_arm9(rom: str) -> bytes:
@@ -187,12 +239,15 @@ def compile_cave(tmp: Path, addrs: dict[str, int]) -> tuple[bytes, dict[str, int
         + 'static const u8* const volatile s_str[] = {\n'
         + ''.join(f'    (const u8*)0x{addrs[k]:08X},\n' for k in LABELS) + '};\n',
         encoding='utf-8')
-    obj, elf, binf = tmp / 'cheat.o', tmp / 'cheat.elf', tmp / 'cheat.bin'
-    subprocess.run([str(LLVM / 'clang'), '--target=thumbv5te-none-eabi', '-mcpu=arm946e-s', '-mthumb', '-Os',
-                    '-ffreestanding', '-fno-builtin', '-nostdlib', '-ffunction-sections', '-fdata-sections',
-                    '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-mno-unaligned-access', '-Wall',
-                    '-Werror', '-c', str(HERE / 'cheat.c'), '-o', str(obj)], check=True)
-    subprocess.run([LLD, '-T', str(HERE / 'qol.ld'), '--gc-sections', str(obj), '-o', str(elf)], check=True)
+    elf, binf = tmp / 'qol.elf', tmp / 'qol.bin'
+    objs = []
+    for src in SOURCES:
+        objs.append(str(tmp / (src + '.o')))
+        subprocess.run([str(LLVM / 'clang'), '--target=thumbv5te-none-eabi', '-mcpu=arm946e-s', '-mthumb', '-Os',
+                        '-ffreestanding', '-fno-builtin', '-nostdlib', '-ffunction-sections', '-fdata-sections',
+                        '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-mno-unaligned-access', '-Wall',
+                        '-Werror', '-c', str(HERE / src), '-o', objs[-1]], check=True)
+    subprocess.run([LLD, '-T', str(HERE / 'qol.ld'), '--gc-sections', '--fatal-warnings', *objs, '-o', str(elf)], check=True)
     subprocess.run([str(LLVM / 'llvm-objcopy'), '-O', 'binary', '-j', '.text', str(elf), str(binf)], check=True)
     syms = {}
     for line in subprocess.check_output([str(LLVM / 'llvm-nm'), '-n', str(elf)], text=True).splitlines():
@@ -219,7 +274,11 @@ def main() -> None:
     rraw = rg.read_text(encoding='utf-8')
     regions = json.loads(rraw)
     known = {int(r['lo'], 16) for r in regions['regions']}
+    # a replaced call must be one the cave can make: its target is a (Thumb) function of qol.ld
+    game = {int(a, 16) for a in re.findall(r'^\w+ = (0x\w+);', (HERE / 'qol.ld').read_text(), re.M)}
     for off, sym, what, why in TRAMPOLINES:
+        target = bl_target(0x02000000 + off, jp[off:off + 4])
+        assert target is None or target | 1 in game, (hex(off), hex(target), 'not in qol.ld')
         e = by_off.get(off)
         if e is None:
             e = {'file_offset': f'0x{off:X}', 'old_hex': jp[off:off + 4].hex(), 'new_hex': '', 'what': '',
@@ -243,6 +302,20 @@ def main() -> None:
         e['why'] = why
         if off not in known:
             regions['regions'].append({'lo': f'0x{off:06X}', 'hi': f'0x{off + 4:06X}', 'what': what})
+    assert int.from_bytes(jp[0x2EE94:0x2EE98], 'little') in game, 'g_EventCmdTable in qol.ld is wrong'
+    for off, sym, what, why in JUMPS:
+        assert off % 4 == 0
+        e = by_off.get(off)
+        if e is None:
+            e = {'file_offset': f'0x{off:X}', 'old_hex': jp[off:off + 8].hex(), 'new_hex': '', 'what': '',
+                 'why': why}
+            entries.append(e)
+        assert e['old_hex'] == jp[off:off + 8].hex(), hex(off)
+        e['new_hex'] = '004b1847' + (syms[sym] | 1).to_bytes(4, 'little').hex()
+        e['what'] = f'{what} 0x{syms[sym]:08X}'
+        e['why'] = why
+        if off not in known:
+            regions['regions'].append({'lo': f'0x{off:06X}', 'hi': f'0x{off + 8:06X}', 'what': what})
     cave = by_off.get(CAVE_LO)
     if cave is None:
         cave = {'file_offset': f'0x{CAVE_LO:X}'}
@@ -250,10 +323,10 @@ def main() -> None:
     cave['old_hex'] = jp[CAVE_LO:CAVE_LO + len(body)].hex()
     cave['new_hex'] = body.hex()
     public = [k for k in syms if k[0].isupper() and syms[k] >= CAVE and k != 'S']
-    cave['what'] = '金手指 cave: ' + ', '.join(f'{k} (0x{syms[k]:08X})' for k in public)
-    cave['why'] = ('body of the 金手指 (cheat page) detours, compiled from C (data/patches/qol/cheat.c via '
-                   'build_cave.py; clang thumbv5te -Os): per-frame cheat effects, the 設定 hint and page, and the '
-                   'cheat call-site detours. Lives at the end of the retired JP atlas tail (QOL_CAVE '
+    cave['what'] = '金手指 / 快进 cave: ' + ', '.join(f'{k} (0x{syms[k]:08X})' for k in public)
+    cave['why'] = ('body of the 金手指 (cheat page) detours, compiled from C (data/patches/qol/cheat.c and '
+                   'fastforward.c via build_cave.py; clang thumbv5te -Os): per-frame cheat effects, the 設定 hint and page, the '
+                   'cheat call-site detours and the event fast-forward. Lives at the end of the retired JP atlas tail (QOL_CAVE '
                    f'0x{CAVE_LO:X}..0x{CAVE_HI:X}, carved off the atlas_tail_labels pool; the JP bytes are dead '
                    'glyph cells with no reader). Includes the page\'s BG2 row save buffer (zero-initialised).')
     cave['string_refs'] = {k: f'0x{a:08X}' for k, a in sorted(addrs.items())}

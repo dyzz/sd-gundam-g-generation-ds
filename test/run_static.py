@@ -5381,6 +5381,16 @@ def gate_placement_span_safety(rep, ctx):
 # 金手指 cheat page — cave labels and call sites (data/patches/qol/build_cave.py)
 # =============================================================================
 QOL_SITES = (0x16DEC, 0x50910, 0x5091C, 0x19088, 0x198C4, 0x5E428, 0x187D2, 0x1885C)
+# event fast-forward (data/patches/qol/fastforward.c), as {cave function: call sites}
+FAST_SITES = {
+    "Fast_WaitVBlank": (0x16DE8,),
+    "Fast_RunEvent": (0x2D69C, 0x2D6FA, 0x2D774, 0x2D7EE, 0x2D988),
+    "Fast_TextSpeed": (0x2BB8A, 0x651B8),
+    "Fast_Choice": (0x2BC1C, 0x6525A),
+    "Fast_WaitKey": (0x2BC38, 0x65276),
+    "Fast_WaitFrames": (0x2BC48, 0x65286),
+}
+FAST_DISPATCH = 0x2EE70     # EventCmd_Dispatch: ldr r3,[pc,#0]; bx r3; .word Fast_Dispatch | 1
 
 
 def gate_cheat_page(rep, ctx):
@@ -5389,7 +5399,10 @@ def gate_cheat_page(rep, ctx):
     without a cave rebuild draws garbage, so: every string_refs address of the cave
     entry must be the start of the matching "cheat_page" placement in the image,
     the cave in the image must still hold that address word, and every call site
-    must still be a Thumb bl into the cave."""
+    must still be a Thumb bl into the cave.  The event fast-forward lives in the same
+    cave: each of its call sites must reach its own function (the addresses are in the
+    cave entry's "what")."""
+    import re
     from utils.extract.layout import QOL_CAVE
     a9 = ctx["a9"]
     lo, hi = QOL_CAVE
@@ -5418,7 +5431,9 @@ def gate_cheat_page(rep, ctx):
             problems.append(f"{name}: image bytes at {addr} are not the label payload")
         if struct.pack("<I", a) not in body:
             problems.append(f"{name}: cave in the image no longer holds {addr}")
-    for off in QOL_SITES:
+    funcs = {n: int(a, 16) for n, a in re.findall(r"(\w+) \((0x[0-9A-F]{8})\)", cave["what"])}
+    fast = {off: name for name, offs in FAST_SITES.items() for off in offs}
+    for off in QOL_SITES + tuple(fast):
         hw1, hw2 = struct.unpack_from("<HH", a9, off)
         if hw1 >> 11 != 0x1E or hw2 >> 11 != 0x1F:
             problems.append(f"site 0x{off:X} is not a Thumb bl")
@@ -5429,11 +5444,16 @@ def gate_cheat_page(rep, ctx):
         tgt = RAM_BASE + off + 4 + d
         if not RAM_BASE + lo <= tgt < RAM_BASE + hi:
             problems.append(f"site 0x{off:X} calls 0x{tgt:08X}, outside the cave")
+        elif off in fast and tgt != funcs.get(fast[off]):
+            problems.append(f"site 0x{off:X} calls 0x{tgt:08X}, not {fast[off]}")
+    want = bytes.fromhex("004b1847") + struct.pack("<I", funcs.get("Fast_Dispatch", 0) | 1)
+    if a9[FAST_DISPATCH:FAST_DISPATCH + 8] != want:
+        problems.append(f"0x{FAST_DISPATCH:X} does not jump to Fast_Dispatch")
     if problems:
         rep.add("cheat_page", False, "; ".join(problems[:6]))
     else:
         rep.add("cheat_page", True,
-                f"{len(labels)} labels at their placement addresses, {len(QOL_SITES)} call sites into "
+                f"{len(labels)} labels at their placement addresses, {len(QOL_SITES) + len(fast) + 1} call sites into "
                 f"the cave 0x{lo:X}..0x{hi:X} ({len(body)} B)")
 
 
@@ -6747,6 +6767,14 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
         ctx["a9"] = bytes(a)
     expect_fail("cheat-page cave aims one byte into a label",
                 ["cheat_page"], mut_cheat_label)
+
+    def mut_fast_site(ctx):
+        # the page key wait of the map events calls another cave function
+        a = bytearray(ctx["a9"])
+        a[0x2BC38:0x2BC3C] = a[0x2BB8A:0x2BB8E]
+        ctx["a9"] = bytes(a)
+    expect_fail("event fast-forward detour reaches the wrong cave function",
+                ["cheat_page"], mut_fast_site)
 
     expect_fail("two writers claim the same head byte (vacated-span reuse class)",
                 ["placement_span_safety"], mut_placement_overlap)

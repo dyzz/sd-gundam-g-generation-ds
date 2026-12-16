@@ -254,7 +254,7 @@ python3 -m venv .venv
 
 ## 与原版游戏的差异（除汉化外）
 
-在完整汉化之外，本版本相比日版原作有以下 **游戏性改动**（第 4 项为原版 bug 修正，第 5～7 项为 QoL，金手指默认全部关闭）：
+在完整汉化之外，本版本相比日版原作有以下 **游戏性改动**（第 4 项为原版 bug 修正，第 5～8 项为 QoL，金手指默认全部关闭）：
 
 1. **SP 关卡解锁条件放宽** —— 通关 24 关（24a/24b）之后进入 SP 系列关卡
    （以及后续各 SP 分支）的条件，由原版的 3～4 次索敌（自由战斗）降低为
@@ -315,6 +315,10 @@ python3 -m venv .venv
    的选择和「附加」菜单，金手指又要进了游戏才能打开，空存档无法从头玩特殊模式。现在
    标题始终提供两者（`Save_IsCleared` 0x02086D04 恒为 1，只有标题画面调用它；存档里的
    通关记录不改）。特殊模式走原版流程，从 00SP 开始。
+8. **剧情快进** —— 剧情中按住 **R＋A**，演出以 4 倍速播放，对话整页显示并自动翻页；
+   松开即恢复。地图事件、战前／战后剧情、EV 回顾都可以用；选项菜单、编队与基地画面中
+   不生效，剧情之外按住也没有作用。脚本指令一条不跳过，结果与正常看完相同；音乐和音效
+   照常播放。
 
 <div align="center">
   <img src="../figs/eternal-6units.png" width="360" alt="编成 / 配属界面：战舰满载 6 机"><br>
@@ -326,9 +330,9 @@ python3 -m venv .venv
 （`carrier_capacity` 字段），倒X等级门槛见
 `data/zh/stages/_STG10SP.json`（`kind: "gameplay"` 的字节改动，
 偏移 `0xcecd`：`PUSH #30`→`PUSH #0`）；详情见 `docs/GAME_NOTES.md` 与
-`docs/ROM_STRUCTURE.md`。第 4～7 项为 `data/patches/code_patches.json` 中的代码补丁
+`docs/ROM_STRUCTURE.md`。第 4～8 项为 `data/patches/code_patches.json` 中的代码补丁
 （20A 一项是关卡脚本 `data/zh/stages/_STG20A.json` 的 `gameplay` 字节改动）；金手指的
-代码洞（退役字库尾部 `0x0212C3D8` 起）由 `data/patches/qol/cheat.c` 编译生成
+与快进的代码洞（退役字库尾部 `0x0212C3D8` 起）由 `data/patches/qol/cheat.c`、`fastforward.c` 编译生成
 （`data/patches/qol/build_cave.py`，不在构建路径上），页面文字在
 `data/zh/placements/atlas_tail_labels.json`。
 

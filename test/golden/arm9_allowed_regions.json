@@ -82,6 +82,11 @@
    "what": "label-helper ink-value patch (pen LUT: ink value 3 visible; ZH glyphs ink at 3)"
   },
   {
+   "lo": "0x016DE8",
+   "hi": "0x016DEC",
+   "what": "快进: Sys_WaitVBlank's OS_WaitIrq call -> cave"
+  },
+  {
    "lo": "0x016DEC",
    "hi": "0x016DF0",
    "what": "金手指: Sys_WaitVBlank's NNS_SndMain call -> Qol_Frame (sound, then the per-frame cheat effects)"
@@ -115,6 +120,56 @@
    "lo": "0x02A9CE",
    "hi": "0x02A9E2",
    "what": "Unit_CreateEnemyFromTemplate level clamp: signed compare (LV-1 search-enemy level wrap fix)"
+  },
+  {
+   "lo": "0x02BB8A",
+   "hi": "0x02BB8E",
+   "what": "快进: map events, Config_GetTextSpeed call -> cave"
+  },
+  {
+   "lo": "0x02BC1C",
+   "hi": "0x02BC20",
+   "what": "快进: map events, choice menu call -> cave"
+  },
+  {
+   "lo": "0x02BC38",
+   "hi": "0x02BC3C",
+   "what": "快进: map events, page key wait call -> cave"
+  },
+  {
+   "lo": "0x02BC48",
+   "hi": "0x02BC4C",
+   "what": "快进: map events, timed page wait call -> cave"
+  },
+  {
+   "lo": "0x02D69C",
+   "hi": "0x02D6A0",
+   "what": "快进: Stage_RunVMScript's VM_Run call -> cave"
+  },
+  {
+   "lo": "0x02D6FA",
+   "hi": "0x02D6FE",
+   "what": "快进: EvView_RunScript's VM_Run call -> cave"
+  },
+  {
+   "lo": "0x02D774",
+   "hi": "0x02D778",
+   "what": "快进: EvView_RunMapEventScript's VM_Run call -> cave"
+  },
+  {
+   "lo": "0x02D7EE",
+   "hi": "0x02D7F2",
+   "what": "快进: Event_RunBackStageScript's VM_Run call -> cave"
+  },
+  {
+   "lo": "0x02D988",
+   "hi": "0x02D98C",
+   "what": "快进: Event_Run's VM_Run call -> cave"
+  },
+  {
+   "lo": "0x02EE70",
+   "hi": "0x02EE78",
+   "what": "快进: EventCmd_Dispatch (native command 14:xx) -> cave"
   },
   {
    "lo": "0x0326A2",
@@ -255,6 +310,26 @@
    "lo": "0x05E428",
    "hi": "0x05E42C",
    "what": "金手指 经验值倍率 (battle): BtlSim_DistributeExp's Pilot_GetClass call -> cave"
+  },
+  {
+   "lo": "0x0651B8",
+   "hi": "0x0651BC",
+   "what": "快进: BackStage events, Config_GetTextSpeed call -> cave"
+  },
+  {
+   "lo": "0x06525A",
+   "hi": "0x06525E",
+   "what": "快进: BackStage events, choice menu call -> cave"
+  },
+  {
+   "lo": "0x065276",
+   "hi": "0x06527A",
+   "what": "快进: BackStage events, page key wait call -> cave"
+  },
+  {
+   "lo": "0x065286",
+   "hi": "0x06528A",
+   "what": "快进: BackStage events, timed page wait call -> cave"
   },
   {
    "lo": "0x06588E",

@@ -36,6 +36,7 @@ void Fade_OutType(s32 type);
 void Save_ApplyFormation(void* src);
 u32 Unit_GetMapStat(u32 uid);
 u32 Rand_Range(u32 n);
+s32 Fast_IsRealFrame(void);                   /* fastforward.c */
 
 #define REG32(a) (*(volatile u32*)(a))
 #define REG16(a) (*(volatile u16*)(a))
@@ -118,8 +119,11 @@ static void Cheat_Frame(void) {
     }
 }
 
-/* replaces `bl NNS_SndMain` in Sys_WaitVBlank (0x02016DEC): once per frame on the main thread */
+/* replaces `bl NNS_SndMain` in Sys_WaitVBlank (0x02016DEC): once per frame on the main thread, but not in the
+   frames fast-forward adds (fastforward.c) */
 void Qol_Frame(void) {
+    if (!Fast_IsRealFrame())
+        return;
     NNS_SndMain();
     Cheat_Frame();
 }

@@ -11,10 +11,21 @@ Rand_Range = 0x02011E8D;
 Pilot_GetClass = 0x0200F5E5;
 Save_ApplyFormation = 0x0208610D;
 Gba_GetLinkState = 0x020324DD;
+OS_WaitIrq = 0x02016E21; /* the Thumb veneer; OS_WaitIrq itself is ARM code */
+SpriteS_VBlankMain = 0x0200DBF9;
+SpriteS_VBlankSub = 0x0200DBED;
+Task_RunAll = 0x020126ED;
+Vram_FlushTransferQueue = 0x0200D6E9;
+VM_Run = 0x02032061;
+g_EventCmdTable = 0x021B431C;
+Config_GetTextSpeed = 0x02060E2D;
+Talk_WaitKey = 0x0202BAA1;
+Talk_WaitFrames = 0x0202BA51;
+Talk_Choice = 0x0202B965;
 ENTRY(Qol_Frame)
 SECTIONS {
   . = 0x0212C3D8;
-  .text : { KEEP(*(.text.Qol_Frame)) KEEP(*(.text.Qol_Config*)) KEEP(*(.text.Cheat_*)) KEEP(*(.text.Fix_*))
+  .text : { KEEP(*(.text.Qol_Frame)) KEEP(*(.text.Qol_Config*)) KEEP(*(.text.Cheat_*)) KEEP(*(.text.Fix_*)) KEEP(*(.text.Fast_*))
             *(.text*) *(.rodata*) *(.data*) *(.bss*) *(COMMON) . = ALIGN(4); }
   /DISCARD/ : { *(.ARM.exidx*) *(.ARM.attributes) *(.comment) }
 }
