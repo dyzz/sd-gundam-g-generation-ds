@@ -88,6 +88,9 @@ enum { C_SUPPLY, C_PARTS, C_SP, C_ACTIONS, C_EXP, C_INCOME, C_CAPTURE, C_COUNT, 
 #define g_StoryFlags  ((volatile u8*)0x0227CDBC)    /* 256 bits, Flag_SetGlobal 0x0202D528 (story_flags.h) */
 #define g_SearchCount REG8(0x0227CC80)              /* search battles fought, 0..7 (Stage_GetRouteTitleNo) */
 #define SEARCH_MAX 7
+/* g_StageFlowFlags[0] (saved with the game): what Proc_NewGameSpecial sets beside story flag 0x14. The story reads
+   the flag; enemy level caps, unit variants and the AI's ID commands read this byte, so the SP row moves both. */
+#define g_SpecialGame REG8(0x0227CC68)
 
 u32 Gba_GetLinkState(void);
 
@@ -205,11 +208,11 @@ u32 Cheat_GalleryGate(void) {
 static u16 s_rowsSaved[ROWS_COUNT * 32];
 
 /* page 2 rows: what each one reads and writes */
-enum { K_CHEAT, K_FLAG, K_SEARCH };
+enum { K_CHEAT, K_FLAG, K_SEARCH, K_SPMODE };
 typedef struct Row { u8 kind, arg; } Row;
 static const Row s_hidden[] = {
     { K_CHEAT, C_GALLERY },
-    { K_FLAG, 0x14 },                          /* FLAG_SP_MODE */
+    { K_SPMODE, 0x14 },                        /* FLAG_SP_MODE + g_SpecialGame */
     { K_FLAG, 0x15 },                          /* FLAG_EVER_CLEARED_ROUTE_A */
     { K_FLAG, 0x16 },                          /* FLAG_EVER_CLEARED_ROUTE_B */
     { K_FLAG, 0x17 },                          /* FLAG_EVER_CLEARED_ROUTE_SP */
@@ -303,6 +306,7 @@ static u8 value_get(s32 page, s32 row) {
     a = s_hidden[row].arg;
     switch (s_hidden[row].kind) {
     case K_FLAG: return flag_get(a);
+    case K_SPMODE: return flag_get(a) && g_SpecialGame;
     case K_SEARCH: return g_SearchCount > SEARCH_MAX ? SEARCH_MAX : g_SearchCount;
     default: return CHEAT[a];
     }
@@ -325,6 +329,7 @@ static void value_set(s32 page, s32 row, u8 v) {
     a = s_hidden[row].arg;
     switch (s_hidden[row].kind) {
     case K_FLAG: flag_put(a, v); break;
+    case K_SPMODE: flag_put(a, v); g_SpecialGame = v; break;
     case K_SEARCH: g_SearchCount = v; break;
     default: CHEAT[a] = v; break;
     }

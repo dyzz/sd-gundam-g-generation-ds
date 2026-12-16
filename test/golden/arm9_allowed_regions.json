@@ -272,6 +272,11 @@
    "what": "读档: Save_ApplyCommonBody's Save_ApplyFormation call -> cave (drop owned slots with a bad mecha id)"
   },
   {
+   "lo": "0x086D04",
+   "hi": "0x086D08",
+   "what": "title: special mode and extras offered without a game clear (Save_IsCleared returns 1)"
+  },
+  {
    "lo": "0x098DC8",
    "hi": "0x098DD8",
    "what": "ability learn-level getter bounds check (suppresses out-of-table garbage)"
