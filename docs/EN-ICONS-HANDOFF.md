@@ -24,7 +24,7 @@
 
 | 东西 | 路径 |
 |---|---|
-| 仓库（ZH 汉化分支，英文版在里面） | `/Users/nate/sdgundam-zh-stray-period` |
+| 仓库（ZH 汉化分支，英文版在里面） | `/Users/nate/sdgundam-nds` |
 | 日文原版 ROM（只读） | `/Users/nate/sdgundam/rom.nds` |
 | MuzaiPixel 字体（预览脚本需要） | `/Users/nate/Downloads/MZPXorig.ttf` |
 | 参考图 | `/Users/nate/sdgundam/outputs/en-icon-brief/`（见下） |
@@ -32,7 +32,7 @@
 Python 依赖是 `requirements.txt`（ndspy、pillow、numpy）。`.venv/` 已被 gitignore：
 
 ```bash
-cd /Users/nate/sdgundam-zh-stray-period && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+cd /Users/nate/sdgundam-nds && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
 如果不能联网装包，可以用现成的环境 `/private/tmp/claude-501/s/293021504495/scratchpad/v/bin/python`
@@ -59,11 +59,11 @@ cd /Users/nate/sdgundam-zh-stray-period && python3 -m venv .venv && .venv/bin/pi
 想试几套方案时，复制一份 JSON 到别处改，用 `--glyphs` 预览，不要动主文件：
 
 ```bash
-cd /Users/nate/sdgundam-zh-stray-period && .venv/bin/python build/en/icon_preview.py --jp /Users/nate/sdgundam/rom.nds --muzai /Users/nate/Downloads/MZPXorig.ttf --out /tmp/icons.png
+cd /Users/nate/sdgundam-nds && .venv/bin/python build/en/icon_preview.py --jp /Users/nate/sdgundam/rom.nds --muzai /Users/nate/Downloads/MZPXorig.ttf --out /tmp/icons.png
 ```
 
 ```bash
-cd /Users/nate/sdgundam-zh-stray-period && .venv/bin/python build/en/icon_preview.py --jp /Users/nate/sdgundam/rom.nds --muzai /Users/nate/Downloads/MZPXorig.ttf --glyphs /tmp/alt.json --out /tmp/alt.png
+cd /Users/nate/sdgundam-nds && .venv/bin/python build/en/icon_preview.py --jp /Users/nate/sdgundam/rom.nds --muzai /Users/nate/Downloads/MZPXorig.ttf --glyphs /tmp/alt.json --out /tmp/alt.png
 ```
 
 预览图用游戏真实调色板，8 倍放大：

@@ -2,7 +2,7 @@
 
 ## 从这里继续
 
-同机请直接在 `/Users/nate/sdgundam-zh-stray-period` 接手。交接时为 main，HEAD 3d486fb。先读 AGENTS.md、docs/EN.md，检查工作区。V23 已在未提交的 `data/en/icon_glyphs.json` 中，同目录无需套补丁。请保留其它改动，勿重置工作树。旧 EN-ICONS-HANDOFF.md 是最初的绘图任务，旧提案和 JSON 的 what 文案都早于定稿。
+同机请直接在 `/Users/nate/sdgundam-nds` 接手。交接时为 main，HEAD 3d486fb。先读 AGENTS.md、docs/EN.md，检查工作区。V23 已在未提交的 `data/en/icon_glyphs.json` 中，同目录无需套补丁。请保留其它改动，勿重置工作树。旧 EN-ICONS-HANDOFF.md 是最初的绘图任务，旧提案和 JSON 的 what 文案都早于定稿。
 
 ```sh
 git status --short
