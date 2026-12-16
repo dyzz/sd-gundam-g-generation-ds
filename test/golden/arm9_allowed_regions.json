@@ -7,6 +7,11 @@
    "what": "module-params: autoload list start/end words + compressed-static-end marker"
   },
   {
+   "lo": "0x001396",
+   "hi": "0x00139A",
+   "what": "特殊模式: Proc_NewGameSpecial's Flag_SetGlobal(0x14, 1) call -> cave (marks of a first ending)"
+  },
+  {
    "lo": "0x0F744",
    "hi": "0x0F750",
    "what": "pilot-CID setter trampoline: preserve earned Kamille CID 44 against the post-clear default-CID 43 replay"

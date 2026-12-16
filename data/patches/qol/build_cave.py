@@ -110,6 +110,13 @@ TRAMPOLINES = [
      CHEAT_WHY + "Stage-clear supply income (StageInfo +8) is the only battle-side income (no code pays per kill). "
      "The cave returns points + income x 1/2/3/5 in r0; r1 is reloaded by the next instruction and the original "
      "999999 clamp follows. Script 14:4B and 処分 sales are not multiplied."),
+    (0x1396, 'Cheat_NewSpecialGame',
+     "特殊模式: Proc_NewGameSpecial's Flag_SetGlobal(0x14, 1) call -> cave (marks of a first ending)",
+     "QoL (user request 2026-12-16, player report of a \"false second playthrough\"). The title offers the special "
+     "game on an empty save (0x86D04), but the original reaches it only after an ending, with story flags 0x15 or "
+     "0x16 and 0x53 set. Without 0x53 the choice to 07B (STG06 / STGX2) never appears. The cave makes the replaced "
+     "call, sets 0x15 when neither 0x15 nor 0x16 was inherited, and sets 0x53. The 金手指 SP模式 row does the same "
+     "when it is turned on; turning it off leaves the marks (they have their own rows)."),
     (0x8604E, 'Fix_ApplyFormation',
      "读档: Save_ApplyCommonBody's Save_ApplyFormation call -> cave (drop owned slots with a bad mecha id)",
      "Game/save bug guard (user request 2026-12-11 「加上检查」). A player save carried owned slot 21 = mecha "

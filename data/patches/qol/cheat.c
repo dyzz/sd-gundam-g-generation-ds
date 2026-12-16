@@ -94,6 +94,7 @@ enum { C_SUPPLY, C_PARTS, C_SP, C_ACTIONS, C_EXP, C_INCOME, C_CAPTURE, C_COUNT, 
 #define g_SpecialGame REG8(0x0227CC68)
 
 u32 Gba_GetLinkState(void);
+void Flag_SetGlobal(s32 flag, s32 on);
 
 #include "strings.h"
 
@@ -293,6 +294,22 @@ static u8 cheated(s32 row) { return pbit_get(row) && flag_get(s_done[row].a); }
 
 static s32 rows(s32 page) { return page == 2 ? DONE_COUNT : page ? HIDDEN_COUNT : C_COUNT; }
 
+/* The game offers the special game only after an ending, so its story expects the marks STG24A / STG24B leave:
+   0x53 (the choice to 07B after STG06 / STGX2, scenes up to STG24B) and 0x15 or 0x16 (both open the third route in
+   STG05). A special game without an ending gets route A's; one that has either mark keeps what it earned. */
+static void cleared_once(void) {
+    if (!flag_get(0x15) && !flag_get(0x16))
+        flag_put(0x15, 1);
+    flag_put(0x53, 1);
+}
+
+/* Proc_NewGameSpecial (0x02001396, was `bl Flag_SetGlobal(0x14, 1)`): the title offers the special game on an empty
+   save too; the marks of earlier endings are already in the story flags (StoryFlags_ResetAndInherit) */
+void Cheat_NewSpecialGame(s32 flag, s32 on) {
+    Flag_SetGlobal(flag, on);
+    cleared_once();
+}
+
 static u8 nvalues(s32 page, s32 row) {
     if (page == 2)
         return (s_done[row].shown_only || (done_get(row) && !cheated(row))) ? 0 : 2;   /* got in play: locked */
@@ -333,7 +350,12 @@ static void value_set(s32 page, s32 row, u8 v) {
     a = s_hidden[row].arg;
     switch (s_hidden[row].kind) {
     case K_FLAG: flag_put(a, v); break;
-    case K_SPMODE: flag_put(a, v); g_SpecialGame = v; break;
+    case K_SPMODE:
+        flag_put(a, v);
+        g_SpecialGame = v;
+        if (v)
+            cleared_once();
+        break;
     case K_SEARCH: g_SearchCount = v; break;
     default: CHEAT[a] = v; break;
     }

@@ -87,7 +87,8 @@ The same in all four editions.
 **Rules**
 
 - Special Game and the Extras menu are open on the title screen from the start, without a cleared
-  save (the original needs one).
+  save (the original needs one). Started this way, it counts route A as
+  cleared once, so the choice that leads to stage 07B appears after stage 06.
 - SP stages appear after one Search battle instead of three or four.
 - The Eternal carries 6 units, like every other ship (was 2).
 - Capturing the Turn X no longer needs a pilot at level 30.
