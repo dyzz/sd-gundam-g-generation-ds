@@ -50,6 +50,8 @@ def clone(work: Path) -> None:
     for corpus in Z.CORPORA.values():
         if (work / "data" / corpus.name).exists():
             shutil.rmtree(work / "data" / corpus.name)
+    # the drawings of the image text, shared by both regions (utils/edition.py)
+    shutil.copytree(REPO / "data/zh-hant/_drawings", work / "data/zh-hant/_drawings")
 
 
 # image text drawn at build time from atlas cells: its pinned output facts (tile count,
@@ -930,6 +932,11 @@ def main() -> int:
     run(WORK, "build/generate_spdef_labels.py", "--jp", jp, "--edition", "zh-hant")    # 320
     run(WORK, "build/generate_pack_labels.py", "--jp", jp, "--edition", "zh-hant")     # packed buttons
     run(WORK, "build/zh_hant/make_title_menu.py", "--jp", jp)  # 42d title buttons, same
+    # the rest of the image text (icons, banners, pop-ups, titles): the Simplified generators with
+    # the Traditional drawings (utils/edition.py); sprite labels copy tiles of the obj labels' 426
+    for tool in ("icon_glyphs", "obj_labels", "sprite_labels", "event_exp_label", "italic_titles"):
+        run(WORK, f"build/generate_{tool}.py", "--jp", jp, "--edition", "zh-hant")
+    run(WORK, "build/zh_hant/make_jp_forms.py", "--jp", jp)    # 英數 / 記號 (43a), 萬 (48a)
     scan = first
     for _ in range(3):                  # renderB slots: re-scan until the table holds
         glyphs = (WORK / "data/font/idname_glyphs.json").read_bytes()

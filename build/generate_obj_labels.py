@@ -24,7 +24,12 @@ OAM structure): a pixel no tile covers, or two different values for one tile
 pixel, is an error.  The byte difference goes to
 data/zh/files/graphics/<file>.json.
 
+A Traditional build runs this inside its clone once the atlas is final (build/zh_hant/build_rom.py
+pass 2) with --edition zh-hant (utils/edition.py): characters whose JP drawing is already the
+Traditional form stay, the others are atlas cells or committed masks, so no font is needed.
+
     python build/generate_obj_labels.py --jp jp.nds --font NotoSansCJKsc-Regular.otf [--preview sheet.png]
+    python build/generate_obj_labels.py --jp jp.nds --edition zh-hant
 """
 from __future__ import annotations
 
@@ -40,7 +45,9 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "build"))
 
 import generate_icon_glyphs as icons  # noqa: E402
+import generate_pack_labels as PL  # noqa: E402
 from utils import font_atlas, static_graphics  # noqa: E402
+from utils.edition import EDITIONS, add_strokes, for_edition, same_drawing, strokes  # noqa: E402
 from utils.obj_bank import ObjBank, set_pixel  # noqa: E402
 from utils.rom import load_rom  # noqa: E402
 
@@ -341,25 +348,32 @@ def changed_drawings(bank: ObjBank, before: bytes, after: bytes):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--jp", required=True, type=Path, help="Japanese ROM")
-    ap.add_argument("--font", required=True, type=Path, help="NotoSansCJKsc-Regular.otf")
+    ap.add_argument("--font", type=Path, help="NotoSansCJKsc-Regular.otf")
     ap.add_argument("--preview", type=Path, help="write a JP/ZH sheet of every changed drawing here")
+    ap.add_argument("--edition", choices=EDITIONS, default="zh")
     args = ap.parse_args()
     want = json.loads(ITALIC_SPEC.read_text(encoding="utf-8"))["font"]["sha256"]
-    if hashlib.sha256(args.font.read_bytes()).hexdigest() != want:
+    if args.font is None:
+        if args.edition == "zh":
+            ap.error("--font is required for the Simplified drawings")
+    elif hashlib.sha256(args.font.read_bytes()).hexdigest() != want:
         raise SystemExit(f"{args.font}: not the Noto Sans CJK SC build the specs pin")
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
     rom = load_rom(str(args.jp))
     atlas = font_atlas.load_effective_atlas(REPO / "data")
-    charmap = json.loads((REPO / "data" / "charmap.json").read_text(encoding="utf-8"))
-    slots = {c: int(s) for c, s in charmap["two_byte_zh"].items()}
+    slots = PL.char_slots()
     sheets = []
     for name, entry in spec["files"].items():
+        if same_drawing(name, args.edition):
+            continue
         jp = bytes(rom.files[rom.filenames.idOf(name)])
         if entry.get("kind") == "bgres":
             canvas, mapping = static_graphics.decode_index_canvas(jp)
-            for label in entry["labels"]:
+            for label in for_edition("obj_labels", name, entry["labels"], args.edition):
                 paint_canvas(canvas, entry, label)
                 print(f"  {name} {label['jp']} → {label['zh']}")
+            add_strokes(canvas, strokes(name, args.edition) or [], entry["style"]["stroke"],
+                        entry["style"]["shadow"])
             zh = static_graphics.repack_canvas(jp, canvas, mapping, where=name)
             table = {
                 "file": name,
@@ -372,6 +386,7 @@ def main() -> int:
             print(f"{path.relative_to(REPO)}: {len(table['regions'])} region(s), "
                   f"{sum(r['size'] for r in table['regions'])} bytes")
             continue
+        entry = dict(entry, glyphs=for_edition("obj_labels", name, entry["glyphs"], args.edition))
         bank = ObjBank(jp)
         tiles = bytearray(jp)
         written: dict = {}

@@ -21,7 +21,9 @@ the glyphs sit right-aligned against EXP.  Tiles are written through the
 cells' own tile map (never the OAM structure); the byte difference goes to
 data/zh/files/graphics/4d5.json.
 
-    python build/generate_event_exp_label.py --jp jp.nds [--preview sheet.png]
+A Traditional build runs this inside its clone with --edition zh-hant (劇情, from its own atlas).
+
+    python build/generate_event_exp_label.py --jp jp.nds [--edition zh] [--preview sheet.png]
 """
 from __future__ import annotations
 
@@ -37,12 +39,14 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "build"))
 
 import generate_icon_glyphs as icons  # noqa: E402
+import generate_pack_labels as PL  # noqa: E402
 from utils import font_atlas, static_graphics  # noqa: E402
+from utils.edition import EDITIONS  # noqa: E402
 from utils.obj_bank import ObjBank, set_pixel  # noqa: E402
 from utils.rom import load_rom  # noqa: E402
 
 NAME = "4d5.bin"
-TEXT = "剧情"
+TEXT = {"zh": "剧情", "zh-hant": "劇情"}
 OUT = REPO / "data" / "zh" / "files" / "graphics" / "4d5.json"
 # per drawing: cell, first EXP column (cell coordinates), glyph rows, scale,
 # gap between the two glyphs, the dark edge index (None: no shading)
@@ -198,14 +202,14 @@ def paint(bank: ObjBank, tiles: bytearray, d: dict, glyphs: list) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--jp", required=True, type=Path, help="Japanese ROM")
+    ap.add_argument("--edition", choices=EDITIONS, default="zh")
     ap.add_argument("--preview", type=Path, help="write a JP/ZH sheet of every changed drawing here")
     args = ap.parse_args()
     rom = load_rom(str(args.jp))
     jp = bytes(rom.files[rom.filenames.idOf(NAME)])
     atlas = font_atlas.load_effective_atlas(REPO / "data")
-    charmap = json.loads((REPO / "data" / "charmap.json").read_text(encoding="utf-8"))
-    slots = {c: int(s) for c, s in charmap["two_byte_zh"].items()}
-    glyphs = [atlas_glyph(atlas, slots, ch) for ch in TEXT]
+    slots = PL.char_slots()
+    glyphs = [atlas_glyph(atlas, slots, ch) for ch in TEXT[args.edition]]
     tiles = bytearray(jp)
     split_shared_corner(tiles)
     bank = ObjBank(bytes(tiles))

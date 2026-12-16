@@ -50,7 +50,11 @@ the game's unbounded tile copy reads like any other), after copying the shared
 tile there: 42b's bar shows tile 17 at x 0 and x 48, under two different
 characters, and every 42b tile is in use.
 
+A Traditional build runs this inside its clone once the atlas is final, after
+generate_obj_labels.py, with --edition zh-hant (utils/edition.py); no font is needed.
+
     python build/generate_sprite_labels.py --jp jp.nds --font NotoSansCJKsc-Regular.otf [--preview sheet.png]
+    python build/generate_sprite_labels.py --jp jp.nds --edition zh-hant
 """
 from __future__ import annotations
 
@@ -67,7 +71,9 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "build"))
 
 import generate_icon_glyphs as icons  # noqa: E402
+import generate_pack_labels as PL  # noqa: E402
 from utils import font_atlas, static_graphics  # noqa: E402
+from utils.edition import EDITIONS, for_edition  # noqa: E402
 from utils.obj_bank import ObjBank, game_slots, set_pixel  # noqa: E402
 from utils.rom import load_rom  # noqa: E402
 
@@ -409,19 +415,22 @@ def changed_drawings(before: bytes, after: bytes):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--jp", required=True, type=Path, help="Japanese ROM")
-    ap.add_argument("--font", required=True, type=Path, help="NotoSansCJKsc-Regular.otf")
+    ap.add_argument("--font", type=Path, help="NotoSansCJKsc-Regular.otf")
     ap.add_argument("--preview", type=Path, help="write a JP/ZH sheet of every changed drawing here")
     ap.add_argument("--spec", type=Path, default=SPEC)
     ap.add_argument("--out", type=Path, default=OUT_DIR)
+    ap.add_argument("--edition", choices=EDITIONS, default="zh")
     args = ap.parse_args()
     want = json.loads(ITALIC_SPEC.read_text(encoding="utf-8"))["font"]["sha256"]
-    if hashlib.sha256(args.font.read_bytes()).hexdigest() != want:
+    if args.font is None:
+        if args.edition == "zh":
+            ap.error("--font is required for the Simplified drawings")
+    elif hashlib.sha256(args.font.read_bytes()).hexdigest() != want:
         raise SystemExit(f"{args.font}: not the Noto Sans CJK SC build the specs pin")
     spec = json.loads(args.spec.read_text(encoding="utf-8"))
     rom = load_rom(str(args.jp))
     atlas = font_atlas.load_effective_atlas(REPO / "data")
-    charmap = json.loads((REPO / "data" / "charmap.json").read_text(encoding="utf-8"))
-    slots = {c: int(s) for c, s in charmap["two_byte_zh"].items()}
+    slots = PL.char_slots()
     sheets = []
     for name, entry in spec["files"].items():
         jp = bytes(rom.files[rom.filenames.idOf(name)])
@@ -470,7 +479,7 @@ def main() -> int:
             at = bank.gfx_off + cp["dst"] * 32
             tiles[at:at + n * 32] = src[sbank.gfx_off + cp["src"] * 32:][:n * 32]
             print(f"  {name}: tiles {cp['dst']}..{cp['dst'] + n - 1} copied from {cp['from']} ({cp['table']})")
-        for label in entry["labels"]:
+        for label in for_edition("sprite_labels", name, entry["labels"], args.edition):
             info = paint_label(bank, tiles, label, args.font, atlas, slots, written, usage)
             print(f"  {name} {label['jp']} → {label['zh']} (anim {label['anim']}/{label['cell']}): "
                   f"{info['tiles']} tile(s), {info['lost']} lost, {info['kept']} kept in keep_tiles"

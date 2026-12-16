@@ -158,7 +158,7 @@ def check() -> dict[str, list[str]]:
         report["orphan"] += [f"{rel}:{k}" for k in have if k not in simp]
     for p in sorted(HANT.rglob("*.json")):
         rel = p.relative_to(HANT).as_posix()
-        if not rel.startswith(("_tables/", "_font/")) and rel not in seen:
+        if not rel.startswith(("_tables/", "_font/", "_drawings/")) and rel not in seen:
             report["orphan"].append(rel)
     return report
 

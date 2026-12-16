@@ -197,12 +197,28 @@ The five failures are gates written for the Simplified edition:
   開 間 機 …, as the Simplified edition does for 上 下 中;
 * `unit_tests`.
 
-Pass 2 also redraws, from the final atlas, the packed buttons (`generate_pack_labels.py`: 發進,
-全機射擊, 攻擊開始 ...), the ID cut-in plates (`generate_cutin_labels.py`) and the special-defense
-names (`generate_spdef_labels.py`), all with `--edition zh-hant`. The packed buttons take their
-characters from data/zh-hant; a label with `keep_jp` (待機, 決定, 戦闘開始) and the 実 / 単 / 間
-icons keep the JP drawing. The other two tables carry their own Traditional words, the same for
-Taiwan and Hong Kong. The status markers of 488 still have the Simplified 8 px masks.
+Pass 2 also redraws the image text, all with `--edition zh-hant`:
+
+* the packed buttons (`generate_pack_labels.py`: 發進, 全機射擊, 攻擊開始 ...), the ID cut-in plates
+  (`generate_cutin_labels.py`) and the special-defense names (`generate_spdef_labels.py`). A button
+  with `keep_jp` (待機, 決定, 戦闘開始) keeps the JP drawing; the last two tables carry their own
+  Traditional words, the same for Taiwan and Hong Kong;
+* icons (`generate_icon_glyphs.py`): 實, 單, and 萬 for the 万 badge. 間, 場 and the 艦長 badge are
+  the JP drawing, and 380's badges come from the clone's 38d (戰鬥 / 地圖);
+* banners, pop-ups and titles (`generate_obj_labels.py`, `generate_sprite_labels.py`,
+  `generate_event_exp_label.py`, `generate_italic_titles.py`): 攻擊開始, 擊破!!, 爆擊!!, 等級提升,
+  遊戲結束, 章節完成, 劇情EXP, 關卡通關 and the rest;
+* characters whose JP form the Simplified edition can keep but this one cannot: 勝利條件 / 敗北條件
+  (4a5), 裝甲 (476, 488), 英數 / 記號 (43a) and the 萬 of the terrain legend (48a); the last two are
+  `build/zh_hant/make_jp_forms.py`.
+
+`data/zh-hant/_drawings/image_text.json` says what these editions draw differently from the
+Simplified specs (`utils/edition.py`): the JP drawing where it already is the Traditional form
+(獲, 開, 軍, 敵, 復, 減, 細胞 ...), otherwise the clone's own atlas cell, or a committed mask. The masks
+come from Fusion Pixel 8px and Noto Sans CJK SC through `build/zh_hant/draw_image_masks.py`; run it
+again only when a word or a drawing changes. A build needs no extra font.
+
+Not changed: the 8 px 弾 ammo icon, whose body is too small to show 彈.
 
 The title and bonus menu buttons (42d) are Traditional too: `build/zh_hant/make_title_menu.py`
 draws every word from the final atlas onto the JP frames with the English builder's
@@ -210,8 +226,7 @@ draws every word from the final atlas onto the JP frames with the English builde
 the new length in `g_FileSizes` (`utils/rom.store_file_sizes`); with the old length the next file
 loaded overwrites the palettes.
 
-The other image text (OBJ and sprite labels, icon sheets, italic titles) is still the
-Simplified drawing, with one exception: the in-combat force table (478) shows 戰艦 / 我軍 / 友軍 / 敵軍. Pass 2 runs
+The in-combat force table (478) shows 戰艦 / 我軍 / 友軍 / 敵軍: pass 2 runs
 `build/zh_hant/make_force_hud.py` once the atlas is final. It redraws the Simplified glyphs
 from the clone's own atlas cells at the same places and re-encodes the file into its 55 tiles.
 The ROM build then warns that 478's hash differs from the Simplified manifest, as it does for

@@ -23,6 +23,10 @@ data/zh/files/graphics/<file>.json.
 
     python build/generate_italic_titles.py --jp jp.nds --font NotoSansCJKsc-Regular.otf
     python build/generate_italic_titles.py ... --preview sheet.png
+
+A Traditional build runs this inside its clone with --edition zh-hant: the titles then come from
+the committed coverage maps (``coverage`` in data/zh-hant/_drawings/image_text.json: one hexadecimal
+digit a pixel, written by build/zh_hant/draw_image_masks.py), so no font is needed.
 """
 from __future__ import annotations
 
@@ -41,6 +45,7 @@ import generate_icon_glyphs as icons  # noqa: E402
 import generate_pack_labels as PL  # noqa: E402
 from utils import map_command_menu as M  # noqa: E402
 from utils import static_graphics as SG  # noqa: E402
+from utils.edition import EDITIONS, for_edition, same_drawing  # noqa: E402
 from utils.rom import load_rom  # noqa: E402
 
 SPEC = REPO / "data" / "zh" / "italic_titles.json"
@@ -136,7 +141,7 @@ def ramp(canvas, box, bg, rows):
     return out
 
 
-def paint_title(canvas, title: dict, font_path: Path, cfg: dict) -> dict:
+def paint_title(canvas, title: dict, font_path: Path | None, cfg: dict) -> dict:
     x0, y0, x1, y1 = title["box"]
     bg = int(title["bg"])
     aa_min = int(title.get("aa_min", bg + 1))
@@ -167,7 +172,12 @@ def paint_title(canvas, title: dict, font_path: Path, cfg: dict) -> dict:
         if not kept:
             raise ValueError(f"{title['jp']}: keep selects nothing")
 
-    cov = coverage(title["render"], len(rows), font_path, dict(cfg, **title.get("font", {})))
+    if "coverage" in title:
+        cov = [[int(c, 16) / 15 for c in row] for row in title["coverage"]]
+        if len(cov) != len(rows):
+            raise ValueError(f"{title['zh']}: coverage has {len(cov)} rows, the JP title {len(rows)}")
+    else:
+        cov = coverage(title["render"], len(rows), font_path, dict(cfg, **title.get("font", {})))
     floor = float(cfg["min_coverage"])
     text: dict[tuple[int, int], int] = {}
     for r, y in enumerate(rows):
@@ -194,7 +204,7 @@ def paint_title(canvas, title: dict, font_path: Path, cfg: dict) -> dict:
         for (x, y), v in piece.items():
             placed[(x + shift, y)] = v
     lo, hi = min(x for x, _ in placed), max(x for x, _ in placed)
-    dx = round(centre - (lo + hi + 1) / 2)
+    dx = round(centre - (lo + hi + 1) / 2) + int(title.get("dx", 0))
     placed = {(x + dx, y): v for (x, y), v in placed.items()}
 
     for y in range(y0, y1):
@@ -211,17 +221,22 @@ def paint_title(canvas, title: dict, font_path: Path, cfg: dict) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--jp", required=True, type=Path, help="Japanese ROM")
-    ap.add_argument("--font", required=True, type=Path, help="NotoSansCJKsc-Regular.otf")
+    ap.add_argument("--font", type=Path, help="NotoSansCJKsc-Regular.otf")
     ap.add_argument("--preview", type=Path, help="write a JP/ZH grayscale sheet here")
+    ap.add_argument("--edition", choices=EDITIONS, default="zh")
     args = ap.parse_args()
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
     cfg = spec["font"]
-    digest = hashlib.sha256(args.font.read_bytes()).hexdigest()
-    if digest != cfg["sha256"]:
+    if args.font is None:
+        if args.edition == "zh":
+            ap.error("--font is required for the Simplified titles")
+    elif (digest := hashlib.sha256(args.font.read_bytes()).hexdigest()) != cfg["sha256"]:
         raise SystemExit(f"{args.font}: sha256 {digest} != spec {cfg['sha256']}")
     rom = load_rom(str(args.jp))
     sheets = []
     for name, entry in spec["files"].items():
+        if same_drawing(name, args.edition):
+            continue
         jp = bytes(rom.files[rom.filenames.idOf(name)])
         pack = entry.get("pack")
         if pack:  # LZSS pack (u32 table: chars, palette, BG map parts)
@@ -231,7 +246,7 @@ def main() -> int:
         else:
             canvas, mapping = SG.decode_index_canvas(jp)
         before = [row[:] for row in canvas]
-        for title in entry["titles"]:
+        for title in for_edition("italic_titles", name, entry["titles"], args.edition):
             info = paint_title(canvas, title, args.font, cfg)
             print(f"  {name} {info['jp']} → {info['zh']}: rows {info['rows']} x {info['x']}")
         if pack:

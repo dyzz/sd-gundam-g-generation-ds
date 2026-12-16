@@ -1,0 +1,771 @@
+{
+ "what": "What the Traditional editions (Taiwan and Hong Kong) draw differently from the Simplified image-text specs; see utils/edition.py. Masks and coverage maps are written by build/zh_hant/draw_image_masks.py.",
+ "same": [
+  "4a1.bin",
+  "437.bin",
+  "444.bin"
+ ],
+ "obj_labels": {
+  "4a2.bin": [
+   {
+    "jp": "撃",
+    "core": [
+     1,
+     -11,
+     24,
+     17
+    ],
+    "source": "mask",
+    "mask": [
+     ".....##................",
+     ".##########..######....",
+     ".##########..#######...",
+     ".....##......##...##...",
+     ".##########.###...##...",
+     ".###.##.######....#####",
+     ".############.....#####",
+     ".##..##..###########...",
+     ".##########.#########..",
+     "..########...##...##...",
+     "############.###.###...",
+     "###########...#####....",
+     ".##..##..##...#####....",
+     ".#####################.",
+     ".##############...#####",
+     "..........############.",
+     ".###################...",
+     "..........###..........",
+     "..##################...",
+     "..##################...",
+     "..........###..........",
+     "..........###..........",
+     "#######################",
+     "######################.",
+     "..........###..........",
+     "..........###..........",
+     ".......#####...........",
+     ".......#####..........."
+    ]
+   },
+   {
+    "jp": "開",
+    "keep_jp": true
+   },
+   {
+    "jp": "自",
+    "core": [
+     -95,
+     -11,
+     -74,
+     16
+    ],
+    "source": "mask",
+    "mask": [
+     ".........#.###.......",
+     "......########.##....",
+     "..############.###...",
+     ".########..###..###..",
+     ".######.....##..###..",
+     ".....##.....##...###.",
+     ".....##.....##....#..",
+     ".....##.....##.......",
+     ".###################.",
+     "#####################",
+     "#####################",
+     ".....##.....##.......",
+     ".....##.....##...##..",
+     ".....##.....###..##..",
+     ".....######.###.###..",
+     "....#######.######...",
+     ".##########..#####...",
+     "########.....####....",
+     "#######......###.....",
+     ".....##.....####...#.",
+     ".....##.....####...##",
+     ".....##...######...##",
+     ".....##..####.###..##",
+     ".....##.####..###.###",
+     "..#####.###....#####.",
+     "..#####..#......####.",
+     "..####...........##.."
+    ]
+   },
+   {
+    "jp": "軍",
+    "keep_jp": true
+   },
+   {
+    "jp": "敵",
+    "keep_jp": true
+   },
+   {
+    "jp": "軍",
+    "keep_jp": true
+   },
+   {
+    "jp": "軍",
+    "keep_jp": true
+   },
+   {
+    "jp": "軍",
+    "keep_jp": true
+   }
+  ],
+  "426.bin": [
+   {
+    "jp": "撃",
+    "source": "atlas",
+    "dy": 1,
+    "dx": 1,
+    "style": {
+     "fill": [
+      2
+     ]
+    }
+   }
+  ],
+  "431.bin": [
+   {
+    "jp": "開",
+    "keep_jp": true
+   },
+   {
+    "jp": "発"
+   },
+   {
+    "jp": "統",
+    "keep_jp": true
+   },
+   {
+    "jp": "図"
+   }
+  ],
+  "217.bin": [
+   {
+    "jp": "ヒット!"
+   },
+   {
+    "jp": "クリティカル!!",
+    "mask": [
+     ".######...#.###..#..#",
+     ".######.#####.#..#..#",
+     "##.#.#...###.#...#..#",
+     "#######.###.#.#..#..#",
+     ".##.#.#...####.......",
+     ".#.###..#######..#..#",
+     "#.#.#.#...##........."
+    ]
+   }
+  ],
+  "476.bin": [
+   {
+    "jp": "Bコート",
+    "mask": [
+     "###..#...#....######",
+     "#..#....#.#...######",
+     "###..#.#####..#.#.#.",
+     "#..#.....#....##.#.#",
+     "#..#.#.###.#..######",
+     "###.....#.....#.#.#.",
+     ".....#######.#..###."
+    ]
+   },
+   {
+    "jp": "光の翼"
+   },
+   {
+    "jp": "DG細胞",
+    "keep_jp": true
+   },
+   {
+    "jp": "レルム・D",
+    "mask": [
+     "..###...#######..#.###......###.",
+     "#######..#.#.#...#.#.#......#..#",
+     "#.##.##.#######.####.#......#..#",
+     "........#.##.##.#.#####..#..#..#",
+     ".#####..##.##.#.##.#.#......#..#",
+     ".#.#.#..#.##.##..######.....###.",
+     ".#####..##.##.#.#...##.........."
+    ]
+   },
+   {
+    "jp": "ABCマント",
+    "mask": [
+     ".##..###...###..#..#....#####.",
+     "#..#.#..#.#....#######..#.#.#.",
+     "#..#.###..#.....##.#.#..#####.",
+     "####.#..#.#.....#####...#####.",
+     "#..#.#..#.#....####.#...#.#.#.",
+     "#..#.###...###..##.#....#.###.",
+     "...............##.#.##.#.##.##"
+    ]
+   }
+  ],
+  "313.bin": [
+   {
+    "jp": "復",
+    "keep_jp": true
+   }
+  ],
+  "31f.bin": [
+   {
+    "jp": "減",
+    "keep_jp": true
+   },
+   {
+    "jp": "動",
+    "keep_jp": true
+   },
+   {
+    "jp": "手"
+   },
+   {
+    "jp": "手加"
+   },
+   {
+    "jp": "加減"
+   },
+   {
+    "jp": "減"
+   }
+  ]
+ },
+ "sprite_labels": {
+  "4b3.bin": [
+   {
+    "jp": "獲",
+    "keep_jp": true
+   },
+   {
+    "jp": "獲",
+    "keep_jp": true
+   },
+   {
+    "jp": "獲",
+    "keep_jp": true
+   },
+   {
+    "jp": "敗",
+    "keep_jp": true
+   }
+  ],
+  "48b.bin": [
+   {
+    "jp": "セッションクリア",
+    "glyphs": [
+     {},
+     {
+      "mask": [
+       "..##........##........",
+       "..##........##........",
+       "..########..##########",
+       "..########..##########",
+       "##....##..##....##....",
+       "##....##..##....##....",
+       "##########..##########",
+       "##########..##########",
+       "##......##..##......##",
+       "##......##..##......##",
+       "##########..##......##",
+       "##########..##......##",
+       "##......##..##......##",
+       "##......##..##......##",
+       "##########..##......##",
+       "##########..##......##",
+       "##..##..##..##..######",
+       "##..##..##..##..######",
+       "####....##..##........",
+       "####....##..##........"
+      ]
+     },
+     {},
+     {}
+    ]
+   }
+  ],
+  "44f.bin": [
+   {
+    "jp": "撃",
+    "glyphs": [
+     {
+      "source": "mask",
+      "x": 22,
+      "y": -12,
+      "mask": [
+       ".......#..............",
+       "...#########..#####...",
+       "...#########..#...#...",
+       "...########..##...#...",
+       "...##.##.##.##....####",
+       "...###########....####",
+       "...#..##.##...........",
+       "...########.########..",
+       "......#......#....#...",
+       ".##########..##..##...",
+       "..##.##..##...####....",
+       "..##..#..#...#####....",
+       "..#############..####.",
+       "...........#....#####.",
+       "..#################...",
+       "..........##..........",
+       "..........##..........",
+       "..#################...",
+       "..........#...........",
+       ".###################..",
+       "#####################.",
+       ".........##...........",
+       ".........##...........",
+       "......#####...........",
+       "......####............"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "pack_menu_labels": {
+  "488.bin": [
+   {
+    "jp": "Bコート",
+    "draw": [
+     {
+      "x": 10,
+      "y": 5,
+      "mask": [
+       "###..#...#....######",
+       "#..#....#.#...######",
+       "###..#.#####..#.#.#.",
+       "#..#.....#....##.#.#",
+       "#..#.#.###.#..######",
+       "###.....#.....#.#.#.",
+       ".....#######.#..###."
+      ]
+     }
+    ]
+   },
+   {
+    "jp": "分身"
+   },
+   {
+    "jp": "光の翼"
+   },
+   {
+    "jp": "DG細胞",
+    "keep_jp": true
+   },
+   {
+    "jp": "レルム・D",
+    "draw": [
+     {
+      "x": 4,
+      "y": 5,
+      "mask": [
+       "..###...#######..#.###......###.",
+       "#######..#.#.#...#.#.#......#..#",
+       "#.##.##.#######.####.#......#..#",
+       "........#.##.##.#.#####..#..#..#",
+       ".#####..##.##.#.##.#.#......#..#",
+       ".#.#.#..#.##.##..######.....###.",
+       ".#####..##.##.#.#...##.........."
+      ]
+     }
+    ]
+   },
+   {
+    "jp": "ABCマント",
+    "draw": [
+     {
+      "x": 5,
+      "y": 5,
+      "mask": [
+       ".##..###...###..#..#....#####.",
+       "#..#.#..#.#....#######..#.#.#.",
+       "#..#.###..#.....##.#.#..#####.",
+       "####.#..#.#.....#####...#####.",
+       "#..#.#..#.#....####.#...#.#.#.",
+       "#..#.###...###..##.#....#.###.",
+       "...............##.#.##.#.##.##"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "italic_titles": {
+  "439.bin": [
+   {
+    "jp": "イベント鑑賞",
+    "coverage": [
+     "000000000000000000002444444444444300007d1002222221",
+     "00144444433410000142affffffffffffb0022af629ffffff6",
+     "007ffffffbdf60000cf6ee999999999df707ffffffb9cfb992",
+     "00bfcaaaa5cf60005fc3fb000000000bf30af888cfabefcb40",
+     "00ef300000bf7000df47f71bbbbbb50fe00eebbbeedfeeff20",
+     "03fe000000af8007fb0af35ffffff44fb03fefffdbfc77dd00",
+     "07fd9997009f901ef20ee09f400df18f707fafef16fffffa00",
+     "0bfffffa008f908f903fb0de001fc0bf30bfeffffef548f600",
+     "0ef76662007fa2ee107f72fc447f80fe00effbfd8efffff200",
+     "3fe00000006fb9f600af35ffffff44fb04ffffffcfb77ed000",
+     "7fa00000005fdfd000ee0488888718f709fdfdfc9feddfa000",
+     "bfa55552004fff4003fb000000000bf31ebfffff9decfc4000",
+     "effffff6003ffb0007fdbbbbbbbbbfe07f8fceea7eeafb0000",
+     "99999991001992000affffffffffffb1ec8fddeffc21df6000",
+     "00000000000000000cc1111111117d61a489001c7000491000"
+    ]
+   }
+  ],
+  "43a.bin": [
+   {
+    "jp": "キャラクタープロフィール",
+    "coverage": [
+     "00000000008d50000000001eb001e900000002720006e50000000007e40000007e5",
+     "0000000000df300000005eaf8008f60000000dffb35ffcbbbbb23c5cf3e84a10bf2",
+     "0000000003fd00000000bfaf402fe4444430028efbfeeffeffb04f8fd9f4dfc2fd0",
+     "0000000008fa00000002feefa6bfffffffb00016efb3cfc6fc104fcfbfa02dfcfa0",
+     "000000000df900000008fffffefcfecfef727cffd79efdfec1004ffffe2003b8f60",
+     "000000005ff90000001ec8fa9fc6f8cecf2affc7effc43cffe33affffc79200bf20",
+     "00000000cff90000009f49f8fe3ed6f9fd045effffffffffd60affffffffe41fd00",
+     "00000006fefb000000480df7e3bf5de7f8002fe9999999ef30056eff663cfc4fa00",
+     "0000001ef6fd000000048fffc8f88f6bf3006ffffffffffe00007fff6001a38f600",
+     "000000bf81ff300004ffffc69fb4fc1fd0009fbaaaaaabfb0003efffd00025cfef2",
+     "000009fc00cf800005d9cf5afc2de26f8000dffffffffff7001dffddfbcffffffc0",
+     "00009fd1007fe2000000df2cb1bf50bf3002fe9999999df300bf9f97bffdaafa000",
+     "002bfd20001efc100001fc011bf803fc0006ffffffffffe004f88f50231008f6000",
+     "17efb1000005ffd40005f802cfa54bf50016cffc33dffe700180cf1000000bf2000",
+     "bfe7000000006ffa0009f40df85fffb00bfffb500016cffd1001fd0000001fd0000",
+     "2920000000000370000ac103503aa70005b61000000005a40003d70000002d80000"
+    ]
+   }
+  ],
+  "442.bin": [
+   {
+    "jp": "ユニットプロフィール",
+    "coverage": [
+     "00006f300839c047100056666201eacc00002720006e50000000007e40000007e5",
+     "0000bf108f5ec1dc0003fffff6bcfdfeb800dffb35ffcbbbbb23c5cf3e84a10bf2",
+     "0000ec04fb8f9aeca006fcaee8fefefef80028efbfeeffeffb04f8fd9f4dfc2fd0",
+     "01bcfebeeeffdfef600affdfbcfcfcfcf500016efb3cfc6fc104fcfbfa02dfcfa0",
+     "04fffffffeaffffc000ededf8ffffffff127cffd79efdfec1004ffffe2003b8f60",
+     "003ff35dffef6eef20efffffffcfdfdec0affc7effc43cffe33affffc79200bf20",
+     "008ff6cfffffffff44fcaaafffffffff8045effffffffffd60affffffffe41fd00",
+     "02effeffefffffde37fffffffddddddd9002fe9999999ef30056eff663cfc4fa00",
+     "0afffecfbbfddff600debdfadeeeeeec5006ffffffffffe00007fff6001a38f600",
+     "4fff8ffffffffffa02ffdef2dffffff60009fbaaaaaabfb0003efffd00025cfef2",
+     "edfc06fe56fbafa105fdbfd2fc777df3000dffffffffff7001dffddfbcffffffc0",
+     "e6f80affc4fefc1009fccfa5ffeeefe0002fe9999999df300bf9f97bffdaafa000",
+     "27f45fadf7ffb4a10dfdef65efaafe60006ffffffffffe004f88f50231008f6000",
+     "0bf5ed14ceff7ae12fa1af53cf49f830016cffc33dffe700180cf1000000bf2000",
+     "0effd25efc9fff705f9ffefffffffff2bfffb500016cffd1001fd0000001fd0000",
+     "2d8a201a4007c8008e4ba478888888705b61000000005a40003d70000002d80000"
+    ]
+   }
+  ],
+  "c35.bin": [
+   {
+    "jp": "セッションクリア",
+    "coverage": [
+     "0000444444144444400000007d4000000012002666666650014444432444443",
+     "0006fffffe7fffffe0000000cf20000002ee20affffffff409fffffabfffffb",
+     "0009fa9afabf999fb0000001ffbbbb8000bfc038fe8dfd400df99bf7ee99bf7",
+     "000dfffff7efffff70000005ffffff90002ef505dfff91002ffffff6ffffff3",
+     "002fdaadf6fdaadf30000008f7222210000676ffffffffa06fcaaee7fcaaee0",
+     "006fffffe7fffffe0244444cf544444213331bfaafd9cf709fffffabfffffb0",
+     "009f5afe67fe95fb0dfffffffffffff6cfff3efddfedef30de4dfd4afe78f70",
+     "00deafffdfff86f7199999bfd99999929afe3fdbefcbfe02fbdffeeffe59f30",
+     "02fb9fff8fff39f30000008fa300000002fa7fc9efaafa06f7dffcbffe0de00",
+     "06faffffffff7de0000000bfffc5000006f7bffffffff709faffffffff5fb00",
+     "09f5facdfbae4fb0000001fe7effc4000af3ed05f71af30de6f7fdf8dc6f700",
+     "0de3faecfbea6f70000004fa017ef4004ef6f909fcffd02fb7fafcfaf79f300",
+     "2fb6fffafff79f30000008f600014009fefff849baee936f7affebfff3de000",
+     "6f73cf8ae2cffd0000000bf20000007f906effffffffe19f36df5ea3effa000",
+     "8d32b409707db30000000dc00000002700015777776630bc05921a40aca2000"
+    ]
+   },
+   {
+    "jp": "クリアEXP",
+    "coverage": [
+     "00019600bddddddd802ccccca6ccccc8",
+     "0004ff41bdfdcffe506fcbcfabfbbdf8",
+     "00008fe10dffefa200afdddf7efddef4",
+     "00000c97bbfffebb20eeaadf7fdaaef1",
+     "0000000dfdefedfe03fffffe8fffffb0",
+     "00bddd2fd8cfa9fb06fabfe78fe9af80",
+     "01defc6ffffffff70af8effdeff88f40",
+     "0004f89f86fc6bf30ed9ffe9ffe0cf10",
+     "0008f5dfffffffe03fbefffefff5fb00",
+     "000bf3fb3bf44fb06f7fbcefbdd7f800",
+     "003fe6f60dddef70af3fbecfae98f400",
+     "08fffff52c8eec50ed5fffbfff5cf100",
+     "8f919fffffffff93f92bf9ad2defb000",
+     "3800036898887715e51b509609da2000"
+    ]
+   },
+   {
+    "jp": "ボーナスEXP",
+    "coverage": [
+     "000382bb002ad42001666666637c10",
+     "0009f3fa5afffff807fffffff8dd00",
+     "000ceafeffefefa00bfcfcfda3f900",
+     "001ffff6cfeff9000effffffebfb97",
+     "00799efffffcfb613fdeedfcfffff9",
+     "04fffffffffffff27ffeffef3eb7f5",
+     "009f9f79fd3bf320bffffffc4f6af1",
+     "04fa9f23deefc000effefef89f2ec0",
+     "0bc1cc2fa7fd2004fffffff6eb3f70",
+     "3cccccdfdcffcc39fffffffbf47f30",
+     "7ddddffffddddd2efe5fffffc0cd00",
+     "0026cfddfb41007fffffffff43f800",
+     "bdffe813dfffe8ecf943efffbdf200",
+     "dc840000059cc156e301aac8dd5000"
+    ]
+   },
+   {
+    "jp": "補給ポイント",
+    "coverage": [
+     "000078000003d897000004c300005a300002444444200ac100",
+     "0002ff200008f9efb1001de30002ef40000affffff701fd000",
+     "0000af67999dfabff500bf72001cff90000efefdff305f9000",
+     "01deffeffffffffff408f9ce21bfaff2003ffffffe009f8442",
+     "03ddefd4447fb444407fcaf92cf90bfc107ffffffa00cffff8",
+     "0000bf5bccdfdccc17ffffa5efe88affb1afeffdf701fe9993",
+     "0008fccffffffffd08deffbfffffffffc2effffff305f90000",
+     "006fffff62fe25fa007fbdf94666664512abdfcb9229f72200",
+     "06fffbdffffffff619ffcef59999999208ffffffeffffffe00",
+     "8ffffefd9dfb9ef26fffeefcfffffff10357fd89bfdbbcfa00",
+     "fcfecdfb5cf75fd03c777e7ef4446fc06fffffffff3007f600",
+     "64fa19ffffffffa06fdfdf5fb0007f806edeeef8ee000bf300",
+     "07f60cf69fb6bf60ceafbf9f8000af403ffffdfbfa000ee000",
+     "0bf31fc08f60bf24f9bf9ecfddddff10aecdebeffdbbcfa000",
+     "0ee05f80cfaffd0cf2db21effffffc06f8dbe97dffffff6000",
+     "2c807d40ba6ca304500002da0005d606a042000bb2118c2000"
+    ]
+   },
+   {
+    "jp": "クリア時間",
+    "coverage": [
+     "0000300056666666300344444134444410000000005e6000014444432444443",
+     "0008f803ffffffffc02ffffff6ffffff31ddddd222af522009fffffabfffffa",
+     "0004ff515dfb9ffa106fb99ee7fb99ee04feefdffffffff40cf77bf7ee77bf6",
+     "00008fc019fffe40009fffffabfffffb08f44fa99bfd99901ffffff6ffffff3",
+     "00001a2dffffffff20dfaacf7eeaacf70cf18f6227f822205fb88fe7fa88fe0",
+     "0033323fc9dfa9fe02ffffff6ffffff31fe7dffffffffff29feddfabfdddfa0",
+     "04fffa7fedefddfa06f87fea3fec4ee04ffffd9999afe980cfbbbb5abbbdf60",
+     "049cf7bfbcfebdf709f9fffdeffb2fb08f67fb66666fd621fc09ddddd80bf30",
+     "000af3ef9bfc9df30de6fff8fff76f70cf18ffffffffff45f80eebbdf60ee00",
+     "000ee3ffffffffe02fbefffffffb9f31fb0cf8ea66cf7509f43fc88cf33fa00",
+     "002fa7f60ce13fa06f7dd9fde8f5de04fedfc7fd00de000cf17fffffe07f600",
+     "01afabf21fcfff609f3ecddedce2fb08fddd70df52fb001fc0bf545fa0bf300",
+     "4dfeffe45b8eec60de3fffafffa6f70ce100008d46f7005f80efffff70ee000",
+     "ee31bfffffffff82fb1bfb7f39fff3021000001deef3009f43fb888cfff9000",
+     "7200036777776515e60a606904dc60000000000bdc6000bd11410007dc91000"
+    ]
+   },
+   {
+    "jp": "捕獲ユニット数",
+    "coverage": [
+     "000002eb00000ed8700017018106e50de00000ae00282c9066000166666004e8e90000001e900007b100",
+     "000006f800004fdffc20bf9bfdbdfccfebb100ec00be5f93f90006ffffe6bdfdfdb500bddfedd21ed000",
+     "000009f44888bfbbff604fffcefffffffed003f807faaf6ddd700afbafbcfefefef504feefdfe26f6000",
+     "0019aefadfffffffff502ef902efefff3003bdfdbfdfffdfee300effdf8feeededf18ffffffffcdfdddb",
+     "006fffffb666fe666616eff81dfedffccc08fffffffcdffff9003fcfdf7fffffffc06dfcfedfbafffffa",
+     "00138f93bccdfeccc64fe9fbdffffffff9016fc27efefc8fee03ffffffffcfcfcf800effffff4df59f30",
+     "00009f41fffffffff40927fffffffffff100cfe4dfffffffff17fbaabfffffffff407fffffffcff5ec00",
+     "0000df9cf90bf31df1004ff8bfeeffeeb005fffeffeffeffdc1bffffffeddddddd50dfdffdfffffaf600",
+     "027affffffffffffb004eff3dfdefedd801dfffdefacfbefd402fdbef9deeeeeec22ffdffdfd99ffd000",
+     "0cfffb4dfbdfdbdf806fefe2ffffffffe08ffcaffffffffff605fedfd2fffffff204ccffccc608ff6000",
+     "076bf41fe6afa6bf47fd5fbafeeeeeed54fcf819fd49f8cf7009fccfa5fa777fe00dffffffe007fc0000",
+     "000df15fffffffff12a17fbffffffffe34d8f41dff97fef9000dfccf69feeeefa008efa8ef501cfa0000",
+     "002fc09f87fe68fb0000de29ffa7dfd3012bf19f9ee8ff86802fedff27fe9cfd4008ffdcf701bfff2000",
+     "006f80cf14fa06f80458f903dffffd30000ec8fa07bfff5dc05f71de33fd3cf53001afffe42cf8afa000",
+     "7fff41fc07fbdef30cffdcffffcfffff303fffb18ffabfff409f9ffeffffffffd3dffe8cfcef703ff400",
+     "5db603d707b6dc70079718b8510159b5005c7800492019c600bc4b958888888851c9500031c400054000"
+    ]
+   },
+   {
+    "jp": "入手アイテム",
+    "coverage": [
+     "0000611600ac06d4000006a25666666500120006d3007b200001222222222",
+     "0008facfcbfebefcb3007fc5fffffffb02ee1008f904fb00000dfffffffff",
+     "0002effbdffffffdd22bfb17fb888bf700bfa9defedffed8002fd99999afc",
+     "0003ef806fdefd7004ef862bfffffff4002fecccdfecccc5005fedddddef8",
+     "007fff95ffffffff42c49f8fe7777ee000062199bfd99700009fcbbbbbef4",
+     "00ed7feffffffffb1009fa4fffffffb0377736fffffff90000dfcbbbbbef1",
+     "00419feefffffff401bfd37bbbbbbb80afff49f9888bf50002fedddddefc0",
+     "0007ff5cfffffff14dff9affffffffe046ef1dfffffff20005fc88888af80",
+     "008fff3ffeffeed3afcf6466668fc64001fc2fd6666fd00009fffffffff40",
+     "1bfaed6fffffffd233bf9fffffffffb005f86fffffff90144df666666ef54",
+     "1e84fcffffffff8000ed8dfdbbefbb5009f49f9888bf506fffffffffffffe",
+     "0109f6dffaaffc2004f907fd10ee00003df3dfffffff20488bff989ffd885",
+     "134ec02effff900007f600cf62fb0008fffec98888997204bff8002bffc30",
+     "6fffcdfffefffe800bf2004cddf7006fb17effffffffd4dff92000005eff2",
+     "49838c962048bb100cb00006ed91001700015788776631b82000000001a50"
+    ]
+   }
+  ],
+  "c2f.bin": [
+   {
+    "jp": "レベルアップ！",
+    "coverage": [
+     "0000000038168000004c21222221",
+     "0000037cff5eb00001dd1efffff4",
+     "000aeffd723f80000be9c8fc8fc0",
+     "000a9af5007f4000af9fa4f67f40",
+     "000009f100bf1009fffb19f3ee72",
+     "00799ef999ee9947cffe0df8fff5",
+     "01ffffffffffff45eecf5ff42ec0",
+     "00118f4117f5115fffffcff69f30",
+     "0001dc000bf1004eaadbfbfdf800",
+     "000af4000eb0007feffdf2dfb000",
+     "01af80003f8000dbedffa9ffd200",
+     "4df800007f4006f5f9ffff7afe10",
+     "2c4000009c10037021b8a3009600"
+    ]
+   }
+  ],
+  "4a5.bin": [
+   {
+    "jp": "勝",
+    "keep_jp": true
+   },
+   {
+    "jp": "敗",
+    "keep_jp": true
+   },
+   {
+    "extra": true,
+    "jp": "条",
+    "zh": "條",
+    "box": [
+     49,
+     29,
+     70,
+     47
+    ],
+    "bg": 1,
+    "render": "條",
+    "font": {
+     "embolden": 4
+    },
+    "dx": 0,
+    "drop": 2,
+    "coverage": [
+     "000001c90000ac3000",
+     "0000000b0008ff7662",
+     "00004ffb608ffffffb",
+     "0001dfffaaffcaefe3",
+     "0009fddfffffc7ff40",
+     "006ff9ffba6fffe400",
+     "05fff9fc03afffd400",
+     "3ffff9fdcfffffffd6",
+     "1fefccfffd8ff7dfe2",
+     "05bf9fffd9bff9ad80",
+     "00ef9fffffffffff70",
+     "03ff9fbafdefdfb810",
+     "07fccf6df8ffdfd000",
+     "0bf9efef95fd4ff500",
+     "0ef43efc6bf90cfa00",
+     "3ff12c99fff4059200",
+     "6ea00006cb60000000"
+    ]
+   },
+   {
+    "extra": true,
+    "jp": "条",
+    "zh": "條",
+    "box": [
+     49,
+     109,
+     70,
+     127
+    ],
+    "bg": 1,
+    "render": "條",
+    "font": {
+     "embolden": 4
+    },
+    "dx": 0,
+    "drop": 2,
+    "coverage": [
+     "000001c90000ac3000",
+     "0000000b0008ff7662",
+     "00004ffb608ffffffb",
+     "0001dfffaaffcaefe3",
+     "0009fddfffffc7ff40",
+     "006ff9ffba6fffe400",
+     "05fff9fc03afffd400",
+     "3ffff9fdcfffffffd6",
+     "1fefccfffd8ff7dfe2",
+     "05bf9fffd9bff9ad80",
+     "00ef9fffffffffff70",
+     "03ff9fbafdefdfb810",
+     "07fccf6df8ffdfd000",
+     "0bf9efef95fd4ff500",
+     "0ef43efc6bf90cfa00",
+     "3ff12c99fff4059200",
+     "6ea00006cb60000000"
+    ]
+   }
+  ]
+ },
+ "strokes": {
+  "476.bin": [
+   [
+    18,
+    21
+   ],
+   [
+    18,
+    23
+   ],
+   [
+    58,
+    21
+   ],
+   [
+    58,
+    23
+   ],
+   [
+    18,
+    37
+   ],
+   [
+    18,
+    39
+   ]
+  ],
+  "488.bin": {
+   "16": [
+    [
+     18,
+     5
+    ],
+    [
+     18,
+     7
+    ]
+   ],
+   "17": [
+    [
+     18,
+     5
+    ],
+    [
+     18,
+     7
+    ]
+   ],
+   "22": [
+    [
+     18,
+     5
+    ],
+    [
+     18,
+     7
+    ]
+   ]
+  }
+ }
+}

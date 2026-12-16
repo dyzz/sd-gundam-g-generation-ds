@@ -22,7 +22,11 @@ class badges) is redrawn 舰长 from Fusion Pixel 12px bitmaps (KANCHO_ROWS). 38
 also carries a copy of the 戦闘 / マップ badges whose translated forms exist in
 38d (战斗 / 地图); that block is copied from the rebuilt 38d canvas.
 
-    python build/generate_icon_glyphs.py --jp jp.nds
+A Traditional build runs this inside its clone with --edition zh-hant: 実 / 単 become 實 / 單
+(HANT_GLYPHS), 間, 場 and the 艦長 badge keep the JP drawing, and 380's badges come from the
+clone's own 38d (戰鬥 / 地圖).
+
+    python build/generate_icon_glyphs.py --jp jp.nds [--edition zh]
 """
 from __future__ import annotations
 
@@ -36,6 +40,7 @@ sys.path.insert(0, str(REPO))
 
 from utils import static_graphics as SG  # noqa: E402
 from utils.data_files import build_data_file  # noqa: E402
+from utils.edition import EDITIONS  # noqa: E402
 from utils.rom import load_rom  # noqa: E402
 
 OUT_DIR = REPO / "data" / "zh" / "files" / "graphics"
@@ -182,6 +187,85 @@ GLYPHS = {
         .......##.
     """)),
 }
+
+# The Traditional editions: 間 and 場 keep the JP drawing, 実 and 単 become 實 and 單, and the
+# 万 badge, which the Simplified edition keeps, becomes 萬 (the 12x12 atlas glyph).
+_WAN = """
+        ...#...#...
+        ###########
+        ...#...#...
+        .#########.
+        .#...#...#.
+        .#########.
+        .#...#...#.
+        ###########
+        #....#.#..#
+        #.#######.#
+        #........##
+"""
+HANT_GLYPHS = {
+    "実→实": (GLYPHS["実→实"][0], _mask("""
+        ..#..
+        #####
+        #...#
+        .###.
+        #####
+        .###.
+        .#.#.
+        .###.
+        .#.#.
+        .###.
+        #...#
+    """)),
+    "単→单": (GLYPHS["単→单"][0], _mask("""
+        ##.##
+        ##.##
+        .....
+        #####
+        #.#.#
+        #####
+        #.#.#
+        #####
+        ..#..
+        #####
+        ..#..
+    """)),
+    "万→萬 (16px)": (_mask("""
+        ###########
+        ....#......
+        ....#......
+        ....#......
+        ....######.
+        ....#....#.
+        ...#.....#.
+        ...#.....#.
+        ..#......#.
+        .#.....##..
+        ...........
+    """), _mask(_WAN)),
+    "万→萬 (16px b)": (_mask("""
+        ###########
+        ....#......
+        ....#......
+        ....#......
+        ....######.
+        ....#....#.
+        ...#.....#.
+        ...#.....#.
+        ...#.....#.
+        ..#......#.
+        .#.....##..
+    """), _mask(_WAN)),
+}
+# resource -> the Traditional editions' further glyphs and their match counts
+HANT_EXTRA = {"380": {"万→萬 (16px)": 1}, "421": {"万→萬 (16px)": 1}, "496": {"万→萬 (16px)": 1},
+              "474": {"万→萬 (16px b)": 1}, "215.bin": {"万→萬 (16px b)": 2},
+              "488.bin": {"万→萬 (16px b)": 1}}
+
+
+def glyphs(edition: str) -> dict:
+    return HANT_GLYPHS if edition == "zh-hant" else GLYPHS
+
 
 # Glyph styles: which pixels are strokes and how the edge is recomputed.
 # "outline": stroke 0xE, outline 0xA = 8-neighbour dilation (0xD is a
@@ -348,6 +432,7 @@ def _regions(jp: bytes, zh: bytes):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--jp", required=True, type=Path, help="Japanese ROM")
+    ap.add_argument("--edition", choices=EDITIONS, default="zh")
     args = ap.parse_args()
     rom = load_rom(str(args.jp))
 
@@ -357,15 +442,20 @@ def main() -> int:
     for name, (what, expect) in TARGETS.items():
         jp = jp_file(name)
         canvas = [row[:] for row in SG.decode_index_canvas(jp)[0]]
+        own = glyphs(args.edition)
+        if args.edition == "zh-hant":
+            expect = expect | HANT_EXTRA.get(name, {})
         for key, count in expect.items():
-            old, new = GLYPHS[key]
+            if key not in own:
+                continue        # this edition keeps the JP drawing
+            old, new = own[key]
             style = GLYPH_STYLE.get(key, "outline")
             hits = _find(canvas, old, style)
             if len(hits) != count:
                 raise SystemExit(f"{name}: {key} found {len(hits)}x, expected {count}: {hits}")
             for x, y in hits:
                 _replace(canvas, x, y, new, style)
-        if name in KANCHO_BOXES:
+        if name in KANCHO_BOXES and args.edition == "zh":     # 艦長 is the Traditional form too
             kx, ky = KANCHO_BOXES[name]
             box = [row[kx:kx + 28] for row in canvas[ky:ky + 11]]
             if {v for row in box for v in row} != {KANCHO_FACE, KANCHO_STROKE}:
