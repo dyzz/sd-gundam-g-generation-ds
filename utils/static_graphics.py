@@ -351,6 +351,37 @@ def _diagonal_fill(
     return None
 
 
+def _restore_shared_face(canvas: list[list[int]], table: dict) -> None:
+    """``shared_face``: a row of buttons with one face under different words.
+
+    The copies (``period`` pixels apart) agree wherever the lettering leaves the face visible, so
+    each pixel under a word is read from the copies whose word does not cover it.  A pixel every
+    word covers continues the face's '/' streak inside ``rows`` (first, last).
+    """
+    spec = table["shared_face"]
+    period, copies = int(spec["period"]), int(spec["copies"])
+    top, bottom = (int(v) for v in spec["rows"])
+    ink = {int(v) for v in table["palette_indices"].values()}
+    blank = min(ink)
+    face = []
+    for y in range(len(canvas)):
+        row = []
+        for x in range(period):
+            seen = {canvas[y][x + period * k] for k in range(copies)} - ink
+            if len(seen) > 1:
+                raise ValueError(f"{table['file']}: shared_face copies differ at ({x}, {y}): {sorted(seen)}")
+            row.append(seen.pop() if seen else blank)
+        face.append(row)
+    for y, row in enumerate(face):
+        for x, value in enumerate(row):
+            if value == blank:
+                value = _diagonal_fill(face, {blank}, x, y, top, bottom)
+                if value is None:
+                    raise ValueError(f"{table['file']}: shared_face has no pixel for ({x}, {y})")
+            for k in range(copies):
+                canvas[y][x + period * k] = value
+
+
 def repaint_atlas_text(
     source: bytes,
     table: dict,
@@ -380,6 +411,9 @@ def repaint_atlas_text(
     """
     canvas, tile_map = decode_index_canvas(source)
     original_canvas = [row[:] for row in canvas]
+    if "shared_face" in table:
+        _restore_shared_face(canvas, table)
+
     def _palette(spec: dict) -> tuple[int, int | None]:
         stroke = int(spec["stroke"])
         shadow = None if spec.get("shadow") is None else int(spec["shadow"])
@@ -387,7 +421,6 @@ def repaint_atlas_text(
             raise ValueError("4bpp stroke/shadow indices must be in 0..15")
         return stroke, shadow
 
-    drawn: set[tuple[int, int]] = set()
     for label_index, label in enumerate(table["labels"]):
         stroke_index, shadow_index = _palette(
             label.get("palette_indices", table["palette_indices"]))
@@ -523,25 +556,6 @@ def repaint_atlas_text(
                         raise ValueError(
                             f"{where}: atlas slot {slot} contains unsupported value {value}"
                         )
-                    if value:
-                        drawn.add((target_x, target_y))
-
-    # ``copy_original``: restore pristine JP artwork from ``from`` over a
-    # ``width`` x ``height`` block at ``to`` after the labels are drawn.  A
-    # clear rectangle that reaches into a tab's slope refills old shadow
-    # pixels with the flat face sample; copying the slope back from an
-    # untouched sibling tab keeps those tiles identical (and shareable).
-    # New glyph pixels are never overwritten.
-    for copy in table.get("copy_original", []):
-        sx, sy = (int(v) for v in copy["from"])
-        tx, ty = (int(v) for v in copy["to"])
-        for yy in range(int(copy["height"])):
-            for xx in range(int(copy["width"])):
-                if (tx + xx, ty + yy) in drawn:
-                    raise ValueError(
-                        f"{table['file']}: copy_original would overwrite glyph ink "
-                        f"at ({tx + xx}, {ty + yy})")
-                canvas[ty + yy][tx + xx] = original_canvas[sy + yy][sx + xx]
 
     _apply_pixel_moves(canvas, table)
 

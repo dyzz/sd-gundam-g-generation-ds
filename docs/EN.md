@@ -814,7 +814,9 @@ The JP draws the number and then ターン after it, so a plain label swap read 
 digits beside 12 px letters. `build/en/turn_text.py` adds a cave that writes one string, "Turn 5",
 in the label's own cells; the stage overview on the sub screen (`SubMode6_DrawTurn` 0x0203A8C4
 and its init) and the operation info page (`OpInfo_DrawText` 0x020397D8) draw it from a fixed left
-edge. The Chinese editions keep the JP order (5回合).
+edge. In the save list ターン is part of the card picture (c34): `label_set` in image_text.json moves
+the label to the left and a second cave (`save_turn`) draws the digits, or an empty slot's "--",
+after it. The Chinese editions keep the JP order (5回合).
 
 ## Cheat page
 
@@ -830,7 +832,7 @@ addresses and re-aims each entry as a UI label site (gate `en_labels`).
 | gate | checks |
 |---|---|
 | `en_patches` | the advance BLs, row clamps and show-all counts are in place |
-| `en_turn` | the turn counter's cave and call sites (below); reads `Turn ` + 0–9, two digits fit both screens |
+| `en_turn` | the turn counter's cave and call sites (below); reads `Turn ` + 0–9, two digits fit the three screens |
 | `en_free_slots` | every English ZH-band slot was `zh_empty` in the Simplified ROM, and every one-byte code is free (re-scanned) |
 | `en_atlas_cells` | each English slot draws its cell, and its table byte is the cell's width |
 | `en_dict` | no kept text reaches a macro entry (live set recomputed from the built ROM, never larger than the Simplified ROM's); every live entry keeps its offset and bytes; every macro reads back as its phrase; English rows reference macros only |

@@ -1078,13 +1078,14 @@ def build(args, held: dict[str, dict]) -> dict:
     # the turn counter as one "Turn 5" string (build/en/turn_text.py)
     turn_prefix = plain(TT.PREFIX, False)
     turn_digits = [cell(d, False) for d in "0123456789"]
-    bad = TT.strings_fit(sum(face.width(c) for c in T.cells_of(face, TT.PREFIX, False)) + 2 * max(
+    turn_px = sum(face.width(c) for c in T.cells_of(face, TT.PREFIX, False))
+    bad = TT.strings_fit(turn_px + 2 * max(
         face.width(d) for d in "0123456789"), len(turn_prefix) // 2 + 2)
     if bad:
         raise SystemExit(f"turn counter: {bad}")
-    code, turn_text = TT.cave(RAM + cave_free, turn_prefix, turn_digits)
+    code, *turn_caves = TT.cave(RAM + cave_free, turn_prefix, turn_digits, TT.save_x(turn_px))
     arm9.b[cave_free:cave_free + len(code)] = code
-    for at, old, new in TT.sites(turn_text):
+    for at, old, new in TT.sites(*turn_caves, TT.save_x(turn_px)):
         arm9.patch(at, old, new)
     cave_free = (cave_free + len(code) + 3) & ~3
     if cave_free > CAVE_END:

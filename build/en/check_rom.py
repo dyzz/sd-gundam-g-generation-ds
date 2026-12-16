@@ -11,8 +11,8 @@ literals, the atlas cells, the stage files and the char-DB.
   en_free_slots     every English ZH-band slot was zh_empty in the Simplified ROM, and every
                     English one-byte code is drawn by no other atlas-path text
   en_atlas_cells    every English slot holds exactly the cell its letters draw
-  en_turn           the turn counter's cave and three call sites (build/en/turn_text.py); it reads
-                    "Turn " + 0..9 and two digits fit both screens
+  en_turn           the turn counter's caves and call sites (build/en/turn_text.py); it reads
+                    "Turn " + 0..9 and two digits fit the three screens
   en_dialogue_rows  every English row, macros expanded through the ROM's own dictionary,
                     reads back as its laid-out text: <= 216 px by the ROM's own advance
                     table, <= 32 codes; <= 2 rows a page; every block is in its stage file
@@ -246,13 +246,14 @@ def main(argv=None) -> int:
     n_pre = a[turn_at + 20:turn_at + 40].index(0)
     digits = [a[turn_at + 2 * k:turn_at + 2 * k + 2] for k in range(10)]
     prefix = a[turn_at + 20:turn_at + 20 + n_pre]
-    want, turn_text = TT.cave(RAM + turn_at, prefix, digits)
+    pre, dig = tokens(prefix), [tokens(d)[0] for d in digits]
+    save_x = TT.save_x(sum(map(adv, pre)))
+    want, *turn_caves = TT.cave(RAM + turn_at, prefix, digits, save_x)
     if a[turn_at:turn_at + len(want)] != want:
         fail("en_turn", f"cave at 0x{turn_at:X}")
-    for at, _old, new in TT.sites(turn_text):
+    for at, _old, new in TT.sites(*turn_caves, save_x):
         if a[at:at + len(new)] != new:
             fail("en_turn", f"call site 0x{at:X}")
-    pre, dig = tokens(prefix), [tokens(d)[0] for d in digits]
     read = "".join(cell_of.get(t, "\x00") for t in pre + dig)
     if read != TT.PREFIX + "0123456789":
         fail("en_turn", f"reads {read!r}")

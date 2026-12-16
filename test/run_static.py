@@ -70,6 +70,7 @@ in-game failure the gate protects against.
   patch_literal_safety        cave scratch in the stage buffer / caves paving live JP data
                               (audits code_patches.json AND raw_regions.json writers)
   hp_format_liveness          blank battle HP readouts (the ISSUE-6 "D4"/"/D4" paving class)
+  button_plate_residue        specks of the old lettering's shadow left beside a redrawn button label
   resource_sizes              a grown file whose tail the next loaded resource overwrites
   profile_index               profile lists out of pinyin order / stale keys after a rename
 
@@ -6168,8 +6169,57 @@ def gate_resource_sizes(rep, ctx):
                 else " match the files"))
 
 
+def gate_button_plate_residue(rep, ctx):
+    """Every atlas_graphics label table, painted with empty text, leaves no speck in the
+    lettering's colours in or beside its clear rectangles.  3b6's 出售 / 修理 slope column was
+    once copied from a JP tab that had 給's shadow in it (seen by a player, 2026-12-16)."""
+    import copy
+    from utils import static_graphics as SG
+    native = {("38d.bin", (60, 1))}                  # a stray pixel of the JP frame itself
+    bad, n = [], 0
+    saved, SG.TEXT_RENDERER = SG.TEXT_RENDERER, lambda text: [[0]] * SG.ATLAS_CELL
+    try:
+        for path in sorted((REPO / "data/zh/files/graphics").glob("*.json")):
+            table = json.loads(path.read_text(encoding="utf-8"))
+            if table.get("format") != "atlas_graphics":
+                continue
+            table = copy.deepcopy(table)
+            for key in ("expected", "expected_used_tiles"):
+                table.pop(key, None)
+            name = table["file"]
+            canvas, _ = SG.decode_index_canvas(SG.repaint_atlas_text(
+                ctx["jp_file"](name), table, atlas=b"", char_slots={}))
+            h, w = len(canvas), len(canvas[0])
+            for label in table["labels"]:
+                n += 1
+                pal = {**table.get("palette_indices", {}), **label.get("palette_indices", {})}
+                ink = {pal["stroke"], pal["shadow"], *label.get("clear_indices", ())} - {None}
+                c = label["clear"]
+                x0, x1 = max(0, c["x"] - 5), min(w, c["x"] + c["width"] + 5)
+                y0, y1 = max(0, c["y"] - 3), min(h, c["y"] + c["height"] + 3)
+                left = {(x, y) for y in range(y0, y1) for x in range(x0, x1) if canvas[y][x] in ink}
+                while left:
+                    todo = [left.pop()]
+                    speck = list(todo)
+                    while todo:
+                        x, y = todo.pop()
+                        near = {(x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)} & left
+                        left -= near
+                        todo += near
+                        speck += near
+                    # frame lines and arrows run out of the window; a speck lies inside it
+                    frame = any(x in (x0, x1 - 1) or y in (y0, y1 - 1) for x, y in speck)
+                    if not frame and len(speck) <= 30 and (name, min(speck)) not in native:
+                        bad.append(f"{name} {label['text']} {min(speck)} {len(speck)} px")
+    finally:
+        SG.TEXT_RENDERER = saved
+    rep.add("button_plate_residue", n > 0 and not bad,
+            f"{n} button labels" + ("; old ink left: " + ", ".join(bad[:8]) if bad else " clean"))
+
+
 GATES = [
     gate_audio_header,
+    gate_button_plate_residue,
     gate_profile_index,
     gate_resource_sizes,
     gate_ui_text_dispatch,
