@@ -24,6 +24,8 @@ outline, an offset shadow), so each label is redrawn as a whole:
    ``w``x``h`` and thresholded; ``slant`` shifts a row one pixel right every
    ``slant`` rows from the bottom (italics).  Placed at (``x``, ``y``), the
    skeleton's top-left ink pixel.
+   A label with ``art`` (x, y, rows of hex palette indices) has the finished pixels instead of
+   ``glyphs`` and ``layers``: 44f's slanted 击 / 擊, anti-aliased like the JP characters beside it.
 3. ``layers``: ``core`` paints the skeleton; each ``rings`` entry paints the
    ring one pixel outside everything painted so far (``conn`` 4 or 8); each
    ``shadow`` entry paints the skeleton-plus-rings shape shifted (``dx``,
@@ -137,8 +139,16 @@ def pick(v, y: int) -> int:
     return int(v)
 
 
+def art_pixels(art: dict) -> dict[tuple[int, int], int]:
+    """``art``: palette indices drawn pixel by pixel (hex digits from x, y; ``.`` is not painted)."""
+    return {(int(art["x"]) + i, int(art["y"]) + k): int(c, 16)
+            for k, row in enumerate(art["rows"]) for i, c in enumerate(row) if c != "."}
+
+
 def render(label: dict, font: Path, atlas: bytes, slots) -> dict[tuple[int, int], int]:
     """New pixels in sprite coordinates (only where a layer paints)."""
+    if "art" in label:
+        return art_pixels(label["art"])
     ink: set[tuple[int, int]] = set()
     for g in label["glyphs"]:
         rows = skeleton(g, font, atlas, slots)
@@ -420,10 +430,12 @@ def main() -> int:
     ap.add_argument("--spec", type=Path, default=SPEC)
     ap.add_argument("--out", type=Path, default=OUT_DIR)
     ap.add_argument("--edition", choices=EDITIONS, default="zh")
+    ap.add_argument("--only", nargs="+", metavar="FILE", help="write these tables only (no font "
+                    "needed when none of their glyphs is sampled from it)")
     args = ap.parse_args()
     want = json.loads(ITALIC_SPEC.read_text(encoding="utf-8"))["font"]["sha256"]
     if args.font is None:
-        if args.edition == "zh":
+        if args.edition == "zh" and not args.only:
             ap.error("--font is required for the Simplified drawings")
     elif hashlib.sha256(args.font.read_bytes()).hexdigest() != want:
         raise SystemExit(f"{args.font}: not the Noto Sans CJK SC build the specs pin")
@@ -433,6 +445,8 @@ def main() -> int:
     slots = PL.char_slots()
     sheets = []
     for name, entry in spec["files"].items():
+        if args.only and name not in args.only:
+            continue
         jp = bytes(rom.files[rom.filenames.idOf(name)])
         bank = ObjBank(jp)
         tiles = bytearray(jp)

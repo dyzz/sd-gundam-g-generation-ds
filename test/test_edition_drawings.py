@@ -38,7 +38,7 @@ class EditionDrawingsTest(unittest.TestCase):
         for name in self.specs["obj_labels"]:
             if not E.same_drawing(name, "zh-hant"):
                 for g in E.for_edition("obj_labels", name, self.entries("obj_labels", name), "zh-hant"):
-                    self.assertTrue("mask" in g or g.get("source") == "atlas", f"{name} {g['jp']}")
+                    self.assertTrue("mask" in g or g.get("source") in ("atlas", "art"), f"{name} {g['jp']}")
 
     def test_simplified_is_untouched(self):
         for spec in LISTS:

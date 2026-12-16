@@ -107,11 +107,6 @@ def main() -> int:
                 weight = {"embolden": 0.01, "threshold": 0.5} if g["zh"] == "擊" else {}
                 rows = GO.noto_mask(g["zh"], x1 - x0, y1 - y0, args.noto, {**g, **weight})
                 o.update(source="mask", mask=["".join("#" if v else "." for v in r) for r in rows])
-    # 先制攻擊: the doubled atlas cell of 擊 fills its box to the edge; a slanted Noto glyph of the
-    # JP glyph's size and weight instead
-    rows = GO.noto_mask("擊", 22, 25, args.noto, {"embolden": 0, "threshold": 0.45, "shear": 0.12})
-    doc["sprite_labels"]["44f.bin"] = [{"jp": "撃", "glyphs": [{
-        "source": "mask", "x": 22, "y": -12, "mask": ["".join("#" if v else "." for v in r) for r in rows]}]}]
     for o, lab in zip(doc["pack_menu_labels"]["488.bin"], simp["pack_menu_labels"]["files"]["488.bin"]["labels"]):
         if lab["jp"] in SMALL:
             o["draw"] = [dict(lab["draw"][0], mask=small(lab, lab["draw"][0]["mask"], args.fusion8))]

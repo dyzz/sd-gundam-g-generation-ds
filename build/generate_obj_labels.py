@@ -13,7 +13,9 @@ clear (sprite coordinates) and the glyph source:
   box-filtered to the ``core`` box (default: the JP glyph's ink box less its
   outline) and thresholded;
 * ``atlas``: the committed 12x12 runtime atlas cell (stroke pixels only);
-* ``mask``: hand-drawn rows (``#``), e.g. Fusion Pixel 8px (OFL-1.1) bitmaps.
+* ``mask``: hand-drawn rows (``#``), e.g. Fusion Pixel 8px (OFL-1.1) bitmaps;
+* ``art``: the finished pixels of the box, rows of hex palette indices (``.`` is the background):
+  426's 击, whose JP style (gradient strokes, dark lower-right shade, rim) the steps below cannot draw.
 
 The glyph is styled from the JP drawing itself: per row, the most common fill
 index of the whole drawing (``fill`` indices: everything that is not outline
@@ -157,8 +159,9 @@ def paint(bank: ObjBank, tiles: bytearray, entry: dict, g: dict, font: Path,
         pad = 1 if outline_set else 0
         cx0, cy0 = min(x for x, _ in ink) + pad, min(y for _, y in ink) + pad
         cx1, cy1 = max(x for x, _ in ink) + 1 - pad, max(y for _, y in ink) + 1 - pad
-    mask = glyph_mask(g, (cx0, cy0, cx1, cy1), font, atlas, slots)
-    if g.get("source", "noto") != "noto":  # bitmap: centred in the core box
+    art = g["art"] if g.get("source") == "art" else None
+    mask = [] if art else glyph_mask(g, (cx0, cy0, cx1, cy1), font, atlas, slots)
+    if art is None and g.get("source", "noto") != "noto":  # bitmap: centred in the core box
         mw = max((x + 1 for row in mask for x, v in enumerate(row) if v), default=0)
         cx0 += (cx1 - cx0 - mw) // 2 + int(g.get("dx", 0))
         cy0 += int(g.get("dy", 0))
@@ -202,6 +205,10 @@ def paint(bank: ObjBank, tiles: bytearray, entry: dict, g: dict, font: Path,
                     new[y][x] = order[(bx0 + x + fx + Y + fy) % len(order)]
                 else:
                     new[y][x] = nearest(shadows, Y, min(shadow_set))
+    if art:
+        if [len(r) for r in art] != [W] * H:
+            raise ValueError(f"{g['zh']}: the art does not fill its box")
+        new = [[background if c == "." else int(c, 16) for c in r] for r in art]
     keep = g.get("keep_edge", 0)
     left, right = (keep, keep) if isinstance(keep, int) else keep
     for y in range(H):
@@ -351,10 +358,12 @@ def main() -> int:
     ap.add_argument("--font", type=Path, help="NotoSansCJKsc-Regular.otf")
     ap.add_argument("--preview", type=Path, help="write a JP/ZH sheet of every changed drawing here")
     ap.add_argument("--edition", choices=EDITIONS, default="zh")
+    ap.add_argument("--only", nargs="+", metavar="FILE", help="write these tables only (no font "
+                    "needed when none of their glyphs is sampled from it)")
     args = ap.parse_args()
     want = json.loads(ITALIC_SPEC.read_text(encoding="utf-8"))["font"]["sha256"]
     if args.font is None:
-        if args.edition == "zh":
+        if args.edition == "zh" and not args.only:
             ap.error("--font is required for the Simplified drawings")
     elif hashlib.sha256(args.font.read_bytes()).hexdigest() != want:
         raise SystemExit(f"{args.font}: not the Noto Sans CJK SC build the specs pin")
@@ -364,7 +373,7 @@ def main() -> int:
     slots = PL.char_slots()
     sheets = []
     for name, entry in spec["files"].items():
-        if same_drawing(name, args.edition):
+        if same_drawing(name, args.edition) or args.only and name not in args.only:
             continue
         jp = bytes(rom.files[rom.filenames.idOf(name)])
         if entry.get("kind") == "bgres":

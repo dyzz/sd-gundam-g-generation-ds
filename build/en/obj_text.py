@@ -313,6 +313,8 @@ def build(jrom, fonts: dict[str, str]) -> tuple[dict[str, bytes], dict]:
                      "box": list(w["box"]), "core": [left, top, left + mw, top + len(mask)],
                      "source": "mask", "mask": mask, "allow_lost": w.get("allow_lost", 0),
                      "keep_edge": w.get("keep_edge", 0)}
+                if "art" in w:      # finished pixels (426's DOWN) instead of a lettered word
+                    g.update(source="art", art=w["art"])
                 style = dict(entry.get("style", {}), **w.get("style", {}))
                 G.paint(bank, tiles, {"style": style}, g, None, b"", {}, written)
             drawn.append([en, w["anims"], w["cell"], w["box"], mw, len(mask)])

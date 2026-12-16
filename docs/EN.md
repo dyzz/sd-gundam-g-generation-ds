@@ -635,7 +635,7 @@ semantic tables: 35 `atlas_graphics` (hub menus, breadcrumbs, tabs, badges, sort
 ## OBJ banners and pop-ups
 
 `build/en/obj_text.py` with `data/en/obj_labels.json` reletters eight sprite files: the phase
-banner 4a2 (PLAYER / ENEMY / ALLY / OTHER + PHASE) and TURN 4a1, the 撃破 copy 426 (DOWN!!),
+banner 4a2 (PLAYER / ENEMY / ALLY / OTHER + PHASE) and TURN 4a1, the 撃破 copy 426 (DOWN!!, finished pixels in the style of the JP !!),
 HIT! / CRITICAL!! 217, HP HEAL 313, the map pop-ups 31f (SP DOWN, MOVE LOCK, ID LOCK, MERCY,
 FULL EVADE), the hub R-tab 431 (Dev. Tree) and the status-mark plates 476 (bgres).
 

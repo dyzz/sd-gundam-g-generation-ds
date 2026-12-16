@@ -84,6 +84,7 @@ def build(jrom, fonts: dict[str, str], en426: bytes) -> tuple[dict[str, bytes], 
         for spec in en["labels"]:
             label = copy.deepcopy(entry["labels"][spec["from"]]) if "from" in spec else {}
             label.update({k: v for k, v in spec.items() if k not in ("from", "words")})
+            label.pop("art", None)      # the finished Simplified pixels (44f)
             label["glyphs"] = [_glyph(w, fonts) for w in spec["words"]]
             label["zh"] = " ".join(w["en"] for w in spec["words"])
             info = GS.paint_label(bank, tiles, label, None, b"", {}, written, usage)
