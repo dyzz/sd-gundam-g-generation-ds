@@ -206,7 +206,7 @@ Pass 2 also redraws the image text, all with `--edition zh-hant`:
 * icons (`generate_icon_glyphs.py`): 實, 單, and 萬 for the 万 badge. 間, 場 and the 艦長 badge are
   the JP drawing, and 380's badges come from the clone's 38d (戰鬥 / 地圖);
 * banners, pop-ups and titles (`generate_obj_labels.py`, `generate_sprite_labels.py`,
-  `generate_event_exp_label.py`, `generate_italic_titles.py`): 攻擊開始, 擊破!!, 爆擊!!, 等級提升,
+  `generate_event_exp_label.py`, `generate_italic_titles.py`): 攻擊開始, 爆擊!!, 等級提升,
   遊戲結束, 章節完成, 劇情EXP, 關卡通關 and the rest;
 * characters whose JP form the Simplified edition can keep but this one cannot: 勝利條件 / 敗北條件
   (4a5), 裝甲 (476, 488), 英數 / 記號 (43a) and the 萬 of the terrain legend (48a); the last two are
@@ -218,7 +218,9 @@ Simplified specs (`utils/edition.py`): the JP drawing where it already is the Tr
 come from Fusion Pixel 8px and Noto Sans CJK SC through `build/zh_hant/draw_image_masks.py`; run it
 again only when a word or a drawing changes. A build needs no extra font.
 
-Not changed: the 8 px 弾 ammo icon, whose body is too small to show 彈.
+Not changed: the 8 px 弾 ammo icon, whose body is too small to show 彈, and the 撃 of the 撃破!!
+banner (426, copied in 424 and c2c): at 14 px the 凵 of 擊 only clogs the drawing, and a glyph
+from another font does not match the red gradient of 破!!.
 
 The title and bonus menu buttons (42d) are Traditional too: `build/zh_hant/make_title_menu.py`
 draws every word from the final atlas onto the JP frames with the English builder's
