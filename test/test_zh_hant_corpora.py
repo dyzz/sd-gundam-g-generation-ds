@@ -108,6 +108,7 @@ class HongKongTest(unittest.TestCase):
     def test_names_take_the_hong_kong_form(self):
         self.assertEqual(self.hk.convert("夏亞、這裡就交給妳了", "シャア、ここは任せた"), "馬沙、這裏就交給你了")
         self.assertEqual(self.hk.convert("吉翁的鋼彈", "ジオンのガンダム"), "自護的高達")
+        self.assertEqual(self.hk.convert("是煌嗎", "キラか"), "是基拉嗎")
 
     def test_a_name_inside_another_stays(self):
         self.assertIn("加傑特", self.hk.convert("加傑特來了", "ガジェットが来た"))

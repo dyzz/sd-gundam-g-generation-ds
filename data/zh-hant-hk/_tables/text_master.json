@@ -1,5 +1,14 @@
 {
  "_about": "What build/zh_hant/import_corpus.py knows beside the text master (sdgundam-recomp content/locales/zh-Hant), in the form of data/text_master.json. revision = the master commit the corpus was last imported from. overrides = the strings that keep an NDS text of their own: master = the first 16 hex digits of the SHA-256 of the master text each stands for, why = the limit that forces it.",
- "revision": "cd12e90aeb9a77e0f510c47873b30dd1f5b18793",
- "overrides": []
+ "revision": "98b253d048fae7b115514a5106024f3265c1b01a",
+ "overrides": [
+  {
+   "surface": "bio-char",
+   "file": "character_bios",
+   "key": "index=143",
+   "text": "「我真正的心意會保護你……」在海利歐波利斯殖民衞星與基拉同年級的少女。15歲、典型的千金大小姐、是自然人。她被捲入札多的G奪取作戰、與基拉等人一起逃到大天使號上避難。\\p後來父親在札多的攻擊中死在她眼前、她為了復仇而投身軍隊、甚至不惜欺騙自己的感情與基拉交往。她這麼做、是期盼身為新人類的基拉為了保護自己而戰、並且戰死。\\p之後、她感受到基拉的温柔、逐漸被他吸引、命運卻拆散了兩人。她被克魯澤擄走、隨後被迫帶着N干擾消除器的數據、由娜塔爾指揮的主天使號收容。\\p一路歷經波折的她、最後在撤離主天使號時遭克魯澤擊中、年輕的生命就此殞落、而這一幕就發生在試圖救她的基拉眼前。直到生命終結、她的靈魂才終於與基拉相互理解……",
+   "master": "4278429e7c021265",
+   "why": "港译「基拉」比「煌」多一字，超过人物小传 580 字节的加载缓冲"
+  }
+ ]
 }

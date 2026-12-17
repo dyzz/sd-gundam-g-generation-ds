@@ -34,7 +34,8 @@ OWN = [("妳", "你"), ("身分", "身份"), ("智慧槍", "智能槍")]
 NOT_HERE = {"智慧", "訊息"}
 # names settled by hand: Japanese -> (Taiwan, Hong Kong) form
 HAND = {"インコム": ("有線感應砲", "有線浮游砲"), "ザク・マシンガン改": ("薩克機槍改", "渣古機槍改"),
-        "シロー": ("士郎", "斯羅"), "サイコミュ": ("腦波傳導", "精神感應")}
+        "シロー": ("士郎", "斯羅"), "サイコミュ": ("腦波傳導", "精神感應"),
+        "アムロ…レイ": ("阿姆羅……雷", "阿寶……尼爾"), "キ、ラ……？": ("……煌……？", "……基、拉……？")}
 # short names no other word of this game's text holds: taken where the Japanese says something else, too
 ALWAYS = {"吉翁", "幽谷", "幻痛", "多門", "希洛", "夏亞", "卡多", "士郎", "亞贊", "諾茵", "瑪琉", "村雨", "火州", "艾娜", "傑特", "普露"}
 OTHERS = ("加傑特",)          # names that hold one of them
@@ -103,7 +104,7 @@ def build(srw64: Path, srwz: Path) -> dict:
 
     def add(tw: str, hk: str, ja: str, source: str) -> None:
         tw, hk = M.to_nds(tw).replace(" ", ""), fix(hk)
-        if ja in SKIP or len(tw) < 2 and ja != "フォウ":          # 雷, 班 … are ordinary words
+        if ja in SKIP or len(tw) < 2 and ja not in ("フォウ", "キラ"):     # 雷, 班 … are ordinary words
             return
         if tw.translate(forms) != hk:
             rows.setdefault((tw, plain(ja)), {"tw": tw, "hk": hk, "ja": ja, "source": source})
