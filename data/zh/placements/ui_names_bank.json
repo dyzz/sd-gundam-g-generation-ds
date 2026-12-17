@@ -12,32 +12,32 @@
   {
    "offset": "0x5",
    "text": "运动",
-   "payload_hex": "ec10e89800"
+   "payload_hex": "ec6ae8a900"
   },
   {
    "offset": "0xA",
    "text": "移动",
-   "payload_hex": "eb2be89800"
+   "payload_hex": "ebf1e8a900"
   },
   {
    "offset": "0x16",
    "text": "鲸鱼",
-   "payload_hex": "e522e52000"
+   "payload_hex": "e527e52500"
   },
   {
    "offset": "0x1B",
    "text": "热能鞭",
-   "payload_hex": "e2e9e3dee50300"
+   "payload_hex": "e2e9e3dee50800"
   },
   {
    "offset": "0x22",
    "text": "神之斩",
-   "payload_hex": "e2c2e06ee24a00"
+   "payload_hex": "e2c2e06ee24b00"
   },
   {
    "offset": "0x29",
    "text": "热能扇",
-   "payload_hex": "e2e9e3dee1f800"
+   "payload_hex": "e2e9e3dee1f700"
   },
   {
    "offset": "0x30",
@@ -47,17 +47,17 @@
   {
    "offset": "0x37",
    "text": "钩爪",
-   "payload_hex": "e4bce2ed000000"
+   "payload_hex": "e4c1e2ed000000"
   },
   {
    "offset": "0x3E",
    "text": "反应",
-   "payload_hex": "e8bce98500"
+   "payload_hex": "e8d4e9da00"
   },
   {
    "offset": "0x43",
    "text": "指挥",
-   "payload_hex": "e9e4e9e700"
+   "payload_hex": "ea57ea5d00"
   },
   {
    "offset": "0x48",
@@ -77,7 +77,7 @@
   {
    "offset": "0x6B",
    "text": "全队完全回复",
-   "payload_hex": "b7e4e1e181b788e15c00000000"
+   "payload_hex": "b7e4e6e181b788e15e00000000"
   },
   {
    "offset": "0x78",
@@ -112,22 +112,22 @@
   {
    "offset": "0xC6",
    "text": "特殊防御无效",
-   "payload_hex": "e3c3e25ae46be1cce24ce23d00"
+   "payload_hex": "e3c3e25ae46be1cce24ee23e00"
   },
   {
    "offset": "0xD3",
    "text": "特防无效＋暴击",
-   "payload_hex": "e3c3e46be24ce23de071e467e0e500"
+   "payload_hex": "e3c3e46be24ee23ee071e467e0e500"
   },
   {
    "offset": "0xE2",
    "text": "{SLOT:238}{SLOT:244}回复{SLOT:227}{SLOT:225}{SLOT:2022}",
-   "payload_hex": "e00ee01488e15ce003e001e7060000"
+   "payload_hex": "e00ee01488e15ee003e001e7060000"
   },
   {
    "offset": "0xF1",
    "text": "敌战斗力减少",
-   "payload_hex": "e23ee1f2e6a4d5e0dbad000000"
+   "payload_hex": "e23fe1f2e6a4d5e0dbad000000"
   },
   {
    "offset": "0xFE",
@@ -162,42 +162,42 @@
   {
    "offset": "0x148",
    "text": "敌命中减少",
-   "payload_hex": "e23ee486bce0dbad000000"
+   "payload_hex": "e23fe486bce0dbad000000"
   },
   {
    "offset": "0x153",
    "text": "敌防御力减少",
-   "payload_hex": "e23ee46be1ccd5e0dbad000000"
+   "payload_hex": "e23fe46be1ccd5e0dbad000000"
   },
   {
    "offset": "0x160",
    "text": "指挥范围装甲{SLOT:2034}",
-   "payload_hex": "e236e21be3d9e13ae31ee1e8e71200"
+   "payload_hex": "e236e21de3d8e13ce31ee1e8e71200"
   },
   {
    "offset": "0x16F",
    "text": "指挥范围回避{SLOT:2034}",
-   "payload_hex": "e236e21be3d9e13a88c5e712000000"
+   "payload_hex": "e236e21de3d8e13c88c5e712000000"
   },
   {
    "offset": "0x17E",
    "text": "指挥范围{SLOT:238}{SLOT:244}回复",
-   "payload_hex": "e236e21be3d9e13ae00ee01488e15c0000"
+   "payload_hex": "e236e21de3d8e13ce00ee01488e15e0000"
   },
   {
    "offset": "0x18F",
    "text": "指挥范围攻击力{SLOT:2034}",
-   "payload_hex": "e236e21be3d9e13a9ae0e5d5e712000000"
+   "payload_hex": "e236e21de3d8e13c9ae0e5d5e712000000"
   },
   {
    "offset": "0x1A0",
    "text": "全队防御力{SLOT:2034}",
-   "payload_hex": "b7e4e1e46be1ccd5e712000000"
+   "payload_hex": "b7e4e6e46be1ccd5e712000000"
   },
   {
    "offset": "0x1AD",
    "text": "我军{SLOT:238}{SLOT:244}回复",
-   "payload_hex": "87e0d0e00ee01488e15c000000"
+   "payload_hex": "87e0d0e00ee01488e15e000000"
   },
   {
    "offset": "0x1BA",
@@ -207,7 +207,7 @@
   {
    "offset": "0x1C3",
    "text": "全队命中上升",
-   "payload_hex": "b7e4e1e486bcaee0fc00000000"
+   "payload_hex": "b7e4e6e486bcaee0fc00000000"
   },
   {
    "offset": "0x1D0",
@@ -237,12 +237,12 @@
   {
    "offset": "0x215",
    "text": "全队回避上升",
-   "payload_hex": "b7e4e188c5aee0fc0000000000"
+   "payload_hex": "b7e4e688c5aee0fc0000000000"
   },
   {
    "offset": "0x222",
    "text": "全队{SLOT:238}{SLOT:244}回复",
-   "payload_hex": "b7e4e1e00ee01488e15c000000"
+   "payload_hex": "b7e4e6e00ee01488e15e000000"
   },
   {
    "offset": "0x22F",
@@ -252,7 +252,7 @@
   {
    "offset": "0x23E",
    "text": "{SLOT:238}{SLOT:244}完全回复",
-   "payload_hex": "e00ee014e181b788e15c000000"
+   "payload_hex": "e00ee014e181b788e15e000000"
   },
   {
    "offset": "0x24B",
@@ -262,12 +262,12 @@
   {
    "offset": "0x25C",
    "text": "暴击＋装甲无效",
-   "payload_hex": "e467e0e5e071e31ee1e8e24ce23d00"
+   "payload_hex": "e467e0e5e071e31ee1e8e24ee23e00"
   },
   {
    "offset": "0x26B",
    "text": "掩护友军",
-   "payload_hex": "e225e20be4a9e0d000"
+   "payload_hex": "e228e20ce4a9e0d000"
   },
   {
    "offset": "0x274",
@@ -282,7 +282,7 @@
   {
    "offset": "0x28A",
    "text": "芙蕾的守护",
-   "payload_hex": "e3d3e404e38ee259e20b00"
+   "payload_hex": "e3d0e404e38ee259e20c00"
   },
   {
    "offset": "0x295",
@@ -297,7 +297,7 @@
   {
    "offset": "0x2AD",
    "text": "全队战斗力{SLOT:2034}",
-   "payload_hex": "b7e4e1e1f2e6a4d5e712000000"
+   "payload_hex": "b7e4e6e1f2e6a4d5e712000000"
   },
   {
    "offset": "0x2BA",
@@ -307,7 +307,7 @@
   {
    "offset": "0x2C9",
    "text": "敌威力减少",
-   "payload_hex": "e23ee088d5e0dbad000000"
+   "payload_hex": "e23fe088d5e0dbad000000"
   },
   {
    "offset": "0x2D4",
@@ -322,12 +322,12 @@
   {
    "offset": "0x2F0",
    "text": "威力{SLOT:2034}＋装甲无效",
-   "payload_hex": "e088d5e712e071e31ee1e8e24ce23d0000"
+   "payload_hex": "e088d5e712e071e31ee1e8e24ee23e0000"
   },
   {
    "offset": "0x301",
    "text": "威力{SLOT:2034}＋特防无效",
-   "payload_hex": "e088d5e712e071e3c3e46be24ce23d0000"
+   "payload_hex": "e088d5e712e071e3c3e46be24ee23e0000"
   },
   {
    "offset": "0x312",
@@ -337,7 +337,7 @@
   {
    "offset": "0x321",
    "text": "攻击{SLOT:2034}＋装甲无效",
-   "payload_hex": "9ae0e5e712e071e31ee1e8e24ce23d0000"
+   "payload_hex": "9ae0e5e712e071e31ee1e8e24ee23e0000"
   },
   {
    "offset": "0x332",
@@ -357,22 +357,22 @@
   {
    "offset": "0x35D",
    "text": "伤害减轻",
-   "payload_hex": "e0a3e0e4e0dbe48c00"
+   "payload_hex": "e0a3e0e4e0dbe49100"
   },
   {
    "offset": "0x366",
    "text": "攻击{SLOT:2034}＋特防无效",
-   "payload_hex": "9ae0e5e712e071e3c3e46be24ce23d0000"
+   "payload_hex": "9ae0e5e712e071e3c3e46be24ee23e0000"
   },
   {
    "offset": "0x377",
    "text": "敌攻击力减少",
-   "payload_hex": "e23e9ae0e5d5e0dbad00000000"
+   "payload_hex": "e23f9ae0e5d5e0dbad00000000"
   },
   {
    "offset": "0x384",
    "text": "全队攻击力{SLOT:2034}",
-   "payload_hex": "b7e4e19ae0e5d5e71200000000"
+   "payload_hex": "b7e4e69ae0e5d5e71200000000"
   },
   {
    "offset": "0x391",
@@ -382,12 +382,12 @@
   {
    "offset": "0x3A2",
    "text": "敌反应减少",
-   "payload_hex": "e23ee3fee0b5e0dbad0000"
+   "payload_hex": "e23fe3fee0b5e0dbad0000"
   },
   {
    "offset": "0x3AD",
-   "text": "ID封印＋暴击",
-   "payload_hex": "0605e436e095e071e467e0e5000000"
+   "text": "ID封＋暴击",
+   "payload_hex": "0605e436e071e467e0e50000000000"
   },
   {
    "offset": "0x3BC",
@@ -417,7 +417,7 @@
   {
    "offset": "0x407",
    "text": "全队S{SLOT:244}回复",
-   "payload_hex": "b7e4e108e01488e15c00000000"
+   "payload_hex": "b7e4e608e01488e15e00000000"
   },
   {
    "offset": "0x414",
@@ -432,7 +432,7 @@
   {
    "offset": "0x426",
    "text": "指挥范围防御力{SLOT:2034}",
-   "payload_hex": "e236e21be3d9e13ae46be1ccd5e7120000"
+   "payload_hex": "e236e21de3d8e13ce46be1ccd5e7120000"
   },
   {
    "offset": "0x437",
@@ -442,7 +442,7 @@
   {
    "offset": "0x446",
    "text": "微波接收",
-   "payload_hex": "e1c4e3e2b3e23c0000"
+   "payload_hex": "e1c4e3e2b3e23d0000"
   },
   {
    "offset": "0x44F",
@@ -452,17 +452,17 @@
   {
    "offset": "0x460",
    "text": "指挥范围战斗力{SLOT:2034}",
-   "payload_hex": "e236e21be3d9e13ae1f2e6a4d5e7120000"
+   "payload_hex": "e236e21de3d8e13ce1f2e6a4d5e7120000"
   },
   {
    "offset": "0x471",
    "text": "明镜止水之境",
-   "payload_hex": "e487e4d4e238e2cfe06ee15d00"
+   "payload_hex": "e487e4dae238e2cfe06ee15d00"
   },
   {
    "offset": "0x47E",
    "text": "舍身攻击",
-   "payload_hex": "e3cae2c49ae0e50000"
+   "payload_hex": "e3c9e2c49ae0e50000"
   },
   {
    "offset": "0x487",
@@ -491,18 +491,18 @@
   },
   {
    "offset": "0x4D2",
-   "text": "ID封印＋先制",
-   "payload_hex": "0605e436e095e071b4e2d800000000"
+   "text": "ID封＋先制",
+   "payload_hex": "0605e436e071b4e2d8000000000000"
   },
   {
    "offset": "0x4E1",
    "text": "全队威力上升",
-   "payload_hex": "b7e4e1e088d5aee0fc00000000"
+   "payload_hex": "b7e4e6e088d5aee0fc00000000"
   },
   {
    "offset": "0x4EE",
    "text": "敌回避减少",
-   "payload_hex": "e23e88c5e0dbad00000000"
+   "payload_hex": "e23f88c5e0dbad00000000"
   },
   {
    "offset": "0x4F9",
@@ -512,32 +512,32 @@
   {
    "offset": "0x50A",
    "text": "威力{SLOT:2034}＋防御无效",
-   "payload_hex": "e088d5e712e071e46be1cce24ce23d0000"
+   "payload_hex": "e088d5e712e071e46be1cce24ee23e0000"
   },
   {
    "offset": "0x51B",
    "text": "我军{SLOT:238}{SLOT:244}完全回复",
-   "payload_hex": "87e0d0e00ee014e181b788e15c00000000"
+   "payload_hex": "87e0d0e00ee014e181b788e15e00000000"
   },
   {
    "offset": "0x52C",
-   "text": "散开ID行动封印",
-   "payload_hex": "a0e1b406059be0f5e436e0950000000000"
+   "text": "散开／ID／行动封",
+   "payload_hex": "a0e1b4e06b0605e06b9be0f5e436000000"
   },
   {
    "offset": "0x546",
    "text": "攻击{SLOT:2034}&装甲无效",
-   "payload_hex": "9ae0e5e712e073e31ee1e8e24ce23d0000"
+   "payload_hex": "9ae0e5e712e073e31ee1e8e24ee23e0000"
   },
   {
    "offset": "0x560",
    "text": "我军S{SLOT:244}完全回复",
-   "payload_hex": "87e0d008e014e181b788e15c0000000000"
+   "payload_hex": "87e0d008e014e181b788e15e0000000000"
   },
   {
    "offset": "0x571",
    "text": "敌防御减少",
-   "payload_hex": "e23ee46be1cce0dbad0000"
+   "payload_hex": "e23fe46be1cce0dbad0000"
   },
   {
    "offset": "0x57C",
@@ -547,17 +547,17 @@
   {
    "offset": "0x58D",
    "text": "指挥范围命中{SLOT:2034}",
-   "payload_hex": "e236e21be3d9e13ae486bce7120000"
+   "payload_hex": "e236e21de3d8e13ce486bce7120000"
   },
   {
    "offset": "0x59C",
    "text": "威力{SLOT:2034}&特防无效",
-   "payload_hex": "e088d5e712e073e3c3e46be24ce23d0000"
+   "payload_hex": "e088d5e712e073e3c3e46be24ee23e0000"
   },
   {
    "offset": "0x5AD",
    "text": "暴击＋特防无效",
-   "payload_hex": "e467e0e5e071e3c3e46be24ce23d00"
+   "payload_hex": "e467e0e5e071e3c3e46be24ee23e00"
   },
   {
    "offset": "0x5BC",
@@ -607,7 +607,7 @@
   {
    "offset": "0x63B",
    "text": "命中{SLOT:2034}＋特防无效",
-   "payload_hex": "e486bce712e071e3c3e46be24ce23d0000"
+   "payload_hex": "e486bce712e071e3c3e46be24ee23e0000"
   },
   {
    "offset": "0x64C",
@@ -616,8 +616,8 @@
   },
   {
    "offset": "0x651",
-   "text": "防御无效完全回避",
-   "payload_hex": "e46be1cce24ce23de181b788c500000000"
+   "text": "防御无效＋完全回避",
+   "payload_hex": "e46be1cce24ee23ee071e181b788c50000"
   },
   {
    "offset": "0x662",
@@ -632,111 +632,111 @@
   {
    "offset": "0x682",
    "text": "{SLOT:238}{SLOT:244}回复&防御{SLOT:2034}",
-   "payload_hex": "e00ee01488e15ce073e46be1cce7120000"
+   "payload_hex": "e00ee01488e15ee073e46be1cce7120000"
   },
   {
    "offset": "0x693",
    "text": "指挥范围威力{SLOT:2034}",
-   "payload_hex": "e236e21be3d9e13ae088d5e7120000"
+   "payload_hex": "e236e21de3d8e13ce088d5e7120000"
   },
   {
    "offset": "0x6A2",
    "text": "{SLOT:238}{SLOT:244}回复2{SLOT:227}{SLOT:2022}",
-   "payload_hex": "e00ee01488e15c03e003e706000000"
+   "payload_hex": "e00ee01488e15e03e003e706000000"
   },
   {
    "offset": "0x6B1",
    "text": "命中{SLOT:2034}&装甲无效",
-   "payload_hex": "e486bce712e073e31ee1e8e24ce23d0000"
+   "payload_hex": "e486bce712e073e31ee1e8e24ee23e0000"
   },
   {
    "offset": "0x6C4",
    "text": "将机体变换为{00}{03}扎古系列机体{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e292e262b8e10be21ee0580003e1f9e532e192e4e8e262b80003000300030003",
+   "payload_hex": "e292e262b8e10be220e0580003e1f8e532e192e4e8e262b80003000300030003",
    "source": "hangar/part_captions.json#0"
   },
   {
    "offset": "0x6E4",
    "text": "将机体变换为{00}{03}大魔系列机体{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e292e262b8e10be21ee0580003bae46fe192e4e8e262b80003000300030003",
+   "payload_hex": "e292e262b8e10be220e0580003bae46fe192e4e8e262b80003000300030003",
    "source": "hangar/part_captions.json#1"
   },
   {
    "offset": "0x703",
    "text": "将机体变换为{00}{03}勇士系列机体{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e292e262b8e10be21ee0580003e4a8a1e192e4e8e262b80003000300030003",
+   "payload_hex": "e292e262b8e10be220e0580003e4a8a1e192e4e8e262b80003000300030003",
    "source": "hangar/part_captions.json#2"
   },
   {
    "offset": "0x722",
    "text": "可将机体变换为{00}{03}艾尔美斯系机体{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e0c5e292e262b8e10be21ee0580003e3cfe18de416e24be192e262b80003000300030003",
+   "payload_hex": "e0c5e292e262b8e10be220e0580003e3cee18de416e24ce192e262b80003000300030003",
    "source": "hangar/part_captions.json#3"
   },
   {
    "offset": "0x746",
    "text": "将机体变换为{00}{03}高扎古系机体{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e292e262b8e10be21ee0580003e1efe1f9e532e192e262b80003000300030003",
+   "payload_hex": "e292e262b8e10be220e0580003e1efe1f8e532e192e262b80003000300030003",
    "source": "hangar/part_captions.json#4"
   },
   {
    "offset": "0x766",
    "text": "可将机体变换为{00}{03}精神感应高达系{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e0c5e292e262b8e10be21ee0580003e2e1e2c2e102e0b5e1efe494e1920003000300030003",
+   "payload_hex": "e0c5e292e262b8e10be220e0580003e2e1e2c2e102e0b5e1efe497e1920003000300030003",
    "source": "hangar/part_captions.json#5"
   },
   {
    "offset": "0x78B",
    "text": "将机体变换为{00}{03}吉姆系列机体{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e292e262b8e10be21ee0580003e111e16ee192e4e8e262b80003000300030003",
+   "payload_hex": "e292e262b8e10be220e0580003e111e16ee192e4e8e262b80003000300030003",
    "source": "hangar/part_captions.json#6"
   },
   {
    "offset": "0x7AB",
    "text": "将机体变换为{00}{03}高达系列机体{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e292e262b8e10be21ee0580003e1efe494e192e4e8e262b80003000300030003",
+   "payload_hex": "e292e262b8e10be220e0580003e1efe497e192e4e8e262b80003000300030003",
    "source": "hangar/part_captions.json#7"
   },
   {
    "offset": "0x7CB",
    "text": "将机体变换为{00}{03}GP系列机体{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e292e262b8e10be21ee0580003e00de014e192e4e8e262b80003000300030003",
+   "payload_hex": "e292e262b8e10be220e0580003e00de014e192e4e8e262b80003000300030003",
    "source": "hangar/part_captions.json#8"
   },
   {
    "offset": "0x7EB",
    "text": "可将机体变换为{00}{03}里克·迪亚斯系{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e0c5e292e262b8e10be21ee0580003e4b9e1f3dbe4a1e07ce24be1920003000300030003",
+   "payload_hex": "e0c5e292e262b8e10be220e0580003e4bde1f3dbe4a4e07ce24ce1920003000300030003",
    "source": "hangar/part_captions.json#9"
   },
   {
    "offset": "0x80F",
    "text": "将机体变换为{00}{03}大型机动装甲{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e292e262b8e10be21ee0580003bae18ae262e0f5e31ee1e80003000300030003",
+   "payload_hex": "e292e262b8e10be220e0580003bae18ae262e0f5e31ee1e80003000300030003",
    "source": "hangar/part_captions.json#10"
   },
   {
    "offset": "0x82F",
    "text": "将机体变换为{00}{03}加撒系列机体{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e292e262b8e10be21ee0580003e0c4e232e192e4e8e262b80003000300030003",
+   "payload_hex": "e292e262b8e10be220e0580003e0c4e234e192e4e8e262b80003000300030003",
    "source": "hangar/part_captions.json#11"
   },
   {
    "offset": "0x84F",
    "text": "可将机体变换为{00}{03}木星号制的MS{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e0c5e292e262b8e10be21ee0580003cfb1e1f0e2d8e38e07080003000300030003",
+   "payload_hex": "e0c5e292e262b8e10be220e0580003cfb1e1f0e2d8e38e07080003000300030003",
    "source": "hangar/part_captions.json#12"
   },
   {
    "offset": "0x870",
    "text": "将机体变换为{00}{03}陶拉斯系机体{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e292e262b8e10be21ee0580003e4efe20ee24be192e262b80003000300030003",
+   "payload_hex": "e292e262b8e10be220e0580003e4f5e210e24ce192e262b80003000300030003",
    "source": "hangar/part_captions.json#13"
   },
   {
    "offset": "0x890",
    "text": "将机体变换为{00}{03}金恩系列机体{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e292e262b8e10be21ee0580003e177e1d9e192e4e8e262b80003000300030003",
+   "payload_hex": "e292e262b8e10be220e0580003e177e1d9e192e4e8e262b80003000300030003",
    "source": "hangar/part_captions.json#14"
   },
   {
@@ -748,13 +748,13 @@
   {
    "offset": "0x8E1",
    "text": "改造用的高品质部件{00}{03}可大幅提升机体品质{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e0dde326d3e38ee1efe589e45ac7e1a20003e0c5bae43ae38be0fce262b8e589e45a0003000300030003",
+   "payload_hex": "e0dde326d3e38ee1efe589e460c7e1a20003e0c5bae43ae38be0fce262b8e589e4600003000300030003",
    "source": "hangar/part_captions.json#16"
   },
   {
    "offset": "0x90B",
    "text": "改造用的高级部件{00}{03}使中坚机体再发展{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e0dde326d3e38ee1efe374c7e1a20003e229bce148e262b8e206e10ae3950003000300030003",
+   "payload_hex": "e0dde326d3e38ee1efe373c7e1a20003e229bce14ae262b8e206e10ae3950003000300030003",
    "source": "hangar/part_captions.json#17"
   },
   {
@@ -766,13 +766,13 @@
   {
    "offset": "0x95B",
    "text": "改造用的最高级部件{00}{03}用于系统的最终阶段{00}{03}使机体发展为最终型{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e0dde326d3e38ee207e1efe374c7e1a20003d3e07ae192e38fe38ee207e382e4e6e3590003e229e262b8e10ae395e058e207e382e18a000300030003",
+   "payload_hex": "e0dde326d3e38ee207e1efe373c7e1a20003d3e07ae192e38de38ee207e37fe4ede3590003e229e262b8e10ae395e058e207e37fe18a000300030003",
    "source": "hangar/part_captions.json#19"
   },
   {
    "offset": "0x997",
    "text": "高达MkⅡ等采用的{00}{03}高柔性的MS用骨架{00}{03}用于开发次世代MS{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e1efe49407e028e533e3b3e4b8d3e38e0003e1efe64be2dae38e0708d3e51de2710003d3e07ae1b4e10ae243e2d5e3440708000300030003",
+   "payload_hex": "e1efe49707e028e53be3b3e4bcd3e38e0003e1efe64be2dae38e0708d3e522e2710003d3e07ae1b4e10ae243e2d5e3440708000300030003",
    "source": "hangar/part_captions.json#20"
   },
   {
@@ -784,31 +784,31 @@
   {
    "offset": "0xA05",
    "text": "Z高达、铁奥等搭载的{00}{03}简易精神感应装置{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e01de1efe4947ae4bee0b3e3b3e3afe48fe38e0003e36ce08ae2e1e2c2e102e0b5e31ee3600003000300030003",
+   "payload_hex": "e01de1efe4977ae4c3e0b3e3b3e3afe492e38e0003e36ce08ae2e1e2c2e102e0b5e31ee3600003000300030003",
    "source": "hangar/part_captions.json#22"
   },
   {
    "offset": "0xA32",
    "text": "ν高达、沙扎比等{00}{03}所采用的结构材料{00}{03}在金属粒子层面上{00}{03}内含精神感应装置{00}{03}{00}{03}",
-   "payload_hex": "e6fce1efe4947ae2a9e1f9e40de3b30003e285e4b8d3e38ee385e26be5d3e60b0003e212e177e32fe4d1e231e195e48dae0003e3cbe112e2e1e2c2e102e0b5e31ee36000030003",
+   "payload_hex": "e6fce1efe4977ae2a9e1f8e40de3b30003e285e4bcd3e38ee383e26be5d3e60b0003e212e177e32fe4d1e231e195e48dae0003e3cbe112e2e1e2c2e102e0b5e31ee36000030003",
    "source": "hangar/part_captions.json#23"
   },
   {
    "offset": "0xA79",
    "text": "F91的有机计算机{00}{03}仿照大脑的结构而成{00}{03}能发挥出高度追随性{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e00ce00702e38ee4aae262e424e224e2620003e09ce29cbae3c6e38ee385e26be3abe2db0003e3dee10ae21babe1efe3a3e380e2d2e2da000300030003",
+   "payload_hex": "e00ce00702e38ee4aae262e425e224e2620003e09ce29cbae3c0e38ee383e26be3a9e2db0003e3dee10ae21dabe1efe3a3e380e2d2e2da000300030003",
    "source": "hangar/part_captions.json#24"
   },
   {
    "offset": "0xAB6",
    "text": "在机体周围形成力场{00}{03}偏转光束的防御兵器{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e212e262b8e265e13ae18be2dbd5e13f0003e0bce488e1d2e32ae38ee46be1ccc9e11c0003000300030003",
+   "payload_hex": "e212e262b8e265e13ce18be2dbd5e1410003e0bce48ce1d2e32ae38ee46be1ccc9e11c0003000300030003",
    "source": "hangar/part_captions.json#25"
   },
   {
    "offset": "0xAE1",
    "text": "高达MkⅤ实用化的{00}{03}精神感应装置可以让{00}{03}旧人类全方位攻击{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e1efe49407e028e019e184d3e0c1e38e0003e2e1e2c2e102e0b5e31ee360e0c5e083e4290003e14eb0e36fb7cbe0859ae0e5000300030003",
+   "payload_hex": "e1efe49707e028e019e184d3e0c1e38e0003e2e1e2c2e102e0b5e31ee360e0c5e083e42c0003e14eb0e36fb7cbe0859ae0e5000300030003",
    "source": "hangar/part_captions.json#26"
   },
   {
@@ -820,19 +820,19 @@
   {
    "offset": "0xB52",
    "text": "宇宙用的高出力推进器{00}{03}用于开发宇宙战用MS{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e09de36ad3e38ee1efabd5e2cee49ae11c0003d3e07ae1b4e10ae09de36ae1f2d307080003000300030003",
+   "payload_hex": "e09de36ad3e38ee1efabd5e2cee49fe11c0003d3e07ae1b4e10ae09de36ae1f2d307080003000300030003",
    "source": "hangar/part_captions.json#28"
   },
   {
    "offset": "0xB7D",
    "text": "超级高达、超级迪亚斯{00}{03}所用的强化部件{00}{03}{00}{03}{00}{03}{00}{03}",
-   "payload_hex": "e378e374e1efe4947ae378e374e4a1e07ce24b0003e285d3e38ee1bce0c1c7e1a20003000300030003",
+   "payload_hex": "e378e373e1efe4977ae378e373e4a4e07ce24c0003e285d3e38ee1bce0c1c7e1a20003000300030003",
    "source": "hangar/part_captions.json#29"
   },
   {
    "offset": "0xEC4",
    "text": "1da.bin record 0",
-   "payload_hex": "e3d9e13ae6f8e139e4e1000301017da7e2c4e083e0e37e0003e486bce4cce071e003e706000388c5e4cce071e003e70600039ae0e5d5e071e003e7060003e285e260e0a3e0e4e0dbe48ce003e7060003",
+   "payload_hex": "e3d8e13ce6f8e13be4e6000301017da7e2c4e083e0e37e0003e486bce4cce071e003e706000388c5e4cce071e003e70600039ae0e5d5e071e003e7060003e285e260e0a3e0e4e0dbe491e003e7060003",
    "source": "battle/ability_cards.json#0"
   },
   {
@@ -850,91 +850,91 @@
   {
    "offset": "0xFA8",
    "text": "1da.bin record 107",
-   "payload_hex": "a7e2c4fb5e0003e1eee23983e3fde083857ae1f10003e4e7e16ee39ce38efb5e0003e1eee23983e3fde08385e24e0003e6fce1efe494e38e0003e2c1e2ded5e4d9e411e0d7e45e0003",
+   "payload_hex": "a7e2c4fb5e0003e1eee23983e3fde083857ae1f10003e4efe16ee39be38efb5e0003e1eee23983e3fde08385e24f0003e6fce1efe497e38e0003e2c1e2ded5e4d9e411e0d7e45e0003",
    "source": "battle/ability_cards.json#107"
   },
   {
    "offset": "0xFF4",
    "text": "1da.bin record 118",
-   "payload_hex": "87e0d0e1d0e0a3e0e40003e378e495e003e2f97ae1f10003a7e2c4fb5e0003e1eee239e005e2dbe08385e24e0003bae0c7e38eb2e486e06ed50003e2a2e26de07af65c0003",
+   "payload_hex": "87e0d0e1d0e0a3e0e40003e378e498e003e2f97ae1f10003a7e2c4fb5e0003e1eee239e005e2dbe08385e24f0003bae0c7e38eb2e486e06ed50003e2a2e26de07af65c0003",
    "source": "battle/ability_cards.json#118"
   },
   {
    "offset": "0x103C",
    "text": "1da.bin record 120",
-   "payload_hex": "87e0d0e1d0e0a3e0e40003e378e495e005e2f97ae1f10003a7e2c4fb5e0003e1eee239e005e2dbe08385e24e0003e379e448e262e5bd0003e0f7e2dae0c17ae3ded5e158ba0003",
+   "payload_hex": "87e0d0e1d0e0a3e0e40003e378e498e005e2f97ae1f10003a7e2c4fb5e0003e1eee239e005e2dbe08385e24f0003e377e448e262e5bd0003e0f7e2dae0c17ae3ded5e15aba0003",
    "source": "battle/ability_cards.json#120"
   },
   {
    "offset": "0x1084",
    "text": "1db.bin record 54",
-   "payload_hex": "e188e555e6f8b7e4e10003e242e391e6f802889c0003f5bfe4cce071fb5de7060003f032e4cce071fb5de70600039ae0e5d5e071fb5de7060003",
+   "payload_hex": "e188e555e6f8b7e4e60003e242e390e6f802889c0003f5bfe4cce071fb5de7060003f032e4cce071fb5de70600039ae0e5d5e071fb5de7060003",
    "source": "battle/command_effects.json#54"
   },
   {
    "offset": "0x10C0",
    "text": "1db.bin record 58",
-   "payload_hex": "e188e555e6f8e236e21be3d9e13ab7e11f0003e242e391e6f802889c0003f5bfe4cce071fb5de7060003f032e4cce071fb5de70600039ae0e5d5e071fb5de706000300",
+   "payload_hex": "e188e555e6f8e236e21de3d8e13cb7e11f0003e242e390e6f802889c0003f5bfe4cce071fb5de7060003f032e4cce071fb5de70600039ae0e5d5e071fb5de706000300",
    "source": "battle/command_effects.json#58"
   },
   {
    "offset": "0x1104",
    "text": "1db.bin record 100",
-   "payload_hex": "e188e555e6f8b7e4e10003e242e391e6f802889c0003e486bcdb88c5db9ae0e50003e071fb5de70601e31ee1e8e071030003f170e071fb5d000300",
+   "payload_hex": "e188e555e6f8b7e4e60003e242e390e6f802889c0003e486bcdb88c5db9ae0e50003e071fb5de70601e31ee1e8e071030003f170e071fb5d000300",
    "source": "battle/command_effects.json#100"
   },
   {
    "offset": "0x1140",
    "text": "1db.bin record 104",
-   "payload_hex": "e188e555e6f8e236e21be3d9e13ab7e11f0003e242e391e6f802889c0003e486bce4cce071fb5de70600039ae0e5d5e071fb5de7060003f3e8e07103000300",
+   "payload_hex": "e188e555e6f8e236e21de3d8e13cb7e11f0003e242e390e6f802889c0003e486bce4cce071fb5de70600039ae0e5d5e071fb5de7060003f3e8e07103000300",
    "source": "battle/command_effects.json#104"
   },
   {
    "offset": "0x1180",
    "text": "1db.bin record 106",
-   "payload_hex": "e188e555e6f887e0d0b7e11f0003e242e391e6f802889c0003e486bcdb88c5db9ae0e50003e071fb5de70601e31ee1e8e071030003f170e071fb5d000300",
+   "payload_hex": "e188e555e6f887e0d0b7e11f0003e242e390e6f802889c0003e486bcdb88c5db9ae0e50003e071fb5de70601e31ee1e8e071030003f170e071fb5d000300",
    "source": "battle/command_effects.json#106"
   },
   {
    "offset": "0x11C0",
    "text": "1db.bin record 122",
-   "payload_hex": "e188e555e6f8e23ecbb7e4e10003f5bfe4cce072f659e7060003f032e4cce072f659e70600039ae0e5d5e072f659e7060003f3e8e07204000300",
+   "payload_hex": "e188e555e6f8e23fcbb7e4e60003f5bfe4cce072f659e7060003f032e4cce072f659e70600039ae0e5d5e072f659e7060003f3e8e07204000300",
    "source": "battle/command_effects.json#122"
   },
   {
    "offset": "0x11FC",
    "text": "1db.bin record 144",
-   "payload_hex": "e486bce4cce071fad6e7060003e24ce45f88c5e23ecb9ae0e5000392e1f29ae0e5d5e071ff02e7060003e1f2e6a4e385e32ab60003e426e0d6e411e0e5c2000300",
+   "payload_hex": "e486bce4cce071fad6e7060003e24ee45f88c5e23fcb9ae0e5000392e1f29ae0e5d5e071ff02e7060003e1f2e6a4e383e32ab60003e426e0d6e411e0e5c2000300",
    "source": "battle/command_effects.json#144"
   },
   {
    "offset": "0x1240",
    "text": "1db.bin record 150",
-   "payload_hex": "e31ee1e8e071e0020003e260e57ce38ee0a3e0e40003e0dbe48ce23902e06b040003fb5ef659e706f46ee38e00039ae0e5d0e275e41be386e0e5c2000300",
+   "payload_hex": "e31ee1e8e071e0020003e260e57ce38ee0a3e0e40003e0dbe491e23902e06b040003fb5ef659e706f46ee38e00039ae0e5d0e275e41be386e0e5c2000300",
    "source": "battle/command_effects.json#150"
   },
   {
    "offset": "0x1280",
    "text": "1db.bin record 161",
-   "payload_hex": "e4deb39ae0e5e24ee436e095a0e1b400039ae0e5d5e071fad6e7060003fb5ef659e706e08385e38e00039ae0e5d0e275e41be386e0e5c200030003",
+   "payload_hex": "e4e4b39ae0e5e24fe436e095a0e1b400039ae0e5d5e071fad6e7060003fb5ef659e706e08385e38e00039ae0e5d0e275e41be386e0e5c200030003",
    "source": "battle/command_effects.json#161"
   },
   {
    "offset": "0x12BC",
    "text": "1db.bin record 162",
-   "payload_hex": "e4deb39ae0e5e24ee436e095a0e1b40003e486bce4cce071fb5de70600039ae0e5d5e071fad6e7060003fb5ef659e706f46ee38e00039ae0e5d0e275e41be386e0e5c2000300",
+   "payload_hex": "e4e4b39ae0e5e24fe436e095a0e1b40003e486bce4cce071fb5de70600039ae0e5d5e071fad6e7060003fb5ef659e706f46ee38e00039ae0e5d0e275e41be386e0e5c2000300",
    "source": "battle/command_effects.json#162"
   },
   {
    "offset": "0x1304",
    "text": "1db.bin record 168",
-   "payload_hex": "e436e095e188aae38e9be0f50003e4deb39ae0e5e24ee436e095a0e1b40003e2929ae0e5e486bce188aae38e0003f003e436e095000302889c000300",
+   "payload_hex": "e436e095e188aae38e9be0f50003e4e4b39ae0e5e24fe436e095a0e1b40003e2929ae0e5e486bce188aae38e0003f003e436e095000302889c000300",
    "source": "battle/command_effects.json#168"
   },
   {
    "offset": "0x1340",
    "text": "1db.bin record 172",
-   "payload_hex": "e3afe075e2b3e20edbe24be288e44600039ae0e5d5e071fb5de7060003e467e0e500039ae0e5e486bce24e7a0003e188aae38ef3f3e072fad5000300",
+   "payload_hex": "e3afe075e2b3e210dbe24ce288e44900039ae0e5d5e071fb5de7060003e467e0e500039ae0e5e486bce24f7a0003e188aae38ef3f3e072fad5000300",
    "source": "battle/command_effects.json#172"
   },
   {
@@ -952,119 +952,119 @@
   {
    "offset": "0x13F4",
    "text": "1db.bin record 201",
-   "payload_hex": "e188e555e6f8e236e21be3d9e13ab7e11f0003e242e391e6f802889c0003f5bfe4cce071fb5de7060003f170e071fb5d00039ae0e5d5e071fb5de706000300",
+   "payload_hex": "e188e555e6f8e236e21de3d8e13cb7e11f0003e242e390e6f802889c0003f5bfe4cce071fb5de7060003f170e071fb5d00039ae0e5d5e071fb5de706000300",
    "source": "battle/command_effects.json#201"
   },
   {
    "offset": "0x1434",
    "text": "1db.bin record 215",
-   "payload_hex": "9ae0e5d5e071fad6e7060003e467e0e50003e181b788c59ae0e50003e188aae38ef09ef0a2e24ce23d0003e188aae38ee31ee1e8e24ce23d0003",
+   "payload_hex": "9ae0e5d5e071fad6e7060003e467e0e50003e181b788c59ae0e50003e188aae38ef09ef0a2e24ee23e0003e188aae38ee31ee1e8e24ee23e0003",
    "source": "battle/command_effects.json#215"
   },
   {
    "offset": "0x1470",
    "text": "1db.bin record 218",
-   "payload_hex": "e242e391e6f8abe0e5bc000308e00be00b05e422e2e80003e3afe075a7e4abe1efe494e24e0003e0c5e229d3b2e43fd5e13f0003e4b2b7e1bbe10aa80003",
+   "payload_hex": "e242e390e6f8abe0e5bc000308e00be00b05e423e2e80003e3afe075a7e4abe1efe497e24f0003e0c5e229d3b2e43fd5e1410003e4b2b7e1bbe10aa80003",
    "source": "battle/command_effects.json#218"
   },
   {
    "offset": "0x14B0",
    "text": "1db.bin record 238",
-   "payload_hex": "e2abe1a2e6f8e404e20e0003e295e260e285e4aa9ae0e57a0003e260e57ce38ee0a3e0e40003e0dbe48ce23902e06be0020003f3e8e071e0020003",
+   "payload_hex": "e2abe1a2e6f8e404e2100003e295e260e285e4aa9ae0e57a0003e260e57ce38ee0a3e0e40003e0dbe491e23902e06be0020003f3e8e071e0020003",
    "source": "battle/command_effects.json#238"
   },
   {
    "offset": "0x14EC",
    "text": "1df.bin record 2",
-   "payload_hex": "06d5e13fe38ae299e11c01a7e0f5e266e15ce6f8f659e0010003e1a1e1d2e376e192e38fe6f8e188e265e13a02e0ece326e2dbe0a3e0e40003",
+   "payload_hex": "06d5e141e38ae299e11c01a7e0f5e266e15ee6f8f659e0010003e1a1e1d2e376e192e38de6f8e188e265e13c02e0ece326e2dbe0a3e0e40003",
    "source": "battle/special_abilities.json#2"
   },
   {
    "offset": "0x1528",
    "text": "1df.bin record 3",
-   "payload_hex": "e008e01106e00ae00be6f8fb5ef918e706e08385e24ee158e1bce262e1a4e3ded50003e412f05ee24e7ae3ded5e0a9e384e23de0cae0a9e1ef0003",
+   "payload_hex": "e008e01106e00ae00be6f8fb5ef918e706e08385e24fe15ae1bce262e1a4e3ded50003e412f05ee24f7ae3ded5e0a9e384e23ee0cae0a9e1ef0003",
    "source": "battle/special_abilities.json#3"
   },
   {
    "offset": "0x1564",
    "text": "1df.bin record 21",
-   "payload_hex": "e2e1e2c2e102e0b5e27ae271e159e2bce2ade1cde6f8e467e0e5e181b788c5e071fad5e7060003e497e0f5e2dae071fad57a9ae0e5d5e158e0c4fad5e7067ae285e260e0a3e0e4e0dbadfad5e7060003",
+   "payload_hex": "e2e1e2c2e102e0b5e27ae271e159e2bce2ade1cde6f8e467e0e5e181b788c5e071fad5e7060003e49ae0f5e2dae071fad57a9ae0e5d5e15ae0c4fad5e7067ae285e260e0a3e0e4e0dbadfad5e7060003",
    "source": "battle/special_abilities.json#21"
   },
   {
    "offset": "0x15B4",
    "text": "1df.bin record 30",
-   "payload_hex": "e4fae247e192e38fb7d5e497e488e6f8e486bc88c5e071fad5e7067ab4e2d8e4ccaee0fc0003e467e0e5e181b788c5e071e003e7067ae285e260e0a3e0e4e0dbadff01e7060003",
+   "payload_hex": "e4ffe247e192e38db7d5e49ae48ce6f8e486bc88c5e071fad5e7067ab4e2d8e4ccaee0fc0003e467e0e5e181b788c5e071e003e7067ae285e260e0a3e0e4e0dbadff01e7060003",
    "source": "battle/special_abilities.json#30"
   },
   {
    "offset": "0x15FC",
    "text": "1df.bin record 114",
-   "payload_hex": "e008e01106e00ae00be6f8fb5ef918e706e08385e24ee158e1bce262e1a4e3ded50003e412f05ee24e7ae3ded5e0a9e384e23de0cae0a9e1ef0003",
+   "payload_hex": "e008e01106e00ae00be6f8fb5ef918e706e08385e24fe15ae1bce262e1a4e3ded50003e412f05ee24f7ae3ded5e0a9e384e23ee0cae0a9e1ef0003",
    "source": "battle/special_abilities.json#114"
   },
   {
    "offset": "0x1638",
    "text": "1df.bin record 116",
-   "payload_hex": "06d5e13fe38ae299e11ce6f8e188e214e4aa06d5e13fe38ee23eb00003d3e1d2e32ae076e3dee326e2dbe2deafe0a3e0e40003",
+   "payload_hex": "06d5e141e38ae299e11ce6f8e188e217e4aa06d5e141e38ee23fb00003d3e1d2e32ae076e3dee326e2dbe2deafe0a3e0e40003",
    "source": "battle/special_abilities.json#116"
   },
   {
    "offset": "0x166C",
    "text": "1df.bin record 120",
-   "payload_hex": "06d5e13fe38ae299e11ce6f8e188e214e4aa06d5e13fe38ee23eb00003d3e1d2e32ae076e3dee326e2dbe2deafe0a3e0e40003",
+   "payload_hex": "06d5e141e38ae299e11ce6f8e188e217e4aa06d5e141e38ee23fb00003d3e1d2e32ae076e3dee326e2dbe2deafe0a3e0e40003",
    "source": "battle/special_abilities.json#120"
   },
   {
    "offset": "0x16A0",
    "text": "1df.bin record 121",
-   "payload_hex": "06d5e13fe38ae299e11c01a7e0f5e266e15ce6f8f659e0010003e1a1e1d2e376e192e38fe6f8e188e265e13a02e0ece326e2dbe0a3e0e40003",
+   "payload_hex": "06d5e141e38ae299e11c01a7e0f5e266e15ee6f8f659e0010003e1a1e1d2e376e192e38de6f8e188e265e13c02e0ece326e2dbe0a3e0e40003",
    "source": "battle/special_abilities.json#121"
   },
   {
    "offset": "0x16DC",
    "text": "1df.bin record 122",
-   "payload_hex": "06d5e13fe38ae299e11ce6f8e188e214e4aa06d5e13fe38ee23eb00003d3e1d2e32ae076e3dee326e2dbe2deafe0a3e0e40003",
+   "payload_hex": "06d5e141e38ae299e11ce6f8e188e217e4aa06d5e141e38ee23fb00003d3e1d2e32ae076e3dee326e2dbe2deafe0a3e0e40003",
    "source": "battle/special_abilities.json#122"
   },
   {
    "offset": "0x1710",
    "text": "1df.bin record 123",
-   "payload_hex": "06d5e13fe38ae299e11c01a7e0f5e266e15ce6f8ff02e0010003e1a1e1d2e376e192e38fe6f8e188b7bbe13be326e2dbe0a3e0e40003",
+   "payload_hex": "06d5e141e38ae299e11c01a7e0f5e266e15ee6f8ff02e0010003e1a1e1d2e376e192e38de6f8e188b7bbe13de326e2dbe0a3e0e40003",
    "source": "battle/special_abilities.json#123"
   },
   {
    "offset": "0x1748",
    "text": "1df.bin record 159",
-   "payload_hex": "bce231e101e203e299e28be11c7de3afe48fe0ede0f5d57e0003b7e1bbe10aa8e6f89ae0e5e265e13a04e0ece3cbe38ee23eb07de207e338e003e4e17e0003",
+   "payload_hex": "bce231e101e203e299e28be11c7de3afe492e0ede0f5d57e0003b7e1bbe10aa8e6f89ae0e5e265e13c04e0ece3cbe38ee23fb07de207e338e003e4e67e0003",
    "source": "battle/special_abilities.json#159"
   },
   {
    "offset": "0x1788",
    "text": "1df.bin record 161",
-   "payload_hex": "bce231e101e203e299e28be11c7de3afe48fe0ede0f5d57e0003b7e1bbe10aa8e6f89ae0e5e265e13a04e0ece3cbe38ee23eb07de207e338e003e4e17e0003",
+   "payload_hex": "bce231e101e203e299e28be11c7de3afe492e0ede0f5d57e0003b7e1bbe10aa8e6f89ae0e5e265e13c04e0ece3cbe38ee23fb07de207e338e003e4e67e0003",
    "source": "battle/special_abilities.json#161"
   },
   {
    "offset": "0x17C8",
    "text": "1df.bin record 195",
-   "payload_hex": "a7e0f5e266e15cff02e00101e285e260e0a3e0e4e0dbadfad6e7060003e262e5bde1eee2c2e6f8e1ade091c2e1449ae0e50003",
+   "payload_hex": "a7e0f5e266e15eff02e00101e285e260e0a3e0e4e0dbadfad6e7060003e262e5bde1eee2c2e6f8e1ade091c2e1459ae0e50003",
    "source": "battle/special_abilities.json#195"
   },
   {
    "offset": "0x1EC4",
    "text": "指挥能力1",
-   "payload_hex": "e236e21be3ded50200000000"
+   "payload_hex": "e236e21de3ded50200000000"
   },
   {
    "offset": "0x1ED0",
    "text": "指挥能力2",
-   "payload_hex": "e236e21be3ded50300000000"
+   "payload_hex": "e236e21de3ded50300000000"
   },
   {
    "offset": "0x1EDC",
    "text": "指挥能力3",
-   "payload_hex": "e236e21be3ded50400000000"
+   "payload_hex": "e236e21de3ded50400000000"
   },
   {
    "offset": "0x1EE8",
@@ -1074,121 +1074,121 @@
   {
    "offset": "0x1EFB",
    "text": "米加恶魔闪光",
-   "payload_hex": "e448e0c4e1dae46fe4dce1d200"
+   "payload_hex": "e448e0c4e1dae46fe4dfe1d200"
   },
   {
    "offset": "0x1F09",
    "text": "旋转双管破坏步枪",
-   "payload_hex": "e6e5e488e5dee523c2e144e28fe26c00"
+   "payload_hex": "e6e5e48ce5dee523c2e145e28fe26c00"
   },
   {
    "offset": "0x1F1A",
    "text": "活动翼武装舱",
-   "payload_hex": "e0f7e0f5e4c0e434e31ee3ce00"
+   "payload_hex": "e0f7e0f5e4c0e434e31ee3cd00"
   },
   {
    "offset": "0x1F3D",
    "text": "无效果说明",
-   "payload_hex": "e24ce23de0cae443e48700"
+   "payload_hex": "e24ee23ee0cae446e48700"
   },
   {
    "offset": "0x1F5D",
    "text": "转为圣女人格",
-   "payload_hex": "e488e058e13dacb0e0ec00"
+   "payload_hex": "e48ce058e13facb0e0ec00"
   },
   {
    "offset": "0x1F69",
    "text": "转为眼镜人格",
-   "payload_hex": "e488e058e33de4d4b0e0ec00"
+   "payload_hex": "e48ce058e33ce4dab0e0ec00"
   },
   {
    "offset": "0x1F78",
    "text": "{01}扎古系变换",
-   "payload_hex": "01e1f9e532e192e10be21e00",
+   "payload_hex": "01e1f8e532e192e10be22000",
    "source": "hangar/part_names.json#0"
   },
   {
    "offset": "0x1F84",
    "text": "{01}大魔系变换",
-   "payload_hex": "01bae46fe192e10be21e00",
+   "payload_hex": "01bae46fe192e10be22000",
    "source": "hangar/part_names.json#1"
   },
   {
    "offset": "0x1F8F",
    "text": "{01}勇士系变换",
-   "payload_hex": "01e4a8a1e192e10be21e00",
+   "payload_hex": "01e4a8a1e192e10be22000",
    "source": "hangar/part_names.json#2"
   },
   {
    "offset": "0x1F9A",
    "text": "{01}艾尔美斯系变换",
-   "payload_hex": "01e3cfe18de416e24be192e10be21e00",
+   "payload_hex": "01e3cee18de416e24ce192e10be22000",
    "source": "hangar/part_names.json#3"
   },
   {
    "offset": "0x1FAA",
    "text": "{01}高扎古系变换",
-   "payload_hex": "01e1efe1f9e532e192e10be21e00",
+   "payload_hex": "01e1efe1f8e532e192e10be22000",
    "source": "hangar/part_names.json#4"
   },
   {
    "offset": "0x1FB8",
    "text": "{01}精神感应G系变换",
-   "payload_hex": "01e2e1e2c2e102e0b5e00de192e10be21e00",
+   "payload_hex": "01e2e1e2c2e102e0b5e00de192e10be22000",
    "source": "hangar/part_names.json#5"
   },
   {
    "offset": "0x1FCA",
    "text": "{01}吉姆系变换",
-   "payload_hex": "01e111e16ee192e10be21e00",
+   "payload_hex": "01e111e16ee192e10be22000",
    "source": "hangar/part_names.json#6"
   },
   {
    "offset": "0x1FD6",
    "text": "{01}高达系变换",
-   "payload_hex": "01e1efe494e192e10be21e00",
+   "payload_hex": "01e1efe497e192e10be22000",
    "source": "hangar/part_names.json#7"
   },
   {
    "offset": "0x1FE2",
    "text": "{01}试作系变换",
-   "payload_hex": "01e439e216e192e10be21e00",
+   "payload_hex": "01e43de216e192e10be22000",
    "source": "hangar/part_names.json#8"
   },
   {
    "offset": "0x1FEE",
    "text": "{01}R·迪亚斯系变换",
-   "payload_hex": "01e016dbe4a1e07ce24be192e10be21e00",
+   "payload_hex": "01e016dbe4a4e07ce24ce192e10be22000",
    "source": "hangar/part_names.json#9"
   },
   {
    "offset": "0x1FFF",
    "text": "{01}大型MA系变换",
-   "payload_hex": "01bae18a07e008e192e10be21e00",
+   "payload_hex": "01bae18a07e008e192e10be22000",
    "source": "hangar/part_names.json#10"
   },
   {
    "offset": "0x200D",
    "text": "{01}加撒系变换",
-   "payload_hex": "01e0c4e232e192e10be21e00",
+   "payload_hex": "01e0c4e234e192e10be22000",
    "source": "hangar/part_names.json#11"
   },
   {
    "offset": "0x2019",
    "text": "{01}西罗克系变换",
-   "payload_hex": "01e2e5e39ce1f3e192e10be21e00",
+   "payload_hex": "01e2e5e39be1f3e192e10be22000",
    "source": "hangar/part_names.json#12"
   },
   {
    "offset": "0x2027",
    "text": "{01}陶拉斯系变换",
-   "payload_hex": "01e4efe20ee24be192e10be21e00",
+   "payload_hex": "01e4f5e210e24ce192e10be22000",
    "source": "hangar/part_names.json#13"
   },
   {
    "offset": "0x2035",
    "text": "{01}金恩系变换",
-   "payload_hex": "01e177e1d9e192e10be21e00",
+   "payload_hex": "01e177e1d9e192e10be22000",
    "source": "hangar/part_names.json#14"
   },
   {
@@ -1206,31 +1206,31 @@
   {
    "offset": "0x2053",
    "text": "{01}升级部件",
-   "payload_hex": "01e0fce374c7e1a200",
+   "payload_hex": "01e0fce373c7e1a200",
    "source": "hangar/part_names.json#17"
   },
   {
    "offset": "0x205C",
    "text": "{01}高级性能部件",
-   "payload_hex": "01e1efe374e2dae3dec7e1a200",
+   "payload_hex": "01e1efe373e2dae3dec7e1a200",
    "source": "hangar/part_names.json#18"
   },
   {
    "offset": "0x2069",
    "text": "{01}高级部件",
-   "payload_hex": "01e1efe374c7e1a200",
+   "payload_hex": "01e1efe373c7e1a200",
    "source": "hangar/part_names.json#19"
   },
   {
    "offset": "0x2072",
    "text": "{01}可动骨架",
-   "payload_hex": "01e0c5e0f5e51de27100",
+   "payload_hex": "01e0c5e0f5e522e27100",
    "source": "hangar/part_names.json#20"
   },
   {
    "offset": "0x207C",
    "text": "{01}精神感应控制器",
-   "payload_hex": "01e2e1e2c2e102e0b5e223e2d8e11c00",
+   "payload_hex": "01e2e1e2c2e102e0b5e226e2d8e11c00",
    "source": "hangar/part_names.json#21"
   },
   {
@@ -1248,19 +1248,19 @@
   {
    "offset": "0x20A5",
    "text": "{01}生物计算机",
-   "payload_hex": "01b2e43fe424e224e26200",
+   "payload_hex": "01b2e43fe425e224e26200",
    "source": "hangar/part_names.json#24"
   },
   {
    "offset": "0x20B0",
    "text": "{01}I力场",
-   "payload_hex": "0106d5e13f00",
+   "payload_hex": "0106d5e14100",
    "source": "hangar/part_names.json#25"
   },
   {
    "offset": "0x20B6",
    "text": "{01}有线感应炮",
-   "payload_hex": "01e4aae37ee102e0b5e2e400",
+   "payload_hex": "01e4aae37ce102e0b5e2e400",
    "source": "hangar/part_names.json#26"
   },
   {
@@ -1272,7 +1272,7 @@
   {
    "offset": "0x20D1",
    "text": "{01}高机动推进器",
-   "payload_hex": "01e1efe262e0f5e2cee49ae11c00",
+   "payload_hex": "01e1efe262e0f5e2cee49fe11c00",
    "source": "hangar/part_names.json#28"
   },
   {
@@ -1344,12 +1344,12 @@
   {
    "offset": "0x2379",
    "text": "帕尔杜斯3连装诱导弹",
-   "payload_hex": "e1a5e18de268e24b04e49fe31ee441e189e1bb00"
+   "payload_hex": "e1a5e18de268e24c04e4a2e31ee445e189e1bb00"
   },
   {
    "offset": "0x238E",
    "text": "双联超高初速防盾炮",
-   "payload_hex": "e5dee3ade378e1efe284e32de46be280e2e400"
+   "payload_hex": "e5dee3ace378e1efe284e32de46be280e2e400"
   },
   {
    "offset": "0x23A2",
@@ -1359,37 +1359,37 @@
   {
    "offset": "0x23AA",
    "text": "狼牙棒型光束步枪",
-   "payload_hex": "e4f1e2f7e469e18ae1d2e32ae28fe26c00"
+   "payload_hex": "e4f1e2f6e469e18ae1d2e32ae28fe26c00"
   },
   {
    "offset": "0x23BC",
    "text": "狼牙棒",
-   "payload_hex": "e4f1e2f7e46900"
+   "payload_hex": "e4f1e2f6e46900"
   },
   {
    "offset": "0x23C4",
    "text": "有线钩爪臂",
-   "payload_hex": "e4aae37ee4bce2ede3c900"
+   "payload_hex": "e4aae37ce4c1e2ede3c800"
   },
   {
    "offset": "0x23D0",
    "text": "臂部光束枪",
-   "payload_hex": "e3c9c7e1d2e32ae26c00"
+   "payload_hex": "e3c8c7e1d2e32ae26c00"
   },
   {
    "offset": "0x23DB",
    "text": "机动兵装荚舱",
-   "payload_hex": "e262e0f5c9e31ee3e5e3ce00"
+   "payload_hex": "e262e0f5c9e31ee3e4e3cd00"
   },
   {
    "offset": "0x23E8",
    "text": "反射有线感应炮",
-   "payload_hex": "e3fea8e4aae37ee102e0b5e2e400"
+   "payload_hex": "e3fea8e4aae37ce102e0b5e2e400"
   },
   {
    "offset": "0x23F7",
    "text": "3连导弹荚舱",
-   "payload_hex": "04e49fe189e1bbe3e5e3ce00"
+   "payload_hex": "04e4a2e189e1bbe3e4e3cd00"
   },
   {
    "offset": "0x2404",
@@ -1399,17 +1399,17 @@
   {
    "offset": "0x240C",
    "text": "有线感应炮",
-   "payload_hex": "e4aae37ee102e0b5e2e400"
+   "payload_hex": "e4aae37ce102e0b5e2e400"
   },
   {
    "offset": "0x2418",
    "text": "光束斩舰刀",
-   "payload_hex": "e1d2e32ae24ae3cde3aa00"
+   "payload_hex": "e1d2e32ae24be3cce3aa00"
   },
   {
    "offset": "0x2424",
    "text": "导弹荚舱",
-   "payload_hex": "e189e1bbe3e5e3ce00"
+   "payload_hex": "e189e1bbe3e4e3cd00"
   }
  ]
 }

@@ -4,7 +4,8 @@
 The renderA table maps each character to ONE 12x12 atlas cell.  This tool
 rebuilds it in canonical order and rewrites every committed payload to match:
 
-* **ZH band (slot >= 2196)** — every character some non-mode1 source draws
+* **ZH band (slot >= 2196)** — at least ``ZH_FREE`` cells of it stay free (a mode1-only
+  hanzi goes to the block to keep them so); it holds every character some non-mode1 source draws
   (trampoline banks, dictionary edits, labels, chapter cards, hangar/library
   banks …) plus every non-hanzi: packed from 2196 upward with no holes, the
   non-hanzi first, then the hanzi in code-point order.  The free cells form
@@ -62,6 +63,9 @@ DATA = REPO / "data"
 CHARMAP = DATA / "charmap.json"
 ZH = L.TRAMPOLINE_SPLIT                      # 2196
 SLOTS = C.ATLAS_SLOTS                        # 4320
+#: token-safe ZH-band cells the table leaves free: the English edition letters its text in them
+#: (build/en/build_rom.py, 1..3 letters a cell) and does not fit in the 532 a full band left
+ZH_FREE = 860
 NOTE_KEYS = {"_about", "what", "why", "note", "vacated", "src"}
 LEDGER = "placements/relocation_ledger.json"
 #: sources whose text is renderB text (utils/renderb_names, utils/gallery_titles,
@@ -291,6 +295,16 @@ def referenced_jp_cells(cm: dict) -> set[int]:
     return out
 
 
+def menu_help() -> set[str]:
+    """The characters of the briefing-bank strings ui.json points at (the BackStage menu help).
+    Gate pool_trampoline_tokens holds every ``ptr`` string of ui.json to the ZH band."""
+    bank = json.loads((DATA / "zh/placements/briefing_blobs.json").read_text(encoding="utf-8"))
+    base = int(bank["ram_base"], 16)
+    ptrs = {int(p, 16) for p in re.findall(r'"ptr": "(0x[0-9A-Fa-f]+)"',
+                                           (DATA / "zh/ui.json").read_text(encoding="utf-8"))}
+    return {c for e in bank["entries"] if base + int(e["offset"], 16) in ptrs for c in e["text"]}
+
+
 def plan(cm: dict, built: Path, jp: Path) -> tuple[dict[str, int], list[str]]:
     promote = promotions(cm)
     if promote:
@@ -305,9 +319,17 @@ def plan(cm: dict, built: Path, jp: Path) -> tuple[dict[str, int], list[str]]:
     # a hanzi no trampoline reader draws may live in either band (the two
     # bands of the renderA table draw the same on the mode1 path): it keeps
     # the band it is in, so a re-layout moves a character only when a new use
-    # forces it into the ZH band
-    only1 = sorted(c for c in live if is_hanzi(c) and not shared(use[c]) and 0 <= tz[c] < ZH)
-    block_set = set(only1)
+    # forces it into the ZH band, or when the band is short of ZH_FREE cells:
+    # then its last mode1-only hanzi go to the block
+    # (never one of ui.json or of a briefing-bank string it points at: the menu help)
+    only1 = [c for c in live if is_hanzi(c) and not shared(use[c])]
+    block_set = {c for c in only1 if 0 <= tz[c] < ZH}
+    menu = menu_help()
+    movable = sorted(c for c in only1 if c not in menu and "ui.json" not in {rel for rel, _role in use[c]})
+    over = len(live) - len(block_set) - (sum(map(safe, range(ZH, SLOTS))) - ZH_FREE)
+    if over > 0:
+        block_set |= set([c for c in movable if c not in block_set][-over:])
+    only1 = sorted(block_set)
     rest = [c for c in live if c not in block_set]
     order = sorted((c for c in rest if not is_hanzi(c)), key=ord) + \
         sorted((c for c in rest if is_hanzi(c)), key=ord)

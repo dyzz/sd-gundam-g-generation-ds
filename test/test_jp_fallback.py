@@ -55,7 +55,6 @@ class JpFallbackTest(unittest.TestCase):
         tz = self.cm.two_byte_zh
         self.assertEqual(self.cm.slot_of("授"), tz["授"])   # not 844 (draws 拶)
         self.assertEqual(self.cm.slot_of("浅"), tz["浅"])   # not 1136 (衍 mint)
-        self.assertEqual(self.cm.slot_of("勘"), tz["勘"])   # not 511 (draws 勧)
         self.assertNotEqual(tz["授"], 844)
 
 

@@ -8,6 +8,7 @@ Japanese ROM and data/jp, and turns a master text into the notation the NDS file
 from __future__ import annotations
 
 import csv
+import functools
 import hashlib
 import json
 import re
@@ -140,12 +141,18 @@ def quote_pages(data: bytes, decode) -> list[str]:
 
 # ---- notation ------------------------------------------------------------------------------------
 
-NDS_MARKS = str.maketrans("，“”‘’—《》　", "、「」『』ー『』 ")
+NDS_MARKS = str.maketrans("，；‘’《》～＆/　", "、。『』『』〜&／ ")
 
 
-def to_nds(text: str) -> str:
-    """A Chinese master text with the marks the NDS files use; \\n stays the row break"""
-    return text.translate(NDS_MARKS)
+def to_nds(text: str, ja: str = "") -> str:
+    """A Chinese master text with the marks the NDS files use; \\n stays the row break. “” takes the
+    quotation marks of the Japanese: 『』 where that has them, else 「」"""
+    return text.translate(NDS_MARKS).translate(str.maketrans("“”", "『』" if "『" in ja and "「" not in ja else "「」"))
+
+
+def readable(text: str) -> str:
+    """an NDS text with its {01} blanks as spaces"""
+    return text.replace("{01}", " ")
 
 
 CONTROL = re.compile(r"\{[0-9A-F]{2}\}")
@@ -177,3 +184,32 @@ def fit(text: str, columns: int, height: int) -> str:
             step -= 1
         n += step
     return "over"
+
+
+def wrap(text: str, columns: int, height: int, words: tuple[str, ...] = ()) -> list[str] | None:
+    """New row breaks for a text whose own do not fit: the fewest rows, a break after a mark where one
+    is near the middle, never inside one of ``words`` (names) or a Latin word unless nothing else
+    fits. An escape is one column; None when the text is too long."""
+    cells = re.findall(r"\{[^}]*\}|.", text.replace("\\n", ""))
+    flat = "".join(c if len(c) == 1 else "\1" for c in cells)
+    kept = {k for w in words for m in re.finditer(re.escape(w), flat) for k in range(m.start() + 1, m.end())}
+    kept |= {k for m in re.finditer(r"[0-9A-Za-z.]+|——", flat) for k in range(m.start() + 1, m.end())}
+
+    @functools.cache
+    def rows(at: int, left: int) -> tuple[float, list[int]] | None:
+        if len(cells) - at <= columns:
+            return 0, []
+        best = None
+        for k in range(at + columns, at, -1) if left > 1 else ():
+            if flat[k] in NO_ROW_START or flat[k] == "·" or flat[k - 1] in "「『（·":
+                continue
+            rest = rows(k, left - 1)
+            if rest:
+                cost = abs(k - at - (len(cells) - at) / left) - (12 if flat[k - 1] in "、。！？…」』：\1" else 0)
+                cost += 100 * (k in kept) + rest[0]
+                if best is None or cost < best[0]:
+                    best = cost, [k, *rest[1]]
+        return best
+
+    got = rows(0, height)
+    return got and ["".join(cells[a:b]) for a, b in zip([0, *got[1]], [*got[1], len(cells)])]

@@ -3812,14 +3812,15 @@ def gate_bank_onebyte_regression(rep, ctx, update=False):
     one-byte value on these surfaces fails the build.  Baseline:
     test/golden/bank_onebyte_baseline.json (captured from a repaired state
     whose one-byte inventory equals the JP/original-patch proven bytes).
-    The four description banks are not listed: they are renderB text encoded
+    The briefing strings and event lines are not listed: a mode1 reader draws
+    them from the atlas, where every code is its own cell (gate
+    payload_text_consistency decodes them).  Neither are the four description
+    banks: they are renderB text encoded
     from their zh by utils/renderb_names.encode_bank, which picks every glyph
     by character (gate idcmd_name_glyphs (5b) holds zh == bytes)."""
     repo = Path(__file__).resolve().parent.parent
     surfaces = {
         "data/zh/placements/battle_name_pool.json": ("entries", "payload_hex", "offset"),
-        "data/zh/placements/briefing_blobs.json": ("entries", "payload_hex", "offset"),
-        "data/zh/event_text.json": ("entries", "payload_hex", "offset"),
         "data/zh/placements/idcmd_detail_pool.json": ("entries", "payload_hex", "offset"),
         "data/zh/placements/resident_caves.json": ("entries", "payload_hex", "offset"),
         "data/zh/placements/ui_names_bank.json": ("entries", "payload_hex", "offset"),
@@ -5814,7 +5815,7 @@ def _payload_text_canon(s: str, cm) -> str:
     s = re.sub(r"\{SLOT:(\d+)\}",
                lambda m: cm.slot_to_char.get(int(m.group(1)), m.group(0)), s)
     s = s.replace("{01}", " ").strip()
-    s = re.sub(r"(\{00\})+$", "", s).strip()
+    s = re.sub(r"(\{00\}|\s)+$", "", s)
     return re.sub(r"…+", "…", s)
 
 

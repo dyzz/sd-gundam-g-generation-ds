@@ -12,7 +12,8 @@ build/refresh_manifest.py afterwards.
 
 The effect-bank records that outgrow their file are packed into the ledger's
 ``effect_bank_overflow`` block of pool A (utils/renderb_names.bank_overflow_layout);
-that step reads the JP banks and tables from ``--jp``.
+that step reads the JP banks and tables from ``--jp``.  Last, the ledger takes
+the lengths of the two compiled banks (ID-command names, system text).
 """
 from __future__ import annotations
 
@@ -130,6 +131,23 @@ def main() -> int:
             doc["entries"] = sorted(keep + want, key=lambda e: int(e["offset"], 16))
             doc["size"] = "0x%X" % size
             path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+    # the compiled banks in the retired atlas: the ledger records their length
+    from utils import idcmd_names, system_text, text_codec
+    path = data / "zh/placements/relocation_ledger.json"
+    doc = json.loads(path.read_text())
+    arm9 = bytes(jp_rom.arm9)
+    for pool, bank in (
+            (idcmd_names.BANK_POOL, idcmd_names.build_bank(arm9, json.loads((data / "zh/characters.json").read_text()), data)),
+            (system_text.BANK_POOL, system_text.build_bank(arm9, json.loads((data / "zh/system_text.json").read_text()),
+                                                           text_codec.Charmap(data / "charmap.json")))):
+        row = next(a for a in doc["allocations"] if a.get("pool") == pool)
+        size = len(bank["bytes"])
+        print(f"{pool}: {size} B" + (f", the ledger had {row['bytes']}" if row["bytes"] != size else ""))
+        if row["bytes"] != size:
+            stale += 1
+            row["bytes"] = row["reserved"] = size
+    if stale and not args.check:
+        path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
     return 1 if (args.check and stale) else 0
 
 

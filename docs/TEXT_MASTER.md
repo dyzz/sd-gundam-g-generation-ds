@@ -6,12 +6,51 @@ keep only what is theirs: layout, glyphs, image text, menus, and short forms for
 
 | Edition | Master locale | State |
 |---|---|---|
-| Simplified (`data/zh`) | `zh-Hans` | compared, not imported yet |
-| Taiwan (`data/zh-hant`) | `zh-Hant` | compared, not imported yet (still drafted from the Simplified) |
-| Hong Kong (`data/zh-hant-hk`) | none | to be derived from the Taiwan master |
+| Simplified (`data/zh`) | `zh-Hans` | imported by `build/import_zh.py` (2026-12-17) |
+| Taiwan (`data/zh-hant`) | `zh-Hant` | not imported yet; stale since the Simplified import (below) |
+| Hong Kong (`data/zh-hant-hk`) | none | to be derived from the Taiwan master; stale as well |
 | English (`data/en`) | `en` | stages, names, ID text and cut-ins imported by `build/en/import_recomp.py` |
 
-Until an edition is imported, edit its text under `data/` as before.
+Until an edition is imported, edit its text under `data/` as before. For the Simplified edition, edit
+the master and import it.
+
+The two Traditional corpora are keyed to the Simplified text of commit 6664ed7 (`zh_hans_sha256`);
+21,179 entries went stale with the import. Build those two ROMs from that commit until they take
+their text from the master. The English ROM builds from the current tree.
+
+## Importing the Simplified text
+
+```
+python build/import_zh.py --jp JP.nds [--recomp ../sdgundam-recomp] [--check]
+```
+
+It writes stage lines, briefings and event lines, barks, cut-ins, bios, names, ID text and stage
+titles into `data/zh`, and registers the new characters in the charmap. `--check` writes nothing and
+exits 1 when `data/zh` differs from the master. A second run changes nothing.
+
+After an import that changed text:
+
+1. `build/regenerate_gamehanfont_atlas.py --fusion … --jp JP.nds`, `build/generate_latin_glyphs.py
+   --jp JP.nds`, the regenerator again; `build/generate_idname_glyphs.py` when a name has a new
+   character; `build/encode_idcmd_details.py`; `build/encode_renderb_names.py --jp JP.nds`.
+2. Build, then `build/relayout_renderA.py BUILT.nds --jp JP.nds`, and step 1 once more.
+3. `build/refresh_manifest.py`, build, and the checks AGENTS.md lists.
+
+How the text fits:
+
+* Rows keep the master's breaks when they fit 18 codes; otherwise `text_master.wrap` breaks the line
+  again, keeping names and Latin words whole.
+* A stage file over the 0x13400 cap drops the padding of its records first, then uses the one-byte
+  codes whose cell is identical. If it is still over, shorten the line in the master.
+* Briefing and event lines are laid out again in pool B, the chapter titles in their fragment of the
+  briefing bank, the save-list titles in the `atlas_tail_labels` pool.
+* Where the master differs only by the blank after ！ or ？, or by an ID name's blanks and dots, the
+  NDS spelling stays.
+
+`data/text_master.json` holds the master commit of the last import and the overrides: the few strings
+the NDS words differently, each with its reason and the hash of the master text it replaces. When the
+master changes such a string the importer reports it. The file is outside `data/zh` because every
+JSON there is scanned as game text.
 
 ## The comparison report
 

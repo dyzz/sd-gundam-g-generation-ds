@@ -37,14 +37,15 @@ def is_hanzi(char: str) -> bool:
 
 
 class GameHanFont:
-    def __init__(self, ghf_txt: Path, fusion_ttf: Path | None = None):
+    def __init__(self, ghf_txt: Path | None, fusion_ttf: Path | None = None):
+        """``ghf_txt`` None: every hanzi comes from the Fusion Pixel TTF (the same bitmaps)"""
         self.rows: dict[str, list[str]] = {}
-        for m in _BLOCK.finditer(Path(ghf_txt).read_text(encoding="utf-8")):
+        for m in _BLOCK.finditer(Path(ghf_txt).read_text(encoding="utf-8") if ghf_txt else ""):
             char = m.group(2)
             if int(m.group(1), 16) != ord(char):
                 raise ValueError(f"GameHanFont block label mismatch at {m.group(0)[:12]!r}")
             self.rows[char] = m.group(3).split()
-        if sum(is_hanzi(c) for c in self.rows) != 3755:
+        if ghf_txt and sum(is_hanzi(c) for c in self.rows) != 3755:
             raise ValueError("GameHanFont fullwidth.txt is not the 3,755-hanzi GB2312-1 set")
         self._fusion = None
         if fusion_ttf is not None:
@@ -71,7 +72,12 @@ class GameHanFont:
                 for y in range(12)]
 
     def source(self, char: str) -> str:
-        return SOURCE_GHF if char in self.rows else SOURCE_FUSION
+        """the set a hanzi belongs to: GameHanFont holds exactly the GB2312 level-1 hanzi"""
+        try:
+            level1 = 0xB0 <= char.encode("gb2312")[0] <= 0xD7
+        except UnicodeEncodeError:
+            level1 = False
+        return SOURCE_GHF if level1 else SOURCE_FUSION
 
     def ink(self, char: str) -> list[str]:
         """12 rows of 12 '#'/'.' in the atlas design box (rows/cols 0..10)."""

@@ -213,7 +213,8 @@ def pointer_strings(arm9: bytes, data_dir: Path = DATA_DIR):
     the ID-name sites, the terrain-name sites (every terrain name is renderB
     name-face text, utils/system_text.py) and the renderB name targets
     (registry text).  ``path`` is "0" when every site that reaches the string
-    is a mode0 table field / label (``renderb_names._family``), else "?"."""
+    is a mode0 table field / label (``renderb_names._family``), "1" when
+    every one is a chapter-card field of the stage descriptors, else "?"."""
     from . import renderb_names as RN
     skip_ram = RN.skip_ram(data_dir)
     name_sites = {L.IDCMD_TABLE + n * L.IDCMD_STRIDE + L.IDCMD_NAME
@@ -233,7 +234,13 @@ def pointer_strings(arm9: bytes, data_dir: Path = DATA_DIR):
 
     jp_ptr = RN._jp_sites(data_dir)
 
+    def card(w: int) -> bool:
+        return (L.STAGE_DESC <= w < L.STAGE_DESC + L.STAGE_DESC_N * L.STAGE_DESC_STRIDE
+                and (w - L.STAGE_DESC) % L.STAGE_DESC_STRIDE in (L.STAGE_DESC_CARD_LABEL, L.STAGE_DESC_CARD_TITLE))
+
     def site_path(ws) -> str:
+        if ws and all(card(w) for w in ws):
+            return "1"
         return "0" if ws and all(RN._family(w, jp_ptr.get(w)) for w in ws) else "?"
 
     out = []
@@ -257,11 +264,11 @@ def pointer_strings(arm9: bytes, data_dir: Path = DATA_DIR):
                     out.append((f"jp site {w:#x}", at(struct.unpack_from("<I", arm9, w)[0]),
                                 site_path([w])))
         IN._walk(json.loads(f.read_text()), sites)
-    # one string reached through several sites: mode0 only if all of them are
+    # one string reached through several sites: one path only if all of them agree
     paths: dict[bytes, str] = {}
     for _label, raw, path in out:
         if raw:
-            paths[raw] = "?" if "?" in (path, paths.get(raw, path)) else "0"
+            paths[raw] = path if paths.get(raw, path) == path else "?"
     seen = set()
     for label, raw, _path in out:
         if raw and raw not in seen:

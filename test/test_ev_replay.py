@@ -63,11 +63,11 @@ class EventTranslationTest(unittest.TestCase):
         # swallowed EV17 record. Check rendered content through either the
         # inline text or its relocated string, rather than annotations alone.
         expected = {
-            0x1A5E49: (7, "…啊…"),
-            0x1A5EF7: (8, "…前去…"),
-            0x1A747A: (7, "…！"),
-            0x1A7AB6: (7, "…！"),
-            0x1AB978: (23, "真是的……自然人不是敌人来着吗？"),
+            0x1A5E49: (7, "……啊……"),
+            0x1A5EF7: (8, "……去……"),
+            0x1A747A: (7, "……！"),
+            0x1A7AB6: (7, "……！"),
+            0x1AB978: (23, "真是的……自然人 / 不是敌人吗？"),
             0x1AD0A2: (7, "西格…"),
             0x1AD0B3: (14, "没能…遵守约定…"),
             0x1AD0CB: (7, "抱歉…"),
@@ -88,18 +88,18 @@ class EventTranslationTest(unittest.TestCase):
                 self.assertEqual(record["length"], length)
                 self.assertEqual(len(payload), length)
                 self.assertEqual(payload[0], 0x15)
-                self.assertEqual(text_codec.find_terminator(payload, 1), length - 2)
-                body = payload[1:-2]
-                pointer = struct.unpack_from("<I", body)[0]
-                if pointer in pooled:
-                    body = pooled[pointer].rstrip(b"\x00")
-                else:
+                drawn = []
+                for start, end, pointer in text_codec.iter_event_lines(payload):
+                    if pointer is not None:
+                        drawn.append(text_codec.decode(pooled[pointer].rstrip(b"\x00")))
+                        continue
                     # Padding bytes are layout controls, not visible glyphs.
-                    body = b"".join(
+                    body = payload[start:end]
+                    drawn.append(text_codec.decode(b"".join(
                         body[p:p+n] for p, token, n in text_codec.iter_tokens(body)
                         if token != 0x01
-                    )
-                self.assertEqual(text_codec.decode(body), want)
+                    )))
+                self.assertEqual(" / ".join(drawn), want)
                 self.assertEqual(record["zh"], want)
 
 

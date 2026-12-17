@@ -130,10 +130,7 @@ class StageTitleTest(unittest.TestCase):
         self.assertEqual(
             adjusted,
             {
-                "SLOT_UTXT01974": "撼动宇宙",
-                "SLOT_UTXT01975": "撼动宇宙{01}另一侧",
                 "SLOT_UTXT02029": "独眼高达{01}后篇",
-                "SLOT_UTXT02036": "那黑暗之名乃是木星",
                 "SLOT_UTXT02041": "特别演习（隆德贝尔）",
             },
         )
@@ -245,11 +242,11 @@ class StageTitleTest(unittest.TestCase):
         self.assertEqual(matches[0]["old_hex"], "1021")  # movs r1, #16
         self.assertEqual(matches[0]["new_hex"], "2821")  # movs r1, #40: 16 px 章节 ends at x=56
 
-    def test_chapter_card_glyphs_are_registered_zh_band_cells(self):
-        # chapter cards are encoded with the renderA table; their hanzi live in
-        # the ZH band (stage_titles is not a mode1-only source), one cell each
+    def test_chapter_card_glyphs_are_registered_cells(self):
+        # chapter cards are mode1 text: a hanzi draws its registered renderA cell, in either band
+        # (gate charmap_surface_tables lets a card use the renderA-only block), never a JP cell
         cm = text_codec.load_charmap()
-        registered = set(cm.two_byte_zh.values())
+        registered = {slot: ch for ch, slot in cm.two_byte_zh.items()}
         doc = json.loads(TITLE_PATH.read_text(encoding="utf-8"))
         n = 0
         for entry in doc["entries"]:
@@ -262,8 +259,9 @@ class StageTitleTest(unittest.TestCase):
                         self.assertFalse(text_codec._is_cjk_ideograph(
                             cm.slot_to_char.get(slot, "?")), entry.get("zh"))
                         continue
-                    self.assertGreaterEqual(slot, L.TRAMPOLINE_SPLIT, entry.get("zh"))
+                    self.assertIn(registered[slot], entry["zh"])
         self.assertGreater(n, 500)
+
 
 if __name__ == "__main__":
     unittest.main()

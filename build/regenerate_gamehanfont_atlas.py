@@ -3,7 +3,8 @@
 
 Inputs (never committed): GameHanFont ``glyphs/12px/fullwidth.txt`` (commit
 ``gamehanfont.GHF_COMMIT``) and, for the few hanzi outside its GB2312-1 set,
-the Fusion Pixel 12px zh_hans TTF.  The baseline is the atlas of commit
+the Fusion Pixel 12px zh_hans TTF.  ``--fusion`` alone is enough: GameHanFont's
+hanzi are Fusion Pixel's, bit for bit.  The baseline is the atlas of commit
 ``BASELINE_COMMIT`` (read with ``git show`` unless ``--base-atlas`` is given);
 only its one-byte cells (slots 0..223) survive.
 
@@ -177,8 +178,8 @@ def main() -> int:
         check_atlas()
         print("GameHanFont atlas hashes verified")
         return 0
-    if args.ghf is None or args.jp is None:
-        ap.error("--ghf and --jp are required unless --check-atlas is used")
+    if args.fusion is None or args.jp is None:
+        ap.error("--fusion and --jp are required unless --check-atlas is used")
     out = compose(GameHanFont(args.ghf, args.fusion), baseline_atlas(args.base_atlas),
                   jp_atlas(args.jp))
     stale = [p for p, b in out.items() if not (REPO / p).is_file() or (REPO / p).read_bytes() != b]

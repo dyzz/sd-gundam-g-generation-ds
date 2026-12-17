@@ -36,7 +36,8 @@ class ZhHantCorporaTest(unittest.TestCase):
         src = REPO / "data/zh/placements/atlas_tail_labels.json"
         entries = json.loads(src.read_text(encoding="utf-8"))["entries"]
         rec = next(e for e in entries if e.get("cheat_page") == "P24")
-        text = rec["text"]
+        # any characters the bank table holds (the edition brings its own table)
+        text = "".join(c for c in cm.bank_zh if "一" <= c <= "鿿")[:len(rec["text"])]
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
             (work / "data/patches").mkdir(parents=True)

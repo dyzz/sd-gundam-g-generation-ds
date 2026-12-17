@@ -53,6 +53,18 @@ class NotationTest(unittest.TestCase):
         self.assertEqual(M.fit("一" * 37, 18, 2), "over")
         self.assertEqual(M.fit("一" * 18 + "。" + "二" * 17, 18, 2), "over")    # 。 may not start a row
 
+    def test_to_nds_quotes_follow_the_japanese(self):
+        self.assertEqual(M.to_nds("“特别”——", "『特別』"), "『特别』——")
+        self.assertEqual(M.to_nds("“特别”", "「特別」"), "「特别」")
+
+    def test_wrap(self):
+        self.assertEqual(M.wrap("一" * 18, 18, 2), ["一" * 18])
+        self.assertIsNone(M.wrap("一" * 37, 18, 2))
+        self.assertEqual(M.wrap("一" * 12 + "。" + "二" * 12, 18, 2), ["一" * 12 + "。", "二" * 12])
+        self.assertEqual(M.wrap("一" * 8 + "SIDE" + "二" * 9, 18, 2)[0][-4:], "SIDE")       # a word stays whole
+        self.assertEqual(M.wrap("一" * 9 + "阿姆罗" + "二" * 8, 18, 2, ("阿姆罗",))[0].count("阿"),
+                         M.wrap("一" * 9 + "阿姆罗" + "二" * 8, 18, 2, ("阿姆罗",))[0].count("罗"))
+
     def test_quote_pages(self):
         data = b"a\x00\x03b\x00\x04\x00\x03\x00\x02c\x00\x03\x00\x01junk"
         self.assertEqual(M.quote_pages(data, lambda b: b.decode()), ["a\\nb{weapon}", "c"])

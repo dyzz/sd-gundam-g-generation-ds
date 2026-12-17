@@ -63,16 +63,18 @@ for encoding; slot bitmaps in the ROM are the single source of truth for decodin
 different glyph on renderB (§3; `utils/text_codec.encode_tables`).
 `two_byte_zh` is one cell per character, laid out canonically by
 `build/relayout_renderA.py` (2026-12-09): the **ZH band** (from 2196) holds every
-character a trampoline reader draws and every non-hanzi (172 today), plus the
-mode1-only hanzi that already live there (996), packed without a hole (non-hanzi
+character a trampoline reader draws and every non-hanzi (177 today), plus the
+mode1-only hanzi that already live there (1,071), packed without a hole (non-hanzi
 first, then hanzi in code-point order; tokens with low byte 0x00/0x15 skipped) with
-the free cells in one run above; the **renderA-only block** (JP band, 1062..2195
+the free cells in one run above; the **renderA-only block** (JP band, 755..2195
 today) holds, in code-point order, hanzi only mode1 readers draw, in the highest
 JP-band cells no text draws as a JP glyph: it ends at 2195 right under the ZH band, so
 the whole table is one run (block + ZH band), with its two headrooms at its two ends
 (free ZH cells above, free JP-band cells below).  The two bands draw the same on the
 mode1 path, so a mode1-only hanzi keeps the band it is in; only a new trampoline use
-moves a character (into the ZH band).  The block's only holes (33) are hazard slots
+moves a character (into the ZH band), or a band with fewer than 860 free cells
+(`ZH_FREE`, what the English edition needs), which sends mode1-only hanzi to the
+block.  The block's only holes (42) are hazard slots
 and cells original JP text still draws.  A *use* of the table is a mode1 string or
 token, a painter's label or a ZH-band token of a label pool
 (`relayout_renderA.usage`); an annotation beside a `payload_hex` and every renderB
@@ -87,8 +89,8 @@ for every character the two share. The glyph is lifted one row into the 11x11 de
 at the cell origin and carries the original Japanese raster grammar: stroke pixels =
 value 1, plus a bottom-right L-shadow (value 2) equal to the stroke dilated one pixel
 right/down/down-right (rule verified on 2194/2194 original glyphs). Kana, Latin, digits and
-punctuation keep their original-game cells. `build/regenerate_gamehanfont_atlas.py --ghf
-fullwidth.txt --fusion fusion-pixel-12px-proportional-zh_hans.ttf` rewrites the base atlas
+punctuation keep their original-game cells. `build/regenerate_gamehanfont_atlas.py --fusion
+fusion-pixel-12px-proportional-zh_hans.ttf` (`--ghf fullwidth.txt` is optional) rewrites the base atlas
 (every registered hanzi cell from the character; non-hanzi cells byte-exact from
 `data/font/nonhanzi_cells.json`; every unregistered JP-band cell = the JP ROM's cell;
 free ZH cells blank) and

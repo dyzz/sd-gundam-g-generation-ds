@@ -50,8 +50,8 @@
   "extra_pointer_entries": 1,
   "extra_pointer_sites": 3,
   "unique_payloads": 157,
-  "payload_bytes": 1376,
-  "save_slot_strings": 156
+  "payload_bytes": 1402,
+  "save_slot_strings": 157
  },
  "entries": [
   {
@@ -161,7 +161,7 @@
    "encoding": "text_codec",
    "offset": "0x9AB2",
    "ptr": "0x0212AAB2",
-   "payload_hex": "e7b910e8d300"
+   "payload_hex": "e7b910e8ee00"
   },
   {
    "id": "UTXT01884",
@@ -751,7 +751,7 @@
    "encoding": "text_codec",
    "offset": "0x9B62",
    "ptr": "0x0212AB62",
-   "payload_hex": "0ee7bee7c3e8d300"
+   "payload_hex": "0ee7bee7c3e8ee00"
   },
   {
    "id": "UTXT01909",
@@ -961,7 +961,7 @@
    "encoding": "text_codec",
    "offset": "0x9BA1",
    "ptr": "0x0212ABA1",
-   "payload_hex": "0ee7c2e7c4e8d300"
+   "payload_hex": "0ee7c2e7c4e8ee00"
   },
   {
    "id": "UTXT01919",
@@ -1213,7 +1213,7 @@
    "encoding": "text_codec",
    "offset": "0x9BE4",
    "ptr": "0x0212ABE4",
-   "payload_hex": "e7d90ee8d300"
+   "payload_hex": "e7d90ee8ee00"
   },
   {
    "id": "UTXT01931",
@@ -1821,8 +1821,8 @@
     "JP chapter code: TL -> −− (no chapter number)"
    ],
    "encoding": "text_codec",
-   "offset": "0x9C99",
-   "ptr": "0x0212AC99",
+   "offset": "0x9C94",
+   "ptr": "0x0212AC94",
    "payload_hex": "e00ee00e00"
   },
   {
@@ -1842,8 +1842,8 @@
    "zh": "FB",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9C9E",
-   "ptr": "0x0212AC9E",
+   "offset": "0x9C99",
+   "ptr": "0x0212AC99",
    "payload_hex": "e7c8e7c400"
   },
   {
@@ -1863,8 +1863,8 @@
    "zh": "FB",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9C9E",
-   "ptr": "0x0212AC9E",
+   "offset": "0x9C99",
+   "ptr": "0x0212AC99",
    "payload_hex": "e7c8e7c400"
   },
   {
@@ -1884,8 +1884,8 @@
    "zh": "FB",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9C9E",
-   "ptr": "0x0212AC9E",
+   "offset": "0x9C99",
+   "ptr": "0x0212AC99",
    "payload_hex": "e7c8e7c400"
   },
   {
@@ -1905,8 +1905,8 @@
    "zh": "FB",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9C9E",
-   "ptr": "0x0212AC9E",
+   "offset": "0x9C99",
+   "ptr": "0x0212AC99",
    "payload_hex": "e7c8e7c400"
   },
   {
@@ -1926,8 +1926,8 @@
    "zh": "FB",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9C9E",
-   "ptr": "0x0212AC9E",
+   "offset": "0x9C99",
+   "ptr": "0x0212AC99",
    "payload_hex": "e7c8e7c400"
   },
   {
@@ -1947,8 +1947,8 @@
    "zh": "FB",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9C9E",
-   "ptr": "0x0212AC9E",
+   "offset": "0x9C99",
+   "ptr": "0x0212AC99",
    "payload_hex": "e7c8e7c400"
   },
   {
@@ -1968,9 +1968,9 @@
    "zh": "分歧之路",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9CA3",
-   "ptr": "0x0212ACA3",
-   "payload_hex": "cdea79e80aebfa00"
+   "offset": "0x9C9E",
+   "ptr": "0x0212AC9E",
+   "payload_hex": "cdeb0fe80dec5f00"
   },
   {
    "id": "UTXT02004",
@@ -1989,9 +1989,9 @@
    "zh": "拉克丝出击",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9CAB",
-   "ptr": "0x0212ACAB",
-   "payload_hex": "e9dee862e7fbafe88000"
+   "offset": "0x9CA6",
+   "ptr": "0x0212ACA6",
+   "payload_hex": "ea4ee86ce7fdafe88e00"
   },
   {
    "id": "UTXT02010",
@@ -2010,9 +2010,9 @@
    "zh": "驰骋宇宙",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9CB5",
-   "ptr": "0x0212ACB5",
-   "payload_hex": "ec88ec8be93ee94400"
+   "offset": "0x9CB0",
+   "ptr": "0x0212ACB0",
+   "payload_hex": "e782e789e989e98f00"
   },
   {
    "id": "UTXT02018",
@@ -2026,14 +2026,14 @@
    "record_ids": [
     56
    ],
-   "jp": "ポケットの中の戦争",
-   "source_zh": "口袋里的战争",
-   "zh": "口袋里的战争",
+   "jp": "ポケットの中の戦争（前編）",
+   "source_zh": "口袋里的战争（前篇）",
+   "zh": "口袋里的战争（前篇）",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9CBE",
-   "ptr": "0x0212ACBE",
-   "payload_hex": "e8c2ebbeec3ceb01e9c9e81300"
+   "offset": "0x9CB9",
+   "ptr": "0x0212ACB9",
+   "payload_hex": "e8dbe616e6ffebb4ea30e8180abaec0d0b00"
   },
   {
    "id": "UTXT02019",
@@ -2047,14 +2047,14 @@
    "record_ids": [
     57
    ],
-   "jp": "ポケットの中の戦争",
-   "source_zh": "口袋里的战争",
-   "zh": "口袋里的战争",
+   "jp": "ポケットの中の戦争（後編）",
+   "source_zh": "口袋里的战争（后篇）",
+   "zh": "口袋里的战争（后篇）",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9CBE",
-   "ptr": "0x0212ACBE",
-   "payload_hex": "e8c2ebbeec3ceb01e9c9e81300"
+   "offset": "0x9CCB",
+   "ptr": "0x0212ACCB",
+   "payload_hex": "e8dbe616e6ffebb4ea30e8180ae8eeec0d0b00"
   },
   {
    "id": "UTXT02022",
@@ -2068,14 +2068,14 @@
    "record_ids": [
     60
    ],
-   "jp": "作られし者",
-   "source_zh": "被创造者",
-   "zh": "被创造者",
+   "jp": "作られしもの",
+   "source_zh": "被造之物",
+   "zh": "被造之物",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9CCB",
-   "ptr": "0x0212ACCB",
-   "payload_hex": "ebbfe887ec28ad00"
+   "offset": "0x9CDE",
+   "ptr": "0x0212ACDE",
+   "payload_hex": "e619ec74e80deb7a00"
   },
   {
    "id": "UTXT02023",
@@ -2094,9 +2094,9 @@
    "zh": "独眼高达",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9CD3",
-   "ptr": "0x0212ACD3",
-   "payload_hex": "ead5eb0dec8fec0d00"
+   "offset": "0x9CE7",
+   "ptr": "0x0212ACE7",
+   "payload_hex": "eb82ebc4e793ec6800"
   },
   {
    "id": "UTXT02025",
@@ -2115,9 +2115,9 @@
    "zh": "月亮升起了吗",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9CDC",
-   "ptr": "0x0212ACDC",
-   "payload_hex": "ea38e820e8a6ebf4e812e8d600"
+   "offset": "0x9CF0",
+   "ptr": "0x0212ACF0",
+   "payload_hex": "eac1e824e8bbec5be817e8f200"
   },
   {
    "id": "UTXT02033",
@@ -2136,9 +2136,9 @@
    "zh": "无尽的华尔兹",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9CE9",
-   "ptr": "0x0212ACE9",
-   "payload_hex": "ea23e960eb01e8a8e959e86e00"
+   "offset": "0x9CFD",
+   "ptr": "0x0212ACFD",
+   "payload_hex": "eaa7e9aeebb4e8bde9a7e87800"
   },
   {
    "id": "UTXT02040",
@@ -2159,9 +2159,9 @@
     "ref terminology: 守护者 -> 预防者"
    ],
    "encoding": "text_codec",
-   "offset": "0x9CF6",
-   "ptr": "0x0212ACF6",
-   "payload_hex": "ead0e88aeab5e80f0aec81ec57ad0b00"
+   "offset": "0x9D0A",
+   "ptr": "0x0212AD0A",
+   "payload_hex": "eb7ce899eb5be8120aec96ec89ad0b00"
   },
   {
    "id": "UTXT02041",
@@ -2180,9 +2180,9 @@
    "zh": "特别演习（隆德·贝尔）",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D06",
-   "ptr": "0x0212AD06",
-   "payload_hex": "ead0e88aeab5e80f0aec63e9a304ebe7e9590b00"
+   "offset": "0x9D1A",
+   "ptr": "0x0212AD1A",
+   "payload_hex": "eb7ce899eb5be8120ae73ee9fa04e663e9a70b00"
   },
   {
    "id": "UTXT02042",
@@ -2201,9 +2201,9 @@
    "zh": "特别演习（高达联合）",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D1A",
-   "ptr": "0x0212AD1A",
-   "payload_hex": "ead0e88aeab5e80f0aec8fec0deb72a00b00"
+   "offset": "0x9D2E",
+   "ptr": "0x0212AD2E",
+   "payload_hex": "eb7ce899eb5be8120ae793ec68ec29a00b00"
   },
   {
    "id": "UTXT02048",
@@ -2222,9 +2222,9 @@
    "zh": "自由战斗",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D2C",
-   "ptr": "0x0212AD2C",
-   "payload_hex": "abeaf0e9c9ea1600"
+   "offset": "0x9D40",
+   "ptr": "0x0212AD40",
+   "payload_hex": "abeb9fea30ea9a00"
   },
   {
    "id": "UTXT02049",
@@ -2243,9 +2243,9 @@
    "zh": "自由战斗",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D2C",
-   "ptr": "0x0212AD2C",
-   "payload_hex": "abeaf0e9c9ea1600"
+   "offset": "0x9D40",
+   "ptr": "0x0212AD40",
+   "payload_hex": "abeb9fea30ea9a00"
   },
   {
    "id": "UTXT02050",
@@ -2264,9 +2264,9 @@
    "zh": "自由战斗",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D2C",
-   "ptr": "0x0212AD2C",
-   "payload_hex": "abeaf0e9c9ea1600"
+   "offset": "0x9D40",
+   "ptr": "0x0212AD40",
+   "payload_hex": "abeb9fea30ea9a00"
   },
   {
    "id": "UTXT02051",
@@ -2285,9 +2285,9 @@
    "zh": "自由战斗",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D2C",
-   "ptr": "0x0212AD2C",
-   "payload_hex": "abeaf0e9c9ea1600"
+   "offset": "0x9D40",
+   "ptr": "0x0212AD40",
+   "payload_hex": "abeb9fea30ea9a00"
   },
   {
    "id": "UTXT02052",
@@ -2306,9 +2306,9 @@
    "zh": "自由战斗",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D2C",
-   "ptr": "0x0212AD2C",
-   "payload_hex": "abeaf0e9c9ea1600"
+   "offset": "0x9D40",
+   "ptr": "0x0212AD40",
+   "payload_hex": "abeb9fea30ea9a00"
   },
   {
    "id": "UTXT02053",
@@ -2327,9 +2327,9 @@
    "zh": "自由战斗",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D2C",
-   "ptr": "0x0212AD2C",
-   "payload_hex": "abeaf0e9c9ea1600"
+   "offset": "0x9D40",
+   "ptr": "0x0212AD40",
+   "payload_hex": "abeb9fea30ea9a00"
   },
   {
    "id": "UTXT01965",
@@ -2352,9 +2352,9 @@
    "zh": "桑吉巴尔级追击",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D34",
-   "ptr": "0x0212AD34",
-   "payload_hex": "ea62e8d0e971e959eb4cec1de88000"
+   "offset": "0x9D48",
+   "ptr": "0x0212AD48",
+   "payload_hex": "eaefe8ebe9c5e9a7ec17e6cbe88e00"
   },
   {
    "id": "UTXT01966",
@@ -2373,9 +2373,9 @@
    "zh": "一年战争的噩梦",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D43",
-   "ptr": "0x0212AD43",
-   "payload_hex": "87e980e9c9e813eb01e8edea6500"
+   "offset": "0x9D57",
+   "ptr": "0x0212AD57",
+   "payload_hex": "87e9d5ea30e818ebb4e926eaf400"
   },
   {
    "id": "UTXT01967",
@@ -2394,9 +2394,9 @@
    "zh": "宿命的相遇",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D51",
-   "ptr": "0x0212AD51",
-   "payload_hex": "e94de8e0eb01eb09ec2a00"
+   "offset": "0x9D65",
+   "ptr": "0x0212AD65",
+   "payload_hex": "e999e901ebb4ebbce6de00"
   },
   {
    "id": "UTXT01968",
@@ -2410,14 +2410,14 @@
    "record_ids": [
     5
    ],
-   "jp": "めぐりあい宇宙",
+   "jp": "めぐりあい{01}宇宙",
    "source_zh": "相逢在宇宙",
    "zh": "相逢在宇宙",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D5C",
-   "ptr": "0x0212AD5C",
-   "payload_hex": "eb09ec29e8fae93ee94400"
+   "offset": "0x9D70",
+   "ptr": "0x0212AD70",
+   "payload_hex": "ebbce6d9e935e989e98f00"
   },
   {
    "id": "UTXT01969",
@@ -2431,14 +2431,14 @@
    "record_ids": [
     6
    ],
-   "jp": "ソロモンの攻防",
-   "source_zh": "所罗门攻防战(前篇)",
-   "zh": "所罗门攻防战(前篇)",
+   "jp": "ソロモンの攻防（前編）",
+   "source_zh": "所罗门攻防（前篇）",
+   "zh": "所罗门攻防（前篇）",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D67",
-   "ptr": "0x0212AD67",
-   "payload_hex": "e9cceb63ec519eec57e9c9e7b5baeb41e7b600"
+   "offset": "0x9D7B",
+   "ptr": "0x0212AD7B",
+   "payload_hex": "ea33e54fec849eec890abaec0d0b00"
   },
   {
    "id": "UTXT01970",
@@ -2452,14 +2452,14 @@
    "record_ids": [
     7
    ],
-   "jp": "ソロモンの攻防",
-   "source_zh": "所罗门攻防战(后篇)",
-   "zh": "所罗门攻防战(后篇)",
+   "jp": "ソロモンの攻防（後編）",
+   "source_zh": "所罗门攻防（后篇）",
+   "zh": "所罗门攻防（后篇）",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D7A",
-   "ptr": "0x0212AD7A",
-   "payload_hex": "e9cceb63ec519eec57e9c9e7b5e8d3eb41e7b600"
+   "offset": "0x9D8A",
+   "ptr": "0x0212AD8A",
+   "payload_hex": "ea33e54fec849eec890ae8eeec0d0b00"
   },
   {
    "id": "UTXT01971",
@@ -2478,9 +2478,9 @@
    "zh": "闪耀的宇宙",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D8E",
-   "ptr": "0x0212AD8E",
-   "payload_hex": "ec52eb6beb01e93ee94400"
+   "offset": "0x9D9A",
+   "ptr": "0x0212AD9A",
+   "payload_hex": "ec85e563ebb4e989e98f00"
   },
   {
    "id": "UTXT01972",
@@ -2494,14 +2494,14 @@
    "record_ids": [
     9
    ],
-   "jp": "エース集結！",
+   "jp": "エース、集結！",
    "source_zh": "王牌集结！",
    "zh": "王牌集结！",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9D99",
-   "ptr": "0x0212AD99",
-   "payload_hex": "eadceacaec6beb550600"
+   "offset": "0x9DA5",
+   "ptr": "0x0212ADA5",
+   "payload_hex": "eb89eb75e748ec1e0600"
   },
   {
    "id": "UTXT01973",
@@ -2515,14 +2515,14 @@
    "record_ids": [
     10
    ],
-   "jp": "宇宙要塞•ア•バオア•クー",
+   "jp": "宇宙要塞ア・バオア・クー",
    "source_zh": "宇宙要塞阿·巴瓦·库",
    "zh": "宇宙要塞阿·巴瓦·库",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9DA3",
-   "ptr": "0x0212ADA3",
-   "payload_hex": "e93ee944ebc5e911ec5b04e971eaec04e98400"
+   "offset": "0x9DAF",
+   "ptr": "0x0212ADAF",
+   "payload_hex": "e989e98fec41e94de73304e9c5eb9b04e9d900"
   },
   {
    "id": "UTXT01974",
@@ -2541,9 +2541,9 @@
    "zh": "震撼的宇宙",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9DB6",
-   "ptr": "0x0212ADB6",
-   "payload_hex": "ec70ea02eb01e93ee94400"
+   "offset": "0x9DC2",
+   "ptr": "0x0212ADC2",
+   "payload_hex": "e752ea83ebb4e989e98f00"
   },
   {
    "id": "UTXT01975",
@@ -2557,16 +2557,16 @@
    "record_ids": [
     12
    ],
-   "jp": "震える宇宙，アナザ—サイト",
+   "jp": "震える宇宙{01}アナザーサイド",
    "source_zh": "震撼的宇宙 另一侧",
    "zh": "震撼的宇宙{01}另一侧",
    "adjustments": [
     "literal visual space -> {01} control cell"
    ],
    "encoding": "text_codec",
-   "offset": "0x9DC1",
-   "ptr": "0x0212ADC1",
-   "payload_hex": "ec70ea02eb01e93ee94401e8c487e84b00"
+   "offset": "0x9DCD",
+   "ptr": "0x0212ADCD",
+   "payload_hex": "e752ea83ebb4e989e98f01e8dd87e85300"
   },
   {
    "id": "UTXT01976",
@@ -2585,9 +2585,9 @@
    "zh": "激突战域",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9DD2",
-   "ptr": "0x0212ADD2",
-   "payload_hex": "eab7eb32e9c9e90900"
+   "offset": "0x9DDE",
+   "ptr": "0x0212ADDE",
+   "payload_hex": "eb5debf9ea30e94400"
   },
   {
    "id": "UTXT01977",
@@ -2606,9 +2606,9 @@
    "zh": "阿克西斯的残梦",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9DDB",
-   "ptr": "0x0212ADDB",
-   "payload_hex": "ec5be862ebc4ea1ceb01ea7cea6500"
+   "offset": "0x9DE7",
+   "ptr": "0x0212ADE7",
+   "payload_hex": "e733e86cec40eaa0ebb4eb13eaf400"
   },
   {
    "id": "UTXT01978",
@@ -2627,9 +2627,9 @@
    "zh": "开启的门",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9DEA",
-   "ptr": "0x0212ADEA",
-   "payload_hex": "e98ce8daeb01ec5100"
+   "offset": "0x9DF6",
+   "ptr": "0x0212ADF6",
+   "payload_hex": "e9e2e8f9ebb4ec8400"
   },
   {
    "id": "UTXT01979",
@@ -2648,9 +2648,9 @@
    "zh": "疾驰而过的风暴",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9DF3",
-   "ptr": "0x0212ADF3",
-   "payload_hex": "eafcec88eb6fec0eeb01ec84ea3400"
+   "offset": "0x9DFF",
+   "ptr": "0x0212ADFF",
+   "payload_hex": "ebace782e566ec69ebb4e770eabd00"
   },
   {
    "id": "UTXT01981",
@@ -2664,14 +2664,14 @@
    "record_ids": [
     18
    ],
-   "jp": "搖れる世界",
-   "source_zh": "动摇的世界",
-   "zh": "动摇的世界",
+   "jp": "揺れる世界",
+   "source_zh": "动荡的世界",
+   "zh": "动荡的世界",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E02",
-   "ptr": "0x0212AE02",
-   "payload_hex": "e898e9fbeb01e7f8eaf600"
+   "offset": "0x9E0E",
+   "ptr": "0x0212AE0E",
+   "payload_hex": "e8a9e5ccebb4e7faeba500"
   },
   {
    "id": "UTXT01982",
@@ -2690,9 +2690,9 @@
    "zh": "黑色高达",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E0D",
-   "ptr": "0x0212AE0D",
-   "payload_hex": "ec9ceb8cec8fec0d00"
+   "offset": "0x9E19",
+   "ptr": "0x0212AE19",
+   "payload_hex": "ec9cec33e793ec6800"
   },
   {
    "id": "UTXT01983",
@@ -2706,14 +2706,14 @@
    "record_ids": [
     20
    ],
-   "jp": "決别",
-   "source_zh": "离别",
-   "zh": "离别",
+   "jp": "決別",
+   "source_zh": "诀别",
+   "zh": "诀别",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E16",
-   "ptr": "0x0212AE16",
-   "payload_hex": "eb23e88a00"
+   "offset": "0x9E22",
+   "ptr": "0x0212AE22",
+   "payload_hex": "e63be89900"
   },
   {
    "id": "UTXT01984",
@@ -2732,9 +2732,9 @@
    "zh": "月球背面",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E1B",
-   "ptr": "0x0212AE1B",
-   "payload_hex": "ea3895eb76ec7800"
+   "offset": "0x9E27",
+   "ptr": "0x0212AE27",
+   "payload_hex": "eac195ec2bec9100"
   },
   {
    "id": "UTXT01985",
@@ -2753,9 +2753,9 @@
    "zh": "黑暗的胎动",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E23",
-   "ptr": "0x0212AE23",
-   "payload_hex": "ec9cea33eb01eb77e89800"
+   "offset": "0x9E2F",
+   "ptr": "0x0212AE2F",
+   "payload_hex": "ec9ceabcebb4e587e8a900"
   },
   {
    "id": "UTXT01986",
@@ -2774,9 +2774,9 @@
    "zh": "终末之光",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E2E",
-   "ptr": "0x0212AE2E",
-   "payload_hex": "eb53ea3fe80ae86100"
+   "offset": "0x9E3A",
+   "ptr": "0x0212AE3A",
+   "payload_hex": "e531eac8e80de86b00"
   },
   {
    "id": "UTXT01987",
@@ -2795,9 +2795,9 @@
    "zh": "哈曼的嘲笑",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E37",
-   "ptr": "0x0212AE37",
-   "payload_hex": "e8e3ea36eb01e8ebeb3800"
+   "offset": "0x9E43",
+   "ptr": "0x0212AE43",
+   "payload_hex": "e90aeabfebb4e922ec0200"
   },
   {
    "id": "UTXT01988",
@@ -2812,13 +2812,13 @@
     25
    ],
    "jp": "キエルとディアナ",
-   "source_zh": "基艾尔与迪安娜",
-   "zh": "基艾尔与迪安娜",
+   "source_zh": "琪耶尔与迪安娜",
+   "zh": "琪耶尔与迪安娜",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E42",
-   "ptr": "0x0212AE42",
-   "payload_hex": "e90aeb8de959e7f6ec1ae940e93500"
+   "offset": "0x9E4E",
+   "ptr": "0x0212AE4E",
+   "payload_hex": "eb96e56be9a7e7f8e6c5e98be97800"
   },
   {
    "id": "UTXT01989",
@@ -2837,9 +2837,9 @@
    "zh": "通往未来的路标",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E51",
-   "ptr": "0x0212AE51",
-   "payload_hex": "c2e99cea3ed9eb01ebfaea5900"
+   "offset": "0x9E5D",
+   "ptr": "0x0212AE5D",
+   "payload_hex": "c2e9f3eac7d9ebb4ec5feae600"
   },
   {
    "id": "UTXT01990",
@@ -2858,9 +2858,9 @@
    "zh": "燃烧的地球",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E5E",
-   "ptr": "0x0212AE5E",
-   "payload_hex": "eac6eac2eb01bf9500"
+   "offset": "0x9E6A",
+   "ptr": "0x0212AE6A",
+   "payload_hex": "eb71eb6cebb4bf9500"
   },
   {
    "id": "UTXT01991",
@@ -2879,9 +2879,9 @@
    "zh": "以正义之名",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E67",
-   "ptr": "0x0212AE67",
-   "payload_hex": "e82bea75e809e80ae8d200"
+   "offset": "0x9E73",
+   "ptr": "0x0212AE73",
+   "payload_hex": "e830eb0be80ce80de8ed00"
   },
   {
    "id": "UTXT01992",
@@ -2896,13 +2896,13 @@
     29
    ],
    "jp": "キエルとディアナ",
-   "source_zh": "基艾尔与迪安娜",
-   "zh": "基艾尔与迪安娜",
+   "source_zh": "琪耶尔与迪安娜",
+   "zh": "琪耶尔与迪安娜",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E42",
-   "ptr": "0x0212AE42",
-   "payload_hex": "e90aeb8de959e7f6ec1ae940e93500"
+   "offset": "0x9E4E",
+   "ptr": "0x0212AE4E",
+   "payload_hex": "eb96e56be9a7e7f8e6c5e98be97800"
   },
   {
    "id": "UTXT01993",
@@ -2921,9 +2921,9 @@
    "zh": "决意的炮火",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E72",
-   "ptr": "0x0212AE72",
-   "payload_hex": "e877e9beeb01eabfeab900"
+   "offset": "0x9E7E",
+   "ptr": "0x0212AE7E",
+   "payload_hex": "e882ea1febb4eb68eb6100"
   },
   {
    "id": "UTXT01994",
@@ -2942,9 +2942,9 @@
    "zh": "越过盐湖",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E7D",
-   "ptr": "0x0212AE7D",
-   "payload_hex": "ebf6ec0eeb03eaaf00"
+   "offset": "0x9E89",
+   "ptr": "0x0212AE89",
+   "payload_hex": "e689ec69ebb6eb5200"
   },
   {
    "id": "UTXT01995",
@@ -2965,9 +2965,9 @@
    "zh": "玻璃王国",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E86",
-   "ptr": "0x0212AE86",
-   "payload_hex": "eae1eaeaeadca100"
+   "offset": "0x9E92",
+   "ptr": "0x0212AE92",
+   "payload_hex": "eb8feb99eb89a100"
   },
   {
    "id": "UTXT01996",
@@ -2981,14 +2981,14 @@
    "record_ids": [
     34
    ],
-   "jp": "ダカールの灯火",
-   "source_zh": "达卡尔的灯火",
-   "zh": "达卡尔的灯火",
+   "jp": "ダカールの灯火（前編）",
+   "source_zh": "达卡尔的灯火（前篇）",
+   "zh": "达卡尔的灯火（前篇）",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E8E",
-   "ptr": "0x0212AE8E",
-   "payload_hex": "ec0de8ace959eb01eabbeab900"
+   "offset": "0x9E9A",
+   "ptr": "0x0212AE9A",
+   "payload_hex": "ec68e8c1e9a7ebb4eb63eb610abaec0d0b00"
   },
   {
    "id": "UTXT01997",
@@ -3002,14 +3002,14 @@
    "record_ids": [
     35
    ],
-   "jp": "ダカールの灯火",
-   "source_zh": "达卡尔的灯火",
-   "zh": "达卡尔的灯火",
+   "jp": "ダカールの灯火（後編）",
+   "source_zh": "达卡尔的灯火（后篇）",
+   "zh": "达卡尔的灯火（后篇）",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E8E",
-   "ptr": "0x0212AE8E",
-   "payload_hex": "ec0de8ace959eb01eabbeab900"
+   "offset": "0x9EAC",
+   "ptr": "0x0212AEAC",
+   "payload_hex": "ec68e8c1e9a7ebb4eb63eb610ae8eeec0d0b00"
   },
   {
    "id": "UTXT01998",
@@ -3028,9 +3028,9 @@
    "zh": "月世界之门",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E9B",
-   "ptr": "0x0212AE9B",
-   "payload_hex": "ea38e7f8eaf6e80aec5100"
+   "offset": "0x9EBF",
+   "ptr": "0x0212AEBF",
+   "payload_hex": "eac1e7faeba5e80dec8400"
   },
   {
    "id": "UTXT01999",
@@ -3049,9 +3049,9 @@
    "zh": "月世界之门",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E9B",
-   "ptr": "0x0212AE9B",
-   "payload_hex": "ea38e7f8eaf6e80aec5100"
+   "offset": "0x9EBF",
+   "ptr": "0x0212AEBF",
+   "payload_hex": "eac1e7faeba5e80dec8400"
   },
   {
    "id": "UTXT02000",
@@ -3070,9 +3070,9 @@
    "zh": "冲击的黑历史",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9EA6",
-   "ptr": "0x0212AEA6",
-   "payload_hex": "e876e880eb01ec9ce8b4e8ca00"
+   "offset": "0x9ECA",
+   "ptr": "0x0212AECA",
+   "payload_hex": "e881e88eebb4ec9ce8cbe8e400"
   },
   {
    "id": "UTXT02001",
@@ -3091,9 +3091,9 @@
    "zh": "冲击的黑历史",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9EA6",
-   "ptr": "0x0212AEA6",
-   "payload_hex": "e876e880eb01ec9ce8b4e8ca00"
+   "offset": "0x9ECA",
+   "ptr": "0x0212AECA",
+   "payload_hex": "e881e88eebb4ec9ce8cbe8e400"
   },
   {
    "id": "UTXT02002",
@@ -3112,9 +3112,9 @@
    "zh": "宇宙海盗",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9EB3",
-   "ptr": "0x0212AEB3",
-   "payload_hex": "e93ee944eaa4eb0600"
+   "offset": "0x9ED7",
+   "ptr": "0x0212AED7",
+   "payload_hex": "e989e98feb43ebb900"
   },
   {
    "id": "UTXT02003",
@@ -3133,9 +3133,9 @@
    "zh": "宇宙海盗",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9EB3",
-   "ptr": "0x0212AEB3",
-   "payload_hex": "e93ee944eaa4eb0600"
+   "offset": "0x9ED7",
+   "ptr": "0x0212AED7",
+   "payload_hex": "e989e98feb43ebb900"
   },
   {
    "id": "UTXT02005",
@@ -3154,9 +3154,9 @@
    "zh": "女人们的战场",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9EBC",
-   "ptr": "0x0212AEBC",
-   "payload_hex": "b0b4e82ceb01e9c9e8fd00"
+   "offset": "0x9EE0",
+   "ptr": "0x0212AEE0",
+   "payload_hex": "b0b4e831ebb4ea30e93800"
   },
   {
    "id": "UTXT02006",
@@ -3175,9 +3175,9 @@
    "zh": "螺旋的邂逅",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9EC7",
-   "ptr": "0x0212AEC7",
-   "payload_hex": "ebb9ea21eb01ec2eec2100"
+   "offset": "0x9EEB",
+   "ptr": "0x0212AEEB",
+   "payload_hex": "e60ceaa5ebb4e6e8e6cf00"
   },
   {
    "id": "UTXT02007",
@@ -3196,9 +3196,9 @@
    "zh": "开启的门",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9DEA",
-   "ptr": "0x0212ADEA",
-   "payload_hex": "e98ce8daeb01ec5100"
+   "offset": "0x9DF6",
+   "ptr": "0x0212ADF6",
+   "payload_hex": "e9e2e8f9ebb4ec8400"
   },
   {
    "id": "UTXT02008",
@@ -3212,14 +3212,14 @@
    "record_ids": [
     46
    ],
-   "jp": "命散って",
+   "jp": "命、散って",
    "source_zh": "生命凋零",
    "zh": "生命凋零",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9ED2",
-   "ptr": "0x0212AED2",
-   "payload_hex": "b6e8e0e87aec6d00"
+   "offset": "0x9EF6",
+   "ptr": "0x0212AEF6",
+   "payload_hex": "b6e901e887e74f00"
   },
   {
    "id": "UTXT02009",
@@ -3233,14 +3233,14 @@
    "record_ids": [
     47
    ],
-   "jp": "混迷の宇宙",
+   "jp": "{B:736}迷の宇宙",
    "source_zh": "混迷的宇宙",
    "zh": "混迷的宇宙",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9EDA",
-   "ptr": "0x0212AEDA",
-   "payload_hex": "eaaaec1beb01e93ee94400"
+   "offset": "0x9EFE",
+   "ptr": "0x0212AEFE",
+   "payload_hex": "eb4de6c8ebb4e989e98f00"
   },
   {
    "id": "UTXT02011",
@@ -3259,9 +3259,9 @@
    "zh": "最后的胜利者",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9EE5",
-   "ptr": "0x0212AEE5",
-   "payload_hex": "ea37e8d3eb01eb78e889ad00"
+   "offset": "0x9F09",
+   "ptr": "0x0212AF09",
+   "payload_hex": "eac0e8eeebb4e588e898ad00"
   },
   {
    "id": "UTXT02012",
@@ -3280,9 +3280,9 @@
    "zh": "终末之光",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E2E",
-   "ptr": "0x0212AE2E",
-   "payload_hex": "eb53ea3fe80ae86100"
+   "offset": "0x9E3A",
+   "ptr": "0x0212AE3A",
+   "payload_hex": "e531eac8e80de86b00"
   },
   {
    "id": "UTXT02013",
@@ -3301,9 +3301,9 @@
    "zh": "终末之光",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9E2E",
-   "ptr": "0x0212AE2E",
-   "payload_hex": "eb53ea3fe80ae86100"
+   "offset": "0x9E3A",
+   "ptr": "0x0212AE3A",
+   "payload_hex": "e531eac8e80de86b00"
   },
   {
    "id": "UTXT02014",
@@ -3322,9 +3322,9 @@
    "zh": "复苏的亡灵",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9EF1",
-   "ptr": "0x0212AEF1",
-   "payload_hex": "e91beb91eb01e81beabd00"
+   "offset": "0x9F15",
+   "ptr": "0x0212AF15",
+   "payload_hex": "e959e5bbebb4e81feb6500"
   },
   {
    "id": "UTXT02015",
@@ -3343,9 +3343,9 @@
    "zh": "复苏的亡灵",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9EF1",
-   "ptr": "0x0212AEF1",
-   "payload_hex": "e91beb91eb01e81beabd00"
+   "offset": "0x9F15",
+   "ptr": "0x0212AF15",
+   "payload_hex": "e959e5bbebb4e81feb6500"
   },
   {
    "id": "UTXT02016",
@@ -3359,14 +3359,14 @@
    "record_ids": [
     54
    ],
-   "jp": "未来の道標",
-   "source_zh": "未来的路标",
-   "zh": "未来的路标",
+   "jp": "未来への道標",
+   "source_zh": "通往未来的路标",
+   "zh": "通往未来的路标",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9EFC",
-   "ptr": "0x0212AEFC",
-   "payload_hex": "ea3ed9eb01ebfaea5900"
+   "offset": "0x9E5D",
+   "ptr": "0x0212AE5D",
+   "payload_hex": "c2e9f3eac7d9ebb4ec5feae600"
   },
   {
    "id": "UTXT02017",
@@ -3380,14 +3380,14 @@
    "record_ids": [
     55
    ],
-   "jp": "未来の道標",
-   "source_zh": "未来的路标",
-   "zh": "未来的路标",
+   "jp": "未来への道標",
+   "source_zh": "通往未来的路标",
+   "zh": "通往未来的路标",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9EFC",
-   "ptr": "0x0212AEFC",
-   "payload_hex": "ea3ed9eb01ebfaea5900"
+   "offset": "0x9E5D",
+   "ptr": "0x0212AE5D",
+   "payload_hex": "c2e9f3eac7d9ebb4ec5feae600"
   },
   {
    "id": "UTXT02020",
@@ -3406,9 +3406,9 @@
    "zh": "背叛的宇宙",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9F06",
-   "ptr": "0x0212AF06",
-   "payload_hex": "eb76e8c0eb01e93ee94400"
+   "offset": "0x9F20",
+   "ptr": "0x0212AF20",
+   "payload_hex": "ec2be8d9ebb4e989e98f00"
   },
   {
    "id": "UTXT02021",
@@ -3427,9 +3427,9 @@
    "zh": "宇宙蜻蜓",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9F11",
-   "ptr": "0x0212AF11",
-   "payload_hex": "e93ee944ebb7ebb500"
+   "offset": "0x9F2B",
+   "ptr": "0x0212AF2B",
+   "payload_hex": "e989e98fe608e60300"
   },
   {
    "id": "UTXT02024",
@@ -3448,9 +3448,9 @@
    "zh": "坠落地球的高达",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9F1A",
-   "ptr": "0x0212AF1A",
-   "payload_hex": "e904eba6bf95eb01ec8fec0d00"
+   "offset": "0x9F34",
+   "ptr": "0x0212AF34",
+   "payload_hex": "e93fe5dfbf95ebb4e793ec6800"
   },
   {
    "id": "UTXT02026",
@@ -3469,9 +3469,9 @@
    "zh": "其名东方不败",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9F27",
-   "ptr": "0x0212AF27",
-   "payload_hex": "e86be8d2e7fad0e7f5ebe900"
+   "offset": "0x9F41",
+   "ptr": "0x0212AF41",
+   "payload_hex": "e875e8ede7fcd0e7f7ec5700"
   },
   {
    "id": "UTXT02027",
@@ -3485,14 +3485,14 @@
    "record_ids": [
     65
    ],
-   "jp": "そして悲劇が終わる",
-   "source_zh": "然后悲剧终结",
-   "zh": "然后悲剧终结",
+   "jp": "そして悲劇は終わる",
+   "source_zh": "于是悲剧落幕",
+   "zh": "于是悲剧落幕",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9F33",
-   "ptr": "0x0212AF33",
-   "payload_hex": "eac4e8d3e9b9e891eb53eb5500"
+   "offset": "0x9F4D",
+   "ptr": "0x0212AF4D",
+   "payload_hex": "e81beab2ea19e8a2e5dfe35f00"
   },
   {
    "id": "UTXT02028",
@@ -3513,9 +3513,9 @@
    "zh": "宿命之战",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9F40",
-   "ptr": "0x0212AF40",
-   "payload_hex": "e94de8e0e80ae9c900"
+   "offset": "0x9F5A",
+   "ptr": "0x0212AF5A",
+   "payload_hex": "e999e901e80dea3000"
   },
   {
    "id": "UTXT02029",
@@ -3529,16 +3529,16 @@
    "record_ids": [
     68
    ],
-   "jp": "モノアイガンダムズ After",
+   "jp": "モノアイガンダムズ{01}After",
    "source_zh": "独眼高达 After",
    "zh": "独眼高达{01}After",
    "adjustments": [
     "literal visual space -> {01} control cell"
    ],
    "encoding": "text_codec",
-   "offset": "0x9F49",
-   "ptr": "0x0212AF49",
-   "payload_hex": "ead5eb0dec8fec0d01e7c3e036e044e035e7de00"
+   "offset": "0x9F63",
+   "ptr": "0x0212AF63",
+   "payload_hex": "eb82ebc4e793ec6801e7c3e036e044e035e7de00"
   },
   {
    "id": "UTXT02030",
@@ -3557,9 +3557,9 @@
    "zh": "逆袭的夏亚",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9F5D",
-   "ptr": "0x0212AF5D",
-   "payload_hex": "ec22ebc0eb01e91ce81900"
+   "offset": "0x9F77",
+   "ptr": "0x0212AF77",
+   "payload_hex": "ec71ec3febb4e95ae81d00"
   },
   {
    "id": "UTXT02031",
@@ -3578,9 +3578,9 @@
    "zh": "第13个星座",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9F68",
-   "ptr": "0x0212AF68",
-   "payload_hex": "eb390e10e7fcb5e98a00"
+   "offset": "0x9F82",
+   "ptr": "0x0212AF82",
+   "payload_hex": "ec040e10e7feb5e9df00"
   },
   {
    "id": "UTXT02032",
@@ -3599,9 +3599,9 @@
    "zh": "来自莫比乌斯之环",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9F72",
-   "ptr": "0x0212AF72",
-   "payload_hex": "d9abeb9eea84e80bea1ce80aeade00"
+   "offset": "0x9F8C",
+   "ptr": "0x0212AF8C",
+   "payload_hex": "d9abe5cfeb1ce80eeaa0e80deb8b00"
   },
   {
    "id": "UTXT02034",
@@ -3620,9 +3620,9 @@
    "zh": "与可憎的记忆一同",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9F81",
-   "ptr": "0x0212AF81",
-   "payload_hex": "e7f6e8c8e9c3eb01ebd5e9a687e8d100"
+   "offset": "0x9F9B",
+   "ptr": "0x0212AF9B",
+   "payload_hex": "e7f8e8e2ea26ebb4ec4ae9fd87e8ec00"
   },
   {
    "id": "UTXT02035",
@@ -3641,9 +3641,9 @@
    "zh": "恶魔高达再临",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9F91",
-   "ptr": "0x0212AF91",
-   "payload_hex": "e9b5ec92ec8fec0de871e7ff00"
+   "offset": "0x9FAB",
+   "ptr": "0x0212AFAB",
+   "payload_hex": "ea13e799e793ec68e87be80300"
   },
   {
    "id": "UTXT02036",
@@ -3668,9 +3668,9 @@
     "ref punctuation: ， -> 、"
    ],
    "encoding": "text_codec",
-   "offset": "0x9F9E",
-   "ptr": "0x0212AF9E",
-   "payload_hex": "ec30ec9cea33e80ae8d202e807ea2bd4b500"
+   "offset": "0x9FB8",
+   "ptr": "0x0212AFB8",
+   "payload_hex": "e6ecec9ceabce80de8ed02e80aeab2d4b500"
   },
   {
    "id": "UTXT02037",
@@ -3695,9 +3695,9 @@
     "ref terminology: 萨比尼 -> 扎比涅"
    ],
    "encoding": "text_codec",
-   "offset": "0x9FB0",
-   "ptr": "0x0212AFB0",
-   "payload_hex": "e9cfea84eaa6eb01e8c0e81100"
+   "offset": "0x9FCA",
+   "ptr": "0x0212AFCA",
+   "payload_hex": "ea37eb1ceb45ebb4e8d9e81400"
   },
   {
    "id": "UTXT02038",
@@ -3720,9 +3720,9 @@
    "zh": "燃烧的宇宙",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9FBD",
-   "ptr": "0x0212AFBD",
-   "payload_hex": "eac6eac2eb01e93ee94400"
+   "offset": "0x9FD7",
+   "ptr": "0x0212AFD7",
+   "payload_hex": "eb71eb6cebb4e989e98f00"
   },
   {
    "id": "UTXT02039",
@@ -3745,9 +3745,9 @@
    "zh": "在人类与继承者之间",
    "adjustments": [],
    "encoding": "text_codec",
-   "offset": "0x9FC8",
-   "ptr": "0x0212AFC8",
-   "payload_hex": "e8fab4eb43e7f6eb59e9d5ade80aec5500"
+   "offset": "0x9FE2",
+   "ptr": "0x0212AFE2",
+   "payload_hex": "e935b4ec10e7f8ec22ea42ade80de72600"
   },
   {
    "id": "UTXT02043",
@@ -3761,16 +3761,16 @@
    "record_ids": [
     69
    ],
-   "jp": "チュートリアル 1",
+   "jp": "チュートリアル{01}1",
    "source_zh": "教程 1",
    "zh": "教程{01}1",
    "adjustments": [
     "literal visual space -> {01} control cell"
    ],
    "encoding": "text_codec",
-   "offset": "0x9FD9",
-   "ptr": "0x0212AFD9",
-   "payload_hex": "ea0eeb2c010e00"
+   "offset": "0x9FF3",
+   "ptr": "0x0212AFF3",
+   "payload_hex": "ea90ebf3010e00"
   },
   {
    "id": "UTXT02044",
@@ -3784,16 +3784,16 @@
    "record_ids": [
     70
    ],
-   "jp": "チュートリアル 2",
+   "jp": "チュートリアル{01}2",
    "source_zh": "教程 2",
    "zh": "教程{01}2",
    "adjustments": [
     "literal visual space -> {01} control cell"
    ],
    "encoding": "text_codec",
-   "offset": "0x9FE0",
-   "ptr": "0x0212AFE0",
-   "payload_hex": "ea0eeb2c010f00"
+   "offset": "0x9FFA",
+   "ptr": "0x0212AFFA",
+   "payload_hex": "ea90ebf3010f00"
   },
   {
    "id": "UTXT02045",
@@ -3807,16 +3807,16 @@
    "record_ids": [
     71
    ],
-   "jp": "チュートリアル 3",
+   "jp": "チュートリアル{01}3",
    "source_zh": "教程 3",
    "zh": "教程{01}3",
    "adjustments": [
     "literal visual space -> {01} control cell"
    ],
    "encoding": "text_codec",
-   "offset": "0x9FE7",
-   "ptr": "0x0212AFE7",
-   "payload_hex": "ea0eeb2c011000"
+   "offset": "0xA001",
+   "ptr": "0x0212B001",
+   "payload_hex": "ea90ebf3011000"
   },
   {
    "id": "UTXT02046",
@@ -3830,16 +3830,16 @@
    "record_ids": [
     72
    ],
-   "jp": "索敵 宇宙",
+   "jp": "索敵{01}宇宙",
    "source_zh": "索敌 宇宙",
    "zh": "索敌{01}宇宙",
    "adjustments": [
     "literal visual space -> {01} control cell"
    ],
    "encoding": "text_codec",
-   "offset": "0x9FEE",
-   "ptr": "0x0212AFEE",
-   "payload_hex": "eb49ea0b01e93ee94400"
+   "offset": "0xA008",
+   "ptr": "0x0212B008",
+   "payload_hex": "ec14ea8d01e989e98f00"
   },
   {
    "id": "UTXT02047",
@@ -3853,16 +3853,16 @@
    "record_ids": [
     73
    ],
-   "jp": "索敵 地上",
+   "jp": "索敵{01}地上",
    "source_zh": "索敌 地上",
    "zh": "索敌{01}地上",
    "adjustments": [
     "literal visual space -> {01} control cell"
    ],
    "encoding": "text_codec",
-   "offset": "0x9FF8",
-   "ptr": "0x0212AFF8",
-   "payload_hex": "eb49ea0b01bfb200"
+   "offset": "0xA012",
+   "ptr": "0x0212B012",
+   "payload_hex": "ec14ea8d01bfb200"
   },
   {
    "id": "SLOT_UTXT01876",
@@ -5736,11 +5736,11 @@
    "record_ids": [
     56
    ],
-   "jp": "ポケットの中の戦争",
-   "source_zh": "口袋里的战争",
-   "zh": "口袋里的战争",
+   "jp": "ポケットの中の戦争（前編）",
+   "source_zh": "口袋里的战争（前篇）",
+   "zh": "口袋里的战争（前篇）",
    "adjustments": [],
-   "ptr": "0x0212B8AB"
+   "ptr": "0x0212B95E"
   },
   {
    "id": "SLOT_UTXT02019",
@@ -5754,11 +5754,11 @@
    "record_ids": [
     57
    ],
-   "jp": "ポケットの中の戦争",
-   "source_zh": "口袋里的战争",
-   "zh": "口袋里的战争",
+   "jp": "ポケットの中の戦争（後編）",
+   "source_zh": "口袋里的战争（后篇）",
+   "zh": "口袋里的战争（后篇）",
    "adjustments": [],
-   "ptr": "0x0212B8AB"
+   "ptr": "0x0212B973"
   },
   {
    "id": "SLOT_UTXT02022",
@@ -5772,9 +5772,9 @@
    "record_ids": [
     60
    ],
-   "jp": "作られし者",
-   "source_zh": "被创造者",
-   "zh": "被创造者",
+   "jp": "作られしもの",
+   "source_zh": "被造之物",
+   "zh": "被造之物",
    "adjustments": [],
    "ptr": "0x0212B8B8"
   },
@@ -6068,7 +6068,7 @@
    "record_ids": [
     5
    ],
-   "jp": "めぐりあい宇宙",
+   "jp": "めぐりあい{01}宇宙",
    "source_zh": "相逢在宇宙",
    "zh": "相逢在宇宙",
    "adjustments": [],
@@ -6086,11 +6086,11 @@
    "record_ids": [
     6
    ],
-   "jp": "ソロモンの攻防",
-   "source_zh": "所罗门攻防战(前篇)",
-   "zh": "所罗门攻防战(前篇)",
+   "jp": "ソロモンの攻防（前編）",
+   "source_zh": "所罗门攻防（前篇）",
+   "zh": "所罗门攻防（前篇）",
    "adjustments": [],
-   "ptr": "0x0212B95E"
+   "ptr": "0x0212BBA6"
   },
   {
    "id": "SLOT_UTXT01970",
@@ -6104,11 +6104,11 @@
    "record_ids": [
     7
    ],
-   "jp": "ソロモンの攻防",
-   "source_zh": "所罗门攻防战(后篇)",
-   "zh": "所罗门攻防战(后篇)",
+   "jp": "ソロモンの攻防（後編）",
+   "source_zh": "所罗门攻防（后篇）",
+   "zh": "所罗门攻防（后篇）",
    "adjustments": [],
-   "ptr": "0x0212B973"
+   "ptr": "0x0212BE32"
   },
   {
    "id": "SLOT_UTXT01971",
@@ -6140,7 +6140,7 @@
    "record_ids": [
     9
    ],
-   "jp": "エース集結！",
+   "jp": "エース、集結！",
    "source_zh": "王牌集结！",
    "zh": "王牌集结！",
    "adjustments": [],
@@ -6158,7 +6158,7 @@
    "record_ids": [
     10
    ],
-   "jp": "宇宙要塞•ア•バオア•クー",
+   "jp": "宇宙要塞ア・バオア・クー",
    "source_zh": "宇宙要塞阿·巴瓦·库",
    "zh": "宇宙要塞阿·巴瓦·库",
    "adjustments": [],
@@ -6178,11 +6178,9 @@
    ],
    "jp": "震える宇宙",
    "source_zh": "震撼的宇宙",
-   "zh": "撼动宇宙",
-   "adjustments": [
-    "save-slot compact wording: 震撼的宇宙 -> 撼动宇宙"
-   ],
-   "ptr": "0x0212B9B3"
+   "zh": "震撼的宇宙",
+   "adjustments": [],
+   "ptr": "0x0212B9FC"
   },
   {
    "id": "SLOT_UTXT01975",
@@ -6196,14 +6194,11 @@
    "record_ids": [
     12
    ],
-   "jp": "震える宇宙，アナザ—サイト",
-   "source_zh": "震撼的宇宙 另一侧",
-   "zh": "撼动宇宙{01}另一侧",
-   "adjustments": [
-    "save-slot compact wording: 震撼的宇宙 -> 撼动宇宙",
-    "literal visual space -> {01} control cell"
-   ],
-   "ptr": "0x0212B9BC"
+   "jp": "震える宇宙{01}アナザーサイド",
+   "source_zh": "震撼的宇宙{01}另一侧",
+   "zh": "震撼的宇宙{01}另一侧",
+   "adjustments": [],
+   "ptr": "0x0212BE45"
   },
   {
    "id": "SLOT_UTXT01976",
@@ -6289,11 +6284,11 @@
    "record_ids": [
     18
    ],
-   "jp": "搖れる世界",
-   "source_zh": "动摇的世界",
-   "zh": "动摇的世界",
+   "jp": "揺れる世界",
+   "source_zh": "动荡的世界",
+   "zh": "动荡的世界",
    "adjustments": [],
-   "ptr": "0x0212B9FC"
+   "ptr": "0x0212BB00"
   },
   {
    "id": "SLOT_UTXT01982",
@@ -6325,9 +6320,9 @@
    "record_ids": [
     20
    ],
-   "jp": "決别",
-   "source_zh": "离别",
-   "zh": "离别",
+   "jp": "決別",
+   "source_zh": "诀别",
+   "zh": "诀别",
    "adjustments": [],
    "ptr": "0x0212BA10"
   },
@@ -6416,8 +6411,8 @@
     25
    ],
    "jp": "キエルとディアナ",
-   "source_zh": "基艾尔与迪安娜",
-   "zh": "基艾尔与迪安娜",
+   "source_zh": "琪耶尔与迪安娜",
+   "zh": "琪耶尔与迪安娜",
    "adjustments": [],
    "ptr": "0x0212BA3D"
   },
@@ -6488,8 +6483,8 @@
     29
    ],
    "jp": "キエルとディアナ",
-   "source_zh": "基艾尔与迪安娜",
-   "zh": "基艾尔与迪安娜",
+   "source_zh": "琪耶尔与迪安娜",
+   "zh": "琪耶尔与迪安娜",
    "adjustments": [],
    "ptr": "0x0212BA3D"
   },
@@ -6561,11 +6556,11 @@
    "record_ids": [
     34
    ],
-   "jp": "ダカールの灯火",
-   "source_zh": "达卡尔的灯火",
-   "zh": "达卡尔的灯火",
+   "jp": "ダカールの灯火（前編）",
+   "source_zh": "达卡尔的灯火（前篇）",
+   "zh": "达卡尔的灯火（前篇）",
    "adjustments": [],
-   "ptr": "0x0212BA8E"
+   "ptr": "0x0212BE58"
   },
   {
    "id": "SLOT_UTXT01997",
@@ -6579,11 +6574,11 @@
    "record_ids": [
     35
    ],
-   "jp": "ダカールの灯火",
-   "source_zh": "达卡尔的灯火",
-   "zh": "达卡尔的灯火",
+   "jp": "ダカールの灯火（後編）",
+   "source_zh": "达卡尔的灯火（后篇）",
+   "zh": "达卡尔的灯火（后篇）",
    "adjustments": [],
-   "ptr": "0x0212BA8E"
+   "ptr": "0x0212BE6D"
   },
   {
    "id": "SLOT_UTXT01998",
@@ -6759,7 +6754,7 @@
    "record_ids": [
     46
    ],
-   "jp": "命散って",
+   "jp": "命、散って",
    "source_zh": "生命凋零",
    "zh": "生命凋零",
    "adjustments": [],
@@ -6777,7 +6772,7 @@
    "record_ids": [
     47
    ],
-   "jp": "混迷の宇宙",
+   "jp": "{B:736}迷の宇宙",
    "source_zh": "混迷的宇宙",
    "zh": "混迷的宇宙",
    "adjustments": [],
@@ -6885,11 +6880,11 @@
    "record_ids": [
     54
    ],
-   "jp": "未来の道標",
-   "source_zh": "未来的路标",
-   "zh": "未来的路标",
+   "jp": "未来への道標",
+   "source_zh": "通往未来的路标",
+   "zh": "通往未来的路标",
    "adjustments": [],
-   "ptr": "0x0212BB00"
+   "ptr": "0x0212BA4C"
   },
   {
    "id": "SLOT_UTXT02017",
@@ -6903,11 +6898,11 @@
    "record_ids": [
     55
    ],
-   "jp": "未来の道標",
-   "source_zh": "未来的路标",
-   "zh": "未来的路标",
+   "jp": "未来への道標",
+   "source_zh": "通往未来的路标",
+   "zh": "通往未来的路标",
    "adjustments": [],
-   "ptr": "0x0212BB00"
+   "ptr": "0x0212BA4C"
   },
   {
    "id": "SLOT_UTXT02020",
@@ -6993,11 +6988,11 @@
    "record_ids": [
     65
    ],
-   "jp": "そして悲劇が終わる",
-   "source_zh": "然后悲剧终结",
-   "zh": "然后悲剧终结",
+   "jp": "そして悲劇は終わる",
+   "source_zh": "于是悲剧落幕",
+   "zh": "于是悲剧落幕",
    "adjustments": [],
-   "ptr": "0x0212BB3B"
+   "ptr": "0x0212BA8E"
   },
   {
    "id": "SLOT_UTXT02028",
@@ -7031,7 +7026,7 @@
    "record_ids": [
     68
    ],
-   "jp": "モノアイガンダムズ After",
+   "jp": "モノアイガンダムズ{01}After",
    "source_zh": "独眼高达 After",
    "zh": "独眼高达{01}后篇",
    "adjustments": [
@@ -7147,13 +7142,10 @@
     82
    ],
    "jp": "その闇の名は木星",
-   "source_zh": "那黑暗之名，乃是木星",
-   "zh": "那黑暗之名乃是木星",
-   "adjustments": [
-    "ref punctuation: ， -> 、",
-    "save-slot compact punctuation: omit 、"
-   ],
-   "ptr": "0x0212BBA6"
+   "source_zh": "那黑暗之名、乃是木星",
+   "zh": "那黑暗之名、乃是木星",
+   "adjustments": [],
+   "ptr": "0x0212BE82"
   },
   {
    "id": "SLOT_UTXT02037",
@@ -7235,7 +7227,7 @@
    "record_ids": [
     69
    ],
-   "jp": "チュートリアル 1",
+   "jp": "チュートリアル{01}1",
    "source_zh": "教程 1",
    "zh": "教程{01}1",
    "adjustments": [
@@ -7255,7 +7247,7 @@
    "record_ids": [
     70
    ],
-   "jp": "チュートリアル 2",
+   "jp": "チュートリアル{01}2",
    "source_zh": "教程 2",
    "zh": "教程{01}2",
    "adjustments": [
@@ -7275,7 +7267,7 @@
    "record_ids": [
     71
    ],
-   "jp": "チュートリアル 3",
+   "jp": "チュートリアル{01}3",
    "source_zh": "教程 3",
    "zh": "教程{01}3",
    "adjustments": [
@@ -7295,7 +7287,7 @@
    "record_ids": [
     72
    ],
-   "jp": "索敵 宇宙",
+   "jp": "索敵{01}宇宙",
    "source_zh": "索敌 宇宙",
    "zh": "索敌{01}宇宙",
    "adjustments": [
@@ -7315,7 +7307,7 @@
    "record_ids": [
     73
    ],
-   "jp": "索敵 地上",
+   "jp": "索敵{01}地上",
    "source_zh": "索敌 地上",
    "zh": "索敌{01}地上",
    "adjustments": [

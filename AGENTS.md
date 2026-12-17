@@ -32,7 +32,8 @@ JP ROM ──► build/extract_data_from_game.py ──► data/jp/   (generated
 When you find a bug, fix it **at its source of truth**, never by a downstream
 patch-over-a-patch step:
 
-* wrong translation        -> edit `data/zh/` (the mapping)
+* wrong translation        -> edit `data/zh/` (the mapping); story, name, quote and library
+                              text: edit the master and import (docs/TEXT_MASTER.md)
 * wrong/missing JP record, wrong address, missing category
                            -> fix `utils/extract/` and regenerate `data/jp/`
                               (the reconciliation contract below tells you when)
@@ -166,17 +167,20 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 * **The renderA table is one cell per character, laid out canonically**
   (`data/charmap.json two_byte_zh`, `build/relayout_renderA.py`, 2026-12-09):
   the **ZH band** (>= 2196) holds every character a trampoline reader draws
-  (172 today: the non-hanzi, the unproven label pools, the support cave's 攻 /
+  (177 today: the non-hanzi, the unproven label pools, the support cave's 攻 /
   全) plus the mode1-only hanzi that already live there, packed from 2196 with
   no hole (non-hanzi first, then hanzi in code-point order; hazard slots with
   token low byte 0x00/0x15 skipped), the free cells one run above it; the
-  **renderA-only block** (JP band, 1062..2195 today) holds, in code-point
+  **renderA-only block** (JP band, 755..2195 today) holds, in code-point
   order, hanzi only mode1 readers draw, in the highest JP-band cells no text
   draws as a JP glyph: it ends at 2195 right under the ZH band, so the table is
   one run, and its headroom (the free JP-band cells) lies below it.  A
   mode1-only hanzi draws the same from either band, so a re-layout keeps it
   where it is and moves a character only when a new trampoline use forces it
-  into the ZH band.  The block's only holes (33) are hazard slots and cells
+  into the ZH band, or when the band would keep fewer than 860 free cells
+  (`relayout_renderA.ZH_FREE`: the English edition letters its text in them):
+  then mode1-only hanzi go to the block, never one ui.json or the BackStage
+  menu help draws.  The block's only holes (42) are hazard slots and cells
   original JP text still draws (mode1 pointer-site strings, the weapon list
   header, JP kanji a DICT_TEXT entry keeps).  What counts as a use
   (`relayout_renderA.usage`): a mode1 string or token, a painter's label, a
@@ -220,8 +224,8 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   and re-aims every payload token, text regions only: stage script blocks after
   `33 02 00 0x` / a block end, event_text inline lines — never pointer lines —
   asserting each region decodes the same) and
-  `build/regenerate_gamehanfont_atlas.py --ghf … --fusion … --jp <JP ROM>`
-  (GameHanFont 12px, Fusion Pixel fallback, drop-shadow grammar per
+  `build/regenerate_gamehanfont_atlas.py --fusion … --jp <JP ROM>`
+  (Fusion Pixel 12px, the same bitmaps as GameHanFont, so `--ghf` is optional; drop-shadow grammar per
   docs/TEXT_SYSTEM.md; non-hanzi cells come byte-exact from
   `data/font/nonhanzi_cells.json`, free ZH cells are blank), then
   `build/generate_latin_glyphs.py --jp`, the regenerator once more (Latin hash),
@@ -303,8 +307,10 @@ See docs/TESTING_APPROACH.md §3.5.
 * `test/` — the full verification stack (static gates, pixel oracle + parity test,
   offline coverage renderer, live harnesses, `test/golden/` baselines).
 * `docs/` — architecture references (TEXT_SYSTEM, ROM_STRUCTURE, STAGE_FORMAT…);
-  `docs/TEXT_MASTER.md`: the story and name text is being moved to one source, sdgundam-recomp
-  `content/locales`; `build/import_master.py` reports how each edition differs from it.
+  `docs/TEXT_MASTER.md`: the story and name text has one source, sdgundam-recomp
+  `content/locales`.  The Simplified text is imported from it by `build/import_zh.py`: change such
+  a line THERE and import, never in `data/zh` (NDS-only wordings: `data/text_master.json`).  The
+  other editions follow; `build/import_master.py` reports how each differs.
 * `audit/` — REMOVED (purged from all history 2026-07-22).  It held OPTIONAL,
   fully-removable historical analysis / one-time-migration scripts (incl.
   `migrate_zh_layout.py`, the applied data/zh migration) and the applied-audit

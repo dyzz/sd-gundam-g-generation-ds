@@ -52,6 +52,10 @@ class RenderALayoutTest(unittest.TestCase):
         self.assertTrue(all(R.is_hanzi(c) for c in hanzi))
         self.assertEqual(hanzi, sorted(hanzi, key=ord))
 
+    def test_zh_band_keeps_the_free_cells_english_needs(self):
+        free = sum(map(R.safe, range(ZH, R.SLOTS))) - sum(1 for s in self.table.values() if s >= ZH)
+        self.assertGreaterEqual(free, R.ZH_FREE)
+
     def test_block_is_ordered_safe_and_mode1_only(self):
         block = sorted((s, c) for c, s in self.table.items() if s < ZH)
         chars = [c for _, c in block]

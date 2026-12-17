@@ -291,7 +291,7 @@ def classify(row: Row, english: bool) -> None:
         flat = lambda t: " ".join(re.sub(r"\\n|\{01\}", " ", t).split())  # noqa: E731
         want, have = flat(want), flat(have)
     else:
-        want = M.to_nds(want)
+        want = M.to_nds(want, row.ja)
     row.kind = "same" if want == have else "layout" if M.rough(want) == M.rough(have) else "changed"
 
 
