@@ -38,7 +38,8 @@ Each corpus file holds:
   it: `walk()` lists the keys and `locate()` finds a key again. List items are named by
   their identity field (`jp_offset`, `offset`, `cid`, `index`…), never by their position.
 * `zh_hans_sha256` is the hash of the Simplified string this entry was made from.
-* `status` is `draft` (tooling output, untouched), `edited` (changed by hand) or `reviewed`.
+* `status` is `master` (from the text master; the next import rewrites it), `draft` (tooling output,
+  untouched), `edited` (changed by hand) or `reviewed`.
   Set it to `edited` when you change a text, so redrafting leaves the entry alone.
 * Escapes and line breaks (`{00}·`, `{01}`, ` / `) stay exactly where the Simplified string
   has them. The audit checks this.
@@ -51,6 +52,7 @@ Each corpus file holds:
 | `python build/zh_hant/audit.py --out r.md` | review report (needs opencc) |
 | `python build/zh_hant/draft.py` | drafts missing entries and stale drafts (needs opencc) |
 | `python build/zh_hant/draft.py --all-drafts` | redrafts every `draft` entry after a rule change |
+| `python build/zh_hant/import_corpus.py --jp JP.nds [--check]` | takes the master's strings (docs/TEXT_MASTER.md) |
 | `python build/zh_hant/make_names.py [--srwz DIR] [--srw64 DIR]` | regenerates `_tables/names.json` from the sibling srwz-zh and srw64 checkouts |
 
 `draft.py` never touches `edited` or `reviewed` entries. When the Simplified text of such an
@@ -143,7 +145,9 @@ clone of `build/`, `utils/`, `data/` and `test/`. `/work/` is git-ignored.
    * **Bios.** The importer lays them out with `build/reflow_bios.py`; one over the load buffer
      stops the build (give it a shorter text in `_tables/text_master.json`).
    * **Trampoline surfaces.** A Taiwan character that a trampoline (8px-path) surface draws
-     moves into the ZH band.
+     moves into the ZH band. These strings are done first: the stage, event and title payloads are
+     then laid out in the table that results, so nothing has to re-aim a token inside a script or a
+     pointer line.
    * **Text the build encodes** (`ENCODED_AT_BUILD`: barks, battle and hangar texts, weapon
      names, ID-command names and details, system text): taken at any length.
    * **Cheat page labels** (`atlas_tail_labels.json` rows with `cheat_page`). Only the cheat
@@ -239,46 +243,47 @@ the other redrawn files.
 
 ## Hong Kong edition
 
-`data/zh-hant-hk/` has the same layout as `data/zh-hant/` (region `HK`). It follows Super
-Robot Wars Z's Hong Kong release (srwz-zh `corpus/zh-hant-hk`). Z first derived its HK text
-from TW, then kept the two as independent corpora. This edition does the same: drafted
-once by tooling, then owned by hand.
+`data/zh-hant-hk/` has the same layout as `data/zh-hant/` (region `HK`) and its own ROM. It has no
+master of its own. Since 2026-12-17 its story, quotes, names, ID text and library text are the
+master's Taiwan text turned into Hong Kong's by `build/zh_hant/hong_kong.py`: edit the text in the
+master, the names and wording in the tables below. The other strings (menus, the battle effect
+banks, labels) are drafted from the Simplified as Taiwan's are, and owned here.
 
 ```
-ZH_HANT_REGION=hk python build/zh_hant/make_names.py      # _tables/names.json (HK names)
-ZH_HANT_REGION=hk python build/zh_hant/make_terms_hk.py   # _tables/terms.json (HK wording)
-ZH_HANT_REGION=hk python build/zh_hant/make_font.py
-ZH_HANT_REGION=hk python build/zh_hant/draft.py --all-drafts
-ZH_HANT_REGION=hk python build/zh_hant/make_font.py
-ZH_HANT_REGION=hk python build/zh_hant/build_rom.py --jp … --zh-rom … --fusion … --muzai …
+export ZH_HANT_REGION=hk
+python build/zh_hant/hong_kong.py         # _tables/from_taiwan.json (Taiwan -> Hong Kong)
+python build/zh_hant/make_terms_hk.py     # _tables/terms.json (HK wording of the drafts)
+python build/zh_hant/make_names.py        # _tables/names.json (HK names of the drafts)
+python build/zh_hant/draft.py --prune
+python build/zh_hant/import_corpus.py --jp JP.nds
+python build/zh_hant/make_font.py --fusion … --jp JP.nds
+python build/zh_hant/build_rom.py --jp … --zh-rom … --fusion … --muzai …
 ```
+
+The Taiwan corpus must be imported first: `hong_kong.py` keeps only the names it uses.
 
 Output: `sd-gundam-g-generation-zh-hant-hk.nds`; the clone is `work/zh-hant-hk/`.
 
-* **Names.** `make_names.py` reads Z's `corpus/zh-hant-hk`, `glossary-zh-hant-hk` and the
-  `hk.to` column of `config/zh-hant/regional-names.json`. A name only srw64 has gets the HK
-  form Z gives its TW form. Examples: 夏亞·阿茲納布爾→馬沙·亞斯洛布, 卡繆→嘉美尤, 阿姆羅→阿寶,
-  吉翁→自護, 扎古→渣古, 提坦斯→泰坦斯. 高達 stays (no 鋼彈). The short forms PLANT and 機砲 hold
-  here too.
-* **Wording.** `make_terms_hk.py` derives `terms.json` from the TW rules and Z's
-  `regional-terms.json` (`sc`/`tw`/`hk`; tc is our own s2tw of sc, not Z's bootstrap
-  field):
-  * a TW rule whose new text has a regional HK form takes it;
-  * a rule that then changes nothing is dropped (高達 導彈 數據 激光 計劃 屏幕 軟件 …: HK
-    writes them as Simplified-to-Traditional does);
-  * Z rows with an HK form the corpus uses are added (機器人→機械人, 傳感器→感應器,
-    新人類→新類型人, 概率→機率);
-  * rows Z marks as sense-dependent go to `review_senses`: 文件 保存 支持 項目.
-* **Characters.** `_tables/hk_characters.json` is Z's 27-pair HK character map (衛→衞,
-  裡→裏, 著→着 …), with its `left_out` list (群 stays 群). `draft.py` and `make_names.py`
-  apply it last.
+* **Names.** Super Robot Wars Z's Hong Kong release first (srwz-zh `corpus/zh-hant-hk`,
+  `glossary-zh-hant-hk`, the `hk.to` column of `config/zh-hant/regional-names.json`), then
+  Marchwind 64's `content/locales/terms/zh-Hant-HK.json`. Examples: 夏亞·阿茲納布爾→馬沙·亞斯洛布,
+  阿姆羅→阿寶, 吉翁→自護, 薩克→渣古, 迪坦斯→泰坦斯, 鋼彈→高達. The short forms PLANT and 機砲
+  hold here too.
+* **When a name is taken.** A name of three characters or more always; a shorter one only where the
+  line's Japanese has it, or when it is in `ALWAYS` (no other word of this game holds it). `OTHERS`
+  are names that contain one of those and must stay, `SKIP` are table rows that are not a pair in
+  this game, `HAND` are settled by hand.
+* **Wording.** Z's `regional-terms.json` (`tw` → `hk`) and `OWN`: 妳→你, 身分→身份,
+  機器人→機械人. `make_terms_hk.py` derives the rules of the drafted strings from the Taiwan rules
+  and the same table; rows Z marks as sense-dependent go to `review_senses`.
+* **Characters.** `_tables/hk_characters.json` is Z's 27-pair HK character map (衛→衞, 裡→裏,
+  著→着 …), with its `left_out` list (群 stays 群). It is applied last.
 
-Last build (2026-12-12): boot smoke 5/5, static gates 71/75 (`term_sweeps` passes here).
-Every stage dialogue line carries its HK text: 763 records re-encoded, the stage files grew
-264 B over the Simplified edition. 49 name records moved, 47 fit their entry, and 165
-strings kept cell forms. Build of 2026-12-16: none does; 24 briefing strings moved, 46 fit in
-place, 771 dialogue records re-encoded (+275 B), static gates 75/80. The failures are the
-Simplified-specific gates listed under "ROM".
+A draft of the Hong Kong edition does not see a new Taiwan wording of a string the master lacks:
+change such a string in both corpora.
+
+Build of 2026-12-17: 43,501 of the entries come from the master. Static gates 76/80; the failures
+are Simplified-specific (see "ROM"). `_STG21A` and `_STG98` fit their cap with the one-byte codes.
 
 `translation_coverage` counts bytes as kana from any 0x15 to the next `00 00`. Once a
 file has grown, a relocated pointer can read `0x0233_15xx` and send that scan into

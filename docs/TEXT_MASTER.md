@@ -8,7 +8,7 @@ keep only what is theirs: layout, glyphs, image text, menus, and short forms for
 |---|---|---|
 | Simplified (`data/zh`) | `zh-Hans` | imported by `build/import_zh.py` (2026-12-17) |
 | Taiwan (`data/zh-hant`) | `zh-Hant` | imported by `build/zh_hant/import_corpus.py` (2026-12-17) |
-| Hong Kong (`data/zh-hant-hk`) | none | to be derived from the Taiwan master; stale as well |
+| Hong Kong (`data/zh-hant-hk`) | `zh-Hant` | the Taiwan text in its Hong Kong form, by the same importer (2026-12-17) |
 | English (`data/en`) | `en` | stages, names, ID text and cut-ins imported by `build/en/import_recomp.py` |
 
 Edit a string the master holds in the master, then import it into every edition that takes it. What
@@ -67,6 +67,13 @@ master commit and the overrides: six bios over the load buffer, two title cards 
 Both editions lay out their payloads with `build/text_layout.py`: stage records, event lines, chapter
 cards, save titles and cut-ins are encoded from the text, never patched from older bytes. The Taiwan
 text of `_STG21A` and `_STG98` fits the 0x13400 cap only with the one-byte codes.
+
+## Deriving the Hong Kong text
+
+`ZH_HANT_REGION=hk python build/zh_hant/import_corpus.py` writes the Hong Kong corpus from the same
+master: each Taiwan string goes through `build/zh_hant/hong_kong.py` (names, then wording, then
+character forms), and so do the Taiwan overrides. The tables and the tool order are in
+docs/ZH_HANT.md, "Hong Kong edition".
 
 ## The comparison report
 

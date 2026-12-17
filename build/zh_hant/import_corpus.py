@@ -3,6 +3,9 @@
 
     python build/zh_hant/import_corpus.py --jp JP.nds [--recomp ../sdgundam-recomp] [--check]
 
+With ZH_HANT_REGION=hk the Hong Kong corpus takes the same text in Hong Kong's names, wording and
+characters (build/zh_hant/hong_kong.py).
+
 Every corpus string the master also holds (stage lines, briefings, barks, cut-ins, bios, names, ID
 command text, conditions, titles, series and parts) is written in the NDS notation, its rows broken
 for the box, with status ``master``: change it in the master, not here.  What the master lacks (menus,
@@ -10,7 +13,7 @@ the battle effect banks, terrain, image text) stays a draft or a hand edit.  Run
 --prune first when data/zh changed, so that every string has an entry.
 
 ``_tables/text_master.json`` holds the master commit and the overrides, as data/text_master.json does
-for the Simplified text.  Needs no third-party module but ndspy.
+for the Simplified text; Hong Kong also takes Taiwan's overrides where it has none.  Needs no third-party module but ndspy.
 """
 from __future__ import annotations
 
@@ -24,7 +27,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO), str(REPO / "build")]
 
 from import_master import Japanese, load, stage_edits  # noqa: E402
-from import_zh import Importer, RECORD  # noqa: E402
+from import_zh import Importer  # noqa: E402
 from utils import text_codec as T, text_master as M, zh_hant as Z  # noqa: E402
 
 MARK = re.compile(r"([！？…、。]+)(\{01\})?")
@@ -44,9 +47,26 @@ class Corpus(Importer):
     RECORD = Z.TABLES / "text_master.json"
 
     def __init__(self, jp: Japanese, master: M.Master, dry: bool):
+        self.hk, self.taiwan = None, {}
+        if Z.REGION == "hk":
+            from hong_kong import HongKong
+            self.hk = HongKong()
+            tw = json.loads((Z.CORPORA["tw"] / "_tables/text_master.json").read_text(encoding="utf-8"))
+            self.taiwan = {(e["surface"], e["file"], e["key"]): e["text"] for e in tw["overrides"]}
         super().__init__(jp, master, dry)
+        self.words += tuple({n for _tw, n, _ja in self.hk.names if len(n) > 1}) if self.hk else ()
         self.docs: dict[str, dict] = {}
         self.new: dict[str, dict[str, str]] = {}
+
+    def nds(self, text: str, ja: str) -> str:
+        text = super().nds(text, ja)
+        return self.hk.convert(text, ja) if self.hk else text
+
+    def text(self, surface: str, file: str, key: str, ja: str, master: str | None) -> str | None:
+        here = (surface, file, key)
+        if master is not None and here in self.taiwan and here not in self.over:
+            return self.hk.convert(self.taiwan[here], ja)
+        return super().text(surface, file, key, ja, master)
 
     def doc(self, rel: str) -> dict:
         if rel not in self.docs:
@@ -105,7 +125,7 @@ class Corpus(Importer):
         for k, d in enumerate(self.doc(rel)["details"]):
             text = self.details.get(d["didx"])
             if text:
-                self.put(rel, f"details[{k}].zh", d["zh"] if M.rough(text) == M.rough(d["zh"]) else text.replace("\\n", "{00}"))
+                self.put(rel, f"details[{k}].zh", d["zh"] if M.rough(text) == M.rough(d["zh"]) and " " not in d["zh"] else text.replace("\\n", "{00}").replace(" ", "{01}{01}"))
         machines = {u["utid"]: u for u in self.doc("units.json")["units"]}
         for u in self.jp.units["units"]:
             me, key = machines.get(u["utid"], {}), f"units[utid={u['utid']}]"
@@ -138,7 +158,7 @@ class Corpus(Importer):
             ja = real.get(t["record_ids"][0]) if t["domain"] == "stage_title_stream" else None
             text = ja and self.text("title", "stage_titles", t["id"], ja, self.master.get("stage", ja))
             for field in ("source_zh", "zh") if text else ():
-                self.put("placements/stage_titles.json", f"entries[id={t['id']}].{field}", text.replace(" ", "{01}"))
+                self.put("placements/stage_titles.json", f"entries[id={t['id']}].{field}", text.replace(" ", "{01}{01}"))
 
     @staticmethod
     def renderb(text: str) -> str:

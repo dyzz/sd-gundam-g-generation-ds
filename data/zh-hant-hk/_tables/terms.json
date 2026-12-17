@@ -1,7 +1,11 @@
 {
  "_about": "Hong Kong wording for the drafted Hong Kong text (build/zh_hant/draft.py, ZH_HANT_REGION=hk), applied after OpenCC s2tw to every string except held names, before the Hong Kong character forms (hk_characters.json). Written by build/zh_hant/make_terms_hk.py from the Taiwan rules and Super Robot Wars Z's regional vocabulary; see that tool.",
  "rules": [
-  {"old": "炮", "new": "砲", "why": "the weapon word of the reference tables (光束砲, 感應砲); s2tw keeps 炮"},
+  {
+   "old": "精神感應裝置",
+   "new": "精神感應系統",
+   "why": "text master (サイコミュ)"
+  },
   {
    "old": "戰爭中、于",
    "new": "戰爭中、於"
@@ -182,6 +186,11 @@
   {
    "old": "保存中",
    "new": "儲存中"
+  },
+  {
+   "old": "殖民地",
+   "new": "殖民衛星",
+   "why": "text master (コロニー)"
   },
   {
    "old": "機器人",
@@ -440,9 +449,46 @@
    "why": "Taiwan MOE accepts 向往; the 2-byte 嚮 does not fit STG98's fixed records"
   },
   {
+   "old": "教程",
+   "new": "教學",
+   "why": "text master (チュートリアル)"
+  },
+  {
+   "old": "部件",
+   "new": "零件",
+   "why": "text master (パーツ)"
+  },
+  {
+   "old": "定製",
+   "new": "客製",
+   "why": "text master (カスタム)"
+  },
+  {
+   "old": "大佐",
+   "new": "上校",
+   "why": "text master: Taiwan ranks"
+  },
+  {
+   "old": "中佐",
+   "new": "中校"
+  },
+  {
+   "old": "少佐",
+   "new": "少校"
+  },
+  {
+   "old": "大尉",
+   "new": "上尉"
+  },
+  {
    "old": "概率",
    "new": "機率",
    "why": "Z regional-terms term (概率)"
+  },
+  {
+   "old": "炮",
+   "new": "砲",
+   "why": "the weapon word of the reference tables (光束砲, 感應砲); s2tw keeps 炮"
   },
   {
    "old": "嘞",
@@ -466,7 +512,11 @@
   "軟件",
   "人工智能",
   "智能",
-  "坦克"
+  "坦克",
+  "身份",
+  "精神感應控制器",
+  "精神感應G系",
+  "精神感應系"
  ],
  "review": [
   "保存",

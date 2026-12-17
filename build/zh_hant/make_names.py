@@ -2,10 +2,9 @@
 """Write <corpus>/_tables/names.json: the Taiwan (data/zh-hant) or, with ZH_HANT_REGION=hk, the
 Hong Kong (data/zh-hant-hk) form of every name the patch shares with the owner's other translations.
 
-Hong Kong takes Z's Hong Kong sources (corpus/zh-hant-hk, glossary-zh-hant-hk, regional-names
-``hk.to``).  Marchwind 64 has no Hong Kong text: a name only it gives is derived from its Taiwan
-form (Z's Taiwan -> Hong Kong name pairs, longest first, then Z's Hong Kong character forms) and
-its source says so.
+Hong Kong takes the text master's Taiwan name in its Hong Kong form (build/zh_hant/hong_kong.py,
+run it first); a name the master lacks comes from Z's Hong Kong sources (corpus/zh-hant-hk,
+glossary-zh-hant-hk, regional-names ``hk.to``).
 
 Taiwan: a name the text master has (sdgundam-recomp content/locales/zh-Hant, docs/TEXT_MASTER.md)
 takes its form there. Any other name takes the form of a project whose *Simplified* form is the
@@ -86,7 +85,9 @@ def entries(doc):
 
 class Refs:
     def __init__(self, srw64: Path, srwz: Path):
-        self.master = M.Master("zh-Hant") if Z.REGION == "tw" else None
+        self.master = M.Master("zh-Hant")
+        self.from_taiwan = None
+        self.words = json.loads((srwz / "config/zh-hant/regional-terms.json").read_text(encoding="utf-8"))["rules"]
         self.hashed = {"zh": {}, "zh-hant": {}}
         for sub, d in (("zh", "zh"), ("zh-hant", SUB)):
             for f in sorted((srwz / "corpus" / d).rglob("*.json")):
@@ -145,20 +146,27 @@ class Refs:
         return re.sub("[\U000F0000-\U000FFFFD]", lambda m: held[ord(m.group()) - 0xF0000], out)
 
     def settled(self, ja: str) -> str | None:
-        """the text master's name for ``ja``"""
-        if not self.master or ja == "欠番":     # a spare record keeps the NDS's own name
+        """the text master's (Taiwan) name for ``ja``"""
+        if ja == "欠番":     # a spare record keeps the NDS's own name
             return None
         got = [self.master.get(d, ja) for d in ("pilot", "unit", "weapon", "part", "term")]
         return next((M.to_nds(t).replace(" ", "") for t in got if t), None)
 
-    def taiwan(self, ja: str, zh: str) -> tuple[str, str] | None:
-        """(Taiwan form, source) of a reference that writes ``ja`` as ``zh`` in Simplified."""
-        if own := self.settled(ja):
-            return own, "text master"
+    def corpus_name(self, ja: str, zh: str) -> str | None:
+        """the region's form of a string Z's corpus writes ``zh`` in Simplified"""
         for cand in dict.fromkeys((ja, unicodedata.normalize("NFKC", ja), ja.replace("・", "･"))):
             h = hashlib.sha256(cand.encode("utf-8")).hexdigest()
             if self.hashed["zh"].get(h) == zh and self.hashed["zh-hant"].get(h):
-                return self.hashed["zh-hant"][h], "srwz"
+                return self.hashed["zh-hant"][h]
+        return None
+
+    def taiwan(self, ja: str, zh: str) -> tuple[str, str] | None:
+        """(the region's form, source) of the text master, else of a reference that writes ``ja`` as
+        ``zh`` in Simplified."""
+        if own := self.settled(ja):
+            return (own, "text master") if Z.REGION == "tw" else (self.from_taiwan.convert(own, ja), "text master, Hong Kong form")
+        if got := self.corpus_name(ja, zh):
+            return got, "srwz"
         for sc, tw, src in self.by_ja.get(nfkc(ja), []):
             if sc == zh:
                 return tw, src
@@ -182,6 +190,9 @@ def main() -> int:
     ap.add_argument("--srwz", type=Path, default=REPO.parent / "Super-Robot-Wars-Z/srwz-zh")
     args = ap.parse_args()
     refs = Refs(args.srw64, args.srwz)
+    if Z.REGION == "hk":
+        from hong_kong import HongKong
+        refs.from_taiwan = HongKong()
 
     rows: dict[str, dict] = {}
 
@@ -240,7 +251,7 @@ def main() -> int:
         if "/speaker-" in r["id"] or r["id"].startswith("spirit/"):
             continue                    # Z's own cast (スレイ, メール …): not this game's people
         if len(sc) >= 2 and sc in corpus and sc not in rows:
-            own = next(filter(None, map(refs.settled, r.get("ja", []))), None)
+            own = next(filter(None, map(refs.settled, r.get("ja", []))), None) if Z.REGION == "tw" else None
             if re.fullmatch("[A-Z]+", sc):      # MS, MA: the same letters in every edition
                 own = None
             add("term", sc, own or tw, r.get("ja", []), "text master" if own else f"srwz-regional {r['id']}")

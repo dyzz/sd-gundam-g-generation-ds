@@ -96,6 +96,29 @@ class LayoutTest(unittest.TestCase):
         self.assertEqual(self.lay.fit_stage("_STGX", jp, doc, [line]), 99 - 36)
 
 
+class HongKongTest(unittest.TestCase):
+    """build/zh_hant/hong_kong.py: names before words before character forms"""
+
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location("hong_kong", REPO / "build/zh_hant/hong_kong.py")
+        self.module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.module)
+        self.hk = self.module.HongKong()
+
+    def test_names_take_the_hong_kong_form(self):
+        self.assertEqual(self.hk.convert("夏亞、這裡就交給妳了", "シャア、ここは任せた"), "馬沙、這裏就交給你了")
+        self.assertEqual(self.hk.convert("吉翁的鋼彈", "ジオンのガンダム"), "自護的高達")
+
+    def test_a_name_inside_another_stays(self):
+        self.assertIn("加傑特", self.hk.convert("加傑特來了", "ガジェットが来た"))
+
+    def test_short_katakana_names_start_a_word(self):
+        says, plain = self.module.says, self.module.plain
+        self.assertTrue(says(plain("行け、レイン！"), "レイン"))
+        self.assertFalse(says(plain("トレイン"), "レイン"))
+        self.assertFalse(says(plain("ロンド·ベル"), "ロンド"))
+
+
 class LikeTest(unittest.TestCase):
     def test_blanks_follow_the_marks(self):
         sys.path.insert(0, str(REPO / "build/zh_hant"))

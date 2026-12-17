@@ -65,6 +65,8 @@ def _unpin(node) -> None:
 
 
 HEX_FIELDS = ("zh_hex", "payload_hex", "hex")
+# laid out anew by build/text_layout.py
+LAID_OUT = ("stages/", "event_text.json", "files/battle/cutin_quotes.json", "placements/stage_titles.json")
 ATLAS_ONLY = ("stages/", "files/barks/", "files/library/",
               "placements/briefing_blobs.json", "placements/idcmd_detail_pool.json",
               "placements/idcmd_detail_overflow.json")
@@ -223,6 +225,8 @@ def resolve_aliases(work: Path, promoted: dict[int, int]) -> int:
                 fix(v)
 
     for path in sorted((work / "data/zh").rglob("*.json")):
+        if path.relative_to(work / "data/zh").as_posix().startswith(("stages/", "event_text.json")):
+            continue        # laid out in this table; script bytes and pointers are not tokens
         doc = json.loads(path.read_text(encoding="utf-8"))
         before = count
         fix(doc)
@@ -450,8 +454,8 @@ def materialize(work: Path, jp_rom: str, caves: Caves | None = None) -> tuple[di
     from text_layout import Layout
     from utils import text_codec as T
     form, tp = cell_forms(), TokenPatcher()
-    cm = T.Charmap(FONT / "charmap.json")
-    lay, jp = Layout(cm, (FONT / "atlas12.bin").read_bytes()), Japanese(Path(jp_rom))
+    cm, jp = T.Charmap(FONT / "charmap.json"), Japanese(Path(jp_rom))
+    lay = None
     starts: dict[str, dict[str, int]] = {}
     for stem, e, _at, _payload, start in stage_edits(jp):
         starts.setdefault(stem, {})[e["jp_offset"]] = start
@@ -463,9 +467,15 @@ def materialize(work: Path, jp_rom: str, caves: Caves | None = None) -> tuple[di
     def save(rel: str, doc) -> None:
         (work / "data/zh" / rel).write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-    # event_text last: its strings go around the menu help and the chapter cards of the same bank
-    for rel in sorted(Z.sources(), key=lambda r: r.as_posix() == "event_text.json"):
+    # what is laid out comes after the surfaces that move characters to the ZH band, and event_text
+    # last: its strings go around the menu help and the chapter cards of the same bank
+    for rel in sorted(Z.sources(), key=lambda r: (r.as_posix().startswith(LAID_OUT), r.as_posix() == "event_text.json")):
         name, doc = rel.as_posix(), load(rel.as_posix())
+        if lay is None and name.startswith(LAID_OUT):
+            for slot, new in tp.promoted.items():
+                cm.two_byte_zh[cm.slot_to_char[slot]] = cm.stage_zh[cm.slot_to_char[slot]] = new
+                cm.slot_to_char[new] = cm.slot_to_char[slot]
+            lay = Layout(cm, (FONT / "atlas12.bin").read_bytes())
         stage = starts.get(rel.stem, {}) if name.startswith("stages/") else {}
         for e in Z.load_corpus(rel)["entries"]:
             parent, last = Z.locate(doc, e["key"])

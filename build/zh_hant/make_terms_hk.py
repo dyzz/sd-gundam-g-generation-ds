@@ -25,6 +25,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 from utils import zh_hant as Z  # noqa: E402
+from hong_kong import OWN  # noqa: E402
 
 
 def main() -> int:
@@ -46,6 +47,8 @@ def main() -> int:
         for z in zt:
             if z["tw"] != z["hk"] and z["tw"] in new and z["tc"] in r["old"]:
                 new = new.replace(z["tw"], z["hk"])
+        for a, b in OWN + [("腦波傳導", "精神感應")]:
+            new = new.replace(a, b)
         if new == r["old"]:
             dropped.append(r["old"])
             continue
