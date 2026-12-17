@@ -18,6 +18,7 @@ in-game failure the gate protects against.
   ui_text_dispatch            the unit-info/ID screen 乱码 (garble) regression
   nameplate_render_path       illegible or vertically misaligned speaker names
   dialogue_nameplate_geometry a torn 14-cell speaker plate / cursor overlap / a wrong 12px name glyph
+  chat_log                    the SELECT dialogue log jumping into pool A garbage / its state loaded over at boot
   glyph_row_clip              scoped row-wrap guard incl. battle-current weapon 96px / ID 64px
   engine_a_clamp_scope        战场情报 ID-panel paving / SPECIAL-description re-truncation (A16)
   assignment_id_tile_partition  配属 third-ID-title corruption from an overlapping ability tile bank
@@ -5525,6 +5526,83 @@ def gate_cheat_page(rep, ctx):
                 f"the cave 0x{lo:X}..0x{hi:X} ({len(body)} B)")
 
 
+# The dialogue log's call sites (data/patches/qol/chatlog.c): file offset -> (JP callee, log function).
+# The gate's own copy, independent of build_cave.py.
+CHAT_LOG_SITES = {
+    0x2BB82: (0x02013CD8, "Log_Message"),       # Talk_Open: Text_LoadFontPalObj(15)
+    0x651B0: (0x02013CD8, "Log_Message"),       # BtlTalk_Open: Text_LoadFontPalObj(15)
+    0x2BB3C: (0x0202B66C, "Log_Block"),         # Talk_Open: Talk_DrawBlock
+    0x6516A: (0x02065488, "Log_BtlBlock"),      # BtlTalk_Open: BtlTalk_DrawBlock
+    0x2BA0C: (0x0202C468, "Log_FrameEnd"),      # MsgWin_ChoiceMenu: Event_FrameEnd
+    0x2BA80: (0x0202C468, "Log_FrameEnd"),      # MsgWin_AutoWait
+    0x2BAC2: (0x0202C468, "Log_FrameEnd"),      # MsgWin_WaitKey
+    0x2BBD2: (0x0202C468, "Log_FrameEnd"),      # Talk_Open's typing loop
+    0x651EE: (0x020656D0, "Log_BtlFrameEnd"),   # BtlTalk_Open's typing loop: BtlMsg_FrameEnd
+}
+CHAT_LOG_CODE = (0x0232B600, 0x0232C000)        # pool A, above the speaker-plate table
+CHAT_LOG_STATE = (0x0232C400, 0x0232C800)       # never loaded: the log survives a soft reset
+
+
+def _autoload(a9: bytes):
+    """[(ram, size, file offset of its payload)] of the boot autoload list (ModuleParams 0xB0C)."""
+    lo, hi = struct.unpack_from("<II", a9, 0xB0C)
+    src = struct.unpack_from("<I", a9, 0xB14)[0] - RAM_BASE
+    out = []
+    for o in range(lo - RAM_BASE, hi - RAM_BASE, 12):
+        ram, size, _bss = struct.unpack_from("<3I", a9, o)
+        out.append((ram, size, src))
+        src += size
+    return out
+
+
+def gate_chat_log(rep, ctx):
+    """The SELECT dialogue log of the Chinese editions.
+
+    (1) its code (data/patches/chat_log.json) is in the image where the boot autoload copy
+    puts it at 0x0232B600, inside its block and inside the pool A copy; (2) each of the nine
+    call sites holds a Thumb bl to the log function of that name, and the JP image a bl to the
+    call it replaces; (3) no autoload copy reaches the log's state 0x0232C400..0x0232C800
+    (it would be wiped at boot, or load over the stage buffer's neighbour)."""
+    a9, aj = ctx["a9"], ctx["jp_a9"]
+    problems = []
+    doc = json.loads((REPO / "data/patches/chat_log.json").read_text(encoding="utf-8"))
+    code = bytes.fromhex(doc["hex"])
+    funcs = {k: int(v, 16) for k, v in doc["symbols"].items()}
+    lo, hi = CHAT_LOG_CODE
+
+    def bl_target(buf, off):
+        h, l = struct.unpack_from("<HH", buf, off)
+        if h & 0xF800 != 0xF000 or l & 0xF800 != 0xF800:
+            return None
+        d = (h & 0x7FF) << 12 | (l & 0x7FF) << 1
+        return RAM_BASE + off + 4 + (d - (1 << 23) if d & (1 << 22) else d)
+
+    if int(doc["ram"], 16) != lo or lo + len(code) > hi:
+        problems.append(f"code {doc['ram']} + {len(code)} B leaves 0x{lo:08X}..0x{hi:08X}")
+    copies = _autoload(a9)
+    home = [(ram, size, src) for ram, size, src in copies if ram <= lo and lo + len(code) <= ram + size]
+    if not home:
+        problems.append("no autoload copy holds the log code")
+    else:
+        ram, _size, src = home[0]
+        if a9[src + lo - ram:src + lo - ram + len(code)] != code:
+            problems.append("the image's log code is not chat_log.json's")
+    for ram, size, _src in copies:
+        if ram < CHAT_LOG_STATE[1] and CHAT_LOG_STATE[0] < ram + size:
+            problems.append(f"autoload copy 0x{ram:08X}+0x{size:X} reaches the log state")
+    for off, (jp_callee, fn) in sorted(CHAT_LOG_SITES.items()):
+        if bl_target(aj, off) != jp_callee:
+            problems.append(f"JP site 0x{off:X} does not call 0x{jp_callee:08X}")
+        tgt = bl_target(a9, off)
+        if fn not in funcs or tgt != funcs[fn] or not lo <= tgt < lo + len(code):
+            problems.append(f"site 0x{off:X} calls {tgt and hex(tgt)}, not {fn}")
+    if problems:
+        rep.add("chat_log", False, "; ".join(problems[:6]))
+    else:
+        rep.add("chat_log", True, f"{len(code)} B at 0x{lo:08X} in the pool A copy, {len(CHAT_LOG_SITES)} call sites, "
+                                  f"state 0x{CHAT_LOG_STATE[0]:08X}..0x{CHAT_LOG_STATE[1]:08X} outside every copy")
+
+
 # =============================================================================
 # bark-map row liveness — every byte of the structured resident band, image-level
 # =============================================================================
@@ -6375,6 +6453,7 @@ GATES = [
     gate_bio_load_buffer,
     gate_placement_span_safety,
     gate_cheat_page,
+    gate_chat_log,
     gate_briefing_pointer_targets,
     gate_autoload_bank_loader_safety,
     gate_bark_map_row_liveness,
@@ -6507,6 +6586,18 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
     expect_fail("put back the JP plate-frame call of one window style",
                 ["dialogue_nameplate_geometry"],
                 lambda c: mut_a9(c, 0x2C1CE, c["jp_a9"][0x2C1CE:0x2C1D2]))
+
+    expect_fail("put back the JP Event_FrameEnd call of MsgWin_WaitKey (no SELECT log there)",
+                ["chat_log"], lambda c: mut_a9(c, 0x2BAC2, c["jp_a9"][0x2BAC2:0x2BAC6]))
+
+    def mut_log_code(ctx):
+        a = bytearray(ctx["a9"])
+        for ram, size, src in _autoload(ctx["a9"]):
+            if ram <= CHAT_LOG_CODE[0] < ram + size:
+                a[src + CHAT_LOG_CODE[0] - ram + 8] ^= 1
+        ctx["a9"] = bytes(a)
+    expect_fail("flip one bit of the dialogue log's code in pool A",
+                ["chat_log"], mut_log_code)
 
     def mut_plate_table(ctx):
         from utils.extract import layout as XL

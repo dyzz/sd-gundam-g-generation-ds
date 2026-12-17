@@ -100,6 +100,12 @@ The same in all four editions.
 - Hold R+A during a story scene: it plays at four times the speed and the dialogue turns its own
   pages. Let go and it returns to normal. It works in the EV gallery too.
 
+**Dialogue log** (Chinese editions)
+
+- Press SELECT during story dialogue to read back the last 128 lines: Up/Down scroll, Left/Right
+  (or L/R) turn the page, B closes. Names switch between light blue and pink when the speaker
+  changes; for a choice, the line you picked is highlighted.
+
 **Cheat menu** — all off by default.
 
 ![The three cheat pages](figs/readme/en-cheats.png)

@@ -30,10 +30,22 @@ Win_SetRect = 0x0201EEB5;
 BgMap_CopyRectAttr = 0x02016985;
 g_EventSpeaker = 0x0227D3D6;
 g_PlateMap = 0x0232B000; /* L.PLATE_MAP_RAM */
+Event_FrameEnd = 0x0202C469;
+BtlMsg_FrameEnd = 0x020656D1;
+MsgWin_DrawText = 0x0202BC75;
+Text_LoadFontPalBg = 0x02013CF5;
+Text_LoadFontPalObj = 0x02013CD9;
+Mem_Copy = 0x0200D835;
+TextWork_InitMode1 = 0x02013D11;
+Text_ParseString = 0x020132E1;
+Talk_DrawBlock = 0x0202B66D;
+BtlTalk_DrawBlock = 0x02065489;
+Chara_GetName = 0x0200EFF1;
 ENTRY(Qol_Frame)
 SECTIONS {
-  . = 0x0212C3D8;
-  .text : { KEEP(*(.text.Qol_Frame)) KEEP(*(.text.Qol_Config*)) KEEP(*(.text.Cheat_*)) KEEP(*(.text.Fix_*)) KEEP(*(.text.Fast_*)) KEEP(*(.text.Plate_*))
+  /* the dialogue log, linked into pool A (L.LOG_CODE_RAM); named first, so the cave's wildcards leave it alone */
+  .chatlog 0x0232B600 : { KEEP(*chatlog.c.o(.text.Log_*)) *chatlog.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
+  .text 0x0212C3D8 : { KEEP(*(.text.Qol_Frame)) KEEP(*(.text.Qol_Config*)) KEEP(*(.text.Cheat_*)) KEEP(*(.text.Fix_*)) KEEP(*(.text.Fast_*)) KEEP(*(.text.Plate_*))
             *(.text*) *(.rodata*) *(.data*) *(.bss*) *(COMMON) . = ALIGN(4); }
   /DISCARD/ : { *(.ARM.exidx*) *(.ARM.attributes) *(.comment) }
 }

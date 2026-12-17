@@ -29,6 +29,10 @@ ZH_BRIEF_RAM = 0x02121000        # retired resident JP atlas, after EV/TEAM cave
 ZH_BRIEF_SIZE = 0xA3D8           # briefing/help + chapter-title fragment
 PLATE_MAP_RAM = 0x0232B000       # speaker-plate name table (utils/speaker_plate.py): pool A, above the UI
 PLATE_MAP_END = 0x0232B600       # string bank, which grows below it
+LOG_CODE_RAM = 0x0232B600        # dialogue log code (data/patches/qol/chatlog.c): pool A above the plate table,
+LOG_CODE_END = 0x0232C000        # in the same boot autoload copy
+LOG_STATE_RAM = 0x0232C400       # dialogue log state: top of pool A, never loaded, cleared or written by the game
+LOG_STATE_END = 0x0232C800       # == STG_BASE
 TRAMPOLINE_SPLIT = 2196          # slot >= this -> renderA atlas even on renderB path
 MP_LIST_START = 0xB0C            # ModuleParams autoload-list start word
 AUTOLOAD_SRC_OFF = 0x1B6860      # autoload source cursor origin (ITCM+DTCM head)

@@ -127,9 +127,24 @@
    "what": "Unit_CreateEnemyFromTemplate level clamp: signed compare (LV-1 search-enemy level wrap fix)"
   },
   {
+   "lo": "0x02BA0C",
+   "hi": "0x02BA10",
+   "what": "对白记录: MsgWin_ChoiceMenu's Event_FrameEnd call -> pool A"
+  },
+  {
    "lo": "0x02BA38",
    "hi": "0x02BA3C",
    "what": "对白名牌: choice cursor OBJ tile 912 -> 916"
+  },
+  {
+   "lo": "0x02BA80",
+   "hi": "0x02BA84",
+   "what": "对白记录: MsgWin_AutoWait's Event_FrameEnd call -> pool A"
+  },
+  {
+   "lo": "0x02BAC2",
+   "hi": "0x02BAC6",
+   "what": "对白记录: MsgWin_WaitKey's Event_FrameEnd call -> pool A"
   },
   {
    "lo": "0x02BB00",
@@ -137,14 +152,29 @@
    "what": "对白名牌: page cursor OBJ tile 912 -> 916"
   },
   {
+   "lo": "0x02BB3C",
+   "hi": "0x02BB40",
+   "what": "对白记录: Talk_Open's Talk_DrawBlock call -> pool A"
+  },
+  {
    "lo": "0x02BB7C",
    "hi": "0x02BB80",
    "what": "对白名牌: Talk_Open plate frame BgMap_CopyRectAttr call -> cave"
   },
   {
+   "lo": "0x02BB82",
+   "hi": "0x02BB86",
+   "what": "对白记录: Talk_Open's Text_LoadFontPalObj(15) call -> pool A"
+  },
+  {
    "lo": "0x02BB8A",
    "hi": "0x02BB8E",
    "what": "快进: map events, Config_GetTextSpeed call -> cave"
+  },
+  {
+   "lo": "0x02BBD2",
+   "hi": "0x02BBD6",
+   "what": "对白记录: Talk_Open's typing loop Event_FrameEnd call -> pool A"
   },
   {
    "lo": "0x02BC1C",
@@ -377,14 +407,29 @@
    "what": "金手指 经验值倍率 (battle): BtlSim_DistributeExp's Pilot_GetClass call -> cave"
   },
   {
+   "lo": "0x06516A",
+   "hi": "0x06516E",
+   "what": "对白记录: BtlTalk_Open's BtlTalk_DrawBlock call -> pool A"
+  },
+  {
    "lo": "0x0651AA",
    "hi": "0x0651AE",
    "what": "对白名牌: BtlTalk_Open plate frame BgMap_CopyRectAttr call -> cave"
   },
   {
+   "lo": "0x0651B0",
+   "hi": "0x0651B4",
+   "what": "对白记录: BtlTalk_Open's Text_LoadFontPalObj(15) call -> pool A"
+  },
+  {
    "lo": "0x0651B8",
    "hi": "0x0651BC",
    "what": "快进: BackStage events, Config_GetTextSpeed call -> cave"
+  },
+  {
+   "lo": "0x0651EE",
+   "hi": "0x0651F2",
+   "what": "对白记录: BtlTalk_Open's typing loop BtlMsg_FrameEnd call -> pool A"
   },
   {
    "lo": "0x06525A",

@@ -96,6 +96,11 @@ Everything not listed above (3,068 of 3,254 NitroFS files incl. `sound_data.sdat
 ─ appended payloads (translated build only; contiguous in file AND in RAM) ─
 0x023027A0  glyph atlas       (autoload #3)  0x25F80 B = 4,320 slots × 36 B   file 0x1B6DA0
 0x02328720  relocated pool A  (autoload #4)  `size` B (≤ 0x40E0, now 0x6C4)  file 0x1DCD20
+            the same copy carries, above the UI string bank: the speaker-plate name table at 0x0232B000
+            (L.PLATE_MAP_RAM, ≤ 0x600 B) and the dialogue log's code at 0x0232B600 (L.LOG_CODE_RAM, ≤ 0xA00 B,
+            data/patches/chat_log.json); the copy ends there
+[0x0232C400, 0x0232C800)  dialogue log state (L.LOG_STATE_RAM): in pool A's durable span but outside every
+                          autoload copy, so a soft reset keeps it (its key resets it on a new stage file)
 0x02121000  resident pool B (retired JP atlas) 0x0A3D8 B                       file 0x121000
             new 4-entry autoload list right after pool A (file 0x1DCD20 + size,
             0x30 B; 0x1DD3E4 with the 0x6C4-B bank); the arm9 image ends 0x30 B later (0x1DD414)
@@ -213,7 +218,7 @@ autoload table and melonDS runner read-backs of the JP ROM and that build (frame
 | `0x0212D770–0x021B6860` | 548.2 KB | ARM9 program (rest) |
 | `0x021B6860–0x023027A0` | 1,327.8 KB | ARM9 BSS (cleared at boot) |
 | `0x023027A0–0x02328720` | 151.9 KB | ZH glyph atlas |
-| `0x02328720–0x0232C800` | 16.2 KB | ZH pool A (132 strings, 1,732 B used; the rest free) |
+| `0x02328720–0x0232C800` | 16.2 KB | ZH pool A: UI string bank, speaker-plate table `0x0232B000`, dialogue log code `0x0232B600..0x0232C000`, log state `0x0232C400..0x0232C800` |
 | `0x0232C800–0x023C0000` | 590.0 KB | game fixed buffers |
 | `0x023C0000–0x023D8D14` | 99.3 KB | ARM7 resident code + data |
 | `0x023D8D14–0x023E0000` | 28.7 KB | ARM7 reserve, no writes seen |
@@ -307,6 +312,7 @@ RAM = `0x02000000 + file` unless stated. JP→ZH columns show patched literals.
 | battle START-menu layouts | `0x168FB8..0x169338` | layouts 2–22 are atomically rebuilt in the existing 804-byte arena (792 B used); pointer entries 2–22 at `0x1692E4..0x169338` are repointed inside that arena. Proven translated surfaces are `回合结束/保存/读取/设置`, `结束回合？`, and `是/否`; unobserved layout labels remain JP |
 | OBJ-text path (engine A) | — | `0x0202BC74 → 0x02013C00 → 0x02013220 → 0x02013704` → OBJ VRAM `0x06400000` |
 | dialogue nameplate setup | `0x2BA38..0x2C42E`, IF mirrors `0x652E4`/`0x65308` | Chinese editions (2026-12-17): name sprite 14×2 tiles `780..807` (create `0x2BED2` / `0x652E4`), body 27×4 `808..915` (`0x2BD2E`, `0x2BEF6`, `0x65308`), continue/choice cursor `916..919` (`0x2BA38`, `0x2BB00`), right-choice bracket `920..923`; cave calls at `0x2BDCC` (name), the seven frame copies and `0x6573A` (battle quotes) into `nameplate.c`; name table at `0x0232B000` (pool A). Descriptor height (2), flags (0x80, mode0) and penY (`0x2BCE8`, +0) stay JP; `c31.bin` is JP. The English build restores the JP bytes. Gate: `dialogue_nameplate_geometry` |
+| dialogue log (SELECT) | `0x2BB82`, `0x651B0` (Text_LoadFontPalObj, once per message), `0x2BB3C`, `0x6516A` (frameless blocks), `0x2BA0C`, `0x2BA80`, `0x2BAC2`, `0x2BBD2`, `0x651EE` (frame ends of the choice, auto page, key wait and both typing loops) | Chinese editions (2026-12-17): calls into `data/patches/qol/chatlog.c` at `0x0232B600` (pool A); the state (128 entries: text address, speaker, answer, name colour) at `0x0232C400`. While open, VRAM is saved in the battle-scene buffer `0x02340000` (BackStage / menu events) or the BackStage work area `0x02358000` (map). The English build restores the JP calls. Gate: `chat_log` |
 | engine-B generic text helper | `0x12EFC` | `0x02012EFC(ctx,Xpx,Ypx,str,[sp]=count)`; init veneer `0x02012F75 → 0x02013D64(ctx,mapbase)` |
 | engine-B char-tile copy helper | `0x12C40` | `0x02012C40` — advances tile cursor by `r7=(penPx+7)>>3` @ `0x12C4A`; tilemap last-writer `strh` @ `0x02012CCC`. The r7-over-advance is the ghost/aliasing bug family |
 | 配属 ID/ability char-tile banks | `0x56B70` / `0x5693C` | left ID titles start at tile `0x263`; 3 rows × 2 tile rows × max 12 tiles reserve `0x263..0x2AA`. JP placed the right ability bank at overlapping `0x29F`, so its later copies overwrote the third title's lower glyph halves. ZH patches the ability-base literal to `0x2AB`, reserving `0x2AB..0x2F2` below the next `0x300` bank (gate `assignment_id_tile_partition`; live oracle `test/live/test_assignment_id_render.py`) |

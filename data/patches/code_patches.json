@@ -902,6 +902,78 @@
    "what": "对白名牌: page cursor OBJ tile 912 -> 916",
    "why": "Speaker plate of the story dialogue in the 12x12 dialogue font (user request 2026-12-17 「人名我们也回归原来的大字，加宽那个条，只改中文」「只在剧情对话这里」): 9 characters of 12 px on a 14-cell plate. Chinese editions only; build/en/build_rom.py restores the JP plate. The 14-cell name surface takes 28 OBJ tiles from the window base 780 instead of 20, so the body text moves from 800..907 to 808..915 and the page / choice cursor from 912 to 916. ",
    "edition": "zh"
+  },
+  {
+   "file_offset": "0x2BB82",
+   "old_hex": "e8f7a9f8",
+   "new_hex": "fff23dfd",
+   "what": "对白记录: Talk_Open's Text_LoadFontPalObj(15) call -> pool A 0x0232B600",
+   "why": "Dialogue log (user request 2026-12-17 「对白记录」, keys 「用 SELECT」): SELECT during a story message opens the last 128 messages, names in the 12 px font in light blue / pink by speaker change, B closes (data/patches/qol/chatlog.c, code at L.LOG_CODE_RAM, state at L.LOG_STATE_RAM). Chinese editions only; build/en/build_rom.py puts the JP call back. Made once per message right before the text is typed, with g_VMContext.pc at the text: the log notes the address, the speaker and whether a choice follows, then makes the replaced call.",
+   "edition": "zh"
+  },
+  {
+   "file_offset": "0x651B0",
+   "old_hex": "aef792fd",
+   "new_hex": "c6f226fa",
+   "what": "对白记录: BtlTalk_Open's Text_LoadFontPalObj(15) call -> pool A 0x0232B600",
+   "why": "Dialogue log (user request 2026-12-17 「对白记录」, keys 「用 SELECT」): SELECT during a story message opens the last 128 messages, names in the 12 px font in light blue / pink by speaker change, B closes (data/patches/qol/chatlog.c, code at L.LOG_CODE_RAM, state at L.LOG_STATE_RAM). Chinese editions only; build/en/build_rom.py puts the JP call back. The BackStage / battle-scene copy of Talk_Open; as above.",
+   "edition": "zh"
+  },
+  {
+   "file_offset": "0x2BB3C",
+   "old_hex": "fff796fd",
+   "new_hex": "fff274fd",
+   "what": "对白记录: Talk_Open's Talk_DrawBlock call -> pool A 0x0232B628",
+   "why": "Dialogue log (user request 2026-12-17 「对白记录」, keys 「用 SELECT」): SELECT during a story message opens the last 128 messages, names in the 12 px font in light blue / pink by speaker change, B closes (data/patches/qol/chatlog.c, code at L.LOG_CODE_RAM, state at L.LOG_STATE_RAM). Chinese editions only; build/en/build_rom.py puts the JP call back. Frameless text (flags bit 1): one log entry per two lines, then the replaced call.",
+   "edition": "zh"
+  },
+  {
+   "file_offset": "0x6516A",
+   "old_hex": "00f08df9",
+   "new_hex": "c6f266fa",
+   "what": "对白记录: BtlTalk_Open's BtlTalk_DrawBlock call -> pool A 0x0232B63A",
+   "why": "Dialogue log (user request 2026-12-17 「对白记录」, keys 「用 SELECT」): SELECT during a story message opens the last 128 messages, names in the 12 px font in light blue / pink by speaker change, B closes (data/patches/qol/chatlog.c, code at L.LOG_CODE_RAM, state at L.LOG_STATE_RAM). Chinese editions only; build/en/build_rom.py puts the JP call back. The BackStage / battle-scene copy; as above.",
+   "edition": "zh"
+  },
+  {
+   "file_offset": "0x2BA0C",
+   "old_hex": "00f02cfd",
+   "new_hex": "fff21efe",
+   "what": "对白记录: MsgWin_ChoiceMenu's Event_FrameEnd call -> pool A 0x0232B64C",
+   "why": "Dialogue log (user request 2026-12-17 「对白记录」, keys 「用 SELECT」): SELECT during a story message opens the last 128 messages, names in the 12 px font in light blue / pink by speaker change, B closes (data/patches/qol/chatlog.c, code at L.LOG_CODE_RAM, state at L.LOG_STATE_RAM). Chinese editions only; build/en/build_rom.py puts the JP call back. The replaced call ends the frame; then SELECT opens the log (none of these callers reads SELECT). Not while the message goes on by itself (flags bit 2).",
+   "edition": "zh"
+  },
+  {
+   "file_offset": "0x2BA80",
+   "old_hex": "00f0f2fc",
+   "new_hex": "fff2e4fd",
+   "what": "对白记录: MsgWin_AutoWait's Event_FrameEnd call -> pool A 0x0232B64C",
+   "why": "Dialogue log (user request 2026-12-17 「对白记录」, keys 「用 SELECT」): SELECT during a story message opens the last 128 messages, names in the 12 px font in light blue / pink by speaker change, B closes (data/patches/qol/chatlog.c, code at L.LOG_CODE_RAM, state at L.LOG_STATE_RAM). Chinese editions only; build/en/build_rom.py puts the JP call back. The replaced call ends the frame; then SELECT opens the log (none of these callers reads SELECT). Not while the message goes on by itself (flags bit 2).",
+   "edition": "zh"
+  },
+  {
+   "file_offset": "0x2BAC2",
+   "old_hex": "00f0d1fc",
+   "new_hex": "fff2c3fd",
+   "what": "对白记录: MsgWin_WaitKey's Event_FrameEnd call -> pool A 0x0232B64C",
+   "why": "Dialogue log (user request 2026-12-17 「对白记录」, keys 「用 SELECT」): SELECT during a story message opens the last 128 messages, names in the 12 px font in light blue / pink by speaker change, B closes (data/patches/qol/chatlog.c, code at L.LOG_CODE_RAM, state at L.LOG_STATE_RAM). Chinese editions only; build/en/build_rom.py puts the JP call back. The replaced call ends the frame; then SELECT opens the log (none of these callers reads SELECT). Not while the message goes on by itself (flags bit 2).",
+   "edition": "zh"
+  },
+  {
+   "file_offset": "0x2BBD2",
+   "old_hex": "00f049fc",
+   "new_hex": "fff23bfd",
+   "what": "对白记录: Talk_Open's typing loop Event_FrameEnd call -> pool A 0x0232B64C",
+   "why": "Dialogue log (user request 2026-12-17 「对白记录」, keys 「用 SELECT」): SELECT during a story message opens the last 128 messages, names in the 12 px font in light blue / pink by speaker change, B closes (data/patches/qol/chatlog.c, code at L.LOG_CODE_RAM, state at L.LOG_STATE_RAM). Chinese editions only; build/en/build_rom.py puts the JP call back. The replaced call ends the frame; then SELECT opens the log (none of these callers reads SELECT). Not while the message goes on by itself (flags bit 2).",
+   "edition": "zh"
+  },
+  {
+   "file_offset": "0x651EE",
+   "old_hex": "00f06ffa",
+   "new_hex": "c6f233fa",
+   "what": "对白记录: BtlTalk_Open's typing loop BtlMsg_FrameEnd call -> pool A 0x0232B658",
+   "why": "Dialogue log (user request 2026-12-17 「对白记录」, keys 「用 SELECT」): SELECT during a story message opens the last 128 messages, names in the 12 px font in light blue / pink by speaker change, B closes (data/patches/qol/chatlog.c, code at L.LOG_CODE_RAM, state at L.LOG_STATE_RAM). Chinese editions only; build/en/build_rom.py puts the JP call back. As Log_FrameEnd. Here SELECT (like Up) also shows the rest of the line at once, as it always did.",
+   "edition": "zh"
   }
  ],
  "_paved_ref_allowlist": {

@@ -834,6 +834,13 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     if ui_ram + len(ui_bank) > L.PLATE_MAP_RAM:
         raise ValueError("UI bank runs into the speaker-plate table")
     ui_bank = ui_bank.ljust(L.PLATE_MAP_RAM - ui_ram, b"\0") + speaker_plate.build(data_dir)
+    # and the dialogue log's code (data/patches/qol/chatlog.c, compiled by build_cave.py)
+    log = _load(data_dir, "patches/chat_log.json")
+    log_code = bytes.fromhex(log["hex"])
+    if (int(log["ram"], 16) != L.LOG_CODE_RAM or L.PLATE_MAP_END > L.LOG_CODE_RAM
+            or L.LOG_CODE_RAM + len(log_code) > L.LOG_CODE_END or len(log_code) % 4):
+        raise ValueError("dialogue log code leaves its pool A block")
+    ui_bank = ui_bank.ljust(L.LOG_CODE_RAM - ui_ram, b"\0") + log_code
     brief_ram, brief_bank = _bank_bytes(data_dir, "zh/placements/briefing_blobs.json")
     brief_file = brief_ram - RAM_BASE
     brief_end = brief_file + len(brief_bank)
