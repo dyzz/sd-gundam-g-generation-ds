@@ -6,10 +6,11 @@
 Every text comes from sdgundam-recomp content/locales/en, keyed by the Japanese:
   * stage dialogue: the line at jp_offset (or at ``text_at`` of a mixed block, see
     utils/stage_lines), else the same Japanese line in another stage;
-  * pilot, unit and weapon names, ID names, summaries, details and cut-in quotes: the
-    Japanese text.
+  * pilot, unit and weapon names, ID names, summaries, details and cut-in quotes, event lines,
+    barks, bios and win / lose conditions: the Japanese text.
 
-`draft` and `todo` entries are rewritten; `edited` and `reviewed` entries are never touched.
+`draft` and `todo` entries are rewritten; `edited` and `reviewed` entries are never touched, except
+that an `edited` one the master now words the same way becomes a `draft` again.
 --check writes nothing: it lists todo, orphan and changed-Japanese entries and exits 1 if any
 entry is stale or orphaned.
 """
@@ -17,14 +18,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO))
+sys.path[:0] = [str(REPO), str(REPO / "build")]
 
 import ndspy.rom  # noqa: E402
 
+from utils import en_barks  # noqa: E402
 from utils.stage_lines import script_line, text_at, zh_line  # noqa: E402
 from utils.text_master import RECOMP, Master, sha  # noqa: E402
 
@@ -32,6 +35,11 @@ ZH = REPO / "data/zh"
 JP = REPO / "data/jp"
 EN = REPO / "data/en"
 KEEP = ("edited", "reviewed")
+
+
+def flat(text: str) -> str:
+    """the words alone: the build refills every row"""
+    return " ".join(re.sub(r"\\n|\n|\{01\}", " ", text).split())
 
 
 def save(path: Path, doc: dict) -> None:
@@ -46,6 +54,8 @@ def merge(old: dict | None, fresh: list[dict]) -> tuple[list[dict], list[str]]:
     out, problems = [], []
     for e in fresh:
         p = prev.pop(e["key"], None)
+        if p and p["status"] == "edited" and e["text"] and flat(p["text"]) == flat(e["text"]) and p["jp_sha256"] == e["jp_sha256"]:
+            p = {**p, "status": "draft", "text": e["text"], "origin": e["origin"]}
         if p and p["status"] in KEEP:
             if p["jp_sha256"] != e["jp_sha256"]:
                 problems.append(e["key"])
@@ -153,6 +163,44 @@ def build_ids(master: Master) -> dict[Path, dict]:
                                      ("iddetails", "detail", detail_entries))}
 
 
+def import_rest(jp_path: Path, master: Master, write: bool) -> tuple[int, int]:
+    """Event lines, barks, conditions and bios: files laid out by record, whose text alone is the
+    master's. (replaced, kept as edited)"""
+    from import_master import Japanese, classify, english
+    docs = {n: json.loads((EN / f"{n}.json").read_text()) for n in ("event_text", "barks", "conditions", "bios")}
+    find = {"event": {e["offset"]: e for e in docs["event_text"]["entries"]},
+            "bark": {e["key"]: e for e in docs["barks"]["entries"]},
+            "condition": {f"index={e['index']}": e for e in docs["conditions"]["entries"]},
+            "bio-char": {f"index={e['index']}": e for e in docs["bios"]["characters"]},
+            "bio-unit": {f"index={e['index']}": e for e in docs["bios"]["units"]}}
+    done = kept = 0
+    for row in english(Japanese(jp_path), master):
+        e = find.get(row.surface, {}).get(row.key)
+        if e is None or row.master is None:
+            continue
+        classify(row, True)
+        if row.kind == "same" and not (row.surface == "condition" and row.nds != row.master):
+            if e.get("status") == "edited":
+                e["status"], done = "draft", done + 1
+            continue
+        if e.get("status") in KEEP:
+            kept += 1
+            continue
+        if row.surface.startswith("bio"):
+            e["pages"] = row.master.split("\\p")
+        elif row.surface == "bark":
+            e["text"] = flat(row.master).replace("{weapon}", en_barks.W)
+        else:                   # a condition's two rows may be two conditions: the build keeps the break
+            e["text"] = row.master
+        if "origin" in e:
+            e["origin"] = "recomp:content"
+        done += 1
+    for name, doc in docs.items():
+        if write and doc != json.loads((EN / f"{name}.json").read_text()):
+            save(EN / f"{name}.json", doc)
+    return done, kept
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--jp", required=True, type=Path)
@@ -175,10 +223,12 @@ def main(argv=None) -> int:
         total += len(doc["entries"])
         if not args.check:
             save(path, doc)
+    done, kept = import_rest(args.jp, master, not args.check)
+    print(f"event lines, barks, conditions, bios: {done} {'differ' if args.check else 'taken'}, {kept} kept as edited")
     print(f"{total} entries, {todo} todo, {len(problems)} stale/orphan")
     for p in problems:
         print(" ", p)
-    return 1 if problems else 0
+    return 1 if problems or args.check and done else 0
 
 
 if __name__ == "__main__":

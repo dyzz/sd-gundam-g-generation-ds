@@ -106,8 +106,8 @@
     "なし（自軍全滅、標的ユニットの撃破時",
     "はやり直し）"
    ],
-   "text": "None (retry if your forces are wiped out or the target is destroyed)",
-   "origin": "claude-draft"
+   "text": "None (retry if your forces are wiped out\\nor the target unit is destroyed)",
+   "origin": "recomp:content"
   },
   {
    "index": 13,
@@ -142,8 +142,8 @@
     "味方部隊到着まで生き延びる",
     "敵部隊の撃破"
    ],
-   "text": "Survive until allies arrive, or defeat the enemy forces",
-   "origin": "claude-draft"
+   "text": "Survive until allied reinforcements arrive\\nDefeat the enemy forces",
+   "origin": "recomp:content"
   },
   {
    "index": 17,
@@ -187,8 +187,8 @@
     "援軍部隊の到着まで",
     "友軍艦隊を守りきる"
    ],
-   "text": "Protect the allied fleet until reinforcements arrive",
-   "origin": "claude-draft"
+   "text": "Until reinforcements arrive,\\nprotect the allied fleet",
+   "origin": "recomp:content"
   },
   {
    "index": 22,
@@ -196,8 +196,8 @@
     "ケルゲレン（ザンジバル）が撃破される",
     "または、友軍艦隊の全滅"
    ],
-   "text": "Kergeren (Zanzibar) is destroyed, or the allied fleet is wiped out",
-   "origin": "claude-draft"
+   "text": "The Kerguelen (Zanzibar) is destroyed\\nor the allied fleet is wiped out",
+   "origin": "recomp:content"
   },
   {
    "index": 23,
@@ -214,8 +214,8 @@
     "ケルゲレンまたはブラードの撃破",
     "友軍艦隊の全滅"
    ],
-   "text": "Kergeren or Brad is defeated, or the allied fleet is wiped out",
-   "origin": "claude-draft"
+   "text": "The Kerguelen or Brard is destroyed\\nThe allied fleet is wiped out",
+   "origin": "recomp:content"
   },
   {
    "index": 25,
@@ -223,8 +223,8 @@
     "ブラードの撃破",
     "友軍艦隊の全滅"
    ],
-   "text": "Brad is defeated, or the allied fleet is wiped out",
-   "origin": "claude-draft"
+   "text": "Brard is destroyed\\nThe allied fleet is wiped out",
+   "origin": "recomp:content"
   },
   {
    "index": 26,
@@ -277,8 +277,8 @@
     "アレックスに",
     "一定以上のダメージを与える"
    ],
-   "text": "Deal enough damage to the Alex",
-   "origin": "claude-draft"
+   "text": "Deal enough damage\\nto the Alex",
+   "origin": "recomp:content"
   },
   {
    "index": 32,
@@ -313,8 +313,8 @@
     "敵部隊撃破または全ての自軍ユニットが",
     "マップ上端か下端へと脱出する"
    ],
-   "text": "Defeat the enemy, or get all your units off the top or bottom edge",
-   "origin": "claude-draft"
+   "text": "Defeat the enemy, or get all your units\\noff the top or bottom edge of the map",
+   "origin": "recomp:content"
   },
   {
    "index": 36,
@@ -385,8 +385,8 @@
     "コロニーが破壊される",
     "またはデラーズが撃破される"
    ],
-   "text": "The colony is destroyed",
-   "origin": "recomp:conditions"
+   "text": "The colony is destroyed\\nor Delaz is defeated",
+   "origin": "recomp:content"
   },
   {
    "index": 44,
@@ -403,8 +403,8 @@
     "ソーラ·システムⅡ照射阻止失敗",
     "または、コロニー、デラーズの撃破"
    ],
-   "text": "Solar System II fires, or the colony or Delaz is defeated",
-   "origin": "claude-draft"
+   "text": "Solar System II fires\\nor the colony or Delaz is destroyed",
+   "origin": "recomp:content"
   },
   {
    "index": 46,
@@ -412,8 +412,8 @@
     "ソーラ·システムⅡの破壊",
     "またはコロニーの阻止限界点到達"
    ],
-   "text": "Destroy Solar System II, or get the colony past the point of no return",
-   "origin": "claude-draft"
+   "text": "Destroy Solar System II\\nor get the colony past the point of no return",
+   "origin": "recomp:content"
   },
   {
    "index": 47,
@@ -421,8 +421,8 @@
     "ソーラ·システムⅡ照射阻止失敗",
     "または、コロニーが破壊される"
    ],
-   "text": "Solar System II fires, or the colony is destroyed",
-   "origin": "claude-draft"
+   "text": "Solar System II fires\\nor the colony is destroyed",
+   "origin": "recomp:content"
   },
   {
    "index": 48,
@@ -502,8 +502,8 @@
     "ヘンケンまたはシグ、ミアンが",
     "撃破される"
    ],
-   "text": "Henken, Sig or Mian is defeated",
-   "origin": "claude-draft"
+   "text": "Henken, Sig or Mian\\nis defeated",
+   "origin": "recomp:content"
   },
   {
    "index": 57,
@@ -529,8 +529,9 @@
     "クワトロ脱出前にサダラーンを撃破する",
     "または、ブライトが撃破される"
    ],
-   "text": "Sadalahn falls before Quattro escapes, or Bright is defeated",
-   "origin": "claude-draft"
+   "text": "The Sadalahn falls before Quattro escapes, or Bright is defeated",
+   "origin": "two lines of 200 px / 18 codes",
+   "status": "edited"
   },
   {
    "index": 60,
@@ -601,8 +602,8 @@
     "∀ガンダムの奪還",
     "（∀ガンダムにダメージを与える）"
    ],
-   "text": "Recapture the Turn A Gundam (damage it)",
-   "origin": "claude-draft"
+   "text": "Retake the ∀ Gundam\\n(deal damage to the ∀ Gundam)",
+   "origin": "recomp:content"
   },
   {
    "index": 68,
@@ -610,8 +611,8 @@
     "ベラが撃破される",
     "または∀の破壊"
    ],
-   "text": "Bella is defeated",
-   "origin": "recomp:conditions"
+   "text": "Bella is defeated\\nor the ∀ is destroyed",
+   "origin": "recomp:content"
   },
   {
    "index": 69,
@@ -664,8 +665,8 @@
     "シグまたはミアンが撃破される",
     "あるいはブライトが撃破される"
    ],
-   "text": "Sig or Mian is defeated",
-   "origin": "recomp:conditions"
+   "text": "Sig or Mian is defeated\\nor Bright is defeated",
+   "origin": "recomp:content"
   },
   {
    "index": 75,
@@ -710,7 +711,8 @@
     "または敵軍を全滅させる"
    ],
    "text": "The Archangel reaches the bottom edge, or wipe out the enemy",
-   "origin": "claude-draft"
+   "origin": "two lines of 200 px / 18 codes",
+   "status": "edited"
   },
   {
    "index": 80,
@@ -718,8 +720,8 @@
     "サイクロプスが起動する",
     "または、マリューが撃破される"
    ],
-   "text": "Cyclops activates, or Murrue is defeated",
-   "origin": "claude-draft"
+   "text": "Cyclops activates\\nor Murrue is defeated",
+   "origin": "recomp:content"
   },
   {
    "index": 81,
@@ -727,8 +729,8 @@
     "サイクロプスが起動する",
     "または、マリューかハヤトが撃破される"
    ],
-   "text": "Cyclops activates, or Murrue or Hayato is defeated",
-   "origin": "claude-draft"
+   "text": "Cyclops activates\\nor Murrue or Hayato is defeated",
+   "origin": "recomp:content"
   },
   {
    "index": 82,
@@ -754,8 +756,8 @@
     "ガロードまたはドモン、東方不敗が",
     "撃破される"
    ],
-   "text": "Garrod, Domon or Master Asia is defeated",
-   "origin": "claude-draft"
+   "text": "Garrod, Domon or Master Asia\\nis defeated",
+   "origin": "recomp:content"
   },
   {
    "index": 85,
@@ -772,8 +774,8 @@
     "ノインまたはヒイロ、ゼクスが",
     "撃破される"
    ],
-   "text": "Noin, Heero or Zechs is defeated",
-   "origin": "claude-draft"
+   "text": "Noin, Heero or Zechs\\nis defeated",
+   "origin": "recomp:content"
   },
   {
    "index": 87,
@@ -871,8 +873,8 @@
     "マリュー、アスラン、カガリの",
     "いずれかが撃破される"
    ],
-   "text": "Murrue, Athrun or Cagalli is defeated",
-   "origin": "claude-draft"
+   "text": "Murrue, Athrun or Cagalli\\nis defeated",
+   "origin": "recomp:content"
   },
   {
    "index": 98,

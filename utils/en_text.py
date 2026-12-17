@@ -447,6 +447,11 @@ def id_ok(widths: list[int]) -> bool:
     return True
 
 
+def all_cells(face: Face, s: str) -> frozenset[str]:
+    """every run of s that fits a cell"""
+    return frozenset(c for L in (1, 2, 3) for i in range(len(s) - L + 1) if face.fits_cell(c := s[i:i + L]))
+
+
 def id_name_cells(face: Face, s: str, cells) -> list[str]:
     """the cells of an ID name's stored prefix (at most ID_CODES codes), every surface within
     id_step_ok, chosen to show the most characters on each surface (a cut at a word gap counts

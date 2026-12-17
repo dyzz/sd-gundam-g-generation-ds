@@ -9,7 +9,7 @@ keep only what is theirs: layout, glyphs, image text, menus, and short forms for
 | Simplified (`data/zh`) | `zh-Hans` | imported by `build/import_zh.py` (2026-12-17) |
 | Taiwan (`data/zh-hant`) | `zh-Hant` | imported by `build/zh_hant/import_corpus.py` (2026-12-17) |
 | Hong Kong (`data/zh-hant-hk`) | `zh-Hant` | the Taiwan text in its Hong Kong form, by the same importer (2026-12-17) |
-| English (`data/en`) | `en` | stages, names, ID text and cut-ins imported by `build/en/import_recomp.py` |
+| English (`data/en`) | `en` | imported by `build/en/import_recomp.py` (2026-12-17) |
 
 Edit a string the master holds in the master, then import it into every edition that takes it. What
 the master lacks (menus, the battle effect banks, terrain, image text) is edited under `data/`.
@@ -111,6 +111,5 @@ The files are plain TSV: a quotation mark is a character, never CSV quoting. An 
 them as CSV left `"This ""Rival Route""\nends here."` in 684 English stage records (v2.1; fixed by
 re-importing, `test/test_text_master.py` checks the corpus).
 
-Any change to the English text moves the cell allocation, so recheck the truncated ID-command names
-after an import (`id_names` in `layout.json`): the re-import above cut "This isn't a kids' game!" to
-"This isn't a kids'" at 15 codes, which v2.1 showed whole.
+Any change to the English text moves the cell allocation. The English build therefore reserves the
+cells of every ID-command name that 15 codes can show whole (docs/EN.md, "ID-command names").

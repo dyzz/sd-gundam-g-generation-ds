@@ -71,6 +71,13 @@ class NotationTest(unittest.TestCase):
 
 
 class EnglishImportTest(unittest.TestCase):
+    def test_an_edit_the_master_shares_is_a_draft_again(self):
+        old = {"entries": [{"key": "a", "jp_sha256": "1", "status": "edited", "origin": "claude", "text": "Go,\\nnow!", "short": "Go"}]}
+        new = {"key": "a", "jp_sha256": "1", "status": "draft", "origin": "recomp:content", "text": "Go, now!"}
+        out, problems = import_recomp.merge(old, [new])
+        self.assertEqual(out, [{**new, "short": "Go"}])
+        self.assertEqual(problems, [])
+
     def test_merge_keeps_hand_edits_and_lost_drafts(self):
         def e(key, status, text, ja="x"):
             return {"key": key, "jp_sha256": ja, "status": status, "origin": "", "text": text}

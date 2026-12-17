@@ -436,11 +436,16 @@ COND_WRAP = (COND_PX - 8, COND_CODES - 2)   # wrapped with room for the cell res
 
 
 def load_conditions(face) -> dict[int, list[str]]:
-    """condition number -> its English wrapped into <= 2 font1 lines (data/en/conditions.json)"""
+    """condition number -> its English wrapped into <= 2 font1 lines (data/en/conditions.json);
+    the text's own break stays where both lines fit"""
     out = {}
     for e in json.loads((EN / "conditions.json").read_text())["entries"]:
+        rows = e["text"].split("\\n")
+        if len(rows) == 2 and all(label_fits(face, 1, r, COND_PX, COND_CODES) for r in rows):
+            out[e["index"]] = rows
+            continue
         rows = [""]
-        for w in e["text"].split(" "):
+        for w in e["text"].replace("\\n", " ").split(" "):
             c = (rows[-1] + " " + w).strip()
             if label_fits(face, 1, c, *COND_WRAP) or not rows[-1]:
                 rows[-1] = c
@@ -879,6 +884,8 @@ def build(args, held: dict[str, dict]) -> dict:
     inv2 = collections.Counter({c: n for c, n in inv.items() if c not in face.one_byte})
     inv2.update(inventory(face, names_list, one_byte=False))
     inv2.update(inventory(face, id_texts, one_byte=False))
+    # the ID names 15 codes can show whole, with the cells that takes
+    id_whole = {t: c for t in id_texts if "".join(c := T.id_name_cells(face, t, T.all_cells(face, t))) == t}
     if len(inv2) > len(free2):
         # restrict the multi-letter cells: by use (a name's cells weigh 20 dialogue uses), and a
         # name that no longer fits keeps the cells it was fitted with
@@ -904,12 +911,14 @@ def build(args, held: dict[str, dict]) -> dict:
             unfit += [t for kind, g in gallery.items() for t, _c in g.values() if not gallery_fits(face, kind, t)]
             unfit += [seg for f, rows in sys_lists.items() for t in rows.values()
                       if not label_fits(face, *SYS_LISTS[f][:1], t, *SYS_LISTS[f][1:]) for seg in T.label_segments(t)]
-            if not unfit:
+            cut = [t for t in id_whole if "".join(T.id_name_cells(face, t, face.allowed | singles)) != t]
+            if not unfit and not cut:
                 break
             if len(forced) >= budget:
-                raise SystemExit(f"the cell restriction does not converge: {unfit[:5]}")
+                raise SystemExit(f"the cell restriction does not converge: {(unfit + cut)[:5]}")
             face.allowed = None
             forced |= {c for t in unfit for c in T.cells_of(face, t, one_byte=False) if len(c) > 1}
+            forced |= {c for t in cut for c in id_whole[t] if len(c) > 1}
         else:
             raise SystemExit("the cell restriction did not settle in 12 rounds")
         for t, px, codes in fits:
@@ -966,6 +975,8 @@ def build(args, held: dict[str, dict]) -> dict:
     inv2 = collections.Counter({c: n for c, n in inv.items() if c not in face.one_byte})
     inv2.update(inventory(face, names_list, one_byte=False))
     inv2.update(inventory(face, id_texts, one_byte=False))
+    for t in id_whole:
+        inv2.update(T.id_name_cells(face, t, T.all_cells(face, t) if face.allowed is None else face.allowed | singles))
     if len(inv2) > len(free2):
         raise SystemExit(f"{len(inv2)} cells > {len(free2)} free ZH-band slots")
 

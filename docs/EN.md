@@ -68,7 +68,12 @@ data/en/characters.json      one entry per char-DB record (cid)
 | Command | What it does |
 |---|---|
 | `python build/en/import_recomp.py --jp JP.nds [--recomp DIR]` | drafts `todo`/`draft` entries from the master |
-| `python build/en/import_recomp.py --jp JP.nds --check` | writes nothing; exits 1 if a hand-edited entry is stale or orphaned |
+| `python build/en/import_recomp.py --jp JP.nds --check` | writes nothing; exits 1 if a hand-edited entry is stale or orphaned, or an event line, bark, condition or bio differs from the master |
+
+Since 2026-12-17 event lines, barks, conditions and bios come from the master too. An `edited` entry
+is an override: it stays because the master's wording does not fit (the narration of STG00, STG06SP,
+STG08A / B and STG98, 33 event lines, conditions 59 and 79) or because the master has no such
+line. When the master words it the same way, the import makes it a `draft` again.
 
 Import of 2026-12-12: 26,339 dialogue lines, 350 of them `todo`. On 2026-12-13, 52 of them
 turned out to be mixed blocks the recomp has (now drafted through `text_at`), and 293 were
@@ -282,10 +287,15 @@ cut at a word gap counts 3 more. On the 8-code battle row, which cuts with no �
 6 more ("Know your place!!" shows "Know your", not "Know your pla"). That moves the cut to a
 word gap on 61 lines and costs the other surfaces a few letters.
 
-Last build: 637 lines.
-* Shown whole: 50 on the 8-code row, 65 on the 9-code rows, 260 on the 14-code row and 297 in
-  the ID menu.
-* Cut inside a word on the 8-code row: 151 (212 before the 6-point bonus).
+**Names that fit whole keep their cells.** The cell restriction ("When the cells do not fit the
+slots") counts use, so a small text change elsewhere could take a cell away and cut a name by a
+letter ("This isn't a kids' game!" lost its "game!" that way). The build works out every name that
+15 codes can show whole (`id_whole`) and forces the cells it needs, so an import no longer
+changes which names are whole.
+
+Last build (2026-12-17): 637 lines.
+* Shown whole: 55 on the 8-code row, 79 on the 9-code rows, 294 on the 14-code row and 334 in
+  the ID menu (50 / 65 / 261 / 296 before the rule). No name lost a whole form.
 * The English names need about 17 KB. The Simplified bank is 10 KB.
 * The rest goes into Japanese name strings the Simplified build no longer points at
   (`jp_name_regions`). It takes every ID, pilot, unit and weapon name of `data/jp` whose bytes
@@ -401,10 +411,10 @@ stat label).
 ## Win / lose conditions
 
 `data/en/conditions.json` holds the 113 conditions (`g_CondTexts` 0x16A418, by condition
-number): 91 from recomp's `conditions.tsv` (matched by JP hash, with ・ for ·) and 22 drafted
-here. `OpInfo_DrawText` draws two font1 lines of at most 18 codes from x 0x10 in a 27-tile
+number), imported from the master except two kept short (`edited`). `OpInfo_DrawText` draws two font1 lines of at most 18 codes from x 0x10 in a 27-tile
 window, so each line is ≤ 200 px / 18 codes.
-* The build wraps each sentence at 192 px / 16 codes, which leaves room for the cell
+* A `\n` in the text is a wanted break (two conditions, one a line) and stays where both lines fit.
+* Otherwise the build wraps the sentence at 192 px / 16 codes, which leaves room for the cell
   restriction to re-split a line. The gate checks 200 / 18.
 * It writes `line1 \0 line2 \0` to a name region and re-aims the table word.
 
