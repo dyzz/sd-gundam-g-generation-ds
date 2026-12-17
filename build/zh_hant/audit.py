@@ -45,7 +45,7 @@ def main() -> int:
     ok = set(json.loads((Z.TABLES / "traditional_ok.json").read_text(encoding="utf-8"))["chars"])
     found: dict[str, list[str]] = defaultdict(list)
     for rel in Z.sources():
-        simp = dict(Z.walk(json.loads((Z.ZH / rel).read_text(encoding="utf-8"))))
+        simp = Z.strings(rel)
         jp = Z.japanese_index(rel)
         for e in Z.load_corpus(rel)["entries"]:
             s, t = simp.get(e["key"]), e["text"]

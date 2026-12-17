@@ -2,8 +2,10 @@
 
 `data/zh-hant/` is a second, independent translation of the game into Traditional Chinese
 as written in Taiwan. It follows the method Super Robot Wars Z (srwz-zh) settled for its
-zh-Hant release: a parallel corpus with one entry per Simplified string, drafted once by
-tooling, then owned and edited by hand.
+zh-Hant release: a parallel corpus with one entry per Simplified string. Since 2026-12-17 the story,
+quotes, names, ID text and library text come from the text master (status `master`,
+`build/zh_hant/import_corpus.py`, docs/TEXT_MASTER.md): edit those there. The rest was drafted by
+tooling and is owned and edited here.
 
 `build/zh_hant/build_rom.py` builds a Traditional ROM from it in a clone of the checkout
 (see "Font" and "ROM" below). The normal build (`build/build.py`) does not read it.
@@ -118,26 +120,11 @@ The same faces as the Simplified edition:
 clone of `build/`, `utils/`, `data/` and `test/`. `/work/` is git-ignored.
 
 1. **Text.** Every corpus string goes into the clone's `data/zh`.
-   * **Same length.** A stored payload (`zh_hex`, `payload_hex`) is patched token by token:
+   * **Stage lines, event text, cut-ins, chapter cards, save titles.** Laid out anew by
+     `build/text_layout.py`, as the Simplified import does, with this edition's code table and atlas.
+     A stage file over the 0x13400 cap stops the build.
+   * **Same length.** Any other stored payload (`zh_hex`, `payload_hex`) is patched token by token:
      each glyph token takes the cell of the Taiwan character at its place.
-   * **Stage dialogue.** Unchanged characters keep the fork's tokens and only the changed
-     run is encoded anew, in 2-byte cells. A record that still fits is padded with `{00}` to
-     its old length (at least the two that end it). A longer one grows, and the stage builder moves
-     everything after it (`STAGE_FORMAT.md` §4): by the bytes it needs, or by whole words
-     in front of a 4-byte-aligned header table (only `_STG05` and `_STGSP7S` have dialogue
-     there). The file's `built_size` takes the growth, up to the 0x13400 cap. A row over 18 codes gets its breaks back where the
-     Simplified line had them, or is refilled within the box's two rows: after
-     punctuation first, then after a particle (的 了 是 …), else in even rows; no row
-     starts with a closing mark. A tutorial banner's leading `{01}` run and `{SLOT:n}` cells keep their bytes.
-   * **Pool-B briefing strings.** A string that fits is re-encoded the same way and NUL-padded
-     in place, unless a pointer lands inside it. A longer one moves to free room of the pool
-     (past the last entry, or an entry another move vacated) and the one event_text line that
-     names it is re-aimed (`PoolB`). An event_text record whose lines all point at those
-     strings is annotated with what they hold. A row still takes 18 codes at most: break the
-     corpus line where it would be longer.
-   * **Event text.** Line by line: a line that points at a pool-B string draws that string
-     as materialized; an inline line is patched in place when its length holds, else keeps
-     its bytes.
    * **Names.** Pilot, unit and weapon names and ID summaries are renderB strings that
      `encode_renderb_names` encodes from the annotation (`characters.json`, `units.json`),
      NUL-padded to the entry. A name of another length is used where its renderB bytes fit
@@ -153,12 +140,10 @@ clone of `build/`, `utils/`, `data/` and `test/`. `/work/` is git-ignored.
 
      An old entry that nothing reaches any more is dropped, so its bytes go back to the
      Japanese image's.
-   * **Bios.** They are laid out anew with `build/reflow_bios.py`'s `layout`, within the
-     load buffer.
+   * **Bios.** The importer lays them out with `build/reflow_bios.py`; one over the load buffer
+     stops the build (give it a shorter text in `_tables/text_master.json`).
    * **Trampoline surfaces.** A Taiwan character that a trampoline (8px-path) surface draws
      moves into the ZH band.
-   * **Cut-in quotes.** A quote of another length is re-encoded; the bank and its offset table
-     are packed from the records.
    * **Text the build encodes** (`ENCODED_AT_BUILD`: barks, battle and hangar texts, weapon
      names, ID-command names and details, system text): taken at any length.
    * **Cheat page labels** (`atlas_tail_labels.json` rows with `cheat_page`). Only the cheat
@@ -202,10 +187,12 @@ Last build (2026-12-12):
 Build of 2026-12-16: no string keeps the Simplified wording; 12 briefing strings moved, 13 fit
 in place; 470 dialogue records re-encoded (+144 B); static gates 74/80.
 
+Build of 2026-12-17, text from the master: no string keeps the Simplified wording, 45 names moved,
+static gates 75/80, boot smoke 5/5, stage start 6 of 7 (`_STG98` is not reached by the harness in any
+edition).
+
 The failures are gates written for the Simplified edition:
 * `profile_index`: the pinyin index of the Simplified gallery;
-* `untranslated_dialogue`: its allowlist names the staff-credit blocks by their Simplified
-  text;
 * `term_sweeps`: the Simplified term sweep list;
 * `extraction_fresh`: the one-byte 來 renames the JP dump's 来;
 * `bank_onebyte_regression`: the ID-command detail pool now uses the one-byte cells of

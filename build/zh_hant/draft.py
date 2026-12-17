@@ -174,7 +174,7 @@ def main() -> int:
     d = Drafter()
     stats = Counter()
     for rel in Z.sources():
-        simp = list(Z.walk(json.loads((Z.ZH / rel).read_text(encoding="utf-8"))))
+        simp = list(Z.strings(rel).items())
         jp = Z.japanese_index(rel)
         doc = Z.load_corpus(rel)
         have = {e["key"]: e for e in doc["entries"]}

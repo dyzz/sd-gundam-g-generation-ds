@@ -14,7 +14,8 @@ only that text, one entry per string:
   reordering (placements are sorted by offset); other lists by position.
 * ``zh_hans_sha256``: the Simplified string this entry was written against.  When the Simplified
   string changes the entry is *stale* and must be followed by hand.
-* ``status``: ``draft`` (machine draft, may be redrafted), ``edited`` (changed by hand) or
+* ``status``: ``master`` (written by build/zh_hant/import_corpus.py from the text master: change
+  it there), ``draft`` (machine draft, may be redrafted), ``edited`` (changed by hand) or
   ``reviewed`` (approved).  Tools never overwrite edited or reviewed text.
 
 The approach follows Super Robot Wars Z's Taiwan corpus (srwz-zh corpus/zh-hant,
@@ -24,7 +25,7 @@ plus fixed name and wording tables (data/zh-hant/_tables/), then maintained by h
 
 Only strings with a Han character under a text field (TEXT_KEYS) are corpus entries: escapes,
 pointers, hex payloads, Japanese and notes stay out.  data/zh/placements/relocation_ledger.json is a
-history record, not text.
+history record, not text, and a briefing-bank string an event_text line draws is that line's text.
 """
 from __future__ import annotations
 
@@ -47,7 +48,7 @@ EXCLUDE = {"placements/relocation_ledger.json",
 TEXT_KEYS = {"zh_text", "zh", "text", "lines", "source_zh", "draw", "ch", "render",
              "display_zh", "gallery_zh", "yes_text", "no_text"}
 ID_FIELDS = ("jp_offset", "offset", "utid", "cid", "slot", "index", "id", "jp")
-STATUSES = ("draft", "edited", "reviewed")
+STATUSES = ("master", "draft", "edited", "reviewed")
 HAN = re.compile("[㐀-鿿豈-﫿]")
 KANA = re.compile("[ぁ-ゖァ-ヺ]")        # not ー or ・, which Chinese text uses
 
@@ -61,8 +62,20 @@ def sources() -> list[Path]:
     out = []
     for p in sorted(ZH.rglob("*.json")):
         rel = p.relative_to(ZH).as_posix()
-        if rel not in EXCLUDE and any(True for _ in walk(json.loads(p.read_text(encoding="utf-8")))):
+        if rel not in EXCLUDE and strings(p.relative_to(ZH)):
             out.append(p.relative_to(ZH))
+    return out
+
+
+def strings(rel: Path) -> dict[str, str]:
+    """key -> the Simplified string, for every corpus string of one data/zh file"""
+    doc = json.loads((ZH / rel).read_text(encoding="utf-8"))
+    out = dict(walk(doc))
+    if rel.as_posix() == "placements/briefing_blobs.json":
+        from utils.text_codec import drawn_blobs
+        events = json.loads((ZH / "event_text.json").read_text(encoding="utf-8"))
+        for offset in drawn_blobs(events, doc):
+            out.pop(f"entries[offset={offset}].text", None)
     return out
 
 
@@ -144,7 +157,7 @@ def check() -> dict[str, list[str]]:
     seen = set()
     for rel in sources():
         seen.add(rel.as_posix())
-        simp = dict(walk(json.loads((ZH / rel).read_text(encoding="utf-8"))))
+        simp = strings(rel)
         doc = load_corpus(rel)
         have = {e["key"]: e for e in doc["entries"]}
         for key, text in simp.items():
@@ -198,31 +211,6 @@ def japanese_index(rel: Path) -> dict[str, str]:
             t = by_off.get(int(e["offset"], 16))
             if t:
                 out[f"entries[offset={e['offset']}].zh"] = t
-    elif r == "placements/briefing_blobs.json":
-        # a pool-B string has no Japanese of its own: an event_text line points at it, so
-        # it takes that event's Japanese (name rows only test that the word occurs in it)
-        from utils import text_codec
-        base = text_codec.BRIEFING_POINTER_RANGE[0]
-        by_off = {int(b["off"], 16): b["text"] for b in _jp("event_text.json").get("blocks", [])}
-        owner: dict[int, str] = {}
-        for e in json.loads((ZH / "event_text.json").read_text(encoding="utf-8"))["entries"]:
-            t = by_off.get(int(e["offset"], 16))
-            raw = bytes.fromhex(e["payload_hex"])
-            for _, _, ptr in text_codec.iter_event_lines(raw):
-                if t and ptr is not None:
-                    owner[ptr - base] = owner.get(ptr - base, "") + t
-        import bisect
-        entries = json.loads((ZH / rel).read_text(encoding="utf-8"))["entries"]
-        starts = sorted(int(e["offset"], 16) for e in entries)
-        got: dict[int, str] = {}
-        for at, t in owner.items():         # a pointer may land inside a string
-            i = bisect.bisect_right(starts, at) - 1
-            if i >= 0:
-                got[starts[i]] = got.get(starts[i], "") + t
-        for e in entries:
-            t = got.get(int(e["offset"], 16))
-            if t:
-                out[f"entries[offset={e['offset']}].text"] = t
     elif r in ("files/library/unit_bios.json", "files/library/character_bios.json"):
         rows = _jp("units.json" if "unit" in r else "characters.json")
         rows = rows.get("units") or rows.get("characters") or []

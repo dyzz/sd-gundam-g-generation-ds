@@ -1,0 +1,102 @@
+{
+ "_about": "What build/zh_hant/import_corpus.py knows beside the text master (sdgundam-recomp content/locales/zh-Hant), in the form of data/text_master.json. revision = the master commit the corpus was last imported from. overrides = the strings that keep an NDS text of their own: master = the first 16 hex digits of the SHA-256 of the master text each stands for, why = the limit that forces it.",
+ "revision": "182dcdca5108064ee9fd1a7948d3b088d72ba6d1",
+ "overrides": [
+  {
+   "surface": "event",
+   "file": "event_text",
+   "key": "0x1AD0A2",
+   "text": "西格…",
+   "master": "2418e0b8d8c2fc69",
+   "why": "EV03 回想的四行由固定地址读取（ev_extra_text.json），每行的字节数不能增加"
+  },
+  {
+   "surface": "event",
+   "file": "event_text",
+   "key": "0x1AD0B3",
+   "text": "沒能…遵守約定…",
+   "master": "0ed1af9ac872fa80",
+   "why": "同上"
+  },
+  {
+   "surface": "event",
+   "file": "event_text",
+   "key": "0x1AD0CB",
+   "text": "抱歉…",
+   "master": "04e971a940b1ac7c",
+   "why": "同上"
+  },
+  {
+   "surface": "event",
+   "file": "event_text",
+   "key": "0x1AD0F6",
+   "text": "瑟拉啊啊啊啊——！！",
+   "master": "c37228511c99bd8d",
+   "why": "同上"
+  },
+  {
+   "surface": "title",
+   "file": "stage_titles",
+   "key": "SLOT_UTXT02041",
+   "text": "特別演習（隆德貝爾）",
+   "master": "b59aab2317facf8e",
+   "why": "存档列表的关卡名最多 10 字"
+  },
+  {
+   "surface": "title",
+   "file": "stage_titles",
+   "key": "SLOT_UTXT02029",
+   "text": "獨眼鋼彈{01}後篇",
+   "master": "ff832ede2c362f1c",
+   "why": "存档列表的关卡名最多 10 字，英文后缀改译"
+  },
+  {
+   "surface": "bio-char",
+   "file": "character_bios",
+   "key": "index=196",
+   "text": "「我就知道你會來、天真的小少爺！」被克羅諾克爾帶走後、成為貝斯帕MS駕駛員出現在胡索面前的卡迪珍娜。據說她認同瑪莉亞主義、性格卻徹底變了、極具攻擊性。\\p據小說版『機動戰士V鋼彈』、她被當成灌輸對瑪莉亞女王忠誠心的實驗品、接受了強化人處置。她的精神似乎已相當不穩定。\\p她對接納自己的克羅諾克爾日益執著、後來反而任意使喚這位保護者。最終話中她甚至喊著「克羅諾克爾、過來！」對他呼來喚去。\\p她憎恨一路戰鬥下來的胡索、接連擊破修拉克隊與歐迪洛等人、還假裝和解用刀刺傷胡索、壞事做盡。最後她在與胡索的對決中身負重傷、下落不明。\\p戰後、失明的卡迪珍娜獨自返回烏依格、夏克蒂含淚目送了她。胡索對此並不知情……或許這樣才幸福吧。",
+   "master": "f77c8a9c473e2099",
+   "why": "正本超过人物小传 580 字节的加载缓冲"
+  },
+  {
+   "surface": "bio-unit",
+   "file": "unit_bios",
+   "key": "index=4",
+   "text": "聯邦軍海軍戰略研究所（通稱SNRI）作為MS小型化計畫的集大成之作打造的MS。單機性能屬最高等級。開發者是一年戰爭時白色基地的船員喬布·約翰。\\p搭載模擬人腦構造的生物電腦、追隨性極高、新人類搭乘時尤其明顯。系統開發者是西布克（金凱度）的母親阿諾博士。\\p機體導入多項新技術、裝備輸出可變式高性能光束兵器「VSBR」與光束盾。發揮潛在能力時、會因MEPE（金屬剝離現象）展現宛如分身的機動。\\p本機規格已達當時的極限。F91之後、聯邦MS開發的主角由阿納海姆轉移至SNRI。",
+   "master": "a3fbe43fa625359c",
+   "why": "正本超过机体小传 432 字节的加载缓冲"
+  },
+  {
+   "surface": "bio-unit",
+   "file": "unit_bios",
+   "key": "index=101",
+   "text": "格里普斯戰役時、作為迪坦斯推動的「塞壬計畫」核心泰拉·斯歐諾的護衛機而開發的MS、與迪斯帕達為兄弟機。特徵是配備RX系列罕見的單眼。\\p由萊比錫研究所開發、以攔截機為設計概念、擅長高速戰。雖未搭載腦波傳導系統、但加速時的G力極為驚人、常人無法承受、因此以強化人搭乘為前提。\\p另一項特徵是配備了與米加加農砲一體化的攜行式I力場。由於它帶來的高防禦力、本機被命名為意為「左手之盾」的「西斯庫德」。\\p首次登場於遊戲軟體『G世代獨眼鋼彈』。",
+   "master": "aa50371af990e0d8",
+   "why": "正本超过机体小传 432 字节的加载缓冲"
+  },
+  {
+   "surface": "bio-unit",
+   "file": "unit_bios",
+   "key": "index=125",
+   "text": "格里普斯戰役時期、迪坦斯推動了「塞壬計畫」。本機是計畫核心泰拉·斯歐諾的護衛機、與西斯庫德為兄弟機。特徵是RX系列罕見的單眼。\\p由萊比錫研究所開發的重攻擊用MS、負責從遠距離擊破逼近泰拉·斯歐諾的敵人。與西斯庫德不同、本機配備腦波傳導系統、是新人類專用機。\\p本機武裝豐富。雙臂配備與武裝貨櫃一體化的護盾、背包肩部裝有腦波傳導誘導式電擊棒、在任何距離都有極強的攻擊力。\\p駕駛員為艾因·雷維、曾與西格·韋德納的西斯庫德展開殊死戰。本機出自遊戲『G世代獨眼鋼彈』。",
+   "master": "1bfba4f5de37ab4c",
+   "why": "正本超过机体小传 432 字节的加载缓冲"
+  },
+  {
+   "surface": "bio-unit",
+   "file": "unit_bios",
+   "key": "index=126",
+   "text": "除了強大攻擊力、迪斯帕達的另一項特徵「法夫納系統」啟動後的狀態。能大幅增幅駕駛員艾因·雷維的新人類能力。\\p這套系統原是應用腦波傳導系統的雙向通訊系統、一方接收的資訊另一方能瞬間取得。搭載目的是有效管制護衛機迪斯帕達。\\p艾因藉此把瑟拉經強化的新人類能力帶來的知覺化為己用。由於必須精密調整腦波傳導系統、能這樣運用的只有艾因·雷維一人。\\p「法夫納」並非正式名稱、而是艾因取的名字。典故是英雄齊格飛沐浴邪龍法夫納之血成為不死之身的神話、暗中諷刺西格。",
+   "master": "6f3fe167c7c78750",
+   "why": "正本超过机体小传 432 字节的加载缓冲"
+  },
+  {
+   "surface": "bio-unit",
+   "file": "unit_bios",
+   "key": "index=129",
+   "text": "迪坦斯承接舊吉翁軍推動「塞壬計畫」、本機就是計畫核心的超巨型MA。全長123m、機身幾乎全是「塞壬系統」的感應波增幅裝置。\\p該系統是利用NT感應波的心理兵器、放射精神波使周遭的人陷入瘋狂。精神波可達數百公里、目的是藉此壓制整個戰場。\\p本機完成於格里普斯戰役末期、原定作為對付幽谷的王牌、但由於艾因·雷維的失控、終究未能投入戰場。\\p憎恨西格·韋德納的艾因遷怒於一切、命令塞蕾茵無差別地發動系統。本機使周遭陷入混亂、最終遭西格駕駛的西斯庫德擊毀。",
+   "master": "5a41794f4800416c",
+   "why": "正本超过机体小传 432 字节的加载缓冲"
+  }
+ ]
+}

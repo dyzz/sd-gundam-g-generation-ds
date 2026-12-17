@@ -432,6 +432,21 @@ def iter_event_lines(raw: bytes):
         pos = end + 1
 
 
+def drawn_blobs(doc: dict, bank: dict) -> set[str]:
+    """the offsets of the briefing-bank strings an event_text pointer line draws"""
+    import bisect
+    base = int(bank["ram_base"], 16)
+    entries = sorted((int(e["offset"], 16), len(e["payload_hex"]) // 2, e["offset"]) for e in bank["entries"])
+    starts, out = [e[0] for e in entries], set()
+    for e in doc["entries"]:
+        for _s, _e, ptr in iter_event_lines(bytes.fromhex(e["payload_hex"])):
+            if ptr is not None and (i := bisect.bisect_right(starts, ptr - base) - 1) >= 0:
+                o, n, key = entries[i]
+                if ptr - base < o + n:
+                    out.add(key)
+    return out
+
+
 def mask_inline_bank_pointers(raw: bytes, banks: list[tuple[int, int]]) -> bytes:
     """Script operands are addresses, not atlas tokens.
 

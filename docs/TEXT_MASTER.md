@@ -7,16 +7,12 @@ keep only what is theirs: layout, glyphs, image text, menus, and short forms for
 | Edition | Master locale | State |
 |---|---|---|
 | Simplified (`data/zh`) | `zh-Hans` | imported by `build/import_zh.py` (2026-12-17) |
-| Taiwan (`data/zh-hant`) | `zh-Hant` | not imported yet; stale since the Simplified import (below) |
+| Taiwan (`data/zh-hant`) | `zh-Hant` | imported by `build/zh_hant/import_corpus.py` (2026-12-17) |
 | Hong Kong (`data/zh-hant-hk`) | none | to be derived from the Taiwan master; stale as well |
 | English (`data/en`) | `en` | stages, names, ID text and cut-ins imported by `build/en/import_recomp.py` |
 
-Until an edition is imported, edit its text under `data/` as before. For the Simplified edition, edit
-the master and import it.
-
-The two Traditional corpora are keyed to the Simplified text of commit 6664ed7 (`zh_hans_sha256`);
-21,179 entries went stale with the import. Build those two ROMs from that commit until they take
-their text from the master. The English ROM builds from the current tree.
+Edit a string the master holds in the master, then import it into every edition that takes it. What
+the master lacks (menus, the battle effect banks, terrain, image text) is edited under `data/`.
 
 ## Importing the Simplified text
 
@@ -51,6 +47,26 @@ How the text fits:
 the NDS words differently, each with its reason and the hash of the master text it replaces. When the
 master changes such a string the importer reports it. The file is outside `data/zh` because every
 JSON there is scanned as game text.
+
+## Importing the Taiwan text
+
+After the Simplified import:
+
+```
+python build/zh_hant/draft.py --prune           # an entry per Simplified string (needs opencc)
+python build/zh_hant/import_corpus.py --jp JP.nds [--recomp ../sdgundam-recomp] [--check]
+python build/zh_hant/sync.py --check
+python build/zh_hant/make_font.py …  then  build/zh_hant/build_rom.py …     (docs/ZH_HANT.md)
+```
+
+The importer is the Simplified one with another master and another target: it writes the corpus
+entries, with status `master`, breaks the rows the same way and keeps the {01} blanks after ！ and ？.
+43,501 of the 47,628 entries come from the master. `data/zh-hant/_tables/text_master.json` holds the
+master commit and the overrides: six bios over the load buffer, two title cards and four lines of EV03.
+
+Both editions lay out their payloads with `build/text_layout.py`: stage records, event lines, chapter
+cards, save titles and cut-ins are encoded from the text, never patched from older bytes. The Taiwan
+text of `_STG21A` and `_STG98` fits the 0x13400 cap only with the one-byte codes.
 
 ## The comparison report
 

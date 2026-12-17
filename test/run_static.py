@@ -895,7 +895,7 @@ BIO_CHAR_OFFTAB, BIO_UNIT_OFFTAB = 0x191FA0, 0x191BDC
 BIO_CHAR_N, BIO_UNIT_N = 274, 239
 BIO_CHAR_FILE, BIO_UNIT_FILE = "324.bin", "c4b.bin"
 BIO_LINE_CELLS, BIO_INDENT_CELLS, BIO_PAGE_LINES = 18, 17, 6
-BIO_NO_LINE_START = set("、。！？…）』」·")   # never start a display line with these
+BIO_NO_LINE_START = set("、。！？…）』」·・")   # never start a display line with these
 BIO_NO_LINE_END = set("「『（")               # never break right after an opener
 
 BATTLE_VOICE_FILES = ("0.bin", "1.bin", "1dd.bin", "1de.bin", "c4f.bin")

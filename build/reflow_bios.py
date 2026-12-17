@@ -183,7 +183,7 @@ def parse(zh: str) -> tuple[str | None, list[str]]:
     return quote, [p for p in pages if p] or [""]
 
 
-def problems(rec: dict, kind: str | None = None) -> list[str]:
+def problems(rec: dict, kind: str | None = None, cm: text_codec.Charmap | None = None) -> list[str]:
     out = []
     text = (rec.get("quote") or "") + "".join(rec["pages"])
     # "." is the JP one-byte dot: allowed only inside numbers and initialisms (39.2m, S.U.M.O.)
@@ -193,7 +193,7 @@ def problems(rec: dict, kind: str | None = None) -> list[str]:
         out.append(f"forbidden {''.join(bad)!r}")
     for c in sorted(set(text)):
         try:
-            text_codec.encode(c, allow_low15=True)
+            text_codec.encode(c, cm, allow_low15=True)
         except ValueError:
             out.append(f"no glyph {c!r}")
     if text.count("…") % 2:
@@ -205,7 +205,7 @@ def problems(rec: dict, kind: str | None = None) -> list[str]:
                 if ln and ln[0] in NO_START:
                     out.append(f"line starts with {ln[0]}: {ln}")
         if kind in BYTE_LIMIT:
-            size = -(-len(text_codec.encode(layout(rec.get("quote"), rec["pages"]),
+            size = -(-len(text_codec.encode(layout(rec.get("quote"), rec["pages"]), cm,
                                             allow_low15=True)) // 4) * 4
             if size > BYTE_LIMIT[kind]:
                 out.append(f"{size} B > {BYTE_LIMIT[kind]} B load buffer")

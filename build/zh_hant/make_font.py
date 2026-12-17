@@ -63,7 +63,7 @@ def token_safe(slot: int) -> bool:
 
 def corpus_pairs():
     for rel in Z.sources():
-        simp = dict(Z.walk(json.loads((Z.ZH / rel).read_text(encoding="utf-8"))))
+        simp = Z.strings(rel)
         for e in Z.load_corpus(rel)["entries"]:
             yield simp[e["key"]], e["text"]
 

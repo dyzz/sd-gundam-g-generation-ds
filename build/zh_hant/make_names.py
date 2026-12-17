@@ -7,8 +7,9 @@ Hong Kong takes Z's Hong Kong sources (corpus/zh-hant-hk, glossary-zh-hant-hk, r
 form (Z's Taiwan -> Hong Kong name pairs, longest first, then Z's Hong Kong character forms) and
 its source says so.
 
-A name takes the Taiwan form of a project whose *Simplified* form is the patch's own (the
-2026-12-11 ruling: names follow Super Robot Wars Z and Marchwind 64, Z first):
+Taiwan: a name the text master has (sdgundam-recomp content/locales/zh-Hant, docs/TEXT_MASTER.md)
+takes its form there. Any other name takes the form of a project whose *Simplified* form is the
+patch's own (the 2026-12-11 ruling: names follow Super Robot Wars Z and Marchwind 64, Z first):
 
 1. Z's corpus entry for the same Japanese (corpus/zh and corpus/zh-hant, keyed by the SHA-256 of the
    Japanese), then Z's settled regional name table (config/zh-hant/regional-names.json, ``tw.to``)
@@ -41,7 +42,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
-from utils import zh_hant as Z  # noqa: E402
+from utils import text_master as M, zh_hant as Z  # noqa: E402
 
 TAIWAN = {"高達": "鋼彈"} if Z.REGION == "tw" else {}
 SUB = {"tw": "zh-hant", "hk": "zh-hant-hk"}[Z.REGION]          # Z's corpus / glossary suffix
@@ -85,6 +86,7 @@ def entries(doc):
 
 class Refs:
     def __init__(self, srw64: Path, srwz: Path):
+        self.master = M.Master("zh-Hant") if Z.REGION == "tw" else None
         self.hashed = {"zh": {}, "zh-hant": {}}
         for sub, d in (("zh", "zh"), ("zh-hant", SUB)):
             for f in sorted((srwz / "corpus" / d).rglob("*.json")):
@@ -142,8 +144,17 @@ class Refs:
         out = out.translate(str.maketrans(HK_CHARS))
         return re.sub("[\U000F0000-\U000FFFFD]", lambda m: held[ord(m.group()) - 0xF0000], out)
 
+    def settled(self, ja: str) -> str | None:
+        """the text master's name for ``ja``"""
+        if not self.master or ja == "欠番":     # a spare record keeps the NDS's own name
+            return None
+        got = [self.master.get(d, ja) for d in ("pilot", "unit", "weapon", "part", "term")]
+        return next((M.to_nds(t).replace(" ", "") for t in got if t), None)
+
     def taiwan(self, ja: str, zh: str) -> tuple[str, str] | None:
         """(Taiwan form, source) of a reference that writes ``ja`` as ``zh`` in Simplified."""
+        if own := self.settled(ja):
+            return own, "text master"
         for cand in dict.fromkeys((ja, unicodedata.normalize("NFKC", ja), ja.replace("・", "･"))):
             h = hashlib.sha256(cand.encode("utf-8")).hexdigest()
             if self.hashed["zh"].get(h) == zh and self.hashed["zh-hant"].get(h):
@@ -229,7 +240,10 @@ def main() -> int:
         if "/speaker-" in r["id"] or r["id"].startswith("spirit/"):
             continue                    # Z's own cast (スレイ, メール …): not this game's people
         if len(sc) >= 2 and sc in corpus and sc not in rows:
-            add("term", sc, tw, r.get("ja", []), f"srwz-regional {r['id']}")
+            own = next(filter(None, map(refs.settled, r.get("ja", []))), None)
+            if re.fullmatch("[A-Z]+", sc):      # MS, MA: the same letters in every edition
+                own = None
+            add("term", sc, own or tw, r.get("ja", []), "text master" if own else f"srwz-regional {r['id']}")
 
     for zh, r in list(rows.items()):
         for long, short in SHORT.items():

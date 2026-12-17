@@ -228,31 +228,14 @@ Hard constraints (unrenderable if violated — the encoder rejects them):
 
 Editorial:
 * Boxes are 2 lines × 18 cells; write full natural lines to that budget — no telegraphic
-  compaction, no forced JP line structure. `▼` marks page waits. A stage record is not
-  bound to its old byte length: `build/rewrite_dialogue.py check "…"` tests a line (glyphs,
-  two rows of 18 codes) and `apply rewrites.json --jp JP.nds` encodes it, growing the
-  record and the file's `built_size` up to the 0x13400 cap. 2026-12-12: 354 lines that the
-  old budget had compressed were rewritten from the JP this way (found by comparing each
-  line with the recomp's unconstrained zh-Hans: 783 at ≤70% of its length, the rest kept).
-  Second pass the same day: 715 more candidates (<75% of the recomp, or <85% with an old
-  budget slack of ≤3 B and <55% of the JP's length; credit cards excluded), 186 rewritten.
-  `_STG21A` is left with 70 B under the cap.
-* Barks and cut-in quotes are not byte-bound either: `build/rewrite_lines.py check "…"`
-  tests a line (glyphs, pages of 2 × 18 codes split by `{00}。` / `{00}{02}`, the old
-  line's other escapes such as the weapon insert kept) and `apply rewrites.json` writes
-  the bark edits' `zh` (the record grows at build time, `utils/data_files.bark_layout`)
-  or a cut-in group's `zh` + `zh_hex`. Briefing / event rows keep their row count:
-  `build/rewrite_briefing.py check "row1 / row2"` tests a row (18 codes, two-byte
-  hanzi, no NUL byte) and `apply rewrites.json --rom ZH.nds` rewrites a pointer row's
-  briefing-bank string in place when only that row draws it and it fits, otherwise
-  places the string in free bank space and re-aims the row (an inline row of ≥4 B
-  becomes a pointer row). 2026-12-12: 60 barks (80 slots), 25 cut-in quotes (28
-  groups) and 14 event rows rewritten from the JP (candidates: barks ≤45% of the JP's
-  length, cut-ins ≤80% and event rows ≤75% of the recomp zh-Hans; the rest kept).
+  compaction, no forced JP line structure. `▼` marks page waits. No line is bound to its old
+  byte length: stage records, barks, cut-ins and briefing rows are laid out from the text master
+  on import (`build/import_zh.py`, docs/TEXT_MASTER.md), which breaks the rows and reports what
+  does not fit. A stage file has the 0x13400 cap; `_STG21A` is nearly at it.
 * Speech-register: drop Japanese politeness suffixes; person names without honorifics;
   standard renderings for battle idioms (くらえ！→接招！/看招！; 行くぞ！→上！),
   onomatopoeia conventions (くっ→唔).
-* Library bios (人物/机体图鉴, `data/zh/files/library/*_bios.json`) were re-translated sentence by sentence from the JP (2026-12-06): plain encyclopedia prose, no 翻译腔; full names where the JP uses full names (夏亚·阿兹纳布尔, 帕普提马斯·西罗克), short roster names otherwise; マウンテン·サイクル = 山脉循环, グリプス戦争/戦役 = 格里普斯战役, トランスフェイズ装甲 = TP装甲, the game series is G世代. The JP decode still shows a few codebook confusions (愛→受, 請→議, 超→頂, ヨ→ョ); translate the intended word. Edit bios through `build/reflow_bios.py` (draft JSON → `check` → `apply`), never by hand-placing breaks. A character missing from the font is minted rather than paraphrased (2026-12-06: 版 馆 拷 讽 笔 邮 蜘蛛 裙 叉 龟 渔 魄 肤 绊 羁 鸣): add it to `data/font/bio_glyphs.json` on a free token-safe JP-band cell, register it in `charmap.json`, run `build/regenerate_gamehanfont_atlas.py`; a bio mint may also serve other renderA-direct sources (`utils.capacity.MODE1_ONLY`: stage / EV / briefing text, 2026-12-07) once listed in its `allowed_text_sources`, never a trampoline surface.
+* Library bios (人物/机体图鉴, `data/zh/files/library/*_bios.json`) were re-translated sentence by sentence from the JP (2026-12-06): plain encyclopedia prose, no 翻译腔; full names where the JP uses full names (夏亚·阿兹纳布尔, 帕普提马斯·西罗克), short roster names otherwise; マウンテン·サイクル = 山脉循环, グリプス戦争/戦役 = 格里普斯战役, トランスフェイズ装甲 = TP装甲, the game series is G世代. The JP decode still shows a few codebook confusions (愛→受, 請→議, 超→頂, ヨ→ョ); translate the intended word. Edit bios in the text master and import; the importer places the breaks (`build/reflow_bios.py`). A character missing from the font is minted rather than paraphrased (2026-12-06: 版 馆 拷 讽 笔 邮 蜘蛛 裙 叉 龟 渔 魄 肤 绊 羁 鸣): add it to `data/font/bio_glyphs.json` on a free token-safe JP-band cell, register it in `charmap.json`, run `build/regenerate_gamehanfont_atlas.py`; a bio mint may also serve other renderA-direct sources (`utils.capacity.MODE1_ONLY`: stage / EV / briefing text, 2026-12-07) once listed in its `allowed_text_sources`, never a trampoline surface.
 * Famous quotes (cut-ins) use the community-canonical Chinese renderings — they were
   individually web-verified rather than freshly translated.
 * Consistency sweeps run *across* surfaces: a name fixed in dialogue must also be fixed in

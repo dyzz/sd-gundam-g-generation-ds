@@ -116,7 +116,20 @@
   {"old": "放棄的項目", "new": "放棄的計畫"},
   {"old": "保存中", "new": "儲存中"},
   {"old": "暴擊", "new": "爆擊", "why": "owner 2026-12-11"},
-  {"old": "嚮往", "new": "向往", "why": "Taiwan MOE accepts 向往; the 2-byte 嚮 does not fit STG98's fixed records"}
+  {"old": "嚮往", "new": "向往", "why": "Taiwan MOE accepts 向往; the 2-byte 嚮 does not fit STG98's fixed records"},
+  {"old": "殖民地", "new": "殖民衛星", "why": "text master (コロニー)"},
+  {"old": "教程", "new": "教學", "why": "text master (チュートリアル)"},
+  {"old": "部件", "new": "零件", "why": "text master (パーツ)"},
+  {"old": "定製", "new": "客製", "why": "text master (カスタム)"},
+  {"old": "身份", "new": "身分", "why": "text master"},
+  {"old": "精神感應裝置", "new": "腦波傳導系統", "why": "text master (サイコミュ)"},
+  {"old": "精神感應控制器", "new": "腦波傳導控制器", "why": "text master"},
+  {"old": "精神感應G系", "new": "腦波傳導G系", "why": "text master"},
+  {"old": "精神感應系", "new": "腦波傳導系", "why": "text master"},
+  {"old": "大佐", "new": "上校", "why": "text master: Taiwan ranks"},
+  {"old": "中佐", "new": "中校"},
+  {"old": "少佐", "new": "少校"},
+  {"old": "大尉", "new": "上尉"}
  ],
  "review": ["保存", "項目", "設置", "回覆"]
 }
