@@ -302,7 +302,9 @@ See docs/TESTING_APPROACH.md §3.5.
   `data_files.py`, `rom.py`.
 * `test/` — the full verification stack (static gates, pixel oracle + parity test,
   offline coverage renderer, live harnesses, `test/golden/` baselines).
-* `docs/` — architecture references (TEXT_SYSTEM, ROM_STRUCTURE, STAGE_FORMAT…).
+* `docs/` — architecture references (TEXT_SYSTEM, ROM_STRUCTURE, STAGE_FORMAT…);
+  `docs/TEXT_MASTER.md`: the story and name text is being moved to one source, sdgundam-recomp
+  `content/locales`; `build/import_master.py` reports how each edition differs from it.
 * `audit/` — REMOVED (purged from all history 2026-07-22).  It held OPTIONAL,
   fully-removable historical analysis / one-time-migration scripts (incl.
   `migrate_zh_layout.py`, the applied data/zh migration) and the applied-audit

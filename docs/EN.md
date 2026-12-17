@@ -31,18 +31,17 @@ data/en/characters.json      one entry per char-DB record (cid)
 
   Set `edited` when you change a text, so the next import leaves it alone.
 * `origin` says where a draft came from:
-  * `recomp:work`: sdgundam-recomp `local/i18n/work/stages`;
-  * `recomp:content`: sdgundam-recomp `content/locales/en/stages`;
-  * `same-jp`: copied from another block with the same Japanese bytes (the route-end messages
-    repeat in every stage);
-  * `recomp:cid` / `recomp:ja`: recomp `work/names.tsv`, matched by cid or by Japanese name;
+  * `recomp:content`: the translation master, sdgundam-recomp `content/locales/en`
+    (docs/TEXT_MASTER.md), the only source since 2026-12-17;
+  * `recomp:work`, `same-jp`, `recomp:cid` / `recomp:ja`: imports before that date, from the
+    recomp's worksheets. A draft that still equals the master keeps its old `origin`;
   * `claude`: written for this patch where the recomp has no line (status `edited`).
 * `text_at` marks a **mixed block**. 55 Simplified records start at a 0x15 that is really an
   operand byte (`06 15 02`), so live script commands follow, including pointer operands
   `13 <u32 into the stage buffer> xx`. The real line is the 0x15 after the last of them and runs
   to the block end. The build keeps the bytes before `text_at` verbatim and replaces only the line;
   `utils/stage_text.apply_edits` relocates the kept pointers. The import finds `text_at` from the
-  JP bytes (`import_recomp.text_at`), and the recomp keys these lines there (all 52 it has
+  JP bytes (`utils/stage_lines.text_at`), and the recomp keys these lines there (all 52 it has
   agree). `no_line` marks the two command-only blocks (STG03_2 0xa6d0, STGFB1 0x2311): they stay
   `todo` and keep their bytes. Replacing a whole mixed block would drop its commands without an
   error, so a new mixed block must get `text_at` before it gets text.
@@ -51,7 +50,7 @@ data/en/characters.json      one entry per char-DB record (cid)
   them as they are, so these lines read in Chinese. A pointer may start up to four bytes before
   such a block (`13 [81 | 15 33 02]`, its first bytes a separate 1-byte edit). The import gives
   each one whose bytes before the line are the JP bytes an entry with `text_at`
-  (`import_recomp.script_line`); all 520 are in the recomp. `zh_line: [start, end]` marks the 3
+  (`utils/stage_lines.script_line`); all 520 are in the recomp. `zh_line: [start, end]` marks the 3
   STG98 script edits whose Simplified rewrote JP subroutine calls into a gasp of its own
   (`00 00 15 啊、啊…… 00 00`): the build keeps the Simplified bytes around the span and puts the
   English line in it. Gate `en_stage_left` fails on any dialogue / script edit that still
@@ -68,7 +67,7 @@ data/en/characters.json      one entry per char-DB record (cid)
 
 | Command | What it does |
 |---|---|
-| `python build/en/import_recomp.py --jp JP.nds [--recomp DIR]` | drafts `todo`/`draft` entries from sdgundam-recomp |
+| `python build/en/import_recomp.py --jp JP.nds [--recomp DIR]` | drafts `todo`/`draft` entries from the master |
 | `python build/en/import_recomp.py --jp JP.nds --check` | writes nothing; exits 1 if a hand-edited entry is stale or orphaned |
 
 Import of 2026-12-12: 26,339 dialogue lines, 350 of them `todo`. On 2026-12-13, 52 of them

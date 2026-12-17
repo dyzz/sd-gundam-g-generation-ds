@@ -45,14 +45,15 @@ def sha(s: str) -> str:
     return hashlib.sha256(s.encode()).hexdigest()
 
 
-def parse_record(g, b: bytes) -> list[dict]:
+def parse_record(g, b: bytes, decode=None) -> list[dict]:
     """segments of one JP record: {"face", "speaker", "pages": [[row, ...], ...]} with each row
-    decoded and W at each weapon insert"""
+    decoded (by ``decode``, default the data/charmap.json identities) and W at each weapon insert"""
+    decode = decode or (lambda x: decode_text(g, x, "stage", g.expand))
     segs, cur, row, i = [], None, bytearray(), 0
 
     def flush() -> str:
         nonlocal row
-        t = W.join(decode_text(g, x, "stage", g.expand) if x else ""
+        t = W.join(decode(x) if x else ""
                    for x in bytes(row).split(b"\xff" + W.encode()))
         row = bytearray()
         return t
