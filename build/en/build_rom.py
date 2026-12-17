@@ -809,6 +809,19 @@ def place_names(arm9, blobs: dict[str, bytes], regions, low: set[str]):
     return at
 
 
+def restore_jp_plate(arm9) -> None:
+    """The Chinese editions widen the story dialogue's speaker plate for 12x12 names
+    (data/patches/qol/nameplate.c); the English names keep the JP plate: put the JP bytes back
+    at every code patch marked "edition": "zh". The cave and its table stay, unreached."""
+    patches = json.loads((REPO / "data/patches/code_patches.json").read_text(encoding="utf-8"))
+    marked = [p for p in patches["entries"] if p.get("edition") == "zh"]
+    assert marked
+    for p in marked:
+        off, old, new = int(p["file_offset"], 16), bytes.fromhex(p["old_hex"]), bytes.fromhex(p["new_hex"])
+        assert bytes(arm9.b[off:off + len(new)]) == new, p["file_offset"]
+        arm9.b[off:off + len(old)] = old
+
+
 # ---------------------------------------------------------------- build
 def build(args, held: dict[str, dict]) -> dict:
     """held: stages kept Simplified because their English overran the cap (a first pass
@@ -817,6 +830,7 @@ def build(args, held: dict[str, dict]) -> dict:
     zrom = ndspy.rom.NintendoDSRom.fromFile(str(args.zh_rom))
     jrom = ndspy.rom.NintendoDSRom.fromFile(str(args.jp))
     arm9 = Arm9(zrom.arm9)
+    restore_jp_plate(arm9)
     stages, names = load_corpus()
     stages = {k: v for k, v in stages.items() if k not in held}
     cutins = load_cutins()

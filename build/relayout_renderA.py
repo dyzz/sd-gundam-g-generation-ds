@@ -56,6 +56,7 @@ import ndspy.rom  # noqa: E402
 
 from utils import capacity as C  # noqa: E402
 from utils import renderb_names as RN  # noqa: E402
+from utils import speaker_plate  # noqa: E402
 from utils import text_codec as tc  # noqa: E402
 from utils.extract import layout as L  # noqa: E402
 
@@ -201,6 +202,9 @@ def usage(cm: dict) -> dict[str, set[tuple[str, str]]]:
     for c in SUPPORT_CAVE_CHARS:           # Thumb literals of code patch 0x11C3F0
         if c in use:
             use[c].add((f"code_patches {SUPPORT_CAVE}", "shared"))
+    for name in speaker_plate.names(DATA):  # renderB text everywhere else; the dialogue plate draws it
+        for c in set(name) & chars:
+            use[c].add(("characters.json (speaker plate)", "mode1"))
     skip = RN.skip_entries()
     for rel, p in documents():
         doc = json.loads(p.read_text(encoding="utf-8"))

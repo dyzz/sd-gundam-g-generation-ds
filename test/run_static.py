@@ -17,7 +17,7 @@ in-game failure the gate protects against.
   audio_header                broken music/SFX (SDAT ROMCTRL header word)
   ui_text_dispatch            the unit-info/ID screen 乱码 (garble) regression
   nameplate_render_path       illegible or vertically misaligned speaker names
-  dialogue_nameplate_geometry a partial (re-)widen of the JP speaker plate / cursor overlap
+  dialogue_nameplate_geometry a torn 14-cell speaker plate / cursor overlap / a wrong 12px name glyph
   glyph_row_clip              scoped row-wrap guard incl. battle-current weapon 96px / ID 64px
   engine_a_clamp_scope        战场情报 ID-panel paving / SPECIAL-description re-truncation (A16)
   assignment_id_tile_partition  配属 third-ID-title corruption from an overlapping ability tile bank
@@ -551,31 +551,33 @@ NAMEPLATE_FLAGS_FIX = NAMEPLATE_FLAGS_ORIG     # mode0: names are renderB (utils
 NAMEPLATE_Y_OFF = 0x2BCE8
 NAMEPLATE_Y_ORIG = bytes.fromhex("0a1c")          # adds r2,r1,#0 (r1 was cleared)
 NAMEPLATE_Y_FIX = NAMEPLATE_Y_ORIG
-# The dialogue speaker plate is the JP layout (2026-12-06): the 9-cell widen
-# (14-tile name surface, body base 808, cursor 916, frame wrapper, WIN1 133,
-# IF-module mirrors) is retired because names are 8px renderB and fit the JP
-# 10-tile (80px) surface.  JP value -> the retired widen value, for the gate.
+# The story dialogue's speaker plate is 14 cells wide (2026-12-17, data/patches/qol/nameplate.c): the
+# 14-cell name sprite, the body text 8 tiles further (base 808) and the cursor at 916 are one unit with the
+# cave calls of NAMEPLATE_HOOKS.  (JP value, built value)
 NAMEPLATE_GEOMETRY_BYTES = {
     0x2BA38: (bytes.fromhex("90030000"), bytes.fromhex("94030000")),
     0x2BB00: (bytes.fromhex("90030000"), bytes.fromhex("94030000")),
-    0x2BB58: (bytes.fromhex("6523"), bytes.fromhex("8523")),
-    0x2BB7C: (bytes.fromhex("eaf702ff"), bytes.fromhex("01f180fd")),
-    0x2BC74: (bytes.fromhex("f0b5"), bytes.fromhex("fcb5")),
-    0x2BC86: (bytes.fromhex("c1b0"), bytes.fromhex("ffb0")),
-    0x2BCC0: (bytes.fromhex("0a20"), bytes.fromhex("0e20")),
-    0x2BCEE: (bytes.fromhex("d8a80021"), bytes.fromhex("01f1e7fc")),
-    0x2BD10: (bytes.fromhex("d8a81e90"), bytes.fromhex("01f1d6fc")),
     0x2BD2E: (bytes.fromhex("1431"), bytes.fromhex("1c31")),
-    0x2BDE8: (bytes.fromhex("41b0"), bytes.fromhex("7fb0")),
-    0x2BDEA: (bytes.fromhex("f0bc"), bytes.fromhex("fcbc")),
-    0x2BDF0: (bytes.fromhex("80020000"), bytes.fromhex("80030000")),
-    0x2BDF8: (bytes.fromhex("e8100000"), bytes.fromhex("e8110000")),
     0x2BED2: (bytes.fromhex("0a22"), bytes.fromhex("0e22")),
     0x2BEF6: (bytes.fromhex("1430"), bytes.fromhex("1c30")),
-    0x2C034: (bytes.fromhex("eaf7a6fc"), bytes.fromhex("01f124fb")),
-    0x2C42C: (bytes.fromhex("6523"), bytes.fromhex("8523")),
     0x652E4: (bytes.fromhex("0a22"), bytes.fromhex("0e22")),
     0x65308: (bytes.fromhex("1430"), bytes.fromhex("1c30")),
+}
+# sites of the former widen (v1.1-v1.4) that the cave replaces: they keep the JP bytes
+NAMEPLATE_JP_BYTES = {
+    0x2BB58: bytes.fromhex("6523"), 0x2C42C: bytes.fromhex("6523"),
+    0x65186: bytes.fromhex("6523"), 0x6544C: bytes.fromhex("6523"),
+    0x2BC74: bytes.fromhex("f0b5"), 0x2BC86: bytes.fromhex("c1b0"), 0x2BCC0: bytes.fromhex("0a20"),
+    0x2BCEE: bytes.fromhex("d8a80021"), 0x2BD10: bytes.fromhex("d8a81e90"),
+    0x2BDE8: bytes.fromhex("41b0"), 0x2BDEA: bytes.fromhex("f0bc"),
+    0x2BDF0: bytes.fromhex("80020000"), 0x2BDF8: bytes.fromhex("e8100000"),
+}
+# Thumb `bl` sites: (JP target, cave function)
+NAMEPLATE_HOOKS = {
+    0x2BDCC: (0x02013704, "Plate_CommitName"),
+    0x6573A: (0x0202BB18, "Plate_OpenQuote"),
+    **{off: (0x02016984, "Plate_DrawFrame")
+       for off in (0x2BB7C, 0x2C034, 0x2C1CE, 0x2C29C, 0x2C38E, 0x651AA, 0x65404)},
 }
 # The 编成 detail-plate name row (OBJ text, LESSONS §A13) is JP 10 tiles
 # again (2026-12-06): widget create 0x54BE0 and redraw render 0x5487E must stay
@@ -584,14 +586,6 @@ FORMATION_PLATE_WIDTH_BYTES = {
     0x54BE0: (bytes.fromhex("0a22"), bytes.fromhex("0b22")),
     0x5487E: (bytes.fromhex("0a21"), bytes.fromhex("0b21")),
 }
-NAMEPLATE_HELPERS_OFF = 0x12D680
-NAMEPLATE_HELPERS_ORIG = bytes.fromhex(
-    "249099655995a5999926599524999924"
-    "a9aa645695a8aaaa2440022454259968"
-    "2aa65595999aa995a595a69aaa955025"
-    "a5a526265a2964a596a82aa800240055"
-    "5595a6aaa6545525a8aa2a555595"
-)
 NAMEPLATE_FRAME_FILE = "c31.bin"
 NAMEPLATE_FRAME_OFF = 0x4
 NAMEPLATE_FRAME_ORIG = bytes.fromhex(
@@ -999,13 +993,13 @@ def gate_ui_text_dispatch(rep, ctx):
 
 
 def gate_nameplate_render_path(rep, ctx):
-    """The dialogue speaker plate draws the speaker's char-DB name in mode0
-    (renderB 8x16), exactly as JP: pilot names are encoded in the 8x12
-    renderB name face (utils/renderb_names.py), so the plate needs neither
-    the 12x12 flag (0x2BCAC 0x80->0x81) nor its penY+3 anchor (0x2BCE8) any
-    more.  Both images must carry the JP two-tile height, flags 0x80 and
-    penY+0; a returning 12x12 flag would draw every renderB name token as an
-    unrelated atlas glyph on the plate (LESSONS A12)."""
+    """MsgWin_DrawText parses the speaker's char-DB name in mode0 (renderB 8x16),
+    exactly as JP: pilot names are renderB strings (utils/renderb_names.py).  The
+    story dialogue's 12x12 name is drawn from those cells by the plate cave
+    (dialogue_nameplate_geometry), never by the 12x12 flag (0x2BCAC 0x80->0x81)
+    or its penY+3 anchor (0x2BCE8): that flag would draw every renderB name token
+    as an unrelated atlas glyph (LESSONS A12).  Both images must carry the JP
+    two-tile height, flags 0x80 and penY+0."""
     aj, az = ctx["jp_a9"], ctx["a9"]
     jp_height = aj[NAMEPLATE_HEIGHT_OFF:NAMEPLATE_HEIGHT_OFF + 2]
     zh_height = az[NAMEPLATE_HEIGHT_OFF:NAMEPLATE_HEIGHT_OFF + 2]
@@ -1023,36 +1017,94 @@ def gate_nameplate_render_path(rep, ctx):
 
 
 def gate_dialogue_nameplate_geometry(rep, ctx):
-    """The dialogue speaker plate keeps the JP geometry as one unit.
+    """The story dialogue's speaker plate: 12x12 names on a 14-cell plate, as one unit.
 
-    The 9-cell widen (14-tile name surface, body tile base 808, continue /
-    choice cursor 916, stack frame, frame-row wrapper at 0x12D680, WIN1 x=133,
-    the IF-battle module mirrors and the recoloured c31.bin frame edge) is
-    retired: names are 8px renderB and the longest (9 codes, 72px) fits the JP
-    10-tile surface.  Every one of those sites must hold its JP value; a
-    partial re-widen tears the plate, overlaps the body with the cursor tiles
-    (912) or corrupts the caller stack.  The 编成 detail-plate name row is
-    pinned here too: its two width immediates (create 0x54BE0, render 0x5487E)
-    are JP 10 tiles; the retired 88px widen set both to 11."""
+    (1) the sprite width / body tile / cursor tile edits are all in place: a partial
+    set tears the plate or overlaps the body text with the cursor tiles; (2) the nine
+    cave calls reach the function of that name in the QOL cave, and the JP image holds the
+    call they replace; (3) the sites of the former widen are JP; (4) the table at
+    L.PLATE_MAP_RAM gives, for every cell of every translated pilot name the char-DB
+    points at, the atlas cell of the same character, and no name is wider than the
+    plate; (5) c31.bin (the frame) is JP; (6) the 编成 detail-plate name row keeps
+    its two JP width immediates (create 0x54BE0, render 0x5487E)."""
+    import re
+
+    from utils import renderb_names as RN
+    from utils import speaker_plate as SP
+    from utils import text_codec as TCX
+    from utils.extract import layout as XL
     aj, az = ctx["jp_a9"], ctx["a9"]
     problems = []
-    for off, (old, _widen) in NAMEPLATE_GEOMETRY_BYTES.items():
+
+    def bl_target(a9, off):
+        hi, lo = struct.unpack_from("<HH", a9, off)
+        if hi & 0xF800 != 0xF000 or lo & 0xF800 != 0xF800:
+            return None
+        d = (hi & 0x7FF) << 12 | (lo & 0x7FF) << 1
+        return RAM_BASE + off + 4 + (d - (1 << 23) if d & (1 << 22) else d)
+
+    for off, (old, new) in NAMEPLATE_GEOMETRY_BYTES.items():
         got_j, got_z = aj[off:off + len(old)], az[off:off + len(old)]
         if got_j != old:
             problems.append(f"JP @{off:#x}={got_j.hex()} != {old.hex()}")
-        if got_z != old:
-            problems.append(f"ZH @{off:#x}={got_z.hex()} != JP {old.hex()}")
+        if got_z != new:
+            problems.append(f"ZH @{off:#x}={got_z.hex()} != {new.hex()}")
+    for off, old in NAMEPLATE_JP_BYTES.items():
+        if aj[off:off + len(old)] != old or az[off:off + len(old)] != old:
+            problems.append(f"@{off:#x} must keep the JP bytes {old.hex()}")
+    cave = next(e for e in json.loads((REPO / "data/patches/code_patches.json").read_text(encoding="utf-8"))["entries"]
+                if int(e["file_offset"], 16) == XL.QOL_CAVE[0])
+    funcs = {k: int(v, 16) for k, v in re.findall(r"(\w+) \(0x([0-9A-Fa-f]{8})\)", cave["what"])}
+    for off, (jp, name) in NAMEPLATE_HOOKS.items():
+        if bl_target(aj, off) != jp:
+            problems.append(f"JP @{off:#x} does not call {jp:#x}")
+        if name not in funcs or bl_target(az, off) != funcs[name]:
+            problems.append(f"ZH @{off:#x} does not call {name}")
+    # the name table, read back from the ROM
+    f = _ram_to_file(az, XL.PLATE_MAP_RAM)
+    table = {}
+    while f is not None and f + 4 <= len(az) and len(table) * 4 < XL.PLATE_MAP_END - XL.PLATE_MAP_RAM:
+        a, b = struct.unpack_from("<HH", az, f)
+        if not a:
+            break
+        table[a] = b
+        f += 4
+    cm = TCX.Charmap(REPO / "data/charmap.json")
+    one = {v: k for k, v in cm.one_byte.items()}
+
+    def draws(slot, ch):
+        """the atlas cell is this character's: a hanzi's registered one, else any cell of the mark / letter"""
+        if "\u4e00" <= ch <= "\u9fff":
+            return cm.stage_zh.get(ch) == slot
+        return slot is not None and (cm.stage_zh.get(ch) == slot or one.get(slot) == ch
+                                     or (ch == "·" and one.get(slot) == "・"))
+
+    names = 0
+    for c in json.loads((REPO / "data/zh/characters.json").read_text(encoding="utf-8"))["characters"]:
+        if "ptr" not in c or not c.get("zh"):
+            continue
+        p = struct.unpack_from("<I", az, 0xDCF18 + c["cid"] * 0x48 + 4)[0]
+        o = _ram_to_file(az, p)
+        raw = az[o:az.index(b"\0", o)]
+        src = SP.slots(raw)
+        if raw != RN.encode(c["zh"]) or len(src) != len(c["zh"]):
+            problems.append(f"cid {c['cid']}: name bytes are not {c['zh']!r}")
+            continue
+        wrong = [ch for ch, s in zip(c["zh"], src)
+                 if not draws(table.get(s), ch)]
+        if wrong:
+            problems.append(f"cid {c['cid']} {c['zh']!r}: plate table draws {''.join(wrong)} as another cell")
+        if len(src) > SP.MAX_CODES or SP.width(c["zh"]) > SP.PLATE_PX:
+            problems.append(f"cid {c['cid']} {c['zh']!r}: {SP.width(c['zh'])} px on a {SP.PLATE_PX} px plate")
+        names += 1
+    if names < 300:
+        problems.append(f"only {names} translated pilot names checked")
     for off, (old, _widen) in FORMATION_PLATE_WIDTH_BYTES.items():
         got_j, got_z = aj[off:off + len(old)], az[off:off + len(old)]
         if got_j != old:
             problems.append(f"JP 编成 plate @{off:#x}={got_j.hex()} != {old.hex()}")
         if got_z != old:
             problems.append(f"ZH 编成 plate @{off:#x}={got_z.hex()} != JP {old.hex()}")
-    n = len(NAMEPLATE_HELPERS_ORIG)
-    if aj[NAMEPLATE_HELPERS_OFF:NAMEPLATE_HELPERS_OFF + n] != NAMEPLATE_HELPERS_ORIG:
-        problems.append("JP helper-cave anchor differs from the recorded atlas bytes")
-    if az[NAMEPLATE_HELPERS_OFF:NAMEPLATE_HELPERS_OFF + n] != NAMEPLATE_HELPERS_ORIG:
-        problems.append("retired frame/body helper cave 0x12D680 is still written")
     jf = ctx["jp_file"](NAMEPLATE_FRAME_FILE)
     zf = ctx["cand_file"](NAMEPLATE_FRAME_FILE)
     if jf is None or zf is None:
@@ -1065,9 +1117,9 @@ def gate_dialogue_nameplate_geometry(rep, ctx):
         rep.add("dialogue_nameplate_geometry", False, "; ".join(problems[:5]))
     else:
         rep.add("dialogue_nameplate_geometry", True,
-                f"{len(NAMEPLATE_GEOMETRY_BYTES)} plate/body/cursor/IF sites, helper area "
-                "0x12D680 and c31.bin all JP: 10-tile name surface 780..799, body "
-                "800..907, cursor 912..915; 编成 plate name row 10 tiles")
+                f"{len(NAMEPLATE_GEOMETRY_BYTES)} width/tile sites and {len(NAMEPLATE_HOOKS)} cave calls: name "
+                f"surface 780..807, body 808..915, cursor 916..919; {names} pilot names map through {len(table)} "
+                "table cells to their own 12x12 glyphs; 编成 plate name row 10 tiles")
 
 
 def gate_engine_a_clamp_scope(rep, ctx):
@@ -6449,9 +6501,20 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
     expect_fail("re-widen the dialogue speaker surface to fourteen tiles",
                 ["dialogue_nameplate_geometry"],
                 lambda c: mut_a9(c, 0x2BCC0, bytes.fromhex("0e20")))
-    expect_fail("move only the normal-dialogue cursor tile base to 916",
+    expect_fail("put only the normal-dialogue cursor tile base back to 912",
                 ["dialogue_nameplate_geometry"],
-                lambda c: mut_a9(c, 0x2BB00, bytes.fromhex("94030000")))
+                lambda c: mut_a9(c, 0x2BB00, bytes.fromhex("90030000")))
+    expect_fail("put back the JP plate-frame call of one window style",
+                ["dialogue_nameplate_geometry"],
+                lambda c: mut_a9(c, 0x2C1CE, c["jp_a9"][0x2C1CE:0x2C1D2]))
+
+    def mut_plate_table(ctx):
+        from utils.extract import layout as XL
+        a = bytearray(ctx["a9"])
+        a[_ram_to_file(ctx["a9"], XL.PLATE_MAP_RAM) + 4 * 60 + 2] ^= 1
+        ctx["a9"] = bytes(a)
+    expect_fail("aim one cell of the speaker-plate name table at the next atlas glyph",
+                ["dialogue_nameplate_geometry"], mut_plate_table)
     expect_fail("re-widen only the 编成 detail-plate name render to eleven tiles",
                 ["dialogue_nameplate_geometry"],
                 lambda c: mut_a9(c, 0x5487E, bytes.fromhex("0b21")))

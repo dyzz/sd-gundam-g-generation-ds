@@ -64,7 +64,7 @@ import struct
 from pathlib import Path
 
 from . import (battle_system_graphics, font_atlas, idcmd_details, idcmd_names, map_command_menu,
-               system_text, team_attack, trampoline_latin, text_codec)
+               speaker_plate, system_text, team_attack, trampoline_latin, text_codec)
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
@@ -830,6 +830,10 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     # 2. resident brief/help/title bank; the original atlas is retired.
     font = font_atlas.load_effective_atlas(data_dir)
     ui_ram, ui_bank = _bank_bytes(data_dir, "zh/placements/ui_names_bank.json")
+    # the speaker plate's name table rides in the same autoload block (utils/speaker_plate.py)
+    if ui_ram + len(ui_bank) > L.PLATE_MAP_RAM:
+        raise ValueError("UI bank runs into the speaker-plate table")
+    ui_bank = ui_bank.ljust(L.PLATE_MAP_RAM - ui_ram, b"\0") + speaker_plate.build(data_dir)
     brief_ram, brief_bank = _bank_bytes(data_dir, "zh/placements/briefing_blobs.json")
     brief_file = brief_ram - RAM_BASE
     brief_end = brief_file + len(brief_bank)

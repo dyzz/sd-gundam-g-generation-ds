@@ -243,6 +243,16 @@ Guard: a uniformity detector (no label mixes atlas-CJK and renderB-CJK) + vision
   The 编成 detail-plate 88px widen (0x54BE0 + 0x5487E, 10→11) was retired the
   same day for the same reason; both immediates are back at JP 10 and pinned by
   the same gate.
+* **Back 2026-12-17 (owner: 「人名我们也回归原来的大字，加宽那个条，只改中文」「只在剧情对话这里」):**
+  12px names on a 14-cell plate in the story dialogue only, as code, not as a font flag:
+  the names stay renderB strings and a cave redraws them from the atlas cells of a
+  build-time table (`nameplate.c`, `utils/speaker_plate.py`).  The coupled sites went in
+  together again (both create sites, body base, both cursor literals, all SEVEN frame
+  copies — the v1.x widen wrapped only two, so window styles 1/2/3 and the battle
+  module drew a short frame), and the frame cave sets WIN1 itself instead of four
+  immediates.  Battle quotes share the window: the hook on `BtlLine_ShowTalk` keeps
+  them JP.  Mind the module names: the battle quotes go through `Talk_Open`, the
+  battle cutscene dialogue through `BtlTalk_Open`.
 
 ### A14. Narrow glyph advance = advance patch + ink-left-of-advance repaint, in ALL width models
 * **Believed:** minting narrow-paren glyphs (half-cell ink) was enough to make

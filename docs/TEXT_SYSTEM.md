@@ -187,12 +187,29 @@ alignment law, punctuation tail) is catalogued in `data/renderb_charset.json` �
 trampoline bytes with THAT table, never with the renderA charmap (the JSON `text`
 fields of trampoline banks are renderA NOTATION, not what the player sees).
 
-The speaker plate draws the char-DB name in mode0 exactly like JP (height
+The speaker plate parses the char-DB name in mode0 exactly like JP (height
 `0x2BCA6` two tiles, flags `0x2BCAC` = 0x80, penY `0x2BCE8` = +0): pilot names
-are renderB text, so the former 12×12 plate patches (flag 0x81 + penY+3) are
-gone and the plate shows the same 8px face as every roster and panel.  Gate
-`nameplate_render_path` pins the JP values on both images; a returning 12×12
-flag would draw every renderB name token as an unrelated atlas glyph.
+are renderB text, shared by every roster and panel.  Gate `nameplate_render_path`
+pins the JP values on both images; a 12×12 flag there would draw every renderB
+name token as an unrelated atlas glyph.
+
+**Story dialogue plate, Chinese editions (2026-12-17).**  The plate above the story
+dialogue draws the name in the 12×12 dialogue font on a plate 14 cells wide
+(`data/patches/qol/nameplate.c`, in the QOL cave): `Plate_CommitName` replaces
+`MsgWin_DrawText`'s `TextWork_CommitMain(&name)` call (0x2BDCC) and draws every
+renderB cell of the parsed name as the atlas cell the table at `L.PLATE_MAP_RAM`
+(pool A, `utils/speaker_plate.py`) gives it: the character's registered cell, as
+dialogue prose draws it, so every pilot-name character is a renderA character
+(`relayout_renderA.usage` counts the names as a mode1 use).  `Plate_DrawFrame`
+replaces the seven frame copies (`Talk_Open`, window styles 6 / 3 / 2 / 1,
+`BtlTalk_Open`, `BtlMsgWin_Open`), moves the frame's right edge 4 cells out and
+widens WIN1 to x=133.  Battle quotes (`BtlLine_ShowTalk` → `Talk_Open`, hooked by
+`Plate_OpenQuote`) keep the JP look: 8px name, 10-cell plate.  The name sprite is
+14 cells in both cases, so the body text starts at OBJ tile +0x1C and the cursor at
+916.  A 10-character name (卡嘉莉·尤拉·阿斯哈) draws its two dots 8px wide; any
+other name is at most 9 characters of 12px.  The English build writes the JP bytes
+back at every code patch marked `"edition": "zh"` (`build/en/build_rom.py
+restore_jp_plate`).  Gate `dialogue_nameplate_geometry`.
 
 ### Two independent code tables (2026-12-09)
 
@@ -397,7 +414,7 @@ Measured field budgets (px unless noted):
 | ID-command detail box | ~76 px (≈6 hanzi + margin) |
 | ID-command titles, all surfaces | **code count, 8 px each** — the game truncates every ID-title surface by glyph codes (15 / 14 / 9 / 8, table in §5 ID-command names), so a title fits when every code is an 8px renderB glyph; the binding box is the pre-battle current-ID row (`stride8=8`, 8 codes = 64 px). On 配属 the three 2-tile-high rows share a worst-case 72-char-tile reservation `0x263..0x2AA` (max 12 tiles/row including the engine's padding/advance), and the right ability bank begins at the non-overlap boundary `0x2AB` (LESSONS §A15). Gate: `field_width_budgets`. |
 | chapter title (`stage descriptor +0x10`, shared by load list and battle terrain page) | **10 fullwidth glyphs shared cap.** The load list draws at x=48 before the status frame at x=200: 12 glyphs (144 px) fit and a 13th is overpainted; its decoder cap is 26. The battle terrain page draws at x=96 before `回` at x=216 and passes a hard decoder cap of 10: a 10-glyph probe reaches x=216 exactly, while the 11th is not drawn. Normal-flow py-desmume probes used cartridge saves on both surfaces; `stage_titles.json.display_limits` pins the measured geometry. |
-| speaker nameplate | **10 codes** (JP 10×2-tile = 80 px surface, 8px renderB codes). The surface is composed by the SHARED renderer `0x2BC74` for both the ADV dialogue module and the IF-battle conversation module; both keep the JP width 10 / body base +0x14 (a create/render mismatch tears the plate, LESSONS §A13). Gate: `dialogue_nameplate_geometry`. |
+| speaker nameplate | **112 px** in the Chinese editions' story dialogue (14×2-tile surface, 12px cells: 9 characters, or 10 with two 8px dots; §3); battle quotes and the English edition keep the JP 80 px (10 renderB codes). The sprite width is created in `MsgWin_Open` and `BtlMsgWin_Open`, both 14 (a create/render mismatch tears the plate, LESSONS §A13). Gate: `dialogue_nameplate_geometry`. |
 | **pilot / unit / weapon names, all surfaces** | **code count, 8 px each** (renderB, §3): every reader truncates by codes (pilot 10, unit 13, weapon 12, JP limits), so a name fits when its code count fits; no pixel cap remains. The older 12 px budgets (pilot ≤84 px, BackStage weapon 104 px) still pass and are now slack; the pre-battle weapon row (96 px) is measured per glyph. Gates: `glyph_width`, `weapon_name_width`. |
 | 编成 detail-plate name window | **80 px, JP** (10 tiles): the name row is OBJ text (widget tile 0x83, x=64 y=8). Its width lives in two immediates that MUST stay equal, widget create @0x54BE0 and redraw render @0x5487E (LESSONS §A13). The 88 px widen (11 tiles) existed only for 12 px names and was retired 2026-12-06; 8 px renderB names are at most 9 codes = 72 px. Gate: `dialogue_nameplate_geometry`. |
 | BackStage weapon-name field | 104 px (was 80 px; widened by a 1-byte field patch, scoped to names ≥14 cells natural width) |

@@ -60,7 +60,8 @@ data/en/characters.json      one entry per char-DB record (cid)
   lines, fixed 2026-12-13). Weapon names whose JP has no brackets drop the recomp's quotes.
 * Line breaks (`\n`) only mirror the Japanese and are ignored, because the build refills every
   line. `{01}` (the Japanese full-width blank) reads as a space.
-* A name entry may carry `"short"`: the form the 80 px speaker plate shows. Without it, the
+* A name entry may carry `"short"`: the form the 80 px speaker plate shows (the English build
+  puts back the JP plate the Chinese editions widen, `restore_jp_plate`). Without it, the
   build shortens a name that does not fit, rule by rule (`utils/en_text.PLATE_RULES`):
   Federation→Fed., Senior→Sr., (ZERO System)→(ZERO), and so on. Shortening stops at the
   first form that fits. `work/en/summary.json` lists every shortened name.

@@ -27,6 +27,8 @@ RENDERB_CELL = 32                # 8x16 2bpp renderB cell bytes
 ZH_ATLAS_RAM = 0x023027A0        # appended atlas RAM base in the ZH build
 ZH_BRIEF_RAM = 0x02121000        # retired resident JP atlas, after EV/TEAM caves
 ZH_BRIEF_SIZE = 0xA3D8           # briefing/help + chapter-title fragment
+PLATE_MAP_RAM = 0x0232B000       # speaker-plate name table (utils/speaker_plate.py): pool A, above the UI
+PLATE_MAP_END = 0x0232B600       # string bank, which grows below it
 TRAMPOLINE_SPLIT = 2196          # slot >= this -> renderA atlas even on renderB path
 MP_LIST_START = 0xB0C            # ModuleParams autoload-list start word
 AUTOLOAD_SRC_OFF = 0x1B6860      # autoload source cursor origin (ITCM+DTCM head)

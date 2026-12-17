@@ -23,10 +23,17 @@ Config_GetTextSpeed = 0x02060E2D;
 Talk_WaitKey = 0x0202BAA1;
 Talk_WaitFrames = 0x0202BA51;
 Talk_Choice = 0x0202B965;
+TextWork_CommitMain = 0x02013705;
+Text_DrawCodes = 0x02013221;
+Talk_Open = 0x0202BB19;
+Win_SetRect = 0x0201EEB5;
+BgMap_CopyRectAttr = 0x02016985;
+g_EventSpeaker = 0x0227D3D6;
+g_PlateMap = 0x0232B000; /* L.PLATE_MAP_RAM */
 ENTRY(Qol_Frame)
 SECTIONS {
   . = 0x0212C3D8;
-  .text : { KEEP(*(.text.Qol_Frame)) KEEP(*(.text.Qol_Config*)) KEEP(*(.text.Cheat_*)) KEEP(*(.text.Fix_*)) KEEP(*(.text.Fast_*))
+  .text : { KEEP(*(.text.Qol_Frame)) KEEP(*(.text.Qol_Config*)) KEEP(*(.text.Cheat_*)) KEEP(*(.text.Fix_*)) KEEP(*(.text.Fast_*)) KEEP(*(.text.Plate_*))
             *(.text*) *(.rodata*) *(.data*) *(.bss*) *(COMMON) . = ALIGN(4); }
   /DISCARD/ : { *(.ARM.exidx*) *(.ARM.attributes) *(.comment) }
 }

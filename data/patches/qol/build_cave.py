@@ -1,4 +1,5 @@
-"""Compile the QoL cave (cheat.c, the cheat page; fastforward.c, the event fast-forward) and write it, with its
+"""Compile the QoL cave (cheat.c, the cheat page; fastforward.c, the event fast-forward; nameplate.c,
+the speaker plate) and write it, with its
 labels and trampolines, into the data.
 
 Not part of the ROM build: build/build.py reads only the JSON this writes. Run it after editing a source or a
@@ -34,7 +35,7 @@ LLD = os.environ.get('LLD', '/opt/homebrew/bin/ld.lld')
 CAVE_LO, CAVE_HI = L.QOL_CAVE
 CAVE = 0x02000000 + CAVE_LO
 
-SOURCES = ('cheat.c', 'fastforward.c')
+SOURCES = ('cheat.c', 'fastforward.c', 'nameplate.c')
 
 LABELS = {
     'TITLE': '金手指',
@@ -158,6 +159,36 @@ for _base, _speed, _choice, _key, _wait in (('map events', 0x2BB8A, 0x2BC1C, 0x2
     ]
 
 
+PLATE_WHY = ('Speaker plate of the story dialogue in the 12x12 dialogue font (user request 2026-12-17 「人名我们也回归'
+             '原来的大字，加宽那个条，只改中文」「只在剧情对话这里」): 9 characters of 12 px on a 14-cell plate. '
+             'Chinese editions only; build/en/build_rom.py restores the JP plate. ')
+PLATE = [
+    (0x2BDCC, 'Plate_CommitName', "对白名牌: MsgWin_DrawText's TextWork_CommitMain(&name) call -> cave",
+     PLATE_WHY + "The window draws the name in the 8 px font on a 10-cell surface as before; the cave draws the same "
+     "name again from the atlas cells of the table at L.PLATE_MAP_RAM and sends a 14-cell surface to OBJ VRAM."),
+    (0x6573A, 'Plate_OpenQuote', "对白名牌: BtlLine_ShowTalk's Talk_Open call -> cave",
+     PLATE_WHY + "Battle quotes share the window; the cave marks them so that their plate stays as it was."),
+] + [(off, 'Plate_DrawFrame', f"对白名牌: {where} plate frame BgMap_CopyRectAttr call -> cave",
+      PLATE_WHY + "The cave makes the replaced call, then moves the frame's right edge 4 cells to the right.")
+     for off, where in ((0x2BB7C, 'Talk_Open'), (0x2C034, 'window style 6'), (0x2C1CE, 'window style 3'),
+                        (0x2C29C, 'window style 2'), (0x2C38E, 'window style 1'), (0x651AA, 'BtlTalk_Open'),
+                        (0x65404, 'BtlMsgWin_Open'))]
+TRAMPOLINES += PLATE
+PLATE_TILES = ('The 14-cell name surface takes 28 OBJ tiles from the window base 780 instead of 20, so the body text '
+               'moves from 800..907 to 808..915 and the page / choice cursor from 912 to 916. ')
+# (file offset, new bytes, what, why): data edits that go with the two caves
+PLATE_EDITS = [
+    (0x2BD2E, '1c31', '对白名牌: body text tile base +0x14 -> +0x1C (MsgWin_DrawText)', PLATE_TILES),
+    (0x2BED2, '0e22', '对白名牌: name sprite width 10 -> 14 cells (MsgWin_Open)', PLATE_TILES),
+    (0x2BEF6, '1c30', '对白名牌: body sprite tile base +0x14 -> +0x1C (MsgWin_Open)', PLATE_TILES),
+    (0x652E4, '0e22', '对白名牌: name sprite width 10 -> 14 cells (BtlMsgWin_Open)', PLATE_TILES),
+    (0x65308, '1c30', '对白名牌: body sprite tile base +0x14 -> +0x1C (BtlMsgWin_Open)', PLATE_TILES),
+    (0x2BA38, '94030000', '对白名牌: choice cursor OBJ tile 912 -> 916', PLATE_TILES),
+    (0x2BB00, '94030000', '对白名牌: page cursor OBJ tile 912 -> 916', PLATE_TILES),
+]
+PLATE_SITES = {p[0] for p in PLATE + PLATE_EDITS}
+
+
 # (file offset, cave symbol, what, why): a Thumb literal word replaced by the cave symbol's address | 1
 LITERALS = [
     (0x9B008, 'Cheat_GalleryGate',
@@ -224,10 +255,10 @@ def place_labels() -> dict[str, int]:
         if name not in LABELS:
             doc['entries'].remove(mine.pop(name))
     for name, text in LABELS.items():
-        payload = tc.encode(text, cm, surface='bank') + b'\0'
         e = mine.get(name)
         if e is not None and e['text'] == text:
             continue        # its payload is renderB by now (build/encode_renderb_names.py): keep the slot
+        payload = tc.encode(text, cm, surface='bank') + b'\0'
         if e is not None:
             doc['entries'].remove(e)
         used = max((int(x['offset'], 16) + len(x['payload_hex']) // 2 for x in doc['entries']), default=0)
@@ -323,6 +354,19 @@ def main() -> None:
         e['why'] = why
         if off not in known:
             regions['regions'].append({'lo': f'0x{off:06X}', 'hi': f'0x{off + 8:06X}', 'what': what})
+    for off, new, what, why in PLATE_EDITS:
+        n = len(new) // 2
+        e = by_off.get(off)
+        if e is None:
+            e = {'file_offset': f'0x{off:X}', 'old_hex': jp[off:off + n].hex(), 'new_hex': '', 'what': '', 'why': ''}
+            entries.append(e)
+        assert e['old_hex'] == jp[off:off + n].hex(), hex(off)
+        e.update(new_hex=new, what=what, why=PLATE_WHY + why)
+        if off not in known:
+            regions['regions'].append({'lo': f'0x{off:06X}', 'hi': f'0x{off + n:06X}', 'what': what})
+    for e in entries:                     # what the English build takes back
+        if int(e['file_offset'], 16) in PLATE_SITES:
+            e['edition'] = 'zh'
     cave = by_off.get(CAVE_LO)
     if cave is None:
         cave = {'file_offset': f'0x{CAVE_LO:X}'}
@@ -330,10 +374,10 @@ def main() -> None:
     cave['old_hex'] = jp[CAVE_LO:CAVE_LO + len(body)].hex()
     cave['new_hex'] = body.hex()
     public = [k for k in syms if k[0].isupper() and syms[k] >= CAVE and k != 'S']
-    cave['what'] = '金手指 / 快进 cave: ' + ', '.join(f'{k} (0x{syms[k]:08X})' for k in public)
+    cave['what'] = '金手指 / 快进 / 对白名牌 cave: ' + ', '.join(f'{k} (0x{syms[k]:08X})' for k in public)
     cave['why'] = ('body of the 金手指 (cheat page) detours, compiled from C (data/patches/qol/cheat.c and '
                    'fastforward.c via build_cave.py; clang thumbv5te -Os): per-frame cheat effects, the 設定 hint and page, the '
-                   'cheat call-site detours and the event fast-forward. Lives at the end of the retired JP atlas tail (QOL_CAVE '
+                   'cheat call-site detours, the event fast-forward and the speaker plate (nameplate.c). Lives at the end of the retired JP atlas tail (QOL_CAVE '
                    f'0x{CAVE_LO:X}..0x{CAVE_HI:X}, carved off the atlas_tail_labels pool; the JP bytes are dead '
                    'glyph cells with no reader). Includes the page\'s BG2 row save buffer (zero-initialised).')
     cave['string_refs'] = {k: f'0x{a:08X}' for k, a in sorted(addrs.items())}

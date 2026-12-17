@@ -127,6 +127,21 @@
    "what": "Unit_CreateEnemyFromTemplate level clamp: signed compare (LV-1 search-enemy level wrap fix)"
   },
   {
+   "lo": "0x02BA38",
+   "hi": "0x02BA3C",
+   "what": "对白名牌: choice cursor OBJ tile 912 -> 916"
+  },
+  {
+   "lo": "0x02BB00",
+   "hi": "0x02BB04",
+   "what": "对白名牌: page cursor OBJ tile 912 -> 916"
+  },
+  {
+   "lo": "0x02BB7C",
+   "hi": "0x02BB80",
+   "what": "对白名牌: Talk_Open plate frame BgMap_CopyRectAttr call -> cave"
+  },
+  {
    "lo": "0x02BB8A",
    "hi": "0x02BB8E",
    "what": "快进: map events, Config_GetTextSpeed call -> cave"
@@ -145,6 +160,46 @@
    "lo": "0x02BC48",
    "hi": "0x02BC4C",
    "what": "快进: map events, timed page wait call -> cave"
+  },
+  {
+   "lo": "0x02BD2E",
+   "hi": "0x02BD30",
+   "what": "对白名牌: body text tile base +0x14 -> +0x1C (MsgWin_DrawText)"
+  },
+  {
+   "lo": "0x02BDCC",
+   "hi": "0x02BDD0",
+   "what": "对白名牌: MsgWin_DrawText's TextWork_CommitMain(&name) call -> cave"
+  },
+  {
+   "lo": "0x02BED2",
+   "hi": "0x02BED4",
+   "what": "对白名牌: name sprite width 10 -> 14 cells (MsgWin_Open)"
+  },
+  {
+   "lo": "0x02BEF6",
+   "hi": "0x02BEF8",
+   "what": "对白名牌: body sprite tile base +0x14 -> +0x1C (MsgWin_Open)"
+  },
+  {
+   "lo": "0x02C034",
+   "hi": "0x02C038",
+   "what": "对白名牌: window style 6 plate frame BgMap_CopyRectAttr call -> cave"
+  },
+  {
+   "lo": "0x02C1CE",
+   "hi": "0x02C1D2",
+   "what": "对白名牌: window style 3 plate frame BgMap_CopyRectAttr call -> cave"
+  },
+  {
+   "lo": "0x02C29C",
+   "hi": "0x02C2A0",
+   "what": "对白名牌: window style 2 plate frame BgMap_CopyRectAttr call -> cave"
+  },
+  {
+   "lo": "0x02C38E",
+   "hi": "0x02C392",
+   "what": "对白名牌: window style 1 plate frame BgMap_CopyRectAttr call -> cave"
   },
   {
    "lo": "0x02D69C",
@@ -247,14 +302,14 @@
    "what": "roster list detail-panel populate trampoline (browse view fix)"
   },
   {
-   "lo": "0x04AD94",
-   "hi": "0x04AD98",
-   "what": "作战 索敌/进击 confirmation: help-line text tile base 0x1F5->0x1F6 (clear of the 28th formation icon)"
-  },
-  {
    "lo": "0x04A66A",
    "hi": "0x04A66E",
    "what": "roster list controller trampoline (portrait/cursor sync fix)"
+  },
+  {
+   "lo": "0x04AD94",
+   "hi": "0x04AD98",
+   "what": "作战 索敌/进击 confirmation: help-line text tile base 0x1F5->0x1F6 (clear of the 28th formation icon)"
   },
   {
    "lo": "0x04C414",
@@ -322,6 +377,11 @@
    "what": "金手指 经验值倍率 (battle): BtlSim_DistributeExp's Pilot_GetClass call -> cave"
   },
   {
+   "lo": "0x0651AA",
+   "hi": "0x0651AE",
+   "what": "对白名牌: BtlTalk_Open plate frame BgMap_CopyRectAttr call -> cave"
+  },
+  {
    "lo": "0x0651B8",
    "hi": "0x0651BC",
    "what": "快进: BackStage events, Config_GetTextSpeed call -> cave"
@@ -340,6 +400,26 @@
    "lo": "0x065286",
    "hi": "0x06528A",
    "what": "快进: BackStage events, timed page wait call -> cave"
+  },
+  {
+   "lo": "0x0652E4",
+   "hi": "0x0652E6",
+   "what": "对白名牌: name sprite width 10 -> 14 cells (BtlMsgWin_Open)"
+  },
+  {
+   "lo": "0x065308",
+   "hi": "0x06530A",
+   "what": "对白名牌: body sprite tile base +0x14 -> +0x1C (BtlMsgWin_Open)"
+  },
+  {
+   "lo": "0x065404",
+   "hi": "0x065408",
+   "what": "对白名牌: BtlMsgWin_Open plate frame BgMap_CopyRectAttr call -> cave"
+  },
+  {
+   "lo": "0x06573A",
+   "hi": "0x06573E",
+   "what": "对白名牌: BtlLine_ShowTalk's Talk_Open call -> cave"
   },
   {
    "lo": "0x06588E",
