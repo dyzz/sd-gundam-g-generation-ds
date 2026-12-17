@@ -1,42 +1,42 @@
 {
  "file": "_STG11SP.bin",
  "source_size": 57808,
- "built_size": 60659,
+ "built_size": 60656,
  "edits": [
   {
    "jp_offset": "0x1780",
    "jp_len": 111,
    "kind": "dialogue",
    "zh_text": "{00}ゃ{00}ッ{00}ゥ{00}{01}{00}、{00}し{00}ニ{00}ト{00}{01}{01}ダ{00}{01}{01}Sぁあいうえか！ょれダチッツテ{01}デ、トドナ。ネハバ·パ々ェーフしボモIュ俺ゃレ{00}·{00}！戦{00}MDゥな、{00}{01}！ェ{00}M戦ィな、{00}{01}ぁ这里是奥古、阿伽玛队！{00}现在开始突入！",
-   "zh_hex": "15004200670051000100020023006e006b000101650001011415161718191b0644496566676869016a026b6c6d036f707104720753087423787d127f88428300040006b90013844733020001065300132c463302000115e6c0e6ffeab2e969e8dc02e733e841eb8aec88e7ed00eb8ce935e9e2e974ebfae86de7ed0000"
+   "zh_hex": "15004200670051000100020023006e006b000101650001011415161718191b0644496566676869016a026b6c6d036f707104720753087423787d127f88428300040006b90013844733020001065300132c463302000115e6c1e701eab4e96ae8dc02e734e841eb8aec88e7ed00eb8ce935e9e3e975ebfae86de7ed0000"
   },
   {
    "jp_offset": "0x183f",
    "jp_len": 23,
    "kind": "dialogue",
    "zh_text": "这里是大天使号、{00}我们要开始突入了、娜塔尔！！",
-   "zh_hex": "15e6c0e6ffeab2e95ee95fe84fe8e60200ea2ee831ec41e9e2e974ebfae86de81702e978e94ce9a7e7ede7ed0000"
+   "zh_hex": "15e6c1e701eab4e95ee95fe84fe8e60200ea2fe831ec41e9e3e975ebfae86de81702e979e94ce9a8e7ede7ed0000"
   },
   {
    "jp_offset": "0x18c4",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "阿伽玛、大天使号{00}已向创世纪突入！",
-   "zh_hex": "15e733e841eb8a02e95ee95fe84fe8e600e9c4e8efe896e7faec18ebfae86de7ed0000"
+   "zh_hex": "15e734e841eb8a02e95ee95fe84fe8e600e9c5e8efe896e7faec18ebfae86de7ed0000"
   },
   {
    "jp_offset": "0x18d5",
    "jp_len": 18,
    "kind": "dialogue",
    "zh_text": "咱们这边也随时可以上了！",
-   "zh_hex": "15e2cbe831e6c0ec67e811e73feaaae8e2e830e7f5e817e7ed0000"
+   "zh_hex": "15e2cbe831e6c1ec67e811e740eaace8e2e830e7f5e817e7ed0000"
   },
   {
    "jp_offset": "0x1902",
    "jp_len": 26,
    "kind": "dialogue",
    "zh_text": "好、现在开始作战！！{00}全舰、突入！！",
-   "zh_hex": "15e96c02eb8ce935e9e2e974e84bea30e7ede7ed00e86eec3102ebfae86de7ede7ed0000"
+   "zh_hex": "15e96d02eb8ce935e9e3e975e84bea31e7ede7ed00e86eec3102ebfae86de7ede7ed0000"
   },
   {
    "jp_offset": "0x1947",
@@ -50,14 +50,14 @@
    "jp_len": 10,
    "kind": "dialogue",
    "zh_text": "那家伙……！！",
-   "zh_hex": "15e6ece996e83a0909e7ede7ed0000"
+   "zh_hex": "15e6ede997e83a0909e7ede7ed0000"
   },
   {
    "jp_offset": "0x1994",
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "是劳·鲁·克鲁泽吗！！",
-   "zh_hex": "15eab2e8ade7e1e79be7e1e86ce79beb35e8f2e7ede7ed0000"
+   "zh_hex": "15eab4e8ade7e1e79be7e1e86ce79beb37e8f2e7ede7ed0000"
   },
   {
    "jp_offset": "0x19c8",
@@ -71,196 +71,196 @@
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "看来最后的障碍{00}果然是你们啊！",
-   "zh_hex": "15ebc1ead6eac0e8eeebb5ec8febda00eadceb6eeab2e84ce831e2dbe7ed0000"
+   "zh_hex": "15ebc1ead8eac2e8eeebb5ec8febda00eadeeb6eeab4e84ce831e2dbe7ed0000"
   },
   {
    "jp_offset": "0x1a06",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "看来抽中上上签的{00}是我们啊！",
-   "zh_hex": "15ebc1ead6e3cfe801e7f5e7f5e518ebb500eab2ea2ee831e2dbe7ed0000"
+   "zh_hex": "15ebc1ead8e3cfe801e7f5e7f5e518ebb500eab4ea2fe831e2dbe7ed0000"
   },
   {
    "jp_offset": "0x1a3a",
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "创世纪已经进入发射准备了",
-   "zh_hex": "15e896e7faec18e9c4ec1dec6ee86de8d5e9a1e885e958e8170000"
+   "zh_hex": "15e896e7faec18e9c5ec1dec6ee86de8d5e9a2e885e958e8170000"
   },
   {
    "jp_offset": "0x1a4d",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "就算你们来了、{00}也阻止不了发射的！",
-   "zh_hex": "15e9abec0be84ce831ead6e8170200e811e732eb0ae7f7e817e8d5e9a1ebb5e7ed0000"
+   "zh_hex": "15e9acec0be84ce831ead8e8170200e811e733eb0ce7f7e817e8d5e9a2ebb5e7ed0000"
   },
   {
    "jp_offset": "0x1a83",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "你是想用那创世纪{00}去轰击地球吗？",
-   "zh_hex": "15e84ceab2e3a4eb9ee6ece896e7faec1800e8cfe6aae88ee937eb94e8f2050000"
+   "zh_hex": "15e84ceab4e3a4eb9ee6ede896e7faec1800e8cfe6abe88ee937eb94e8f2050000"
   },
   {
    "jp_offset": "0x1a99",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "那会酿成怎样的悲剧、{00}你不会不明白吧",
-   "zh_hex": "15e6ece83be6fbea2de385eae9ebb5ea19e8a20200e84ce7f7e83be7f7eaaeebb2e8f60000"
+   "zh_hex": "15e6ede83be6fcea2ee385eaebebb5ea1ae8a20200e84ce7f7e83be7f7eab0ebb2e8f60000"
   },
   {
    "jp_offset": "0x1acf",
    "jp_len": 11,
    "kind": "dialogue",
    "zh_text": "正因如此啊！！",
-   "zh_hex": "15eb0be92de96deb0ce2dbe7ede7ed0000"
+   "zh_hex": "15eb0de92de96eeb0ee2dbe7ede7ed0000"
   },
   {
    "jp_offset": "0x1ada",
    "jp_len": 39,
    "kind": "dialogue",
    "zh_text": "创世纪一旦发射、大地便会被焚烧！{00}泪水与悲鸣将成为新一轮争斗的狼烟！",
-   "zh_hex": "15e896e7faec1887e413e8d5e9a102e95ee937e854e83be619e49ceb6ce7ed00e46beb21e7f8ea19e7a0e9a2ea2de806eaa187e6a9e818ea9aebb5eb84e499e7ed0000"
+   "zh_hex": "15e896e7faec1887e413e8d5e9a202e95ee937e854e83be61ae49ceb6ce7ed00e46beb23e7f8ea1ae7a0e9a3ea2ee806eaa387e6aae818ea9cebb5eb84e499e7ed0000"
   },
   {
    "jp_offset": "0x1b01",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "没错……！！{00}这正是人类诸多预言中的那一天！！",
-   "zh_hex": "15eb2de71a0909e7ede7ed00e6c0eb0beab2b4ec10e64ce95dec96e62be801ebb5e6ec87e95fe7ede7ed0000"
+   "zh_hex": "15eb2fe71b0909e7ede7ed00e6c1eb0deab4b4ec10e64de95dec96e62ce801ebb5e6ed87e95fe7ede7ed0000"
   },
   {
    "jp_offset": "0x1b1a",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "人类的灭亡！{00}终于到了实现的时刻！！",
-   "zh_hex": "15b4ec10ebb5eb62e81fe7ed00e531e81be89be817e992eb8cebb5eaaae285e7ede7ed0000"
+   "zh_hex": "15b4ec10ebb5eb62e81fe7ed00e531e81be89be817e993eb8cebb5eaace285e7ede7ed0000"
   },
   {
    "jp_offset": "0x1b4d",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "那种事……！{00}别以为我们会让你得逞！！",
-   "zh_hex": "15e6ecebeee8190909e7ed00e899e830e806ea2ee831e83be631e84ce9f7e6d7e7ede7ed0000"
+   "zh_hex": "15e6edebeee8190909e7ed00e899e830e806ea2fe831e83be632e84ce9f8e6d8e7ede7ed0000"
   },
   {
    "jp_offset": "0x1b81",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "哈哈哈、当然！！",
-   "zh_hex": "15e90ae90ae90a02e9edeb6ee7ede7ed0000"
+   "zh_hex": "15e90ae90ae90a02e9eeeb6ee7ede7ed0000"
   },
   {
    "jp_offset": "0x1b8d",
    "jp_len": 39,
    "kind": "dialogue",
    "zh_text": "所以我才一直在等！！{00}等你们踏进这里来！",
-   "zh_hex": "15ea33e830ea2ee3bb87ebbce935ec06e7ede7ed00ec06e84ce831ec60ec6ee6c0e6ffead6e7ed0000"
+   "zh_hex": "15ea34e830ea2fe3bb87ebbce935ec06e7ede7ed00ec06e84ce831ec60ec6ee6c1e701ead8e7ed0000"
   },
   {
    "jp_offset": "0x1c07",
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "原来如此……{00}正主总算登场了吗！",
-   "zh_hex": "15e8cdead6e96deb0c090900eb0be807ea0aec0bebb1e938e817e8f2e7ed0000"
+   "zh_hex": "15e8cdead8e96eeb0e090900eb0de807ea0bec0bebb1e938e817e8f2e7ed0000"
   },
   {
    "jp_offset": "0x1c69",
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "她们就是军团……",
-   "zh_hex": "15e318e831e9abeab2e87de92e09090000"
+   "zh_hex": "15e318e831e9aceab4e87de92e09090000"
   },
   {
    "jp_offset": "0x1c77",
    "jp_len": 41,
    "kind": "dialogue",
    "zh_text": "自人心之暗中诞生的人造天使！{00}和我一样、是有资格毁灭人类的存在！",
-   "zh_hex": "15e5a2b4e9fbe80deabce801e643eb9debb5b4ec74e95fe84fe7ed00e902ea2e87eae902eab2eac2ec59eaeceb18eb62b4ec10ebb5e983e935e7ed0000"
+   "zh_hex": "15e5a2b4e9fce80deabee801e644eb9debb5b4ec74e95fe84fe7ed00e902ea2f87eaeb02eab4eac4ec59eaeeeb1aeb62b4ec10ebb5e984e935e7ed0000"
   },
   {
    "jp_offset": "0x1cc5",
    "jp_len": 8,
    "kind": "dialogue",
    "zh_text": "巴基露露舰长！",
-   "zh_hex": "15e9c5e945e755e755ec31e723e7ed0000"
+   "zh_hex": "15e9c6e945e756e756ec31e724e7ed0000"
   },
   {
    "jp_offset": "0x1ce8",
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "……嗯、我知道",
-   "zh_hex": "150909e2e902ea2eebcfe6e1000000"
+   "zh_hex": "150909e2e902ea2febcfe6e2000000"
   },
   {
    "jp_offset": "0x1cf7",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "毁灭人类、{00}这种事绝不能让它发生！",
-   "zh_hex": "15eb18eb62b4ec100200e6c0ebeee819ec20e7f7ec2de631e988e8d5eb9de7ed0000"
+   "zh_hex": "15eb1aeb62b4ec100200e6c1ebeee819ec20e7f7ec2de632e989e8d5eb9de7ed0000"
   },
   {
    "jp_offset": "0x1d14",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "主天使号、里恩霍斯Jr！{00}立即转入战斗态势！！",
-   "zh_hex": "15e807e95fe84fe8e602e6ffea0fe754eaa0e7cce7dee7ed00ebfde8c5ec62e86dea30ea9aea04e8aee7ede7ed0000"
+   "zh_hex": "15e807e95fe84fe8e602e701ea10e755eaa2e7cce7dee7ed00ebfde8c5ec62e86dea31ea9cea05e8aee7ede7ed0000"
   },
   {
    "jp_offset": "0x1d2f",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "击破克鲁泽和军团、{00}阻止创世纪发射！！",
-   "zh_hex": "15e88eebd8e86ce79beb35e902e87de92e0200e732eb0ae896e7faec18e8d5e9a1e7ede7ed0000"
+   "zh_hex": "15e88eebd8e86ce79beb37e902e87de92e0200e733eb0ce896e7faec18e8d5e9a2e7ede7ed0000"
   },
   {
    "jp_offset": "0x1d71",
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "全员、开始战斗！！",
-   "zh_hex": "15e86ee8fb02e9e2e974ea30ea9ae7ede7ed0000"
+   "zh_hex": "15e86ee8fb02e9e3e975ea31ea9ce7ede7ed0000"
   },
   {
    "jp_offset": "0x1da4",
    "jp_len": 32,
    "kind": "dialogue",
    "zh_text": "我们失去的东西{00}再也不会回来了……",
-   "zh_hex": "15ea2ee831e962e8cfebb5e7fcec4000e87be811e7f7e83b8cead6e81709090000"
+   "zh_hex": "15ea2fe831e962e8cfebb5e7fcec4000e87be811e7f7e83b8cead8e81709090000"
   },
   {
    "jp_offset": "0x1dc4",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "所以、我们……",
-   "zh_hex": "15ea33e83002ea2ee83109090000"
+   "zh_hex": "15ea34e83002ea2fe83109090000"
   },
   {
    "jp_offset": "0x1dfe",
    "jp_len": 23,
    "kind": "dialogue",
    "zh_text": "停止无谓的抵抗、{00}接受吧……接受灭亡",
-   "zh_hex": "15e25aeb0aeaa7e657ebb5ea4ce3c80200ea6ee2ace8f60909ea6ee2aceb62e81f0000"
+   "zh_hex": "15e25aeb0ceaa9e658ebb5ea4de3c80200ea6fe2ace8f60909ea6fe2aceb62e81f0000"
   },
   {
    "jp_offset": "0x1e3a",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "没错……{00}已经没有人能阻止了",
-   "zh_hex": "15eb2de71a090900e9c4ec1deb2deac2b4ec2de732eb0ae8170000"
+   "zh_hex": "15eb2fe71b090900e9c5ec1deb2feac4b4ec2de733eb0ce8170000"
   },
   {
    "jp_offset": "0x1e78",
    "jp_len": 36,
    "kind": "dialogue",
    "zh_text": "正是这个世界、将我们{00}无可替代的主人抹去了……",
-   "zh_hex": "15eb0beab2e6c0e7fee7faeba602e9a2ea2ee83100eaa7e8e2e427e82eebb5e807b4e3cde8cfe81709090000"
+   "zh_hex": "15eb0deab4e6c1e7fee7faeba602e9a3ea2fe83100eaa9e8e2e427e82eebb5e807b4e3cde8cfe81709090000"
   },
   {
    "jp_offset": "0x1e9c",
    "jp_len": 20,
    "kind": "dialogue",
    "zh_text": "所以、这才是{00}这个世界应得的末路",
-   "zh_hex": "15ea33e83002e6c0e3bbeab200e6c0e7fee7faeba6e9dae9f7ebb5eac8ec5f0000"
+   "zh_hex": "15ea34e83002e6c1e3bbeab400e6c1e7fee7faeba6e9dbe9f8ebb5eacaec5f0000"
   },
   {
    "jp_offset": "0x1edc",
@@ -274,77 +274,77 @@
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "你们不是{00}听命于劳·鲁·克鲁泽吗……",
-   "zh_hex": "15e84ce831e7f7eab200e2b6e901e81be8ade7e1e79be7e1e86ce79beb35e8f209090000"
+   "zh_hex": "15e84ce831e7f7eab400e2b6e901e81be8ade7e1e79be7e1e86ce79beb37e8f209090000"
   },
   {
    "jp_offset": "0x1f27",
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "……不是",
-   "zh_hex": "150909e7f7eab20000"
+   "zh_hex": "150909e7f7eab40000"
   },
   {
    "jp_offset": "0x1f2e",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "他只是目标相同的合作者、{00}我们的主人另有其人",
-   "zh_hex": "15e82de8dfeab2ebbbeae6ebbde8ecebb5e8eae84be5650200ea2ee831ebb5e807b4e8ddeac2e875b40000"
+   "zh_hex": "15e82de8dfeab4ebbbeae8ebbde8ecebb5e8eae84be5650200ea2fe831ebb5e807b4e8ddeac4e875b40000"
   },
   {
    "jp_offset": "0x1f70",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "……不、{00}曾经有过、但现在已经不在了",
-   "zh_hex": "150909e7f70200e426ec1deac2ec6902e842eb8ce935e9c4ec1de7f7e935e8170000"
+   "zh_hex": "150909e7f70200e426ec1deac4ec6902e842eb8ce935e9c5ec1de7f7e935e8170000"
   },
   {
    "jp_offset": "0x1f92",
    "jp_len": 33,
    "kind": "dialogue",
    "zh_text": "吉翁公国总帅、基连·扎比……{00}那就是创造我们的人的名字",
-   "zh_hex": "15e8ebec27e86fe930ea0ae35b02e945e6c2e7e1ea37eb1c090900e6ece9abeab2e896ec74ea2ee831ebb5b4ebb5e8ede9820000"
+   "zh_hex": "15e8ebec27e86fe930ea0be35b02e945e6c3e7e1ea38eb1e090900e6ede9aceab4e896ec74ea2fe831ebb5b4ebb5e8ede9830000"
   },
   {
    "jp_offset": "0x1fce",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "基连·扎比！？",
-   "zh_hex": "15e945e6c2e7e1ea37eb1ce7ed050000"
+   "zh_hex": "15e945e6c3e7e1ea38eb1ee7ed050000"
   },
   {
    "jp_offset": "0x1ff5",
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "没错……",
-   "zh_hex": "15eb2de71a09090000"
+   "zh_hex": "15eb2fe71b09090000"
   },
   {
    "jp_offset": "0x1ffc",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "那位大人从月之民那里{00}得知了即将到来的未来……",
-   "zh_hex": "15e6ece843e95eb4e82aeac1e80deb1fe6ece6ff00e9f7ebcfe817e8c5e9a2e89bead6ebb5eac7ead609090000"
+   "zh_hex": "15e6ede843e95eb4e82aeac3e80deb21e6ede70100e9f8ebcfe817e8c5e9a3e89bead8ebb5eac9ead809090000"
   },
   {
    "jp_offset": "0x2018",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "为了将历史修正为应有的样子、{00}创造了我们",
-   "zh_hex": "15e806e817e9a2e8cbe8e4e85aeb0be806e9daeac2ebb5eae9e97f0200e896ec74e817ea2ee8310000"
+   "zh_hex": "15e806e817e9a3e8cbe8e4e85aeb0de806e9dbeac4ebb5eaebe9800200e896ec74e817ea2fe8310000"
   },
   {
    "jp_offset": "0x2036",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "可是、那位总帅{00}也在战争中一去不返了",
-   "zh_hex": "15e8e2eab202e6ece843ea0ae35b00e811e935ea30e818e80187e8cfe7f7ec6ce8170000"
+   "zh_hex": "15e8e2eab402e6ede843ea0be35b00e811e935ea31e818e80187e8cfe7f7ec6ce8170000"
   },
   {
    "jp_offset": "0x206f",
    "jp_len": 13,
    "kind": "dialogue",
    "zh_text": "是为了……复仇吗",
-   "zh_hex": "15eab2e806e8170909e959e233e8f20000"
+   "zh_hex": "15eab4e806e8170909e959e233e8f20000"
   },
   {
    "jp_offset": "0x2097",
@@ -358,7 +358,7 @@
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "也许是吧、{00}也许其实怎样都无所谓",
-   "zh_hex": "15e811e637eab2e8f60200e811e637e875e992e385eae9e6f4eaa7ea33e6570000"
+   "zh_hex": "15e811e638eab4e8f60200e811e638e875e993e385eaebe6f5eaa9ea34e6580000"
   },
   {
    "jp_offset": "0x20e1",
@@ -372,84 +372,84 @@
    "jp_len": 37,
    "kind": "dialogue",
    "zh_text": "那个人死了、这个世界对我们{00}而言也就失去了价值",
-   "zh_hex": "15e6ece7feb4eb10e81702e6c0e7fee7faeba6e99eea2ee83100e566e62be811e9abe962e8cfe817e833e85f0000"
+   "zh_hex": "15e6ede7feb4eb12e81702e6c1e7fee7faeba6e99fea2fe83100e566e62ce811e9ace962e8cfe817e833e85f0000"
   },
   {
    "jp_offset": "0x2128",
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "所以……",
-   "zh_hex": "15ea33e83009090000"
+   "zh_hex": "15ea34e83009090000"
   },
   {
    "jp_offset": "0x214a",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "所以要帮克鲁泽毁灭人类……{00}是这么回事吗！！",
-   "zh_hex": "15ea33e830ec41e9cfe86ce79beb35eb18eb62b4ec10090900eab2e6c0e80b8ce819e8f2e7ede7ed0000"
+   "zh_hex": "15ea34e830ec41e9d0e86ce79beb37eb1aeb62b4ec10090900eab4e6c1e80b8ce819e8f2e7ede7ed0000"
   },
   {
    "jp_offset": "0x2182",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "……他给了我们目标",
-   "zh_hex": "150909e82dec1fe817ea2ee831ebbbeae60000"
+   "zh_hex": "150909e82dec1fe817ea2fe831ebbbeae80000"
   },
   {
    "jp_offset": "0x2193",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "毁灭人类这个目标。{00}所以我们才助他一臂之力……",
-   "zh_hex": "15eb18eb62b4ec10e6c0e7feebbbeae60300ea33e830ea2ee831e3bbe8aae82d87e59fe80de8a509090000"
+   "zh_hex": "15eb1aeb62b4ec10e6c1e7feebbbeae80300ea34e830ea2fe831e3bbe8aae82d87e59fe80de8a509090000"
   },
   {
    "jp_offset": "0x21b1",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "如果你们要来阻挠、{00}那就只好让你们先灭亡",
-   "zh_hex": "15e96deadce84ce831ec41ead6e732e3e30200e6ece9abe8dfe96ce631e84ce831e86aeb62e81f0000"
+   "zh_hex": "15e96eeadee84ce831ec41ead8e733e3e30200e6ede9ace8dfe96de632e84ce831e86aeb62e81f0000"
   },
   {
    "jp_offset": "0x21f2",
    "jp_len": 21,
    "kind": "dialogue",
    "zh_text": "那是倒X曾经放出的……！？",
-   "zh_hex": "15e6eceab2e85ce7d9e426ec1dea8ae88debb50909e7ed050000"
+   "zh_hex": "15e6edeab4e85ce7d9e426ec1dea8ce88debb50909e7ed050000"
   },
   {
    "jp_offset": "0x2228",
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "难道是月光蝶！？",
-   "zh_hex": "15ec90e6e1eab2eac1e86be60ae7ed050000"
+   "zh_hex": "15ec90e6e2eab4eac3e86be60be7ed050000"
   },
   {
    "jp_offset": "0x225b",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "没错……{00}这是纳米机器之光",
-   "zh_hex": "15eb2de71a090900e6c0eab2ec1ae51beacce925e80de86b0000"
+   "zh_hex": "15eb2fe71b090900e6c1eab4ec1ae51beacee925e80de86b0000"
   },
   {
    "jp_offset": "0x226b",
    "jp_len": 23,
    "kind": "dialogue",
    "zh_text": "将你们归于虚无的{00}纳米机器之光……",
-   "zh_hex": "15e9a2e84ce831e9ece81bec3aeaa7ebb500ec1ae51beacce925e80de86b09090000"
+   "zh_hex": "15e9a3e84ce831e9ede81bec3aeaa9ebb500ec1ae51beacee925e80de86b09090000"
   },
   {
    "jp_offset": "0x22a7",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "基连·扎比这个男人……！{00}竟造出了这种东西……！！",
-   "zh_hex": "15e945e6c2e7e1ea37eb1ce6c0e7feeba4b40909e7ed00e50cec74e88de817e6c0ebeee7fcec400909e7ede7ed0000"
+   "zh_hex": "15e945e6c3e7e1ea38eb1ee6c1e7feeba4b40909e7ed00e50cec74e88de817e6c1ebeee7fcec400909e7ede7ed0000"
   },
   {
    "jp_offset": "0x22de",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "你们也已经……完了",
-   "zh_hex": "15e84ce831e811e9c4ec1d0909e98ce8170000"
+   "zh_hex": "15e84ce831e811e9c5ec1d0909e98de8170000"
   },
   {
    "jp_offset": "0x2313",
@@ -463,28 +463,28 @@
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "我不会让你们得逞的！",
-   "zh_hex": "15ea2ee7f7e83be631e84ce831e9f7e6d7ebb5e7ed0000"
+   "zh_hex": "15ea2fe7f7e83be632e84ce831e9f8e6d8ebb5e7ed0000"
   },
   {
    "jp_offset": "0x238d",
    "jp_len": 10,
    "kind": "dialogue",
    "zh_text": "基拉·大和！？",
-   "zh_hex": "15e945ea4ee7e1e95ee902e7ed050000"
+   "zh_hex": "15e945ea4fe7e1e95ee902e7ed050000"
   },
   {
    "jp_offset": "0x23b8",
    "jp_len": 18,
    "kind": "dialogue",
    "zh_text": "我来支援了！{00}巴基露露小姐！！",
-   "zh_hex": "15ea2eead6ea86ea76e817e7ed00e9c5e945e755e755e9a5e975e7ede7ed0000"
+   "zh_hex": "15ea2fead8ea88ea77e817e7ed00e9c6e945e756e756e9a6e976e7ede7ed0000"
   },
   {
    "jp_offset": "0x23ef",
    "jp_len": 18,
    "kind": "dialogue",
    "zh_text": "您没事吧！{00}巴基露露舰长！？",
-   "zh_hex": "15e398eb2de819e8f6e7ed00e9c5e945e755e755ec31e723e7ed050000"
+   "zh_hex": "15e398eb2fe819e8f6e7ed00e9c6e945e756e756ec31e724e7ed050000"
   },
   {
    "jp_offset": "0x241c",
@@ -498,49 +498,49 @@
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "听说正主{00}在这边嘛！",
-   "zh_hex": "15e2b6e64aeb0be80700e935e6c0ec67e2ebe7ed0000"
+   "zh_hex": "15e2b6e64beb0de80700e935e6c1ec67e2ebe7ed0000"
   },
   {
    "jp_offset": "0x2460",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "所以就先召集了些志愿者、{00}赶来支援啦",
-   "zh_hex": "15ea33e830e9abe86ae2aee748e817e81ee9fee3a9e5650200e687ead6ea86ea76e2de0000"
+   "zh_hex": "15ea34e830e9ace86ae2aee749e817e81ee9ffe3a9e5650200e688ead8ea88ea77e2de0000"
   },
   {
    "jp_offset": "0x24a1",
    "jp_len": 23,
    "kind": "dialogue",
    "zh_text": "其他方向的敌人{00}由阿伽玛和大天使号牵制着",
-   "zh_hex": "15e875e82deaa2e8efebb5ea8db400eba0e733e841eb8ae902e95ee95fe84fe8e6eb7be89ce4df0000"
+   "zh_hex": "15e875e82deaa4e8efebb5ea8fb400eba0e734e841eb8ae902e95ee95fe84fe8e6eb7be89ce4df0000"
   },
   {
    "jp_offset": "0x24b8",
    "jp_len": 21,
    "kind": "dialogue",
    "zh_text": "就这样一口气拿下他们吧！{00}巴基露露舰长！",
-   "zh_hex": "15e9abe6c0eae987e8dbe458e3e2e7f6e82de831e8f6e7ed00e9c5e945e755e755ec31e723e7ed0000"
+   "zh_hex": "15e9ace6c1eaeb87e8dbe458e3e2e7f6e82de831e8f6e7ed00e9c6e945e756e756ec31e724e7ed0000"
   },
   {
    "jp_offset": "0x24ee",
    "jp_len": 10,
    "kind": "dialogue",
    "zh_text": "……明白！",
-   "zh_hex": "150909eaaeebb2e7ed0000"
+   "zh_hex": "150909eab0ebb2e7ed0000"
   },
   {
    "jp_offset": "0x251d",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "各员、与永恒号协同、{00}全力击破军团！",
-   "zh_hex": "15e8e9e8fb02e7f8eb22ea0be8e6e29ae8ec0200e86ee8a5e88eebd8e87de92ee7ed0000"
+   "zh_hex": "15e8e9e8fb02e7f8eb24ea0ce8e6e29ae8ec0200e86ee8a5e88eebd8e87de92ee7ed0000"
   },
   {
    "jp_offset": "0x255b",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "唔、难道说、{00}我根本驾驭不了这台倒X吗！？",
-   "zh_hex": "15e90f02ec90e6e1e64a0200ea2eeaebd2ec9ae780e7f7e817e6c0e8e3e85ce7d9e8f2e7ed050000"
+   "zh_hex": "15e90f02ec90e6e2e64b0200ea2feaedd2ec9ae780e7f7e817e6c1e8e3e85ce7d9e8f2e7ed050000"
   },
   {
    "jp_offset": "0x2582",
@@ -554,161 +554,161 @@
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "金卡拉姆那种货色都办得到、我岂会办不{00}到！！",
-   "zh_hex": "15e702e8c1ea4ee973e6ecebeee668ec33e6f4e28ee9f7e89b02ea2ee34fe83be28ee7f700e89be7ede7ed0000"
+   "zh_hex": "15e703e8c1ea4fe974e6edebeee66aec33e6f5e28ee9f8e89b02ea2fe34fe83be28ee7f700e89be7ede7ed0000"
   },
   {
    "jp_offset": "0x25a7",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "让我见识见识、倒X！！{00}你那真正的力量！",
-   "zh_hex": "15e631ea2ee624ec4ee624ec4e02e85ce7d9e7ede7ed00e84ce6ecebc2eb0bebb5e8a5ec7de7ed0000"
+   "zh_hex": "15e632ea2fe625ec4ee625ec4e02e85ce7d9e7ede7ed00e84ce6edebc2eb0debb5e8a5ec7de7ed0000"
   },
   {
    "jp_offset": "0x25e5",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "月光蝶啊！让我见识胜利吧！！",
-   "zh_hex": "15eac1e86be60ae2dbe7ede631ea2ee624ec4ee588e898e8f6e7ede7ed0000"
+   "zh_hex": "15eac3e86be60be2dbe7ede632ea2fe625ec4ee588e898e8f6e7ede7ed0000"
   },
   {
    "jp_offset": "0x2620",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "这就是月光蝶！！",
-   "zh_hex": "15e6c0e9abeab2eac1e86be60ae7ede7ed0000"
+   "zh_hex": "15e6c1e9aceab4eac3e86be60be7ede7ed0000"
   },
   {
    "jp_offset": "0x2651",
    "jp_len": 13,
    "kind": "dialogue",
    "zh_text": "看着吧……阿姆罗",
-   "zh_hex": "15ebc1e4dfe8f60909e733e973e54f0000"
+   "zh_hex": "15ebc1e4dfe8f60909e734e974e54f0000"
   },
   {
    "jp_offset": "0x265e",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "你没能完全展现出来的{00}人心之光……",
-   "zh_hex": "15e84ceb2dec2de98ce86ee9b2eb8ce88dead6ebb500b4e9fbe80de86b09090000"
+   "zh_hex": "15e84ceb2fec2de98de86ee9b3eb8ce88dead8ebb500b4e9fce80de86b09090000"
   },
   {
    "jp_offset": "0x2677",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "就由我替你展现出来！",
-   "zh_hex": "15e9abeba0ea2ee427e84ce9b2eb8ce88dead6e7ed0000"
+   "zh_hex": "15e9aceba0ea2fe427e84ce9b3eb8ce88dead8e7ed0000"
   },
   {
    "jp_offset": "0x26ac",
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "唔！？{01}这股力量……！？",
-   "zh_hex": "15e90fe7ed0501e6c0e57be8a5ec7d0909e7ed050000"
+   "zh_hex": "15e90fe7ed0501e6c1e57be8a5ec7d0909e7ed050000"
   },
   {
    "jp_offset": "0x26d5",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "ν高达可不是摆设！！{00}上了！！",
-   "zh_hex": "15e7e4e793ec68e8e2e7f7eab2e3fdec4be7ede7ed00e7f5e817e7ede7ed0000"
+   "zh_hex": "15e7e4e793ec68e8e2e7f7eab4e3fdec4be7ede7ed00e7f5e817e7ede7ed0000"
   },
   {
    "jp_offset": "0x271d",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "好嘞！{00}上了、你们两个！！",
-   "zh_hex": "15e96ce2ece7ed00e7f5e81702e84ce831e217e7fee7ede7ed0000"
+   "zh_hex": "15e96de2ece7ed00e7f5e81702e84ce831e217e7fee7ede7ed0000"
   },
   {
    "jp_offset": "0x274f",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "难得的决战、{00}不耍帅一把怎么行！！",
-   "zh_hex": "15ec90e9f7ebb5e882ea300200e7f7e567e35b87ea43e385e80bec3ce7ede7ed0000"
+   "zh_hex": "15ec90e9f8ebb5e882ea310200e7f7e567e35b87ea44e385e80bec3ce7ede7ed0000"
   },
   {
    "jp_offset": "0x27b7",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "这种战斗……{00}我这就让它结束！！",
-   "zh_hex": "15e6c0ebeeea30ea9a090900ea2ee6c0e9abe631e988ec1eead4e7ede7ed0000"
+   "zh_hex": "15e6c1ebeeea31ea9c090900ea2fe6c1e9ace632e989ec1eead6e7ede7ed0000"
   },
   {
    "jp_offset": "0x27f2",
    "jp_len": 36,
    "kind": "dialogue",
    "zh_text": "也许正如你们所说、人类愚蠢、{00}是无可救药的存在……",
-   "zh_hex": "15e811e637eb0be96de84ce831ea33e64a02b4ec10ea20e60d0200eab2eaa7e8e2ea8eec37ebb5e983e93509090000"
+   "zh_hex": "15e811e638eb0de96ee84ce831ea34e64b02b4ec10ea21e60e0200eab4eaa9e8e2ea90ec37ebb5e984e93509090000"
   },
   {
    "jp_offset": "0x2816",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "但是啊、就算是这样的人类、{00}也有好人、也有坏人",
-   "zh_hex": "15e842eab2e2db02e9abec0beab2e6c0eae9ebb5b4ec100200e811eac2e96cb402e811eac2e93bb40000"
+   "zh_hex": "15e842eab4e2db02e9acec0beab4e6c1eaebebb5b4ec100200e811eac4e96db402e811eac4e93bb40000"
   },
   {
    "jp_offset": "0x2834",
    "jp_len": 34,
    "kind": "dialogue",
    "zh_text": "只看到人类坏的一面就要毁灭、{00}这种事怎么能容忍！",
-   "zh_hex": "15e8dfebc1e89bb4ec10e93bebb587ec91e9abec41eb18eb620200e6c0ebeee819e385e80bec2de997e37fe7ed0000"
+   "zh_hex": "15e8dfebc1e89bb4ec10e93bebb587ec91e9acec41eb1aeb620200e6c1ebeee819e385e80bec2de998e37fe7ed0000"
   },
   {
    "jp_offset": "0x2856",
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "上吧、西格！{01}蜜安！！",
-   "zh_hex": "15e7f5e8f602ec40eaece7ed01e605e98be7ede7ed0000"
+   "zh_hex": "15e7f5e8f602ec40eaeee7ed01e606e98ce7ede7ed0000"
   },
   {
    "jp_offset": "0x2886",
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "好！！",
-   "zh_hex": "15e96ce7ede7ed0000"
+   "zh_hex": "15e96de7ede7ed0000"
   },
   {
    "jp_offset": "0x28ae",
    "jp_len": 8,
    "kind": "dialogue",
    "zh_text": "交给我吧！！",
-   "zh_hex": "15e22dec1fea2ee8f6e7ede7ed0000"
+   "zh_hex": "15e22dec1fea2fe8f6e7ede7ed0000"
   },
   {
    "jp_offset": "0x28db",
    "jp_len": 10,
    "kind": "dialogue",
    "zh_text": "那是……！？",
-   "zh_hex": "15e6eceab20909e7ed050000"
+   "zh_hex": "15e6edeab40909e7ed050000"
   },
   {
    "jp_offset": "0x2917",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "这里是扎夫特、雅金·杜维防卫队！{00}是主天使号的巴基露露中佐吧！？",
-   "zh_hex": "15e6c0e6ffeab2ea37e961eb7c02e747e702e7e1ead2e53bec89e8c2ec88e7ed00eab2e807e95fe84fe8e6ebb5e9c5e945e755e755e801e846e8f6e7ed050000"
+   "zh_hex": "15e6c1e701eab4ea38e961eb7c02e748e703e7e1ead4e53bec89e8c2ec88e7ed00eab4e807e95fe84fe8e6ebb5e9c6e945e756e756e801e846e8f6e7ed050000"
   },
   {
    "jp_offset": "0x2933",
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "我们现在开始支援贵部！！",
-   "zh_hex": "15ea2ee831eb8ce935e9e2e974ea86ea76e672ec77e7ede7ed0000"
+   "zh_hex": "15ea2fe831eb8ce935e9e3e975ea88ea77e673ec77e7ede7ed0000"
   },
   {
    "jp_offset": "0x296b",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "不能只让扎夫特去战斗！{00}我们也参战！",
-   "zh_hex": "15e7f7ec2de8dfe631ea37e961eb7ce8cfea30ea9ae7ed00ea2ee831e811e8d0ea30e7ed0000"
+   "zh_hex": "15e7f7ec2de8dfe632ea38e961eb7ce8cfea31ea9ce7ed00ea2fe831e811e8d0ea31e7ed0000"
   },
   {
    "jp_offset": "0x29ae",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "好！{01}上了、你们两个！！",
-   "zh_hex": "15e96ce7ed01e7f5e81702e84ce831e217e7fee7ede7ed0000"
+   "zh_hex": "15e96de7ed01e7f5e81702e84ce831e217e7fee7ede7ed0000"
   },
   {
    "jp_offset": "0x29d9",
@@ -729,126 +729,126 @@
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "无论如何都要{00}阻止创世纪发射！",
-   "zh_hex": "15eaa7e638e96de848e6f4ec4100e732eb0ae896e7faec18e8d5e9a1e7ed0000"
+   "zh_hex": "15eaa9e639e96ee848e6f5ec4100e733eb0ce896e7faec18e8d5e9a2e7ed0000"
   },
   {
    "jp_offset": "0x2a8c",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "现在不是自然人与调整者{00}互相争斗的时候！",
-   "zh_hex": "15eb8ce935e7f7eab2e5a2eb6eb4e7f8ec54ea97e56500e22bebbde818ea9aebb5eaaae85de7ed0000"
+   "zh_hex": "15eb8ce935e7f7eab4e5a2eb6eb4e7f8ec54ea99e56500e22bebbde818ea9cebb5eaace85de7ed0000"
   },
   {
    "jp_offset": "0x2ac4",
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "全舰、向雅金·杜维进击！",
-   "zh_hex": "15e86eec3102e8efe747e702e7e1ead2e53bec6ee88ee7ed0000"
+   "zh_hex": "15e86eec3102e8efe748e703e7e1ead4e53bec6ee88ee7ed0000"
   },
   {
    "jp_offset": "0x2ad3",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "把攻占创世纪的敌方部队{00}给我清除掉！！",
-   "zh_hex": "15ea43ea89e29fe896e7faec18ebb5ea8deaa2ec77ec8800ec1fea2ee47be73aea6be7ede7ed0000"
+   "zh_text": "把攀上创世纪的敌方部队{00}给我清除掉！！",
+   "zh_hex": "15ea44ea86e7f5e896e7faec18ebb5ea8feaa4ec77ec8800ec1fea2fe47be73bea6ce7ede7ed0000"
   },
   {
    "jp_offset": "0x2b2d",
    "jp_len": 8,
    "kind": "dialogue",
    "zh_text": "迪安娜大人！",
-   "zh_hex": "15e6c5e98be978e95eb4e7ed0000"
+   "zh_hex": "15e6c6e98ce979e95eb4e7ed0000"
   },
   {
    "jp_offset": "0x2b35",
    "jp_len": 21,
    "kind": "dialogue",
    "zh_text": "迪安娜回归军全舰、{00}已就位！",
-   "zh_hex": "15e6c5e98be9788ce9ece87de86eec310200e9c4e9abe843e7ed0000"
+   "zh_hex": "15e6c6e98ce9798ce9ede87de86eec310200e9c5e9ace843e7ed0000"
   },
   {
    "jp_offset": "0x2b6b",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "很好！{00}那么、迪安娜回归军、全军出击！",
-   "zh_hex": "15e37be96ce7ed00e6ece80b02e6c5e98be9788ce9ece87d02e86ee87de88de88ee7ed0000"
+   "zh_hex": "15e37be96de7ed00e6ede80b02e6c6e98ce9798ce9ede87d02e86ee87de88de88ee7ed0000"
   },
   {
    "jp_offset": "0x2ba2",
    "jp_len": 9,
    "kind": "dialogue",
    "zh_text": "……是！！",
-   "zh_hex": "150909eab2e7ede7ed0000"
+   "zh_hex": "150909eab4e7ede7ed0000"
   },
   {
    "jp_offset": "0x2bc2",
    "jp_len": 35,
    "kind": "dialogue",
    "zh_text": "看来人类并不像你们断定的{00}那样愚蠢！",
-   "zh_hex": "15ebc1ead6b4ec10e9d6e7f7e863e84ce831ea9fe990ebb500e6eceae9ea20e60de7ed0000"
+   "zh_hex": "15ebc1ead8b4ec10e9d7e7f7e863e84ce831eaa1e991ebb500e6edeaebea21e60ee7ed0000"
   },
   {
    "jp_offset": "0x2bef",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "好、现在正是胜机！{00}各员、转入总攻！！",
-   "zh_hex": "15e96c02eb8ce935eb0beab2e588eacce7ed00e8e9e8fb02ec62e86dea0aea89e7ede7ed0000"
+   "zh_hex": "15e96d02eb8ce935eb0deab4e588eacee7ed00e8e9e8fb02ec62e86dea0bea8be7ede7ed0000"
   },
   {
    "jp_offset": "0x2c2c",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "就算打倒我、{00}也阻止不了创世纪的发射！",
-   "zh_hex": "15e9abec0bea3ae85cea2e0200e811e732eb0ae7f7e817e896e7faec18ebb5e8d5e9a1e7ed0000"
+   "zh_hex": "15e9acec0bea3be85cea2f0200e811e733eb0ce7f7e817e896e7faec18ebb5e8d5e9a2e7ed0000"
   },
   {
    "jp_offset": "0x2c45",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "就算我不动手、{00}军团她们也会完成！！",
-   "zh_hex": "15e9abec0bea2ee7f7e8a9ea360200e87de92ee318e831e811e83be98cea2de7ede7ed0000"
+   "zh_hex": "15e9acec0bea2fe7f7e8a9ea370200e87de92ee318e831e811e83be98dea2ee7ede7ed0000"
   },
   {
    "jp_offset": "0x2c68",
    "jp_len": 40,
    "kind": "dialogue",
    "zh_text": "不！{01}就算她们不动手！{00}人心之暗也必将吞噬人类自身！！",
-   "zh_hex": "15e7f7e7ed01e9abec0be318e831e7f7e8a9ea36e7ed00b4e9fbe80deabce811e9fce9a2e2b3e928b4ec10e5a2ec61e7ede7ed0000"
+   "zh_hex": "15e7f7e7ed01e9acec0be318e831e7f7e8a9ea37e7ed00b4e9fce80deabee811e9fde9a3e2b3e928b4ec10e5a2ec61e7ede7ed0000"
   },
   {
    "jp_offset": "0x2cab",
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "人！{00}人不是那样的……！！",
-   "zh_hex": "15b4e7ed00b4e7f7eab2e6eceae9ebb50909e7ede7ed0000"
+   "zh_hex": "15b4e7ed00b4e7f7eab4e6edeaebebb50909e7ede7ed0000"
   },
   {
    "jp_offset": "0x2cd9",
    "jp_len": 36,
    "kind": "dialogue",
    "zh_text": "哈哈哈！{01}你在说什么！！{00}你的力量不也是人类之业的产物吗！",
-   "zh_hex": "15e90ae90ae90ae7ed01e84ce935e64ae231e80be7ede7ed00e84cebb5e8a5ec7de7f7e811eab2b4ec10e80de7fbebb5e820eb7ae8f2e7ed0000"
+   "zh_hex": "15e90ae90ae90ae7ed01e84ce935e64be231e80be7ede7ed00e84cebb5e8a5ec7de7f7e811eab4b4ec10e80de7fbebb5e820eb7ae8f2e7ed0000"
   },
   {
    "jp_offset": "0x2cfd",
    "jp_len": 39,
    "kind": "dialogue",
    "zh_text": "超越人类、甚至超越调整者的力量！{00}只要知道了、谁都会希望能像你一样！",
-   "zh_hex": "15ec5ce689b4ec1002e4c2e5a4ec5ce689ec54ea97e565ebb5e8a5ec7de7ed00e8dfec41ebcfe6e1e81702e64fe6f4e83be9c9eac4ec2de863e84c87eae9e7ed0000"
+   "zh_hex": "15ec5ce68ab4ec1002e4c2e5a4ec5ce68aec54ea99e565ebb5e8a5ec7de7ed00e8dfec41ebcfe6e2e81702e650e6f5e83be9caeac6ec2de863e84c87eaebe7ed0000"
   },
   {
    "jp_offset": "0x2d3f",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "我、我……！！",
-   "zh_hex": "15ea2e02ea2e0909e7ede7ed0000"
+   "zh_hex": "15ea2f02ea2f0909e7ede7ed0000"
   },
   {
    "jp_offset": "0x2d6c",
    "jp_len": 39,
    "kind": "dialogue",
    "zh_text": "那样的你却在宣扬虚假的希望！{00}所以不可饶恕！{01}连你的存在也是！！",
-   "zh_hex": "15e6eceae9ebb5e84ce2a2e935e335e3bfec3ae860ebb5e9c9eac4e7ed00ea33e830e7f7e8e2e779e38fe7ed01e6c2e84cebb5e983e935e811eab2e7ede7ed0000"
+   "zh_hex": "15e6edeaebebb5e84ce2a2e935e335e3bfec3ae860ebb5e9caeac6e7ed00ea34e830e7f7e8e2e779e38fe7ed01e6c3e84cebb5e984e935e811eab4e7ede7ed0000"
   },
   {
    "jp_offset": "0x2db8",
@@ -862,14 +862,14 @@
    "jp_len": 18,
    "kind": "dialogue",
    "zh_text": "我的存在并不只有力量！！",
-   "zh_hex": "15ea2eebb5e983e935e9d6e7f7e8dfeac2e8a5ec7de7ede7ed0000"
+   "zh_hex": "15ea2febb5e984e935e9d7e7f7e8dfeac4e8a5ec7de7ede7ed0000"
   },
   {
    "jp_offset": "0x2e26",
    "jp_len": 13,
    "kind": "dialogue",
    "zh_text": "这种事谁会懂！？",
-   "zh_hex": "15e6c0ebeee819e64fe83be3b0e7ed050000"
+   "zh_hex": "15e6c1ebeee819e650e83be3b0e7ed050000"
   },
   {
    "jp_offset": "0x2e62",
@@ -883,7 +883,7 @@
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "谁都不会懂的！！",
-   "zh_hex": "15e64fe6f4e7f7e83be3b0ebb5e7ede7ed0000"
+   "zh_hex": "15e650e6f5e7f7e83be3b0ebb5e7ede7ed0000"
   },
   {
    "jp_offset": "0x2eab",
@@ -897,35 +897,35 @@
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "即便如此！{01}我……！！",
-   "zh_hex": "15e8c5e854e96deb0ce7ed01ea2e0909e7ede7ed0000"
+   "zh_hex": "15e8c5e854e96eeb0ee7ed01ea2f0909e7ede7ed0000"
   },
   {
    "jp_offset": "0x2efc",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "我也有想要守护的世界！！",
-   "zh_hex": "15ea2ee811eac2e3a4ec41e98aea49ebb5e7faeba6e7ede7ed0000"
+   "zh_hex": "15ea2fe811eac4e3a4ec41e98bea4aebb5e7faeba6e7ede7ed0000"
   },
   {
    "jp_offset": "0x2f3c",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "基拉·大和……！！",
-   "zh_hex": "15e945ea4ee7e1e95ee9020909e7ede7ed0000"
+   "zh_hex": "15e945ea4fe7e1e95ee9020909e7ede7ed0000"
   },
   {
    "jp_offset": "0x2f77",
    "jp_len": 26,
    "kind": "dialogue",
    "zh_text": "说什么人心里只有黑暗……{00}才不是那样",
-   "zh_hex": "15e64ae231e80bb4e9fbe6ffe8dfeac2ec9ceabc090900e3bbe7f7eab2e6eceae90000"
+   "zh_hex": "15e64be231e80bb4e9fce701e8dfeac4ec9ceabe090900e3bbe7f7eab4e6edeaeb0000"
   },
   {
    "jp_offset": "0x2f91",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "要是你也能看看{00}人心黑暗以外的东西……",
-   "zh_hex": "15ec41eab2e84ce811ec2debc1ebc100b4e9fbec9ceabce830e95bebb5e7fcec4009090000"
+   "zh_hex": "15ec41eab4e84ce811ec2debc1ebc100b4e9fcec9ceabee830e95bebb5e7fcec4009090000"
   },
   {
    "jp_offset": "0x2fd8",
@@ -939,49 +939,49 @@
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "什么……新的敌人吗！？",
-   "zh_hex": "15e231e80b0909eaa1ebb5ea8db4e8f2e7ed050000"
+   "zh_hex": "15e231e80b0909eaa3ebb5ea8fb4e8f2e7ed050000"
   },
   {
    "jp_offset": "0x3037",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "那个对我们而言独一无二、{00}如同父亲一般的人……",
-   "zh_hex": "15e6ece7fee99eea2ee831e566e62beb8287eaa7e81a0200e96de8ece4a3e82587e5aaebb5b409090000"
+   "zh_hex": "15e6ede7fee99fea2fe831e566e62ceb8287eaa9e81a0200e96ee8ece4a3e82587e5aaebb5b409090000"
   },
   {
    "jp_offset": "0x3054",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "现在连劳也……！！",
-   "zh_hex": "15eb8ce935e6c2e8ade8110909e7ede7ed0000"
+   "zh_hex": "15eb8ce935e6c3e8ade8110909e7ede7ed0000"
   },
   {
    "jp_offset": "0x3064",
    "jp_len": 26,
    "kind": "dialogue",
    "zh_text": "你们总是{00}夺走我们珍视的人！！",
-   "zh_hex": "15e84ce831ea0aeab200e964e685ea2ee831eb91e626ebb5b4e7ede7ed0000"
+   "zh_hex": "15e84ce831ea0beab400e964e686ea2fe831eb91e627ebb5b4e7ede7ed0000"
   },
   {
    "jp_offset": "0x30a3",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "敌人的首领{00}终于现身了吗……！",
-   "zh_hex": "15ea8db4ebb5e77de76800e531e81beb8cec61e817e8f20909e7ed0000"
+   "zh_hex": "15ea8fb4ebb5e77de76900e531e81beb8cec61e817e8f20909e7ed0000"
   },
   {
    "jp_offset": "0x30e5",
    "jp_len": 13,
    "kind": "dialogue",
    "zh_text": "小心、要来了！",
-   "zh_hex": "15e9a5e9fb02ec41ead6e817e7ed0000"
+   "zh_hex": "15e9a6e9fc02ec41ead8e817e7ed0000"
   },
   {
    "jp_offset": "0x3117",
    "jp_len": 23,
    "kind": "dialogue",
    "zh_text": "就算打倒我、{00}也阻止不了创世纪！！",
-   "zh_hex": "15e9abec0bea3ae85cea2e0200e811e732eb0ae7f7e817e896e7faec18e7ede7ed0000"
+   "zh_hex": "15e9acec0bea3be85cea2f0200e811e733eb0ce7f7e817e896e7faec18e7ede7ed0000"
   },
   {
    "jp_offset": "0x312e",
@@ -995,63 +995,63 @@
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "不、就算阻止了她们、{00}也阻止不了人类的灭亡！",
-   "zh_hex": "15e7f702e9abec0be732eb0ae817e318e8310200e811e732eb0ae7f7e817b4ec10ebb5eb62e81fe7ed0000"
+   "zh_hex": "15e7f702e9acec0be733eb0ce817e318e8310200e811e733eb0ce7f7e817b4ec10ebb5eb62e81fe7ed0000"
   },
   {
    "jp_offset": "0x3158",
    "jp_len": 32,
    "kind": "dialogue",
    "zh_text": "因为人类迟早会被自身的黑暗吞噬、{00}注定走向灭亡！",
-   "zh_hex": "15e92de806b4ec10e6c3e416e83be619e5a2ec61ebb5ec9ceabce2b3e9280200e46ae990e685e8efeb62e81fe7ed0000"
+   "zh_hex": "15e92de806b4ec10e6c4e416e83be61ae5a2ec61ebb5ec9ceabee2b3e9280200e46ae991e686e8efeb62e81fe7ed0000"
   },
   {
    "jp_offset": "0x319d",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "那只是你的歪理！{00}劳·鲁·克鲁泽！！",
-   "zh_hex": "15e6ece8dfeab2e84cebb5e44ee4bee7ed00e8ade7e1e79be7e1e86ce79beb35e7ede7ed0000"
+   "zh_hex": "15e6ede8dfeab4e84cebb5e44ee4bee7ed00e8ade7e1e79be7e1e86ce79beb37e7ede7ed0000"
   },
   {
    "jp_offset": "0x31db",
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "没错！",
-   "zh_hex": "15eb2de71ae7ed0000"
+   "zh_hex": "15eb2fe71be7ed0000"
   },
   {
    "jp_offset": "0x31e2",
    "jp_len": 37,
    "kind": "dialogue",
    "zh_text": "人类这玩意儿、可没你想的那么{00}愚蠢、也没那么无可救药！",
-   "zh_hex": "15b4ec10e6c0e4bcea1fe86602e8e2eb2de84ce3a4ebb5e6ece80b00ea20e60d02e811eb2de6ece80beaa7e8e2ea8eec37e7ed0000"
+   "zh_hex": "15b4ec10e6c1e4bcea20e86602e8e2eb2fe84ce3a4ebb5e6ede80b00ea21e60e02e811eb2fe6ede80beaa9e8e2ea90ec37e7ed0000"
   },
   {
    "jp_offset": "0x3207",
    "jp_len": 36,
    "kind": "dialogue",
    "zh_text": "曾经是敌人的我们{00}现在能这样携手合作、就是最好的证明！",
-   "zh_hex": "15e426ec1deab2ea8db4ebb5ea2ee83100eb8ce935ec2de6c0eae9ea79ea36e8eae84b02e9abeab2eac0e96cebb5ec4ceaaee7ed0000"
+   "zh_hex": "15e426ec1deab4ea8fb4ebb5ea2fe83100eb8ce935ec2de6c1eaebea7aea37e8eae84b02e9aceab4eac2e96debb5ec4ceab0e7ed0000"
   },
   {
    "jp_offset": "0x3250",
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "人类或许确实是愚蠢的存在",
-   "zh_hex": "15b4ec10ea2fe637ebd9e992eab2ea20e60debb5e983e9350000"
+   "zh_hex": "15b4ec10ea30e638ebd9e993eab4ea21e60eebb5e984e9350000"
   },
   {
    "jp_offset": "0x3263",
    "jp_len": 38,
    "kind": "dialogue",
    "zh_text": "但同时、我也确信{00}人类拥有克服自身黑暗的坚强",
-   "zh_hex": "15e842e8eceaaa02ea2ee811ebd9e85700b4ec10e3dbeac2e86ce429e5a2ec61ec9ceabcebb5e93ee9eb0000"
+   "zh_hex": "15e842e8eceaac02ea2fe811ebd9e85700b4ec10e3dbeac4e86ce429e5a2ec61ec9ceabeebb5e93ee9ec0000"
   },
   {
    "jp_offset": "0x32ae",
    "jp_len": 33,
    "kind": "dialogue",
    "zh_text": "只看得见人心黑暗的你、{00}输了、劳·鲁·克鲁泽",
-   "zh_hex": "15e8dfebc1e9f7e624b4e9fbec9ceabcebb5e84c0200e6b1e81702e8ade7e1e79be7e1e86ce79beb350000"
+   "zh_hex": "15e8dfebc1e9f8e625b4e9fcec9ceabeebb5e84c0200e6b2e81702e8ade7e1e79be7e1e86ce79beb370000"
   },
   {
    "jp_offset": "0x32cf",
@@ -1065,14 +1065,14 @@
    "jp_len": 35,
    "kind": "dialogue",
    "zh_text": "哼……你们说的那些话……{00}可要好好……记住别忘了……",
-   "zh_hex": "15e2d40909e84ce831e64aebb5e6ece81ee642090900e8e2ec41e96ce96c0909ec4ae845e899e381e81709090000"
+   "zh_hex": "15e2d40909e84ce831e64bebb5e6ede81ee643090900e8e2ec41e96de96d0909ec4ae845e899e381e81709090000"
   },
   {
    "jp_offset": "0x332d",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "究竟谁才是对的……{00}总有一天、会揭晓……",
-   "zh_hex": "15ebf7e50ce64fe3bbeab2e99eebb5090900ea0aeac287e95f02e83be3f5e42009090000"
+   "zh_hex": "15ebf7e50ce650e3bbeab4e99febb5090900ea0beac487e95f02e83be3f5e42009090000"
   },
   {
    "jp_offset": "0x336a",
@@ -1093,56 +1093,56 @@
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "我们……为什么会……！！",
-   "zh_hex": "15ea2ee8310909e806e231e80be83b0909e7ede7ed0000"
+   "zh_hex": "15ea2fe8310909e806e231e80be83b0909e7ede7ed0000"
   },
   {
    "jp_offset": "0x33bd",
    "jp_len": 38,
    "kind": "dialogue",
    "zh_text": "我们只是想让父亲大人和劳{00}高兴而已啊……！",
-   "zh_hex": "15ea2ee831e8dfeab2e3a4e631e4a3e825e95eb4e902e8ad00e793e873e566e9c4e2db0909e7ed0000"
+   "zh_hex": "15ea2fe831e8dfeab4e3a4e632e4a3e825e95eb4e902e8ad00e793e873e566e9c5e2db0909e7ed0000"
   },
   {
    "jp_offset": "0x3411",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "即便如此、也没有理由{00}把其他所有人都毁灭",
-   "zh_hex": "15e8c5e854e96deb0c02e811eb2deac2e4beeba000ea43e875e82dea33eac2b4e6f4eb18eb620000"
+   "zh_hex": "15e8c5e854e96eeb0e02e811eb2feac4e4beeba000ea44e875e82dea34eac4b4e6f5eb1aeb620000"
   },
   {
    "jp_offset": "0x342f",
    "jp_len": 32,
    "kind": "dialogue",
    "zh_text": "人去审判人……{00}你们从一开始就错了",
-   "zh_hex": "15b4e8cfe333e283b4090900e84ce831e82a87e9e2e974e9abe71ae817000000"
+   "zh_hex": "15b4e8cfe333e283b4090900e84ce831e82a87e9e3e975e9ace71be817000000"
   },
   {
    "jp_offset": "0x347d",
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "我、我们……是人……？",
-   "zh_hex": "15ea2e02ea2ee8310909eab2b40909050000"
+   "zh_hex": "15ea2f02ea2fe8310909eab4b40909050000"
   },
   {
    "jp_offset": "0x34a7",
    "jp_len": 35,
    "kind": "dialogue",
    "zh_text": "不论出身如何、只要怀有{00}作为人活下去的意志、那就是人",
-   "zh_hex": "15e7f7e638e88dec61e96de84802e8dfec41ea03eac200e84be806b4eb3ae7f6e8cfebb5ea1fe9fe02e6ece9abeab2b40000"
+   "zh_hex": "15e7f7e639e88dec61e96ee84802e8dfec41ea04eac400e84be806b4eb3ce7f6e8cfebb5ea20e9ff02e6ede9aceab4b40000"
   },
   {
    "jp_offset": "0x34ca",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "要是你们{00}能明白这一点就好了……",
-   "zh_hex": "15ec41eab2e84ce83100ec2deaaeebb2e6c087eb6ae9abe96ce81709090000"
+   "zh_hex": "15ec41eab4e84ce83100ec2deab0ebb2e6c187eb6ae9ace96de81709090000"
   },
   {
    "jp_offset": "0x3512",
    "jp_len": 18,
    "kind": "dialogue",
    "zh_text": "啊……{00}我、我们……是……",
-   "zh_hex": "15e2db090900ea2e02ea2ee8310909eab209090000"
+   "zh_hex": "15e2db090900ea2f02ea2fe8310909eab409090000"
   },
   {
    "jp_offset": "0x3549",
@@ -1163,70 +1163,70 @@
    "jp_len": 18,
    "kind": "dialogue",
    "zh_text": "你这家伙！{00}劳·鲁·克鲁泽！？",
-   "zh_hex": "15e84ce6c0e996e83ae7ed00e8ade7e1e79be7e1e86ce79beb35e7ed050000"
+   "zh_hex": "15e84ce6c1e997e83ae7ed00e8ade7e1e79be7e1e86ce79beb37e7ed050000"
   },
   {
    "jp_offset": "0x35d9",
    "jp_len": 21,
    "kind": "dialogue",
    "zh_text": "我说过了吧！{00}创世纪是阻止不了的！！",
-   "zh_hex": "15ea2ee64aec69e817e8f6e7ed00e896e7faec18eab2e732eb0ae7f7e817ebb5e7ede7ed0000"
+   "zh_hex": "15ea2fe64bec69e817e8f6e7ed00e896e7faec18eab4e733eb0ce7f7e817ebb5e7ede7ed0000"
   },
   {
    "jp_offset": "0x3609",
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "难道！？",
-   "zh_hex": "15ec90e6e1e7ed050000"
+   "zh_hex": "15ec90e6e2e7ed050000"
   },
   {
    "jp_offset": "0x3638",
    "jp_len": 35,
    "kind": "dialogue",
    "zh_text": "没错！{01}皇帝被击破、{00}就会连动触发创世纪发射！",
-   "zh_hex": "15eb2de71ae7ed01ebb6e9cde619e88eebd80200e9abe83be6c2e8a9e62ae8d5e896e7faec18e8d5e9a1e7ed0000"
+   "zh_hex": "15eb2fe71be7ed01ebb6e9cee61ae88eebd80200e9ace83be6c3e8a9e62be8d5e896e7faec18e8d5e9a2e7ed0000"
   },
   {
    "jp_offset": "0x365b",
    "jp_len": 33,
    "kind": "dialogue",
    "zh_text": "闪光很快就会击中大地、{00}地球将沦为死亡的荒野！！",
-   "zh_hex": "15ec85e86be37be383e9abe83be88ee801e95ee9370200e937eb94e9a2e460e806eb10e81febb5e5cae701e7ede7ed0000"
+   "zh_hex": "15ec85e86be37be383e9ace83be88ee801e95ee9370200e937eb94e9a3e460e806eb12e81febb5e5cae702e7ede7ed0000"
   },
   {
    "jp_offset": "0x367c",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "然后、完成使命的创世纪会自爆、{00}你们也……",
-   "zh_hex": "15eb6ee8ee02e98cea2de84fe901ebb5e896e7faec18e83be5a2eb720200e84ce831e81109090000"
+   "zh_hex": "15eb6ee8ee02e98dea2ee84fe901ebb5e896e7faec18e83be5a2eb720200e84ce831e81109090000"
   },
   {
    "jp_offset": "0x36af",
    "jp_len": 20,
    "kind": "dialogue",
    "zh_text": "劳·鲁·克鲁泽！{00}你这家伙……！！",
-   "zh_hex": "15e8ade7e1e79be7e1e86ce79beb35e7ed00e84ce6c0e996e83a0909e7ede7ed0000"
+   "zh_hex": "15e8ade7e1e79be7e1e86ce79beb37e7ed00e84ce6c1e997e83a0909e7ede7ed0000"
   },
   {
    "jp_offset": "0x36eb",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "已经阻止不了了！",
-   "zh_hex": "15e9c4ec1de732eb0ae7f7e817e817e7ed0000"
+   "zh_hex": "15e9c5ec1de733eb0ce7f7e817e817e7ed0000"
   },
   {
    "jp_offset": "0x36f7",
    "jp_len": 9,
    "kind": "dialogue",
    "zh_text": "谁都……",
-   "zh_hex": "15e64fe6f409090000"
+   "zh_hex": "15e650e6f509090000"
   },
   {
    "jp_offset": "0x3725",
    "jp_len": 10,
    "kind": "dialogue",
    "zh_text": "巴基露露舰长……！",
-   "zh_hex": "15e9c5e945e755e755ec31e7230909e7ed0000"
+   "zh_hex": "15e9c6e945e756e756ec31e7240909e7ed0000"
   },
   {
    "jp_offset": "0x374a",
@@ -1240,91 +1240,91 @@
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "阿斯兰！？",
-   "zh_hex": "15e733eaa0e870e7ed050000"
+   "zh_hex": "15e734eaa2e870e7ed050000"
   },
   {
    "jp_offset": "0x37d0",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "大家先撤离！{00}我去阻止创世纪发射！！",
-   "zh_hex": "15e95ee996e86aea81ebeae7ed00ea2ee8cfe732eb0ae896e7faec18e8d5e9a1e7ede7ed0000"
+   "zh_hex": "15e95ee997e86aea82ebeae7ed00ea2fe8cfe733eb0ce896e7faec18e8d5e9a2e7ede7ed0000"
   },
   {
    "jp_offset": "0x3809",
    "jp_len": 10,
    "kind": "dialogue",
    "zh_text": "阿斯兰·萨拉！？",
-   "zh_hex": "15e733eaa0e870e7e1e5deea4ee7ed050000"
+   "zh_hex": "15e734eaa2e870e7e1e5deea4fe7ed050000"
   },
   {
    "jp_offset": "0x382e",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "因为造出这种东西的{00}是我父亲……！",
-   "zh_hex": "15e92de806ec74e88de6c0ebeee7fcec40ebb500eab2ea2ee4a3e8250909e7ed0000"
+   "zh_hex": "15e92de806ec74e88de6c1ebeee7fcec40ebb500eab4ea2fe4a3e8250909e7ed0000"
   },
   {
    "jp_offset": "0x3849",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "拜托了、巴基露露舰长！{00}让我去吧！",
-   "zh_hex": "15ea4fea3ce81702e9c5e945e755e755ec31e723e7ed00e631ea2ee8cfe8f6e7ed0000"
+   "zh_hex": "15ea50ea3de81702e9c6e945e756e756ec31e724e7ed00e632ea2fe8cfe8f6e7ed0000"
   },
   {
    "jp_offset": "0x3895",
    "jp_len": 10,
    "kind": "dialogue",
    "zh_text": "……好吧",
-   "zh_hex": "150909e96ce8f6000000"
+   "zh_hex": "150909e96de8f6000000"
   },
   {
    "jp_offset": "0x389f",
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "但是……",
-   "zh_hex": "15e842eab209090000"
+   "zh_hex": "15e842eab409090000"
   },
   {
    "jp_offset": "0x38c7",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "我知道！{00}我不会白白送命的！",
-   "zh_hex": "15ea2eebcfe6e1e7ed00ea2ee7f7e83bebb2ebb2e6cce901ebb5e7ed0000"
+   "zh_hex": "15ea2febcfe6e2e7ed00ea2fe7f7e83bebb2ebb2e6cde901ebb5e7ed0000"
   },
   {
    "jp_offset": "0x3904",
    "jp_len": 8,
    "kind": "dialogue",
    "zh_text": "阿斯兰……！",
-   "zh_hex": "15e733eaa0e8700909e7ed0000"
+   "zh_hex": "15e734eaa2e8700909e7ed0000"
   },
   {
    "jp_offset": "0x392e",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "放心吧、基拉·大和……{00}他一定会完成任务回来的",
-   "zh_hex": "15ea8ae9fbe8f602e945ea4ee7e1e95ee902090900e82d87e990e83be98cea2de834e8a88cead6ebb50000"
+   "zh_hex": "15ea8ce9fce8f602e945ea4fe7e1e95ee902090900e82d87e991e83be98dea2ee834e8a88cead8ebb50000"
   },
   {
    "jp_offset": "0x396c",
    "jp_len": 9,
    "kind": "dialogue",
    "zh_text": "巴基露露小姐……",
-   "zh_hex": "15e9c5e945e755e755e9a5e97509090000"
+   "zh_hex": "15e9c6e945e756e756e9a6e97609090000"
   },
   {
    "jp_offset": "0x399a",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "脱离创世纪！{00}全机、立即返回母舰！",
-   "zh_hex": "15ec2febeae896e7faec18e7ed00e86eeacc02ebfde8c5ec6c8ceb19ec31e7ed0000"
+   "zh_hex": "15ec2febeae896e7faec18e7ed00e86eeace02ebfde8c5ec6c8ceb1bec31e7ed0000"
   },
   {
    "jp_offset": "0x39e8",
    "jp_len": 18,
    "kind": "dialogue",
    "zh_text": "拜托！{00}一定要赶上啊……！！",
-   "zh_hex": "15ea4fea3ce7ed0087e990ec41e687e7f5e2db0909e7ede7ed0000"
+   "zh_hex": "15ea50ea3de7ed0087e991ec41e688e7f5e2db0909e7ede7ed0000"
   },
   {
    "jp_offset": "0x3a3a",
@@ -1345,28 +1345,28 @@
    "jp_len": 10,
    "kind": "dialogue",
    "zh_text": "你是……！？",
-   "zh_hex": "15e84ceab20909e7ed050000"
+   "zh_hex": "15e84ceab40909e7ed050000"
   },
   {
    "jp_offset": "0x3ad1",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "你没有必要去……{00}剩下的交给我",
-   "zh_hex": "15e84ceb2deac2e9fcec41e8cf090900e28ae7f6ebb5e22dec1fea2e0000"
+   "zh_hex": "15e84ceb2feac4e9fdec41e8cf090900e28ae7f6ebb5e22dec1fea2f0000"
   },
   {
    "jp_offset": "0x3af1",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "因为我做了{00}无法挽回的事……",
-   "zh_hex": "15e92de806ea2ee862e81700eaa7eb30e3e88cebb5e81909090000"
+   "zh_hex": "15e92de806ea2fe862e81700eaa9eb32e3e88cebb5e81909090000"
   },
   {
    "jp_offset": "0x3b16",
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "所以……",
-   "zh_hex": "15ea33e83009090000"
+   "zh_hex": "15ea34e83009090000"
   },
   {
    "jp_offset": "0x3b9c",
@@ -1380,77 +1380,77 @@
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "我不认为这样就能得到原谅、{00}但至少……",
-   "zh_hex": "15ea2ee7f7ec47e806e6c0eae9e9abec2de9f7e89be8cde6510200e842e5a4e9a609090000"
+   "zh_hex": "15ea2fe7f7ec47e806e6c1eaebe9acec2de9f8e89be8cde6520200e842e5a4e9a709090000"
   },
   {
    "jp_offset": "0x3c46",
    "jp_len": 21,
    "kind": "dialogue",
    "zh_text": "创、创世纪的爆炸、{00}已确认……",
-   "zh_hex": "15e89602e896e7faec18ebb5eb72eb690200e9c4ebd9ec4709090000"
+   "zh_hex": "15e89602e896e7faec18ebb5eb72eb690200e9c5ebd9ec4709090000"
   },
   {
    "jp_offset": "0x3c80",
    "jp_len": 11,
    "kind": "dialogue",
    "zh_text": "阿斯兰·萨拉呢！？",
-   "zh_hex": "15e733eaa0e870e7e1e5deea4ee2c4e7ed050000"
+   "zh_hex": "15e734eaa2e870e7e1e5deea4fe2c4e7ed050000"
   },
   {
    "jp_offset": "0x3cb0",
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "阿斯兰机……{00}有……反应！",
-   "zh_hex": "15e733eaa0e870eacc090900eac20909e8d4e9dae7ed0000"
+   "zh_hex": "15e734eaa2e870eace090900eac40909e8d4e9dbe7ed0000"
   },
   {
    "jp_offset": "0x3ce8",
    "jp_len": 9,
    "kind": "dialogue",
    "zh_text": "阿斯兰……！！",
-   "zh_hex": "15e733eaa0e8700909e7ede7ed0000"
+   "zh_hex": "15e734eaa2e8700909e7ede7ed0000"
   },
   {
    "jp_offset": "0x3d16",
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "阿斯兰·萨拉！{00}你成功了啊……",
-   "zh_hex": "15e733eaa0e870e7e1e5deea4ee7ed00e84cea2de8a6e817e2db09090000"
+   "zh_hex": "15e734eaa2e870e7e1e5deea4fe7ed00e84cea2ee8a6e817e2db09090000"
   },
   {
    "jp_offset": "0x3d62",
    "jp_len": 13,
    "kind": "dialogue",
    "zh_text": "……不、不是我",
-   "zh_hex": "150909e7f702e7f7eab2ea2e0000"
+   "zh_hex": "150909e7f702e7f7eab4ea2f0000"
   },
   {
    "jp_offset": "0x3d79",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "是那个叫诺玛的少女{00}阻止了创世纪",
-   "zh_hex": "15eab2e6ece7fee8e0e64deb8aebb5e9a6e96a00e732eb0ae817e896e7faec180000"
+   "zh_hex": "15eab4e6ede7fee8e0e64eeb8aebb5e9a7e96b00e733eb0ce817e896e7faec180000"
   },
   {
    "jp_offset": "0x3db6",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "什么！？{01}难道……",
-   "zh_hex": "15e231e80be7ed0501ec90e6e109090000"
+   "zh_hex": "15e231e80be7ed0501ec90e6e209090000"
   },
   {
    "jp_offset": "0x3de7",
    "jp_len": 28,
    "kind": "dialogue",
-   "zh_text": "那孩子在最后……{00}得到了身为人的心",
-   "zh_hex": "15e6ece32fe97fe935eac0e8ee090900e9f7e89be817ec61e806b4ebb5e9fb0000"
+   "zh_text": "那孩子在最后……{00}终于得到了一颗为人之心",
+   "zh_hex": "15e6ede32fe980e935eac2e8ee090900e531e81be9f8e89be81787e76ee806b4e80de9fc0000"
   },
   {
    "jp_offset": "0x3e3e",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "『在此通告扎夫特全体部队、{00}{01}以及联邦军全军』",
-   "zh_hex": "150ce935eb0cec73e2c0ea37e961eb7ce86ee847ec77ec88020001e830e8d1ec29ec76e87de86ee87d0d0000"
+   "zh_hex": "150ce935eb0eec73e2c0ea38e961eb7ce86ee847ec77ec88020001e830e8d1ec29ec76e87de86ee87d0d0000"
   },
   {
    "jp_offset": "0x3e64",
@@ -1464,133 +1464,133 @@
    "jp_len": 32,
    "kind": "dialogue",
    "zh_text": "『正为与地球联邦及月之民的{00}{01}停战协商进行准备』",
-   "zh_hex": "150ceb0be806e7f8e937eb94ec29ec76e8d1eac1e80deb1febb50001e25aea30e29ae2daec6eec3ce885e9580d0000"
+   "zh_hex": "150ceb0de806e7f8e937eb94ec29ec76e8d1eac3e80deb21ebb50001e25aea31e29ae2daec6eec3ce885e9580d0000"
   },
   {
    "jp_offset": "0x3ee8",
    "jp_len": 8,
    "kind": "dialogue",
    "zh_text": "扎夫特竟然……",
-   "zh_hex": "15ea37e961eb7ce50ceb6e09090000"
+   "zh_hex": "15ea38e961eb7ce50ceb6e09090000"
   },
   {
    "jp_offset": "0x3f15",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "看来是结束了啊、{00}这场战争也……",
-   "zh_hex": "15ebc1ead6eab2ec1eead4e817e2db0200e6c0e938ea30e818e81109090000"
+   "zh_hex": "15ebc1ead8eab4ec1eead6e817e2db0200e6c1e938ea31e818e81109090000"
   },
   {
    "jp_offset": "0x3f50",
    "jp_len": 11,
    "kind": "dialogue",
    "zh_text": "嗯……是啊",
-   "zh_hex": "15e2e90909eab2e2db0000"
+   "zh_hex": "15e2e90909eab4e2db0000"
   },
   {
    "jp_offset": "0x3f65",
    "jp_len": 11,
    "kind": "dialogue",
    "zh_text": "这下……总算……",
-   "zh_hex": "15e6c0e7f60909ea0aec0b09090000"
+   "zh_hex": "15e6c1e7f60909ea0bec0b09090000"
   },
   {
    "jp_offset": "0x3f91",
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "不管打倒多少……都是徒劳",
-   "zh_hex": "15e7f7ec0cea3ae85ce95de9a60909e6f4eab2e9f6e8ad0000"
+   "zh_hex": "15e7f7ec0cea3be85ce95de9a70909e6f5eab4e9f7e8ad0000"
   },
   {
    "jp_offset": "0x3fbd",
    "jp_len": 17,
    "kind": "dialogue",
-   "zh_text": "军团……既是无数、又是唯一",
-   "zh_hex": "15e87de92e0909e412eab2eaa7ea9502e2a9eab2e2d8870000"
+   "zh_text": "军团……虽为无数、实则为一",
+   "zh_hex": "15e87de92e0909e5f7e806eaa9ea9702e993e894e806870000"
   },
   {
    "jp_offset": "0x4000",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "即使缺了一部分、{00}军团这个存在也不会改变……",
-   "zh_hex": "15e8c5e84fec25e81787ec77e8920200e87de92ee6c0e7fee983e935e811e7f7e83bea88e8d709090000"
+   "zh_hex": "15e8c5e84fec25e81787ec77e8920200e87de92ee6c1e7fee984e935e811e7f7e83bea8ae8d709090000"
   },
   {
    "jp_offset": "0x403b",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "唔……全员、不许退缩！！",
-   "zh_hex": "15e90f0909e86ee8fb02e7f7e637ec70e54ae7ede7ed0000"
+   "zh_hex": "15e90f0909e86ee8fb02e7f7e638ec70e54ae7ede7ed0000"
   },
   {
    "jp_offset": "0x4055",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "就算数量再多、{00}敌人也不是无穷无尽的！",
-   "zh_hex": "15e9abec0bea95ec7de87be95d0200ea8db4e811e7f7eab2eaa7e507eaa7e9aeebb5e7ed0000"
+   "zh_hex": "15e9acec0bea97ec7de87be95d0200ea8fb4e811e7f7eab4eaa9e507eaa9e9afebb5e7ed0000"
   },
   {
    "jp_offset": "0x406e",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "我们一旦战败就没有退路了！{00}全员、奋战到底！！",
-   "zh_hex": "15ea2ee83187e413ea30ec57e9abeb2deac2ec70ec5fe817e7ed00e86ee8fb02e966ea30e89be9dbe7ede7ed0000"
+   "zh_hex": "15ea2fe83187e413ea31ec57e9aceb2feac4ec70ec5fe817e7ed00e86ee8fb02e966ea31e89be9dce7ede7ed0000"
   },
   {
    "jp_offset": "0xb122",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "唔……！{00}怎能在这种地方……！！",
-   "zh_hex": "15e90f0909e7ed00e385ec2de935e6c0ebeee937eaa20909e7ede7ed0000"
+   "zh_hex": "15e90f0909e7ed00e385ec2de935e6c1ebeee937eaa40909e7ede7ed0000"
   },
   {
    "jp_offset": "0xb462",
    "jp_len": 9,
    "kind": "dialogue",
    "zh_text": "可恶……！",
-   "zh_hex": "15e8e2ea130909e7ed0000"
+   "zh_hex": "15e8e2ea140909e7ed0000"
   },
   {
    "jp_offset": "0xb46b",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "你们不也是{00}人类的私欲所造出来的存在吗！？",
-   "zh_hex": "15e84ce831e7f7e811eab200b4ec10ebb5ebece449ea33ec74e88dead6ebb5e983e935e8f2e7ed050000"
+   "zh_hex": "15e84ce831e7f7e811eab400b4ec10ebb5ebece449ea34ec74e88dead8ebb5e984e935e8f2e7ed050000"
   },
   {
    "jp_offset": "0xb489",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "为什么要站在人类那边！！",
-   "zh_hex": "15e806e231e80bec41e50ae935b4ec10e6ecec67e7ede7ed0000"
+   "zh_hex": "15e806e231e80bec41e50ae935b4ec10e6edec67e7ede7ed0000"
   },
   {
    "jp_offset": "0xb4be",
    "jp_len": 31,
    "kind": "dialogue",
    "zh_text": "那又怎样、凭什么{00}就非得站在你这边啊！？",
-   "zh_hex": "15e6ece2a9e385eae902e88be231e80b00e9abe75ae9f7e50ae935e84ce6c0ec67e2dbe7ed050000"
+   "zh_hex": "15e6ede2a9e385eaeb02e88be231e80b00e9ace75be9f8e50ae935e84ce6c1ec67e2dbe7ed050000"
   },
   {
    "jp_offset": "0xb4f8",
    "jp_len": 35,
    "kind": "dialogue",
    "zh_text": "因为自己不正常就要毁灭世界、{00}这种想法……我看不顺眼",
-   "zh_hex": "15e92de806e5a2e9c3e7f7eb0bb3e9abec41eb18eb62e7faeba60200e6c0ebeee3a4eb300909ea2eebc1e7f7ec94ebc50000"
+   "zh_hex": "15e92de806e5a2e9c4e7f7eb0db3e9acec41eb1aeb62e7faeba60200e6c1ebeee3a4eb320909ea2febc1e7f7ec94ebc50000"
   },
   {
    "jp_offset": "0xb536",
    "jp_len": 9,
    "kind": "dialogue",
    "zh_text": "就是就是！！",
-   "zh_hex": "15e9abeab2e9abeab2e7ede7ed0000"
+   "zh_hex": "15e9aceab4e9aceab4e7ede7ed0000"
   },
   {
    "jp_offset": "0xb53f",
    "jp_len": 34,
    "kind": "dialogue",
    "zh_text": "帮你这种闹别扭的家伙、{00}我才不干呢！！",
-   "zh_hex": "15e9cfe84ce6c0ebeee729e899e3c0ebb5e996e83a0200ea2ee3bbe7f7e9d3e2c4e7ede7ed0000"
+   "zh_hex": "15e9d0e84ce6c1ebeee72ae899e3c0ebb5e997e83a0200ea2fe3bbe7f7e9d4e2c4e7ede7ed0000"
   },
   {
    "jp_offset": "0xb57c",
@@ -1604,7 +1604,7 @@
    "jp_len": 32,
    "kind": "dialogue",
    "zh_text": "克罗特、夏尼！！{00}一口气决胜负、把那家伙干掉！",
-   "zh_hex": "15e86ce54feb7c02e95ae9ade7ede7ed0087e8dbe458e882e588ec5602ea43e6ece996e83ae9d3ea6be7ed0000"
+   "zh_hex": "15e86ce54feb7c02e95ae9aee7ede7ed0087e8dbe458e882e588ec5602ea44e6ede997e83ae9d4ea6ce7ed0000"
   },
   {
    "jp_offset": "0xb5e1",
@@ -1618,35 +1618,35 @@
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "嘿嘿！{01}包在我身上！！",
-   "zh_hex": "15e2efe2efe7ed01e8b2e935ea2eec61e7f5e7ede7ed0000"
+   "zh_hex": "15e2efe2efe7ed01e8b2e935ea2fec61e7f5e7ede7ed0000"
   },
   {
    "jp_offset": "0xb63e",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "一个再也没有人必须战斗的{00}世界……",
-   "zh_hex": "1587e7fee87be811eb2deac2b4e9fce764ea30ea9aebb500e7faeba609090000"
+   "zh_hex": "1587e7fee87be811eb2feac4b4e9fde765ea31ea9cebb500e7faeba609090000"
   },
   {
    "jp_offset": "0xb654",
    "jp_len": 20,
    "kind": "dialogue",
    "zh_text": "去争取吧！{01}用我们自己的手！！",
-   "zh_hex": "15e8cfe818e8d6e8f6e7ed01eb9eea2ee831e5a2e9c3ebb5ea36e7ede7ed0000"
+   "zh_hex": "15e8cfe818e8d6e8f6e7ed01eb9eea2fe831e5a2e9c4ebb5ea37e7ede7ed0000"
   },
   {
    "jp_offset": "0xb68e",
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "嗯！{01}一起干吧、基拉！！",
-   "zh_hex": "15e2e9e7ed0187ec5be9d3e8f602e945ea4ee7ede7ed0000"
+   "zh_hex": "15e2e9e7ed0187ec5be9d4e8f602e945ea4fe7ede7ed0000"
   },
   {
    "jp_offset": "0xb6c2",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "让我们斩断吧……{00}憎恨与争斗的连锁！！",
-   "zh_hex": "15e631ea2ee831ea9eea9fe8f6090900ea26e390e7f8e818ea9aebb5e6c2ec7fe7ede7ed0000"
+   "zh_hex": "15e632ea2fe831eaa0eaa1e8f6090900ea27e390e7f8e818ea9cebb5e6c3ec7fe7ede7ed0000"
   },
   {
    "jp_offset": "0xb702",
@@ -1660,7 +1660,7 @@
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "直到刚才还在互相厮杀的{00}扎夫特和联邦竟然……！！",
-   "zh_hex": "15ebbce89be895e3bbec6de935e22bebbde2a8eacdebb500ea37e961eb7ce902ec29ec76e50ceb6e0909e7ede7ed0000"
+   "zh_hex": "15ebbce89be895e3bbec6de935e22bebbde2a8eacfebb500ea38e961eb7ce902ec29ec76e50ceb6e0909e7ede7ed0000"
   },
   {
    "jp_offset": "0xb745",
@@ -1674,231 +1674,231 @@
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "互为敌人的扎夫特和联邦、{00}为什么会来相助！？",
-   "zh_hex": "15e22be806ea8db4ebb5ea37e961eb7ce902ec29ec760200e806e231e80be83bead6ebbde8aae7ed050000"
+   "zh_hex": "15e22be806ea8fb4ebb5ea38e961eb7ce902ec29ec760200e806e231e80be83bead8ebbde8aae7ed050000"
   },
   {
    "jp_offset": "0xb77e",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "彼此对立的人{00}竟然携起手来……！？",
-   "zh_hex": "15e379eb0ce99eebfdebb5b400e50ceb6eea79ec5bea36ead60909e7ed050000"
+   "zh_hex": "15e379eb0ee99febfdebb5b400e50ceb6eea7aec5bea37ead80909e7ed050000"
   },
   {
    "jp_offset": "0xb794",
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "怎么会有这么荒唐的事……！",
-   "zh_hex": "15e385e80be83beac2e6c0e80be5cae2d6ebb5e8190909e7ed0000"
+   "zh_hex": "15e385e80be83beac4e6c1e80be5cae2d6ebb5e8190909e7ed0000"
   },
   {
    "jp_offset": "0xb7ca",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "彼此对立的人竟会携手？",
-   "zh_hex": "15e379eb0ce99eebfdebb5b4e50ce83bea79ea36050000"
+   "zh_hex": "15e379eb0ee99febfdebb5b4e50ce83bea7aea37050000"
   },
   {
    "jp_offset": "0xb7da",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "明明直到刚才还在互相战斗、{00}怎么会这样……",
-   "zh_hex": "15eaaeeaaeebbce89be895e3bbec6de935e22bebbdea30ea9a0200e385e80be83be6c0eae909090000"
+   "zh_hex": "15eab0eab0ebbce89be895e3bbec6de935e22bebbdea31ea9c0200e385e80be83be6c1eaeb09090000"
   },
   {
    "jp_offset": "0xb81e",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "你们还想继续受苦吗！？{00}总说着「总有一天」「终有一天」！",
-   "zh_hex": "15e84ce831ec6de3a4ec22ec23e2acec35e8f2e7ed0500ea0ae64ae4dfe7ebea0aeac287e95fe7ece7ebe531eac287e95fe7ece7ed0000"
+   "zh_hex": "15e84ce831ec6de3a4ec22ec23e2acec35e8f2e7ed0500ea0be64be4dfe7ebea0beac487e95fe7ece7ebe531eac487e95fe7ece7ed0000"
   },
   {
    "jp_offset": "0xb844",
    "jp_len": 32,
    "kind": "dialogue",
    "zh_text": "被那样甜美的毒药摆布！{00}你们究竟战斗了多久！？",
-   "zh_hex": "15e619e6eceae9e4c3e557ebb5eb1bec37e3fde9c7e7ed00e84ce831ebf7e50cea30ea9ae817e95de21de7ed050000"
+   "zh_hex": "15e61ae6edeaebe4c3e557ebb5eb1dec37e3fde9c8e7ed00e84ce831ebf7e50cea31ea9ce817e95de21de7ed050000"
   },
   {
    "jp_offset": "0xb86e",
    "jp_len": 37,
    "kind": "dialogue",
    "zh_text": "说到底你也不过是{00}力量被人类利用的可悲人偶罢了！！",
-   "zh_hex": "15e64ae89be9dbe84ce811e7f7ec69eab200e8a5ec7de619b4ec10e898eb9eebb5e8e2ea19b4e25ce551e817e7ede7ed0000"
+   "zh_hex": "15e64be89be9dce84ce811e7f7ec69eab400e8a5ec7de61ab4ec10e898eb9eebb5e8e2ea1ab4e25ce551e817e7ede7ed0000"
   },
   {
    "jp_offset": "0xb8c2",
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "这、这家伙……！{00}好强的压迫感！！",
-   "zh_hex": "15e6c002e6c0e996e83a0909e7ed00e96ce9ebebb5e8cce6c6ea21e7ede7ed0000"
+   "zh_hex": "15e6c102e6c1e997e83a0909e7ed00e96de9ecebb5e8cce6c7ea22e7ede7ed0000"
   },
   {
    "jp_offset": "0xb8fa",
    "jp_len": 9,
    "kind": "dialogue",
    "zh_text": "首领……",
-   "zh_hex": "15e77de76809090000"
+   "zh_hex": "15e77de76909090000"
   },
   {
    "jp_offset": "0xb903",
    "jp_len": 31,
    "kind": "dialogue",
    "zh_text": "可是、那简直就像{00}一个哭喊着的孩子……",
-   "zh_hex": "15e8e2eab202e6ecec0aebbce9abe8630087e7fee90ee2e4e4dfebb5e32fe97f09090000"
+   "zh_hex": "15e8e2eab402e6edec0aebbce9ace8630087e7fee90ee2e4e4dfebb5e32fe98009090000"
   },
   {
    "jp_offset": "0xb93d",
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "……塞蕾茵",
-   "zh_hex": "150909e94de5eee5c70000"
+   "zh_hex": "150909e94de5efe5c70000"
   },
   {
    "jp_offset": "0xb95f",
    "jp_len": 13,
    "kind": "dialogue",
    "zh_text": "嗯……我知道",
-   "zh_hex": "15e2e90909ea2eebcfe6e10000"
+   "zh_hex": "15e2e90909ea2febcfe6e20000"
   },
   {
    "jp_offset": "0xb96c",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "就算她真的是个孩子、{00}也是必须打倒的敌人……",
-   "zh_hex": "15e9abec0be318ebc2ebb5eab2e7fee32fe97f0200e811eab2e9fce764ea3ae85cebb5ea8db409090000"
+   "zh_hex": "15e9acec0be318ebc2ebb5eab4e7fee32fe9800200e811eab4e9fde765ea3be85cebb5ea8fb409090000"
   },
   {
    "jp_offset": "0xb98a",
    "jp_len": 13,
    "kind": "dialogue",
    "zh_text": "这一点、我明白",
-   "zh_hex": "15e6c087eb6a02ea2eeaaeebb20000"
+   "zh_hex": "15e6c187eb6a02ea2feab0ebb20000"
   },
   {
    "jp_offset": "0xb9e2",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "MS……{00}在消失……？",
-   "zh_hex": "151314090900e935eb46e9620909050000"
+   "zh_hex": "151314090900e935eb47e9620909050000"
   },
   {
    "jp_offset": "0xba0e",
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "那道光是纳米机器的……！",
-   "zh_hex": "15e6ece6e1e86beab2ec1ae51beacce925ebb50909e7ed0000"
+   "zh_hex": "15e6ede6e2e86beab4ec1ae51beacee925ebb50909e7ed0000"
   },
   {
    "jp_offset": "0xba37",
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "……原来如此",
-   "zh_hex": "150909e8cdead6e96deb0c0000"
+   "zh_hex": "150909e8cdead8e96eeb0e0000"
   },
   {
    "jp_offset": "0xba3e",
    "jp_len": 23,
    "kind": "dialogue",
    "zh_text": "原来那些MS本身{00}就是由纳米机器构成的",
-   "zh_hex": "15e8cdead6e6ece81e1314d2ec6100e9abeab2eba0ec1ae51beacce925eadaea2debb50000"
+   "zh_hex": "15e8cdead8e6ede81e1314d2ec6100e9aceab4eba0ec1ae51beacee925eadcea2eebb50000"
   },
   {
    "jp_offset": "0xba55",
    "jp_len": 35,
    "kind": "dialogue",
    "zh_text": "而统御它们的母体一旦失去、{00}剩下的那些也……",
-   "zh_hex": "15e566ec21e9f8e988e831ebb5eb19e84787e413e962e8cf0200e28ae7f6ebb5e6ece81ee81109090000"
+   "zh_hex": "15e566ec21e9f9e989e831ebb5eb1be84787e413e962e8cf0200e28ae7f6ebb5e6ede81ee81109090000"
   },
   {
    "jp_offset": "0xbaa5",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "那么……{00}您是要把所有权限都交还给联邦政府？",
-   "zh_hex": "15e6ece80b090900e398eab2ec41ea43ea33eac2eaceec8ce6f4e22dec6dec1fec29ec76ea8be9dc050000"
+   "zh_hex": "15e6ede80b090900e398eab4ec41ea44ea34eac4ead0ec8ce6f5e22dec6dec1fec29ec76ea8de9dd050000"
   },
   {
    "jp_offset": "0xbae2",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "由一小撮人{00}来引导全世界所有的人……",
-   "zh_hex": "15eba087e9a5e404b400ead6e9e6e99fe86ee7faeba6ea33eac2ebb5b409090000"
+   "zh_hex": "15eba087e9a6e404b400ead8e9e7e9a0e86ee7faeba6ea34eac4ebb5b409090000"
   },
   {
    "jp_offset": "0xbb04",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "说到底、{00}这本身就是个错误吧",
-   "zh_hex": "15e64ae89be9db0200e6c0d2ec61e9abeab2e7fee71aec50e8f60000"
+   "zh_hex": "15e64be89be9dc0200e6c1d2ec61e9aceab4e7fee71bec50e8f60000"
   },
   {
    "jp_offset": "0xbb26",
    "jp_len": 17,
    "kind": "dialogue",
    "zh_text": "这个世界是你们的世界……",
-   "zh_hex": "15e6c0e7fee7faeba6eab2e84ce831ebb5e7faeba609090000"
+   "zh_hex": "15e6c1e7fee7faeba6eab4e84ce831ebb5e7faeba609090000"
   },
   {
    "jp_offset": "0xbb41",
    "jp_len": 29,
    "kind": "dialogue",
-   "zh_text": "我将把它归还{00}归还给各位、属于各位自己的未来",
-   "zh_hex": "15ea2ee9a2ea43e988e9ecec6d00e9ecec6dec1fe8e9e84302e9b3e81be8e9e843e5a2e9c3ebb5eac7ead60000"
+   "zh_text": "就将各位自己的未来、{00}归还给各位吧",
+   "zh_hex": "15e9ace9a3e8e9e843e5a2e9c4ebb5eac9ead80200e9edec6dec1fe8e9e843e8f60000"
   },
   {
    "jp_offset": "0xbb8d",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "我们这帮人{00}要编入联邦的正规军啊……",
-   "zh_hex": "15ea2ee831e6c0e9cfb400ec41ec24e86dec29ec76ebb5eb0bec42e87de2db09090000"
+   "zh_hex": "15ea2fe831e6c1e9d0b400ec41ec24e86dec29ec76ebb5eb0dec42e87de2db09090000"
   },
   {
    "jp_offset": "0xbbca",
    "jp_len": 38,
    "kind": "dialogue",
    "zh_text": "虽说和约已经达成、但地球{00}各地至今仍有零星冲突",
-   "zh_hex": "15e5f6e64ae902e529e9c4ec1dec68ea2d02e842e937eb9400e8e9e937e5a4e829e235eac2e74fb5e881ebfa0000"
+   "zh_hex": "15e5f7e64be902e529e9c5ec1dec68ea2e02e842e937eb9400e8e9e937e5a4e829e235eac4e750b5e881ebfa0000"
   },
   {
    "jp_offset": "0xbbfa",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "这样的部署、{00}大概是期望我们去平息那些冲突吧",
-   "zh_hex": "15e6c0eae9ebb5ec77e5540200e95eeafdeab2eac5eac4ea2ee831e8cfe9d4ea11e6ece81ee881ebfae8f60000"
+   "zh_hex": "15e6c1eaebebb5ec77e5540200e95eeaffeab4eac7eac6ea2fe831e8cfe9d5ea12e6ede81ee881ebfae8f60000"
   },
   {
    "jp_offset": "0xbc38",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "比起争取和平、{00}维持和平更加困难……",
-   "zh_hex": "15eb1cec5be818e8d6e902e9d40200e53bea55e902e9d4eabee8a7e2f6ec9009090000"
+   "zh_hex": "15eb1eec5be818e8d6e902e9d50200e53bea56e902e9d5eac0e8a7e2f6ec9009090000"
   },
   {
    "jp_offset": "0xbc5d",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "我们的战斗{00}还没有结束呢",
-   "zh_hex": "15ea2ee831ebb5ea30ea9a00ec6deb2deac2ec1eead4e2c400000000"
+   "zh_hex": "15ea2fe831ebb5ea31ea9c00ec6deb2feac4ec1eead6e2c400000000"
   },
   {
    "jp_offset": "0xbc9e",
    "jp_len": 23,
    "kind": "dialogue",
    "zh_text": "……是啊{00}接下来会很忙吧",
-   "zh_hex": "150909eab2e2db00ea6ee7f6ead6e83be37be382e8f60000"
+   "zh_hex": "150909eab4e2db00ea6fe7f6ead8e83be37be382e8f60000"
   },
   {
    "jp_offset": "0xbcda",
    "jp_len": 35,
    "kind": "dialogue",
    "zh_text": "维持和平啊……这下{00}回故乡的日子又要往后推了吧",
-   "zh_hex": "15e53bea55e902e9d4e2db0909e6c0e7f6008ce409e225ebb5eaa8e97fe2a9ec41e9f3e8eeea70e817e8f60000"
+   "zh_hex": "15e53bea56e902e9d5e2db0909e6c1e7f6008ce409e225ebb5eaaae980e2a9ec41e9f4e8eeea71e817e8f60000"
   },
   {
    "jp_offset": "0xbd07",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "嘛、为别人而战{00}倒也不坏……",
-   "zh_hex": "15e2eb02e806e899b4e566ea3000e85ce811e7f7e93b09090000000000"
+   "zh_hex": "15e2eb02e806e899b4e566ea3100e85ce811e7f7e93b09090000000000"
   },
   {
    "jp_offset": "0xbd55",
@@ -1912,28 +1912,28 @@
    "jp_len": 23,
    "kind": "dialogue",
    "zh_text": "杰克斯……{00}您打算怎么做？",
-   "zh_hex": "15ead7e86ceaa0090900e398ea3aec0be385e80be862050000"
+   "zh_hex": "15ead9e86ceaa2090900e398ea3bec0be385e80be862050000"
   },
   {
    "jp_offset": "0xbdc2",
    "jp_len": 34,
    "kind": "dialogue",
    "zh_text": "杰克斯·马吉斯这个人、{00}终究是被战斗之血染红的男人……",
-   "zh_hex": "15ead7e86ceaa0e7e1e77fe8ebeaa0e6c0e7feb40200e531ebf7eab2e619ea30ea9ae80dec3be437e528ebb5eba4b409090000"
+   "zh_hex": "15ead9e86ceaa2e7e1e77fe8ebeaa2e6c1e7feb40200e531ebf7eab4e61aea31ea9ce80dec3be437e528ebb5eba4b409090000"
   },
   {
    "jp_offset": "0xbdee",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "他并不适合{00}如今这个和平的世界",
-   "zh_hex": "15e82de9d6e7f7e6cde8ea00e96de829e6c0e7fee902e9d4ebb5e7faeba60000"
+   "zh_hex": "15e82de9d7e7f7e6cee8ea00e96ee829e6c1e7fee902e9d5ebb5e7faeba60000"
   },
   {
    "jp_offset": "0xbe2b",
    "jp_len": 12,
    "kind": "dialogue",
    "zh_text": "……那么、您……",
-   "zh_hex": "150909e6ece80b02e39809090000"
+   "zh_hex": "150909e6ede80b02e39809090000"
   },
   {
    "jp_offset": "0xbe5c",
@@ -1947,70 +1947,70 @@
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "杰克斯·马吉斯这个人、{00}从今天起将从世上消失",
-   "zh_hex": "15ead7e86ceaa0e7e1e77fe8ebeaa0e6c0e7feb40200e82ae829e95fec5be9a2e82ae7fae7f5eb46e9620000"
+   "zh_hex": "15ead9e86ceaa2e7e1e77fe8ebeaa2e6c1e7feb40200e82ae829e95fec5be9a3e82ae7fae7f5eb47e9620000"
   },
   {
    "jp_offset": "0xbefa",
    "jp_len": 24,
    "kind": "dialogue",
    "zh_text": "从今以后、我只是{00}一个为和平而战的男人",
-   "zh_hex": "15e82ae829e830e8ee02ea2ee8dfeab20087e7fee806e902e9d4e566ea30ebb5eba4b40000"
+   "zh_hex": "15e82ae829e830e8ee02ea2fe8dfeab40087e7fee806e902e9d5e566ea31ebb5eba4b40000"
   },
   {
    "jp_offset": "0xbf37",
    "jp_len": 8,
    "kind": "dialogue",
    "zh_text": "……杰克斯？",
-   "zh_hex": "150909ead7e86ceaa0050000"
+   "zh_hex": "150909ead9e86ceaa2050000"
   },
   {
    "jp_offset": "0xbf64",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "我也想要一个{00}新的代号啊",
-   "zh_hex": "15ea2ee811e3a4ec4187e7fe00eaa1ebb5e82ee8e6e2db0000"
+   "zh_hex": "15ea2fe811e3a4ec4187e7fe00eaa3ebb5e82ee8e6e2db0000"
   },
   {
    "jp_offset": "0xbf87",
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "就叫……灭火之风吧",
-   "zh_hex": "15e9abe8e00909eb62eb61e80de770e8f60000"
+   "zh_hex": "15e9ace8e00909eb62eb61e80de771e8f60000"
   },
   {
    "jp_offset": "0xbfbb",
    "jp_len": 32,
    "kind": "dialogue",
    "zh_text": "没错、我就自称{00}预防者·风吧",
-   "zh_hex": "15eb2de71a02ea2ee9abe5a2e50100ec96ec89e565e7e1e770e8f60000000000"
+   "zh_hex": "15eb2fe71b02ea2fe9ace5a2e50100ec96ec89e565e7e1e771e8f60000000000"
   },
   {
    "jp_offset": "0xc052",
    "jp_len": 13,
    "kind": "dialogue",
    "zh_text": "这一路的奋战、辛苦了",
-   "zh_hex": "15e6c087ec5febb5e966ea3002e6b5ec35e8170000"
+   "zh_hex": "15e6c187ec5febb5e966ea3102e6b6ec35e8170000"
   },
   {
    "jp_offset": "0xc05f",
    "jp_len": 32,
    "kind": "dialogue",
    "zh_text": "感谢你、把这条『宇宙世纪路线』、一直{00}玩到了最后",
-   "zh_hex": "15ea21e659e84c02ea43e6c0ead50ce989e98fe7faec18ec5fec1b0d0287ebbc00e4bce89be817eac0e8ee0000"
+   "zh_hex": "15ea22e65ae84c02ea44e6c1ead70ce98ae990e7faec18ec5fec1b0d0287ebbc00e4bce89be817eac2e8ee0000"
   },
   {
    "jp_offset": "0xc07f",
    "jp_len": 31,
    "kind": "dialogue",
    "zh_text": "另外、隆德·贝尔队的战斗、{00}就先在此告一段落……",
-   "zh_hex": "15e8dde95b02e73ee9fae7e1e663e9a7ec88ebb5ea30ea9a0200e9abe86ae935eb0ce2c087eb16e5df09090000"
+   "zh_hex": "15e8dde95b02e73fe9fbe7e1e664e9a8ec88ebb5ea31ea9c0200e9ace86ae935eb0ee2c087eb18e5df09090000"
   },
   {
    "jp_offset": "0xc09e",
    "jp_len": 37,
    "kind": "dialogue",
    "zh_text": "不过游戏本身仍可继续、{00}今后也请尽情享受",
-   "zh_hex": "15e7f7ec69eb51ea2cd2ec61e235e8e2ec22ec230200e829e8eee811ec52e9aeea1ae822e2ac0000"
+   "zh_hex": "15e7f7ec69eb52ea2dd2ec61e235e8e2ec22ec230200e829e8eee811ec52e9afea1be822e2ac0000"
   },
   {
    "jp_offset": "0xc0c3",
@@ -2024,224 +2024,224 @@
    "jp_len": 33,
    "kind": "dialogue",
    "zh_text": "那是与我们分头作战的大天使号队、进行{00}的特别演习",
-   "zh_hex": "15e6eceab2e7f8ea2ee831e892e963e84bea30ebb5e95ee95fe84fe8e6ec8802ec6eec3c00ebb5eb7ce899eb5be8120000"
+   "zh_hex": "15e6edeab4e7f8ea2fe831e892e963e84bea31ebb5e95ee95fe84fe8e6ec8802ec6eec3c00ebb5eb7ce899eb5be8120000"
   },
   {
    "jp_offset": "0xc10b",
    "jp_len": 37,
    "kind": "dialogue",
    "zh_text": "与他们一战、检验一下你培养至今的部队{00}实力、也不错",
-   "zh_hex": "15e7f8e82de83187ea3002e43dec9b87e7f6e84ce302e26ee5a4e829ebb5ec77ec8800e992e8a502e811e7f7e71a0000"
+   "zh_hex": "15e7f8e82de83187ea3102e43dec9b87e7f6e84ce302e26ee5a4e829ebb5ec77ec8800e993e8a502e811e7f7e71b0000"
   },
   {
    "jp_offset": "0xc130",
    "jp_len": 37,
    "kind": "dialogue",
    "zh_text": "在自由对战中选择『特殊演习』、便可与{00}他们一战",
-   "zh_hex": "15e935e5a2eba0e99eea30e801ec72ea520ceb7ceb12eb5be8120d02e854e8e2e7f800e82de83187ea300000"
+   "zh_hex": "15e935e5a2eba0e99fea31e801ec72ea530ceb7ceb14eb5be8120d02e854e8e2e7f800e82de83187ea310000"
   },
   {
    "jp_offset": "0xc155",
    "jp_len": 36,
    "kind": "dialogue",
    "zh_text": "……那么、就此献上『SD高达G世代{00}DS』",
-   "zh_hex": "150909e6ece80b02e9abeb0ce4b9e7f50c1411e793ec68e7c9e7fae82e0011140d000000"
+   "zh_hex": "150909e6ede80b02e9aceb0ee4b9e7f50c1411e793ec68e7c9e7fae82e0011140d000000"
   },
   {
    "jp_offset": "0xc179",
    "jp_len": 21,
    "kind": "dialogue",
    "zh_text": "今后也望你、慢慢玩味、直到最后",
-   "zh_hex": "15e829e8eee811eac4e84c02e3ade3ade4bce2c502ebbce89beac0e8ee0000"
+   "zh_hex": "15e829e8eee811eac6e84c02e3ade3ade4bce2c502ebbce89beac2e8ee0000"
   },
   {
    "jp_offset": "0xc1f2",
    "jp_len": 31,
    "kind": "dialogue",
    "zh_text": "谢谢你、一路陪着我这样一个不太可靠的{00}舰长",
-   "zh_hex": "15e659e659e84c0287ec5fe73ce4dfea2ee6c0eae987e7fee7f7e960e8e2e75bebb500ec31e7230000"
+   "zh_hex": "15e65ae65ae84c0287ec5fe73de4dfea2fe6c1eaeb87e7fee7f7e960e8e2e75cebb500ec31e7240000"
   },
   {
    "jp_offset": "0xc211",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "这条『平成高达路线』、就到此结束了",
-   "zh_hex": "15e6c0ead50ce9d4ea2de793ec68ec5fec1b0d02e9abe89beb0cec1eead4e8170000"
+   "zh_hex": "15e6c1ead70ce9d5ea2ee793ec68ec5fec1b0d02e9ace89beb0eec1eead6e8170000"
   },
   {
    "jp_offset": "0xc22f",
    "jp_len": 26,
    "kind": "dialogue",
    "zh_text": "当然、虽说我们预防者的战斗、已经结束{00}了……",
-   "zh_hex": "15e9edeb6e02e5f6e64aea2ee831ec96ec89e565ebb5ea30ea9a02e9c4ec1dec1eead400e81709090000"
+   "zh_hex": "15e9eeeb6e02e5f7e64bea2fe831ec96ec89e565ebb5ea31ea9c02e9c5ec1dec1eead600e81709090000"
   },
   {
    "jp_offset": "0xc249",
    "jp_len": 38,
    "kind": "dialogue",
    "zh_text": "……游戏仍可继续、今后请继续享受吧",
-   "zh_hex": "150909eb51ea2ce235e8e2ec22ec2302e829e8eeec52ec22ec23e822e2ace8f6000000000000"
+   "zh_hex": "150909eb52ea2de235e8e2ec22ec2302e829e8eeec52ec22ec23e822e2ace8f6000000000000"
   },
   {
    "jp_offset": "0xc26f",
    "jp_len": 36,
    "kind": "dialogue",
    "zh_text": "为一直玩到最后的你、{00}还准备了全新的关卡哦",
-   "zh_hex": "15e80687ebbce4bce89beac0e8eeebb5e84c0200ec6de885e958e817e86eeaa1ebb5e872e8c1e2d20000"
+   "zh_hex": "15e80687ebbce4bce89beac2e8eeebb5e84c0200ec6de885e958e817e86eeaa3ebb5e872e8c1e2d20000"
   },
   {
    "jp_offset": "0xc293",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "那是与我们分头、和提坦斯及新吉翁作战{00}过的……",
-   "zh_hex": "15e6eceab2e7f8ea2ee831e892e96302e902ea73e940eaa0e8d1eaa1e8ebec27e84bea3000ec69ebb509090000"
+   "zh_hex": "15e6edeab4e7f8ea2fe831e892e96302e902ea74e940eaa2e8d1eaa3e8ebec27e84bea3100ec69ebb509090000"
   },
   {
    "jp_offset": "0xc2ae",
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "……与隆德·贝尔队、进行的特别演习哦",
-   "zh_hex": "150909e7f8e73ee9fae7e1e663e9a7ec8802ec6eec3cebb5eb7ce899eb5be812e2d20000"
+   "zh_hex": "150909e7f8e73fe9fbe7e1e664e9a8ec8802ec6eec3cebb5eb7ce899eb5be812e2d20000"
   },
   {
    "jp_offset": "0xc2c1",
    "jp_len": 38,
    "kind": "dialogue",
    "zh_text": "在自由对战中选择『特别演习』、就能与{00}他们一战哦",
-   "zh_hex": "15e935e5a2eba0e99eea30e801ec72ea520ceb7ce899eb5be8120d02e9abec2de7f800e82de83187ea30e2d20000"
+   "zh_hex": "15e935e5a2eba0e99fea31e801ec72ea530ceb7ce899eb5be8120d02e9acec2de7f800e82de83187ea31e2d20000"
   },
   {
    "jp_offset": "0xc2e7",
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "请务必来挑战哦",
-   "zh_hex": "15ec52e8a8e9fcead6ea59ea30e2d20000"
+   "zh_hex": "15ec52e8a8e9fdead8ea5aea31e2d20000"
   },
   {
    "jp_offset": "0xc2f5",
    "jp_len": 36,
    "kind": "dialogue",
    "zh_text": "……那么、就此献上『SD高达G世代{00}DS』",
-   "zh_hex": "150909e6ece80b02e9abeb0ce4b9e7f50c1411e793ec68e7c9e7fae82e0011140d000000"
+   "zh_hex": "150909e6ede80b02e9aceb0ee4b9e7f50c1411e793ec68e7c9e7fae82e0011140d000000"
   },
   {
    "jp_offset": "0xc319",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "『自由对战的战火！{00}全速冲锋吧、大天使号！！』",
-   "zh_hex": "150ce5a2eba0e99eea30ebb5ea30eb61e7ed00e86ee6d8e881ec80e8f602e95ee95fe84fe8e6e7ede7ed0d0000"
+   "zh_hex": "150ce5a2eba0e99fea31ebb5ea31eb61e7ed00e86ee6d9e881ec80e8f602e95ee95fe84fe8e6e7ede7ed0d0000"
   },
   {
    "jp_offset": "0xc39a",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "主天使号舰长、娜塔尔·巴基露露中佐",
-   "zh_hex": "15e807e95fe84fe8e6ec31e72302e978e94ce9a7e7e1e9c5e945e755e755e801e8460000"
+   "zh_hex": "15e807e95fe84fe8e6ec31e72402e979e94ce9a8e7e1e9c6e945e756e756e801e8460000"
   },
   {
    "jp_offset": "0xc3aa",
    "jp_len": 34,
    "kind": "dialogue",
    "zh_text": "首先、我要向你一路以来出色的指挥、{00}致以敬意",
-   "zh_hex": "15e77de86a02ea2eec41e8efe84c87ec5fe830ead6e88dec33ebb5ea57ea5d0200e5a5e830e40dea1f0000"
+   "zh_hex": "15e77de86a02ea2fec41e8efe84c87ec5fe830ead8e88dec33ebb5ea58ea5e0200e5a5e830e40dea200000"
   },
   {
    "jp_offset": "0xc3cc",
    "jp_len": 34,
    "kind": "dialogue",
    "zh_text": "多亏了你的协助、{00}我们终于得以奋战到最后",
-   "zh_hex": "15e95de229e817e84cebb5e29ae8aa0200ea2ee831e531e81be9f7e830e966ea30e89beac0e8ee0000"
+   "zh_hex": "15e95de229e817e84cebb5e29ae8aa0200ea2fe831e531e81be9f8e830e966ea31e89beac2e8ee0000"
   },
   {
    "jp_offset": "0xc3ee",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "这条『对手路线』、就到此结束了",
-   "zh_hex": "15e6c0ead50ce99eea36ec5fec1b0d02e9abe89beb0cec1eead4e8170000"
+   "zh_hex": "15e6c1ead70ce99fea37ec5fec1b0d02e9ace89beb0eec1eead6e8170000"
   },
   {
    "jp_offset": "0xc404",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "当然、我们主天使队的战斗、{00}虽到此为止……",
-   "zh_hex": "15e9edeb6e02ea2ee831e807e95fe84fec88ebb5ea30ea9a0200e5f6e89beb0ce806eb0a09090000"
+   "zh_hex": "15e9eeeb6e02ea2fe831e807e95fe84fec88ebb5ea31ea9c0200e5f7e89beb0ee806eb0c09090000"
   },
   {
    "jp_offset": "0xc41d",
    "jp_len": 36,
    "kind": "dialogue",
    "zh_text": "但游戏本身仍可继续、今后也请尽情享受",
-   "zh_hex": "15e842eb51ea2cd2ec61e235e8e2ec22ec2302e829e8eee811ec52e9aeea1ae822e2ac0000"
+   "zh_hex": "15e842eb52ea2dd2ec61e235e8e2ec22ec2302e829e8eee811ec52e9afea1be822e2ac0000"
   },
   {
    "jp_offset": "0xc441",
    "jp_len": 43,
    "kind": "dialogue",
    "zh_text": "自由对战今后仍可继续、另外、只要选择{00}『特别演习』……",
-   "zh_hex": "15e5a2eba0e99eea30e829e8eee235e8e2ec22ec2302e8dde95b02e8dfec41ec72ea52000ceb7ce899eb5be8120d09090000"
+   "zh_hex": "15e5a2eba0e99fea31e829e8eee235e8e2ec22ec2302e8dde95b02e8dfec41ec72ea53000ceb7ce899eb5be8120d09090000"
   },
   {
    "jp_offset": "0xc46c",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "便能与隆德·贝尔、预防者、{00}进行联合演习",
-   "zh_hex": "15e854ec2de7f8e73ee9fae7e1e663e9a702ec96ec89e5650200ec6eec3cec29e8eaeb5be8120000"
+   "zh_hex": "15e854ec2de7f8e73fe9fbe7e1e664e9a802ec96ec89e5650200ec6eec3cec29e8eaeb5be8120000"
   },
   {
    "jp_offset": "0xc48a",
    "jp_len": 37,
    "kind": "dialogue",
    "zh_text": "我相信、以你的本事、{00}定能在与他们的战斗中取得胜利",
-   "zh_hex": "15ea2eebbde85702e830e84cebb5d2e8190200e990ec2de935e7f8e82de831ebb5ea30ea9ae801e8d6e9f7e588e8980000"
+   "zh_hex": "15ea2febbde85702e830e84cebb5d2e8190200e991ec2de935e7f8e82de831ebb5ea31ea9ce801e8d6e9f8e588e8980000"
   },
   {
    "jp_offset": "0xc4af",
    "jp_len": 36,
    "kind": "dialogue",
    "zh_text": "……那么、就此献上『SD高达G世代{00}DS』",
-   "zh_hex": "150909e6ece80b02e9abeb0ce4b9e7f50c1411e793ec68e7c9e7fae82e0011140d000000"
+   "zh_hex": "150909e6ede80b02e9aceb0ee4b9e7f50c1411e793ec68e7c9e7fae82e0011140d000000"
   },
   {
    "jp_offset": "0xc4d3",
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "今后也祝你、奋战不懈",
-   "zh_hex": "15e829e8eee811e4f8e84c02e966ea30e7f7e3b10000"
+   "zh_hex": "15e829e8eee811e4f8e84c02e966ea31e7f7e3b10000"
   },
   {
    "jp_offset": "0xd113",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "制作人{00}{01}{00}堀内{01}美康",
-   "zh_hex": "15e89ce84bb4000100e946e87901e557e9e000000000"
+   "zh_hex": "15e89ce84bb4000100e946e87901e557e9e100000000"
   },
   {
    "jp_offset": "0xd143",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "助理制作人{00}{01}{00}大野{01}聪",
-   "zh_hex": "15e8aae4bee89ce84bb4000100e95ee70101e5710000000000"
+   "zh_hex": "15e8aae4bee89ce84bb4000100e95ee70201e5710000000000"
   },
   {
    "jp_offset": "0xd177",
    "jp_len": 22,
    "kind": "dialogue",
    "zh_text": "制作人{00}{01}{00}杉山{01}智则",
-   "zh_hex": "15e89ce84bb4000100eacfe9b601eabae89400000000"
+   "zh_hex": "15e89ce84bb4000100ead1e9b701eabce89400000000"
   },
   {
    "jp_offset": "0xd1a7",
    "jp_len": 19,
    "kind": "dialogue",
    "zh_text": "导演{00}{01}{00}松田{01}隆",
-   "zh_hex": "15e99feb5b000100ead8eb9f01e73e00000000"
+   "zh_hex": "15e9a0eb5b000100eadaeb9f01e73f00000000"
   },
   {
    "jp_offset": "0xd1d7",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "游戏设计{00}{01}{00}杉山{01}刚{00}{01}{00}松田{01}隆",
-   "zh_hex": "15eb51ea2cec4bec46000100eacfe9b601e895000100ead8eb9f01e73e0000"
+   "zh_hex": "15eb52ea2dec4bec46000100ead1e9b701e895000100eadaeb9f01e73f0000"
   },
   {
    "jp_offset": "0xd20f",
@@ -2255,77 +2255,77 @@
    "jp_len": 55,
    "kind": "dialogue",
    "zh_text": "程序{00}{01}{00}龟尾{01}司{01}{01}{01}{01}永井{01}良明{00}{01}{00}斋藤{01}秀教{01}{01}{01}藤社{01}阳实",
-   "zh_hex": "15ebf4e367000100e7b3e34601e8e701010101eb22e81c01ec32eaae000100ea99e5f201ebebea90010101e5f2ebe301e72ee992000000"
+   "zh_hex": "15ebf4e367000100e7b3e34601e8e701010101eb24e81c01ec32eab0000100ea9be5f301ebebea92010101e5f3ebe301e72fe993000000"
   },
   {
    "jp_offset": "0xd293",
    "jp_len": 52,
    "kind": "dialogue",
    "zh_text": "程序{01}{00}{01}{00}古川{01}敦{01}{01}{01}{01}{01}{01}{01}{01}{01}{00}{01}{00}福田{01}正佳{01}{01}{01}石井{01}政幸",
-   "zh_hex": "15ebf4e36701000100e8dce9be01ea94010101010101010101000100ebe9eb9f01eb0be249010101ebd3e81c01ea8be35f000000"
+   "zh_hex": "15ebf4e36701000100e8dce9bf01ea96010101010101010101000100ebe9eb9f01eb0de249010101ebd3e81c01ea8de35f000000"
   },
   {
    "jp_offset": "0xd2e3",
    "jp_len": 26,
    "kind": "dialogue",
    "zh_text": "美术总监{00}{01}{00}冈本{01}笃仁",
-   "zh_hex": "15e557eacbea0aebb8000100e271d201ec02e827000000000000"
+   "zh_hex": "15e557eacdea0bebb8000100e271d201ec02e827000000000000"
   },
   {
    "jp_offset": "0xd317",
    "jp_len": 96,
    "kind": "dialogue",
    "zh_text": "战斗美术{00}{01}{00}池谷{01}俊之{01}{01}{01}内山{01}干{01}{00}小冢{01}久人{01}{01}{01}铃木{01}孝史{00}绳村{01}龙一{01}{01}{01}樋口{01}昂彦{00}福田{01}顺一{01}{01}{01}山下{01}英之",
-   "zh_hex": "15ea30ea9ae557eacb000100e45de65e01e855e80d010101e879e9b601e9d30100e9a5e87f01e21db4010101e710eac601e984e8e400e53aead101e7b287010101eb01e8db01e417e9ef00ebe9eb9f01ec9487010101e9b6e7f601e5c0e80d0000"
+   "zh_hex": "15ea31ea9ce557eacd000100e45de65f01e855e80d010101e879e9b701e9d40100e9a6e87f01e21db4010101e711eac801e985e8e400e53aead301e7b287010101eb03e8db01e417e9f000ebe9eb9f01ec9487010101e9b7e7f601e5c0e80d0000"
   },
   {
    "jp_offset": "0xd393",
    "jp_len": 78,
    "kind": "dialogue",
    "zh_text": "角色美术{00}{01}{00}木村{01}Satomi{01}{01}{01}佐藤{01}祐治{00}濑户口{01}真启{01}{01}{01}{01}{01}{01}{01}{01}{00}{01}{00}{01}{00}场景美术{00}{01}{00}矶田{01}织江",
-   "zh_hex": "15ec44ec33e557eacb000100eac6ead10114e031e044e03fe03de038010101e846e5f201ebe4e46300eb5eea32e8db01ebc2e8f901010101010101010001000100e938e421e557eacb000100ebd4eb9f01e530eb260000"
+   "zh_hex": "15ec44ec33e557eacd000100eac8ead30114e031e044e03fe03de038010101e846e5f301ebe4e46300eb5eea33e8db01ebc2e8f901010101010101010001000100e938e421e557eacd000100ebd4eb9f01e530eb280000"
   },
   {
    "jp_offset": "0xd3fb",
    "jp_len": 43,
    "kind": "dialogue",
    "zh_text": "剧情演出{00}{01}{00}川违{01}照久{00}{01}{00}{01}{00}助理{00}{01}{00}安倍{01}政晴",
-   "zh_hex": "15e8a2ea1aeb5be88d000100e9bee6c101eb6fe21d0001000100e8aae4be000100e98be85b01ea8beab80000"
+   "zh_hex": "15e8a2ea1beb5be88d000100e9bfe6c201eb6fe21d0001000100e8aae4be000100e98ce85b01ea8deaba0000"
   },
   {
    "jp_offset": "0xd443",
    "jp_len": 31,
    "kind": "dialogue",
    "zh_text": "剧情脚本{00}{01}{00}福本{01}毅{00}{01}{00}藤社{01}阳实",
-   "zh_hex": "15e8a2ea1ae590d2000100ebe9d201e454000100e5f2ebe301e72ee9920000"
+   "zh_hex": "15e8a2ea1be590d2000100ebe9d201e454000100e5f3ebe301e72fe9930000"
   },
   {
    "jp_offset": "0xd47f",
    "jp_len": 89,
    "kind": "dialogue",
    "zh_text": "协力{00}{01}{00}海野{01}贵明{01}{01}{01}{01}{01}{01}{01}{01}{01}{00}尾形{01}亮太郎{01}{01}冈本{01}润一郎{00}川濑{01}晃{01}{01}{01}{01}田口{01}正和{01}{00}田中{01}开{01}{01}{01}{01}谷口{01}聪{01}{01}",
-   "zh_hex": "15e29ae8a5000100eb43e70101e672eaae01010101010101010100e346e9ee01e824e960e6f20101e271d201eb4787e6f200e9beeb5e01e41e01010101eb9fe8db01eb0be9020100eb9fe80101e9e201010101e65ee8db01e57101010000"
+   "zh_hex": "15e29ae8a5000100eb44e70201e673eab001010101010101010100e346e9ef01e824e960e6f30101e271d201eb4887e6f300e9bfeb5e01e41e01010101eb9fe8db01eb0de9020100eb9fe80101e9e301010101e65fe8db01e57101010000"
   },
   {
    "jp_offset": "0xd4f3",
    "jp_len": 85,
    "kind": "dialogue",
    "zh_text": "协力{00}{01}{00}秋山{01}靖成{01}{01}{01}矶川{01}丰{01}{00}川合{01}隆{01}{01}{01}{01}菊地{01}清香{00}中西{01}义友{01}{01}{01}平泽{01}江里{00}山崎{01}彻{01}{01}{01}{01}{01}{01}{01}{01}{01}",
-   "zh_hex": "15e29ae8a5000100ebede9b601e758ea2d010101ebd4e9be01e21b0100e9bee8ea01e73e01010101e5d4e93701e47be77e00e801ec4001e80ce8d2010101e9d4eb3501eb26e6ff00e9b6e9b901e9f20101010101010101010000"
+   "zh_hex": "15e29ae8a5000100ebede9b701e759ea2e010101ebd4e9bf01e21b0100e9bfe8ea01e73f01010101e5d4e93701e47be77e00e801ec4001e80ce8d2010101e9d5eb3701eb28e70100e9b7e9ba01e9f30101010101010101010000"
   },
   {
    "jp_offset": "0xd563",
    "jp_len": 117,
    "kind": "dialogue",
    "zh_text": "音效{00}{01}{00}音乐{01}TWO{01}FIVE{01}{01}{01}{01}{01}{01}{01}{00}{01}{00}作曲／音乐数据{01}{01}河西{01}良{01}{01}{01}{01}{00}{01}{00}音乐总监{01}{01}堀口{01}比吕志{01}{01}{00}{01}{01}{01}{01}{01}{01}{01}{01}（TWO{01}FIVE）",
-   "zh_hex": "15e762ea8c000100e762e22001e7d5e7d8e7d101e7c812e7d7e7c701010101010101000100e84be424e7f0e762e220ea95ea670101eb2fec4001ec3201010101000100e762e220ea0aebb80101e946e8db01eb1ce8f1e9fe0101000101010101010101e7eee7d5e7d8e7d101e7c812e7d7e7c7e7ef0000"
+   "zh_hex": "15e763ea8e000100e763e22001e7d5e7d8e7d101e7c812e7d7e7c701010101010101000100e84be424e7f0e763e220ea97ea680101eb31ec4001ec3201010101000100e763e220ea0bebb80101e946e8db01eb1ee8f1e9ff0101000101010101010101e7eee7d5e7d8e7d101e7c812e7d7e7c7e7ef0000"
   },
   {
    "jp_offset": "0xd5f3",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "原创机械设计{00}{01}{00}片桐{01}圭一郎",
-   "zh_hex": "15e8cde896eacceaf6ec4bec46000100e4a7eaee01e93687e6f20000"
+   "zh_hex": "15e8cde896eaceeaf8ec4bec46000100e4a7eaf001e93687e6f30000"
   },
   {
    "jp_offset": "0xd62b",
@@ -2346,7 +2346,7 @@
    "jp_len": 16,
    "kind": "dialogue",
    "zh_text": "开发{00}{01}{00}Vanguard",
-   "zh_hex": "15e9e2e8d5000100e7d7e031e7dde037e7dfe031e7dee0340000"
+   "zh_hex": "15e9e3e8d5000100e7d7e031e7dde037e7dfe031e7dee0340000"
   },
   {
    "jp_offset": "0xd6bb",
@@ -2360,28 +2360,28 @@
    "jp_len": 48,
    "kind": "dialogue",
    "zh_text": "销售{00}{01}{00}星合{01}正树{01}{01}{01}山崎{01}秀之{00}{01}{00}清水{01}明日香{01}{01}{01}{01}{01}{01}{01}",
-   "zh_hex": "15e717e911000100b5e8ea01eb0beae7010101e9b6e9b901ebebe80d000100e47beb2101eaaeeaa8e77e010101010101010000"
+   "zh_hex": "15e718e911000100b5e8ea01eb0deae9010101e9b7e9ba01ebebe80d000100e47beb2301eab0eaaae77e010101010101010000"
   },
   {
    "jp_offset": "0xd743",
    "jp_len": 92,
    "kind": "dialogue",
    "zh_text": "特别鸣谢{00}{01}{00}今西{01}智明{01}{01}{01}牛村{01}宪彦{00}后藤{01}能孝{01}{01}{01}新藤{01}贵行{00}关{01}{01}良子{01}{01}{01}关井{01}朋子{00}西泽{01}诚{01}{01}{01}{01}{01}{01}{01}{01}{01}",
-   "zh_hex": "15eb7ce899e7a0e659000100e829ec4001eabaeaae010101eb78ead101e337e9ef00e8eee5f201ec2de984010101eaa1e5f201e672ec3c00e8720101ec32e97f010101e872e81c01e428e97f00ec40eb3501e6400101010101010101010000"
+   "zh_hex": "15eb7ce899e7a0e65a000100e829ec4001eabceab0010101eb78ead301e337e9f000e8eee5f301ec2de985010101eaa3e5f301e673ec3c00e8720101ec32e980010101e872e81c01e428e98000ec40eb3701e6410101010101010101010000"
   },
   {
    "jp_offset": "0xd7bb",
    "jp_len": 78,
    "kind": "dialogue",
    "zh_text": "特别鸣谢{00}{01}{00}广野{01}启{01}{01}{01}{01}{01}武士俣尚也{00}本间{01}Sanae{01}{01}{01}丸山{01}和也{00}安子{01}太树{01}{01}{01}{01}吉泽{01}正彦",
-   "zh_hex": "15eb7ce899e7a0e659000100e9d8e70101e8f90101010101eb0ea5e858e9a9e81100d2e7260114e031e7dde031e035010101e804e9b601e902e81100e98be97f01e960eae701010101e8ebeb3501eb0be9ef0000"
+   "zh_hex": "15eb7ce899e7a0e65a000100e9d9e70201e8f90101010101eb10a5e858e9aae81100d2e7270114e031e7dde031e035010101e804e9b701e902e81100e98ce98001e960eae901010101e8ebeb3701eb0de9f00000"
   },
   {
    "jp_offset": "0xd823",
    "jp_len": 53,
    "kind": "dialogue",
    "zh_text": "特别鸣谢{00}{01}{00}泽田{01}悦己{00}Dragon铃木{00}原田{01}真史{00}永田{01}启介",
-   "zh_hex": "15eb7ce899e7a0e659000100eb35eb9f01ea18e9c30011e7dee031e037e03fe7dde710eac600e8cdeb9f01ebc2e8e400eb22eb9f01e8f9e2340000"
+   "zh_hex": "15eb7ce899e7a0e65a000100eb37eb9f01ea19e9c40011e7dee031e037e03fe7dde711eac800e8cdeb9f01ebc2e8e400eb24eb9f01e8f9e2340000"
   },
   {
    "jp_offset": "0xd873",
@@ -2395,35 +2395,35 @@
    "jp_len": 49,
    "kind": "dialogue",
    "zh_text": "制作协力{00}{01}{00}日升{01}{00}{01}森田{01}彰启{00}{01}堀口{01}滋{01}{00}{01}中岛{01}幸治",
-   "zh_hex": "15e89ce84be29ae8a5000100eaa8e8bb010001eafbeb9f01e9f0e8f90001e946e8db01eb57010001e801e35101e35fe4630000"
+   "zh_hex": "15e89ce84be29ae8a5000100eaaae8bb010001eafdeb9f01e9f1e8f90001e946e8db01eb57010001e801e35101e35fe4630000"
   },
   {
    "jp_offset": "0xd8ef",
    "jp_len": 20,
    "kind": "dialogue",
    "zh_text": "制作协力{00}{01}{00}冈崎{01}昭行",
-   "zh_hex": "15e89ce84be29ae8a5000100e271e9b901e41dec3c0000"
+   "zh_hex": "15e89ce84be29ae8a5000100e271e9ba01e41dec3c0000"
   },
   {
    "jp_offset": "0xd91f",
    "jp_len": 25,
    "kind": "dialogue",
    "zh_text": "首席制作人{00}{01}{00}西泽{01}冬树",
-   "zh_hex": "15e77de9cee89ce84bb4000100ec40eb3501e275eae7000000"
+   "zh_hex": "15e77de9cfe89ce84bb4000100ec40eb3701e275eae9000000"
   },
   {
    "jp_offset": "0xd953",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "总制作人{00}{01}{00}东海林{01}隆",
-   "zh_hex": "15ea0ae89ce84bb4000100e7fceb43eadb01e73e00000000000000"
+   "zh_hex": "15ea0be89ce84bb4000100e7fceb44eadd01e73f00000000000000"
   },
   {
    "jp_offset": "0xd98b",
    "jp_len": 29,
    "kind": "dialogue",
    "zh_text": "执行制作人{00}{01}{00}鹈之泽{01}伸",
-   "zh_hex": "15ea3dec3ce89ce84bb4000100e7a1e80deb3501e24300000000000000"
+   "zh_hex": "15ea3eec3ce89ce84bb4000100e7a1e80deb3701e24300000000000000"
   },
   {
    "jp_offset": "0xd9c3",
@@ -2444,7 +2444,7 @@
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "……看来你醒了",
-   "zh_hex": "150909ebc1ead6e84cec7ae8170000"
+   "zh_hex": "150909ebc1ead8e84cec7ae8170000"
   },
   {
    "jp_offset": "0xdabc",
@@ -2458,21 +2458,21 @@
    "jp_len": 11,
    "kind": "dialogue",
    "zh_text": "我{01}还活着……？",
-   "zh_hex": "15ea2e01ec6deb3ae4df0909050000"
+   "zh_hex": "15ea2f01ec6deb3ce4df0909050000"
   },
   {
    "jp_offset": "0xdafd",
    "jp_len": 21,
    "kind": "dialogue",
    "zh_text": "要道谢的话、{00}就去谢他们吧",
-   "zh_hex": "15ec41e6e1e659ebb5e6420200e9abe8cfe659e82de831e8f60000"
+   "zh_hex": "15ec41e6e2e65aebb5e6430200e9ace8cfe65ae82de831e8f60000"
   },
   {
    "jp_offset": "0xdb1c",
    "jp_len": 20,
    "kind": "dialogue",
    "zh_text": "发现漂流中的你的、{00}是他们",
-   "zh_hex": "15e8d5eb8ce48beb3ce801ebb5e84cebb50200eab2e82de8310000"
+   "zh_hex": "15e8d5eb8ce48beb3ee801ebb5e84cebb50200eab4e82de8310000"
   },
   {
    "jp_offset": "0xdb55",
@@ -2485,29 +2485,29 @@
    "jp_offset": "0xdb81",
    "jp_len": 8,
    "kind": "dialogue",
-   "zh_text": "救我……？",
-   "zh_hex": "15ea8eea2e0909050000"
+   "zh_text": "救了我……？",
+   "zh_hex": "15ea90e817ea2f0909050000"
   },
   {
    "jp_offset": "0xdbae",
    "jp_len": 28,
    "kind": "dialogue",
    "zh_text": "只是碰巧撞见了、{00}没办法才救了你而已",
-   "zh_hex": "15e8dfeab2e4f0e359e403e624e8170200eb2de28eeb30e3bbea8ee817e84ce566e9c40000"
+   "zh_hex": "15e8dfeab4e4f0e359e403e625e8170200eb2fe28eeb32e3bbea90e817e84ce566e9c50000"
   },
   {
    "jp_offset": "0xdbef",
    "jp_len": 13,
    "kind": "dialogue",
    "zh_text": "你在说什么呢",
-   "zh_hex": "15e84ce935e64ae231e80be2c40000"
+   "zh_hex": "15e84ce935e64be231e80be2c40000"
   },
   {
    "jp_offset": "0xdc06",
    "jp_len": 30,
    "kind": "dialogue",
    "zh_text": "第一个冲进爆炸里去的、{00}不就是奥尔加你吗？",
-   "zh_hex": "15ec0587e7fee881ec6eeb72eb69e6ffe8cfebb50200e7f7e9abeab2e969e9a7e8a7e84ce8f2050000"
+   "zh_hex": "15ec0587e7fee881ec6eeb72eb69e701e8cfebb50200e7f7e9aceab4e96ae9a8e8a7e84ce8f2050000"
   },
   {
    "jp_offset": "0xdc49",
@@ -2521,49 +2521,49 @@
    "jp_len": 8,
    "kind": "dialogue",
    "zh_text": "……机体……",
-   "zh_hex": "150909eacce84709090000"
+   "zh_hex": "150909eacee84709090000"
   },
   {
    "jp_offset": "0xdcd3",
    "jp_len": 7,
    "kind": "dialogue",
    "zh_text": "……诶？",
-   "zh_hex": "150909e64b050000"
+   "zh_hex": "150909e64c050000"
   },
   {
    "jp_offset": "0xdcff",
    "jp_len": 33,
    "kind": "dialogue",
    "zh_text": "……你能在那场爆炸里活下来、{00}我想是因为机体保护了你",
-   "zh_hex": "150909e84cec2de935e6ece938eb72eb69e6ffeb3ae7f6ead60200ea2ee3a4eab2e92de806eacce847e856ea49e817e84c0000"
+   "zh_hex": "150909e84cec2de935e6ede938eb72eb69e701eb3ce7f6ead80200ea2fe3a4eab4e92de806eacee847e856ea4ae817e84c0000"
   },
   {
    "jp_offset": "0xdd45",
    "jp_len": 14,
    "kind": "dialogue",
    "zh_text": "皇帝它……",
-   "zh_hex": "15ebb6e9cde98809090000000000"
+   "zh_hex": "15ebb6e9cee98909090000000000"
   },
   {
    "jp_offset": "0xdd78",
    "jp_len": 27,
    "kind": "dialogue",
    "zh_text": "你已经不是道具了、{00}所以、作为人活下去吧……",
-   "zh_hex": "15e84ce9c4ec1de7f7eab2e6e1e876e8170200ea33e83002e84be806b4eb3ae7f6e8cfe8f609090000"
+   "zh_hex": "15e84ce9c5ec1de7f7eab4e6e2e876e8170200ea34e83002e84be806b4eb3ce7f6e8cfe8f609090000"
   },
   {
    "jp_offset": "0xdd9d",
    "jp_len": 23,
    "kind": "dialogue",
    "zh_text": "你的机体是这么想的、{00}才救了你……",
-   "zh_hex": "15e84cebb5eacce847eab2e6c0e80be3a4ebb50200e3bbea8ee817e84c09090000"
+   "zh_hex": "15e84cebb5eacee847eab4e6c1e80be3a4ebb50200e3bbea90e817e84c09090000"
   },
   {
    "jp_offset": "0xddbe",
    "jp_len": 15,
    "kind": "dialogue",
    "zh_text": "……不就是这么回事吗？",
-   "zh_hex": "150909e7f7e9abeab2e6c0e80b8ce819e8f2050000"
+   "zh_hex": "150909e7f7e9aceab4e6c1e80b8ce819e8f2050000"
   },
   {
    "jp_offset": "0xde05",

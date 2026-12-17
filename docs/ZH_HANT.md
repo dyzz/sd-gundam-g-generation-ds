@@ -282,8 +282,9 @@ Output: `sd-gundam-g-generation-zh-hant-hk.nds`; the clone is `work/zh-hant-hk/`
 A draft of the Hong Kong edition does not see a new Taiwan wording of a string the master lacks:
 change such a string in both corpora.
 
-Build of 2026-12-17: 43,501 of the entries come from the master. Static gates 76/80; the failures
-are Simplified-specific (see "ROM"). `_STG21A` and `_STG98` fit their cap with the one-byte codes.
+Build of 2026-12-17: 43,501 of the entries come from the master. Static gates 76/81; the failures
+are Simplified-specific (see "ROM"), plus `translation_coverage`, 3 bytes of 4,787 under its floor: it
+reads the UI dictionary byte by byte, so re-packed cells change the count with no text change. `_STG21A` and `_STG98` fit their cap with the one-byte codes.
 
 `translation_coverage` counts bytes as kana from any 0x15 to the next `00 00`. Once a
 file has grown, a relocated pointer can read `0x0233_15xx` and send that scan into
