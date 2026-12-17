@@ -1,5 +1,5 @@
 {
- "_about": "CURATED extractor input: per-dialogue-block speaker attribution (sp = char-DB cid), narration markers and real player forks (choice), keyed by stage file base name -> block file offset. Produced by a one-time VM-walk + review campaign, completed by recovering the orphaned speaker/narration annotations of the pre-refactor stage files (stale display-name labels resolved to cids against the live ROM nameplates). Not (yet) derivable from the bytecode alone. Consumed by utils/extract (stage dumps) and surfaced in data/jp.",
+ "_about": "CURATED extractor input: per-dialogue-block speaker attribution (sp = char-DB cid), narration markers and real player forks (choice), keyed by stage file base name -> block file offset. Produced by a one-time VM-walk + review campaign, completed by recovering the orphaned speaker/narration annotations of the pre-refactor stage files (stale display-name labels resolved to cids against the live ROM nameplates). The reachable blocks were checked against the script on 2026-12-17: sp = the operand of set_speaker (native 0x59), not of show_face (0x56); 0 or a closed window = no name plate = narration. Consumed by utils/extract (stage dumps) and surfaced in data/jp.",
  "stages": {
   "_STG00": {
    "0x111e": {
@@ -57,16 +57,16 @@
     "sp": 16
    },
    "0x1429": {
-    "sp": 16
+    "narration": true
    },
    "0x1438": {
-    "sp": 16
+    "narration": true
    },
    "0x1459": {
-    "sp": 16
+    "narration": true
    },
    "0x147e": {
-    "sp": 16
+    "narration": true
    },
    "0x14c3": {
     "sp": 226
@@ -96,16 +96,16 @@
     "sp": 451
    },
    "0x167a": {
-    "sp": 451
+    "narration": true
    },
    "0x168c": {
-    "sp": 451
+    "narration": true
    },
    "0x16b1": {
-    "sp": 451
+    "narration": true
    },
    "0x16d8": {
-    "sp": 451
+    "narration": true
    },
    "0x1723": {
     "sp": 16
@@ -590,10 +590,10 @@
     "sp": 511
    },
    "0x882e": {
-    "sp": 511
+    "narration": true
    },
    "0x8842": {
-    "sp": 511
+    "narration": true
    },
    "0x8866": {
     "sp": 91
@@ -791,51 +791,43 @@
     "sp": 411
    },
    "0xa23e": {
-    "sp": 411,
     "narration": true
    },
    "0xa24e": {
-    "sp": 411,
     "narration": true
    },
    "0xa27a": {
-    "sp": 411,
     "narration": true
    },
    "0xa2a2": {
-    "sp": 411,
     "narration": true
    },
    "0xa2ca": {
-    "sp": 411,
     "narration": true
    },
    "0xa2d6": {
-    "sp": 411,
     "narration": true
    },
    "0xa2fe": {
-    "sp": 411,
     "narration": true
    },
    "0xa322": {
-    "sp": 411,
     "narration": true
    },
    "0xa346": {
-    "sp": 411,
     "narration": true
    },
    "0xa35a": {
-    "sp": 411,
     "narration": true
    },
    "0xa36a": {
-    "sp": 411,
     "narration": true
    }
   },
   "_STG00S": {
+   "0x11f2": {
+    "sp": 80
+   },
    "0x11fb": {
     "sp": 80
    },
@@ -996,50 +988,39 @@
     "sp": 99
    },
    "0x4855": {
-    "sp": 99
+    "narration": true
    },
    "0x4b7a": {
-    "sp": 99,
     "narration": true
    },
    "0x4b96": {
-    "sp": 99,
     "narration": true
    },
    "0x4bbe": {
-    "sp": 99,
     "narration": true
    },
    "0x4bce": {
-    "sp": 99,
     "narration": true
    },
    "0x4bde": {
-    "sp": 99,
     "narration": true
    },
    "0x4bf6": {
-    "sp": 99,
     "narration": true
    },
    "0x4c06": {
-    "sp": 99,
     "narration": true
    },
    "0x4c1d": {
-    "sp": 99,
     "narration": true
    },
    "0x4c37": {
-    "sp": 99,
     "narration": true
    },
    "0x4c49": {
-    "sp": 99,
     "narration": true
    },
    "0x4c62": {
-    "sp": 99,
     "narration": true
    },
    "0x4d0e": {
@@ -1232,47 +1213,36 @@
     "sp": 411
    },
    "0x63ee": {
-    "sp": 411,
     "narration": true
    },
    "0x63fe": {
-    "sp": 411,
     "narration": true
    },
    "0x642a": {
-    "sp": 411,
     "narration": true
    },
    "0x6452": {
-    "sp": 411,
     "narration": true
    },
    "0x647a": {
-    "sp": 411,
     "narration": true
    },
    "0x6486": {
-    "sp": 411,
     "narration": true
    },
    "0x64ae": {
-    "sp": 411,
     "narration": true
    },
    "0x64d2": {
-    "sp": 411,
     "narration": true
    },
    "0x64f6": {
-    "sp": 411,
     "narration": true
    },
    "0x650a": {
-    "sp": 411,
     "narration": true
    },
    "0x651a": {
-    "sp": 411,
     "narration": true
    }
   },
@@ -4363,7 +4333,7 @@
     "sp": 122
    },
    "0x335b": {
-    "sp": 122
+    "narration": true
    },
    "0x3386": {
     "sp": 91
@@ -5791,33 +5761,27 @@
     "sp": 156
    },
    "0x9f3a": {
-    "sp": 200
+    "sp": 306
    },
    "0xa3fe": {
-    "sp": 200
+    "narration": true
    },
    "0xa40b": {
-    "sp": 200,
     "narration": true
    },
    "0xa467": {
-    "sp": 200,
     "narration": true
    },
    "0xa488": {
-    "sp": 200,
     "narration": true
    },
    "0xa4a5": {
-    "sp": 200,
     "narration": true
    },
    "0xa502": {
-    "sp": 200,
     "narration": true
    },
    "0xa518": {
-    "sp": 200,
     "narration": true
    }
   },
@@ -6763,6 +6727,9 @@
    },
    "0x999f": {
     "sp": 1
+   },
+   "0x99c1": {
+    "sp": 1
    }
   },
   "_STG05": {
@@ -7071,6 +7038,9 @@
    },
    "0x2710": {
     "sp": 92
+   },
+   "0x2789": {
+    "narration": true
    },
    "0x27b0": {
     "sp": 92
@@ -8177,7 +8147,7 @@
     "sp": 99
    },
    "0xe936": {
-    "sp": 99
+    "sp": 242
    },
    "0xfe0a": {
     "sp": 183
@@ -8701,13 +8671,13 @@
     "sp": 92
    },
    "0x30dd": {
-    "sp": 92
+    "narration": true
    },
    "0x310a": {
-    "sp": 92
+    "narration": true
    },
    "0x3127": {
-    "sp": 92
+    "narration": true
    },
    "0x316f": {
     "sp": 524
@@ -8762,7 +8732,7 @@
     "narration": true
    },
    "0x81f5": {
-    "sp": 99
+    "narration": true
    },
    "0x8bca": {
     "sp": 183
@@ -8771,7 +8741,7 @@
     "sp": 91
    },
    "0x8dc1": {
-    "sp": 91
+    "narration": true
    },
    "0x9886": {
     "sp": 109
@@ -8906,7 +8876,7 @@
     "sp": 109
    },
    "0x9f26": {
-    "sp": 109
+    "narration": true
    },
    "0x9f46": {
     "sp": 109
@@ -9038,28 +9008,28 @@
     "sp": 92
    },
    "0xa656": {
-    "sp": 92
+    "narration": true
    },
    "0xa668": {
-    "sp": 92
+    "narration": true
    },
    "0xa68a": {
-    "sp": 92
+    "narration": true
    },
    "0xa6a1": {
-    "sp": 92
+    "narration": true
    },
    "0xa6bd": {
-    "sp": 92
+    "narration": true
    },
    "0xa6da": {
-    "sp": 92
+    "narration": true
    },
    "0xa6e5": {
-    "sp": 92
+    "narration": true
    },
    "0xa707": {
-    "sp": 92
+    "narration": true
    },
    "0xa73e": {
     "sp": 78
@@ -9225,22 +9195,22 @@
     "sp": 139
    },
    "0xafd6": {
-    "sp": 139
+    "narration": true
    },
    "0xafe2": {
-    "sp": 139
+    "narration": true
    },
    "0xaff2": {
-    "sp": 139
+    "narration": true
    },
    "0xb003": {
-    "sp": 139
+    "narration": true
    },
    "0xb028": {
-    "sp": 139
+    "narration": true
    },
    "0xb038": {
-    "sp": 139
+    "narration": true
    },
    "0xb07a": {
     "sp": 14
@@ -9318,19 +9288,19 @@
     "sp": 14
    },
    "0xb4ce": {
-    "sp": 14
+    "narration": true
    },
    "0xb4da": {
-    "sp": 14
+    "narration": true
    },
    "0xb4ed": {
-    "sp": 14
+    "narration": true
    },
    "0xb4f9": {
-    "sp": 14
+    "narration": true
    },
    "0xb513": {
-    "sp": 14
+    "narration": true
    },
    "0xb54e": {
     "sp": 246
@@ -10004,10 +9974,10 @@
     "sp": 71
    },
    "0x26de": {
-    "sp": 71
+    "narration": true
    },
    "0x26eb": {
-    "sp": 71
+    "narration": true
    },
    "0x2758": {
     "sp": 448
@@ -10213,7 +10183,7 @@
     "sp": 156
    },
    "0x8431": {
-    "sp": 99
+    "narration": true
    },
    "0x959a": {
     "sp": 183
@@ -10411,7 +10381,7 @@
     "sp": 109
    },
    "0xa4fe": {
-    "sp": 109
+    "narration": true
    },
    "0xa51e": {
     "sp": 109
@@ -10543,93 +10513,84 @@
     "sp": 92
    },
    "0xac2e": {
-    "sp": 92
+    "narration": true
    },
    "0xac3e": {
-    "sp": 92
+    "narration": true
    },
    "0xac5e": {
-    "sp": 92
+    "narration": true
    },
    "0xac7e": {
-    "sp": 92
+    "narration": true
    },
    "0xac96": {
-    "sp": 92
+    "narration": true
    },
    "0xacb6": {
-    "sp": 92
+    "narration": true
    },
    "0xacde": {
-    "sp": 92
+    "narration": true
    },
    "0xad02": {
-    "sp": 92
+    "narration": true
    },
    "0xad22": {
-    "sp": 92
+    "narration": true
    },
    "0xad4a": {
-    "sp": 92
+    "narration": true
    },
    "0xad76": {
-    "sp": 92
+    "narration": true
    },
    "0xad82": {
-    "sp": 92
+    "narration": true
    },
    "0xadae": {
-    "sp": 92
+    "narration": true
    },
    "0xadd6": {
-    "sp": 92
+    "narration": true
    },
    "0xae02": {
-    "sp": 92
+    "narration": true
    },
    "0xae22": {
-    "sp": 92
+    "narration": true
    },
    "0xae46": {
-    "sp": 92
+    "narration": true
    },
    "0xae5a": {
-    "sp": 92
+    "narration": true
    },
    "0xae9a": {
-    "sp": 92,
     "narration": true
    },
    "0xaed5": {
-    "sp": 92,
     "narration": true
    },
    "0xaee6": {
-    "sp": 92,
     "narration": true
    },
    "0xaf35": {
-    "sp": 92,
     "narration": true
    },
    "0xaf48": {
-    "sp": 92,
     "narration": true
    },
    "0xaf83": {
-    "sp": 92,
     "narration": true
    },
    "0xaf95": {
-    "sp": 92,
     "narration": true
    },
    "0xafe3": {
-    "sp": 92,
     "narration": true
    },
    "0xaff4": {
-    "sp": 92,
     "narration": true
    },
    "0xb07e": {
@@ -10806,10 +10767,10 @@
     "sp": 14
    },
    "0x189b": {
-    "sp": 14
+    "narration": true
    },
    "0x18a6": {
-    "sp": 14
+    "narration": true
    },
    "0x18cb": {
     "sp": 139
@@ -10927,13 +10888,13 @@
     "sp": 14
    },
    "0x1fc3": {
-    "sp": 14
+    "narration": true
    },
    "0x1ff5": {
     "sp": 14
    },
    "0x201e": {
-    "sp": 14
+    "narration": true
    },
    "0x2057": {
     "sp": 14
@@ -11548,13 +11509,12 @@
     "sp": 27
    },
    "0xa7be": {
-    "sp": 27
+    "narration": true
    },
    "0xa7e5": {
-    "sp": 27
+    "narration": true
    },
    "0xa81e": {
-    "sp": 27,
     "narration": true
    },
    "0xa862": {
@@ -12577,6 +12537,9 @@
    }
   },
   "_STG07SP": {
+   "0x120a": {
+    "sp": 448
+   },
    "0x1238": {
     "sp": 156
    },
@@ -14077,93 +14040,84 @@
     "sp": 185
    },
    "0xbcd6": {
-    "sp": 185
+    "narration": true
    },
    "0xbce6": {
-    "sp": 185
+    "narration": true
    },
    "0xbd06": {
-    "sp": 185
+    "narration": true
    },
    "0xbd26": {
-    "sp": 185
+    "narration": true
    },
    "0xbd3e": {
-    "sp": 185
+    "narration": true
    },
    "0xbd5e": {
-    "sp": 185
+    "narration": true
    },
    "0xbd86": {
-    "sp": 185
+    "narration": true
    },
    "0xbdaa": {
-    "sp": 185
+    "narration": true
    },
    "0xbdca": {
-    "sp": 185
+    "narration": true
    },
    "0xbdf2": {
-    "sp": 185
+    "narration": true
    },
    "0xbe1e": {
-    "sp": 185
+    "narration": true
    },
    "0xbe2a": {
-    "sp": 185
+    "narration": true
    },
    "0xbe56": {
-    "sp": 185
+    "narration": true
    },
    "0xbe7e": {
-    "sp": 185
+    "narration": true
    },
    "0xbeaa": {
-    "sp": 185
+    "narration": true
    },
    "0xbeca": {
-    "sp": 185
+    "narration": true
    },
    "0xbeee": {
-    "sp": 185
+    "narration": true
    },
    "0xbf02": {
-    "sp": 185
+    "narration": true
    },
    "0xbf42": {
-    "sp": 185,
     "narration": true
    },
    "0xbf7d": {
-    "sp": 185,
     "narration": true
    },
    "0xbf8e": {
-    "sp": 185,
     "narration": true
    },
    "0xbfdd": {
-    "sp": 185,
     "narration": true
    },
    "0xbff0": {
-    "sp": 185,
     "narration": true
    },
    "0xc02b": {
-    "sp": 185,
     "narration": true
    },
    "0xc03d": {
-    "sp": 185,
     "narration": true
    },
    "0xc08b": {
-    "sp": 185,
     "narration": true
    },
    "0xc09c": {
-    "sp": 185,
     "narration": true
    },
    "0xc126": {
@@ -14853,91 +14807,84 @@
     "sp": 185
    },
    "0x96de": {
-    "sp": 185
+    "narration": true
    },
    "0x96ee": {
-    "sp": 185
+    "narration": true
    },
    "0x970e": {
-    "sp": 185
+    "narration": true
    },
    "0x972e": {
-    "sp": 185
+    "narration": true
    },
    "0x9746": {
-    "sp": 185
+    "narration": true
    },
    "0x9766": {
-    "sp": 185
+    "narration": true
    },
    "0x978e": {
-    "sp": 185
+    "narration": true
    },
    "0x97b2": {
-    "sp": 185
+    "narration": true
    },
    "0x97d2": {
-    "sp": 185
+    "narration": true
    },
    "0x97fa": {
-    "sp": 185
+    "narration": true
    },
    "0x9826": {
-    "sp": 185
+    "narration": true
    },
    "0x9832": {
-    "sp": 185
+    "narration": true
    },
    "0x985e": {
-    "sp": 185
+    "narration": true
    },
    "0x9886": {
-    "sp": 185
+    "narration": true
    },
    "0x98b2": {
-    "sp": 185
+    "narration": true
    },
    "0x98d2": {
-    "sp": 185
+    "narration": true
    },
    "0x98f6": {
-    "sp": 185
+    "narration": true
    },
    "0x990a": {
-    "sp": 185
+    "narration": true
    },
    "0x994a": {
-    "sp": 185
+    "narration": true
    },
    "0x9985": {
-    "sp": 185,
     "narration": true
    },
    "0x9996": {
-    "sp": 185,
     "narration": true
    },
    "0x99e5": {
-    "sp": 185
+    "narration": true
    },
    "0x99f8": {
-    "sp": 185,
     "narration": true
    },
    "0x9a33": {
-    "sp": 185,
     "narration": true
    },
    "0x9a45": {
-    "sp": 185,
     "narration": true
    },
    "0x9a93": {
-    "sp": 185,
     "narration": true
    },
    "0x9aa4": {
-    "sp": 185,
     "narration": true
    },
    "0x9ad8": {
@@ -14965,13 +14912,13 @@
     "sp": 161
    },
    "0x9c0e": {
-    "sp": 161
+    "narration": true
    },
    "0x9c27": {
-    "sp": 161
+    "narration": true
    },
    "0x9c39": {
-    "sp": 161
+    "narration": true
    },
    "0x9c5e": {
     "sp": 93
@@ -15552,7 +15499,7 @@
     "sp": 87
    },
    "0x292f": {
-    "sp": 87
+    "narration": true
    },
    "0x2959": {
     "sp": 125
@@ -15814,6 +15761,9 @@
    }
   },
   "_STG09": {
+   "0x13ce": {
+    "sp": 407
+   },
    "0x13ff": {
     "sp": 346
    },
@@ -16326,10 +16276,10 @@
     "sp": 140
    },
    "0x3149": {
-    "sp": 140
+    "narration": true
    },
    "0x3154": {
-    "sp": 140
+    "narration": true
    },
    "0x31a1": {
     "sp": 535
@@ -17639,7 +17589,7 @@
     "sp": 67
    },
    "0xb6fe": {
-    "sp": 145
+    "sp": 68
    },
    "0xb73e": {
     "sp": 31
@@ -17750,31 +17700,31 @@
     "sp": 156
    },
    "0xce8e": {
-    "sp": 145
+    "sp": 68
    },
    "0xce9e": {
-    "sp": 145
+    "sp": 68
    },
    "0xceba": {
-    "sp": 145
+    "sp": 68
    },
    "0xcecf": {
-    "sp": 145
+    "sp": 68
    },
    "0xcf12": {
-    "sp": 145
+    "sp": 68
    },
    "0xcf22": {
-    "sp": 145
+    "sp": 68
    },
    "0xcf59": {
     "sp": 9
    },
    "0xcf8a": {
-    "sp": 145
+    "sp": 68
    },
    "0xcf9f": {
-    "sp": 145
+    "sp": 68
    }
   },
   "_STG10A": {
@@ -18604,7 +18554,7 @@
     "sp": 191
    },
    "0x43c1": {
-    "sp": 191
+    "narration": true
    },
    "0x43e3": {
     "sp": 333
@@ -19123,10 +19073,10 @@
     "sp": 248
    },
    "0xd11a": {
-    "sp": 248
+    "narration": true
    },
    "0xd12d": {
-    "sp": 248
+    "narration": true
    },
    "0xd165": {
     "sp": 524
@@ -19893,10 +19843,10 @@
     "sp": 463
    },
    "0x3bef": {
-    "sp": 463
+    "narration": true
    },
    "0x3bff": {
-    "sp": 463
+    "narration": true
    },
    "0x3c42": {
     "sp": 417
@@ -20274,10 +20224,10 @@
     "sp": 248
    },
    "0xb05a": {
-    "sp": 248
+    "narration": true
    },
    "0xb06d": {
-    "sp": 248
+    "narration": true
    },
    "0xb0a5": {
     "sp": 524
@@ -22360,7 +22310,7 @@
     "sp": 94
    },
    "0x45b9": {
-    "sp": 94
+    "narration": true
    },
    "0x45da": {
     "sp": 409
@@ -22925,6 +22875,9 @@
    }
   },
   "_STG11B": {
+   "0x13ff": {
+    "sp": 64
+   },
    "0x142e": {
     "sp": 247
    },
@@ -23598,13 +23551,13 @@
     "sp": 248
    },
    "0xa0a6": {
-    "sp": 248
+    "narration": true
    },
    "0xa0be": {
-    "sp": 248
+    "narration": true
    },
    "0xa0ce": {
-    "sp": 248
+    "narration": true
    },
    "0xa0f2": {
     "sp": 402
@@ -24367,6 +24320,9 @@
    }
   },
   "_STG11SP": {
+   "0x17d6": {
+    "sp": 185
+   },
    "0x183f": {
     "sp": 201
    },
@@ -24584,10 +24540,10 @@
     "sp": 156
    },
    "0x244a": {
-    "sp": 143
+    "sp": 38
    },
    "0x2460": {
-    "sp": 143
+    "sp": 38
    },
    "0x24a1": {
     "sp": 517
@@ -24620,19 +24576,19 @@
     "sp": 116
    },
    "0x2651": {
-    "sp": 143
+    "sp": 38
    },
    "0x265e": {
-    "sp": 143
+    "sp": 38
    },
    "0x2677": {
-    "sp": 143
+    "sp": 38
    },
    "0x26ac": {
     "sp": 364
    },
    "0x26d5": {
-    "sp": 143
+    "sp": 38
    },
    "0x271d": {
     "sp": 33
@@ -25022,13 +24978,13 @@
     "sp": 156
    },
    "0x3e3e": {
-    "sp": 156
+    "narration": true
    },
    "0x3e64": {
-    "sp": 156
+    "narration": true
    },
    "0x3e7b": {
-    "sp": 156
+    "narration": true
    },
    "0x3ee8": {
     "sp": 156
@@ -25145,7 +25101,7 @@
     "sp": 347
    },
    "0xb8c2": {
-    "sp": 143
+    "sp": 38
    },
    "0xb8fa": {
     "sp": 125
@@ -25361,124 +25317,99 @@
     "sp": 156
    },
    "0xd113": {
-    "sp": 156,
     "narration": true
    },
    "0xd143": {
-    "sp": 156
+    "narration": true
    },
    "0xd177": {
-    "sp": 156,
     "narration": true
    },
    "0xd1a7": {
-    "sp": 156,
     "narration": true
    },
    "0xd1d7": {
-    "sp": 156,
     "narration": true
    },
    "0xd20f": {
-    "sp": 156,
     "narration": true
    },
    "0xd23f": {
-    "sp": 156,
     "narration": true
    },
    "0xd293": {
-    "sp": 156,
     "narration": true
    },
    "0xd2e3": {
-    "sp": 156
+    "narration": true
    },
    "0xd317": {
-    "sp": 156,
     "narration": true
    },
    "0xd393": {
-    "sp": 156,
     "narration": true
    },
    "0xd3fb": {
-    "sp": 156,
     "narration": true
    },
    "0xd443": {
-    "sp": 156,
     "narration": true
    },
    "0xd47f": {
-    "sp": 156,
     "narration": true
    },
    "0xd4f3": {
-    "sp": 156,
     "narration": true
    },
    "0xd563": {
-    "sp": 156,
     "narration": true
    },
    "0xd5f3": {
-    "sp": 156
+    "narration": true
    },
    "0xd62b": {
-    "sp": 156
+    "narration": true
    },
    "0xd663": {
-    "sp": 156
+    "narration": true
    },
    "0xd68f": {
-    "sp": 156,
     "narration": true
    },
    "0xd6bb": {
-    "sp": 156,
     "narration": true
    },
    "0xd6f7": {
-    "sp": 156,
     "narration": true
    },
    "0xd743": {
-    "sp": 156,
     "narration": true
    },
    "0xd7bb": {
-    "sp": 156,
     "narration": true
    },
    "0xd823": {
-    "sp": 156,
     "narration": true
    },
    "0xd873": {
-    "sp": 156,
     "narration": true
    },
    "0xd8a3": {
-    "sp": 156,
     "narration": true
    },
    "0xd8ef": {
-    "sp": 156,
     "narration": true
    },
    "0xd91f": {
-    "sp": 156
+    "narration": true
    },
    "0xd953": {
-    "sp": 156,
     "narration": true
    },
    "0xd98b": {
-    "sp": 156
+    "narration": true
    },
    "0xd9c3": {
-    "sp": 156,
     "narration": true
    },
    "0xda5e": {
@@ -26460,7 +26391,7 @@
     "sp": 140
    },
    "0x4b83": {
-    "sp": 140
+    "narration": true
    },
    "0x4baf": {
     "sp": 164
@@ -27542,16 +27473,16 @@
     "sp": 31
    },
    "0x3970": {
-    "sp": 72
+    "sp": 32
    },
    "0x3993": {
-    "sp": 72
+    "sp": 32
    },
    "0x39d5": {
-    "sp": 145
+    "sp": 68
    },
    "0x39fa": {
-    "sp": 145
+    "sp": 68
    },
    "0x3a35": {
     "sp": 100
@@ -27605,7 +27536,7 @@
     "sp": 67
    },
    "0xb30a": {
-    "sp": 145
+    "sp": 68
    },
    "0xb33a": {
     "sp": 100
@@ -27614,13 +27545,13 @@
     "sp": 100
    },
    "0xb37e": {
-    "sp": 72
+    "sp": 32
    },
    "0xb38f": {
-    "sp": 72
+    "sp": 32
    },
    "0xb3c6": {
-    "sp": 145
+    "sp": 68
    },
    "0xb3fa": {
     "sp": 206
@@ -27771,6 +27702,9 @@
    }
   },
   "_STG13A": {
+   "0x13ae": {
+    "sp": 140
+   },
    "0x13ba": {
     "sp": 140
    },
@@ -29146,7 +29080,7 @@
     "sp": 179
    },
    "0xc6ce": {
-    "sp": 179
+    "narration": true
    },
    "0xc706": {
     "sp": 189
@@ -29347,7 +29281,7 @@
     "sp": 156
    },
    "0xdcbe": {
-    "sp": 99
+    "narration": true
    },
    "0xe362": {
     "sp": 173
@@ -29952,7 +29886,7 @@
     "sp": 516
    },
    "0x353e": {
-    "sp": 516
+    "narration": true
    },
    "0x3570": {
     "sp": 516
@@ -30334,6 +30268,9 @@
    }
   },
   "_STG14A": {
+   "0x152a": {
+    "sp": 140
+   },
    "0x155a": {
     "sp": 185
    },
@@ -34476,6 +34413,9 @@
    }
   },
   "_STG15A_2": {
+   "0x157e": {
+    "sp": 333
+   },
    "0x1599": {
     "sp": 333
    },
@@ -35450,6 +35390,9 @@
    }
   },
   "_STG15B": {
+   "0x1432": {
+    "sp": 199
+   },
    "0x1459": {
     "sp": 519
    },
@@ -36772,6 +36715,9 @@
    }
   },
   "_STG16A": {
+   "0x14e2": {
+    "sp": 185
+   },
    "0x150d": {
     "sp": 194
    },
@@ -37536,6 +37482,9 @@
    }
   },
   "_STG16B": {
+   "0x1512": {
+    "sp": 206
+   },
    "0x1538": {
     "sp": 199
    },
@@ -38849,6 +38798,9 @@
    }
   },
   "_STG17A": {
+   "0x156e": {
+    "sp": 140
+   },
    "0x1579": {
     "sp": 140
    },
@@ -39913,8 +39865,11 @@
    }
   },
   "_STG17B": {
+   "0x11c6": {
+    "sp": 307
+   },
    "0x11dd": {
-    "sp": 529
+    "sp": 307
    },
    "0x120f": {
     "sp": 192
@@ -41009,7 +40964,7 @@
     "sp": 99
    },
    "0x492e": {
-    "sp": 99
+    "sp": 181
    },
    "0x5a4e": {
     "sp": 309
@@ -41460,6 +41415,9 @@
    }
   },
   "_STG18B": {
+   "0x1696": {
+    "sp": 409
+   },
    "0x16d6": {
     "sp": 517
    },
@@ -42302,6 +42260,9 @@
    }
   },
   "_STG19A": {
+   "0x14a6": {
+    "sp": 140
+   },
    "0x14db": {
     "sp": 222
    },
@@ -43527,18 +43488,15 @@
     "sp": 82
    },
    "0xcfd2": {
-    "sp": 82
+    "narration": true
    },
    "0xcff3": {
-    "sp": 82,
     "narration": true
    },
    "0xd01f": {
-    "sp": 82,
     "narration": true
    },
    "0xd05a": {
-    "sp": 82,
     "narration": true
    },
    "0xd086": {
@@ -44187,6 +44145,9 @@
    }
   },
   "_STG19B_2": {
+   "0x1102": {
+    "sp": 206
+   },
    "0x110b": {
     "sp": 206
    },
@@ -44935,7 +44896,6 @@
     "sp": 156
    },
    "0x7142": {
-    "sp": 156,
     "narration": true
    },
    "0x717a": {
@@ -45057,6 +45017,9 @@
    }
   },
   "_STG20A": {
+   "0x1822": {
+    "sp": 516
+   },
    "0x1835": {
     "sp": 516
    },
@@ -46441,13 +46404,13 @@
     "sp": 104
    },
    "0x62b3": {
-    "sp": 240
+    "sp": 188
    },
    "0x6308": {
     "sp": 104
    },
    "0x633f": {
-    "sp": 240
+    "sp": 188
    },
    "0x6373": {
     "sp": 104
@@ -46456,7 +46419,7 @@
     "sp": 104
    },
    "0x63ae": {
-    "sp": 240
+    "sp": 188
    },
    "0x63e4": {
     "sp": 104
@@ -46465,10 +46428,10 @@
     "sp": 104
    },
    "0x641d": {
-    "sp": 240
+    "sp": 188
    },
    "0x6435": {
-    "sp": 240
+    "sp": 188
    },
    "0x647d": {
     "sp": 104
@@ -46483,16 +46446,16 @@
     "sp": 29
    },
    "0x6575": {
-    "sp": 240
+    "sp": 188
    },
    "0x65bc": {
     "sp": 104
    },
    "0x65f0": {
-    "sp": 240
+    "sp": 188
    },
    "0x6608": {
-    "sp": 240
+    "sp": 188
    },
    "0x6638": {
     "sp": 29
@@ -47602,6 +47565,9 @@
    }
   },
   "_STG21A": {
+   "0x177a": {
+    "sp": 421
+   },
    "0x17b5": {
     "sp": 551
    },
@@ -48143,7 +48109,7 @@
     "sp": 185
    },
    "0x35e4": {
-    "sp": 185
+    "narration": true
    },
    "0x3616": {
     "sp": 303
@@ -48692,18 +48658,15 @@
     "sp": 43
    },
    "0x103ee": {
-    "sp": 43,
     "narration": true
    },
    "0x10438": {
     "sp": 333
    },
    "0x1048c": {
-    "sp": 333,
     "narration": true
    },
    "0x104a5": {
-    "sp": 333,
     "narration": true
    },
    "0x104f1": {
@@ -48725,14 +48688,13 @@
     "sp": 333
    },
    "0x10650": {
-    "sp": 333,
     "narration": true
    },
    "0x106a0": {
     "sp": 333
    },
    "0x106e6": {
-    "sp": 333
+    "narration": true
    },
    "0x1072a": {
     "sp": 333
@@ -48754,11 +48716,9 @@
     "narration": true
    },
    "0x10815": {
-    "sp": 333,
     "narration": true
    },
    "0x1082a": {
-    "sp": 333,
     "narration": true
    },
    "0x10872": {
@@ -49021,6 +48981,9 @@
    }
   },
   "_STG21B": {
+   "0x19b2": {
+    "sp": 448
+   },
    "0x19e7": {
     "sp": 463
    },
@@ -50138,10 +50101,10 @@
     "sp": 52
    },
    "0xf832": {
-    "sp": 52
+    "narration": true
    },
    "0xf859": {
-    "sp": 52
+    "narration": true
    },
    "0xf875": {
     "narration": true
@@ -50189,7 +50152,7 @@
     "sp": 67
    },
    "0xfac6": {
-    "sp": 145
+    "sp": 68
    },
    "0xfb06": {
     "sp": 60
@@ -50516,34 +50479,37 @@
     "sp": 156
    },
    "0x112fa": {
-    "sp": 145
+    "sp": 68
    },
    "0x1130a": {
-    "sp": 145
+    "sp": 68
    },
    "0x11326": {
-    "sp": 145
+    "sp": 68
    },
    "0x1133b": {
-    "sp": 145
+    "sp": 68
    },
    "0x1137e": {
-    "sp": 145
+    "sp": 68
    },
    "0x1138e": {
-    "sp": 145
+    "sp": 68
    },
    "0x113c5": {
     "sp": 9
    },
    "0x113f6": {
-    "sp": 145
+    "sp": 68
    },
    "0x1140b": {
-    "sp": 145
+    "sp": 68
    }
   },
   "_STG22A": {
+   "0x180e": {
+    "sp": 140
+   },
    "0x1842": {
     "sp": 185
    },
@@ -51718,7 +51684,7 @@
     "sp": 516
    },
    "0x17f1": {
-    "sp": 516
+    "narration": true
    },
    "0x183b": {
     "sp": 516
@@ -54077,6 +54043,9 @@
    }
   },
   "_STG23B": {
+   "0x1412": {
+    "sp": 519
+   },
    "0x1435": {
     "sp": 201
    },
@@ -54964,6 +54933,9 @@
    }
   },
   "_STG24A": {
+   "0x1737": {
+    "narration": true
+   },
    "0x1765": {
     "sp": 94
    },
@@ -55124,10 +55096,10 @@
     "sp": 364
    },
    "0x21ea": {
-    "sp": 411
+    "sp": 46
    },
    "0x21f3": {
-    "sp": 411
+    "sp": 46
    },
    "0x2234": {
     "sp": 105
@@ -55877,119 +55849,100 @@
     "sp": 156
    },
    "0xb647": {
-    "sp": 156,
     "narration": true
    },
    "0xb677": {
-    "sp": 156
+    "narration": true
    },
    "0xb6ab": {
-    "sp": 156,
     "narration": true
    },
    "0xb6db": {
-    "sp": 156,
     "narration": true
    },
    "0xb70b": {
-    "sp": 156,
     "narration": true
    },
    "0xb743": {
-    "sp": 156,
     "narration": true
    },
    "0xb773": {
-    "sp": 156,
     "narration": true
    },
    "0xb7c7": {
-    "sp": 156,
     "narration": true
    },
    "0xb817": {
-    "sp": 156
+    "narration": true
    },
    "0xb84b": {
-    "sp": 156,
     "narration": true
    },
    "0xb8c7": {
-    "sp": 156,
     "narration": true
    },
    "0xb92f": {
-    "sp": 156,
     "narration": true
    },
    "0xb977": {
-    "sp": 156,
     "narration": true
    },
    "0xb9b3": {
-    "sp": 156,
     "narration": true
    },
    "0xba27": {
-    "sp": 156,
     "narration": true
    },
    "0xba97": {
-    "sp": 156,
     "narration": true
    },
    "0xbb27": {
-    "sp": 156
+    "narration": true
    },
    "0xbb5f": {
-    "sp": 156
+    "narration": true
    },
    "0xbb97": {
-    "sp": 156
+    "narration": true
    },
    "0xbbc3": {
-    "sp": 156
+    "narration": true
    },
    "0xbbef": {
-    "sp": 156,
     "narration": true
    },
    "0xbc2b": {
-    "sp": 156,
     "narration": true
    },
    "0xbc77": {
-    "sp": 156,
     "narration": true
    },
    "0xbcef": {
-    "sp": 156,
     "narration": true
    },
    "0xbd57": {
-    "sp": 156,
     "narration": true
    },
    "0xbda7": {
-    "sp": 156
+    "narration": true
    },
    "0xbdd7": {
-    "sp": 156
+    "narration": true
    },
    "0xbe23": {
-    "sp": 156
+    "narration": true
    },
    "0xbe53": {
-    "sp": 156
+    "narration": true
    },
    "0xbe87": {
-    "sp": 156
+    "narration": true
    },
    "0xbebf": {
-    "sp": 156
+    "narration": true
    },
    "0xbef7": {
-    "sp": 156
+    "narration": true
    },
    "0xc0fb": {
     "sp": 156
@@ -56014,6 +55967,9 @@
    }
   },
   "_STG24B": {
+   "0x1703": {
+    "narration": true
+   },
    "0x1731": {
     "sp": 519
    },
@@ -56849,119 +56805,100 @@
     "sp": 156
    },
    "0xa7f7": {
-    "sp": 156,
     "narration": true
    },
    "0xa827": {
-    "sp": 156
+    "narration": true
    },
    "0xa85b": {
-    "sp": 156,
     "narration": true
    },
    "0xa88b": {
-    "sp": 156,
     "narration": true
    },
    "0xa8bb": {
-    "sp": 156,
     "narration": true
    },
    "0xa8f3": {
-    "sp": 156,
     "narration": true
    },
    "0xa923": {
-    "sp": 156,
     "narration": true
    },
    "0xa977": {
-    "sp": 156,
     "narration": true
    },
    "0xa9c7": {
-    "sp": 156
+    "narration": true
    },
    "0xa9fb": {
-    "sp": 156,
     "narration": true
    },
    "0xaa77": {
-    "sp": 156,
     "narration": true
    },
    "0xaadf": {
-    "sp": 156,
     "narration": true
    },
    "0xab27": {
-    "sp": 156,
     "narration": true
    },
    "0xab63": {
-    "sp": 156,
     "narration": true
    },
    "0xabd7": {
-    "sp": 156,
     "narration": true
    },
    "0xac47": {
-    "sp": 156,
     "narration": true
    },
    "0xacd7": {
-    "sp": 156
+    "narration": true
    },
    "0xad0f": {
-    "sp": 156
+    "narration": true
    },
    "0xad47": {
-    "sp": 156
+    "narration": true
    },
    "0xad73": {
-    "sp": 156
+    "narration": true
    },
    "0xad9f": {
-    "sp": 156,
     "narration": true
    },
    "0xaddb": {
-    "sp": 156,
     "narration": true
    },
    "0xae27": {
-    "sp": 156,
     "narration": true
    },
    "0xae9f": {
-    "sp": 156,
     "narration": true
    },
    "0xaf07": {
-    "sp": 156,
     "narration": true
    },
    "0xaf57": {
-    "sp": 156
+    "narration": true
    },
    "0xaf87": {
-    "sp": 156
+    "narration": true
    },
    "0xafd3": {
-    "sp": 156
+    "narration": true
    },
    "0xb003": {
-    "sp": 156
+    "narration": true
    },
    "0xb037": {
-    "sp": 156
+    "narration": true
    },
    "0xb06f": {
-    "sp": 156
+    "narration": true
    },
    "0xb0a7": {
-    "sp": 156
+    "narration": true
    },
    "0xb24b": {
     "sp": 156
@@ -59669,7 +59606,6 @@
     "sp": 516
    },
    "0x1a69": {
-    "sp": 516,
     "narration": true
    },
    "0x3271": {
@@ -60391,6 +60327,9 @@
    }
   },
   "_STGSP1A": {
+   "0x1596": {
+    "sp": 96
+   },
    "0x15b0": {
     "sp": 96
    },
@@ -61608,7 +61547,7 @@
     "sp": 192
    },
    "0x1d25": {
-    "sp": 134
+    "sp": 61
    },
    "0x1d58": {
     "sp": 313
@@ -61797,7 +61736,7 @@
     "sp": 185
    },
    "0x2814": {
-    "sp": 134
+    "sp": 61
    },
    "0x284e": {
     "sp": 173
@@ -61821,7 +61760,7 @@
     "sp": 517
    },
    "0x29b8": {
-    "sp": 134
+    "sp": 61
    },
    "0x29fa": {
     "sp": 192
@@ -63104,7 +63043,7 @@
     "sp": 19
    },
    "0x29c3": {
-    "sp": 19
+    "narration": true
    },
    "0x29f4": {
     "sp": 96
@@ -63593,10 +63532,10 @@
     "sp": 19
    },
    "0xb58a": {
-    "sp": 134
+    "sp": 61
    },
    "0xb596": {
-    "sp": 134
+    "sp": 61
    },
    "0xb5ca": {
     "sp": 50
@@ -63617,76 +63556,60 @@
     "sp": 24
    },
    "0xb74c": {
-    "sp": 24,
     "narration": true
    },
    "0xb7b4": {
-    "sp": 24,
     "narration": true
    },
    "0xb7df": {
-    "sp": 24,
     "narration": true
    },
    "0xb849": {
-    "sp": 24
+    "narration": true
    },
    "0xb85d": {
-    "sp": 24,
     "narration": true
    },
    "0xb8a7": {
-    "sp": 24,
     "narration": true
    },
    "0xb8c6": {
-    "sp": 24,
     "narration": true
    },
    "0xb92d": {
-    "sp": 24
+    "narration": true
    },
    "0xb941": {
-    "sp": 24,
     "narration": true
    },
    "0xb994": {
-    "sp": 24,
     "narration": true
    },
    "0xb9e0": {
-    "sp": 24,
     "narration": true
    },
    "0xba12": {
-    "sp": 24,
     "narration": true
    },
    "0xba84": {
-    "sp": 24
+    "narration": true
    },
    "0xba98": {
-    "sp": 24,
     "narration": true
    },
    "0xbaae": {
-    "sp": 24,
     "narration": true
    },
    "0xbb2c": {
-    "sp": 24,
     "narration": true
    },
    "0xbb70": {
-    "sp": 24,
     "narration": true
    },
    "0xbb92": {
-    "sp": 24,
     "narration": true
    },
    "0xbc1c": {
-    "sp": 24,
     "narration": true
    },
    "0xbc69": {
@@ -63697,6 +63620,9 @@
    }
   },
   "_STGSP3B": {
+   "0x1806": {
+    "sp": 519
+   },
    "0x1811": {
     "sp": 519
    },
@@ -69077,664 +69003,667 @@
   },
   "_STGSP5S": {
    "0x145a": {
-    "sp": 69
+    "sp": 153
    },
    "0x1470": {
-    "sp": 69
+    "sp": 153
    },
    "0x149f": {
-    "sp": 113
+    "sp": 225
    },
    "0x14cd": {
-    "sp": 198
+    "sp": 517
    },
    "0x151f": {
-    "sp": 88
+    "sp": 192
    },
    "0x154c": {
-    "sp": 70
+    "sp": 156
    },
    "0x1591": {
-    "sp": 88
+    "sp": 192
    },
    "0x1597": {
-    "sp": 88
+    "sp": 192
    },
    "0x15cb": {
-    "sp": 66
+    "sp": 143
    },
    "0x15ef": {
-    "sp": 70
+    "sp": 156
    },
    "0x15fd": {
-    "sp": 155
+    "sp": 156
    },
    "0x1635": {
-    "sp": 63
+    "sp": 139
    },
    "0x1667": {
-    "sp": 70
+    "sp": 156
    },
    "0x167a": {
-    "sp": 155
+    "sp": 156
    },
    "0x16c3": {
-    "sp": 88
+    "sp": 192
    },
    "0x16e7": {
-    "sp": 70
+    "sp": 156
    },
    "0x171a": {
-    "sp": 88
+    "sp": 192
    },
    "0x172d": {
-    "sp": 88
+    "sp": 192
    },
    "0x175e": {
-    "sp": 70
+    "sp": 156
    },
    "0x1766": {
-    "sp": 155
+    "sp": 156
    },
    "0x17a5": {
-    "sp": 88
+    "sp": 192
    },
    "0x17c7": {
-    "sp": 70
+    "sp": 156
    },
    "0x180e": {
-    "sp": 88
+    "sp": 192
    },
    "0x1836": {
-    "sp": 70
+    "sp": 156
    },
    "0x1856": {
-    "sp": 155
+    "sp": 156
    },
    "0x1878": {
-    "sp": 155
+    "sp": 156
    },
    "0x18c2": {
-    "sp": 88
+    "sp": 192
    },
    "0x18ed": {
-    "sp": 88
+    "sp": 192
    },
    "0x191d": {
-    "sp": 70
+    "sp": 156
    },
    "0x192a": {
-    "sp": 155
+    "sp": 156
    },
    "0x1945": {
-    "sp": 155
+    "sp": 156
    },
    "0x196c": {
-    "sp": 88
+    "sp": 192
    },
    "0x198f": {
-    "sp": 70
+    "sp": 156
    },
    "0x19a4": {
-    "sp": 155
+    "sp": 156
    },
    "0x19e0": {
-    "sp": 70
+    "sp": 156
    },
    "0x1a15": {
-    "sp": 88
+    "sp": 192
    },
    "0x1a4c": {
-    "sp": 70
+    "sp": 156
    },
    "0x1a5a": {
-    "sp": 155
+    "sp": 156
    },
    "0x1a75": {
-    "sp": 155
+    "sp": 156
    },
    "0x1aa9": {
-    "sp": 88
+    "sp": 192
    },
    "0x1ad7": {
-    "sp": 88
+    "sp": 192
    },
    "0x1afd": {
-    "sp": 70
+    "sp": 156
    },
    "0x1b36": {
-    "sp": 35
+    "sp": 78
    },
    "0x1b43": {
-    "sp": 35
+    "sp": 78
    },
    "0x1b88": {
-    "sp": 70
+    "sp": 156
    },
    "0x1bbd": {
-    "sp": 88
+    "sp": 192
    },
    "0x1bdb": {
-    "sp": 88
+    "sp": 192
    },
    "0x1c1a": {
-    "sp": 101
+    "sp": 208
    },
    "0x1c4c": {
-    "sp": 198
+    "sp": 517
    },
    "0x1c8f": {
-    "sp": 70
+    "sp": 156
    },
    "0x1caf": {
-    "sp": 155
+    "sp": 156
    },
    "0x1cc9": {
-    "sp": 155
+    "sp": 156
    },
    "0x1cf6": {
-    "sp": 113
+    "sp": 225
    },
    "0x1d38": {
-    "sp": 70
+    "sp": 156
    },
    "0x1d50": {
-    "sp": 155
+    "sp": 156
    },
    "0x1d6d": {
-    "sp": 155
+    "sp": 156
    },
    "0x1daf": {
-    "sp": 88
+    "sp": 192
    },
    "0x1db6": {
-    "sp": 88
+    "sp": 192
    },
    "0x1df2": {
-    "sp": 70
+    "sp": 156
    },
    "0x1e05": {
-    "sp": 155
+    "sp": 156
    },
    "0x6161": {
     "sp": 99
    },
    "0x66b6": {
-    "sp": 70
+    "sp": 156
    },
    "0x6872": {
-    "sp": 34
+    "sp": 76
    },
    "0x68a2": {
-    "sp": 176
+    "sp": 444
    },
    "0x68b6": {
-    "sp": 176
+    "sp": 444
    },
    "0x68f6": {
-    "sp": 34
+    "sp": 76
    },
    "0x6929": {
-    "sp": 176
+    "sp": 444
    },
    "0x695a": {
-    "sp": 34
+    "sp": 76
    },
    "0x696c": {
-    "sp": 75
+    "sp": 76
    },
    "0x6984": {
-    "sp": 75
+    "sp": 76
    },
    "0x69ba": {
-    "sp": 34
+    "sp": 76
    },
    "0x69f7": {
-    "sp": 27
+    "sp": 60
    },
    "0x6a18": {
-    "sp": 34
+    "sp": 76
    },
    "0x6a4a": {
-    "sp": 176
+    "sp": 444
    },
    "0x6a98": {
-    "sp": 34
+    "sp": 76
    },
    "0x6ac6": {
-    "sp": 176
+    "sp": 444
    },
    "0x6afe": {
-    "sp": 34
+    "sp": 76
    },
    "0x6b3f": {
-    "sp": 176
+    "sp": 444
    },
    "0x6b72": {
-    "sp": 34
+    "sp": 76
    },
    "0x6b80": {
-    "sp": 75
+    "sp": 76
    },
    "0x6bd0": {
-    "sp": 27
+    "sp": 60
    },
    "0x6bfe": {
-    "sp": 34
+    "sp": 76
    },
    "0x6c0d": {
-    "sp": 75
+    "sp": 76
    },
    "0x6c2d": {
-    "sp": 75
+    "sp": 76
    },
    "0x6c6b": {
-    "sp": 27
+    "sp": 60
    },
    "0x6cab": {
-    "sp": 27
+    "sp": 60
    },
    "0x6cb5": {
-    "sp": 27
+    "sp": 60
    },
    "0x6cdc": {
-    "sp": 34
+    "sp": 76
    },
    "0x6d0e": {
-    "sp": 34
+    "sp": 76
    },
    "0x6d53": {
-    "sp": 27
+    "sp": 60
    },
    "0x6d81": {
-    "sp": 34
+    "sp": 76
    },
    "0x6d90": {
-    "sp": 75
+    "sp": 76
    },
    "0x6de7": {
-    "sp": 27
+    "sp": 60
    },
    "0x6df9": {
-    "sp": 27
+    "sp": 60
    },
    "0x6e32": {
-    "sp": 34
+    "sp": 76
    },
    "0x6e62": {
-    "sp": 27
+    "sp": 60
    },
    "0x6e96": {
-    "sp": 34
+    "sp": 76
    },
    "0x6ed6": {
-    "sp": 27
+    "sp": 60
    },
    "0x6efa": {
-    "sp": 27
+    "sp": 60
    },
    "0x6f42": {
-    "sp": 34
+    "sp": 76
    },
    "0x6f54": {
-    "sp": 75
+    "sp": 76
    },
    "0x6f72": {
-    "sp": 75
+    "sp": 76
    },
    "0x6fca": {
-    "sp": 34
+    "sp": 76
    },
    "0x700e": {
-    "sp": 27
+    "sp": 60
    },
    "0x7046": {
-    "sp": 88
+    "sp": 192
    },
    "0x7072": {
-    "sp": 27
+    "sp": 60
    },
    "0x70ae": {
-    "sp": 34
+    "sp": 76
    },
    "0x70f6": {
-    "sp": 88
+    "sp": 192
    },
    "0x712f": {
-    "sp": 66
+    "sp": 143
    },
    "0x7166": {
-    "sp": 141
+    "sp": 335
    },
    "0x7196": {
-    "sp": 66
+    "sp": 143
    },
    "0x71ae": {
-    "sp": 66
+    "sp": 143
    },
    "0x71ed": {
-    "sp": 141
+    "sp": 335
    },
    "0x720e": {
-    "sp": 66
+    "sp": 143
    },
    "0x7232": {
-    "sp": 34
+    "sp": 76
    },
    "0x7258": {
-    "sp": 66
+    "sp": 143
    },
    "0x726d": {
-    "sp": 66
+    "sp": 143
    },
    "0x72aa": {
-    "sp": 176
+    "sp": 444
    },
    "0x72de": {
-    "sp": 176
+    "sp": 444
    },
    "0x72e9": {
-    "sp": 176
+    "sp": 444
    },
    "0x732e": {
-    "sp": 141
+    "sp": 335
    },
    "0x735e": {
-    "sp": 66
+    "sp": 143
    },
    "0x738e": {
-    "sp": 141
+    "sp": 335
    },
    "0x73c0": {
-    "sp": 176
+    "sp": 444
    },
    "0x73e9": {
-    "sp": 141
+    "sp": 335
    },
    "0x73f3": {
-    "sp": 141
+    "sp": 335
    },
    "0x741d": {
-    "sp": 66
+    "sp": 143
    },
    "0x7446": {
-    "sp": 88
+    "sp": 192
    },
    "0x747a": {
-    "sp": 177
+    "sp": 446
    },
    "0x74af": {
-    "sp": 176
+    "sp": 444
    },
    "0x74e2": {
-    "sp": 141
+    "sp": 335
    },
    "0x74fb": {
-    "sp": 141
+    "sp": 335
    },
    "0x753a": {
-    "sp": 176
+    "sp": 444
    },
    "0x7561": {
-    "sp": 141
+    "sp": 335
    },
    "0x7598": {
-    "sp": 176
+    "sp": 444
    },
    "0x75a4": {
-    "sp": 176
+    "sp": 444
    },
    "0x75ea": {
-    "sp": 177
+    "sp": 446
    },
    "0x760e": {
-    "sp": 176
+    "sp": 444
    },
    "0x7641": {
-    "sp": 177
+    "sp": 446
    },
    "0x7663": {
-    "sp": 176
+    "sp": 444
    },
    "0x7683": {
-    "sp": 176
+    "sp": 444
    },
    "0x76b7": {
-    "sp": 176
+    "narration": true
    },
    "0x76df": {
-    "sp": 176
+    "sp": 444
    },
    "0x7716": {
-    "sp": 66
+    "sp": 143
    },
    "0x773c": {
-    "sp": 141
+    "sp": 335
    },
    "0x7748": {
-    "sp": 141
+    "sp": 335
    },
    "0x7781": {
-    "sp": 177
+    "sp": 446
    },
    "0x77a6": {
-    "sp": 141
+    "sp": 335
    },
    "0x77d2": {
-    "sp": 66
+    "sp": 143
    },
    "0x7806": {
-    "sp": 88
+    "sp": 192
    },
    "0x782a": {
-    "sp": 66
+    "sp": 143
    },
    "0x784e": {
-    "sp": 88
+    "sp": 192
    },
    "0x7872": {
-    "sp": 66
+    "sp": 143
    },
    "0x789c": {
-    "sp": 88
+    "sp": 192
    },
    "0x78af": {
-    "sp": 88
+    "sp": 192
    },
    "0x78c0": {
-    "sp": 88
+    "sp": 192
    },
    "0x7900": {
-    "sp": 66
+    "sp": 143
    },
    "0x791a": {
-    "sp": 66
+    "sp": 143
    },
    "0x7951": {
-    "sp": 88
+    "sp": 192
    },
    "0x795d": {
-    "sp": 88
+    "sp": 192
    },
    "0x7992": {
-    "sp": 66
+    "sp": 143
    },
    "0x79b6": {
-    "sp": 88
+    "sp": 192
    },
    "0x79d9": {
-    "sp": 66
+    "sp": 143
    },
    "0x79fe": {
-    "sp": 88
+    "sp": 192
    },
    "0x7a18": {
-    "sp": 88
+    "sp": 192
    },
    "0x7a51": {
-    "sp": 66
+    "sp": 143
    },
    "0x7a87": {
-    "sp": 88
+    "sp": 192
    },
    "0x7a8e": {
-    "sp": 88
+    "sp": 192
    },
    "0x7ab0": {
-    "sp": 88
+    "sp": 192
    },
    "0x7ad8": {
-    "sp": 88
+    "sp": 192
    },
    "0x7aeb": {
-    "sp": 88
+    "sp": 192
    },
    "0x7afe": {
-    "sp": 88
+    "sp": 192
    },
    "0x7b3d": {
-    "sp": 66
+    "sp": 143
    },
    "0x7b64": {
-    "sp": 88
+    "sp": 192
    },
    "0x7b86": {
-    "sp": 66
+    "sp": 143
    },
    "0x7bc4": {
-    "sp": 88
+    "sp": 192
    },
    "0x7bff": {
-    "sp": 66
+    "sp": 143
    },
    "0x7c0b": {
-    "sp": 66
+    "sp": 143
    },
    "0x7c41": {
-    "sp": 88
+    "sp": 192
    },
    "0x7c69": {
-    "sp": 66
+    "sp": 143
    },
    "0x7c78": {
-    "sp": 66
+    "sp": 143
    },
    "0x7c99": {
-    "sp": 66
+    "sp": 143
    },
    "0x7cd4": {
-    "sp": 88
+    "sp": 192
    },
    "0x7cf8": {
-    "sp": 66
+    "sp": 143
    },
    "0x7d2a": {
-    "sp": 88
+    "sp": 192
    },
    "0x7d7c": {
-    "sp": 66
+    "sp": 143
    },
    "0x7d85": {
-    "sp": 66
+    "sp": 143
    },
    "0x7da1": {
-    "sp": 66
+    "sp": 143
    },
    "0x7dc4": {
-    "sp": 66
+    "sp": 143
    },
    "0x7dd8": {
-    "sp": 66
+    "sp": 143
    },
    "0x7de6": {
-    "sp": 66
+    "sp": 143
    },
    "0x7dfa": {
-    "sp": 66
+    "sp": 143
    },
    "0x7e2a": {
-    "sp": 128
+    "sp": 316
    },
    "0x7e53": {
-    "sp": 141
+    "sp": 335
    },
    "0x7e7a": {
-    "sp": 128
+    "sp": 316
    },
    "0x7e9d": {
-    "sp": 128
+    "sp": 316
    },
    "0x7ecd": {
-    "sp": 141
+    "sp": 335
    },
    "0x7f05": {
-    "sp": 128
+    "sp": 316
    },
    "0x7f26": {
-    "sp": 141
+    "sp": 335
    },
    "0x7f4c": {
-    "sp": 141
+    "sp": 335
    },
    "0x7f68": {
-    "sp": 141
+    "sp": 335
    },
    "0x7f90": {
-    "sp": 128
+    "sp": 316
    },
    "0x7fa4": {
-    "sp": 128
+    "sp": 316
    },
    "0x7fdc": {
-    "sp": 141
+    "sp": 335
    },
    "0x8004": {
-    "sp": 128
+    "sp": 316
    },
    "0x8036": {
-    "sp": 141
+    "sp": 335
    },
    "0x8058": {
-    "sp": 128
+    "sp": 316
    },
    "0x8094": {
-    "sp": 128
+    "narration": true
    },
    "0x80bc": {
-    "sp": 128
+    "sp": 316
    },
    "0x80c7": {
-    "sp": 128
+    "sp": 316
    },
    "0x80e0": {
-    "sp": 128
+    "sp": 316
    },
    "0x80f6": {
-    "sp": 128
+    "sp": 316
    },
    "0x80fe": {
-    "sp": 128
+    "sp": 316
    },
    "0x8131": {
-    "sp": 141
+    "sp": 335
    },
    "0x8167": {
-    "sp": 128
+    "sp": 316
    },
    "0x816e": {
-    "sp": 128
+    "sp": 316
    },
    "0x8179": {
-    "sp": 128
+    "sp": 316
    },
    "0x81a5": {
-    "sp": 141
+    "sp": 335
    },
    "0x81c6": {
-    "sp": 66
+    "sp": 143
    },
    "0x81df": {
-    "sp": 66
+    "sp": 143
+   },
+   "0x8d82": {
+    "sp": 192
    }
   },
   "_STGSP6A": {
@@ -71619,6 +71548,15 @@
    }
   },
   "_STGSP7A": {
+   "0x1796": {
+    "sp": 140
+   },
+   "0x17c6": {
+    "sp": 185
+   },
+   "0x17ec": {
+    "sp": 517
+   },
    "0x1801": {
     "sp": 517
    },
@@ -71683,7 +71621,7 @@
     "sp": 61
    },
    "0x1b2c": {
-    "sp": 134
+    "sp": 61
    },
    "0x1b5c": {
     "sp": 185
@@ -71692,7 +71630,7 @@
     "sp": 61
    },
    "0x1b9d": {
-    "sp": 134
+    "sp": 61
    },
    "0x1bdc": {
     "sp": 185
@@ -71950,10 +71888,10 @@
     "sp": 61
    },
    "0x7d55": {
-    "sp": 134
+    "sp": 61
    },
    "0x7d67": {
-    "sp": 134
+    "sp": 61
    },
    "0x7d80": {
     "sp": 61
@@ -72166,7 +72104,10 @@
     "sp": 61
    },
    "0x8786": {
-    "sp": 134
+    "sp": 61
+   },
+   "0x87d9": {
+    "narration": true
    },
    "0x87fb": {
     "narration": true
@@ -72229,7 +72170,7 @@
     "sp": 61
    },
    "0x8c9c": {
-    "sp": 134
+    "sp": 61
    },
    "0x8cee": {
     "sp": 192
@@ -72238,7 +72179,7 @@
     "sp": 61
    },
    "0x8d43": {
-    "sp": 134
+    "sp": 61
    },
    "0x8d91": {
     "sp": 192
@@ -72429,7 +72370,13 @@
    "0x9a53": {
     "sp": 251
    },
+   "0x9ad6": {
+    "narration": true
+   },
    "0x9aee": {
+    "narration": true
+   },
+   "0x9b4f": {
     "narration": true
    },
    "0x9b63": {
@@ -72553,121 +72500,99 @@
     "sp": 156
    },
    "0xb093": {
-    "sp": 156,
     "narration": true
    },
    "0xb0c3": {
-    "sp": 156
+    "narration": true
    },
    "0xb0f7": {
-    "sp": 156,
     "narration": true
    },
    "0xb127": {
-    "sp": 156,
     "narration": true
    },
    "0xb157": {
-    "sp": 156,
     "narration": true
    },
    "0xb18f": {
-    "sp": 156,
     "narration": true
    },
    "0xb1bf": {
-    "sp": 156,
     "narration": true
    },
    "0xb213": {
-    "sp": 156,
     "narration": true
    },
    "0xb263": {
-    "sp": 156
+    "narration": true
    },
    "0xb297": {
-    "sp": 156,
     "narration": true
    },
    "0xb313": {
-    "sp": 156,
     "narration": true
    },
    "0xb37b": {
-    "sp": 156,
     "narration": true
    },
    "0xb3c3": {
-    "sp": 156,
     "narration": true
    },
    "0xb3ff": {
-    "sp": 156,
     "narration": true
    },
    "0xb473": {
-    "sp": 156,
     "narration": true
    },
    "0xb4e3": {
-    "sp": 156,
     "narration": true
    },
    "0xb573": {
-    "sp": 156
+    "narration": true
    },
    "0xb5ab": {
-    "sp": 156
+    "narration": true
    },
    "0xb5e3": {
-    "sp": 156
+    "narration": true
    },
    "0xb60f": {
-    "sp": 156,
     "narration": true
    },
    "0xb63b": {
-    "sp": 156,
     "narration": true
    },
    "0xb677": {
-    "sp": 156,
     "narration": true
    },
    "0xb6c3": {
-    "sp": 156,
     "narration": true
    },
    "0xb73b": {
-    "sp": 156,
     "narration": true
    },
    "0xb7a3": {
-    "sp": 156,
     "narration": true
    },
    "0xb7f3": {
-    "sp": 156,
     "narration": true
    },
    "0xb823": {
-    "sp": 156
+    "narration": true
    },
    "0xb86f": {
-    "sp": 156
+    "narration": true
    },
    "0xb89f": {
-    "sp": 156
+    "narration": true
    },
    "0xb8d3": {
-    "sp": 156
+    "narration": true
    },
    "0xb90b": {
-    "sp": 156
+    "narration": true
    },
    "0xb943": {
-    "sp": 156,
     "narration": true
    },
    "0xbf45": {
@@ -72967,6 +72892,9 @@
    "0xd390": {
     "sp": 17
    },
+   "0xd429": {
+    "narration": true
+   },
    "0xd451": {
     "sp": 194
    },
@@ -73110,6 +73038,15 @@
    },
    "0xdd01": {
     "narration": true
+   },
+   "0xdd22": {
+    "narration": true
+   },
+   "0xdd69": {
+    "sp": 185
+   },
+   "0xddb0": {
+    "sp": 104
    }
   },
   "_STGSP7B": {
@@ -73171,10 +73108,10 @@
     "sp": 76
    },
    "0x1ab2": {
-    "sp": 134
+    "sp": 61
    },
    "0x1acc": {
-    "sp": 134
+    "sp": 61
    },
    "0x1afc": {
     "sp": 200
@@ -73192,13 +73129,13 @@
     "sp": 192
    },
    "0x1bb0": {
-    "sp": 134
+    "sp": 61
    },
    "0x1bca": {
-    "sp": 134
+    "sp": 61
    },
    "0x1bd8": {
-    "sp": 134
+    "sp": 61
    },
    "0x1c19": {
     "sp": 200
@@ -73456,13 +73393,13 @@
     "sp": 76
    },
    "0x7b06": {
-    "sp": 134
+    "sp": 61
    },
    "0x7b34": {
     "sp": 192
    },
    "0x7b5c": {
-    "sp": 134
+    "sp": 61
    },
    "0x7b8e": {
     "sp": 76
@@ -73483,10 +73420,10 @@
     "sp": 76
    },
    "0x7caa": {
-    "sp": 134
+    "sp": 61
    },
    "0x7ce6": {
-    "sp": 134
+    "sp": 61
    },
    "0x7d22": {
     "sp": 76
@@ -73504,13 +73441,13 @@
     "sp": 76
    },
    "0x7e02": {
-    "sp": 134
+    "sp": 61
    },
    "0x7e1d": {
-    "sp": 134
+    "sp": 61
    },
    "0x7e2f": {
-    "sp": 134
+    "sp": 61
    },
    "0x7e48": {
     "sp": 61
@@ -73519,7 +73456,7 @@
     "sp": 143
    },
    "0x7e9f": {
-    "sp": 134
+    "sp": 61
    },
    "0x7ec3": {
     "sp": 143
@@ -73540,7 +73477,7 @@
     "sp": 143
    },
    "0x7fa9": {
-    "sp": 134
+    "sp": 61
    },
    "0x7fd9": {
     "sp": 316
@@ -73717,10 +73654,10 @@
     "sp": 316
    },
    "0x880a": {
-    "sp": 134
+    "sp": 61
    },
    "0x881e": {
-    "sp": 134
+    "sp": 61
    },
    "0x886a": {
     "sp": 185
@@ -73771,7 +73708,7 @@
     "sp": 517
    },
    "0x8f88": {
-    "sp": 134
+    "sp": 61
    },
    "0x8fd3": {
     "sp": 200
@@ -73786,10 +73723,10 @@
     "sp": 517
    },
    "0x907e": {
-    "sp": 134
+    "sp": 61
    },
    "0x909f": {
-    "sp": 134
+    "sp": 61
    },
    "0x90ed": {
     "sp": 174
@@ -74037,121 +73974,99 @@
     "sp": 156
    },
    "0xa9fb": {
-    "sp": 156,
     "narration": true
    },
    "0xaa2b": {
-    "sp": 156
+    "narration": true
    },
    "0xaa5f": {
-    "sp": 156,
     "narration": true
    },
    "0xaa8f": {
-    "sp": 156,
     "narration": true
    },
    "0xaabf": {
-    "sp": 156,
     "narration": true
    },
    "0xaaf7": {
-    "sp": 156,
     "narration": true
    },
    "0xab27": {
-    "sp": 156,
     "narration": true
    },
    "0xab7b": {
-    "sp": 156,
     "narration": true
    },
    "0xabcb": {
-    "sp": 156
+    "narration": true
    },
    "0xabff": {
-    "sp": 156,
     "narration": true
    },
    "0xac7b": {
-    "sp": 156,
     "narration": true
    },
    "0xace3": {
-    "sp": 156,
     "narration": true
    },
    "0xad2b": {
-    "sp": 156,
     "narration": true
    },
    "0xad67": {
-    "sp": 156,
     "narration": true
    },
    "0xaddb": {
-    "sp": 156,
     "narration": true
    },
    "0xae4b": {
-    "sp": 156,
     "narration": true
    },
    "0xaedb": {
-    "sp": 156
+    "narration": true
    },
    "0xaf13": {
-    "sp": 156
+    "narration": true
    },
    "0xaf4b": {
-    "sp": 156
+    "narration": true
    },
    "0xaf77": {
-    "sp": 156,
     "narration": true
    },
    "0xafa3": {
-    "sp": 156,
     "narration": true
    },
    "0xafdf": {
-    "sp": 156,
     "narration": true
    },
    "0xb02b": {
-    "sp": 156,
     "narration": true
    },
    "0xb0a3": {
-    "sp": 156,
     "narration": true
    },
    "0xb10b": {
-    "sp": 156,
     "narration": true
    },
    "0xb15b": {
-    "sp": 156,
     "narration": true
    },
    "0xb18b": {
-    "sp": 156
+    "narration": true
    },
    "0xb1d7": {
-    "sp": 156
+    "narration": true
    },
    "0xb207": {
-    "sp": 156
+    "narration": true
    },
    "0xb23b": {
-    "sp": 156
+    "narration": true
    },
    "0xb273": {
-    "sp": 156
+    "narration": true
    },
    "0xb2ab": {
-    "sp": 156,
     "narration": true
    },
    "0xb55d": {
@@ -74232,6 +74147,9 @@
    "0xba4e": {
     "narration": true
    },
+   "0xbaaf": {
+    "narration": true
+   },
    "0xbac3": {
     "narration": true
    },
@@ -74265,6 +74183,9 @@
    "0xbcb9": {
     "narration": true
    },
+   "0xbcda": {
+    "narration": true
+   },
    "0xbd28": {
     "sp": 192
    },
@@ -74287,7 +74208,7 @@
     "sp": 61
    },
    "0xbe8b": {
-    "sp": 134
+    "sp": 61
    },
    "0xbedd": {
     "sp": 62
@@ -74532,7 +74453,7 @@
     "sp": 143
    },
    "0x19de": {
-    "sp": 143
+    "sp": 38
    },
    "0x1a13": {
     "sp": 156
@@ -74550,10 +74471,10 @@
     "sp": 76
    },
    "0x1aff": {
-    "sp": 134
+    "sp": 61
    },
    "0x1b17": {
-    "sp": 134
+    "sp": 61
    },
    "0x1b47": {
     "sp": 192
@@ -74568,10 +74489,10 @@
     "sp": 156
    },
    "0x1bf3": {
-    "sp": 134
+    "sp": 61
    },
    "0x1c01": {
-    "sp": 134
+    "sp": 61
    },
    "0x1c40": {
     "sp": 156
@@ -74583,7 +74504,7 @@
     "sp": 143
    },
    "0x1ce0": {
-    "sp": 134
+    "sp": 61
    },
    "0x1d04": {
     "sp": 143
@@ -74790,13 +74711,13 @@
     "sp": 76
    },
    "0x7866": {
-    "sp": 134
+    "sp": 61
    },
    "0x7894": {
     "sp": 192
    },
    "0x78bc": {
-    "sp": 134
+    "sp": 61
    },
    "0x78ee": {
     "sp": 76
@@ -74817,10 +74738,10 @@
     "sp": 76
    },
    "0x7a0a": {
-    "sp": 134
+    "sp": 61
    },
    "0x7a46": {
-    "sp": 134
+    "sp": 61
    },
    "0x7a82": {
     "sp": 76
@@ -74838,13 +74759,13 @@
     "sp": 76
    },
    "0x7b62": {
-    "sp": 134
+    "sp": 61
    },
    "0x7b7d": {
-    "sp": 134
+    "sp": 61
    },
    "0x7b8f": {
-    "sp": 134
+    "sp": 61
    },
    "0x7ba8": {
     "sp": 61
@@ -74859,7 +74780,7 @@
     "sp": 143
    },
    "0x7c51": {
-    "sp": 134
+    "sp": 61
    },
    "0x7c81": {
     "sp": 316
@@ -75036,10 +74957,10 @@
     "sp": 316
    },
    "0x84b2": {
-    "sp": 134
+    "sp": 61
    },
    "0x84c6": {
-    "sp": 134
+    "sp": 61
    },
    "0x8512": {
     "sp": 185
@@ -75273,13 +75194,16 @@
     "sp": 345
    },
    "0x9901": {
-    "sp": 345
+    "narration": true
    },
    "0x9968": {
     "sp": 153
    },
    "0x997e": {
     "sp": 153
+   },
+   "0x99be": {
+    "narration": true
    },
    "0x99ec": {
     "sp": 153
@@ -75315,16 +75239,16 @@
     "sp": 38
    },
    "0x9bcc": {
-    "sp": 143
+    "sp": 38
    },
    "0x9bef": {
-    "sp": 143
+    "sp": 38
    },
    "0x9c06": {
-    "sp": 143
+    "sp": 38
    },
    "0x9c41": {
-    "sp": 38
+    "narration": true
    },
    "0x9caa": {
     "sp": 127
@@ -75474,121 +75398,99 @@
     "sp": 156
    },
    "0xb043": {
-    "sp": 156,
     "narration": true
    },
    "0xb073": {
-    "sp": 156
+    "narration": true
    },
    "0xb0a7": {
-    "sp": 156,
     "narration": true
    },
    "0xb0d7": {
-    "sp": 156,
     "narration": true
    },
    "0xb107": {
-    "sp": 156,
     "narration": true
    },
    "0xb13f": {
-    "sp": 156,
     "narration": true
    },
    "0xb16f": {
-    "sp": 156,
     "narration": true
    },
    "0xb1c3": {
-    "sp": 156,
     "narration": true
    },
    "0xb213": {
-    "sp": 156
+    "narration": true
    },
    "0xb247": {
-    "sp": 156,
     "narration": true
    },
    "0xb2c3": {
-    "sp": 156,
     "narration": true
    },
    "0xb32b": {
-    "sp": 156,
     "narration": true
    },
    "0xb373": {
-    "sp": 156,
     "narration": true
    },
    "0xb3af": {
-    "sp": 156,
     "narration": true
    },
    "0xb423": {
-    "sp": 156,
     "narration": true
    },
    "0xb493": {
-    "sp": 156,
     "narration": true
    },
    "0xb523": {
-    "sp": 156
+    "narration": true
    },
    "0xb55b": {
-    "sp": 156
+    "narration": true
    },
    "0xb593": {
-    "sp": 156
+    "narration": true
    },
    "0xb5bf": {
-    "sp": 156,
     "narration": true
    },
    "0xb5eb": {
-    "sp": 156,
     "narration": true
    },
    "0xb627": {
-    "sp": 156,
     "narration": true
    },
    "0xb673": {
-    "sp": 156,
     "narration": true
    },
    "0xb6eb": {
-    "sp": 156,
     "narration": true
    },
    "0xb753": {
-    "sp": 156,
     "narration": true
    },
    "0xb7a3": {
-    "sp": 156,
     "narration": true
    },
    "0xb7d3": {
-    "sp": 156
+    "narration": true
    },
    "0xb81f": {
-    "sp": 156
+    "narration": true
    },
    "0xb84f": {
-    "sp": 156
+    "narration": true
    },
    "0xb883": {
-    "sp": 156
+    "narration": true
    },
    "0xb8bb": {
-    "sp": 156
+    "narration": true
    },
    "0xb8f3": {
-    "sp": 156,
     "narration": true
    },
    "0xbac9": {
@@ -75598,7 +75500,7 @@
     "sp": 143
    },
    "0xbb27": {
-    "sp": 134
+    "sp": 61
    },
    "0xbb67": {
     "sp": 335
@@ -75607,7 +75509,7 @@
     "sp": 192
    },
    "0xbbe7": {
-    "sp": 134
+    "sp": 61
    },
    "0xbc2b": {
     "sp": 143
@@ -75619,31 +75521,31 @@
     "sp": 143
    },
    "0xbcb0": {
-    "sp": 134
+    "sp": 61
    },
    "0xbce7": {
     "sp": 143
    },
    "0xbd29": {
-    "sp": 134
+    "sp": 61
    },
    "0xbd40": {
-    "sp": 134
+    "sp": 61
    },
    "0xbd92": {
     "sp": 192
    },
    "0xbdca": {
-    "sp": 134
+    "sp": 61
    },
    "0xbde7": {
-    "sp": 134
+    "sp": 61
    },
    "0xbe35": {
     "sp": 192
    },
    "0xbe6c": {
-    "sp": 134
+    "sp": 61
    },
    "0xbea5": {
     "sp": 192
@@ -75676,6 +75578,9 @@
     "sp": 134
    },
    "0xc0e4": {
+    "narration": true
+   },
+   "0xc0fe": {
     "narration": true
    },
    "0xc145": {
@@ -75745,7 +75650,7 @@
     "sp": 256
    },
    "0xc512": {
-    "sp": 256
+    "narration": true
    },
    "0xc56d": {
     "sp": 31
@@ -76350,6 +76255,9 @@
    "0x136e": {
     "sp": 454
    },
+   "0x139c": {
+    "narration": true
+   },
    "0x13ac": {
     "narration": true
    },
@@ -76427,6 +76335,9 @@
    },
    "0x1771": {
     "sp": 78
+   },
+   "0x17aa": {
+    "narration": true
    },
    "0x17b8": {
     "narration": true
@@ -76520,6 +76431,9 @@
    },
    "0x1c20": {
     "sp": 91
+   },
+   "0x1c70": {
+    "narration": true
    },
    "0x1c7f": {
     "narration": true
@@ -76622,6 +76536,9 @@
    "0x10df": {
     "sp": 91
    },
+   "0x1110": {
+    "narration": true
+   },
    "0x1128": {
     "narration": true
    },
@@ -76637,10 +76554,16 @@
    "0x1192": {
     "narration": true
    },
+   "0x11d0": {
+    "narration": true
+   },
    "0x11e8": {
     "narration": true
    },
    "0x11fe": {
+    "narration": true
+   },
+   "0x123b": {
     "narration": true
    },
    "0x1250": {
@@ -77010,6 +76933,9 @@
    }
   },
   "_STGX1_1": {
+   "0x11da": {
+    "sp": 314
+   },
    "0x1205": {
     "sp": 411
    },
@@ -77257,7 +77183,7 @@
     "sp": 103
    },
    "0x3e1d": {
-    "sp": 99
+    "sp": 92
    },
    "0x414e": {
     "sp": 183
@@ -78794,41 +78720,33 @@
     "sp": 99
    },
    "0x580a": {
-    "sp": 99
+    "sp": 203
    },
    "0x619d": {
-    "sp": 99
+    "narration": true
    },
    "0x6386": {
-    "sp": 99,
     "narration": true
    },
    "0x6398": {
-    "sp": 99,
     "narration": true
    },
    "0x63ba": {
-    "sp": 99,
     "narration": true
    },
    "0x63d1": {
-    "sp": 99,
     "narration": true
    },
    "0x63ed": {
-    "sp": 99,
     "narration": true
    },
    "0x640a": {
-    "sp": 99,
     "narration": true
    },
    "0x6415": {
-    "sp": 99,
     "narration": true
    },
    "0x6437": {
-    "sp": 99,
     "narration": true
    },
    "0x646e": {
@@ -78995,22 +78913,22 @@
     "sp": 139
    },
    "0x6d06": {
-    "sp": 139
+    "narration": true
    },
    "0x6d12": {
-    "sp": 139
+    "narration": true
    },
    "0x6d22": {
-    "sp": 139
+    "narration": true
    },
    "0x6d33": {
-    "sp": 139
+    "narration": true
    },
    "0x6d58": {
-    "sp": 139
+    "narration": true
    },
    "0x6d68": {
-    "sp": 139
+    "narration": true
    },
    "0x6daa": {
     "sp": 14
@@ -79088,19 +79006,19 @@
     "sp": 14
    },
    "0x71fe": {
-    "sp": 14
+    "narration": true
    },
    "0x720a": {
-    "sp": 14
+    "narration": true
    },
    "0x721d": {
-    "sp": 14
+    "narration": true
    },
    "0x7229": {
-    "sp": 14
+    "narration": true
    },
    "0x7243": {
-    "sp": 14
+    "narration": true
    },
    "0x727e": {
     "sp": 246
@@ -79259,13 +79177,13 @@
     "sp": 86
    },
    "0x7aa2": {
-    "sp": 86
+    "narration": true
    },
    "0x7ab3": {
-    "sp": 86
+    "narration": true
    },
    "0x7acb": {
-    "sp": 86
+    "narration": true
    },
    "0x7af6": {
     "sp": 86
@@ -79738,19 +79656,19 @@
     "sp": 107
    },
    "0x23bb": {
-    "sp": 107
+    "narration": true
    },
    "0x23c6": {
-    "sp": 107
+    "narration": true
    },
    "0x23d6": {
-    "sp": 107
+    "narration": true
    },
    "0x5ae9": {
     "sp": 99
    },
    "0x5b2a": {
-    "sp": 99
+    "sp": 78
    },
    "0x5ed2": {
     "sp": 14
@@ -80641,6 +80559,9 @@
    }
   },
   "_STGX4A": {
+   "0x13ae": {
+    "sp": 402
+   },
    "0x13e8": {
     "sp": 87
    },
@@ -80939,10 +80860,10 @@
     "sp": 202
    },
    "0x25db": {
-    "sp": 202
+    "narration": true
    },
    "0x25e8": {
-    "sp": 202
+    "narration": true
    },
    "0x2621": {
     "sp": 202
@@ -82749,7 +82670,7 @@
     "sp": 179
    },
    "0x8456": {
-    "sp": 179
+    "narration": true
    },
    "0x848e": {
     "sp": 189
@@ -85241,7 +85162,6 @@
     "sp": 141
    },
    "0x2171": {
-    "sp": 141,
     "narration": true
    },
    "0x21af": {
@@ -85900,7 +85820,6 @@
     "sp": 141
    },
    "0x985a": {
-    "sp": 141,
     "narration": true
    },
    "0x9892": {
@@ -86022,8 +85941,11 @@
    }
   },
   "_STGX7": {
+   "0x107a": {
+    "sp": 125
+   },
    "0x1083": {
-    "sp": 333
+    "sp": 125
    },
    "0x10ba": {
     "sp": 87
@@ -86488,10 +86410,10 @@
     "sp": 125
    },
    "0x2886": {
-    "sp": 125
+    "narration": true
    },
    "0x2891": {
-    "sp": 125
+    "narration": true
    },
    "0x28f1": {
     "sp": 190
@@ -86512,7 +86434,7 @@
     "sp": 156
    },
    "0x56c9": {
-    "sp": 99
+    "narration": true
    },
    "0x5c32": {
     "sp": 185

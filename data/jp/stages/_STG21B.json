@@ -179,7 +179,8 @@
    "text": "ピースメーカー隊、{00}ボアズ防衛ラインを突破！",
    "scene": 2,
    "order": 8,
-   "branch": true
+   "branch": true,
+   "speaker": 448
   },
   {
    "off": "0x19E7",
@@ -854,7 +855,7 @@
    "scene": 2,
    "order": 83,
    "branch": true,
-   "speaker": 145
+   "speaker": 68
   },
   {
    "off": "0x1137E",
@@ -863,7 +864,7 @@
    "scene": 2,
    "order": 84,
    "branch": true,
-   "speaker": 145
+   "speaker": 68
   },
   {
    "off": "0x1138E",
@@ -872,7 +873,7 @@
    "scene": 2,
    "order": 85,
    "branch": true,
-   "speaker": 145
+   "speaker": 68
   },
   {
    "off": "0x113C5",
@@ -890,7 +891,7 @@
    "scene": 2,
    "order": 87,
    "branch": true,
-   "speaker": 145
+   "speaker": 68
   },
   {
    "off": "0x1140B",
@@ -899,7 +900,7 @@
    "scene": 2,
    "order": 88,
    "branch": true,
-   "speaker": 145
+   "speaker": 68
   },
   {
    "off": "0x112FA",
@@ -908,7 +909,7 @@
    "scene": 2,
    "order": 89,
    "branch": true,
-   "speaker": 145
+   "speaker": 68
   },
   {
    "off": "0x1130A",
@@ -917,7 +918,7 @@
    "scene": 2,
    "order": 90,
    "branch": true,
-   "speaker": 145
+   "speaker": 68
   },
   {
    "off": "0x11326",
@@ -926,7 +927,7 @@
    "scene": 2,
    "order": 91,
    "branch": true,
-   "speaker": 145
+   "speaker": 68
   },
   {
    "off": "0x1133B",
@@ -935,7 +936,7 @@
    "scene": 2,
    "order": 92,
    "branch": true,
-   "speaker": 145
+   "speaker": 68
   },
   {
    "off": "0x3BAB",
@@ -1052,7 +1053,7 @@
    "scene": 2,
    "order": 105,
    "branch": true,
-   "speaker": 52
+   "narration": true
   },
   {
    "off": "0xF859",
@@ -1061,7 +1062,7 @@
    "scene": 2,
    "order": 106,
    "branch": true,
-   "speaker": 52
+   "narration": true
   },
   {
    "off": "0xF875",

@@ -134,7 +134,8 @@
    "text": "くっ！{00}ウィルゲム、対空戦闘急げ！",
    "scene": 2,
    "order": 0,
-   "branch": true
+   "branch": true,
+   "speaker": 64
   },
   {
    "off": "0x142E",
@@ -1475,7 +1476,7 @@
    "scene": 2,
    "order": 149,
    "branch": true,
-   "speaker": 248
+   "narration": true
   },
   {
    "off": "0xA0BE",
@@ -1484,7 +1485,7 @@
    "scene": 2,
    "order": 150,
    "branch": true,
-   "speaker": 248
+   "narration": true
   },
   {
    "off": "0xA0CE",
@@ -1493,7 +1494,7 @@
    "scene": 2,
    "order": 151,
    "branch": true,
-   "speaker": 248
+   "narration": true
   },
   {
    "off": "0x2281",

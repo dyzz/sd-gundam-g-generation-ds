@@ -991,6 +991,30 @@ def _is_priming_row(payload: bytes) -> bool:
     return p[:5] == bytes((0x16, 0x17, 0x18, 0x19, 0x1A))
 
 
+_SET_SPEAKER_FN = b"\x04\x01\x05\xff\xff\x14\x59\x01"   # set_speaker(arg): native 0x59
+_STAGE_BASE = 0x0232C800
+
+
+def _set_speaker_call(d: bytes) -> bytes | None:
+    """The bytes of a call to this stage's set_speaker routine (None: it has none)."""
+    at = d.find(_SET_SPEAKER_FN)
+    if at < 0:
+        return None
+    return b"\x13" + (_STAGE_BASE + at).to_bytes(4, "little") + b"\x00\x01"
+
+
+def _script_speaker(d: bytes, off: int, call: bytes | None) -> int | None:
+    """The char-DB cid the script itself sets right before the block at `off`:
+    ``push cid; set_speaker`` then any number of ``push n; call`` pairs (show_face and
+    its portrait id, which is NOT a cid).  None when the block inherits its speaker."""
+    p = off - 10
+    while call and p >= 0 and d[p] == 0x06 and d[p + 3] == 0x13 and d[p + 8:p + 10] == b"\x00\x01":
+        if d[p + 3:p + 10] == call:
+            return int.from_bytes(d[p + 1:p + 3], "little")
+        p -= 10
+    return None
+
+
 def stage_blocks(rom: GameROM, fname: str,
                  overlay: dict | None = None) -> list[dict]:
     """Every display block of one stage script file: the VM-reached blocks in
@@ -1000,6 +1024,7 @@ def stage_blocks(rom: GameROM, fname: str,
     d = rom.file(fname)
     reached = stage_block_order(d)
     meta = overlay or {}
+    speaker_call = _set_speaker_call(d)
     blocks = []
     seen = set()
     spans: list[tuple[int, int]] = []
@@ -1044,6 +1069,10 @@ def stage_blocks(rom: GameROM, fname: str,
         if _is_priming_row(raw):
             entry["priming"] = True
         m = meta.get(hex(off)) or meta.get(str(off)) or {}
+        cid = _script_speaker(d, off, speaker_call)
+        if overlay is not None and cid and scene >= 0 and m.get("sp") != cid:
+            raise ValueError(f"{fname} {_hex(off)}: stage_speakers.json says {m.get('sp')}, "
+                             f"the script sets speaker {cid}")
         if m.get("sp", -1) >= 0:
             entry["speaker"] = m["sp"]
         if m.get("narration"):

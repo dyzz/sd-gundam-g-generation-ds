@@ -179,7 +179,8 @@
    "text": "全艦、配置につきました！",
    "scene": 2,
    "order": 0,
-   "branch": true
+   "branch": true,
+   "speaker": 421
   },
   {
    "off": "0x17B5",
@@ -2528,7 +2529,6 @@
    "scene": 2,
    "order": 261,
    "branch": true,
-   "speaker": 43,
    "narration": true
   },
   {
@@ -2547,7 +2547,6 @@
    "scene": 2,
    "order": 263,
    "branch": true,
-   "speaker": 333,
    "narration": true
   },
   {
@@ -2557,7 +2556,6 @@
    "scene": 2,
    "order": 264,
    "branch": true,
-   "speaker": 333,
    "narration": true
   },
   {
@@ -2621,7 +2619,6 @@
    "scene": 2,
    "order": 271,
    "branch": true,
-   "speaker": 333,
    "narration": true
   },
   {
@@ -2640,7 +2637,7 @@
    "scene": 2,
    "order": 273,
    "branch": true,
-   "speaker": 333
+   "narration": true
   },
   {
    "off": "0x1072A",
@@ -2731,7 +2728,6 @@
    "scene": 2,
    "order": 283,
    "branch": true,
-   "speaker": 333,
    "narration": true
   },
   {
@@ -2741,7 +2737,6 @@
    "scene": 2,
    "order": 284,
    "branch": true,
-   "speaker": 333,
    "narration": true
   },
   {
@@ -3237,7 +3232,7 @@
    "scene": 2,
    "order": 339,
    "branch": true,
-   "speaker": 185
+   "narration": true
   },
   {
    "off": "0x3616",

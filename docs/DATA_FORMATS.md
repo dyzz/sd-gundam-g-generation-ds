@@ -29,7 +29,8 @@ The `extraction_fresh` gate pins committed == fresh; `build/reconcile_extraction
 
 Knowledge the bytes cannot provide: `library_bio_map.json` (encyclopedia bio
 index → owning cid/utid; no in-ROM index table exists) and
-`stage_speakers.json` (per-block speaker cid + real player forks).
+`stage_speakers.json` (per-block speaker cid + real player forks; `narration` = the game
+shows no nameplate; the extractor refuses a cid the script contradicts).
 
 ## manifest.json
 

@@ -55,7 +55,7 @@ The script is a stream of opcodes; the ones that matter to translation:
 
 | opcode | form | meaning |
 |---|---|---|
-| `0x06` | `06 <u16 speaker_id>` | set speaker (char-DB record → nameplate) |
+| `0x06` | `06 <u16 n>` | push a number. Before a line the script runs `push cid; set_speaker` (native `14 59`, the char-DB record of the nameplate) and then `push id; show_face` (native `14 56`, a PORTRAIT id, not a cid). Speaker 0 or a closed window (`14 5A`) = no nameplate |
 | `0x13` | `13 <u32 abs_ptr>` | CALL/jump-to-subroutine — 4-byte ABSOLUTE operand |
 | `0x16` | `16 <u32 abs_ptr>` | pointer operand (setup/resource) |
 | `0x15` | `15 [seg] 00 [seg] 00 00` | **display dialogue block** (see TEXT_SYSTEM §4) |

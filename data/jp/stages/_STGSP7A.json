@@ -440,7 +440,8 @@
    "text": "木星軍、行動を開始！！",
    "scene": 2,
    "order": 29,
-   "branch": true
+   "branch": true,
+   "speaker": 140
   },
   {
    "off": "0x17C6",
@@ -448,7 +449,8 @@
    "text": "本隊の位置は！？",
    "scene": 2,
    "order": 30,
-   "branch": true
+   "branch": true,
+   "speaker": 185
   },
   {
    "off": "0x17EC",
@@ -456,7 +458,8 @@
    "text": "ブライト艦長！{00}エターナルのレーダーが捕らえた！！",
    "scene": 2,
    "order": 31,
-   "branch": true
+   "branch": true,
+   "speaker": 517
   },
   {
    "off": "0x1801",
@@ -780,7 +783,7 @@
    "scene": 2,
    "order": 67,
    "branch": true,
-   "speaker": 134
+   "speaker": 61
   },
   {
    "off": "0x1B5C",
@@ -807,7 +810,7 @@
    "scene": 2,
    "order": 70,
    "branch": true,
-   "speaker": 134
+   "speaker": 61
   },
   {
    "off": "0x7AFA",
@@ -933,7 +936,7 @@
    "scene": 2,
    "order": 84,
    "branch": true,
-   "speaker": 134
+   "speaker": 61
   },
   {
    "off": "0x7D67",
@@ -942,7 +945,7 @@
    "scene": 2,
    "order": 85,
    "branch": true,
-   "speaker": 134
+   "speaker": 61
   },
   {
    "off": "0x7D80",
@@ -1347,7 +1350,6 @@
    "scene": 2,
    "order": 130,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -1357,7 +1359,7 @@
    "scene": 2,
    "order": 131,
    "branch": true,
-   "speaker": 156
+   "narration": true
   },
   {
    "off": "0xB0F7",
@@ -1366,7 +1368,6 @@
    "scene": 2,
    "order": 132,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -1375,7 +1376,8 @@
    "text": "『ーー航海日誌0301.』",
    "scene": 2,
    "order": 133,
-   "branch": true
+   "branch": true,
+   "narration": true
   },
   {
    "off": "0x87FB",
@@ -1456,7 +1458,6 @@
    "scene": 2,
    "order": 142,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -1466,7 +1467,6 @@
    "scene": 2,
    "order": 143,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -1476,7 +1476,6 @@
    "scene": 2,
    "order": 144,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -1594,7 +1593,7 @@
    "scene": 2,
    "order": 157,
    "branch": true,
-   "speaker": 134
+   "speaker": 61
   },
   {
    "off": "0x8CEE",
@@ -1621,7 +1620,7 @@
    "scene": 2,
    "order": 160,
    "branch": true,
-   "speaker": 134
+   "speaker": 61
   },
   {
    "off": "0x8D91",
@@ -1675,7 +1674,6 @@
    "scene": 2,
    "order": 166,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -1685,7 +1683,6 @@
    "scene": 2,
    "order": 167,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -1695,7 +1692,7 @@
    "scene": 2,
    "order": 168,
    "branch": true,
-   "speaker": 156
+   "narration": true
   },
   {
    "off": "0xB297",
@@ -1704,7 +1701,6 @@
    "scene": 2,
    "order": 169,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -1714,7 +1710,6 @@
    "scene": 2,
    "order": 170,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -1768,7 +1763,8 @@
    "text": "お別れだな、ジュドー{00}向こうに行っても、しっかりやれよ",
    "scene": 2,
    "order": 176,
-   "branch": true
+   "branch": true,
+   "speaker": 185
   },
   {
    "off": "0xDDB0",
@@ -1776,7 +1772,8 @@
    "text": "はい、ブライト艦長",
    "scene": 2,
    "order": 177,
-   "branch": true
+   "branch": true,
+   "speaker": 104
   },
   {
    "off": "0x8ECE",
@@ -1920,7 +1917,6 @@
    "scene": 2,
    "order": 193,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -1930,7 +1926,6 @@
    "scene": 2,
    "order": 194,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -1940,7 +1935,6 @@
    "scene": 2,
    "order": 195,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -1950,7 +1944,6 @@
    "scene": 2,
    "order": 196,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -2158,7 +2151,6 @@
    "scene": 2,
    "order": 219,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -2168,7 +2160,7 @@
    "scene": 2,
    "order": 220,
    "branch": true,
-   "speaker": 156
+   "narration": true
   },
   {
    "off": "0xB5AB",
@@ -2177,7 +2169,7 @@
    "scene": 2,
    "order": 221,
    "branch": true,
-   "speaker": 156
+   "narration": true
   },
   {
    "off": "0xC63D",
@@ -2411,7 +2403,7 @@
    "scene": 2,
    "order": 247,
    "branch": true,
-   "speaker": 156
+   "narration": true
   },
   {
    "off": "0xB60F",
@@ -2420,7 +2412,6 @@
    "scene": 2,
    "order": 248,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -2493,7 +2484,6 @@
    "scene": 2,
    "order": 256,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -2503,7 +2493,6 @@
    "scene": 2,
    "order": 257,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -2846,7 +2835,6 @@
    "scene": 2,
    "order": 295,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -2856,7 +2844,6 @@
    "scene": 2,
    "order": 296,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -2866,7 +2853,6 @@
    "scene": 2,
    "order": 297,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -3056,7 +3042,6 @@
    "scene": 2,
    "order": 318,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -3065,7 +3050,8 @@
    "text": "……ヘンケン艦長！",
    "scene": 2,
    "order": 319,
-   "branch": true
+   "branch": true,
+   "narration": true
   },
   {
    "off": "0xD451",
@@ -3218,7 +3204,7 @@
    "scene": 2,
    "order": 336,
    "branch": true,
-   "speaker": 156
+   "narration": true
   },
   {
    "off": "0xD771",
@@ -3398,7 +3384,7 @@
    "scene": 2,
    "order": 356,
    "branch": true,
-   "speaker": 156
+   "narration": true
   },
   {
    "off": "0xDAF5",
@@ -3524,7 +3510,7 @@
    "scene": 2,
    "order": 370,
    "branch": true,
-   "speaker": 156
+   "narration": true
   },
   {
    "off": "0xB8D3",
@@ -3533,7 +3519,7 @@
    "scene": 2,
    "order": 371,
    "branch": true,
-   "speaker": 156
+   "narration": true
   },
   {
    "off": "0xB90B",
@@ -3542,7 +3528,7 @@
    "scene": 2,
    "order": 372,
    "branch": true,
-   "speaker": 156
+   "narration": true
   },
   {
    "off": "0x9791",
@@ -3685,7 +3671,8 @@
    "text": "『戦って、生き続けろ』",
    "scene": 2,
    "order": 388,
-   "branch": true
+   "branch": true,
+   "narration": true
   },
   {
    "off": "0x9AEE",
@@ -3702,7 +3689,8 @@
    "text": "ーーうん。",
    "scene": 2,
    "order": 390,
-   "branch": true
+   "branch": true,
+   "narration": true
   },
   {
    "off": "0x9B63",
@@ -3783,7 +3771,6 @@
    "scene": 2,
    "order": 399,
    "branch": true,
-   "speaker": 156,
    "narration": true
   },
   {
@@ -3792,7 +3779,8 @@
    "text": "THANK{01}YOU{00}FOR{01}PLAYING",
    "scene": 2,
    "order": 400,
-   "branch": true
+   "branch": true,
+   "narration": true
   },
   {
    "off": "0xDCB6",
@@ -3891,7 +3879,7 @@
    "scene": 2,
    "order": 411,
    "branch": true,
-   "speaker": 134
+   "speaker": 61
   },
   {
    "off": "0x8075",
