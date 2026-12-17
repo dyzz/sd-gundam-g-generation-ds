@@ -690,6 +690,10 @@ ASSIGN_CARRIER_BG2_EDGE_CALL_FIX = bytes.fromhex("c046c046")   # nop; nop
 ASSIGN_CARRIER_BG1_WIDTH_OFF = 0x42302
 ASSIGN_CARRIER_BG1_WIDTH_ORIG = bytes.fromhex("0e20")  # movs r0,#14 tiles
 ASSIGN_CARRIER_BG1_WIDTH_FIX = bytes.fromhex("2020")   # movs r0,#32 tiles
+SORTIE_HELP_TILE_OFF = 0x4AD94                # text base of the 索敌 / 进击 confirmation help line
+SORTIE_HELP_TILE_ORIG = struct.pack("<I", 0x1F5)
+SORTIE_HELP_TILE_FIX = struct.pack("<I", 0x1F6)
+SORTIE_ICON_TILE_BASE, SORTIE_ICON_TILES = 0xFA, 9
 ETERNAL_UTID = 639
 MASTER_CARRIER_CAP_OFF = 0x0D
 ETERNAL_CAPACITY_JP = 2
@@ -1283,7 +1287,10 @@ def gate_assignment_carrier_slot_frames(rep, ctx):
     JP copies only 14 tiles of both BG2 backing and BG1 frames, then overlays a
     short-row terminal edge after slot 2.  The translated unit master raises
     Eternal's capacity to 6, so both copies must span the full 32-tile screen
-    row and the obsolete two-slot edge overlay must be skipped."""
+    row and the obsolete two-slot edge overlay must be skipped.
+
+    The same capacity makes 28 formation icons possible on the 索敌 / 进击
+    confirmation screen; its help-line text must start above the last one."""
     aj, az = ctx["jp_a9"], ctx["a9"]
     problems = []
     patches = (
@@ -1293,6 +1300,8 @@ def gate_assignment_carrier_slot_frames(rep, ctx):
          ASSIGN_CARRIER_BG2_EDGE_CALL_ORIG, ASSIGN_CARRIER_BG2_EDGE_CALL_FIX),
         ("BG1 frame width", ASSIGN_CARRIER_BG1_WIDTH_OFF,
          ASSIGN_CARRIER_BG1_WIDTH_ORIG, ASSIGN_CARRIER_BG1_WIDTH_FIX),
+        ("sortie help-line tile base", SORTIE_HELP_TILE_OFF,
+         SORTIE_HELP_TILE_ORIG, SORTIE_HELP_TILE_FIX),
     )
     for label, off, orig, fix in patches:
         jp = aj[off:off + len(orig)]
@@ -1308,12 +1317,18 @@ def gate_assignment_carrier_slot_frames(rep, ctx):
         problems.append(f"JP Eternal capacity @{cap_off:#x}={jp_cap} != {ETERNAL_CAPACITY_JP}")
     if zh_cap != ETERNAL_CAPACITY_ZH:
         problems.append(f"ZH Eternal capacity @{cap_off:#x}={zh_cap} != {ETERNAL_CAPACITY_ZH}")
+    icon_end = SORTIE_ICON_TILE_BASE + SORTIE_ICON_TILES * 4 * (1 + ETERNAL_CAPACITY_ZH)
+    help_tile = struct.unpack_from("<I", az, SORTIE_HELP_TILE_OFF)[0]
+    if help_tile < icon_end:
+        problems.append(f"sortie help-line tiles start at {help_tile:#x}, inside the "
+                        f"28 formation icons (end {icon_end:#x})")
     if problems:
         rep.add("assignment_carrier_slot_frames", False, "; ".join(problems))
     else:
         rep.add("assignment_carrier_slot_frames", True,
                 "BG2 backing and BG1 frame copies cover all 32 tiles; stock "
-                "two-slot BG2 edge overlay skipped; Eternal capacity remains 6")
+                "two-slot BG2 edge overlay skipped; Eternal capacity remains 6; "
+                "sortie help-line tiles start above the 28 formation icons")
 
 
 def gate_ui_font_atlas_dispatch(rep, ctx):
@@ -6482,6 +6497,9 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
                 ["assignment_carrier_slot_frames"],
                 lambda c: mut_a9(c, ASSIGN_CARRIER_BG1_WIDTH_OFF,
                                  ASSIGN_CARRIER_BG1_WIDTH_ORIG))
+    expect_fail("put the sortie help-line tiles back under the 28th formation icon",
+                ["assignment_carrier_slot_frames"],
+                lambda c: mut_a9(c, SORTIE_HELP_TILE_OFF, SORTIE_HELP_TILE_ORIG))
     expect_fail("drop the col-3 scope off the SPECIAL widen (the v1.3 ID-panel paving)",
                 ["engine_a_clamp_scope"],
                 # overwrite 'ldrh r2,[r5,#4]; cmp r2,#3; bne clamp50' with nops:

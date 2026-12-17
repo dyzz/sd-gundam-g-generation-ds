@@ -163,6 +163,13 @@
    "why": "the four-carrier BG1 layout copies the complete second-carrier frame row into the visible fourth-carrier row, but the JP copy width is only 14 tiles: carrier plus Eternal's stock two unit slots.  Copy all 32 tiles instead so the capacity-6 Eternal receives the same six outlined unit slots as the other carriers.  This changes only the frame-layer rectangle width; unit-icon drawing, assignment capacity and save data are untouched."
   },
   {
+   "file_offset": "0x4AD94",
+   "old_hex": "f5010000",
+   "new_hex": "f6010000",
+   "what": "作战 > 索敌 / 进击 confirmation screen: help-line text tiles 0x1F5 -> 0x1F6",
+   "why": "BstgSortie_InitScreen (0x0204AAC4) draws the help line into BG characters from 0x1F5, then BstgGrid_DrawMain (0x0204AF7C) copies the formation icons to 0xFA + 9 * n.  4 carriers with 6 units each are 28 icons = characters 0xFA..0x1F5, so the last tile of the 28th icon replaced the first tile of the text (进 lost its upper left corner).  The original never gets there, because Eternal carries 2; raising its capacity to 6 made 28 icons possible.  The literal has one reader (0x0204AC4C) and the characters above the text are free up to the first BG map (0x4C0)."
+  },
+  {
    "file_offset": "0x4A340",
    "old_hex": "207e0228",
    "new_hex": "d1f09cff",
