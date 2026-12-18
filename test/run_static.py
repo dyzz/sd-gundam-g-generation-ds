@@ -4434,6 +4434,13 @@ def gate_idcmd_name_glyphs(rep, ctx):
         except ValueError as e:
             built = None
             fails.append(f"effect-bank tables: {e}")
+        # the status-screen 1df reader once cut the table word to 16 bits: a
+        # moved record's word is a wrapping 32-bit distance (2026-12-18)
+        from utils.extract import layout as LX5d
+        site, ins = LX5d.EFFECT_BANK_1DF_STATUS_WORD
+        if cand.arm9[site:site + len(ins)] != ins:
+            fails.append(f"effect-bank tables: the status-screen 1df reader at {site:#x} "
+                         f"does not keep the full 32-bit record offset")
         for name in sorted(DF5.BANK_SURFACE_FILES) if built else ():
             table = json.loads((REPO / "data/zh/files" / DF5.DATA_FILE_TABLES[name]).read_text())
             recs, _tail = DF5.bank_records(table, jpr.file(name), jpr.arm9)

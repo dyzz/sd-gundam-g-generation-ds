@@ -272,6 +272,11 @@
    "what": "learn-level digits one cell left (map status screen ID page): 等级 9习得 instead of 等级 9得 (code_patches.json)"
   },
   {
+   "lo": "0x037AF4",
+   "hi": "0x037AF8",
+   "what": "status-screen SPECIAL description reader: full 32-bit 1df record offset instead of a 16-bit cut (code_patches.json)"
+  },
+  {
    "lo": "0x039DA4",
    "hi": "0x039DAC",
    "what": "unit-detail parts line 1: name base -> bl parts-name base cave 0x11C534 (b6e resident base; names in pool A)"

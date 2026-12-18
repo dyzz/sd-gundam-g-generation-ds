@@ -138,12 +138,18 @@ EFFECT_BANK_RECORDS = {"1da.bin": 127, "1db.bin": 256, "1df.bin": 249, "1e0.bin"
 # (1db), 0x02037BBC / 0x02055BC8 (1df), 0x02037CB4 / 0x02055CA0 (1e0), 0x0203EACC /
 # 0x02055788 (1da) return ONE start word (no length), so a record that does not
 # fit its file slot lives in pool A, each copy's word = (RAM - base) mod 2**32.
+# The status-screen 1df reader 0x02037AD4 alone cut that word to 16 bits
+# (0x02037AF4: lsls r0, #16 / lsrs r2, r0, #16); a code patch makes it a plain
+# move (gate idcmd_name_glyphs (5d)).
 EFFECT_BANK_BASES = {
     "1da.bin": (0x06883558, 0x06418000),
     "1db.bin": (0x06881154, 0x068A0000),
     "1df.bin": (0x06880444, 0x0235992C),
     "1e0.bin": (0x06880004, 0x023594EC),
 }
+# file offset of the status-screen 1df reader's former 16-bit cut and the
+# bytes there now (adds r2, r0, #0 / nop)
+EFFECT_BANK_1DF_STATUS_WORD = (0x37AF4, bytes.fromhex("021cc046"))
 
 # ---------------------------------------------------------------------------
 # barks (battle voice lines)

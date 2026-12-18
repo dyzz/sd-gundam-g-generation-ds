@@ -974,6 +974,13 @@
    "what": "对白记录: BtlTalk_Open's typing loop BtlMsg_FrameEnd call -> pool A 0x0232B658",
    "why": "Dialogue log (user request 2026-12-17 「对白记录」, keys 「用 SELECT」): SELECT during a story message opens the last 128 messages, names in the 12 px font in light blue / pink by speaker change, B closes (data/patches/qol/chatlog.c, code at L.LOG_CODE_RAM, state at L.LOG_STATE_RAM). Chinese editions only; build/en/build_rom.py puts the JP call back. As Log_FrameEnd. Here SELECT (like Up) also shows the rest of the line at once, as it always did.",
    "edition": "zh"
+  },
+  {
+   "file_offset": "0x37AF4",
+   "old_hex": "0004020c",
+   "new_hex": "021cc046",
+   "what": "status-screen SPECIAL description: keep the full 32-bit 1df record offset",
+   "why": "The status screen's SPECIAL reader 0x02037AD4 cut the word its getter 0x02037BBC returns to 16 bits (lsls / lsrs #16) before adding the base *0x021B1E20 + 0x444. A record the build moved to pool A is the distance from that base with a wrapping add (layout.EFFECT_BANK_BASES), so every moved 1df record read from a wrong address there and drew garbage (user report 2026-12-18: ∀高达（月光蝶）, record 2; 13 records in all). Now adds r2, r0, #0 / nop, as the other seven effect-bank readers do; an in-file offset is under 0x10000 and reads the same."
   }
  ],
  "_paved_ref_allowlist": {
