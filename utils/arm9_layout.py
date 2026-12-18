@@ -459,6 +459,43 @@ def _apply_event_blocks(img: _Image, data_dir: Path):
         img.put(_i(e["offset"]), payload, f"event block {e['offset']}")
 
 
+def _talk_rows(jp: bytes, buf: bytes, off: int) -> list[bytes]:
+    """the rows of the built narration block at ``off`` as the game draws
+    them: a pointer line is the string the briefing hook follows it to.
+    The block is length-locked, so its end is the Japanese one (a pointer
+    line's address bytes are not tokens)."""
+    end = off + 1
+    while jp[end:end + 2] != b"\0\0":
+        end += 2 if jp[end] >= 0xE0 else 1
+    raw, rows = bytes(buf[off:end + 1]), []
+    for lo, hi, ptr in text_codec.iter_event_lines(raw):
+        if ptr is None:
+            rows.append(raw[lo:hi])
+            continue
+        s = e = ptr - RAM_BASE
+        while buf[e]:
+            e += 2 if buf[e] >= 0xE0 else 1
+        rows.append(bytes(buf[s:e]))
+    return rows
+
+
+def _apply_talk_origins(img: _Image):
+    """The `06 <x>` operands that centre the narration blocks of the EV replay
+    scripts, moved for the translated row widths (utils/talk_origin.py; the
+    stage files: stage_text.talk_origin_edits).  Runs after every text writer:
+    it reads the built rows, pointer lines included."""
+    from . import talk_blocks as TB
+    from . import talk_origin as TO
+
+    jp_expand = text_codec.make_macro_expander(img.jp, L.DICT_TEXT)
+    zh_expand = text_codec.make_macro_expander(bytes(img.buf), L.DICT_TEXT)
+    for site, x, bias, block in TO.sites(img.jp, RAM_BASE):
+        new = max((TB.codes(r, zh_expand)[0] for r in _talk_rows(img.jp, img.buf, block)), default=0)
+        moved = TO.moved_x(x, bias, TO.row_codes(img.jp, block, jp_expand), new)
+        if moved != x:
+            img.put(site, struct.pack("<h", moved), f"narration origin x @{site:#x}")
+
+
 def _apply_stage_titles(img: _Image, data_dir: Path):
     """Retarget all four title pointers in the 101 stage descriptors."""
     d = _load(data_dir, "zh/placements/stage_titles.json")
@@ -852,6 +889,7 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     if img.buf[brief_file:brief_end] != img.jp[brief_file:brief_end]:
         raise ValueError("briefing retired-atlas donor overlaps another head writer")
     img.put(brief_file, brief_bank, "resident briefing/help/title bank")
+    _apply_talk_origins(img)
 
     # 3. appended font/UI autoload banks + relocation plumbing
     for name, blob in (("font", font), ("UI bank", ui_bank),

@@ -47,9 +47,10 @@ def main():
         changed.append('arm9')
     game.arm9 = bytearray(a9)
 
+    dicts = stage_text.talk_dicts(jp_arm9, a9)
     for name, stage_data in stage_text.iter_stage_data():
         jp = rom.get_file(game, name)
-        built = stage_text.build_stage_file(jp, stage_data)
+        built = stage_text.build_stage_file(jp, stage_data, dicts)
         if comps.get(name) != sha1(built):
             comps[name] = sha1(built)
             changed.append(name)

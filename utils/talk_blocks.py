@@ -13,7 +13,8 @@ caption_line_budget) measured 36 bytes = 18 two-byte glyphs. The English ROM siz
 pixels instead (build/en/talk_block.py) and is gated by build/en/check_rom.py (en_talk_blocks).
 
 Rows are placed 16 px apart from an origin the script sets per block for the Japanese row
-widths, so a translation keeps the Japanese row count.
+widths, so a translation keeps the Japanese row count; the Chinese build moves the x of a
+block the script centred to centre its own rows (utils/talk_origin.py).
 
 The script calls every such block as a function of its own, `04 00 15 ... 00 00 01`
 (reserve 0 locals, the block, return); dialogue is never framed this way. A runtime break on

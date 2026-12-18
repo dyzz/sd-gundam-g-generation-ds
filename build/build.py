@@ -89,9 +89,10 @@ def main() -> int:
     # ---- 3. stage dialogue files -------------------------------------------
     stages = list(stage_text.iter_stage_data())
     log(f"building {len(stages)} stage dialogue files")
+    dicts = stage_text.talk_dicts(jp_arm9, arm9)
     for name, stage_data in stages:
         jp = rom.get_file(game, name)
-        built = stage_text.build_stage_file(jp, stage_data)
+        built = stage_text.build_stage_file(jp, stage_data, dicts)
         check(name, built)
         rom.set_file(game, name, built)
 

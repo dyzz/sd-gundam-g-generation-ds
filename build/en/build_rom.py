@@ -822,6 +822,15 @@ def restore_jp_plate(arm9) -> None:
         arm9.b[off:off + len(old)] = old
 
 
+def restore_jp_talk_origins(arm9, jp_arm9: bytes) -> None:
+    """The Chinese build moves the x of the EV replays' narration blocks for its 12 px rows
+    (utils/talk_origin.py); English rows are sized in pixels (talk_block.py) and keep the
+    Japanese origins, in arm9 as in the stage files (built here from the JP ones)."""
+    from utils import talk_origin as TO
+    for site, _x, _bias, _block in TO.sites(jp_arm9, RAM):
+        arm9.b[site:site + 2] = jp_arm9[site:site + 2]
+
+
 # ---------------------------------------------------------------- build
 def build(args, held: dict[str, dict]) -> dict:
     """held: stages kept Simplified because their English overran the cap (a first pass
@@ -831,6 +840,7 @@ def build(args, held: dict[str, dict]) -> dict:
     jrom = ndspy.rom.NintendoDSRom.fromFile(str(args.jp))
     arm9 = Arm9(zrom.arm9)
     restore_jp_plate(arm9)
+    restore_jp_talk_origins(arm9, bytes(jrom.arm9))
     stages, names = load_corpus()
     stages = {k: v for k, v in stages.items() if k not in held}
     cutins = load_cutins()

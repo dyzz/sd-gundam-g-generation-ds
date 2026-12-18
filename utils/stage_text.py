@@ -377,11 +377,44 @@ def check_table_alignment(data: bytes) -> None:
                     f"header table [0x{slot:02x}] = 0x{value:08x} not 4-byte aligned")
 
 
-def build_stage_file(jp_bytes: bytes, stage_data: dict) -> bytes:
+def talk_origin_edits(jp_bytes: bytes, edits: list[tuple[int, int, bytes]],
+                      dicts) -> list[tuple[int, int, bytes]]:
+    """Same-length edits of the `06 <x>` operands that centre the narration
+    blocks of a stage file, moved for the translated row widths
+    (utils/talk_origin.py).  ``dicts`` = (JP, translated) DICT_TEXT macro
+    expanders."""
+    from . import talk_origin as TO
+
+    jp_expand, zh_expand = dicts
+    by_off = {off: new for off, old_len, new in edits if old_len}
+    out = []
+    for site, x, bias, block in TO.sites(jp_bytes, STAGE_RAM_BASE):
+        new = by_off.get(block)
+        if new is None or new[:1] != b"\x15":
+            continue
+        moved = TO.moved_x(x, bias, TO.row_codes(jp_bytes, block, jp_expand),
+                           TO.row_codes(new, 0, zh_expand))
+        if moved != x:
+            out.append((site, 2, struct.pack("<h", moved)))
+    return out
+
+
+def talk_dicts(jp_arm9: bytes, built_arm9: bytes):
+    """the ``dicts`` of build_stage_file: DICT_TEXT expanders of both images"""
+    from .extract import layout as L
+    return (text_codec.make_macro_expander(jp_arm9, L.DICT_TEXT),
+            text_codec.make_macro_expander(built_arm9, L.DICT_TEXT))
+
+
+def build_stage_file(jp_bytes: bytes, stage_data: dict, dicts=None) -> bytes:
     """Rebuild one translated stage file from its original bytes + edit data.
 
     ``stage_data`` is one parsed data/zh/stages/*.json. Returns the
-    built file; asserts size, header-table alignment and pointer sanity."""
+    built file; asserts size, header-table alignment and pointer sanity.
+    ``dicts`` = (JP, translated) DICT_TEXT macro expanders: with them the
+    narration blocks are re-centred for the translated rows
+    (``talk_origin_edits``); the English build sizes its rows itself and
+    passes none."""
     if ("source_size" in stage_data
             and len(jp_bytes) != stage_data["source_size"]):
         raise AssertionError(
@@ -394,6 +427,8 @@ def build_stage_file(jp_bytes: bytes, stage_data: dict) -> bytes:
                       bytes.fromhex(e["zh_hex"])))
     for ins in stage_data.get("inserts", []):
         edits.append((int(ins["jp_offset"], 16), 0, bytes.fromhex(ins["hex"])))
+    if dicts is not None:
+        edits += talk_origin_edits(jp_bytes, edits, dicts)
     edits.sort()
 
     built = apply_edits(jp_bytes, edits)

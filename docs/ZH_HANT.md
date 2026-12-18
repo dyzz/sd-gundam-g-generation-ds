@@ -233,7 +233,8 @@ The title and bonus menu buttons (42d) are Traditional too: `build/zh_hant/make_
 draws every word from the final atlas onto the JP frames with the English builder's
 `title_menu.draw`. Its tile copies make the file 24,580 bytes (JP 20,332), and the build registers
 the new length in `g_FileSizes` (`utils/rom.store_file_sizes`); with the old length the next file
-loaded overwrites the palettes.
+loaded overwrites the palettes. The Simplified table is drawn by the same script
+(`--simplified`, run in the repository; EV / START come from `data/font/title_menu_parts.json`).
 
 The in-combat force table (478) shows 戰艦 / 我軍 / 友軍 / 敵軍: pass 2 runs
 `build/zh_hant/make_force_hud.py` once the atlas is final. It redraws the Simplified glyphs
