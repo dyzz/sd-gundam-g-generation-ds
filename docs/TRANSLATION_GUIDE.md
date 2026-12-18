@@ -104,6 +104,14 @@ JP): 機関砲 机炮→机关炮 (マシンキャノン stays 机炮), ビー�
 有线爪/利爪→钩爪, ゴットフリート 光束加农炮→哥德菲尔特.  Roman numerals follow JP and srw64 (扎古Ⅲ改,
 比尔哥Ⅱ; the name format below), but Mk keeps the JP spelling without srw64's hyphen (高达MkⅡ,
 not 高达Mk-Ⅱ); ヴェスバー stays VSBR (as srw64).
+Second pass 2026-12-18 (owner ruling, after a comparison of all 746 pilot / unit / weapon names
+with both projects): 琪耶尔→姬艾尔 · 米莉亚莉亚→米丽雅莉亚 · 翁·里→王李 (翁先生→王先生) ·
+卡库利康·卡库拉→卡克利孔·卡库勒 · 阿历克斯·迪诺→亚历克斯·迪诺 · 奥布兵→奥布士兵 (srwz);
+阿迪纳瓦·帕拉亚→帕拉雅 (the surname of 葵丝·帕拉雅) · 迪尔麦优→迪鲁马尤 (srw64); weapons
+卡利杜斯改→烈火改 (srwz カリドゥス) · 大型热能剑→大型热能军刀 (as 热能军刀).  Taiwan takes the
+srwz Taiwan forms 基艾爾, 米蕾莉亞, 雲·利, 卡古里康, 歐普士兵, 迪魯瑪尤 and ビット = 浮游砲
+(感應砲 stays ファンネル); Hong Kong the srwz Hong Kong forms.  Story terms were left as they
+are by the same ruling (殖民地, 宇宙居民, 机动装甲 / MA, 精神感应装置, 海市蜃楼胶质, 特务部队).
 
 **Machine-readable and gated (2026-12-07):** `data/term_sweeps.json` holds the sweeps
 above plus the name-variant rulings below; `build/sweep_terms.py` applies them (text
@@ -130,7 +138,10 @@ each checked against the JP of every hit):** 蓝色宇宙→蓝色波斯菊 (ブ
 蕾蒂·安大佐→蕾蒂·安特佐 (OZ 特佐) · 穆少佐→弗拉格少佐 (where the JP says フラガ少佐;
 ムウ stays 穆) · ∀系统→倒A系统 (JP katakana システム·ターンA, not the ∀ glyph) ·
 冯·西蒂/冯城→冯市 · 米斯尔托→槲寄生 · 生体头脑→生体脑 · 刺激性气体→催泪瓦斯 ·
-罗兰·瑟阿克→罗兰·瑟亚克 · 奥德穆拉→奥多姆拉 · 赤色彗星→红色彗星.
+罗兰·瑟阿克→罗兰·瑟亚克 · 奥德穆拉→奥多姆拉.
+Superseded 2026-12-18 (owner ruling): 赤い彗星 is 赤色彗星, the srwz form; the worksheets'
+赤色彗星→红色彗星 is reversed (`term_sweeps.json` now holds 红色彗星→赤色彗星). Taiwan keeps
+紅色彗星 and Hong Kong 紅彗星, the forms of srwz's own Taiwan and Hong Kong text.
 Owner ruling 2026-12-10: the worksheets' 闪电伯爵→闪电男爵 was NOT kept as a global sweep —
 ライトニング·バロン is 闪电男爵, ライトニング·カウント (his title after promotion to 特佐) is
 闪电伯爵 (STG14B / 14B_2, cut-in cid 116, the second title in bio 85).
@@ -157,7 +168,8 @@ full name is 克拉克斯·杜加奇 everywhere (nameplate, dialogue, barks, bio
 Chinese name — on nameplates (10 codes), in dialogue, barks, briefings and bios
 (穆·拉·弗拉格, 夏亚·阿兹纳布尔, 帕普提马斯·西罗克 …). Spellings: 娜塔尔·巴基露露,
 塞蕾茵·伊克斯贝利, 穆尔塔·阿兹拉埃尔; surnames first fixed then: 史黛拉·鲁西耶 (srwz, 2026-12-11),
-德托洛夫·科塞尔, 卡库利康·卡库拉, 米莉亚莉亚·哈乌, 阿迪纳瓦·帕拉亚,
+德托洛夫·科塞尔, 卡克利孔·卡库勒, 米丽雅莉亚·哈乌, 阿迪纳瓦·帕拉雅 (the last three
+respelled 2026-12-18 after srwz / srw64, below),
 奥尔加·萨布纳克, 夏尼·安德拉斯, 诺里斯·帕卡德. Kept by the same ruling:
 S高达 (スペリオルガンダム), TP装甲 in bios, EV回顾 (イベント鑑賞 title + menu),
 石破LOVELOVE天惊拳. Staff credits carry roles, personal names and companies. Hangar conversion part names end in 系变换 without 部件 (owner ruling 2026-12-10: 系変換パーツ → 扎古系变换); series names stay full, and the JP's own abbreviations are kept, never a new one: サイコG → 精神感应G, R・ディアス → R·迪亚斯. グリーン·オアシス → 青色绿洲 (owner ruling 2026-12-10; terrain オアシス stays 绿洲); the unit GP01フルバーニアン keeps GP01Fb玉帘 (owner ruling 2026-12-10).

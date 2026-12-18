@@ -35,7 +35,9 @@ NOT_HERE = {"智慧", "訊息"}
 # names settled by hand: Japanese -> (Taiwan, Hong Kong) form
 HAND = {"インコム": ("有線感應砲", "有線浮游砲"), "ザク・マシンガン改": ("薩克機槍改", "渣古機槍改"),
         "シロー": ("士郎", "斯羅"), "サイコミュ": ("腦波傳導", "精神感應"),
-        "アムロ…レイ": ("阿姆羅……雷", "阿寶……尼爾"), "キ、ラ……？": ("……煌……？", "……基、拉……？")}
+        "アムロ…レイ": ("阿姆羅……雷", "阿寶……尼爾"),
+        # Z writes カクリコン・カクーラー: the same man
+        "カクリコン・カクーラ": ("卡古里康·卡庫拉", "格靈哥·格古拿"), "キ、ラ……？": ("……煌……？", "……基、拉……？")}
 # short names no other word of this game's text holds: taken where the Japanese says something else, too
 ALWAYS = {"吉翁", "幽谷", "幻痛", "多門", "希洛", "夏亞", "卡多", "士郎", "亞贊", "諾茵", "瑪琉", "村雨", "火州", "艾娜", "傑特", "普露"}
 OTHERS = ("加傑特",)          # names that hold one of them

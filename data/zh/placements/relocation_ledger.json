@@ -9153,6 +9153,38 @@
     }
    ],
    "note": "name follows srw64/srwz (owner ruling 2026-12-11) and outgrew its entry; the old entry is retired in place"
+  },
+  {
+   "date": "2026-12-18",
+   "fix": "srw_names_2026-12-18",
+   "text": "大型热能军刀",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x242D",
+   "ram": "0x232AB4D",
+   "bytes": 12,
+   "reserved": 12,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x389C",
+     "span": 10,
+     "ram": "0x218989C",
+     "text": "大型热能剑"
+    }
+   ],
+   "note": "name follows the game's own 热能军刀 (owner ruling 2026-12-18, second srw64/srwz pass) and outgrew its entry; the old entry is retired in place"
+  },
+  {
+   "date": "2026-12-18",
+   "fix": "srw_names_2026-12-18",
+   "text": "浮游炮",
+   "pool": "data/zh/placements/ui_names_bank.json",
+   "offset": "0x2439",
+   "ram": "0x232AB59",
+   "bytes": 7,
+   "reserved": 7,
+   "vacated": [],
+   "note": "ビット weapon name split from the string it shared with ファンネル (owner ruling 2026-12-18: the Taiwan edition names them 浮游砲 and 感應砲; Simplified and Hong Kong keep one name for both)"
   }
  ]
 }
