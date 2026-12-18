@@ -37,7 +37,7 @@ sys.path.insert(0, str(REPO))
 
 import ndspy.rom  # noqa: E402
 
-from utils import capacity, data_files, stage_text, text_codec  # noqa: E402
+from utils import capacity, data_files, rom, stage_text, text_codec  # noqa: E402
 from utils.extract import layout as XL  # noqa: E402
 from utils import en_dict as D  # noqa: E402
 from utils import en_text as T  # noqa: E402
@@ -1615,7 +1615,7 @@ def build(args, held: dict[str, dict]) -> dict:
     stats["file_sizes"] = fix_file_sizes(arm9.b, zrom)
     zrom.arm9 = bytes(arm9.b)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    zrom.saveToFile(str(args.out))
+    args.out.write_bytes(rom.serialize_rom(zrom))
 
     summary = {
         "rom": str(args.out), "one_byte_cells": len(code1), "free_one_byte_codes": len(free1),

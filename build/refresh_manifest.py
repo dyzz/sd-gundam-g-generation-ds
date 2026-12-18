@@ -81,7 +81,7 @@ def main():
     profile_index.store_zh(game, built, rom)
     rom.store_file_sizes(game)
 
-    out = game.save()
+    out = rom.serialize_rom(game)
     manifest['output_rom'] = {'sha1': sha1(out), 'size': len(out)}
     padded = out + b'\xff' * (33554432 - len(out))
     manifest['output_rom_padded'] = {'sha1': sha1(padded), 'size': len(padded)}

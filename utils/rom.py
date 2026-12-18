@@ -12,6 +12,7 @@ import struct
 from pathlib import Path
 
 import ndspy.rom
+from ndspy._common import crc16
 
 from utils.extract.layout import FILE_COUNT, FILE_SIZE_TABLE
 
@@ -82,6 +83,34 @@ def check_component(name: str, data: bytes, manifest: dict) -> None:
         raise AssertionError(
             f"component {name!r} hash mismatch:\n  built    {got}\n  expected {expect}\n"
             f"The build data and builder code are out of sync for this component.")
+
+
+# ASGJ Rev.00. Some flashcart menus include this CRC in the game identity.
+JP_HEADER_CRC = 0x77DC
+_HEADER_CRC_OFFSET = 0x15E
+_COMPENSATION_OFFSET = 0xB0  # two reserved bytes in the original NTR header
+
+
+def serialize_rom(game: ndspy.rom.NintendoDSRom) -> bytes:
+    """Keep the Japanese header CRC after ndspy has finalized the ROM layout."""
+    image = game.save()
+    if image[12:16] != b"ASGJ":
+        raise ValueError("header compensation requires ASGJ")
+    header = bytearray(image[:_HEADER_CRC_OFFSET])
+    pos = _COMPENSATION_OFFSET
+
+    # Undo the reflected CRC-16 steps for the fixed suffix and two zero bytes.
+    # A little-endian input word XORs into the register before its 16 shifts.
+    required = JP_HEADER_CRC
+    for byte in reversed(bytes(2) + header[pos + 2:]):
+        for _ in range(8):
+            bit = required >> 15
+            required = ((required ^ (0xA001 if bit else 0)) << 1) | bit
+        required ^= byte
+    struct.pack_into("<H", header, pos, crc16(header[:pos]) ^ required)
+    if crc16(header) != JP_HEADER_CRC:
+        raise ValueError("ASGJ header CRC compensation failed")
+    return bytes(header) + struct.pack("<H", JP_HEADER_CRC) + image[_HEADER_CRC_OFFSET + 2:]
 
 
 def write_padded(rom_bytes: bytes, out_path: Path) -> None:

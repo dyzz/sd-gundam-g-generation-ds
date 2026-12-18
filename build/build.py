@@ -124,7 +124,7 @@ def main() -> int:
 
     # ---- 6. assemble + verify ----------------------------------------------
     log("assembling ROM container")
-    out_bytes = game.save()
+    out_bytes = rom.serialize_rom(game)
     out_sha = rom.sha1(out_bytes)
     expect = manifest["output_rom"]["sha1"]
     if out_sha == expect:

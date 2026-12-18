@@ -134,6 +134,13 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 之上构建（`build/en/build_rom.py`，见 [docs/EN.md](docs/EN.md)）；繁体版由各自语料构建
 （[docs/ZH_HANT.md](docs/ZH_HANT.md)）。
 
+四个语言版本都保留日版 ASGJ 的 ROM 头 CRC16（`0x77DC`）。构建器在打包后调整头部保留字节
+`0xB0–0xB1` 并复核校验值，以保留部分烧录卡菜单使用的识别信息。R4 存档兼容性仍需实卡验证。
+
+当前简中版的 SHA-1 如下。
+* 标准镜像 `52d5f72636ef09f6e7d87bba6aa22b14e2c02f7e`
+* 32 MiB 补齐镜像（`--pad32m`）`3a4a5a57ba4f48f4db5d83083c43a97b9dd34285`
+
 | 文档 | 内容 |
 | --- | --- |
 | [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md) | 构建流程逐步讲解、如何修改一条翻译 |

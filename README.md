@@ -159,6 +159,15 @@ mismatch. The English edition is built on top of the Chinese ROM (`build/en/buil
 [docs/EN.md](docs/EN.md)); the Traditional editions from their own corpora
 ([docs/ZH_HANT.md](docs/ZH_HANT.md)).
 
+All four editions preserve the Japanese ASGJ header CRC16 (`0x77DC`). After packing,
+the builder adjusts reserved header bytes `0xB0–0xB1` and verifies the checksum.
+This preserves a lookup key used by some flashcart menus. R4 save compatibility
+still needs hardware testing.
+
+Simplified Chinese SHA-1 for this revision:
+* Standard image `52d5f72636ef09f6e7d87bba6aa22b14e2c02f7e`
+* 32 MiB padded image (`--pad32m`) `3a4a5a57ba4f48f4db5d83083c43a97b9dd34285`
+
 | Document | Contents |
 | --- | --- |
 | [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md) | The build step by step, and how to change one line |
