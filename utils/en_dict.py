@@ -194,17 +194,21 @@ def choose(rows: list[str], cost, budget: int, max_ids: int, max_words: int = 12
     chosen: list[str] = []
     used = 0
     cache: dict[str, int] = {}
+    cnt: collections.Counter = collections.Counter()
+
+    def count(ps: list[str], step: int) -> None:
+        for p in ps:
+            ws = [(w.start(), w.end()) for w in _WORD.finditer(p)]
+            for a in range(len(ws)):
+                for b in range(a, min(len(ws), a + max_words)):
+                    ph = p[ws[a][0]:ws[b][1]]
+                    cnt[ph] += step
+                    if ws[b][1] < len(p):
+                        cnt[ph + " "] += step
+
+    for ps in pieces:
+        count(ps, 1)
     while len(chosen) < max_ids:
-        cnt: collections.Counter = collections.Counter()
-        for ps in pieces:
-            for p in ps:
-                ws = [(w.start(), w.end()) for w in _WORD.finditer(p)]
-                for a in range(len(ws)):
-                    for b in range(a, min(len(ws), a + max_words)):
-                        ph = p[ws[a][0]:ws[b][1]]
-                        cnt[ph] += 1
-                        if ws[b][1] < len(p):
-                            cnt[ph + " "] += 1
         scored = []
         for ph, n in cnt.items():
             if n < 2 or n * (2 * len(ph) - 2) - 3 < min_net:
@@ -239,5 +243,10 @@ def choose(rows: list[str], cost, budget: int, max_ids: int, max_words: int = 12
                 if p.startswith(ph, i):
                     return ph
             return None
-        pieces = [_cut(ps, match) for ps in pieces]
+        for k, ps in enumerate(pieces):      # recount only the rows a phrase was cut from
+            new = _cut(ps, match)
+            if new != ps:
+                count(ps, -1)
+                count(new, 1)
+                pieces[k] = new
     return chosen

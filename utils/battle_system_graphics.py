@@ -82,48 +82,32 @@ def decompress_lzss(data: bytes) -> bytes:
     return bytes(output)
 
 
-def _match_length(
-    data: bytes, position: int, reference: int, ring: bytearray
-) -> int:
-    overwritten: dict[int, int] = {}
-    limit = min(18, len(data) - position)
-    length = 0
-    while length < limit:
-        source_slot = (reference + length) & 0xFFF
-        value = overwritten.get(source_slot, ring[source_slot])
-        if value != data[position + length]:
-            break
-        destination_slot = (0xFEE + position + length) & 0xFFF
-        overwritten[destination_slot] = value
-        length += 1
-    return length
-
-
 def _copy_options(data: bytes) -> list[list[tuple[int, int]]]:
-    ring = bytearray(0x1000)
-    references_by_first: list[set[int]] = [set() for _ in range(256)]
-    references_by_first[0].update(range(0x1000))
-    options: list[list[tuple[int, int]]] = []
-    for position, value in enumerate(data):
-        reference_by_length: dict[int, int] = {}
-        # Sets make membership updates cheap, but their iteration order is not
-        # a serialization contract. Lowest-reference-first makes equal-length
-        # matches byte-identical across Python versions and hosts.
-        for reference in sorted(references_by_first[value]):
-            length = _match_length(data, position, reference, ring)
-            for candidate_length in range(3, length + 1):
-                reference_by_length.setdefault(candidate_length, reference)
-        options.append(
-            sorted(
-                (length, reference)
-                for length, reference in reference_by_length.items()
-            )
-        )
+    """Per position: (length, lowest ring slot that copies that many bytes), lengths 3..18.
 
-        slot = (0xFEE + position) & 0xFFF
-        references_by_first[ring[slot]].discard(slot)
-        ring[slot] = value
-        references_by_first[value].add(slot)
+    The 4 KB ring starts as zeros, so slot (0xFEE + i) & 0xFFF is byte i of "4096 zeros + data",
+    for the 4096 indexes before the position. A copy that runs into its own output reads
+    the same string further on, so a plain substring search finds every match. Lowest slot first
+    makes the output independent of any iteration order: search from slot 0 up to the write
+    position, then the older part of the window."""
+    history = bytes(0x1000) + data
+    options: list[list[tuple[int, int]]] = []
+    for position in range(len(data)):
+        here = position + 0x1000
+        limit = min(18, len(data) - position)
+        slot0 = position + (-(0xFEE + position) & 0xFFF)
+        found: list[tuple[int, int]] = []
+        length = 3
+        for start, end in ((slot0, here), (position, slot0)):
+            while length <= limit:
+                # a longer match starts no lower than the lowest shorter one
+                start = history.find(history[here:here + length], start, end + length - 1)
+                if start < 0:
+                    break
+                while length <= limit and history[start + length - 1] == history[here + length - 1]:
+                    found.append((length, (0xFEE + start) & 0xFFF))
+                    length += 1
+        options.append(found)
     return options
 
 

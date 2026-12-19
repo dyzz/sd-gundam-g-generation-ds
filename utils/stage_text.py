@@ -57,7 +57,9 @@ from __future__ import annotations
 
 import json
 import struct
+from bisect import bisect_right
 from dataclasses import dataclass
+from itertools import accumulate
 from pathlib import Path
 
 from . import text_codec
@@ -274,8 +276,11 @@ def apply_edits(data: bytes, edits: list[tuple[int, int, bytes]]) -> bytes:
 
     deltas = [(off + old_len, len(new) - old_len) for off, old_len, new in edits]
 
+    ends = [e for e, _d in deltas]          # ascending: the edits are sorted
+    totals = [0, *accumulate(d for _e, d in deltas)]
+
     def shift(pos: int) -> int:
-        return sum(d for e, d in deltas if e <= pos)
+        return totals[bisect_right(ends, pos)]
 
     out = bytearray()
     pos = 0

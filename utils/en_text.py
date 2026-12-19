@@ -30,6 +30,8 @@ class Face:
         self.allowed: frozenset[str] | None = None   # two-byte multi-letter cells the inventory may use
         self.one_byte: frozenset[str] = frozenset()   # cells drawn at one-byte codes (font1 only)
         self.only: frozenset[str] | None = None      # once codes are assigned: the cells that have one
+        # (allowed, one-byte cells, only) -> cell bytes, and the covers found, under those three sets
+        self.covers: dict[tuple, tuple[dict[str, int], dict[str, tuple[str, ...]]]] = {}
 
     def _raster(self, ch: str):
         im = Image.new("1", (16, 16), 0)
@@ -59,6 +61,7 @@ class Face:
     def has(self, ch: str) -> bool:
         return ch == " " or self.font.getmask(ch).getbbox() is not None
 
+    @lru_cache(maxsize=None)
     def width(self, s: str) -> int:
         return sum(self.adv(c) for c in s)
 
@@ -101,36 +104,52 @@ class Macros:
         return [m for m in self.by_word.get(s[i:] if j < 0 else s[i:j], ()) if s.startswith(m, i)]
 
 
+def _cell_bytes(face: Face, c: str, one: frozenset[str]) -> int:
+    """bytes the cell c costs; 0: not in the inventory; -1: too wide, as is any longer cell"""
+    if len(c) > 1 and not face.fits_cell(c):
+        return -1
+    if len(c) > 1 and c not in one and face.allowed is not None and c not in face.allowed:
+        return 0
+    if face.only is not None and c not in face.only:
+        return 0
+    return 1 if c in one else 2
+
+
 def units_of(face: Face, s: str, one_byte: bool = True, macros: Macros | None = None) -> list[str]:
     """the cheapest cells covering s: fewest bytes, then fewest codes. A cell is 1..3 letters
     and <= 12px. A multi-letter cell must be allowed (face.allowed) or a one-byte cell
     (face.one_byte, 1 byte instead of 2). one_byte=False: font0 text (names), which draws
     one-byte codes from renderB and so may only use two-byte cells. With macros, a Macro
     unit (2 bytes, its own cells' codes) may cover a phrase that starts at a word start."""
+    one = face.one_byte if one_byte else frozenset()
+    costs, covers = face.covers.setdefault((face.allowed, one, face.only), ({}, {}))
+    if macros is None and s in covers:
+        return list(covers[s])
     n = len(s)
     inf = (10 ** 9, 0)
     best = [(0, 0)] + [inf] * n
     back: list[tuple[int, bool]] = [(0, False)] * (n + 1)
-    one = face.one_byte if one_byte else frozenset()
     for i in range(n):
         if best[i] == inf:
             continue
+        spent, codes = best[i]
         for k in range(1, MAX_LETTERS + 1):
             if i + k > n:
                 break
             c = s[i:i + k]
-            if k > 1 and not face.fits_cell(c):
+            size = costs.get(c)
+            if size is None:
+                size = costs[c] = _cell_bytes(face, c, one)
+            if size < 0:
                 break
-            if k > 1 and c not in one and face.allowed is not None and c not in face.allowed:
+            if not size:
                 continue
-            if face.only is not None and c not in face.only:
-                continue
-            cost = (best[i][0] + (1 if c in one else 2), best[i][1] + 1)
+            cost = (spent + size, codes + 1)
             if cost < best[i + k]:
                 best[i + k], back[i + k] = cost, (k, False)
         if macros is not None:
             for m in macros.at(s, i):
-                cost = (best[i][0] + 2, best[i][1] + macros.codes[m])
+                cost = (spent + 2, codes + macros.codes[m])
                 if cost < best[i + len(m)]:
                     best[i + len(m)], back[i + len(m)] = cost, (len(m), True)
     if best[n] == inf:
@@ -140,7 +159,16 @@ def units_of(face: Face, s: str, one_byte: bool = True, macros: Macros | None = 
         k, is_macro = back[j]
         out.append(Macro(s[j - k:j]) if is_macro else s[j - k:j])
         j -= k
-    return out[::-1]
+    out.reverse()
+    if macros is None:
+        covers[s] = tuple(out)
+    return out
+
+
+def _all_single(face: Face, s: str, one_byte: bool) -> bool:
+    """every letter of s has a cell of its own, so some cover of s exists"""
+    one = face.one_byte if one_byte else frozenset()
+    return all(_cell_bytes(face, c, one) > 0 for c in set(s))
 
 
 def cells_of(face: Face, s: str, one_byte: bool = True) -> list[str]:
@@ -190,7 +218,11 @@ def line_ok(face: Face, s: str, px: int = ROW_PX, codes: int = ROW_CODES, one_by
         n, r = s.count(wide[0]), s.replace(wide[0], "")
         return (face.width(r) + n * wide[1] <= px
                 and (len(cells_of(face, r, one_byte)) if r else 0) + n * (wide[2] + 1) <= codes)
-    return face.width(s) <= px and len(cells_of(face, s, one_byte)) <= codes
+    if face.width(s) > px:
+        return False
+    if len(s) <= codes and _all_single(face, s, one_byte):
+        return True                 # a cell holds at least one letter: never more cells than letters
+    return len(cells_of(face, s, one_byte)) <= codes
 
 
 def break_penalty(word: str) -> int:
@@ -218,14 +250,20 @@ def paginate(face: Face, text: str, wide: tuple[str, int, int] | None = None) ->
         return [[""]]
 
     @lru_cache(maxsize=None)
+    def first_row(i: int) -> int:
+        """atoms the greedy first row takes from atom i on, for every page that starts there"""
+        k = 1
+        while i + k < n and line_ok(face, _join(at[i:i + k + 1]), wide=wide):
+            k += 1
+        return k
+
+    @lru_cache(maxsize=None)
     def page(i: int, j: int):
         seg = at[i:j]
         whole = _join(seg)
         if line_ok(face, whole, wide=wide):
             return (whole,)
-        k = 1
-        while k < len(seg) and line_ok(face, _join(seg[:k + 1]), wide=wide):
-            k += 1
+        k = first_row(i)         # < len(seg): the whole run does not fit
         l1, l2 = _join(seg[:k]), _join(seg[k:])
         if not line_ok(face, l1, wide=wide) or not line_ok(face, l2, wide=wide):
             return None

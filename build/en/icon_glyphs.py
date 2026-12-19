@@ -104,17 +104,7 @@ def _stroke(v):
 
 def _find(canvas, mask):
     """(x, y) of every exact copy of ``mask`` whose one-pixel ring holds no stroke"""
-    h, w = len(mask), len(mask[0])
-    H, W = len(canvas), len(canvas[0])
-    hits = []
-    for y in range(H - h + 1):
-        for x in range(W - w + 1):
-            if all(_stroke(canvas[y + r][x + c]) == mask[r][c] for r in range(h) for c in range(w)) \
-                    and not any(0 <= y + r < H and 0 <= x + c < W and _stroke(canvas[y + r][x + c])
-                                for r in range(-1, h + 1) for c in range(-1, w + 1)
-                                if not (0 <= r < h and 0 <= c < w)):
-                hits.append((x, y))
-    return hits
+    return G.find_mask([[_stroke(v) for v in r] for r in canvas], mask)
 
 
 def _jp_mask(canvas, x, y, w, h):

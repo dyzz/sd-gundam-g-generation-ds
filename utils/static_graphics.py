@@ -151,22 +151,17 @@ def _encode_screen_cell(
     return bytes(tile)
 
 
+_SWAP_PIXELS = bytes((v >> 4) | ((v & 0xF) << 4) for v in range(256))
+
+
 def _flip_tile(tile: bytes, *, hflip: bool = False, vflip: bool = False) -> bytes:
     """Return an encoded 4bpp tile flipped in pixel space."""
-    pixels = [[0] * 8 for _ in range(8)]
-    for y in range(8):
-        for x in range(8):
-            packed = tile[y * 4 + x // 2]
-            pixels[y][x] = (packed >> (4 if x & 1 else 0)) & 0xF
+    rows = [bytes(tile[at:at + 4]) for at in range(0, 32, 4)]
     if hflip:
-        pixels = [list(reversed(row)) for row in pixels]
+        rows = [row[::-1].translate(_SWAP_PIXELS) for row in rows]
     if vflip:
-        pixels = list(reversed(pixels))
-    output = bytearray(32)
-    for y, row in enumerate(pixels):
-        for x, value in enumerate(row):
-            output[y * 4 + x // 2] |= value << (4 if x & 1 else 0)
-    return bytes(output)
+        rows.reverse()
+    return b"".join(rows)
 
 
 def _repack_canvas(

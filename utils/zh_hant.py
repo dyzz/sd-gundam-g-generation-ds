@@ -112,6 +112,26 @@ def walk(doc, path: str = "", in_text: bool = False):
 _STEP = re.compile(r'\.?([^.\[]+)|\[("(?:[^"\\]|\\.)*")\]|\[([^\]=]+)=([^\]]*)\]|\[(\d+)\]')
 
 
+_ROWS: dict[tuple[int, str], tuple[list, dict[str, int]]] = {}
+
+
+def _row(rows: list, field: str, want: str) -> int:
+    """Index of the first row whose ``field`` is ``want``. The index is kept per list (the entry holds
+    the list, so its id stays taken) and a hit is checked against the row, as callers edit rows."""
+    kept = _ROWS.get((id(rows), field))
+    if kept is not None:
+        i = kept[1].get(want)
+        if i is not None and i < len(rows) and _ident(rows[i].get(field)) == want:
+            return i
+    index: dict[str, int] = {}
+    for i, r in enumerate(rows):
+        index.setdefault(_ident(r.get(field)), i)
+    if len(_ROWS) >= 64:
+        _ROWS.clear()
+    _ROWS[id(rows), field] = rows, index
+    return index[want]
+
+
 def locate(doc, key: str):
     """(container, index) of ``key`` in a Simplified-shaped document."""
     node, steps = doc, [m for m in _STEP.finditer(key)]
@@ -124,7 +144,7 @@ def locate(doc, key: str):
             idx = int(m.group(5))
         else:
             field, want = m.group(3), m.group(4)
-            idx = next(i for i, r in enumerate(node) if _ident(r.get(field)) == want)
+            idx = _row(node, field, want)
         if n == len(steps) - 1:
             return node, idx
         node = node[idx]

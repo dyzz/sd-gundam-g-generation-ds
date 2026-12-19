@@ -89,6 +89,7 @@ import argparse
 import bisect
 import hashlib
 import json
+import os
 import struct
 import sys
 import time
@@ -4642,15 +4643,16 @@ def gate_offline_coverage(rep, ctx):
     Allowlist: test/golden/coverage_allowlist.json (documented artifacts)."""
     import subprocess
     repo = Path(__file__).resolve().parent.parent
-    out = Path("/tmp/coverage_gate")
-    r = subprocess.run(
-        [sys.executable, str(repo / "test/coverage_render.py"),
-         str(ctx["rom_path"]), "--out", str(out)],
-        capture_output=True, text=True)
-    if r.returncode not in (0,):
-        rep.add("offline_coverage", False, f"coverage runner failed: {r.stderr[-200:]}")
-        return
-    findings = json.loads((out / "findings.json").read_text())
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="coverage_gate_") as out:   # editions are gated side by side
+        r = subprocess.run(
+            [sys.executable, str(repo / "test/coverage_render.py"),
+             str(ctx["rom_path"]), "--out", out],
+            capture_output=True, text=True)
+        if r.returncode not in (0,):
+            rep.add("offline_coverage", False, f"coverage runner failed: {r.stderr[-200:]}")
+            return
+        findings = json.loads((Path(out) / "findings.json").read_text())
     allow_p = GOLDEN / "coverage_allowlist.json"
     allow = set(json.loads(allow_p.read_text())["sources"]) if allow_p.exists() else set()
     bad = [f for f in findings if f["source"] not in allow and not f.get("dead")]
@@ -6477,7 +6479,32 @@ RATCHET_GATES = {gate_translation_coverage, gate_unit_weapon_names, gate_id_comm
                  gate_bank_onebyte_regression}
 
 
-def run_all(rom_path: Path, jp_path: Path, update=False) -> Report:
+def _run_gate(gate, ctx, update) -> Report:
+    rep = Report()
+    try:
+        if gate in RATCHET_GATES:
+            gate(rep, ctx, update)
+        else:
+            gate(rep, ctx)
+    except Exception as e:            # a crashing gate is a FAIL, never an abort
+        rep.add(gate.__name__.replace("gate_", ""), False,
+                f"gate raised {type(e).__name__}: {e}")
+    return rep
+
+
+_FORK_CTX = None            # the loaded ROMs, inherited by the forked gate workers
+
+
+def _gate_worker(index: int) -> tuple[list, str]:
+    import contextlib
+    import io
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rep = _run_gate(GATES[index], _FORK_CTX, False)
+    return rep.rows, out.getvalue()
+
+
+def run_all(rom_path: Path, jp_path: Path, update=False, jobs: int = 1) -> Report:
     print(f"=== static gate suite :: {Path(rom_path).name} ===", flush=True)
     print(f"    JP source oracle  :: {Path(jp_path).name}", flush=True)
     rep = Report()
@@ -6486,17 +6513,23 @@ def run_all(rom_path: Path, jp_path: Path, update=False) -> Report:
     except Exception as e:
         rep.add("context", False, f"could not load ROMs/baselines: {type(e).__name__}: {e}")
         return rep
-    for gate in GATES:
-        t0 = time.time()
+    if jobs > 1 and not update:
+        # Gates only read the ROMs and the data tree; each runs in a fork of this process.
+        # Results print in GATES order.
+        import multiprocessing
+        from concurrent.futures import ProcessPoolExecutor
+        global _FORK_CTX
+        _FORK_CTX = ctx
         try:
-            if gate in RATCHET_GATES:
-                gate(rep, ctx, update)
-            else:
-                gate(rep, ctx)
-        except Exception as e:            # a crashing gate is a FAIL, never an abort
-            rep.add(gate.__name__.replace("gate_", ""), False,
-                    f"gate raised {type(e).__name__}: {e}")
-        _ = t0
+            with ProcessPoolExecutor(jobs, mp_context=multiprocessing.get_context("fork")) as pool:
+                for rows, text in pool.map(_gate_worker, range(len(GATES))):
+                    print(text, end="", flush=True)
+                    rep.rows += rows
+        finally:
+            _FORK_CTX = None
+        return rep
+    for gate in GATES:
+        rep.rows += _run_gate(gate, ctx, update).rows
     return rep
 
 
@@ -7132,6 +7165,8 @@ def main():
     ap.add_argument("--self-test", action="store_true",
                     help="prove gate teeth (RED checks on mutated images + the JP ROM)")
     ap.add_argument("--json", default=None, help="also write results as JSON")
+    ap.add_argument("--jobs", type=int, default=min(8, os.cpu_count() or 1),
+                    help="gates run side by side (default: %(default)s; 1 = one after another)")
     a = ap.parse_args()
     rom_path = Path(a.rom)
     jp_path = Path(a.jp)
@@ -7145,7 +7180,7 @@ def main():
         return self_test(rom_path, jp_path)
 
     t0 = time.time()
-    rep = run_all(rom_path, jp_path, a.update_baselines)
+    rep = run_all(rom_path, jp_path, a.update_baselines, a.jobs)
     npass = sum(1 for _, st, _ in rep.rows if st == "PASS")
     nskip = sum(1 for _, st, _ in rep.rows if st == "SKIP")
     print("\n=== SUMMARY ===", flush=True)

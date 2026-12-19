@@ -124,6 +124,7 @@ def renderb_cell(arm9: bytes, slot: int) -> bytes:
     return bytes(arm9[off:off + CELL_BYTES])
 
 
+@lru_cache(maxsize=None)
 def native_slots(data_dir: Path = DATA_DIR) -> dict[str, int]:
     """renderB-native slots for non-CJK name characters (lowest safe slot)."""
     rc = json.loads((data_dir / "renderb_charset.json").read_text())["slots"]
@@ -141,6 +142,7 @@ def load_registry(data_dir: Path = DATA_DIR) -> dict:
     return json.loads((data_dir / REGISTRY_REL).read_text())
 
 
+@lru_cache(maxsize=None)
 def registry_slots(data_dir: Path = DATA_DIR) -> dict[str, int]:
     return {e["char"]: int(s) for s, e in load_registry(data_dir)["slots"].items()}
 

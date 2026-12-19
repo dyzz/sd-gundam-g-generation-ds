@@ -159,14 +159,18 @@ mismatch. The English edition is built on top of the Chinese ROM (`build/en/buil
 [docs/EN.md](docs/EN.md)); the Traditional editions from their own corpora
 ([docs/ZH_HANT.md](docs/ZH_HANT.md)).
 
+`build/build_editions.py --jp <Japanese ROM>` takes the text master and builds and checks all four,
+side by side where they can run that way (about a minute and a half on a 48-core machine). It starts
+from an earlier Simplified ROM at `work/polish/zh.nds` and expects the fonts in `../fonts`.
+
 All four editions preserve the Japanese ASGJ header CRC16 (`0x77DC`). After packing,
 the builder adjusts reserved header bytes `0xB0–0xB1` and verifies the checksum.
 This preserves a lookup key used by some flashcart menus. R4 save compatibility
 still needs hardware testing.
 
 Simplified Chinese SHA-1 for this revision:
-* Standard image `52d5f72636ef09f6e7d87bba6aa22b14e2c02f7e`
-* 32 MiB padded image (`--pad32m`) `3a4a5a57ba4f48f4db5d83083c43a97b9dd34285`
+* Standard image `528cee41e0bd2cbf322a0bded68c65ec8e41267b`
+* 32 MiB padded image (`--pad32m`) `4033ccdaf5738a9cf58d4009cfc279246ec8e7e3`
 
 | Document | Contents |
 | --- | --- |

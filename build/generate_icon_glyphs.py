@@ -340,26 +340,27 @@ def _is_stroke(v: int, style: str = "outline") -> bool:
     return v == STYLES[style]["stroke"]
 
 
-def _find(canvas, mask, style: str = "outline"):
-    h, w = len(mask), len(mask[0])
-    H, W = len(canvas), len(canvas[0])
+def find_mask(strokes, mask) -> list[tuple[int, int]]:
+    """(x, y), row by row, of every exact copy of ``mask`` in the stroke map ``strokes`` (rows of
+    truth values) whose one-pixel ring holds no stroke; outside the map there is none"""
+    h, w, width = len(mask), len(mask[0]), len(strokes[0])
+    if any(v not in (0, 1) for r in mask for v in r):
+        return []
+    blank = bytes(width + 2)
+    rows = [blank, *(bytes([0, *map(bool, r), 0]) for r in strokes), blank]
+    want = [bytes(w + 2), *(bytes([0, *map(bool, r), 0]) for r in mask), bytes(w + 2)]
     hits = []
-    for y in range(0, H - h + 1):
-        for x in range(0, W - w + 1):
-            ok = True
-            for dy in range(-1, h + 1):
-                for dx in range(-1, w + 1):
-                    yy, xx = y + dy, x + dx
-                    inside = 0 <= dy < h and 0 <= dx < w
-                    s = 0 <= yy < H and 0 <= xx < W and _is_stroke(canvas[yy][xx], style)
-                    if s != (mask[dy][dx] if inside else False):
-                        ok = False
-                        break
-                if not ok:
-                    break
-            if ok:
+    for y in range(len(strokes) - h + 1):
+        x = rows[y + 1].find(want[1])
+        while x >= 0:
+            if all(rows[y + k][x:x + w + 2] == want[k] for k in range(h + 2)):
                 hits.append((x, y))
+            x = rows[y + 1].find(want[1], x + 1)
     return hits
+
+
+def _find(canvas, mask, style: str = "outline"):
+    return find_mask([[_is_stroke(v, style) for v in r] for r in canvas], mask)
 
 
 def _replace(canvas, x, y, mask, style: str = "outline"):

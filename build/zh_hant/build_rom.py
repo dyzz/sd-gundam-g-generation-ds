@@ -651,7 +651,7 @@ def main() -> int:
 
     # pass 2: the fork's own canonical re-layout (bands by surface, packed, payloads
     # re-aimed), the atlas redrawn, the renderB names re-scanned on the Traditional ROM
-    base = WORK.parent / "base_atlas12.bin"
+    base = WORK.parent / f"{Z.HANT.name}-base_atlas12.bin"
     base.write_bytes(subprocess.run(["git", "-C", str(REPO), "show",
                                      f"{BASELINE}:data/font/atlas12.bin"],
                                     check=True, capture_output=True).stdout)
