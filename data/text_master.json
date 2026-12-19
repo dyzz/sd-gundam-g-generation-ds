@@ -1,6 +1,6 @@
 {
  "_about": "What build/import_zh.py knows beside the text master (sdgundam-recomp content/locales/zh-Hans). revision = the master commit data/zh was last imported from (+ = with uncommitted changes). overrides = the strings that keep an NDS text of their own: master = the first 16 hex digits of the SHA-256 of the master text each stands for (a changed master text is reported), why = the limit that forces it.",
- "revision": "01fc3b3e4eaf135edbd82b02d07af006a4fb74db",
+ "revision": "fd2a2d2d0a3b44fbdc4ac7facdfc34485aa81574",
  "overrides": [
   {
    "surface": "event",
@@ -47,7 +47,7 @@
    "file": "unit_bios",
    "key": "index=129",
    "text": "提坦斯继旧吉翁军之后接手推进「塞壬计划」、本机就是计划核心的超巨大MA。全长123m、机身几乎全是「塞壬系统」的感应波增幅装置。\\p该系统是利用NT感应波的心理兵器、放射精神波使周围的人发狂。精神波可达数百公里外、目的是借此压制整个战场。\\p本机于格里普斯战役末期完成、原定作为对付奥古的王牌、但由于艾因·雷维的暴走、最终没有投入战场。\\p憎恨西格·韦德纳的艾因迁怒于一切、命令塞蕾茵无差别地发动系统。本机使周围陷入混乱、最终被西格驾驶的西斯库德击毁。",
-   "master": "4c633095a4f83b68",
+   "master": "920105b719aa830b",
    "why": "正本超过机体小传 432 字节的加载缓冲"
   },
   {
