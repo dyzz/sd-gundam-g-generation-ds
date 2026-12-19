@@ -3,6 +3,8 @@
 
     .venv/bin/python build/build_editions.py --jp JP.nds [--out work/polish] [--editions zh,tw,hk,en]
 
+0. An empty --out first gets a Simplified ROM of the committed data (build/build.py): the
+   glyph scan of step 1 starts from it.
 1. Simplified: take the text master, redo the glyph tables and the code layout, build, record
    data/manifest.json. One step after another: each needs the one before.
 2. The corpora of the other editions take the master (they write to data/zh-hant*, data/en).
@@ -94,8 +96,11 @@ def main() -> int:
     rom = {e: out / f"{e}.nds" for e in EDITIONS}
     gate_jobs = max(1, (os.cpu_count() or 1) // 4)
     if not rom["zh"].exists():
-        ap.error(f"{rom['zh']}: the glyph scan starts from an earlier Simplified ROM; "
-                 "make one with build/build.py")
+        # the glyph scan starts from an earlier Simplified ROM: on an empty --out, the committed data's
+        if "zh" not in want:
+            ap.error(f"{rom['zh']}: the other editions build on a Simplified ROM; build zh first")
+        say("zh: no earlier Simplified ROM in --out, building one from the committed data")
+        Job(logs, "zh-seed").run("build/build.py", jp, rom["zh"])
 
     def simplified() -> None:
         job = Job(logs, "zh-build")
