@@ -38,7 +38,7 @@ def word_mask(text: str, font: str, cap: int, maxw: int, *, threshold: float = 0
               space: int | None = None) -> list[str]:
     """'#' rows of ``text``: cap height ``cap`` px, at most ``maxw`` wide (squeezed)"""
     if pixel:                                   # a bitmap face at its own size: no scaling
-        f = ImageFont.truetype(font, cap)
+        f = ImageFont.truetype(font, cap, layout_engine=ImageFont.Layout.BASIC)
         im = Image.new("1", (f.getbbox(text)[2] + 8, cap * 2), 0)
         d = ImageDraw.Draw(im)
         d.fontmode = "1"
@@ -59,7 +59,7 @@ def word_mask(text: str, font: str, cap: int, maxw: int, *, threshold: float = 0
             raise ValueError(f"{text!r}: {len(rows[0])} px, room {maxw}")
         return ["".join("#" if v else "." for v in r) for r in rows]
     size = 400
-    f = ImageFont.truetype(font, size)
+    f = ImageFont.truetype(font, size, layout_engine=ImageFont.Layout.BASIC)
     hb = f.getbbox("H")
     capp = hb[3] - hb[1]
     im = Image.new("L", (f.getbbox(text)[2] + 80, int(capp * 2.4)), 0)

@@ -43,7 +43,7 @@ GLYPHS = {
 
 def coverage(ch: str, w: int, h: int, weight: float, font: Path) -> list[list[float]]:
     """How much of every pixel of a w x h box the glyph covers, contrast raised."""
-    big = ImageFont.truetype(str(font), 40 * SS)
+    big = ImageFont.truetype(str(font), 40 * SS, layout_engine=ImageFont.Layout.BASIC)
     im = Image.new("L", (60 * SS, 60 * SS), 0)
     ImageDraw.Draw(im).text((10 * SS, 0), ch, fill=255, font=big)
     pad = round(weight * SS / 2)

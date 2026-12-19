@@ -47,7 +47,7 @@ def fusion8(ch: str, font: Path) -> list[str]:
     image = Image.new("1", (12, 12))
     draw = ImageDraw.Draw(image)
     draw.fontmode = "1"
-    draw.text((1, 1), ch, font=ImageFont.truetype(str(font), 8), fill=1)
+    draw.text((1, 1), ch, font=ImageFont.truetype(str(font), 8, layout_engine=ImageFont.Layout.BASIC), fill=1)
     x0, y0, x1, y1 = image.getbbox()
     if (x1 - x0, y1 - y0) != (7, 7):
         raise SystemExit(f"{ch}: {x1 - x0}x{y1 - y0}, not 7x7")

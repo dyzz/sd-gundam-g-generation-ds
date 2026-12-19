@@ -37,7 +37,7 @@ def _squeezed(text, height, font_path, cfg):
     s, emb, shear = int(cfg["oversample"]), int(cfg["embolden"]), float(cfg["shear"])
 
     def draw(t: str, size: int):
-        font = ImageFont.truetype(str(font_path), size)
+        font = ImageFont.truetype(str(font_path), size, layout_engine=ImageFont.Layout.BASIC)
         image = Image.new("L", (int(size * len(t) * 1.3) + 4 * size, size * 2), 0)
         ImageDraw.Draw(image).text((size, size // 2), t, font=font, fill=255,
                                    stroke_width=emb, stroke_fill=255)

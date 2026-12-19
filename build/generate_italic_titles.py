@@ -60,7 +60,7 @@ def coverage(text: str, height: int, font_path: Path, cfg: dict) -> list[list[fl
     s, emb, shear = int(cfg["oversample"]), int(cfg["embolden"]), float(cfg["shear"])
 
     def draw(size: int):
-        font = ImageFont.truetype(str(font_path), size)
+        font = ImageFont.truetype(str(font_path), size, layout_engine=ImageFont.Layout.BASIC)
         image = Image.new("L", (int(size * len(text) * 1.3) + 4 * size, size * 2), 0)
         pen = ImageDraw.Draw(image)
         x = size

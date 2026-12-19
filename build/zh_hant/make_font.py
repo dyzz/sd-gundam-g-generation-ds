@@ -52,7 +52,7 @@ def fusion_font(ttf: Path) -> GameHanFont:
     from fontTools.ttLib import TTFont
     font = GameHanFont.__new__(GameHanFont)
     font.rows = {}
-    font._fusion = ImageFont.truetype(str(ttf), 12)
+    font._fusion = ImageFont.truetype(str(ttf), 12, layout_engine=ImageFont.Layout.BASIC)
     font._fusion_cmap = set(TTFont(str(ttf)).getBestCmap())
     return font
 

@@ -81,7 +81,7 @@ def main() -> int:
     lf = args.label_font or str(REPO.parent / "sdgundam/assets/fonts/fusion-pixel/"
                                 "fusion-pixel-12px-proportional-zh_hans.ttf")
     try:
-        font = ImageFont.truetype(lf, 12)
+        font = ImageFont.truetype(lf, 12, layout_engine=ImageFont.Layout.BASIC)
     except OSError:
         font = None
     sheet = Image.new("RGB", (cw * cols, ch * ((len(tiles) + cols - 1) // cols)), (20, 40, 38))

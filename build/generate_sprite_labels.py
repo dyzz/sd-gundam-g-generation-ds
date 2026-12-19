@@ -108,7 +108,7 @@ def skeleton(g: dict, font: Path, atlas: bytes, slots: dict[str, int]) -> list[l
         image = Image.new("L", (canvas, canvas), 0)
         stroke = max(0, round(float(g.get("embolden", 0)) * h * s))
         ImageDraw.Draw(image).text((canvas // 4, canvas // 4), g["ch"],
-                                   font=ImageFont.truetype(str(font), size),
+                                   font=ImageFont.truetype(str(font), size, layout_engine=ImageFont.Layout.BASIC),
                                    fill=255, stroke_width=stroke, stroke_fill=255)
         image = image.crop(image.getbbox()).resize((w, h), Image.BOX)
         thr = float(g.get("threshold", 0.5)) * 255

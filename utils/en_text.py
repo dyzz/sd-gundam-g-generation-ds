@@ -26,7 +26,7 @@ MAX_LETTERS = 3                 # letters per cell
 
 class Face:
     def __init__(self, ttf: Path | str):
-        self.font = ImageFont.truetype(str(ttf), 12)
+        self.font = ImageFont.truetype(str(ttf), 12, layout_engine=ImageFont.Layout.BASIC)
         self.allowed: frozenset[str] | None = None   # two-byte multi-letter cells the inventory may use
         self.one_byte: frozenset[str] = frozenset()   # cells drawn at one-byte codes (font1 only)
         self.only: frozenset[str] | None = None      # once codes are assigned: the cells that have one

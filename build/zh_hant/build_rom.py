@@ -39,7 +39,9 @@ def clone(work: Path) -> None:
         shutil.rmtree(work)
     work.mkdir(parents=True)
     for d in ("build", "utils", "data", "test"):
-        subprocess.run(["cp", "-c", "-R", str(REPO / d), str(work / d)], check=True)
+        # a copy-on-write clone where the file system has one: -c on macOS, --reflink on Linux
+        cow = ["-c"] if sys.platform == "darwin" else ["--reflink=auto"]
+        subprocess.run(["cp", *cow, "-R", str(REPO / d), str(work / d)], check=True)
     for corpus in Z.CORPORA.values():
         if (work / "data" / corpus.name).exists():
             shutil.rmtree(work / "data" / corpus.name)

@@ -229,7 +229,7 @@ def main() -> int:
     if clash:
         raise SystemExit(f"refit slots also allocated to name glyphs: {clash}")
 
-    font = ImageFont.truetype(str(args.font), FONT_PX)
+    font = ImageFont.truetype(str(args.font), FONT_PX, layout_engine=ImageFont.Layout.BASIC)
     out = {}
     for s in sorted(slots):
         c, reuse = slots[s]

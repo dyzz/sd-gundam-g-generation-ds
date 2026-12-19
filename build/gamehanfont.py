@@ -50,7 +50,7 @@ class GameHanFont:
         self._fusion = None
         if fusion_ttf is not None:
             from PIL import ImageFont
-            self._fusion = ImageFont.truetype(str(fusion_ttf), 12)
+            self._fusion = ImageFont.truetype(str(fusion_ttf), 12, layout_engine=ImageFont.Layout.BASIC)
             self._fusion_cmap = None
             try:
                 from fontTools.ttLib import TTFont

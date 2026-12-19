@@ -67,7 +67,7 @@ def noto_mask(ch: str, w: int, h: int, font: Path, g: dict) -> list[list[bool]]:
     image = Image.new("L", (canvas, canvas), 0)
     stroke = max(0, round(float(g.get("embolden", 0.1)) * h * s))
     ImageDraw.Draw(image).text((canvas // 4, canvas // 4), ch,
-                               font=ImageFont.truetype(str(font), size),
+                               font=ImageFont.truetype(str(font), size, layout_engine=ImageFont.Layout.BASIC),
                                fill=255, stroke_width=stroke, stroke_fill=255)
     shear = float(g.get("shear", 0))
     if shear:
