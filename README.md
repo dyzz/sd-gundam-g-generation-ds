@@ -121,7 +121,7 @@ The same in all four editions.
 Open Settings, from the base or from the map’s START menu, and press SELECT; L/R switch pages.
 
 1. **Cheats**: max supply points, 99 of every part, allied SP never drops, unlimited actions, EXP and
-   income multipliers (×1/×2/×3/×5), captures always succeed.
+   income multipliers (×1/×2/×3/×5), captures always succeed, GP02 nuke usable (the original never lets anyone fire it).
 2. **Secrets**: every EV and profile in the gallery, the story flags (SP mode, routes cleared) and
    the Search count.
 3. **Secret Characters**: 30 hidden pilots and awakenings. What you have already earned is locked;
@@ -177,8 +177,8 @@ This preserves a lookup key used by some flashcart menus. R4 save compatibility
 still needs hardware testing.
 
 Simplified Chinese SHA-1 for this revision:
-* Standard image `16cd7d1607baa479bd9a639dbd2483ccb4d1bb11`
-* 32 MiB padded image (`--pad32m`) `eedcbae866c540b22b8eaa38a3cd014607eb3a0a`
+* Standard image `394e160a82f7985d34fc16cadc8acf5edbf6fbb3`
+* 32 MiB padded image (`--pad32m`) `ff13987a34348381653857f9812b185c736b59a4`
 
 | Document | Contents |
 | --- | --- |

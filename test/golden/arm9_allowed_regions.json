@@ -17,6 +17,11 @@
    "what": "pilot-CID setter trampoline: preserve earned Kamille CID 44 against the post-clear default-CID 43 replay"
   },
   {
+   "lo": "0x0106DC",
+   "hi": "0x0106E0",
+   "what": "金手指 GP02核弹可用: Unit_CanUseWeapon's Weapon_IsDisabled call -> pool A (nuke.c)"
+  },
+  {
    "lo": "0x012C4A",
    "hi": "0x012C50",
    "what": "background copy-helper trampoline (char-tile over-advance clamp; ghost-glyph fix)"

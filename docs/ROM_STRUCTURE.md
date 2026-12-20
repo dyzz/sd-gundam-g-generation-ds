@@ -220,7 +220,7 @@ autoload table and melonDS runner read-backs of the JP ROM and that build (frame
 | `0x0212D770–0x021B6860` | 548.2 KB | ARM9 program (rest) |
 | `0x021B6860–0x023027A0` | 1,327.8 KB | ARM9 BSS (cleared at boot) |
 | `0x023027A0–0x02328720` | 151.9 KB | ZH glyph atlas |
-| `0x02328720–0x0232C800` | 16.2 KB | ZH pool A: UI string bank, speaker-plate table `0x0232B000`, dialogue log code `0x0232B600..0x0232C000`, guide code `0x0232C000..0x0232C400`, log state `0x0232C400..0x0232C800` |
+| `0x02328720–0x0232C800` | 16.2 KB | ZH pool A: UI string bank, speaker-plate table `0x0232B000`, dialogue log code `0x0232B600..0x0232C000`, guide code and the GP02 nuke cheat (`nuke.c`, called from `0x106DC`) `0x0232C000..0x0232C400`, log state `0x0232C400..0x0232C800` |
 | `0x0232C800–0x023C0000` | 590.0 KB | game fixed buffers |
 | `0x023C0000–0x023D8D14` | 99.3 KB | ARM7 resident code + data |
 | `0x023D8D14–0x023E0000` | 28.7 KB | ARM7 reserve, no writes seen |

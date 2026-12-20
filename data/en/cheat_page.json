@@ -1,5 +1,5 @@
 {
- "about": "The 金手指 (cheat) page of the Simplified patch's QoL cave (data/patches/qol/cheat.c): its 72 strings, in the cave's s_str order, drawn by Text_DrawStringMain in mode0 (renderB). build_rom finds s_str by the Simplified label addresses (data/zh/placements/atlas_tail_labels.json, key cheat_page) and re-aims each entry like a UI label site. px: room from the string's pen x to the next thing drawn on its row (hint 8 -> OK button at 200; title 16 -> page number at 160; page number 160 -> 248; rows 32 -> values at 192; values 192 -> 248; footers 32 -> 144 and 144 -> 248).",
+ "about": "The 金手指 (cheat) page of the Simplified patch's QoL cave (data/patches/qol/cheat.c): its 73 strings, in the cave's s_str order, drawn by Text_DrawStringMain in mode0 (renderB). build_rom finds s_str by the Simplified label addresses (data/zh/placements/atlas_tail_labels.json, key cheat_page) and re-aims each entry like a UI label site. px: room from the string's pen x to the next thing drawn on its row (hint 8 -> OK button at 200; title 16 -> page number at 160; page number 160 -> 248; rows 32 -> values at 192; values 192 -> 248; footers 32 -> 144 and 144 -> 248).",
  "codes": 32,
  "strings": [
   {"name": "TITLE", "zh": "金手指", "px": 144, "text": ["Cheats"]},
@@ -11,6 +11,7 @@
   {"name": "L4", "zh": "经验值倍率", "px": 152, "text": ["EXP Multiplier", "EXP Rate"]},
   {"name": "L5", "zh": "补给点收入倍率", "px": 152, "text": ["Supply Income Multiplier", "Supply Income Rate", "Income Rate"]},
   {"name": "L6", "zh": "捕获必定成功", "px": 152, "text": ["Captures Always Succeed", "Sure Capture"]},
+  {"name": "L7", "zh": "GP02核弹可用", "px": 152, "text": ["GP02 Nuke Usable", "GP02 Nuke"]},
   {"name": "OFF", "zh": "关", "px": 56, "text": ["Off"]},
   {"name": "ON", "zh": "开", "px": 56, "text": ["On"]},
   {"name": "M1", "zh": "1倍", "px": 56, "text": ["x1"]},

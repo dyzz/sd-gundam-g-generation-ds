@@ -90,6 +90,7 @@ DATA_FILE_TABLES = {
     "c4b.bin": "library/unit_bios.json",
     "b6e.bin": "hangar/part_names.json",
     "b6f.bin": "hangar/part_captions.json",
+    "21e.bin": "system/21e.json",                  # GP02 weapon animation records
     "42d.bin": "graphics/42d.json",
     "388.bin": "graphics/388.json",
     "3d3.bin": "graphics/3d3.json",

@@ -12,6 +12,7 @@ Pilot_GetClass = 0x0200F5E5;
 Save_ApplyFormation = 0x0208610D;
 Gba_GetLinkState = 0x020324DD;
 Flag_SetGlobal = 0x0202D529;
+Weapon_IsDisabled = 0x02010001;
 OS_WaitIrq = 0x02016E21; /* the Thumb veneer; OS_WaitIrq itself is ARM code */
 SpriteS_VBlankMain = 0x0200DBF9;
 SpriteS_VBlankSub = 0x0200DBED;
@@ -50,7 +51,7 @@ SECTIONS {
   .chatlog 0x0232B600 : { KEEP(*chatlog.c.o(.text.Log_*)) *chatlog.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
   /* the in-game guide: the resident part (L.GUIDE_CODE_RAM), and its page code as guide.bin holds it
      (L.GUIDE_FILE_RAM + L.GUIDE_HEAD) */
-  .guide 0x0232C000 : { KEEP(*guide.c.o(.text.Guide_*)) KEEP(*guide.c.o(.rodata.Guide_Handlers)) *guide.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
+  .guide 0x0232C000 : { KEEP(*guide.c.o(.text.Guide_*)) KEEP(*guide.c.o(.rodata.Guide_Handlers)) *guide.c.o(.text* .rodata* .data* .bss* COMMON) KEEP(*nuke.c.o(.text.Nuke_*)) . = ALIGN(4); }
   .guidepage 0x02346040 : { KEEP(*guide_page.c.o(.text.Guide_Page)) *guide_page.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
   .text 0x0212C3D8 : { KEEP(*(.text.Qol_Frame)) KEEP(*(.text.Qol_Config*)) KEEP(*(.text.Cheat_*)) KEEP(*(.text.Fix_*)) KEEP(*(.text.Fast_*)) KEEP(*(.text.Plate_*))
             *(.text*) *(.rodata*) *(.data*) *(.bss*) *(COMMON) . = ALIGN(4); }

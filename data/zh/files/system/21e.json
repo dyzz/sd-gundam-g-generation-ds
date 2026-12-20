@@ -1,0 +1,13 @@
+{
+ "file": "21e.bin",
+ "what": "Weapon animation records of the GP02 (mecha 19..21; six records of 88 bytes, BtlWepAnimRec). The atomic bazooka (record 2) is empty in the cartridge, and the attack scene crashes on it once the weapon may be fired (金手指 GP02核弹可用, data/patches/qol/nuke.c). It gets the record of ディビニダド's nuclear missile (294.bin record 3: effect program 0x3D, six hits) with the pose of the GP02's own Vulcan. Nothing reads the record while the weapon is disabled.",
+ "format": "graphics",
+ "regions": [
+  {
+   "offset": "0xb0",
+   "size": 88,
+   "jp_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "zh_hex": "010e3d0100060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b5000000b600b600"
+  }
+ ]
+}

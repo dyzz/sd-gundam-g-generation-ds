@@ -5656,6 +5656,11 @@ def gate_ingame_guide(rep, ctx):
     draws = [off for off in range(0, 0xB0000, 2) if bl_target(aj, off) == GUIDE_DRAW_JP]
     problems += [f"draw call 0x{off:X} does not go to Guide_MenuDraw" for off in draws
                  if bl_target(a9, off) != sym["Guide_MenuDraw"]]
+    # 金手指 GP02核弹可用 (nuke.c) sits in the same code; its weapon needs the animation record of 21e.bin
+    if bl_target(a9, 0x106DC) != sym["Nuke_DisabledHook"]:
+        problems.append("Unit_CanUseWeapon does not ask Nuke_DisabledHook")
+    if not any(ctx["cand"].files[ctx["cand"].filenames["21e.bin"]][176:264]):
+        problems.append("21e.bin: the GP02's atomic bazooka has no animation record")
     for off, new in ((0x17102, "0521"), (0x17152, "0521"), (0x171E4, "0520")):
         if a9[off:off + 2].hex() != new:
             problems.append(f"item count at 0x{off:X} is {a9[off:off + 2].hex()}")

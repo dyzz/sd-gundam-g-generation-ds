@@ -1,7 +1,7 @@
 /* Cheat page (金手指) for SD Gundam G Generation DS (ASGJ), Chinese patch.
    Code cave at RAM 0x0212C3D8 (retired JP 12x12 atlas tail, after the tail-label pool). Thumb, ARMv5TE.
    - SELECT on the 設定 screen (base and map START menu) opens the cheat pages; L / R switch pages.
-     Page 1: 7 cheats. Page 2 (hidden elements): each row shows the current state and changes it -- EV / gallery
+     Page 1: 8 cheats. Page 2 (hidden elements): each row shows the current state and changes it -- EV / gallery
      all open (the game's own GBA-link "all galleries" gate, 0x0209B004), SP mode and the route-clear story flags
      the second-run branches test, and the search count that leads to the SP stages.
      Page 3 (hidden characters and awakenings): 30 rows scrolled 8 at a time; a row is got when the story
@@ -83,7 +83,7 @@ s32 Fast_IsRealFrame(void);                   /* fastforward.c */
 #define MAPUNIT(u)     ((volatile u8*)(0x0228F490 + (u) * 0x5E))   /* +0 flags, +8 mapStat, +9 army, +A pilot */
 
 #define CHEAT ((volatile u8*)0x0227E2C8)
-enum { C_SUPPLY, C_PARTS, C_SP, C_ACTIONS, C_EXP, C_INCOME, C_CAPTURE, C_COUNT, C_GALLERY = C_COUNT, C_PBITS };
+enum { C_SUPPLY, C_PARTS, C_SP, C_ACTIONS, C_EXP, C_INCOME, C_CAPTURE, C_COUNT, C_GALLERY = C_COUNT, C_PBITS, C_NUKE = C_PBITS + 4 };
 /* C_PBITS..+3: one bit per page-3 row, set when the cheat (not the game) turned the row on */
 
 #define g_StoryFlags  ((volatile u8*)0x0227CDBC)    /* 256 bits, Flag_SetGlobal 0x0202D528 (story_flags.h) */
@@ -292,7 +292,10 @@ static void flag_put(u8 f, u8 v) {
 /* page 3: 1 = switched on by the cheat, 0 = not got (or got in play: see nvalues) */
 static u8 cheated(s32 row) { return pbit_get(row) && flag_get(s_done[row].a); }
 
-static s32 rows(s32 page) { return page == 2 ? DONE_COUNT : page ? HIDDEN_COUNT : C_COUNT; }
+static s32 rows(s32 page) { return page == 2 ? DONE_COUNT : page ? HIDDEN_COUNT : C_COUNT + 1; }
+
+/* page 1: the byte of a row; the eighth row (nuke.c) came after the bytes behind C_COUNT were in use */
+static volatile u8* cheat_byte(s32 row) { return &CHEAT[row == C_COUNT ? C_NUKE : row]; }
 
 /* The game offers the special game only after an ending, so its story expects the marks STG24A / STG24B leave:
    0x53 (the choice to 07B after STG06 / STGX2, scenes up to STG24B) and 0x15 or 0x16 (both open the third route in
@@ -321,7 +324,7 @@ static u8 nvalues(s32 page, s32 row) {
 static u8 value_get(s32 page, s32 row) {
     u8 a;
     if (!page)
-        return CHEAT[row];
+        return *cheat_byte(row);
     if (page == 2)
         return cheated(row);
     a = s_hidden[row].arg;
@@ -336,7 +339,7 @@ static u8 value_get(s32 page, s32 row) {
 static void value_set(s32 page, s32 row, u8 v) {
     u8 a;
     if (!page) {
-        CHEAT[row] = v;
+        *cheat_byte(row) = v;
         return;
     }
     if (page == 2) {
@@ -412,9 +415,9 @@ static void CheatPage_Run(void) {
     u16 bg3cnt = BG3CNT;
     s32 page = 0, sel = 0, top = 0;
     s32 i;
-    for (i = 0; i < C_COUNT; i++)              /* a fresh record may hold anything outside the range */
-        if (CHEAT[i] >= nvalues(0, i))
-            CHEAT[i] = 0;
+    for (i = 0; i <= C_COUNT; i++)             /* a fresh record may hold anything outside the range */
+        if (value_get(0, i) >= nvalues(0, i))
+            value_set(0, i, 0);
     if (CHEAT[C_GALLERY] > 1)
         CHEAT[C_GALLERY] = 0;
     Sound_PlaySE(SE_DECIDE);

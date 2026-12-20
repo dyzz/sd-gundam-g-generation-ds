@@ -1,4 +1,4 @@
-"""Compile the QoL cave (cheat.c, the cheat page; fastforward.c, the event fast-forward; nameplate.c,
+"""Compile the QoL cave (cheat.c, the cheat page; nuke.c, one cheat linked apart into pool A; fastforward.c, the event fast-forward; nameplate.c,
 the speaker plate), the dialogue log (chatlog.c, linked apart into pool A) and the in-game guide (guide.c in
 pool A, guide_page.c for guide.bin) and write them, with their labels and trampolines, into the data.
 
@@ -39,13 +39,13 @@ LLD = os.environ.get('LLD', '/opt/homebrew/bin/ld.lld')
 CAVE_LO, CAVE_HI = L.QOL_CAVE
 CAVE = 0x02000000 + CAVE_LO
 
-SOURCES = ('cheat.c', 'fastforward.c', 'nameplate.c', 'chatlog.c', 'guide.c', 'guide_page.c')
+SOURCES = ('cheat.c', 'fastforward.c', 'nameplate.c', 'chatlog.c', 'guide.c', 'guide_page.c', 'nuke.c')
 
 LABELS = {
     'TITLE': '金手指',
     'HINT': 'SELECT键打开金手指',
     'L0': '补给点保持最大', 'L1': '全部部件99件', 'L2': '我方SP不减', 'L3': '我方无限行动',
-    'L4': '经验值倍率', 'L5': '补给点收入倍率', 'L6': '捕获必定成功',      # L0..L6: consecutive (rows)
+    'L4': '经验值倍率', 'L5': '补给点收入倍率', 'L6': '捕获必定成功', 'L7': 'GP02核弹可用',      # L0..L7: consecutive (rows)
     'OFF': '关', 'ON': '开',                                              # OFF, ON: indexed by the toggle
     'M1': '1倍', 'M2': '2倍', 'M3': '3倍', 'M5': '5倍',                   # indexed by the multiplier choice
     'FOOT': 'B键返回', 'FOOT2': '存档时保存', 'FOOT3': '方向键更改',
@@ -115,6 +115,12 @@ TRAMPOLINES = [
      CHEAT_WHY + "Stage-clear supply income (StageInfo +8) is the only battle-side income (no code pays per kill). "
      "The cave returns points + income x 1/2/3/5 in r0; r1 is reloaded by the next instruction and the original "
      "999999 clamp follows. Script 14:4B and 処分 sales are not multiplied."),
+    (0x106DC, 'Nuke_DisabledHook',
+     "金手指 GP02核弹可用: Unit_CanUseWeapon's Weapon_IsDisabled call -> pool A (nuke.c)",
+     CHEAT_WHY + "User request 2026-12-20 「我们能否加到金手指打开」. The atomic bazooka of the GP02 (mecha 19..21, weapon slot "
+     "2) has the weapon table's disabled byte set, which this call alone reads. With the row on, the hook reports it "
+     "enabled for units of army 0; enemies keep it disabled. Every other weapon goes through the replaced call. The "
+     "weapon had no animation record either: data/zh/files/system/21e.json."),
     (0x1396, 'Cheat_NewSpecialGame',
      "特殊模式: Proc_NewGameSpecial's Flag_SetGlobal(0x14, 1) call -> cave (marks of a first ending)",
      "QoL (user request 2026-12-16, player report of a \"false second playthrough\"). The title offers the special "
@@ -467,14 +473,14 @@ def main() -> None:
         'symbols': {k: f'0x{a:08X}' for k, a in sorted(log_syms.items(), key=lambda x: x[1]) if k[0].isupper()},
         'hex': log.hex()}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     (ROOT / 'data' / guide.CODE).write_text(json.dumps({
-        '_about': ('In-game guide code, written by build_cave.py. hex: the resident part (guide.c) for `ram` '
+        '_about': ('In-game guide code, written by build_cave.py. hex: the resident part (guide.c, then nuke.c, a 金手指 hook) for `ram` '
                    '(L.GUIDE_CODE_RAM), put into the UI bank\'s boot autoload copy by utils/arm9_layout.py; its call '
                    'sites are the code_patches.json entries whose what starts with 攻略. page_hex: guide_page.c, '
                    'which utils/guide.py puts into guide.bin; it runs at `page_ram`.'),
         'ram': f'0x{L.GUIDE_CODE_RAM:08X}', 'end': f'0x{L.GUIDE_CODE_END:08X}',
         'page_ram': f'0x{L.GUIDE_FILE_RAM + L.GUIDE_HEAD:08X}',
         'symbols': {k: f'0x{a:08X}' for k, a in sorted({**guide_syms, **page_syms}.items(), key=lambda x: x[1])
-                    if k.startswith('Guide_')},
+                    if k.startswith(('Guide_', 'Nuke_'))},
         'hex': resident.hex(), 'page_hex': page.hex()}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'guide {len(resident):#x} bytes of {L.GUIDE_CODE_END - L.GUIDE_CODE_RAM:#x}, page code {len(page):#x};')
     print(f'dialogue log {len(log):#x} bytes of {L.LOG_CODE_END - L.LOG_CODE_RAM:#x};')
