@@ -111,7 +111,9 @@ with both projects): 琪耶尔→姬艾尔 · 米莉亚莉亚→米丽雅莉亚 
 卡利杜斯改→烈火改 (srwz カリドゥス) · 大型热能剑→大型热能军刀 (as 热能军刀).  Taiwan takes the
 srwz Taiwan forms 基艾爾, 米蕾莉亞, 雲·利, 卡古里康, 歐普士兵, 迪魯瑪尤 and ビット = 浮游砲
 (感應砲 stays ファンネル); Hong Kong the srwz Hong Kong forms.  Story terms were left as they
-are by the same ruling (殖民地, 宇宙居民, 机动装甲 / MA, 精神感应装置, 海市蜃楼胶质, 特务部队).
+are by the same ruling (殖民地, 宇宙居民, 精神感应装置, 海市蜃楼胶质, 特务部队).  モビルアーマー is MA in
+dialogue, quotes and bios, also where the JP spells it out (owner ruling 2026-12-20, replacing
+机动装甲); the hangar part caption keeps 大型机动装甲.
 
 **Machine-readable and gated (2026-12-07):** `data/term_sweeps.json` holds the sweeps
 above plus the name-variant rulings below; `build/sweep_terms.py` applies them (text
