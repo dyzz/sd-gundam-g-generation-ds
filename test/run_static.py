@@ -19,6 +19,7 @@ in-game failure the gate protects against.
   nameplate_render_path       illegible or vertically misaligned speaker names
   dialogue_nameplate_geometry a torn 14-cell speaker plate / cursor overlap / a wrong 12px name glyph
   chat_log                    the SELECT dialogue log jumping into pool A garbage / its state loaded over at boot
+  ingame_guide                START menu 攻略: a wrong jump, stale page code, text of an older guide.json, a dead condition
   glyph_row_clip              scoped row-wrap guard incl. battle-current weapon 96px / ID 64px
   engine_a_clamp_scope        战场情报 ID-panel paving / SPECIAL-description re-truncation (A16)
   assignment_id_tile_partition  配属 third-ID-title corruption from an overlapping ability tile bank
@@ -5613,6 +5614,89 @@ def gate_chat_log(rep, ctx):
 
 
 # =============================================================================
+# the in-game guide (攻略, fifth item of the map START menu)
+# =============================================================================
+GUIDE_CODE = (0x0232C000, 0x0232C400)           # pool A, between the dialogue log's code and its state
+GUIDE_HANDLERS_JP = 0x0216B8B4                  # MapSysMenu's handlers: START 1-4, SELECT from 4 + cursor
+GUIDE_DRAW_JP = 0x02017310                      # MapSysMenu_Draw
+
+
+def gate_ingame_guide(rep, ctx):
+    """攻略 in the map START menu (data/patches/guide.json, guide.bin, utils/guide.py).
+
+    (1) the resident code is in the image where the boot autoload copy puts it at 0x0232C000; (2) every
+    MapSysMenu_Draw call goes to Guide_MenuDraw, the menu counts five items, and the handler table it reads
+    keeps the cartridge's handlers with Guide_Open as the fifth; (3) guide.bin is the last file, the files
+    before it keep their ids, and it equals a fresh build of data/zh/guide.json with the page code; (4) the
+    page code is linked where the fixed part puts it and the fixed part ends below the next buffer; (5) the
+    data: every stage number once and in the stage table, event blocks within the game's 64 counters, gallery
+    bits of the events table, conditions on stages the guide has."""
+    from utils import guide as G
+    from utils.extract import layout as XL
+    a9, aj = ctx["a9"], ctx["jp_a9"]
+    problems = []
+    spec = json.loads((REPO / "data" / G.CODE).read_text(encoding="utf-8"))
+    code, sym = bytes.fromhex(spec["hex"]), {k: int(v, 16) for k, v in spec["symbols"].items()}
+    lo, hi = GUIDE_CODE
+    if int(spec["ram"], 16) != lo or lo + len(code) > hi:
+        problems.append(f"code {spec['ram']} + {len(code)} B leaves 0x{lo:08X}..0x{hi:08X}")
+    home = [(ram, src) for ram, size, src in _autoload(a9) if ram <= lo and lo + len(code) <= ram + size]
+    if not home or a9[home[0][1] + lo - home[0][0]:][:len(code)] != code:
+        problems.append("no autoload copy holds guide.json's code")
+
+    def bl_target(buf, off):
+        h, l = struct.unpack_from("<HH", buf, off)
+        if h & 0xF800 != 0xF000 or l & 0xF800 != 0xF800:
+            return None
+        d = (h & 0x7FF) << 12 | (l & 0x7FF) << 1
+        return RAM_BASE + off + 4 + (d - (1 << 23) if d & (1 << 22) else d)
+
+    draws = [off for off in range(0, 0xB0000, 2) if bl_target(aj, off) == GUIDE_DRAW_JP]
+    problems += [f"draw call 0x{off:X} does not go to Guide_MenuDraw" for off in draws
+                 if bl_target(a9, off) != sym["Guide_MenuDraw"]]
+    for off, new in ((0x17102, "0521"), (0x17152, "0521"), (0x171E4, "0520")):
+        if a9[off:off + 2].hex() != new:
+            problems.append(f"item count at 0x{off:X} is {a9[off:off + 2].hex()}")
+    jp_table = struct.unpack_from("<7I", aj, GUIDE_HANDLERS_JP - RAM_BASE)
+    table = struct.unpack_from("<7I", code, sym["Guide_Handlers"] - lo)
+    if struct.unpack_from("<I", a9, 0x17300)[0] != sym["Guide_Handlers"]:
+        problems.append("the menu does not read Guide_Handlers")
+    if table[1:4] != jp_table[1:4] or table[4] != sym["Guide_Open"] | 1 or table[5:] != jp_table[4:6]:
+        problems.append(f"handlers {[hex(x) for x in table]}, cartridge {[hex(x) for x in jp_table]}")
+
+    names = ctx["cand"].filenames.files
+    if names[:-1] != ctx["jp"].filenames.files or names[-1] != G.FILE:
+        problems.append("guide.bin is not the one file after the cartridge's")
+    built, facts = G.build_zh(REPO / "data", aj)
+    if ctx["cand_file"](G.FILE) != built:
+        problems.append("guide.bin differs from a fresh build of data/zh/guide.json")
+    if sym["Guide_Page"] != XL.GUIDE_FILE_RAM + XL.GUIDE_HEAD:
+        problems.append("the page code is linked elsewhere")
+
+    doc = json.loads((REPO / "data" / G.SOURCE).read_text(encoding="utf-8"))
+    numbers = [n for s in doc["stages"] for n in s["numbers"]]
+    cards = G.stage_records(aj)
+    if len(set(numbers)) != len(numbers) or set(numbers) - set(cards):
+        problems.append("a stage number twice, or without a stage record")
+    bits = set(doc["events"].values())
+    for s in doc["stages"]:
+        for e in s["entries"]:
+            conds = [e.get(k, "") for k in ("show", "done", "miss")] + [ln.get("if", "") for ln in e["lines"]]
+            for t in (t for c in conds if c for t in G.terms(c)):
+                if t[0] == "e" and not 0 < int(t[1:]) < 64:        # u16[64] at 0x0227D23C
+                    problems.append(f"{e['id']}: event block {t}")
+                if t[0] == "v" and int(t[1:]) not in bits:
+                    problems.append(f"{e['id']}: gallery bit {t}")
+                if t[0] == "s" and int(t[1:], 16) not in numbers:
+                    problems.append(f"{e['id']}: stage {t}")
+    if problems:
+        rep.add("ingame_guide", False, "; ".join(problems[:6]))
+    else:
+        rep.add("ingame_guide", True, f"{len(code)} B resident, {len(draws)} draw calls, {facts['entries']} entries on "
+                                      f"{len(doc['stages'])} stages, guide.bin {facts['bytes']} B ({facts['fixed']} fixed)")
+
+
+# =============================================================================
 # bark-map row liveness — every byte of the structured resident band, image-level
 # =============================================================================
 def _deployable_cids(ctx) -> set:
@@ -6463,6 +6547,7 @@ GATES = [
     gate_placement_span_safety,
     gate_cheat_page,
     gate_chat_log,
+    gate_ingame_guide,
     gate_briefing_pointer_targets,
     gate_autoload_bank_loader_safety,
     gate_bark_map_row_liveness,
@@ -6638,6 +6723,16 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
         ctx["a9"] = bytes(a)
     expect_fail("flip one bit of the dialogue log's code in pool A",
                 ["chat_log"], mut_log_code)
+
+    expect_fail("put back the JP MapSysMenu_Draw call of one START menu state (four items there)",
+                ["ingame_guide"], lambda c: mut_a9(c, 0x17178, c["jp_a9"][0x17178:0x1717C]))
+    expect_fail("aim the START menu at the cartridge's handler table (攻略 runs a SELECT item)",
+                ["ingame_guide"], lambda c: mut_a9(c, 0x17300, c["jp_a9"][0x17300:0x17304]))
+
+    def mut_guide_file(ctx):
+        keep = ctx["cand_file"]
+        ctx["cand_file"] = lambda fn: keep(fn)[:-1] + b"\x01" if fn == "guide.bin" else keep(fn)
+    expect_fail("change the last byte of guide.bin", ["ingame_guide"], mut_guide_file)
 
     def mut_plate_table(ctx):
         from utils.extract import layout as XL

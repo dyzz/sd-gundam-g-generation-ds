@@ -38,7 +38,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-from utils import arm9_layout, data_files, gallery_titles, profile_index, rom, stage_text  # noqa: E402
+from utils import arm9_layout, data_files, gallery_titles, guide, profile_index, rom, stage_text  # noqa: E402
 
 
 def log(msg: str) -> None:
@@ -113,6 +113,12 @@ def main() -> int:
     for name, built in gallery_titles.build_gallery_files(gallery_source).items():
         check(name, built)
         rom.set_file(game, name, built)
+
+    # ---- the in-game guide, a file of our own -------------------------------
+    built, facts = guide.build_zh(arm9_layout.DATA_DIR, jp_arm9)
+    log(f"building {guide.FILE} ({facts['entries']} entries, {facts['glyphs']} glyphs, {len(built):,} bytes)")
+    check(guide.FILE, built)
+    rom.add_file(game, guide.FILE, built)
 
     # ---- 5. profile lists: pinyin order, letter tabs ------------------------
     log("sorting the profile lists by pinyin (322 / b38, ARM9 counts, 43a tabs)")

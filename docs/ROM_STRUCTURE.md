@@ -22,7 +22,8 @@ overlays and is not compressed).
     ignores it. Editing ModuleParams (which lives inside the secure area, see §3) is safe and
     needs no CRC recompute. `ndspy` does not recompute it.
   * `0x15E` header CRC16 — recomputed by `ndspy` automatically.
-* **FAT / FNT.** 3,254 files, all flat in `data/`, named in hex (`0.bin`…`fff.bin`) plus 101
+* **FAT / FNT.** The translated ROMs add one file after the cartridge's, `guide.bin` (id 3254, the in-game
+  guide); every other id is unchanged. The cartridge has 3,254 files, all flat in `data/`, named in hex (`0.bin`…`fff.bin`) plus 101
   `_STG*.bin` stage scripts and one `sound_data.sdat`. **No standard Nitro formats**
   (no NARC/NCLR/NFTR/BMG) — everything except the SDAT is a custom Bandai container.
   Replacing files **by FAT index** and calling `ndspy` `rom.save()` round-trips the container
@@ -98,7 +99,8 @@ Everything not listed above (3,068 of 3,254 NitroFS files incl. `sound_data.sdat
 0x02328720  relocated pool A  (autoload #4)  `size` B (≤ 0x40E0, now 0x6C4)  file 0x1DCD20
             the same copy carries, above the UI string bank: the speaker-plate name table at 0x0232B000
             (L.PLATE_MAP_RAM, ≤ 0x600 B) and the dialogue log's code at 0x0232B600 (L.LOG_CODE_RAM, ≤ 0xA00 B,
-            data/patches/chat_log.json); the copy ends there
+            data/patches/chat_log.json), then the in-game guide's resident code at 0x0232C000 (L.GUIDE_CODE_RAM,
+            ≤ 0x400 B, data/patches/guide.json); the copy ends there
 [0x0232C400, 0x0232C800)  dialogue log state (L.LOG_STATE_RAM): in pool A's durable span but outside every
                           autoload copy, so a soft reset keeps it (its key resets it on a new stage file)
 0x02121000  resident pool B (retired JP atlas) 0x0A3D8 B                       file 0x121000
@@ -218,7 +220,7 @@ autoload table and melonDS runner read-backs of the JP ROM and that build (frame
 | `0x0212D770–0x021B6860` | 548.2 KB | ARM9 program (rest) |
 | `0x021B6860–0x023027A0` | 1,327.8 KB | ARM9 BSS (cleared at boot) |
 | `0x023027A0–0x02328720` | 151.9 KB | ZH glyph atlas |
-| `0x02328720–0x0232C800` | 16.2 KB | ZH pool A: UI string bank, speaker-plate table `0x0232B000`, dialogue log code `0x0232B600..0x0232C000`, log state `0x0232C400..0x0232C800` |
+| `0x02328720–0x0232C800` | 16.2 KB | ZH pool A: UI string bank, speaker-plate table `0x0232B000`, dialogue log code `0x0232B600..0x0232C000`, guide code `0x0232C000..0x0232C400`, log state `0x0232C400..0x0232C800` |
 | `0x0232C800–0x023C0000` | 590.0 KB | game fixed buffers |
 | `0x023C0000–0x023D8D14` | 99.3 KB | ARM7 resident code + data |
 | `0x023D8D14–0x023E0000` | 28.7 KB | ARM7 reserve, no writes seen |
@@ -312,6 +314,7 @@ RAM = `0x02000000 + file` unless stated. JP→ZH columns show patched literals.
 | battle START-menu layouts | `0x168FB8..0x169338` | layouts 2–22 are atomically rebuilt in the existing 804-byte arena (792 B used); pointer entries 2–22 at `0x1692E4..0x169338` are repointed inside that arena. Proven translated surfaces are `回合结束/保存/读取/设置`, `结束回合？`, and `是/否`; unobserved layout labels remain JP |
 | OBJ-text path (engine A) | — | `0x0202BC74 → 0x02013C00 → 0x02013220 → 0x02013704` → OBJ VRAM `0x06400000` |
 | dialogue nameplate setup | `0x2BA38..0x2C42E`, IF mirrors `0x652E4`/`0x65308` | Chinese editions (2026-12-17): name sprite 14×2 tiles `780..807` (create `0x2BED2` / `0x652E4`), body 27×4 `808..915` (`0x2BD2E`, `0x2BEF6`, `0x65308`), continue/choice cursor `916..919` (`0x2BA38`, `0x2BB00`), right-choice bracket `920..923`; cave calls at `0x2BDCC` (name), the seven frame copies and `0x6573A` (battle quotes) into `nameplate.c`; name table at `0x0232B000` (pool A). Descriptor height (2), flags (0x80, mode0) and penY (`0x2BCE8`, +0) stay JP; `c31.bin` is JP. The English build restores the JP bytes. Gate: `dialogue_nameplate_geometry` |
+| in-game guide (START menu 攻略) | `0x17102`, `0x17152` (items to wrap over: 4 → 5), `0x171E4` (first SELECT handler 4 → 5), `0x17300` (handler table literal), `0x1712A`, `0x17178`, `0x171CC`, `0x17244`, `0x17298`, `0x176C8` (MapSysMenu_Draw) | All editions (2026-12-20). The menu art has an unused fifth item (BG layouts 9 / 16, 全体マップ), now the label 攻略. `Guide_Open` (`data/patches/qol/guide.c`, pool A `0x0232C000`) loads `guide.bin`'s fixed part (head, page code, texts, glyphs) at `0x02346000` and runs the page code (`guide_page.c`) there. While the page is open: bitmap `0x02340000`, saved VRAM `0x02358000`, stage block `0x0235F000`, progress block `0x02361000`..`0x02365000`; battles, BackStage and the map windows load those areas anew when they open. Text, conditions and file format: `utils/guide.py`. Gate: `ingame_guide` |
 | dialogue log (SELECT) | `0x2BB82`, `0x651B0` (Text_LoadFontPalObj, once per message), `0x2BB3C`, `0x6516A` (frameless blocks), `0x2BA0C`, `0x2BA80`, `0x2BAC2`, `0x2BBD2`, `0x651EE` (frame ends of the choice, auto page, key wait and both typing loops) | Chinese editions (2026-12-17): calls into `data/patches/qol/chatlog.c` at `0x0232B600` (pool A); the state (128 entries: text address, speaker, answer, name colour) at `0x0232C400`. While open, VRAM is saved in the battle-scene buffer `0x02340000` (BackStage / menu events) or the BackStage work area `0x02358000` (map). The English build restores the JP calls. Gate: `chat_log` |
 | engine-B generic text helper | `0x12EFC` | `0x02012EFC(ctx,Xpx,Ypx,str,[sp]=count)`; init veneer `0x02012F75 → 0x02013D64(ctx,mapbase)` |
 | engine-B char-tile copy helper | `0x12C40` | `0x02012C40` — advances tile cursor by `r7=(penPx+7)>>3` @ `0x12C4A`; tilemap last-writer `strh` @ `0x02012CCC`. The r7-over-advance is the ghost/aliasing bug family |

@@ -31,8 +31,19 @@ PLATE_MAP_RAM = 0x0232B000       # speaker-plate name table (utils/speaker_plate
 PLATE_MAP_END = 0x0232B600       # string bank, which grows below it
 LOG_CODE_RAM = 0x0232B600        # dialogue log code (data/patches/qol/chatlog.c): pool A above the plate table,
 LOG_CODE_END = 0x0232C000        # in the same boot autoload copy
+GUIDE_CODE_RAM = 0x0232C000      # the in-game guide's resident part (data/patches/qol/guide.c): the same copy, below the
+GUIDE_CODE_END = 0x0232C400      # log state
 LOG_STATE_RAM = 0x0232C400       # dialogue log state: top of pool A, never loaded, cleared or written by the game
 LOG_STATE_END = 0x0232C800       # == STG_BASE
+# the guide's buffers while its page is open: work memory that battles, the hangar and the map's own windows load
+# anew when they open (guide.bin, utils/guide.py)
+GUIDE_WORK_RAM = 0x02340000      # the page as a bitmap, 0x6000
+GUIDE_FILE_RAM = 0x02346000      # guide.bin's fixed part: head, page code, texts, glyphs
+GUIDE_HEAD = 0x40                # bytes of its head; the page code follows
+GUIDE_SAVE_RAM = 0x02358000      # what the page covers in VRAM, 0x6820
+GUIDE_STAGE_RAM = 0x0235F000     # the running stage's block
+GUIDE_PROGRESS_RAM = 0x02361000  # the progress block
+GUIDE_PROGRESS_END = 0x02365000
 TRAMPOLINE_SPLIT = 2196          # slot >= this -> renderA atlas even on renderB path
 MP_LIST_START = 0xB0C            # ModuleParams autoload-list start word
 AUTOLOAD_SRC_OFF = 0x1B6860      # autoload source cursor origin (ITCM+DTCM head)

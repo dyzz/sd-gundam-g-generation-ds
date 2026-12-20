@@ -1612,6 +1612,12 @@ def build(args, held: dict[str, dict]) -> dict:
     for n, data in pf.items():
         zrom.setFileByName(n, data)
 
+    # ---- the in-game guide: its file carries its own text and glyphs (utils/guide.py)
+    from utils import guide
+    data, facts = guide.build_en(REPO / "data", bytes(jrom.arm9), face)
+    zrom.setFileByName(guide.FILE, data)
+    stats["guide"] = {k: v for k, v in facts.items() if k != "chars"}
+
     stats["file_sizes"] = fix_file_sizes(arm9.b, zrom)
     zrom.arm9 = bytes(arm9.b)
     args.out.parent.mkdir(parents=True, exist_ok=True)

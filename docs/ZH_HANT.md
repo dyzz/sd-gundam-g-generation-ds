@@ -55,6 +55,11 @@ Each corpus file holds:
 | `python build/zh_hant/import_corpus.py --jp JP.nds [--check]` | takes the master's strings (docs/TEXT_MASTER.md) |
 | `python build/zh_hant/make_names.py [--srwz DIR] [--srw64 DIR]` | regenerates `_tables/names.json` from the sibling srwz-zh and srw64 checkouts |
 
+`guide.json` (the in-game guide) is drafted badly by `draft.py`: it has no Japanese beside it, so the short names stay
+as they are. Its entries were made with every name of the tables and of the characters file and checked by hand; give
+a new or changed line the names the region's `characters.json` uses. Its characters take no atlas cell
+(`build/generate_guide_glyphs.py` runs in the clone).
+
 `draft.py` never touches `edited` or `reviewed` entries. When the Simplified text of such an
 entry changes, `sync.py` reports it as stale. Follow the change by hand, then set the new
 `zh_hans_sha256`.

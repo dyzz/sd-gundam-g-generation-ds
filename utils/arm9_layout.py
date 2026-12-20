@@ -878,6 +878,13 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
             or L.LOG_CODE_RAM + len(log_code) > L.LOG_CODE_END or len(log_code) % 4):
         raise ValueError("dialogue log code leaves its pool A block")
     ui_bank = ui_bank.ljust(L.LOG_CODE_RAM - ui_ram, b"\0") + log_code
+    # and the in-game guide's resident part (data/patches/qol/guide.c); the rest of it is in guide.bin
+    guide = _load(data_dir, "patches/guide.json")
+    guide_code = bytes.fromhex(guide["hex"])
+    if (int(guide["ram"], 16) != L.GUIDE_CODE_RAM or L.LOG_CODE_END > L.GUIDE_CODE_RAM
+            or L.GUIDE_CODE_RAM + len(guide_code) > L.GUIDE_CODE_END or len(guide_code) % 4):
+        raise ValueError("guide code leaves its pool A block")
+    ui_bank = ui_bank.ljust(L.GUIDE_CODE_RAM - ui_ram, b"\0") + guide_code
     brief_ram, brief_bank = _bank_bytes(data_dir, "zh/placements/briefing_blobs.json")
     brief_file = brief_ram - RAM_BASE
     brief_end = brief_file + len(brief_bank)

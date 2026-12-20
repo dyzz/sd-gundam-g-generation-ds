@@ -80,7 +80,7 @@ ATLAS_ONLY = ("stages/", "files/barks/", "files/library/",
 # A string of another length is simply taken; a bank that overflows fails the build.
 ENCODED_AT_BUILD = ("files/barks/", "files/battle/", "files/hangar/", "files/system/",
                     "files/library/weapon_names.json",
-                    "idcmd_details.json", "team_attack.json", "system_text.json")
+                    "guide.json", "idcmd_details.json", "team_attack.json", "system_text.json")
 
 
 # name pools the encoders refill from the records that point at them (units, characters, ui,
@@ -647,6 +647,7 @@ def main() -> int:
     run(WORK, "build/encode_idcmd_details.py")
     run(WORK, "build/generate_idname_glyphs.py", "--font", mz, "--rom", zh, "--jp", jp)
     run(WORK, "build/encode_renderb_names.py", "--jp", jp)
+    run(WORK, "build/generate_guide_glyphs.py", "--fusion", fp, "--jp", jp)
     build(WORK, jp, first)
 
     # pass 2: the fork's own canonical re-layout (bands by surface, packed, payloads
@@ -674,6 +675,7 @@ def main() -> int:
     for tool in ("icon_glyphs", "obj_labels", "sprite_labels", "event_exp_label", "italic_titles"):
         run(WORK, f"build/generate_{tool}.py", "--jp", jp, "--edition", "zh-hant")
     run(WORK, "build/zh_hant/make_jp_forms.py", "--jp", jp)    # 英數 / 記號 (43a), 萬 (48a)
+    run(WORK, "build/generate_guide_glyphs.py", "--fusion", fp, "--jp", jp)      # guide.bin's own cells
     scan = first
     for _ in range(3):                  # renderB slots: re-scan until the table holds
         glyphs = (WORK / "data/font/idname_glyphs.json").read_bytes()

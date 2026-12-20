@@ -63,6 +63,8 @@ def token_safe(slot: int) -> bool:
 
 def corpus_pairs():
     for rel in Z.sources():
+        if rel.as_posix() == "guide.json":      # guide.bin brings its own glyphs (build/generate_guide_glyphs.py)
+            continue
         simp = Z.strings(rel)
         for e in Z.load_corpus(rel)["entries"]:
             yield simp[e["key"]], e["text"]

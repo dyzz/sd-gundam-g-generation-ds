@@ -438,6 +438,19 @@ def main(argv=None) -> int:
         if RAM <= p < RAM + len(a) and f"0x{site:X}" in lay["name_sites"] and a[p - RAM:p - RAM + 4] not in heads:
             fail("en_names", f"special defence at 0x{site:X} matches no g_SpDefNames entry")
 
+    # ---- the in-game guide (its code and hooks come from the Simplified ROM, test/run_static.py)
+    res["en_guide"] = []
+    from utils import guide
+    if bytes(rom.getFileByName(guide.FILE)) != guide.build_en(REPO / "data", bytes(jrom.arm9), face)[0]:
+        fail("en_guide", "guide.bin differs from a fresh build of data/en/guide.json")
+    spec = json.loads((REPO / "data" / guide.CODE).read_text())
+    for p in json.loads((REPO / "data/patches/code_patches.json").read_text())["entries"]:
+        o, new = int(p["file_offset"], 16), bytes.fromhex(p["new_hex"])
+        if p["what"].startswith("攻略") and (p.get("edition") or a[o:o + len(new)] != new):
+            fail("en_guide", f"menu hook at 0x{o:X}")
+    if a.count(bytes.fromhex(spec["hex"])) != 1:
+        fail("en_guide", "the resident code is not in the ARM9 once")
+
     # ---- battle barks and 31e, through the English tables
     res["en_barks"] = []
     g = GameROM(str(args.jp))

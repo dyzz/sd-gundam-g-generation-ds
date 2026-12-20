@@ -100,6 +100,14 @@ The same in all four editions.
 - Hold R+A during a story scene: it plays at four times the speed and the dialogue turns its own
   pages. Let go and it returns to normal. It works in the EV gallery too.
 
+**In-game guide**
+
+- The map’s START menu has a fifth item, Guide. Its first page lists what the current stage offers:
+  route conditions, hidden characters, awakenings and the story events that give EXP or an EV entry.
+  It follows your save: the route you are on, SP mode and New Game+, what is already done and what can
+  no longer be done. L/R switch to the second page, your progress on every hidden character and unit.
+  Left/Right turn the page, B closes.
+
 **Dialogue log** (Chinese editions)
 
 - Press SELECT during story dialogue to read back the last 128 lines: Up/Down scroll, Left/Right
@@ -169,8 +177,8 @@ This preserves a lookup key used by some flashcart menus. R4 save compatibility
 still needs hardware testing.
 
 Simplified Chinese SHA-1 for this revision:
-* Standard image `528cee41e0bd2cbf322a0bded68c65ec8e41267b`
-* 32 MiB padded image (`--pad32m`) `4033ccdaf5738a9cf58d4009cfc279246ec8e7e3`
+* Standard image `059c398fb5d659cb2ee224e73ff1aba95e1dd7d1`
+* 32 MiB padded image (`--pad32m`) `e4be33d893a5276b8eceea1611e8c05a32fba4df`
 
 | Document | Contents |
 | --- | --- |

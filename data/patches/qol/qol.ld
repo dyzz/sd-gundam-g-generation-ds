@@ -41,10 +41,17 @@ Text_ParseString = 0x020132E1;
 Talk_DrawBlock = 0x0202B66D;
 BtlTalk_DrawBlock = 0x02065489;
 Chara_GetName = 0x0200EFF1;
+File_LoadPart = 0x02016FED;
+Main_SetProc = 0x02012319;
+MapSysMenu_Draw = 0x02017311;
 ENTRY(Qol_Frame)
 SECTIONS {
   /* the dialogue log, linked into pool A (L.LOG_CODE_RAM); named first, so the cave's wildcards leave it alone */
   .chatlog 0x0232B600 : { KEEP(*chatlog.c.o(.text.Log_*)) *chatlog.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
+  /* the in-game guide: the resident part (L.GUIDE_CODE_RAM), and its page code as guide.bin holds it
+     (L.GUIDE_FILE_RAM + L.GUIDE_HEAD) */
+  .guide 0x0232C000 : { KEEP(*guide.c.o(.text.Guide_*)) KEEP(*guide.c.o(.rodata.Guide_Handlers)) *guide.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
+  .guidepage 0x02346040 : { KEEP(*guide_page.c.o(.text.Guide_Page)) *guide_page.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
   .text 0x0212C3D8 : { KEEP(*(.text.Qol_Frame)) KEEP(*(.text.Qol_Config*)) KEEP(*(.text.Cheat_*)) KEEP(*(.text.Fix_*)) KEEP(*(.text.Fast_*)) KEEP(*(.text.Plate_*))
             *(.text*) *(.rodata*) *(.data*) *(.bss*) *(COMMON) . = ALIGN(4); }
   /DISCARD/ : { *(.ARM.exidx*) *(.ARM.attributes) *(.comment) }

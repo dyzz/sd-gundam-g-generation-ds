@@ -78,7 +78,8 @@ RENDERB_TEXT = {"characters.json", "units.json", "gallery.json"}
 #: ``payload_hex``, a renderB name target): their hex is scanned, their text
 #: is not a use; profile_index is a generated sort table (the names it lists are
 #: drawn from characters / units)
-ANNOTATED = {"ui.json", "profile_index.json", "placements/stage_titles.json"} | {f"placements/{p}.json" for p in RN.POOLS}
+#: (guide.json: guide.bin carries its own copies of the cells, build/generate_guide_glyphs.py)
+ANNOTATED = {"ui.json", "profile_index.json", "guide.json", "placements/stage_titles.json"} | {f"placements/{p}.json" for p in RN.POOLS}
 #: sources that feed only mode1 pools (idcmd_details -> idcmd_detail_* pools)
 MODE1_FEEDS = {"idcmd_details.json"}
 #: BG / OBJ label painters: they copy a character's 12x12 cell into tile art

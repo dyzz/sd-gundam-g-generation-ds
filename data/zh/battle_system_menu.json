@@ -53,8 +53,8 @@
    "indices": [8, 15]
   },
   {
-   "id": "full_map",
-   "text": "全体地图",
+   "id": "guide",
+   "text": "攻略",
    "indices": [9, 16]
   },
   {
@@ -116,10 +116,10 @@
   }
  },
  "expected": {
-  "used_tiles": 131,
-  "compressed_size": 2033,
-  "layout_size": 772,
-  "graphics_sha256": "d095c7ee23131678bee8b6f37935e2a1676b9d728de3ae31d5bfbd163b731245",
-  "layouts_sha256": "5a6be948aa72b51320a79f6f0d12b94b651ab462dc7616463e67bbb0db9c9a98"
+  "used_tiles": 127,
+  "compressed_size": 1976,
+  "layout_size": 804,
+  "graphics_sha256": "362a53267b0be2af13479074b745caed698f09b41efe53740e11fdf302161856",
+  "layouts_sha256": "b868253ecda8f48690c2b2fd7a86464139f4f3952239ec275ddfb578b9d9f759"
  }
 }

@@ -113,6 +113,7 @@ def main() -> int:
             job.run(*atlas)
             job.run("build/encode_idcmd_details.py")
             job.run("build/encode_renderb_names.py", "--jp", jp)
+            job.run("build/generate_guide_glyphs.py", "--fusion", fusion, "--jp", jp)
 
         job.run("build/import_zh.py", "--jp", jp)
         tables()

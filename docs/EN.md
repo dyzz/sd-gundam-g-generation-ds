@@ -837,6 +837,11 @@ addresses and re-aims each entry as a UI label site (gate `en_labels`).
 
 ## Gates
 
+The in-game guide (START menu, Guide): `data/en/guide.json`, one line per string of `data/zh/guide.json` with the hash
+of the Simplified text; a missing or stale line stops the build. `utils/guide.build_en` sets it in MuzaiPixel, one
+letter a glyph inside `guide.bin`, so it takes no atlas cell. Stage names are the chapter cards' (`labels.json`),
+the first candidate that fits the title row. check_rom: `en_guide`.
+
 `build/en/check_rom.py` reads everything back from the built ROM:
 
 | gate | checks |
@@ -859,6 +864,7 @@ addresses and re-aims each entry as a UI label site (gate `en_labels`).
 | `en_bios` | both bio loader literals load to 0x06410000; every record through both offset tables reads back, by `Prof_DrawBioPage`'s own scan, as its laid-out pages (macros expanded), lines ≤ 216 px / 18 codes, ≤ 6 a page; sentinel and size word match the file |
 | `en_events` | every English event entry: one `0x15` page of the Simplified length, rows inline or pointer lines into pool B (no 00 byte in the address, 0x01 pads, macro-free pool row), read back as laid out, ≤ 216 px / 32 codes |
 | `en_images` | every structured image-label file (atlas / settings / save-load) and every OBJ banner file, the START / command-menu ARM9 art and every packed button file in the ROM equals its English rebuild; every label is English (ASCII) and within its room, as laid out |
+| `en_guide` | guide.bin equals a fresh build of data/en/guide.json, the START menu hooks and the resident guide code are in place |
 | `en_profiles` | 322.bin / b38.bin in A–Z order of the shown names (unlock bits unchanged); the ARM9 tab counts of the 12 groups |
 | `en_file_sizes` | `g_FileSizes` (0x0216BCD4) holds every `%x.bin` resource's real length |
 | `en_lists` | 44a / b40 (through their ARM9 offset tables) and b74: every English entry reads back as laid out (`{01}` blanks, two-byte cells), last pen + 12 and codes within its list's budget |

@@ -75,6 +75,17 @@ def store_file_sizes(rom: ndspy.rom.NintendoDSRom) -> list[str]:
     return [name for name, _, _ in stale]
 
 
+def add_file(rom: ndspy.rom.NintendoDSRom, name: str, data: bytes) -> None:
+    """A resource of our own in the root folder, after the cartridge's files: every file id, overlay and the
+    path -> id table stay as they are."""
+    if rom.filenames.idOf(name) is not None:
+        raise ValueError(f"{name} is already in the ROM")
+    if rom.filenames.firstID + len(rom.filenames.files) != len(rom.files):
+        raise ValueError("the root folder does not end at the last file id")
+    rom.filenames.files.append(name)
+    rom.files.append(data)
+
+
 def check_component(name: str, data: bytes, manifest: dict) -> None:
     """Assert a built component matches its recorded sha1 (loud, actionable)."""
     expect = manifest["components"][name]

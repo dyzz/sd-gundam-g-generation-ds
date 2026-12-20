@@ -834,23 +834,43 @@ def patch_arm9(
             for cell in range(layout.width * layout.height)
         )
 
-    tile_ids: dict[bytes, int] = {}
-    tiles: list[bytes] = []
-    rewritten: dict[int, tuple[int, ...]] = {}
-    for index in range(first_layout, last_layout + 1):
-        values: list[int] = []
-        if len(layouts[index].values) != len(desired_cells[index]):
+    for index, layout in layouts.items():
+        if len(layout.values) != len(desired_cells[index]):
             raise AssertionError(
                 f"battle system layout {index} cell-count drift"
             )
-        for old_value, tile in zip(
-            layouts[index].values, desired_cells[index]
-        ):
-            if tile not in tile_ids:
-                tile_ids[tile] = len(tiles)
-                tiles.append(tile)
-            values.append((old_value & 0xF000) | tile_ids[tile])
-        rewritten[index] = tuple(values)
+    layout_capacity = layout_end - layout_start
+    natural = list(range(first_layout, last_layout + 1))
+
+    def number_tiles(order: list[int]) -> tuple[list[bytes], bytes, dict[int, bytes], dict[int, tuple[int, ...]]]:
+        """Tiles numbered as they first appear over ``order`` -> tiles, layout bytes, values"""
+        tile_ids: dict[bytes, int] = {}
+        for index in order:
+            for tile in desired_cells[index]:
+                tile_ids.setdefault(tile, len(tile_ids))
+        values = {
+            index: tuple(
+                (old & 0xF000) | tile_ids[tile]
+                for old, tile in zip(layouts[index].values, desired_cells[index])
+            )
+            for index in natural
+        }
+        payloads = {i: _encode_layout(layouts[i], values[i]) for i in natural}
+        return list(tile_ids), b"".join(payloads.values()), payloads, values
+
+    # A layout is stored as runs of consecutive tile numbers, so its size depends on the
+    # numbering: where the plain order does not fit, one layout is numbered ahead of the rest.
+    tiles, layout_blob, layout_payloads, rewritten = number_tiles(natural)
+    if len(layout_blob) > layout_capacity:
+        tiles, layout_blob, layout_payloads, rewritten = min(
+            (number_tiles([first] + [i for i in natural if i != first]) for first in natural),
+            key=lambda made: len(made[1]),
+        )
+    if len(layout_blob) > layout_capacity:
+        raise ValueError(
+            f"battle system layouts need {len(layout_blob)} bytes; "
+            f"capacity is {layout_capacity}"
+        )
     if len(tiles) > tile_capacity:
         raise ValueError(
             f"battle system menu needs {len(tiles)} tiles; "
@@ -868,18 +888,6 @@ def patch_arm9(
         )
     if decompress_lzss(recompressed) != repacked_graphics:
         raise AssertionError("battle system graphics LZSS round-trip failed")
-
-    layout_payloads = {
-        index: _encode_layout(layouts[index], rewritten[index])
-        for index in range(first_layout, last_layout + 1)
-    }
-    layout_blob = b"".join(layout_payloads.values())
-    layout_capacity = layout_end - layout_start
-    if len(layout_blob) > layout_capacity:
-        raise ValueError(
-            f"battle system layouts need {len(layout_blob)} bytes; "
-            f"capacity is {layout_capacity}"
-        )
 
     expected = table.get("expected", {})
     facts = {

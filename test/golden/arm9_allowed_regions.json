@@ -97,6 +97,56 @@
    "what": "金手指: Sys_WaitVBlank's NNS_SndMain call -> Qol_Frame (sound, then the per-frame cheat effects)"
   },
   {
+   "lo": "0x017102",
+   "hi": "0x017104",
+   "what": "攻略: START menu wraps over 5 items (up)"
+  },
+  {
+   "lo": "0x01712A",
+   "hi": "0x01712E",
+   "what": "攻略: MapSysMenu_Draw call -> pool A"
+  },
+  {
+   "lo": "0x017152",
+   "hi": "0x017154",
+   "what": "攻略: START menu wraps over 5 items (down)"
+  },
+  {
+   "lo": "0x017178",
+   "hi": "0x01717C",
+   "what": "攻略: MapSysMenu_Draw call -> pool A"
+  },
+  {
+   "lo": "0x0171CC",
+   "hi": "0x0171D0",
+   "what": "攻略: MapSysMenu_Draw call -> pool A"
+  },
+  {
+   "lo": "0x0171E4",
+   "hi": "0x0171E6",
+   "what": "攻略: the SELECT page's handlers start at index 5"
+  },
+  {
+   "lo": "0x017244",
+   "hi": "0x017248",
+   "what": "攻略: MapSysMenu_Draw call -> pool A"
+  },
+  {
+   "lo": "0x017298",
+   "hi": "0x01729C",
+   "what": "攻略: MapSysMenu_Draw call -> pool A"
+  },
+  {
+   "lo": "0x017300",
+   "hi": "0x017304",
+   "what": "攻略: the menu's handler table -> Guide_Handlers 0x0232C168"
+  },
+  {
+   "lo": "0x0176C8",
+   "hi": "0x0176CC",
+   "what": "攻略: MapSysMenu_Draw call -> pool A"
+  },
+  {
    "lo": "0x0180E8",
    "hi": "0x0180EC",
    "what": "Stage_EndProc special-stage BL -> SX-1 guest-reset cave 0x0218F500 (特别演习 replay fix)"
