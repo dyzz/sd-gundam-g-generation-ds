@@ -172,7 +172,7 @@ Chinese name — on nameplates (10 codes), in dialogue, barks, briefings and bio
 respelled 2026-12-18 after srwz / srw64, below),
 奥尔加·萨布纳克, 夏尼·安德拉斯, 诺里斯·帕卡德. Kept by the same ruling:
 S高达 (スペリオルガンダム), TP装甲 in bios, EV回顾 (イベント鑑賞 title + menu),
-石破LOVELOVE天惊拳. Staff credits carry roles, personal names and companies. Hangar conversion part names end in 系变换 without 部件 (owner ruling 2026-12-10: 系変換パーツ → 扎古系变换); series names stay full, and the JP's own abbreviations are kept, never a new one: サイコG → 精神感应G, R・ディアス → R·迪亚斯. グリーン·オアシス → 青色绿洲 (owner ruling 2026-12-10; terrain オアシス stays 绿洲); the unit GP01フルバーニアン keeps GP01Fb玉帘 (owner ruling 2026-12-10).
+石破LOVELOVE天惊拳. Staff credits carry roles, personal names and companies. Hangar conversion part names end in 系变换 without 部件 (owner ruling 2026-12-10: 系変換パーツ → 扎古系变换); series names stay full, and the JP's own abbreviations are kept, never a new one: サイコG → 精神感应G, R・ディアス → R·迪亚斯. グリーン·オアシス → 青之绿洲 (owner ruling 2026-12-20, replacing 青色绿洲 of 2026-12-10; Taiwan and Hong Kong 青之綠洲; terrain オアシス stays 绿洲, グリーン·ノア stays 格林诺亚); the unit GP01フルバーニアン keeps GP01Fb玉帘 (owner ruling 2026-12-10).
 
 **Burst-variant pilot names (OWNER RULING 2026-07-18; glyph part superseded
 2026-12-06):** keep the full JP-faithful forms — 阿斯兰（SEED）, 基拉（SEED）,
