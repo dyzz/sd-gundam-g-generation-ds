@@ -825,6 +825,11 @@ FAIL, not SKIP). **A test that cannot fail on the reported defect is worse than 
 Each new gate ships with a self-test that runs it against a known-bad historical build
 (expect RED with the exact defect) and the fixed build (expect GREEN). Gates without a
 demonstrated failure case repeatedly turned out to test nothing.
+The self-test itself goes stale (2026-12-20: six red checks had stopped firing, two more only
+looked red because their anchor assertion raised).  Take slots, offsets, names and wording from the
+current data, never as constants; a gate must read what the self-test edits (`ctx["a9"]`,
+`ctx["cand_file"]`), not the ROM file again; a raise is a broken self-test, not a red; give
+`expect_fail` the text of the failure (`saying=`) when the gate could go red for another reason.
 
 ### F3. JP-anchored invariants give 0-false-positive gates
 The strongest checks compare the candidate to the *Japanese original* as the oracle:

@@ -5051,7 +5051,9 @@ def gate_effect_line_stops(rep, ctx):
     from utils.extract.gamerom import GameROM
     from utils.extract.walkers import effect_bank_records
     try:
-        zall = effect_bank_records(GameROM(ctx["rom_path"]))
+        cand = GameROM(ctx["rom_path"])
+        cand.arm9, cand.file = ctx["a9"], ctx["cand_file"]     # so the self-test's edits are read
+        zall = effect_bank_records(cand)
         jall = effect_bank_records(GameROM(ctx["jp_rom_path"]))
     except ValueError as e:
         rep.add("effect_line_stops", False, f"effect-bank tables: {e}")
@@ -6629,11 +6631,15 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
     print("--- gate-teeth self-test ---", flush=True)
     rc = 0
 
-    def expect_fail(label, gate_names, mutate):
+    def expect_fail(label, gate_names, mutate, saying=None):
+        """``saying``: text the failure must contain, where the gate could also go red for another
+        reason.  A gate (or a mutation it runs through ctx) that raises proves nothing: a stale
+        anchor once counted as a red here (2026-12-20: _STG20A operand, _STG08A caption)."""
         nonlocal rc
         ctx = build_context(rom_path, jp_path)
         mutate(ctx)
         rep = Report()
+        raised = []
         print(f"[red-check] {label}:")
         for gate in GATES:
             nm = gate.__name__.replace("gate_", "")
@@ -6645,10 +6651,14 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
                 else:
                     gate(rep, ctx)
             except Exception as e:
-                rep.add(nm, False, f"raised {e}")
-        failed = {n for n, st, _ in rep.rows if st == "FAIL"}
+                raised.append(f"{nm}: {type(e).__name__}: {e}")
+        failed = {n for n, st, detail in rep.rows
+                  if st == "FAIL" and (saying is None or saying in detail)}
         want = set(gate_names)
-        if want & failed:
+        if raised:
+            print(f"    *** SELF-TEST BROKEN: raised {'; '.join(raised)} ***")
+            rc = 1
+        elif want & failed:
             print(f"    OK — {sorted(want & failed)} went RED as required")
         else:
             print(f"    *** TEETH MISSING: none of {sorted(want)} failed ***")
@@ -6757,13 +6767,23 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
     expect_fail("widen the battle-current ID row from 64px to 96px",
                 ["glyph_row_clip"],
                 lambda c: mut_a9(c, BATTLE_CURRENT_ID_FIELD_OFF, bytes.fromhex("0c20")))
-    expect_fail("restore the 108px 强夺高达 weapon name into the 96px current-weapon field",
-                ["weapon_name_width"],
-                lambda c: mut_a9(
-                    c,
-                    _ram_to_file(c["a9"], 0x0219011A),
-                    bytes.fromhex("eabcef2eeaf6e812eb4fe9dae968eb63e95a00"),
-                ))
+
+    def mut_weapon_name(ctx):
+        # nine 12px ZH-band cells = 108px, as 强夺高达's 双联超高初速防盾炮 once was, written
+        # over a unit weapon name whose string has the room
+        a9 = ctx["a9"]
+        cell = text_codec.encode_slot(min(s for s in text_codec.load_charmap().two_byte_zh.values()
+                                          if s >= ZH_SLOT_MIN))
+        for utid in range(MASTER_UNIT_COUNT):
+            for slot in range(MASTER_WPN_N):
+                f = _ram_to_file(a9, struct.unpack_from(
+                    "<I", a9, MASTER_TABLE_OFF + utid * MASTER_STRIDE + MASTER_WPN_OFF
+                    + slot * MASTER_WPN_STRIDE)[0])
+                if f is not None and a9.index(b"\0", f) - f >= 18:
+                    return mut_a9(ctx, f, cell * 9 + b"\0")
+        raise AssertionError("self-test anchor: no weapon name of 18 bytes")
+    expect_fail("draw a weapon name in nine 12px cells (108px in the 96px current-weapon field)",
+                ["weapon_name_width"], mut_weapon_name, saying="=108px")
     expect_fail("drop the EV-gallery 24x2 row-clip guard",
                 ["glyph_row_clip"],
                 lambda c: mut_a9(c, GLYPH_ROW_CLIP_EV_OFF, GLYPH_ROW_CLIP_EV_ORIG))
@@ -6922,7 +6942,8 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
         return bytes(d)
     expect_fail("strip the `00 03` stops from special-ability records",
                 ["effect_line_stops"],
-                lambda c: mut_file(c, EFFECT_ABILITY_FILE, strip_1df_stops))
+                lambda c: mut_file(c, EFFECT_ABILITY_FILE, strip_1df_stops),
+                saying="`00 03` stop(s)")
 
     def restore_jerid_sp7s_base(d):
         assert struct.unpack_from("<H", d, JERID_BASE_CID_OFF)[0] == 84
@@ -6933,29 +6954,43 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
                 lambda c: mut_file(c, JERID_POST_CLEAR_STAGE, restore_jerid_sp7s_base))
 
     def bake_stale_operand(d):
-        # re-create BUG-1 byte-exactly: the _STG20A replay-branch fork operand
-        # re-baked 0x17 short (the pre-PLANT layout) — enters the wait handler
-        # mid-stream, event VM parks forever on an empty dialogue box
-        pat = b"\x13" + struct.pack("<I", 0x0233AB67)
-        i = bytes(d).find(pat)
-        assert i != -1, "self-test anchor: _STG20A fork operand not found"
-        struct.pack_into("<I", d, i + 1, 0x0233AB67 - 0x17)
+        # re-create BUG-1: the first operand of the replay-branch fork pair (`13 <ptr>`, JP file
+        # 0x1811, inside the _STG20A edit at JP 0x1780) re-baked 0x17 short (the pre-PLANT
+        # layout) — enters the wait handler mid-stream, event VM parks forever on an empty
+        # dialogue box.  The bytes of the edit before the operand are the built file's own.
+        edit = next(e for e in json.loads((REPO / "data/zh/stages/_STG20A.json").read_text())["edits"]
+                    if int(e["jp_offset"], 16) == 0x1780)
+        head = bytes.fromhex(edit["zh_hex"])[:0x1812 - 0x1780]
+        i = bytes(d).find(head)
+        assert head[-1] == 0x13 and i != -1, "self-test anchor: _STG20A fork operand not found"
+        i += len(head)
+        struct.pack_into("<I", d, i, struct.unpack_from("<I", d, i)[0] - 0x17)
         return bytes(d)
     expect_fail("re-bake a _STG20A fork operand 0x17 short (the BUG-1 soft-lock)",
                 ["stage_operand_relocation"],
-                lambda c: mut_file(c, "_STG20A.bin", bake_stale_operand))
+                lambda c: mut_file(c, "_STG20A.bin", bake_stale_operand),
+                saying="misses JP target")
 
     def merge_caption_lines(d):
-        # merge the _STG08A 居住在PLANT narration caption's two 26/20-byte lines into one
-        # ~47-byte line by paving its 00 segment separator @0xcce5 with a glyph — the
-        # cinematic-caption buffer overflow that data-aborts (the post-battle freeze)
-        assert d[0xccca] == 0x15 and d[0xcce5] == 0x00, "caption block/separator moved"
-        d[0xcce5] = 0x41
+        # merge the two lines of _STG08A's longest narration caption (`04 00 15`) into one
+        # > 36-byte line by paving the 00 between them with a glyph — the cinematic-caption
+        # buffer overflow that data-aborts (the post-battle freeze, 居住在PLANT)
+        found = []
+        for e in json.loads((REPO / "data/zh/stages/_STG08A.json").read_text())["edits"]:
+            block = bytes.fromhex(e["zh_hex"])
+            at = bytes(d).find(b"\x04\x00" + block)
+            if block[:1] != b"\x15" or at < 0:
+                continue
+            seps = [o for o, tok, ln in text_codec.iter_tokens(block) if ln == 1 and tok == 0]
+            if len(seps) > 1 and seps[1] > seps[0] + 1:
+                found.append((seps[1], at + 2 + seps[0]))
+        assert found, "self-test anchor: no two-line caption in _STG08A"
+        d[max(found)[1]] = 0x41
         return bytes(d)
     expect_fail("merge a narration caption's two lines into one >36-byte line "
                 "(the 居住在PLANT cinematic-caption buffer-overflow freeze)",
                 ["caption_line_budget"],
-                lambda c: mut_file(c, "_STG08A.bin", merge_caption_lines))
+                lambda c: mut_file(c, "_STG08A.bin", merge_caption_lines), saying="_STG08A")
 
     def merge_bio_lines(ctx):
         # merge two adjacent full prose lines into one over-wide line (>18 cells)
@@ -7024,15 +7059,26 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
             "what": "self-test overlap with the first resident cave entry"})
         ctx["patches_spec"] = spec
     def mut_term_rule(ctx):
-        ctx["term_rules_extra"] = [{"old": "布莱特", "new": "布莱德"}]
+        # ban the new form of the first sweep rule whose new form the briefings use
+        rules = json.loads((REPO / "data/term_sweeps.json").read_text())["rules"]
+        text = "\n".join(e["text"] for e in json.loads(
+            (REPO / "data/zh/placements/briefing_blobs.json").read_text())["entries"])
+        used = next(r["new"] for r in rules if len(r["new"]) > 2 and r["new"] in text)
+        ctx["term_rules_extra"] = [{"old": used, "new": used[::-1]}]
     expect_fail("ban a name the translation uses (an unswept old form)",
                 ["term_sweeps"], mut_term_rule)
 
     def mut_term_rule_split(ctx):
-        # only readable across two briefing lines (0x19BDD0: …倒X的 / 金卡拉姆、)
-        ctx["term_rules_extra"] = [{"old": "动用倒X的金卡拉姆", "new": "动用倒X的某人"}]
+        # a phrase readable only across two briefing lines (as …倒X的 / 金卡拉姆、)
+        events = json.loads((REPO / "data/zh/event_text.json").read_text())["entries"]
+        lines = [e["zh"].split(" / ") for e in events]
+        whole = "\n".join(ln for ls in lines for ln in ls)
+        hanzi = text_codec._is_cjk_ideograph
+        phrase = next(x for ls in lines if len(ls) == 2 for x in [ls[0][-4:] + ls[1][:4]]
+                      if len(x) == 8 and all(map(hanzi, x)) and x not in whole)
+        ctx["term_rules_extra"] = [{"old": phrase, "new": phrase[::-1]}]
     expect_fail("an old form broken across two briefing lines",
-                ["term_sweeps"], mut_term_rule_split)
+                ["term_sweeps"], mut_term_rule_split, saying="split across briefing lines")
 
     def mut_payload_glyph(ctx):
         # a briefing string whose bytes draw 网 where the text says 浅
@@ -7041,10 +7087,13 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
                 ["payload_text_consistency"], mut_payload_glyph)
 
     def mut_jp_band_repaint(ctx):
-        # repaint unregistered slot 946 (讐) with another cell, as the old baseline did
+        # repaint an unregistered slot with its neighbour's cell, as the old baseline did (946: 讐)
         from utils import font_atlas
         at = bytearray(font_atlas.load_effective_atlas(REPO / "data"))
-        at[946 * 36:947 * 36] = at[947 * 36:948 * 36]
+        reg = set(text_codec.load_charmap().two_byte_zh.values())
+        s = next(s for s in range(224, 2195) if s not in reg
+                 and at[s * 36:(s + 1) * 36] != at[(s + 1) * 36:(s + 2) * 36])
+        at[s * 36:(s + 1) * 36] = at[(s + 1) * 36:(s + 2) * 36]
         ctx["atlas_override"] = bytes(at)
     expect_fail("an unregistered JP-band cell repainted away from the JP ROM",
                 ["jp_band_cells"], mut_jp_band_repaint)
@@ -7058,8 +7107,12 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
                 ["charmap_surface_tables"], mut_surface_mint)
 
     def mut_prose_native_cell(ctx):
-        # 授 written through the JP label of slot 844, whose cell draws 拶
-        ctx["prose_extra"] = [("self-test", text_codec.encode_slot(844).hex())]
+        # a hanzi written through an unregistered JP cell's label (844: labelled 授, drew 拶)
+        cm = text_codec.load_charmap()
+        reg = set(cm.two_byte_zh.values())
+        s = next(s for s in range(224, 2196) if s not in reg
+                 and text_codec._is_cjk_ideograph(cm.slot_to_char.get(s, "")))
+        ctx["prose_extra"] = [("self-test", text_codec.encode_slot(s).hex())]
     expect_fail("Chinese prose drawing a hanzi from an unregistered JP cell",
                 ["zh_prose_registered_glyphs"], mut_prose_native_cell)
 
