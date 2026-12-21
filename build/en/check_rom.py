@@ -55,6 +55,8 @@ literals, the atlas cells, the stage files and the char-DB.
                     keeps the JP's talk-block count, each block at most the JP's rows, each row
                     (macros expanded) <= 216 px and <= 32 codes (TextWork.codes[0x21])
   en_file_sizes     g_FileSizes (0x0216BCD4) matches every resource's length
+  en_chat_log       the SELECT dialogue log's nine calls kept, the speaker plate the JP one (the log
+                    reads the body tile base 0x14 at 0x2BD2E), the log code in the ARM9 once
   en_obj_vram       the phase banner's banks fit the OBJ VRAM tiles Map_ShowPhaseBanner gives them
                     (4a2 0x100-0x1D7, 4a1 0x1D8-0x1F9 with the PHASE_VRAM base patch)
   en_obj_runs       every changed OBJ bank keeps what its 0x4000 slot runs show (a run tile other
@@ -450,6 +452,20 @@ def main(argv=None) -> int:
             fail("en_guide", f"menu hook at 0x{o:X}")
     if a.count(bytes.fromhex(spec["hex"])) != 1:
         fail("en_guide", "the resident code is not in the ARM9 once")
+
+    # ---- the SELECT dialogue log (code and hooks from the Simplified ROM, gate chat_log there): its nine calls are
+    # kept, the speaker plate is the JP one, which the log reads at MsgWin_DrawText's body tile base (chatlog.c)
+    res["en_chat_log"] = []
+    for p in json.loads((REPO / "data/patches/code_patches.json").read_text())["entries"]:
+        o, new = int(p["file_offset"], 16), bytes.fromhex(p["new_hex"])
+        if p["what"].startswith("对白记录") and (p.get("edition") or a[o:o + len(new)] != new):
+            fail("en_chat_log", f"log call at 0x{o:X}")
+        if p["what"].startswith("对白名牌") and a[o:o + len(new)] != bytes.fromhex(p["old_hex"]):
+            fail("en_chat_log", f"speaker plate site 0x{o:X} is not the JP one")
+    if a[0x2BD2E] != 0x14:
+        fail("en_chat_log", "MsgWin_DrawText's body tile base is not the JP 0x14")
+    if a.count(bytes.fromhex(json.loads((REPO / "data/patches/chat_log.json").read_text())["hex"])) != 1:
+        fail("en_chat_log", "the log code is not in the ARM9 once")
 
     # ---- battle barks and 31e, through the English tables
     res["en_barks"] = []

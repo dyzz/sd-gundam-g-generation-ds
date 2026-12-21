@@ -108,7 +108,7 @@ The same in all four editions.
   no longer be done. L/R switch to the second page, your progress on every hidden character and unit.
   Left/Right turn the page, B closes.
 
-**Dialogue log** (Chinese editions)
+**Dialogue log** (all editions)
 
 - Press SELECT during story dialogue to read back the last 128 lines: Up/Down scroll, Left/Right
   (or L/R) turn the page, B closes. Names switch between light blue and pink when the speaker
@@ -184,8 +184,8 @@ This preserves a lookup key used by some flashcart menus. R4 save compatibility
 still needs hardware testing.
 
 Simplified Chinese SHA-1 for this revision:
-* Standard image `e1ed4b56c1ff0ef6cc3d6e30761d5d5387913d90`
-* 32 MiB padded image (`--pad32m`) `368b938cf2049481563411604fab2c705c061080`
+* Standard image `10bf940d2bc044e2f53529d607b3263ec3c74fb1`
+* 32 MiB padded image (`--pad32m`) `2eb580656299b0fc62473e660186d0760a6b2052`
 
 | Document | Contents |
 | --- | --- |

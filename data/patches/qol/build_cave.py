@@ -200,9 +200,9 @@ PLATE_SITES = {p[0] for p in PLATE + PLATE_EDITS}
 
 
 LOG_WHY = ('Dialogue log (user request 2026-12-17 「对白记录」, keys 「用 SELECT」): SELECT during a story message opens '
-           'the last 128 messages, names in the 12 px font in light blue / pink by speaker change, B closes '
-           '(data/patches/qol/chatlog.c, code at L.LOG_CODE_RAM, state at L.LOG_STATE_RAM). Chinese editions only; '
-           'build/en/build_rom.py puts the JP call back. ')
+           'the last 128 messages, names (12 px in Chinese, as the plate draws them) in light blue / pink by speaker change, B closes '
+           '(data/patches/qol/chatlog.c, code at L.LOG_CODE_RAM, state at L.LOG_STATE_RAM). All editions (English '
+           '2026-12-21 「按 SELECT 可以回看要补其他语言」: the English names as its JP plate draws them). ')
 LOG = [
     (0x2BB82, 'Log_Message', "对白记录: Talk_Open's Text_LoadFontPalObj(15) call -> pool A",
      LOG_WHY + "Made once per message right before the text is typed, with g_VMContext.pc at the text: the log notes "
@@ -509,8 +509,10 @@ def main() -> None:
         if off not in known:
             regions['regions'].append({'lo': f'0x{off:06X}', 'hi': f'0x{off + n:06X}', 'what': what})
     for e in entries:                     # what the English build takes back
-        if int(e['file_offset'], 16) in PLATE_SITES | LOG_SITES:
+        if int(e['file_offset'], 16) in PLATE_SITES:
             e['edition'] = 'zh'
+        elif int(e['file_offset'], 16) in LOG_SITES:
+            e.pop('edition', None)
     ce = by_off.get(SAVE_CORE[0])
     if ce is None:
         ce = {'file_offset': f'0x{SAVE_CORE[0]:X}'}

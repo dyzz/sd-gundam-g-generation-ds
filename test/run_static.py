@@ -5568,7 +5568,7 @@ def _autoload(a9: bytes):
 
 
 def gate_chat_log(rep, ctx):
-    """The SELECT dialogue log of the Chinese editions.
+    """The SELECT dialogue log (all editions; the English ROM is checked by build/en/check_rom.py en_chat_log).
 
     (1) its code (data/patches/chat_log.json) is in the image where the boot autoload copy
     puts it at 0x0232B600, inside its block and inside the pool A copy; (2) each of the nine

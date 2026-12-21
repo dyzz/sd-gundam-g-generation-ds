@@ -1,8 +1,10 @@
-/* Dialogue log for SD Gundam G Generation DS (ASGJ), Chinese editions (user request 2026-12-17 「对白记录」).
+/* Dialogue log for SD Gundam G Generation DS (ASGJ), all four editions (user request 2026-12-17 「对白记录」, the
+   English edition 2026-12-21 「按 SELECT 可以回看要补其他语言」).
    SELECT while a story message is shown (typed, waiting for a key, turning by itself or offering a choice) opens a
    full-screen list of the last LOG_MAX messages on the main screen: Up / Down scroll one message, Left / Right (and
-   L / R) one page of four, B closes. The speaker's name is drawn in the 12x12 dialogue font through the speaker
-   plate's table (nameplate.c, L.PLATE_MAP_RAM), light blue, switching to light pink and back whenever the speaker's
+   L / R) one page of four, B closes. The speaker's name is drawn as the story plate draws it: in the Chinese editions
+   in the 12x12 dialogue font through the speaker plate's table (nameplate.c, L.PLATE_MAP_RAM), in the English
+   edition, which keeps the JP plate, by MsgWin_DrawText itself (8 px names, 10 cells); light blue, switching to light pink and back whenever the speaker's
    character number changes (frameless text without a name does not count); the answer given to a choice is white,
    the other line grey.
    The texts stay where they are (stage file / arm9), so one entry is an address, the speaker and the answer. Each
@@ -10,8 +12,9 @@
    everything touched is saved first and put back, so the scene behind is frozen and comes back as it was.
    Compiled by build_cave.py with the cave sources, linked apart: the code lives in pool A at L.LOG_CODE_RAM (it
    rides in the UI bank's boot autoload copy), the state at L.LOG_STATE_RAM (not loaded: it outlives a soft reset;
-   after a cold boot its key does not fit and the log starts empty). The English build puts the JP calls back
-   (code_patches.json "edition": "zh"). Thumb, ARMv5TE. */
+   after a cold boot its key does not fit and the log starts empty). Which plate the ROM has is read from
+   MsgWin_DrawText's body tile base (PLATE_BODY): the English build puts the JP plate back (code_patches.json
+   "edition": "zh") and keeps the log. Thumb, ARMv5TE. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -72,7 +75,10 @@ enum { K_A = 1, K_B = 2, K_SELECT = 4, K_RIGHT = 0x10, K_LEFT = 0x20, K_UP = 0x4
 #define MAP      ((u16*)0x06007800)
 #define VSIZE    0x8000                 /* BG characters 0x0000.. and the map at 0x7800 */
 #define OSIZE    0x1000                 /* the window's OBJ characters touched: 128 */
-#define BODY_OBJ 28                     /* the body text's OBJ tiles after the 14-cell speaker plate (nameplate.c) */
+/* the body text's first OBJ tile: the immediate of MsgWin_DrawText's `adds r1, #imm` (body.tile = tile + imm), 0x1C
+   after the Chinese 14-cell speaker plate (nameplate.c), the JP 0x14 after a 10-cell plate (the English edition) */
+#define PLATE_BODY (*(volatile const u8*)0x0202BD2E)
+#define JP_BODY  0x14                   /* 10 cells x 2 rows of the JP name sprite */
 #define TILES    162                    /* BG characters of one entry: name 27x2 + body 27x4 */
 #define BODY     54
 #define ARROW    700
@@ -186,23 +192,33 @@ static void bigname(u8* out, u32 spk) {
 #define NAME_PAL(e) (0xE000 ^ (s.text[e] >> 14 & 0x2000))
 
 static void page(u32 top, u32 n, u32 ochr) {
-    u32 i, j;
+    static const u8 s_empty[2] = { 0, 0 };
+    u32 i, j, body = PLATE_BODY;
     Ctx c;
     Mem_Fill(3, 0, MAP, 0x600, 0x20);
     for (i = 0; i < ROWS && i < n; i++) {
         u32 e = (top + i) & (LOG_MAX - 1), t = 1 + i * TILES, ans = s.text[e] >> 28;
         u8 nm[48];
-        bigname(nm, s.speaker[e]);
+        if (body == JP_BODY) {          /* the JP plate: the window draws the name sprite (10 x 2) of the speaker */
+            EV_SPEAKER = s.speaker[e];
+            c.pc = (u8*)s_empty;
+            MsgWin_DrawText(&c, 0, 0, 0, ochr);
+            Mem_Copy(3, (void*)(0x06400000 + ochr * 32), (void*)(VRAM + t * 32), JP_BODY * 32, 0x20);
+            cells(1, i * 6, 10, 2, t | NAME_PAL(e));
+        } else {
+            bigname(nm, s.speaker[e]);
+            EV_SPEAKER = 0;
+            c.pc = nm;
+            MsgWin_DrawText(&c, 0, 0, 18, ochr);
+            Mem_Copy(3, (void*)(0x06400000 + (ochr + body) * 32), (void*)(VRAM + t * 32), BODY * 32, 0x20);
+            cells(1, i * 6, 27, 2, t | NAME_PAL(e));
+        }
         EV_SPEAKER = 0;
-        c.pc = nm;
-        MsgWin_DrawText(&c, 0, 0, 18, ochr);
-        Mem_Copy(3, (void*)(0x06400000 + (ochr + BODY_OBJ) * 32), (void*)(VRAM + t * 32), BODY * 32, 0x20);
         j = 0x24;                       /* as Talk_Open: 36 codes at once, then one more each time */
         do
             c.pc = (u8*)(s.text[e] << 5 >> 5);
         while (!MsgWin_DrawText(&c, 0, 0, j++, ochr));
-        Mem_Copy(3, (void*)(0x06400000 + (ochr + BODY_OBJ) * 32), (void*)(VRAM + (t + BODY) * 32), 108 * 32, 0x20);
-        cells(1, i * 6, 27, 2, t | NAME_PAL(e));
+        Mem_Copy(3, (void*)(0x06400000 + (ochr + body) * 32), (void*)(VRAM + (t + BODY) * 32), 108 * 32, 0x20);
         cells(2, i * 6 + 2, 27, 2, (t + BODY) | (ans == 3 ? 0xD000 : 0xF000));
         cells(2, i * 6 + 4, 27, 2, (t + BODY + 54) | (ans == 2 ? 0xD000 : 0xF000));
     }
