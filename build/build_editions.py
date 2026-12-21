@@ -10,8 +10,9 @@
 2. The corpora of the other editions take the master (they write to data/zh-hant*, data/en).
 3. The other ROMs build on the Simplified one, and every edition's static checks run, all at once.
 
-Each job logs to <out>/logs/. Exit 1 if a step fails or a check fails that is not on the list
-of Simplified-only gates (KNOWN_HANT, docs/ZH_HANT.md "ROM"). The emulator test is separate:
+Each job logs to <out>/logs/. Exit 1 if a step fails or a check fails. The Traditional ROMs are
+checked with --edition tw / hk: the checks of the repository's own data tree skip there (the
+zh run makes them), docs/ZH_HANT.md "ROM". The emulator test is separate:
 test/live/test_boot_smoke.py.
 """
 from __future__ import annotations
@@ -30,8 +31,6 @@ REPO = Path(__file__).resolve().parents[1]
 FONTS = REPO.parent / "fonts"
 EDITIONS = ("zh", "tw", "hk", "en")
 CLONE = {"tw": "zh-hant", "hk": "zh-hant-hk"}
-KNOWN_HANT = {"profile_index", "term_sweeps", "translation_coverage", "bank_onebyte_regression",
-              "extraction_fresh", "unit_tests"}
 T0 = time.time()
 
 
@@ -139,16 +138,17 @@ def main() -> int:
         job = Job(logs, f"{e}-gates", e, REPO / "work" / CLONE[e] if e in CLONE else REPO)
         result = logs / f"{e}-gates.json"
         result.unlink(missing_ok=True)
-        job.run("test/run_static.py", rom[e], "--jp", jp, "--jobs", gate_jobs, "--json", result, may_fail=True)
+        job.run("test/run_static.py", rom[e], "--jp", jp, "--jobs", gate_jobs, "--json", result,
+                "--edition", e, may_fail=True)
         if not result.exists():
             raise RuntimeError(f"the gates did not finish, log {job.log}")
         rows = json.loads(result.read_text())
         red = [r["gate"] for r in rows if r["status"] == "FAIL"]
-        new = [g for g in red if e not in CLONE or g not in KNOWN_HANT]
+        skip = [r["gate"] for r in rows if r["status"] == "SKIP"]
         say(f"{e}: {sum(r['status'] == 'PASS' for r in rows)}/{len(rows)} gates pass"
-            + (f"; Simplified-only, expected: {', '.join(g for g in red if g not in new)}" if len(red) > len(new) else ""))
-        if new:
-            raise RuntimeError(f"gates failed: {', '.join(new)}, log {job.log}")
+            + (f", {len(skip)} skip ({', '.join(skip)})" if skip else ""))
+        if red:
+            raise RuntimeError(f"gates failed: {', '.join(red)}, log {job.log}")
 
     def coverage() -> None:
         Job(logs, "zh-coverage").run("test/coverage_render.py", rom["zh"], "--out", logs / "coverage")

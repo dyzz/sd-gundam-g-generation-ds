@@ -3191,7 +3191,11 @@ def gate_translation_coverage(rep, ctx, update=False):
     summary = (f"CHAR {metrics['char_pct']:.2f}% / KANA {metrics['kana_pct']:.2f}% | "
                f"dialogue kana {bdlg.kana}->{dlg.kana}, ZH={dlg.zh}; "
                f"UI dict kana {balt.kana}->{alt.kana}, ZH={alt.zh}")
-    baseline_path = GOLDEN / "coverage_baseline.json"
+    # which JP-band cells an edition registers decides whether an untouched JP DICT_TEXT
+    # entry counts as kana (HK leaves cell 1955 as JP ぽ, zh / TW draw 连 / 那 there), so
+    # each edition keeps its own floor
+    edition = ctx.get("edition", "zh")
+    baseline_path = GOLDEN / ("coverage_baseline.json" if edition == "zh" else f"coverage_baseline.{edition}.json")
     if update:
         out = {"_what": "translation-coverage ratchet floor (recapture with "
                         "run_static.py <rom> --update-baselines from a passing build)",
@@ -3869,14 +3873,14 @@ def gate_bank_onebyte_regression(rep, ctx, update=False):
     whose one-byte inventory equals the JP/original-patch proven bytes).
     The briefing strings and event lines are not listed: a mode1 reader draws
     them from the atlas, where every code is its own cell (gate
-    payload_text_consistency decodes them).  Neither are the four description
+    payload_text_consistency decodes them), nor the ID-command effect details
+    (idcmd_detail_pool: a mode1 sentence box, utils/capacity.MODE1_ONLY).  Neither are the four description
     banks: they are renderB text encoded
     from their zh by utils/renderb_names.encode_bank, which picks every glyph
     by character (gate idcmd_name_glyphs (5b) holds zh == bytes)."""
     repo = Path(__file__).resolve().parent.parent
     surfaces = {
         "data/zh/placements/battle_name_pool.json": ("entries", "payload_hex", "offset"),
-        "data/zh/placements/idcmd_detail_pool.json": ("entries", "payload_hex", "offset"),
         "data/zh/placements/resident_caves.json": ("entries", "payload_hex", "offset"),
         "data/zh/placements/ui_names_bank.json": ("entries", "payload_hex", "offset"),
         "data/zh/placements/retired_atlas_labels.json": ("entries", "payload_hex", "offset"),
@@ -4671,7 +4675,10 @@ def gate_extraction_fresh(rep, ctx):
     the canonical extractor over the pinned JP source ROM — a stale dump would
     silently desynchronize every consumer (translation keys, the review guide,
     the reconciliation contract).  Regenerate + commit after extractor changes:
-    `python build/extract_data_from_game.py`."""
+    `python build/extract_data_from_game.py`.  (The extractor decodes with
+    data/charmap.json: in a Traditional clone that is the edition's table.)"""
+    if _repo_tree_only(rep, ctx, "extraction_fresh"):
+        return
     import subprocess
     repo = Path(__file__).resolve().parent.parent
     jp_rom = ctx.get("jp_rom_path")
@@ -4717,6 +4724,18 @@ def gate_zh_reconciliation(rep, ctx):
                 fails[0] if fails else r.stderr[-160:])
 
 
+def _repo_tree_only(rep, ctx, name: str) -> bool:
+    """A Traditional run (--edition tw / hk) works in the build's clone, whose data/zh and
+    data/charmap.json are that edition's: a check of the repository's own data tree would
+    read them as the Simplified sources and fail on every difference.  The zh run of the
+    same commit makes it; skip here (True)."""
+    if ctx.get("edition", "zh") == "zh":
+        return False
+    rep.skip(name, f"checks the repository's Simplified data tree, which the zh run covers; "
+                   f"this {ctx['edition']} clone's data/zh holds the {ctx['edition']} text")
+    return True
+
+
 def gate_unit_tests(rep, ctx):
     """The repository's unit tests (test/test_*.py: layout of the two code
     tables, EV replay annotations, graphics round-trips ...) check the data
@@ -4724,6 +4743,8 @@ def gate_unit_tests(rep, ctx):
     event_text annotations and test_ev_replay stayed red unnoticed.  Runs once
     per process (the self-test replays the suite on other ROMs)."""
     global _UNIT_TESTS
+    if _repo_tree_only(rep, ctx, "unit_tests"):
+        return
     if _UNIT_TESTS is None:
         import os
         import subprocess
@@ -4864,6 +4885,7 @@ def build_context(rom_path: Path, jp_path: Path):
         "speaker_cells": {int(k): v for k, v in speaker_spec["cells"].items()},
         "patches_spec": patches_spec,
         "raw_regions_spec": raw_regions_spec,
+        "edition": EDITION,
     }
 
 
@@ -6024,7 +6046,11 @@ def gate_capacity_headroom(rep, ctx):
 def gate_term_sweeps(rep, ctx):
     """No old form of data/term_sweeps.json (the TRANSLATION_GUIDE §2b global
     sweeps and the Roman-numeral ruling) survives in any data/zh text field or
-    in the decoded text of any encoded payload (build/sweep_terms.py --check)."""
+    in the decoded text of any encoded payload (build/sweep_terms.py --check).
+    The rulings are the Simplified wording: the Traditional editions take their names
+    and terms from their own tables (build/zh_hant, docs/ZH_HANT.md)."""
+    if _repo_tree_only(rep, ctx, "term_sweeps"):
+        return
     import importlib.util
     spec = importlib.util.spec_from_file_location("sweep_terms", REPO / "build/sweep_terms.py")
     mod = importlib.util.module_from_spec(spec)
@@ -6403,15 +6429,18 @@ def gate_profile_index(rep, ctx):
     data/zh/profile_index.json keys each record by id with the Simplified name it was
     made from: a renamed character / unit needs build/generate_profile_index.py again.
     The candidate's ARM9 count tables must be the ones the stored order gives.
+    The Traditional editions sort by the same keys (by record id), so in their run
+    only the ARM9 tables are checked: their data/zh names are not the key names.
     """
     from utils import profile_index as P
     doc = P.zh_doc()
     stale = []
+    simplified = ctx.get("edition", "zh") == "zh"
     zh = {"chars": {c["cid"]: c.get("zh") for c in json.loads(
               (REPO / "data/zh/characters.json").read_text(encoding="utf-8"))["characters"]},
           "units": {u["utid"]: u.get("zh") for u in json.loads(
               (REPO / "data/zh/units.json").read_text(encoding="utf-8"))["units"]}}
-    for kind in P.FILES:
+    for kind in P.FILES if simplified else ():
         stale += [f"{kind}:{i}" for i, e in doc[kind].items() if zh[kind].get(int(i)) != e["name"]]
     bad = []
     for kind, name in P.FILES.items():
@@ -6585,6 +6614,7 @@ def _run_gate(gate, ctx, update) -> Report:
 
 
 _FORK_CTX = None            # the loaded ROMs, inherited by the forked gate workers
+EDITION = "zh"              # --edition
 
 
 def _gate_worker(index: int) -> tuple[list, str]:
@@ -7318,9 +7348,16 @@ def main():
     ap.add_argument("--self-test", action="store_true",
                     help="prove gate teeth (RED checks on mutated images + the JP ROM)")
     ap.add_argument("--json", default=None, help="also write results as JSON")
+    ap.add_argument("--edition", choices=("zh", "tw", "hk"), default="zh",
+                    help="the edition of the ROM (default zh). tw / hk run in the Traditional build's clone "
+                         "(build/zh_hant/build_rom.py), whose data/zh holds that edition's text and code table: "
+                         "the checks of the repository's own data tree skip there (the zh run makes them) and "
+                         "translation_coverage takes the edition's baseline")
     ap.add_argument("--jobs", type=int, default=min(8, os.cpu_count() or 1),
                     help="gates run side by side (default: %(default)s; 1 = one after another)")
     a = ap.parse_args()
+    global EDITION
+    EDITION = a.edition
     rom_path = Path(a.rom)
     jp_path = Path(a.jp)
     if not rom_path.exists():

@@ -200,13 +200,21 @@ Build of 2026-12-17, text from the master: no string keeps the Simplified wordin
 static gates 75/80, boot smoke 5/5, stage start 6 of 7 (`_STG98` is not reached by the harness in any
 edition).
 
-The failures are gates written for the Simplified edition:
-* `profile_index`: the pinyin index of the Simplified gallery;
-* `term_sweeps`: the Simplified term sweep list;
-* `extraction_fresh`: the one-byte 來 renames the JP dump's 来;
-* `bank_onebyte_regression`: the ID-command detail pool now uses the one-byte cells of
-  開 間 機 …, as the Simplified edition does for 上 下 中;
-* `unit_tests`.
+Since 2026-12-21 the gates run with `--edition tw` / `--edition hk` (`build/build_editions.py`
+passes it) and every gate that runs passes. The clone's `data/zh` and `data/charmap.json` hold the
+edition's text and code table, so the checks of the repository's own Simplified data tree skip
+there; the zh run of the same commit makes them:
+* `unit_tests` (they test the data tree), `extraction_fresh` (the extractor decodes the JP dump with
+  `data/charmap.json`; in the clone the one-byte 來 renames the dump's 来), `term_sweeps` (the
+  rulings are the Simplified wording; the Traditional names and terms come from their own tables);
+* `profile_index` checks only the ARM9 count tables: the Traditional editions sort by the
+  Simplified pinyin keys (by record id), so their names are not the key names;
+* `translation_coverage` has a floor per edition (`test/golden/coverage_baseline.{tw,hk}.json`):
+  whether an untouched JP DICT_TEXT entry counts as kana depends on the cells an edition
+  registers (Hong Kong leaves cell 1955 as the JP ぽ, Simplified / Taiwan draw 连 / 那 there);
+* `bank_onebyte_regression` no longer scans the ID-command detail pool in any edition: it is mode1
+  text (`utils/capacity.MODE1_ONLY`), where a one-byte code is an atlas cell (the Traditional
+  pool uses the one-byte cells of 開 間 機 …).
 
 Pass 2 also redraws the image text, all with `--edition zh-hant`:
 
@@ -288,9 +296,8 @@ Output: `sd-gundam-g-generation-zh-hant-hk.nds`; the clone is `work/zh-hant-hk/`
 A draft of the Hong Kong edition does not see a new Taiwan wording of a string the master lacks:
 change such a string in both corpora.
 
-Build of 2026-12-17: 43,501 of the entries come from the master. Static gates 76/81; the failures
-are Simplified-specific (see "ROM"), plus `translation_coverage`, 3 bytes of 4,787 under its floor: it
-reads the UI dictionary byte by byte, so re-packed cells change the count with no text change. `_STG21A` and `_STG98` fit their cap with the one-byte codes.
+Build of 2026-12-17: 43,501 of the entries come from the master. Static gates 76/81 at the time
+(see "ROM": the gates now run per edition and pass). `_STG21A` and `_STG98` fit their cap with the one-byte codes.
 
 `translation_coverage` counts bytes as kana from any 0x15 to the next `00 00`. Once a
 file has grown, a relocated pointer can read `0x0233_15xx` and send that scan into
