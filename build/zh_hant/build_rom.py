@@ -211,6 +211,8 @@ def resolve_aliases(work: Path, promoted: dict[int, int]) -> int:
         nonlocal count
         if isinstance(node, dict):
             for k, v in node.items():
+                if k == "hex" and "jp" in node and "zh" not in node:
+                    continue        # a name list entry kept in Japanese: the source file's bytes
                 if k in HEX_FIELDS and isinstance(v, str):
                     raw = bytearray(bytes.fromhex(v))
                     for off, tok, ln in T.iter_tokens(bytes(raw)):

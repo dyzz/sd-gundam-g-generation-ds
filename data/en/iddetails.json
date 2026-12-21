@@ -647,8 +647,8 @@
    "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）相手の散開を封印。攻撃力が20%{00}増加、攻撃が必ずクリティカルになる",
    "jp_sha256": "378775d163837c18b378887cdb7ed79799b7ddaaa5574b23d9c514b5abcb7d7c",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Use: In battle / Target: Self only\\n(Effect) Seals the opponent's Dispersal,\\nAttack +20%, all attacks are Critical hits"
+   "origin": "recomp:content",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Seals the opponent's Scatter,\\nAttack +20%, all attacks are Critical hits"
   },
   {
    "key": "details[didx=83]",
@@ -831,8 +831,8 @@
    "jp": "使用条件：マップ{01}{01}対象：自軍全体{00}（効果）HPが50%回復。1ターンの間、{00}回避が20%上昇、装甲が2増加する{01}{01}",
    "jp_sha256": "6b11e33c3ee9521e6662d9203e95598fa14e474c5e7d1db7a9f648e16ec81791",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Use: On map / Target: Entire army\\n(Effect) Restores 50% HP,\\nfor 1 turn, Evasion +20%, Armor +2"
+   "origin": "recomp:content",
+   "text": "Use: On map / Target: Entire army\\n(Effect) Restores 50% HP;\\nfor 1 turn, Evasion +20%, Armor +2"
   },
   {
    "key": "details[didx=106]",
@@ -1015,8 +1015,8 @@
    "jp": "使用条件：マップ{01}{01}対象：自軍全体{00}（効果）自分を除く仲間のSPが10回復{00}さらに、3ターンの間、反応が20上昇",
    "jp_sha256": "7cbeb49e47d9c6827b7daf76d318313a73a97ea44c202409bef84fd3c13711fa",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Use: On map / Target: Entire army\\n(Effect) For allies other than self,\\nrestores 10 SP, for 3 turns, Reaction +20"
+   "origin": "recomp:content",
+   "text": "Use: On map / Target: Entire army\\n(Effect) For allies other than self,\\nrestores 10 SP; for 3 turns, Reaction +20"
   },
   {
    "key": "details[didx=129]",
@@ -1239,56 +1239,56 @@
    "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）チームの間接攻撃の際、{00}攻撃対象が散開できないようにする",
    "jp_sha256": "410fb648c49f044e648954829606adb694bec7a82ce9d747e80d8df2e3265539",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Use: In battle / Target: Self only\\n(Effect) During the team's indirect attacks,\\nseals the target's Dispersal"
+   "origin": "recomp:content",
+   "text": "Use: In battle / Target: Self only\\n(Effect) During the team's indirect attacks,\\nseals the target's Scatter"
   },
   {
    "key": "details[didx=157]",
    "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が40%上昇。チームの間接{00}攻撃の際、相手が散開できないようにする",
    "jp_sha256": "8f09c0cb321bd7f56d3e88541f8d103b805f8b62005f0ca57852c6a7bde750cd",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +40%, during the team's indirect attacks,\\nseals the opponent's Dispersal"
+   "origin": "recomp:content",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +40%, during the team's indirect attacks,\\nseals the opponent's Scatter"
   },
   {
    "key": "details[didx=158]",
    "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率が20%上昇。チームの間接{00}攻撃の際、相手が散開できないようにする",
    "jp_sha256": "175f8d5ab415329dd107bf37dea258dd76e6cfaaee7b4f20fc5c44b3e2941c64",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%, during the team's indirect attacks,\\nseals the opponent's Dispersal"
+   "origin": "recomp:content",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy +20%, during the team's indirect attacks,\\nseals the opponent's Scatter"
   },
   {
    "key": "details[didx=159]",
    "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が20%増加。チームの間接{00}攻撃の際、相手が散開できないようにする",
    "jp_sha256": "9ba35891c933c9541c050a0b71e963f0e241e15e9a01eb9ed620eef62e608070",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%, during the team's indirect attacks,\\nseals the opponent's Dispersal"
+   "origin": "recomp:content",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%, during the team's indirect attacks,\\nseals the opponent's Scatter"
   },
   {
    "key": "details[didx=160]",
    "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）命中率と攻撃力が20%ずつ上昇、{00}チームの間接攻撃の際、相手の散開を封印",
    "jp_sha256": "865462df90da3c94561010260181b11d56504fcaba032afab45f51ef1f36268f",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy & Attack +20%,\\nduring the team's indirect attacks, seals the opponent's Dispersal"
+   "origin": "recomp:content",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Accuracy & Attack +20%,\\nduring the team's indirect attacks, seals the opponent's Scatter"
   },
   {
    "key": "details[didx=161]",
    "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力を増加、相手の散開を封印、{00}HPが30%以下の攻撃対象を必ず撃破する",
    "jp_sha256": "f232d690ebfa222677a2db9e60d4e42130ab0224bd6ba4bcbc4c2febb691cb50",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Use: In battle / Target: Self only\\n(Effect) Attack up, seals the opponent's Dispersal,\\nalways destroys targets at 30% HP or less"
+   "origin": "recomp:content",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack up, seals the opponent's Scatter,\\nalways destroys targets at 30% HP or less"
   },
   {
    "key": "details[didx=162]",
    "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃と命中を上昇、相手の散開封印{00}HPが30%以下の攻撃対象を必ず撃破する",
    "jp_sha256": "44ded48b28411085a2edfc68a46dd9dbb0a7bc780b0ad52718081bbe67578430",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Use: In battle / Target: Self only\\n(Effect) Attack & Accuracy up, seals the opponent's Dispersal,\\nalways destroys targets at 30% HP or less"
+   "origin": "recomp:content",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack & Accuracy up, seals the opponent's Scatter,\\nalways destroys targets at 30% HP or less"
   },
   {
    "key": "details[didx=163]",
@@ -1311,8 +1311,8 @@
    "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）間接攻撃の際、相手の散開を封印、{00}攻撃が命中した相手の移動を1ターン封印",
    "jp_sha256": "b314f89c29f23da3b14bf1df39196ca79bc98b8e6e0249f7779474b2d7b923db",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Use: In battle / Target: Self only\\n(Effect) During indirect attacks, seals the opponent's Dispersal,\\nseals the Movement of opponents hit for 1 turn"
+   "origin": "recomp:content",
+   "text": "Use: In battle / Target: Self only\\n(Effect) During indirect attacks, seals the opponent's Scatter,\\nseals the Movement of opponents hit for 1 turn"
   },
   {
    "key": "details[didx=166]",
@@ -1335,8 +1335,8 @@
    "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）相手チームの散開と行動を封印、{00}攻撃が命中した相手のIDを1ターン封印",
    "jp_sha256": "19e30a98509e844bdd3ffe1039d8b50a680b4c520e437e11b2bf8a25a4d32501",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Use: In battle / Target: Self only\\n(Effect) Seals the opposing team's Dispersal and actions,\\nseals the ID of opponents hit for 1 turn"
+   "origin": "recomp:content",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Seals the opposing team's Scatter and actions,\\nseals the ID of opponents hit for 1 turn"
   },
   {
    "key": "details[didx=169]",
@@ -1391,8 +1391,8 @@
    "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）相手チームの散開を封印、攻撃力が{00}40%増加、攻撃が必ずクリティカルになる",
    "jp_sha256": "ae018c89b84843d97d5518663397b541ad7119f30bc63238d15b04195f7e0767",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Use: In battle / Target: Self only\\n(Effect) Seals the opposing team's Dispersal,\\nAttack +40%, all attacks are Critical hits"
+   "origin": "recomp:content",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Seals the opposing team's Scatter,\\nAttack +40%, all attacks are Critical hits"
   },
   {
    "key": "details[didx=176]",
@@ -1663,8 +1663,8 @@
    "jp": "使用条件：戦闘中{01}{01}対象：自分のみ{00}（効果）攻撃力が20%増加、相手の装甲を{00}無効化、間接攻撃の際、相手の散開を封印",
    "jp_sha256": "7b2bece48cf15b6622af90cf1b6f449d2ca7fc483ddb53afebe61f0e7c428530",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%, negates the opponent's Armor,\\nduring indirect attacks, seals the opponent's Dispersal"
+   "origin": "recomp:content",
+   "text": "Use: In battle / Target: Self only\\n(Effect) Attack +20%, negates the opponent's Armor,\\nduring indirect attacks, seals the opponent's Scatter"
   },
   {
    "key": "details[didx=210]",
