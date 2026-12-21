@@ -1,7 +1,7 @@
 {
  "file": "_STG98.bin",
  "source_size": 74136,
- "built_size": 78583,
+ "built_size": 78590,
  "edits": [
   {
    "jp_offset": "0x1727",
@@ -238,8 +238,8 @@
    "jp_offset": "0x1d52",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "这正是斗争本能让您说出口的话！",
-   "zh_hex": "15e6c1eb13eab8ea9fe818d2ec2de632e38ce64bafe8deebbde643060000"
+   "zh_text": "那正是斗争本能让您说出的话！",
+   "zh_hex": "15e6edeb13eab8ea9fe818d2ec2de632e38ce64bafebbde643060000"
   },
   {
    "jp_offset": "0x1d66",
@@ -385,8 +385,8 @@
    "jp_offset": "0x2090",
    "jp_len": 10,
    "kind": "dialogue",
-   "zh_text": "『殖民地它……』",
-   "zh_hex": "150ceb1deb27bfe98b09090d0000"
+   "zh_text": "『殖民地……』",
+   "zh_hex": "150ceb1deb27bf09090d0000"
   },
   {
    "jp_offset": "0x209d",
@@ -2623,8 +2623,8 @@
    "jp_offset": "0xaf07",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "那是与另行作战、{00}对抗提坦斯和新吉翁的……",
-   "zh_hex": "15e6edeab8e7f8e8e09fe84cea340200e9a1e3bcea77e941eaa5e905eaa6e8eeec27ebbd09090000"
+   "zh_text": "那是与我们分头作战、{00}对抗提坦斯和新吉翁的……",
+   "zh_hex": "15e6edeab8e7f88be832cde964e84cea340200e9a1e3bcea77e941eaa5e905eaa6e8eeec27ebbd09090000"
   },
   {
    "jp_offset": "0xaf22",
@@ -3323,8 +3323,8 @@
    "jp_offset": "0xcaba",
    "jp_len": 34,
    "kind": "dialogue",
-   "zh_text": "首先、我要向你出色的指挥致以敬意",
-   "zh_hex": "15e77db8028bec419de84dafec33ebbdea5bea61e5a3e831e401ea230000"
+   "zh_text": "首先、我要向你至今为止{00}出色的指挥致以敬意",
+   "zh_hex": "15e77db8028bec419de84de5a2a2e806eb1200afec33ebbdea5bea61e5a3e831e401ea230000"
   },
   {
    "jp_offset": "0xcadc",

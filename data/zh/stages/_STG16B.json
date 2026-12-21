@@ -1,7 +1,7 @@
 {
  "file": "_STG16B.bin",
  "source_size": 55744,
- "built_size": 59279,
+ "built_size": 59292,
  "edits": [
   {
    "jp_offset": "0x148c",
@@ -1645,8 +1645,8 @@
    "jp_offset": "0x9b0f",
    "jp_len": 19,
    "kind": "dialogue",
-   "zh_text": "这不叫愚蠢、又叫什么！",
-   "zh_hex": "15e6c1e7f7e8e3ea24e60e02e29ee8e3e225e80be7ed0000"
+   "zh_text": "这不叫愚蠢、又该叫什么！",
+   "zh_hex": "15e6c1e7f7e8e3ea24e60e02e29ee647e8e3e225e80be7ed0000"
   },
   {
    "jp_offset": "0x9b3d",
@@ -1708,8 +1708,8 @@
    "jp_offset": "0x9c93",
    "jp_len": 20,
    "kind": "dialogue",
-   "zh_text": "这正是斗争本能让您说出口的话！",
-   "zh_hex": "15e6c1eb13eab8ea9fe818d2ec2de632e38ce64be88fe8deebbde643e7ed0000"
+   "zh_text": "那正是斗争本能让您说出的话！",
+   "zh_hex": "15e6edeb13eab8ea9fe818d2ec2de632e38ce64be88febbde643e7ed0000"
   },
   {
    "jp_offset": "0x9ca7",
@@ -2870,8 +2870,8 @@
    "jp_offset": "0xc0b7",
    "jp_len": 27,
    "kind": "dialogue",
-   "zh_text": "那是与另行作战、{00}对抗提坦斯和新吉翁的……",
-   "zh_hex": "15e6edeab8e7f8e8e0ec3ce84cea340200e9a1e3bcea77e941eaa5e905eaa6e8eeec27ebbd09090000"
+   "zh_text": "那是与我们分头作战、{00}对抗提坦斯和新吉翁的……",
+   "zh_hex": "15e6edeab8e7f8ea32e832e894e964e84cea340200e9a1e3bcea77e941eaa5e905eaa6e8eeec27ebbd09090000"
   },
   {
    "jp_offset": "0xc0d2",
@@ -2919,8 +2919,8 @@
    "jp_offset": "0xc1ce",
    "jp_len": 34,
    "kind": "dialogue",
-   "zh_text": "首先、我要向你出色的指挥致以敬意",
-   "zh_hex": "15e77de86c02ea32ec41e8f2e84de88fec33ebbdea5bea61e5a3e831e401ea230000"
+   "zh_text": "首先、我要向你至今为止{00}出色的指挥致以敬意",
+   "zh_hex": "15e77de86c02ea32ec41e8f2e84de5a2e82ae806eb1200e88fec33ebbdea5bea61e5a3e831e401ea230000"
   },
   {
    "jp_offset": "0xc1f0",
