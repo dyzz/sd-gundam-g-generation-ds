@@ -9225,6 +9225,26 @@
     }
    ],
    "note": "ゼク·アイン takes its middle dot like 赛克·兹瓦 (2026-12-21) and outgrew its entry; the old entry is retired in place; pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2)"
+  },
+  {
+   "date": "2026-12-21",
+   "fix": "johnny_ridden_dot_2026-12-21",
+   "text": "强尼·莱汀",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x30BA",
+   "ram": "0x21890BA",
+   "bytes": 10,
+   "reserved": 10,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x467D",
+     "span": 8,
+     "ram": "0x218A67D",
+     "text": "强尼莱汀"
+    }
+   ],
+   "note": "ジョニー·ライデン takes its middle dot (owner ruling 2026-12-21) and outgrew its entry; the old entry is retired in place; pilot name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2), clear of deployable bark-map cells"
   }
  ]
 }

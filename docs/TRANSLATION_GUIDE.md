@@ -40,7 +40,7 @@ recurring term. Its working rules, distilled:
 * **Unified transliterations** for characters — one canonical form per person, e.g.
   夏亚·阿兹纳布尔 (Char), 阿姆罗·雷 (Amuro), 布莱德·诺亚 (Bright), 卡缪·维丹 (Kamille),
   捷多·亚西塔 (Judau), 基拉·大和 (Kira), 哈曼·卡恩 (Haman), 阿纳贝尔·卡多 (Gato),
-  强尼莱汀 (Johnny Ridden), 深村玲 (Rain Mikamura — official kanji), 迪安娜·索雷尔 (Dianna).
+  强尼·莱汀 (Johnny Ridden), 深村玲 (Rain Mikamura — official kanji), 迪安娜·索雷尔 (Dianna).
   Japanese-name characters use CJK surname+given order with **no** separator dot
   (浦木宏, 小林隼人, 天田士郎); non-Japanese names use `·` (U+00B7).
 * **Faction/series canon**: 吉翁 (Zeon), 联邦 (Federation), 提坦斯 (Titans), 奥古 (AEUG),
@@ -159,8 +159,8 @@ person 零·村雨 stays 零. Bare surname 特里埃尔 mid-sentence is fine; th
 is D·特里埃尔 (boost plate 特里埃尔(强化) — D· does not fit the
 cross-surface name budget).
 
-**Owner rejections (do NOT "fix" these):** 强尼莱汀 has no dot; 劳·鲁·克鲁泽 keeps
-the short mainland form.
+**Owner rejections (do NOT "fix" these):** 劳·鲁·克鲁泽 keeps the short mainland form.
+强尼·莱汀 takes its dot (owner ruling 2026-12-21, replacing the earlier "no dot" ruling).
 ゼク·アイン is 赛克·艾恩 with its dot like 赛克·兹瓦 (2026-12-21); Taiwan 爆熱ゴッドフィンガー is
 爆熱神威掌 (srw64, like 閃光掌 / 黑暗絕掌); English マリガン is Mulligan.
 Superseded 2026-12-10 (owner ruling: the 12px / pool budgets behind them are gone —
