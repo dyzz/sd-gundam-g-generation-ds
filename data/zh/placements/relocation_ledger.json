@@ -9185,6 +9185,46 @@
    "reserved": 7,
    "vacated": [],
    "note": "ビット weapon name split from the string it shared with ファンネル (owner ruling 2026-12-18: the Taiwan edition names them 浮游砲 and 感應砲; Simplified and Hong Kong keep one name for both)"
+  },
+  {
+   "date": "2026-12-21",
+   "fix": "zek_ein_dot_2026-12-21",
+   "text": "赛克·艾恩／第Ⅰ种兵装",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x3834",
+   "ram": "0x2189834",
+   "bytes": 21,
+   "reserved": 22,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x3071",
+     "span": 19,
+     "ram": "0x2189071",
+     "text": "赛克艾恩／第Ⅰ种兵装"
+    }
+   ],
+   "note": "ゼク·アイン takes its middle dot like 赛克·兹瓦 (2026-12-21) and outgrew its entry; the old entry is retired in place; pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2)"
+  },
+  {
+   "date": "2026-12-21",
+   "fix": "zek_ein_dot_2026-12-21",
+   "text": "赛克·艾恩／第Ⅱ种兵装",
+   "pool": "data/zh/placements/resident_caves.json",
+   "offset": "0x384C",
+   "ram": "0x218984C",
+   "bytes": 21,
+   "reserved": 22,
+   "vacated": [
+    {
+     "pool": "data/zh/placements/resident_caves.json",
+     "offset": "0x3CB1",
+     "span": 19,
+     "ram": "0x2189CB1",
+     "text": "赛克艾恩／第Ⅱ种兵装"
+    }
+   ],
+   "note": "ゼク·アイン takes its middle dot like 赛克·兹瓦 (2026-12-21) and outgrew its entry; the old entry is retired in place; pilot/unit name kept below 0x02190000 in a JP-zero run of [0x18870C, 0x18BBE2)"
   }
  ]
 }

@@ -161,6 +161,8 @@ cross-surface name budget).
 
 **Owner rejections (do NOT "fix" these):** 强尼莱汀 has no dot; 劳·鲁·克鲁泽 keeps
 the short mainland form.
+ゼク·アイン is 赛克·艾恩 with its dot like 赛克·兹瓦 (2026-12-21); Taiwan 爆熱ゴッドフィンガー is
+爆熱神威掌 (srw64, like 閃光掌 / 黑暗絕掌); English マリガン is Mulligan.
 Superseded 2026-12-10 (owner ruling: the 12px / pool budgets behind them are gone —
 names are 8px renderB codes and grown names relocate through the ledger):
 MD（ゼロシステム） is MD（零式系统） (beside MD系统 / 强化型MD系统), and ドゥガチ's
