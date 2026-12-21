@@ -149,8 +149,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 `0xB0–0xB1` 并复核校验值，以保留部分烧录卡菜单使用的识别信息。R4 存档兼容性仍需实卡验证。
 
 当前简中版的 SHA-1 如下。
-* 标准镜像 `98465ffe08510d1d7fbc15e2f72f926d8d79e69c`
-* 32 MiB 补齐镜像（`--pad32m`）`d1c07a9cf99157bc9bacf2eb9898c4e3a868db63`
+* 标准镜像 `e1ed4b56c1ff0ef6cc3d6e30761d5d5387913d90`
+* 32 MiB 补齐镜像（`--pad32m`）`368b938cf2049481563411604fab2c705c061080`
 
 | 文档 | 内容 |
 | --- | --- |
