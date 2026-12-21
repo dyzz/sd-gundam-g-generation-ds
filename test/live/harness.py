@@ -519,6 +519,9 @@ class MdsEmulator:
     so every crop constant and golden image in this module applies unchanged."""
 
     def __init__(self, display: int, workdir: Path | None = None):
+        self._lock = None
+        if workdir is None:
+            display = self._claim(display)
         self.display = display
         self.workdir = Path(workdir) if workdir else Path(f"/tmp/sdglive_{display}")
         self.proc: subprocess.Popen | None = None
@@ -527,6 +530,27 @@ class MdsEmulator:
         self._id = 0
         self.frame = 0
         self.pokes: list[tuple[int, bytes]] = []
+
+    def _claim(self, start: int) -> int:
+        """The first session number from ``start`` that no other live process holds.
+        pick_display() only sees Xvfb sockets, so on a machine without X every run got
+        the same number and shared /tmp/sdglive_<n>: run.nds, the .sav and the
+        savestates of parallel runs overwrote each other (a load_state then restored
+        another build's RAM).  The lock is held for the life of this process and the
+        OS drops it when the process ends, even after a crash."""
+        import fcntl
+        for n in range(start, start + 200):
+            f = open(f"/tmp/sdglive_{n}.lock", "w")
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError:
+                f.close()
+                continue
+            self._lock = f
+            if n != start:
+                log(f"session {start} is in use by another run: using {n}")
+            return n
+        raise RuntimeError("no free live-test session number")
 
     # -- JSON-RPC ------------------------------------------------------------------
     def call(self, method: str, **params):
