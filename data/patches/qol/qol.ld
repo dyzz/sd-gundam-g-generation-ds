@@ -45,13 +45,37 @@ Chara_GetName = 0x0200EFF1;
 File_LoadPart = 0x02016FED;
 Main_SetProc = 0x02012319;
 MapSysMenu_Draw = 0x02017311;
+Backup_ReadBlock = 0x02085879;
+Save_Crc16 = 0x020129B1;
+Save_IsValidMagic = 0x02085D49;
+Save_LoadSlot = 0x02085901;
+Save_WriteBackstageSlot = 0x020859F5;
+Save_WriteMapSlot = 0x02085A65;
+Save_ReadSlotSummaryAll = 0x02085AD9; /* replaced by Svc_ReadCards (saveslots.c) */
+Save_ListFreeBlocks = 0x02085BF5;     /* replaced by Svc_ListFree */
+Save_GetLatestBlock = 0x02085C65;     /* replaced by Svc_GetLatest */
+SaveMenu_ReadCards = 0x02084E79;
+SaveMenu_CopyBgMaps = 0x02084FC1;
+SaveMenu_DrawCards = 0x02085019;
+SaveMenu_DrawHeader = 0x0208544D;
+Save_FatalErrorHalt = 0x020846E1;
+Sub_Update = 0x0209EBAD;
+Text_DrawStringBuffered = 0x020136A9;
 ENTRY(Qol_Frame)
 SECTIONS {
   /* the dialogue log, linked into pool A (L.LOG_CODE_RAM); named first, so the cave's wildcards leave it alone */
   .chatlog 0x0232B600 : { KEEP(*chatlog.c.o(.text.Log_*)) *chatlog.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
+  /* nine save slots, core part: over the original summary / scan functions 0x02085AD8..0x02085D48 (dead once their
+     callers call these); its screen part rides in .guide */
+  .savecore 0x02085AD8 : { KEEP(*saveslots.c.o(.text.Svc_ListFree .text.Svc_GetLatest .text.Svc_ReadCards))
+                          *saveslots.c.o(.text.Svc_Scan .text.Svc_Logical .bss.svc_* .data.svc_* .rodata.svc_*) . = ALIGN(4); }
+  /* its card drawing (L.SAVE_UI_RAM, pool A below the speaker-plate table); the rest rides in .guide */
+  .saveui 0x0232AD00 : { KEEP(*saveslots.c.o(.text.Svu_DrawCards)) *saveslots.c.o(.text.Svu_DrawTabs .text.Svu_Row .rodata.svu_* .bss.svu_* .data.svu_*) . = ALIGN(4); }
   /* the in-game guide: the resident part (L.GUIDE_CODE_RAM), and its page code as guide.bin holds it
      (L.GUIDE_FILE_RAM + L.GUIDE_HEAD) */
-  .guide 0x0232C000 : { KEEP(*guide.c.o(.text.Guide_*)) KEEP(*guide.c.o(.rodata.Guide_Handlers)) *guide.c.o(.text* .rodata* .data* .bss* COMMON) KEEP(*nuke.c.o(.text.Nuke_*)) . = ALIGN(4); }
+  .guide 0x0232C000 : { KEEP(*guide.c.o(.text.Guide_*)) KEEP(*guide.c.o(.rodata.Guide_Handlers)) *guide.c.o(.text* .rodata* .data* .bss* COMMON) KEEP(*nuke.c.o(.text.Nuke_*))
+           KEEP(*saveslots.c.o(.text.Svc_AnyValid .text.Svc_LoadSlot .text.Svc_WriteBackstage .text.Svc_WriteMap .text.Svu_Frame))
+           *saveslots.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
   .guidepage 0x02346040 : { KEEP(*guide_page.c.o(.text.Guide_Page)) *guide_page.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
   .text 0x0212C3D8 : { KEEP(*(.text.Qol_Frame)) KEEP(*(.text.Qol_Config*)) KEEP(*(.text.Cheat_*)) KEEP(*(.text.Fix_*)) KEEP(*(.text.Fast_*)) KEEP(*(.text.Plate_*))
             *(.text*) *(.rodata*) *(.data*) *(.bss*) *(COMMON) . = ALIGN(4); }

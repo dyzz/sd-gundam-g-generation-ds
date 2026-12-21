@@ -532,9 +532,109 @@
    "what": "bark format-processor veneer (2-byte-token un-consume fix)"
   },
   {
+   "lo": "0x0838B8",
+   "hi": "0x0838C0",
+   "what": "9存档位: Save_AnySlotValid (the title's continue test) -> Svc_AnyValid"
+  },
+  {
+   "lo": "0x084164",
+   "hi": "0x084168",
+   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards"
+  },
+  {
+   "lo": "0x084222",
+   "hi": "0x084226",
+   "what": "9存档位: Save_LoadMenu's Save_LoadSlot(row) call -> Svc_LoadSlot"
+  },
+  {
+   "lo": "0x084318",
+   "hi": "0x08431C",
+   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards"
+  },
+  {
+   "lo": "0x08432C",
+   "hi": "0x084330",
+   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards"
+  },
+  {
+   "lo": "0x08437A",
+   "hi": "0x08437E",
+   "what": "9存档位: Save_LoadMenu's Sub_Update call -> Svu_Frame"
+  },
+  {
+   "lo": "0x08447C",
+   "hi": "0x084480",
+   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards"
+  },
+  {
+   "lo": "0x084540",
+   "hi": "0x084544",
+   "what": "9存档位: Save_SaveMenu's Save_WriteBackstageSlot(row) call -> Svc_WriteBackstage"
+  },
+  {
+   "lo": "0x084550",
+   "hi": "0x084554",
+   "what": "9存档位: Save_SaveMenu's Save_WriteMapSlot(row, sub) call -> Svc_WriteMap"
+  },
+  {
+   "lo": "0x08455C",
+   "hi": "0x084560",
+   "what": "9存档位: Save_SaveMenu's Save_WriteMapSlot(row, sub) call -> Svc_WriteMap"
+  },
+  {
+   "lo": "0x084602",
+   "hi": "0x084606",
+   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards"
+  },
+  {
+   "lo": "0x084616",
+   "hi": "0x08461A",
+   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards"
+  },
+  {
+   "lo": "0x084664",
+   "hi": "0x084668",
+   "what": "9存档位: Save_SaveMenu's Sub_Update call -> Svu_Frame"
+  },
+  {
+   "lo": "0x084E82",
+   "hi": "0x084E86",
+   "what": "9存档位: SaveMenu_ReadCards' Save_ReadSlotSummaryAll call -> Svc_ReadCards"
+  },
+  {
+   "lo": "0x0858C0",
+   "hi": "0x0858C4",
+   "what": "9存档位: Save_LoadSystemRecord's Save_GetLatestBlock call -> Svc_GetLatest"
+  },
+  {
+   "lo": "0x085906",
+   "hi": "0x08590A",
+   "what": "9存档位: Save_LoadSlot's Save_GetLatestBlock call -> Svc_GetLatest"
+  },
+  {
    "lo": "0x085964",
    "hi": "0x085966",
    "what": "Save_LoadSlot keeps the own-battle-animation setting before game clear (A1)"
+  },
+  {
+   "lo": "0x08599E",
+   "hi": "0x0859A2",
+   "what": "9存档位: Save_WriteSystemRecord's Save_ListFreeBlocks call -> Svc_ListFree"
+  },
+  {
+   "lo": "0x085A12",
+   "hi": "0x085A16",
+   "what": "9存档位: Save_WriteBackstageSlot's Save_ListFreeBlocks call -> Svc_ListFree"
+  },
+  {
+   "lo": "0x085A84",
+   "hi": "0x085A88",
+   "what": "9存档位: Save_WriteMapSlot's Save_ListFreeBlocks call -> Svc_ListFree"
+  },
+  {
+   "lo": "0x085AD8",
+   "hi": "0x085D48",
+   "what": "9存档位 core (saveslots.c)"
   },
   {
    "lo": "0x08604E",

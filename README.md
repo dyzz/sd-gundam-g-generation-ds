@@ -114,6 +114,13 @@ The same in all four editions.
   (or L/R) turn the page, B closes. Names switch between light blue and pink when the speaker
   changes; for a choice, the line you picked is highlighted.
 
+**Nine save slots** (all editions)
+
+- The load and save screens hold nine slots on three pages of three: L/R or Left/Right turn the
+  page, and Up/Down past the first or last card continue on the next page. Saves of the original
+  three slots load unchanged; a game without this patch sees only slots 1–3 and may overwrite the
+  space of the others.
+
 **Cheat menu** — all off by default.
 
 ![The three cheat pages](figs/readme/en-cheats.png)
@@ -177,8 +184,8 @@ This preserves a lookup key used by some flashcart menus. R4 save compatibility
 still needs hardware testing.
 
 Simplified Chinese SHA-1 for this revision:
-* Standard image `394e160a82f7985d34fc16cadc8acf5edbf6fbb3`
-* 32 MiB padded image (`--pad32m`) `ff13987a34348381653857f9812b185c736b59a4`
+* Standard image `f00d9eba1d522e248d6c625cb8c345e692c47461`
+* 32 MiB padded image (`--pad32m`) `e51804f075906d20aaaeb9a00c67744b896ecb79`
 
 | Document | Contents |
 | --- | --- |

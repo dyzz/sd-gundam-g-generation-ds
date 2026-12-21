@@ -39,7 +39,7 @@ LLD = os.environ.get('LLD', '/opt/homebrew/bin/ld.lld')
 CAVE_LO, CAVE_HI = L.QOL_CAVE
 CAVE = 0x02000000 + CAVE_LO
 
-SOURCES = ('cheat.c', 'fastforward.c', 'nameplate.c', 'chatlog.c', 'guide.c', 'guide_page.c', 'nuke.c')
+SOURCES = ('cheat.c', 'fastforward.c', 'nameplate.c', 'chatlog.c', 'guide.c', 'guide_page.c', 'nuke.c', 'saveslots.c')
 
 LABELS = {
     'TITLE': '金手指',
@@ -239,6 +239,57 @@ GUIDE_EDITS = [
 ]
 GUIDE_TABLE = 0x17300       # MapSysMenu_Proc's literal: the handler table (JP 0x0216B8B4) -> Guide_Handlers
 
+SAVE_WHY = ('Nine save slots (user request 2026-12-21 「先做 9 位翻页版」): the save and load screens show three pages of the '
+            'original three cards (L / R or LEFT / RIGHT, or UP / DOWN past the first / last card). Logical slots 0..2 '
+            'and 4..9, the system record stays slot 3, so saves of the original game read unchanged. data/patches/qol/'
+            'saveslots.c: the core (Svc_*) over the dead original summary / scan functions 0x02085AD8..0x02085D48, the '
+            'screen (Svu_*) in pool A after the guide. All editions. ')
+SAVE_CORE = (0x85AD8, 0x85D48)  # Save_ReadSlotSummaryAll .. Save_IsValidMagic: dead once these calls are moved
+TRAMPOLINES += [
+    (0x84E82, 'Svc_ReadCards', "9存档位: SaveMenu_ReadCards' Save_ReadSlotSummaryAll call -> Svc_ReadCards",
+     SAVE_WHY + 'The three cards of the shown page, read as the original reads its three.'),
+    (0x858C0, 'Svc_GetLatest', "9存档位: Save_LoadSystemRecord's Save_GetLatestBlock call -> Svc_GetLatest",
+     SAVE_WHY + 'The block scan of ten logical slots.'),
+    (0x85906, 'Svc_GetLatest', "9存档位: Save_LoadSlot's Save_GetLatestBlock call -> Svc_GetLatest",
+     SAVE_WHY + 'The block scan of ten logical slots.'),
+] + [(off, 'Svc_ListFree', f"9存档位: {fn}'s Save_ListFreeBlocks call -> Svc_ListFree",
+      SAVE_WHY + "Every block but the newest one of each of the ten logical slots, the slot's own newest last.")
+     for off, fn in ((0x8599E, 'Save_WriteSystemRecord'), (0x85A12, 'Save_WriteBackstageSlot'),
+                     (0x85A84, 'Save_WriteMapSlot'))] + [
+    (0x84222, 'Svc_LoadSlot', "9存档位: Save_LoadMenu's Save_LoadSlot(row) call -> Svc_LoadSlot",
+     SAVE_WHY + 'The cursor row and the page become the logical slot.'),
+    (0x84540, 'Svc_WriteBackstage', "9存档位: Save_SaveMenu's Save_WriteBackstageSlot(row) call -> Svc_WriteBackstage",
+     SAVE_WHY + 'The cursor row and the page become the logical slot.'),
+] + [(off, 'Svc_WriteMap', "9存档位: Save_SaveMenu's Save_WriteMapSlot(row, sub) call -> Svc_WriteMap",
+      SAVE_WHY + 'The cursor row and the page become the logical slot.') for off in (0x84550, 0x8455C)] + [
+    (off, 'Svu_DrawCards', '9存档位: SaveMenu_DrawCards call -> Svu_DrawCards',
+     SAVE_WHY + 'Makes the replaced call, then draws the page label and, on pages 2 and 3, the number tabs 4..9.')
+    for off in (0x84164, 0x84318, 0x8432C, 0x8447C, 0x84602, 0x84616)] + [
+    (off, 'Svu_Frame', f"9存档位: {fn}'s Sub_Update call -> Svu_Frame",
+     SAVE_WHY + 'Makes the replaced call, then turns the page on L / R / LEFT / RIGHT and when UP / DOWN wrapped.')
+    for off, fn in ((0x8437A, 'Save_LoadMenu'), (0x84664, 'Save_SaveMenu'))]
+
+# the tab digits 4..9 (c34's 1..3 style, 10 rows x 8 px, palette 2: 1 the tab, e the face, d / a the edges)
+SAVE_DIGITS = [
+    ('1111dee1', '111deee1', '11aeeee1', '11eedee1', '1aea1ee1', '1ee11ee1', '1eeeeee1', '1eeeeee1', '11111ee1',
+     '11111ee1'),                                                                                  # 4
+    ('1eeeeee1', '1eeeeee1', '1ee11111', '1eededa1', '1eeeeed1', '1111dee1', '1ee11ee1', '1eeadee1', '1deeeed1',
+     '1adeeda1'),                                                                                  # 5
+    ('1adeeda1', '1deeeed1', '1eea1aa1', '1eededa1', '1eeeeed1', '1eea1ee1', '1ee11ee1', '1eeadee1', '1deeeed1',
+     '1adeeda1'),                                                                                  # 6
+    ('1eeeeee1', '1eeeeee1', '1111dee1', '1111eea1', '111dee11', '111eea11', '11aee111', '11eed111', '11eea111',
+     '11ee1111'),                                                                                  # 7
+    ('1adeeda1', '1deeeed1', '1ee11ee1', '1eeadee1', '1adeeda1', '1deeeed1', '1ee11ee1', '1eeadee1', '1deeeed1',
+     '1adeeda1'),                                                                                  # 8
+    ('1adeeda1', '1deeeed1', '1eeadee1', '1ee11ee1', '1eeadee1', '1deeeee1', '1adedee1', '1aa1aee1', '1deeeed1',
+     '1adeeda1'),                                                                                  # 9
+]
+
+
+def digit_row(art: str) -> int:
+    """8 pixels as 2-bit codes, pixel 0 in the low bits (saveslots.c Svu_Row: 0..3 = colours 1, a, d, e)"""
+    return sum('1ade'.index(c) << (2 * i) for i, c in enumerate(art))
+
 
 # (file offset, cave symbol, what, why): a Thumb literal word replaced by the cave symbol's address | 1
 LITERALS = [
@@ -256,6 +307,11 @@ LITERALS = [
 # (file offset, cave symbol, what, why): `ldr r3,[pc,#0]; bx r3; .word symbol | 1` over the start of a function
 # the cave replaces as a whole (4-byte aligned)
 JUMPS = [
+    (0x838B8, 'Svc_AnyValid',
+     "9存档位: Save_AnySlotValid (the title's continue test) -> Svc_AnyValid",
+     SAVE_WHY + "The title's continue item is lit when any of the nine save slots has a record (the original read the "
+                "three cards; a read error is still returned as it is). The rest of the replaced function is never "
+                "reached."),
     (0x2EE70, 'Fast_Dispatch',
      "快进: EventCmd_Dispatch (native command 14:xx) -> cave",
      FAST_WHY + "The commands that open a screen the player works with (14:A2, AC..AF, D6..D8) run with "
@@ -329,9 +385,15 @@ def compile_cave(tmp: Path, addrs: dict[str, int]) -> tuple[dict[str, bytes], di
     (HERE / 'strings.h').write_text(
         '/* generated by build_cave.py: label addresses in data/zh/placements/atlas_tail_labels.json */\n'
         + ''.join(f'#define I_{k} {i} /* {LABELS[k]} */\n' for i, k in enumerate(LABELS))
-        + 'static const u8* const volatile s_str[] = {\n'
-        + ''.join(f'    (const u8*)0x{addrs[k]:08X},\n' for k in LABELS) + '};\n',
+        + '#ifdef NO_LABEL_TABLE                 /* saveslots.c: the table cheat.c defines */\n'
+        + 'extern const u8* const volatile s_str[];\n#else\nconst u8* const volatile s_str[] = {\n'
+        + ''.join(f'    (const u8*)0x{addrs[k]:08X},\n' for k in LABELS) + '};\n#endif\n',
         encoding='utf-8')
+    (HERE / 'saveslots_digits.h').write_text(
+        '/* generated by build_cave.py from SAVE_DIGITS: the number tabs 4..9 of the save cards */\n'
+        'static const u16 svu_digits[6][10] = {\n'
+        + ''.join('    {' + ', '.join(f'0x{digit_row(r):04X}' for r in art) + '},\n' for art in SAVE_DIGITS)
+        + '};\n', encoding='utf-8')
     elf = tmp / 'qol.elf'
     rams = {k: getattr(L, k) for k in ('LOG_STATE_RAM', 'LOG_STATE_END', 'GUIDE_HEAD', 'GUIDE_WORK_RAM', 'GUIDE_FILE_RAM',
                                        'GUIDE_SAVE_RAM', 'GUIDE_STAGE_RAM', 'GUIDE_PROGRESS_RAM')}
@@ -346,7 +408,7 @@ def compile_cave(tmp: Path, addrs: dict[str, int]) -> tuple[dict[str, bytes], di
                         '-Werror', '-c', str(HERE / src), '-o', objs[-1]], check=True)
     subprocess.run([LLD, '-T', str(HERE / 'qol.ld'), '--gc-sections', '--fatal-warnings', *objs, '-o', str(elf)], check=True)
     parts = {}
-    for sec in ('text', 'chatlog', 'guide', 'guidepage'):
+    for sec in ('text', 'chatlog', 'guide', 'guidepage', 'savecore', 'saveui'):
         out = tmp / f'{sec}.bin'
         subprocess.run([str(LLVM / 'llvm-objcopy'), '-O', 'binary', '-j', f'.{sec}', str(elf), str(out)], check=True)
         parts[sec] = out.read_bytes()
@@ -364,7 +426,10 @@ def main() -> None:
     addrs = place_labels()
     with tempfile.TemporaryDirectory() as t:
         parts, syms = compile_cave(Path(t), addrs)
-    body, log, resident, page = (parts[k] for k in ('text', 'chatlog', 'guide', 'guidepage'))
+    body, log, resident, page, core, sui = (parts[k] for k in ('text', 'chatlog', 'guide', 'guidepage', 'savecore', 'saveui'))
+    sui_syms = {k: a for k, a in syms.items() if L.SAVE_UI_RAM <= a < L.SAVE_UI_END}
+    assert min(sui_syms.values()) == L.SAVE_UI_RAM and L.SAVE_UI_RAM + len(sui) <= L.SAVE_UI_END, hex(len(sui))
+    assert syms['Svc_ListFree'] >= 0x02000000 + SAVE_CORE[0] and SAVE_CORE[0] + len(core) <= SAVE_CORE[1], hex(len(core))
     # data symbols come without the Thumb bit; the guide's two parts by their ranges
     guide_syms = {k: a for k, a in syms.items() if L.GUIDE_CODE_RAM <= a < L.GUIDE_CODE_END}
     page_syms = {k: syms.pop(k) for k, a in list(syms.items()) if a >= L.GUIDE_FILE_RAM}
@@ -373,7 +438,8 @@ def main() -> None:
     assert syms['Qol_Frame'] == CAVE and CAVE_LO + len(body) <= CAVE_HI, (hex(len(body)), syms.get('Qol_Frame'))
     log_syms = {k: a for k, a in syms.items() if L.LOG_CODE_RAM <= a < L.LOG_CODE_END}
     assert min(log_syms.values()) == L.LOG_CODE_RAM and L.LOG_CODE_RAM + len(log) <= L.LOG_CODE_END, hex(len(log))
-    assert all(a < L.LOG_CODE_RAM for k, a in syms.items() if k not in log_syms and k not in guide_syms and a >= CAVE)
+    assert all(a < L.SAVE_UI_RAM for k, a in syms.items()
+               if k not in log_syms and k not in guide_syms and k not in sui_syms and a >= CAVE)
     for name, a in addrs.items():
         assert a.to_bytes(4, 'little') in body, f'label {name} not referenced by the cave'
     pj = ROOT / 'data/patches/code_patches.json'
@@ -445,6 +511,30 @@ def main() -> None:
     for e in entries:                     # what the English build takes back
         if int(e['file_offset'], 16) in PLATE_SITES | LOG_SITES:
             e['edition'] = 'zh'
+    ce = by_off.get(SAVE_CORE[0])
+    if ce is None:
+        ce = {'file_offset': f'0x{SAVE_CORE[0]:X}'}
+        entries.append(ce)
+    ce['old_hex'] = jp[SAVE_CORE[0]:SAVE_CORE[0] + len(core)].hex()
+    ce['new_hex'] = core.hex()
+    ce['what'] = '9存档位 core: ' + ', '.join(f'{k} (0x{a:08X})' for k, a in sorted(syms.items(), key=lambda x: x[1])
+                                            if k.startswith('Svc_') and k[4].isupper()
+                                            and a < 0x02000000 + SAVE_CORE[1])
+    ce['why'] = (SAVE_WHY + 'Linked over Save_ReadSlotSummaryAll, Save_ListFreeBlocks, Save_GetLatestBlock and '
+                 'Save_ScanBlocks (0x02085AD8..0x02085D48), whose only callers now call the replacements; holds the '
+                 'shown page and the scan results (zero-initialised).')
+    # the replaced functions' starts stand in the C++ exception-index table (function, size, action triples,
+    # 0x020AD094..): only an exception unwind reads it, and no code word points into it
+    allow = d.setdefault('_paved_ref_allowlist', {})
+    for o in range(0xB4000, 0xB4300, 4):
+        v = int.from_bytes(jp[o:o + 4], 'little')
+        if 0x02000000 + SAVE_CORE[0] <= v < 0x02000000 + SAVE_CORE[1]:
+            allow[f'0x{o:X}'] = (f'C++ exception-index entry (function 0x{v & ~1:08X}, size '
+                                 f'0x{int.from_bytes(jp[o + 4:o + 8], "little"):X}) of a save function the 9存档位 '
+                                 'core replaces: read only by an exception unwind, which the game never raises')
+    if SAVE_CORE[0] not in known:
+        regions['regions'].append({'lo': f'0x{SAVE_CORE[0]:06X}', 'hi': f'0x{SAVE_CORE[1]:06X}',
+                                   'what': '9存档位 core (saveslots.c)'})
     cave = by_off.get(CAVE_LO)
     if cave is None:
         cave = {'file_offset': f'0x{CAVE_LO:X}'}
@@ -472,6 +562,14 @@ def main() -> None:
         'state': f'0x{L.LOG_STATE_RAM:08X}..0x{L.LOG_STATE_END:08X}',
         'symbols': {k: f'0x{a:08X}' for k, a in sorted(log_syms.items(), key=lambda x: x[1]) if k[0].isupper()},
         'hex': log.hex()}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    (ROOT / 'data/patches/save_slots.json').write_text(json.dumps({
+        '_about': ('Nine save slots, screen part (data/patches/qol/saveslots.c, Svu_*), written by build_cave.py: '
+                   'utils/arm9_layout.py puts `hex` at `ram` (L.SAVE_UI_RAM, pool A between the UI string bank and the '
+                   'speaker-plate table) in the UI bank\'s boot autoload copy. The core part is the code_patches.json '
+                   'entry at 0x85AD8; the calls are the entries whose what starts with 9存档位.'),
+        'ram': f'0x{L.SAVE_UI_RAM:08X}', 'end': f'0x{L.SAVE_UI_END:08X}',
+        'symbols': {k: f'0x{a:08X}' for k, a in sorted(sui_syms.items(), key=lambda x: x[1]) if k[0].isupper()},
+        'hex': sui.hex()}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     (ROOT / 'data' / guide.CODE).write_text(json.dumps({
         '_about': ('In-game guide code, written by build_cave.py. hex: the resident part (guide.c, then nuke.c, a 金手指 hook) for `ram` '
                    '(L.GUIDE_CODE_RAM), put into the UI bank\'s boot autoload copy by utils/arm9_layout.py; its call '
@@ -484,6 +582,8 @@ def main() -> None:
         'hex': resident.hex(), 'page_hex': page.hex()}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'guide {len(resident):#x} bytes of {L.GUIDE_CODE_END - L.GUIDE_CODE_RAM:#x}, page code {len(page):#x};')
     print(f'dialogue log {len(log):#x} bytes of {L.LOG_CODE_END - L.LOG_CODE_RAM:#x};')
+    print(f'save-slot core {len(core):#x} bytes of {SAVE_CORE[1] - SAVE_CORE[0]:#x}, '
+          f'screen {len(sui):#x} bytes of {L.SAVE_UI_END - L.SAVE_UI_RAM:#x};')
     print(f'cave {len(body):#x} bytes of {CAVE_HI - CAVE_LO:#x};',
           ', '.join(f'{k}={syms[k]:#x}' for k in public))
 

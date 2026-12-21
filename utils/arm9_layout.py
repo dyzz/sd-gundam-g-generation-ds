@@ -868,8 +868,15 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     font = font_atlas.load_effective_atlas(data_dir)
     ui_ram, ui_bank = _bank_bytes(data_dir, "zh/placements/ui_names_bank.json")
     # the speaker plate's name table rides in the same autoload block (utils/speaker_plate.py)
-    if ui_ram + len(ui_bank) > L.PLATE_MAP_RAM:
-        raise ValueError("UI bank runs into the speaker-plate table")
+    if ui_ram + len(ui_bank) > L.SAVE_UI_RAM:
+        raise ValueError("UI bank runs into the save-slot screen code")
+    # the nine save slots' card drawing (data/patches/qol/saveslots.c, compiled by build_cave.py)
+    save_ui = _load(data_dir, "patches/save_slots.json")
+    save_code = bytes.fromhex(save_ui["hex"])
+    if (int(save_ui["ram"], 16) != L.SAVE_UI_RAM or L.SAVE_UI_END > L.PLATE_MAP_RAM
+            or L.SAVE_UI_RAM + len(save_code) > L.SAVE_UI_END or len(save_code) % 4):
+        raise ValueError("save-slot screen code leaves its pool A block")
+    ui_bank = ui_bank.ljust(L.SAVE_UI_RAM - ui_ram, b"\0") + save_code
     ui_bank = ui_bank.ljust(L.PLATE_MAP_RAM - ui_ram, b"\0") + speaker_plate.build(data_dir)
     # and the dialogue log's code (data/patches/qol/chatlog.c, compiled by build_cave.py)
     log = _load(data_dir, "patches/chat_log.json")

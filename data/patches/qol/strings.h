@@ -72,7 +72,10 @@
 #define I_NO 70 /* 未获得 */
 #define I_CHT 71 /* 金手指 */
 #define I_YES 72 /* 已获得 */
-static const u8* const volatile s_str[] = {
+#ifdef NO_LABEL_TABLE                 /* saveslots.c: the table cheat.c defines */
+extern const u8* const volatile s_str[];
+#else
+const u8* const volatile s_str[] = {
     (const u8*)0x0212B58A,
     (const u8*)0x0212B591,
     (const u8*)0x0212B5AA,
@@ -147,3 +150,4 @@ static const u8* const volatile s_str[] = {
     (const u8*)0x0212BE19,
     (const u8*)0x0212BE20,
 };
+#endif
