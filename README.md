@@ -37,7 +37,7 @@ All images are screenshots of the English edition running in melonDS.
 
 ### Story and the map
 
-![Story dialogue, unit commands, ID commands, START menu and stage info](figs/readme/en-map.png)
+![Story dialogue, unit commands, ID commands, START menu with the Guide, and stage info](figs/readme/en-map.png)
 
 All 101 stages are translated, with every line of the story, the briefings and the battle
 dialogue. English is set in a proportional pixel font fitted to the game's own text grid, and
@@ -45,7 +45,7 @@ every page is reflowed to the window instead of following the Japanese line brea
 
 ### Battle
 
-![Squad orders, weapon and ID select, battle quote and battle](figs/readme/en-battle.png)
+![Squad orders, weapon and ID select, battle dialogue and quotes](figs/readme/en-battle.png)
 
 Pilot, unit and weapon names use the common English names, shortened only where a box is too
 narrow. Attack quotes, cut-ins and the ID command descriptions are translated in full.
@@ -67,6 +67,12 @@ The profiles of all 274 characters and 239 units, the 54 EV scenes and the serie
 
 Kept in Japanese on purpose: the BGM titles in the sound menu, the brush-lettered attack names in
 a few battle animations, and the copyright line on the title screen.
+
+### Guide, dialogue log, saves and cheats
+
+![The in-game guide, the dialogue log, nine save slots and the three cheat pages](figs/readme/en-features.png)
+
+Added by the patch; see [Changes from the original game](#changes-from-the-original-game).
 
 ## Changes from the original game
 
@@ -122,8 +128,6 @@ The same in all four editions.
   space of the others.
 
 **Cheat menu** — all off by default.
-
-![The three cheat pages](figs/readme/en-cheats.png)
 
 Open Settings, from the base or from the map’s START menu, and press SELECT; L/R switch pages.
 
