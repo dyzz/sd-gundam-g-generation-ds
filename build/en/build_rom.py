@@ -94,6 +94,24 @@ def cave_commit() -> bytes:
     """r5 = tw, r7 = cols.  if cols < tw->count: cols = tw->count; r0 = tw->h; [sp+0xc] = r0"""
     return struct.pack("<8H", 0x8B28, 0x4287, 0xDA00, 0x1C07,   # ldrh r0,[r5,#0x18]; cmp r7,r0; bge; adds r7,r0,#0
                        0x8968, 0x9003, 0x4770, 0x46C0)          # ldrh r0,[r5,#0xa]; str r0,[sp,#0xc]; bx lr; nop
+# Text_BlitGlyphRow draws a cell in chunks of 4 px. The Simplified row clip (cave 0x11C448) drops
+# a chunk whole when its last pixel is past the row, which is right for 12 px cells at multiples
+# of 12; an English cell ends anywhere, so the last letter of a row of 214..216 px lost the
+# columns still inside it. The clip's tail jumps to a cave that shortens the chunk instead.
+CLIP_SITE, CLIP_OLD = 0x11C52C, "448a64180334a4e7"   # ldrh r4,[r0,#0x12]; adds r4,r1; adds r4,#3; b
+
+
+def cave_clip() -> bytes:
+    """entered from the row clip: r0 = tw, r1 = x in the cell, r4..r7 pushed, [sp+0x14] = n.
+    left = tw->w * 8 - (tw->penX + x);  left <= 0: return;  n = min(n, left);  draw"""
+    return struct.pack("<16H", 0x8A44, 0x1864, 0x8905, 0x00ED, 0x1B2D, 0xDD06,   # ...; subs r5,r5,r4; ble out
+                       0x9C05, 0x42A5, 0xDA00, 0x9505,      # ldr r4,[sp,#0x14]; cmp r5,r4; bge +0; str r5,[sp,#0x14]
+                       0xB087, 0x1C04, 0x4770,              # the replaced prologue: sub sp,#0x1c; adds r4,r0,#0; bx lr
+                       0xBCF0, 0xBC08, 0x4718)              # out: pop {r4-r7}; pop {r3}; bx r3
+
+
+def clip_hook(cave: int) -> bytes:
+    return struct.pack("<HHI", 0x4D00, 0x4728, cave | 1)    # ldr r5,[pc,#0]; bx r5; .word cave + 1
 # cave layout in the retired atlas tail
 CAVE1, CAVE0, LITS, TAB1 = CAVE_OFF, CAVE_OFF + 0x28, CAVE_OFF + 0x48, CAVE_OFF + 0x58
 TAB2 = TAB1 + 0xE0                        # one byte per one-byte code, then the ZH-band range
@@ -1123,6 +1141,9 @@ def build(args, held: dict[str, dict]) -> dict:
     for at, old, new in TT.sites(*turn_caves, TT.save_x(turn_px)):
         arm9.patch(at, old, new)
     cave_free = (cave_free + len(code) + 3) & ~3
+    arm9.b[cave_free:cave_free + 32] = cave_clip()
+    arm9.patch(CLIP_SITE, CLIP_OLD, clip_hook(RAM + cave_free))
+    cave_free += 32
     if cave_free > CAVE_END:
         raise SystemExit("advance tables overrun the atlas tail")
 

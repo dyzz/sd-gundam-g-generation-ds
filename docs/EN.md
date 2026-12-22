@@ -159,6 +159,14 @@ Other code patches, with the old bytes asserted:
   defending unit of a long-range battle in 2 tiles. `movs r0, #2` at 0x7ED6A is both `tw->w`
   and the code count. 8 gives 64 px for "Spread" / "Hold": the row is empty to the right,
   and the buffer is cleared for 0x300 bytes, which is 12 tiles × 2 rows.
+* **Row clip.** `Text_BlitGlyphRow` draws a cell in chunks of 4 px. The Simplified clip (cave
+  0x11C448, on the maps it admits, the story scenes' 0x0601E000 among them) dropped a chunk whole
+  when its last pixel passed the row's right edge. 12 px cells end on the edge; English cells end
+  anywhere, so a row of 214–216 px could lose the right columns of its last letter ("their way to
+  take" lost part of the e, 2026-12-22; 397 dialogue rows, 36 battle quotes, 29 event rows, 18
+  cut-ins and 2 narration rows had such an ending). The clip's tail at 0x11C52C now jumps to a
+  32-byte cave after the turn counter's, which shortens the chunk to the pixels inside the row.
+  Only the English ROM has this; the Chinese ROMs keep the Simplified clip.
 * `MsgWin_DrawText` row clamp 18 → 32 codes at 0x2BD76, 0x2BD7A, 0x2BDA2 and 0x2BDA6.
   `TextWork.codes[0x21]` holds 33. `Text_BlitGlyphRow` does not clip, so the build checks
   every row's width.
@@ -170,7 +178,8 @@ Other code patches, with the old bytes asserted:
 `paginate` fills each block anew.
 
 **Rows and pages:**
-* A row is at most 216 px (the 27-tile box) and at most 32 codes.
+* A row is at most 216 px (the 27-tile box) and at most 32 codes. A last letter whose shadow falls
+  outside its advance (the em dash, f) needs that column too (`Face.tail`).
 * A page has two rows.
 * A row may break at a space or after an em dash.
 
@@ -846,12 +855,12 @@ the first candidate that fits the title row. check_rom: `en_guide`.
 
 | gate | checks |
 |---|---|
-| `en_patches` | the advance BLs, row clamps and show-all counts are in place |
+| `en_patches` | the advance BLs, row clamps, show-all counts and the row-clip cave are in place |
 | `en_turn` | the turn counter's cave and call sites (below); reads `Turn ` + 0–9, two digits fit the three screens |
 | `en_free_slots` | every English ZH-band slot was `zh_empty` in the Simplified ROM, and every one-byte code is free (re-scanned) |
 | `en_atlas_cells` | each English slot draws its cell, and its table byte is the cell's width |
 | `en_dict` | no kept text reaches a macro entry (live set recomputed from the built ROM, never larger than the Simplified ROM's); every live entry keeps its offset and bytes; every macro reads back as its phrase; English rows reference macros only |
-| `en_dialogue_rows` | every laid-out block is in its stage file; every row, with macros expanded through the ROM's own dictionary, reads back as its laid-out text, is ≤ 216 px (by the ROM's own table) and ≤ 32 codes; ≤ 2 rows a page |
+| `en_dialogue_rows` | every laid-out block is in its stage file; every row, with macros expanded through the ROM's own dictionary, reads back as its laid-out text, is ≤ 216 px (by the ROM's own table, and every pixel its cells draw) and ≤ 32 codes; ≤ 2 rows a page |
 | `en_stage_left` | no dialogue / script edit keeps a Simplified line unless it is a `todo` entry |
 | `en_choices` | option count equals the JP's, each in `0C … 0D`, each ≤ 192 px |
 | `en_cutins` | 1dc.bin matches its offset table and size word; every English record reads back as its rows; pages fit `msg[0x40]`; records ≤ 255 B |

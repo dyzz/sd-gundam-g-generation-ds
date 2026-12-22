@@ -65,6 +65,12 @@ class Face:
     def width(self, s: str) -> int:
         return sum(self.adv(c) for c in s)
 
+    @lru_cache(maxsize=None)
+    def tail(self, ch: str) -> int:
+        """columns drawn past the advance, the shadow included: the em dash inks its whole advance"""
+        ink = max((x + 1 for r in self.ink(ch) for x, v in enumerate(r) if v), default=-1)
+        return max(0, ink + 1 - self.adv(ch))
+
     def fits_cell(self, s: str) -> bool:
         return self.width(s) <= 12
 
@@ -216,9 +222,9 @@ def line_ok(face: Face, s: str, px: int = ROW_PX, codes: int = ROW_CODES, one_by
     (a bark's weapon-name insert); a cell may not join across it, so it costs one code more"""
     if wide and wide[0] in s:
         n, r = s.count(wide[0]), s.replace(wide[0], "")
-        return (face.width(r) + n * wide[1] <= px
+        return (face.width(r) + n * wide[1] + face.tail(s[-1]) <= px
                 and (len(cells_of(face, r, one_byte)) if r else 0) + n * (wide[2] + 1) <= codes)
-    if face.width(s) > px:
+    if s and face.width(s) + face.tail(s[-1]) > px:
         return False
     if len(s) <= codes and _all_single(face, s, one_byte):
         return True                 # a cell holds at least one letter: never more cells than letters

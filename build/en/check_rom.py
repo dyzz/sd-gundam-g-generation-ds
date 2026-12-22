@@ -6,8 +6,8 @@
 
 Everything is read back from the ROM: the advance table and caves through the patched
 literals, the atlas cells, the stage files and the char-DB.
-  en_patches        the advance BLs, row clamps, show-all counts, widened fields and the commit-column
-                    cave (cols >= code count) are in place
+  en_patches        the advance BLs, row clamps, show-all counts, widened fields, the commit-column
+                    cave (cols >= code count) and the row clip that shortens a chunk are in place
   en_free_slots     every English ZH-band slot was zh_empty in the Simplified ROM, and every
                     English one-byte code is drawn by no other atlas-path text
   en_atlas_cells    every English slot holds exactly the cell its letters draw
@@ -15,7 +15,7 @@ literals, the atlas cells, the stage files and the char-DB.
                     "Turn " + 0..9 and two digits fit the three screens
   en_dialogue_rows  every English row, macros expanded through the ROM's own dictionary,
                     reads back as its laid-out text: <= 216 px by the ROM's own advance
-                    table, <= 32 codes; <= 2 rows a page; every block is in its stage file
+                    table and every drawn pixel, <= 32 codes; <= 2 rows a page; every block is in its stage file
   en_stage_left     every Simplified dialogue / script edit with a two-byte line is laid out in
                     English (or is a todo entry of data/en/stages)
   en_dict           macro entries are free (no kept text reaches them, recomputed from this
@@ -98,6 +98,7 @@ import argparse
 import json
 import struct
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -117,7 +118,7 @@ sys.path.insert(0, str(REPO / "build/en"))
 from build_rom import (ADV_SITES, ATLAS_OFF, BANKS, BOXED_SITES, COND_CODES, COND_PX, COND_TABLE, CAVE0, CAVE1, CELL,
                        BIOS, BIO_AUX, BIO_CAP, BIO_DST, POOL_B, GALLERY_PX, SYS_LISTS, PART_CAP_CODES, PART_CAP_PX, PART_NAME_CODES, PART_NAME_PX,  # noqa: E402
                        LITS, NAME_BAND, RAM, ROW_CLAMP, SHOW_ALL, STG_CAP,
-                       TOKEN_BASE, TAB2, COMMIT_SITES, WIDEN, RESULT_NONE_X, PHASE_VRAM, PHASE_VRAM_BANKS, COMBO_CODE, CHOICE_MARKS, bl, cave_commit, free_one_byte)
+                       TOKEN_BASE, TAB2, COMMIT_SITES, CLIP_SITE, WIDEN, RESULT_NONE_X, PHASE_VRAM, PHASE_VRAM_BANKS, COMBO_CODE, CHOICE_MARKS, bl, cave_clip, cave_commit, clip_hook, free_one_byte)
 import talk_block as TK  # noqa: E402
 import turn_text as TT  # noqa: E402
 from utils import talk_blocks as TB  # noqa: E402
@@ -179,6 +180,9 @@ def main(argv=None) -> int:
     for site, _old in COMMIT_SITES:
         if a[site:site + 4] != bl(RAM + site, RAM + commit_cave):
             fail("en_patches", f"commit BL at 0x{site:X}")
+    clip_at = struct.unpack_from("<I", a, CLIP_SITE + 4)[0] - 1
+    if a[CLIP_SITE:CLIP_SITE + 8] != clip_hook(clip_at) or a[clip_at - RAM:clip_at - RAM + 32] != cave_clip():
+        fail("en_patches", f"row clip at 0x{CLIP_SITE:X}")
     t2 = a[tab2 - RAM:tab2 - RAM + en_n]
     t1 = a[tab1 - RAM:tab1 - RAM + 0xE0]
     for code, ch in CHOICE_MARKS.items():
@@ -190,6 +194,21 @@ def main(argv=None) -> int:
         if code < 0xE0:
             return t1[code]
         return t2[code - en_lo] if en_lo <= code < en_lo + en_n else 12
+
+    @lru_cache(maxsize=None)
+    def inked(code: int) -> int:
+        """columns of the code's atlas cell up to its last drawn pixel (stroke or shadow)"""
+        c = a[ATLAS_OFF + code * CELL:ATLAS_OFF + (code + 1) * CELL]
+        return max((x + 1 for i, b in enumerate(c) for x in range(i % 3 * 4, i % 3 * 4 + 4)
+                    if b >> 2 * (x % 4) & 3), default=0)
+
+    def row_px(toks: list[int]) -> int:
+        """the width a font1 row needs: its advances, and every pixel its cells draw"""
+        pen = right = 0
+        for t in toks:
+            right = max(right, pen + inked(t))
+            pen += adv(t)
+        return max(pen, right)
 
     # ---- slots and cells
     res["en_free_slots"], res["en_atlas_cells"] = [], []
@@ -275,7 +294,7 @@ def main(argv=None) -> int:
                 fail("en_talk_blocks", f"{name} JP 0x{j:X}: {len(br)} rows, JP has {len(jr)}")
             for k, row in enumerate(br):
                 toks = tokens(row, dn)
-                px = sum(adv(t) for t in toks)
+                px = row_px(toks)
                 if px > TK.ROW_PX or len(toks) > T.TALK_CODES:
                     fail("en_talk_blocks", f"{name} JP 0x{j:X} row {k + 1}: {px} px, {len(toks)} codes")
     if n_talk != 175:
@@ -349,7 +368,7 @@ def main(argv=None) -> int:
             fail("en_dialogue_rows", f"{key}: {len(rows)} rows, laid out {len(want)}")
         for r, w in zip(rows, want):
             toks = tokens(r, dn, seen)
-            px = sum(adv(t) for t in toks)
+            px = row_px(toks)
             if px > px_cap or len(toks) > code_cap:
                 fail("en_dialogue_rows", f"{key}: {px} px {len(toks)} codes")
             text = "".join(cell_of.get(t, "\x00") for t in toks if t != 0x01)
@@ -401,7 +420,7 @@ def main(argv=None) -> int:
                 fail("en_cutins", f"record {g['group']}: a page overflows msg[0x40]")
             for r in p:
                 toks = tokens(r, dn, seen)
-                px = sum(adv(t) for t in toks)
+                px = row_px(toks)
                 if px > T.ROW_PX or len(toks) > T.ROW_CODES:
                     fail("en_cutins", f"record {g['group']}: {px} px {len(toks)} codes")
                 got.append("".join(cell_of.get(t, "\x00") for t in toks))
@@ -420,7 +439,7 @@ def main(argv=None) -> int:
             while a[e]:
                 e += 2 if a[e] >= 0xE0 else 1
             toks = tokens(a[i:e], dn, seen)
-            px = sum(adv(t) for t in toks)
+            px = row_px(toks)
             if px > T.DETAIL_PX or len(toks) > T.DETAIL_CODES:
                 fail("en_iddetails", f"didx {didx}: a line of {px} px / {len(toks)} codes")
             got.append("".join(cell_of.get(t, "\x00") for t in toks))
@@ -604,7 +623,7 @@ def main(argv=None) -> int:
                 segs.append([fc, sp, [text(r) for r in rows]])
             for r in rows:
                 toks = tokens(r, dn)
-                if sum(adv(t) for t in toks) > T.ROW_PX or len(toks) > T.ROW_CODES:
+                if row_px(toks) > T.ROW_PX or len(toks) > T.ROW_CODES:
                     fail("en_team", f"{site_hex}: row {text(r)!r} over {T.ROW_PX} px / {T.ROW_CODES} codes")
         if segs != want:
             fail("en_team", f"{site_hex}: reads {segs!r}, laid out {want!r}")
@@ -924,7 +943,7 @@ def main(argv=None) -> int:
                 toks.pop()
             if 1 in toks or any(1 < t < 0x16 for t in toks):
                 fail("en_events", f"{off_s}: control code inside a row")
-            px = sum(adv(t) for t in toks)            # the dialogue rule (en_dialogue_rows)
+            px = row_px(toks)            # the dialogue rule (en_dialogue_rows)
             if px > T.ROW_PX or len(toks) > T.ROW_CODES:
                 fail("en_events", f"{off_s}: a row of {px} px / {len(toks)} codes")
             got.append("".join(cell_of.get(t, "\x00") for t in toks))
@@ -957,7 +976,7 @@ def main(argv=None) -> int:
                 while rec[e]:
                     e += 2 if rec[e] >= 0xE0 else 1
                 toks = tokens(rec[j:e], dn, bseen)
-                px = sum(adv(t) for t in toks)        # the dialogue rule
+                px = row_px(toks)        # the dialogue rule
                 if px > T.BIO_PX or len(toks) > T.BIO_CODES:
                     fail("en_bios", f"{f}[{i}]: a line of {px} px / {len(toks)} codes")
                 page.append("".join(cell_of.get(t, "\x00") for t in toks))
