@@ -30,6 +30,7 @@ from import_master import Japanese, load, stage_edits  # noqa: E402
 from import_zh import Importer  # noqa: E402
 from utils import text_codec as T, text_master as M, zh_hant as Z  # noqa: E402
 
+NAME_QUOTES = str.maketrans("「」", "『』")      # the name face (renderB) has only these
 MARK = re.compile(r"([！？…、。]+)(\{01\})?")
 
 
@@ -118,6 +119,7 @@ class Corpus(Importer):
                         continue
                     if part == "name":          # breaks, blanks and … stay as they are
                         text = old if M.rough(old) == M.rough(text) else text.replace("{01}", "")
+                        text = text.translate(NAME_QUOTES)
                     elif text == self.renderb(old):
                         text = old
                     self.put("characters.json", f"{key}.ids[{k}].{part}.zh", text)

@@ -55,8 +55,8 @@
    "jp": "セラは……ボクが守る！！",
    "jp_sha256": "ba1a0e5459102803bb65989edbc2ccb2b714d3d13ffc5399a94d1713ca1c560c",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Sera... is mine to protect!!"
+   "origin": "recomp:content",
+   "text": "Sera... I'll protect her!!"
   },
   {
    "key": "cutins[record=8]",
@@ -135,16 +135,16 @@
    "jp": "この介入は……俺個人の意思だ！",
    "jp_sha256": "14996243fd292f7e25ef1378bc47b4cca18d6b9d703a8468bb3c5a5aac236c5f",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "This intervention... is my own personal decision!"
+   "origin": "recomp:content",
+   "text": "This intervention... is my decision alone!"
   },
   {
    "key": "cutins[record=18]",
    "jp": "撃たれては撃ち返し！{00}。撃ち返してはまた撃たれて！！",
    "jp_sha256": "3e161433f6893c4c7c11d6204c03d884f838d2531c572799a0a447a3541051ec",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Shot at, we shoot back!\\nShoot back, and we're shot at again!!"
+   "origin": "recomp:content",
+   "text": "We get shot, so we shoot back!\\nWe shoot back, so we get shot again!!"
   },
   {
    "key": "cutins[record=19]",
@@ -159,16 +159,16 @@
    "jp": "この介入は……俺個人の意思だ！",
    "jp_sha256": "14996243fd292f7e25ef1378bc47b4cca18d6b9d703a8468bb3c5a5aac236c5f",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "This intervention... is my own personal decision!"
+   "origin": "recomp:content",
+   "text": "This intervention... is my decision alone!"
   },
   {
    "key": "cutins[record=21]",
    "jp": "撃たれては撃ち返し！{00}。撃ち返してはまた撃たれて！！",
    "jp_sha256": "3e161433f6893c4c7c11d6204c03d884f838d2531c572799a0a447a3541051ec",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "Shot at, we shoot back!\\nShoot back, and we're shot at again!!"
+   "origin": "recomp:content",
+   "text": "We get shot, so we shoot back!\\nWe shoot back, so we get shot again!!"
   },
   {
    "key": "cutins[record=22]",
@@ -191,8 +191,8 @@
    "jp": "私を敵にするには君はまだ未熟！",
    "jp_sha256": "04024d00dab4d689b278786cf16915a701075d3ecafd5400d51289ba7495709f",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "To be my enemy, you are still too green!"
+   "origin": "recomp:content",
+   "text": "As my enemy, you're still too green!"
   },
   {
    "key": "cutins[record=25]",
@@ -215,8 +215,8 @@
    "jp": "私を敵にするには君はまだ未熟！",
    "jp_sha256": "04024d00dab4d689b278786cf16915a701075d3ecafd5400d51289ba7495709f",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "To be my enemy, you are still too green!"
+   "origin": "recomp:content",
+   "text": "As my enemy, you're still too green!"
   },
   {
    "key": "cutins[record=28]",
@@ -479,8 +479,8 @@
    "jp": "殺されるよりは殺すほうがマシってね",
    "jp_sha256": "37b57a779aed478c3de0c1d7aafa9c5ea2ca1055664781191f943c8b623bc909",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Rather than get killed, better to do the killing, y'know."
+   "origin": "recomp:content",
+   "text": "At least we're kicking butt\\ninstead of getting our butts kicked."
   },
   {
    "key": "cutins[record=61]",
@@ -511,8 +511,8 @@
    "jp": "俺たちにできることを{00}。やるだけだっ！",
    "jp_sha256": "b7019da02dc84c36659e3bca0c7d0c14924bb28a73dc5fdeac613fe1263e6864",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "We just do\\nwhat we can!"
+   "origin": "recomp:content",
+   "text": "We just do what we can!"
   },
   {
    "key": "cutins[record=65]",
@@ -527,8 +527,8 @@
    "jp": "俺たちゃ、自分で決めたように{00}。やっていくんだ！",
    "jp_sha256": "9e5b7f0d6e2ae9760922ec7b3bd68e732b463ab9da6f3d1a6f8cccd050d0c094",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Us, we're gonna do things\\nthe way we decided ourselves!"
+   "origin": "recomp:content",
+   "text": "Us, we're gonna do things\\nthe way we decided!"
   },
   {
    "key": "cutins[record=67]",
@@ -896,7 +896,7 @@
    "jp_sha256": "b37a219f4ed80a3699edd181b3b3baab359eb146f84e44a9ba30f85522e1c05d",
    "status": "draft",
    "origin": "recomp:content",
-   "text": "\"I'll protect you...\\n{01}My true feelings will protect you...!\""
+   "text": "\"I'll always protect you...\\n{01}My true feelings will protect you...!\""
   },
   {
    "key": "cutins[record=113]",
@@ -1023,8 +1023,8 @@
    "jp": "目には目、歯には歯！{00}。銃には銃で応えたい！！",
    "jp_sha256": "1268f98ddd085da56bb5602f3a09cba947847592eab10494905f46e8d3c6a2b0",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "An eye for an eye, a tooth for a tooth!\\nI would answer guns with guns!!"
+   "origin": "recomp:content",
+   "text": "An eye for an eye, a tooth for a tooth!\\nI'll answer guns with guns!!"
   },
   {
    "key": "cutins[record=129]",
@@ -1039,16 +1039,16 @@
    "jp": "月に比べて千年遅れている{00}。地球を我慢できるか！",
    "jp_sha256": "104b6f73ca2846442b773dbf867f9a0bde34a015ab90074f2df19bf8daa80983",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "How can I stand an Earth\\na thousand years behind the Moon!"
+   "origin": "recomp:content",
+   "text": "I can't stand an Earth\\na thousand years behind the Moon!"
   },
   {
    "key": "cutins[record=131]",
    "jp": "ローラはなんで{00}。私のそばにいようとしないのだ！",
    "jp_sha256": "1cceb923fad3fc9cc30c57390fadfed53141ccec33e06de9b09218ef69146c4d",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Laura, why\\nwon't you stay by my side!"
+   "origin": "recomp:content",
+   "text": "Laura, why won't you\\nstay by my side?!"
   },
   {
    "key": "cutins[record=132]",
@@ -1095,16 +1095,16 @@
    "jp": "デァッッ！{01}必殺っ！",
    "jp_sha256": "9aa57cb0eb2193349d6d4b805fa19a98f7721ce2541b890bf581a0ea527c2f0e",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Deyah!{01}Certain death!"
+   "origin": "recomp:content",
+   "text": "Deyah!{01}You're dead!"
   },
   {
    "key": "cutins[record=138]",
    "jp": "テメェェェェェェ！{01}抹殺！！",
    "jp_sha256": "8bd65f46db93a90c5030ac9e084d111588c781124c91d80f45d9624cf23facb6",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Why youuuu!{01}Obliterate!!"
+   "origin": "recomp:content",
+   "text": "Bastaaard!{01}You're terminated!!"
   },
   {
    "key": "cutins[record=139]",
@@ -1143,16 +1143,16 @@
    "jp": "行けるとこまで行ってやるさ！！{00}。デァッッ！{01}必殺っ！",
    "jp_sha256": "44fe81e33b050f9fd24e872ba24182c64f4b899798b72f5286476933c04d3fa2",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "I'll go as far as I can go!!\\nDeyah!{01}Certain death!"
+   "origin": "recomp:content",
+   "text": "I'll go as far as I can go!!\\nDeyah!{01}You're dead!"
   },
   {
    "key": "cutins[record=144]",
    "jp": "仲間に手え出すって言うならぁっ！{00}。オマエもッ！{01}瞬殺っ！",
    "jp_sha256": "d7a2055b149a4bd55a520aaebe7f80b477048678875b46a86e2c983ddf75a63d",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "If you're gonna lay a hand on my friends!\\nThen you too!{01}Instant kill!"
+   "origin": "recomp:content",
+   "text": "If you're gonna mess with my friends...\\nyou're next!{01}Instant kill!"
   },
   {
    "key": "cutins[record=145]",
@@ -1295,16 +1295,16 @@
    "jp": "ダメじゃないか！{00}。死んでなきゃぁぁぁーーっ！！",
    "jp_sha256": "5fe87b04308a55de93fac183cdb45aa96203640213f8b087067bfce3b30a2d99",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "That won't do!\\nYou've got to stay deeeead!!"
+   "origin": "recomp:content",
+   "text": "That won't do!\\nYou're supposed to be deeeead!!"
   },
   {
    "key": "cutins[record=163]",
    "jp": "さあさあ！{01}慌てておくれよ！！",
    "jp_sha256": "e2a04859563e7e21d294e4da3de200f0525c1afb1de5aa6f7b24a78532304229",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Come on, come on!{01}Go on and panic for me!!"
+   "origin": "recomp:content",
+   "text": "Come on, come on!{01}Let's see you panic!!"
   },
   {
    "key": "cutins[record=164]",
@@ -1319,8 +1319,8 @@
    "jp": "派手にドンパチ楽しもうじゃないか！",
    "jp_sha256": "a39cd54386df8643bd41ba57306e0e9331b958da3e8339ab988f681deaeab107",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Let's make it flashy and enjoy the fireworks!"
+   "origin": "recomp:content",
+   "text": "Let's have ourselves some real fireworks!"
   },
   {
    "key": "cutins[record=166]",
@@ -1335,8 +1335,8 @@
    "jp": "戻るんだ！{00}。故郷のマハルへ！",
    "jp_sha256": "befaa994e665b308685f6eec899b0c4b38a4c183620f853d9bfc279ebd9c3396",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "I'm going back!\\nHome, to Mahal!"
+   "origin": "recomp:content",
+   "text": "We're going back!\\nHome, to Mahal!"
   },
   {
    "key": "cutins[record=168]",
@@ -1383,8 +1383,8 @@
    "jp": "戻るんだ！{00}。故郷のマハルへ！",
    "jp_sha256": "befaa994e665b308685f6eec899b0c4b38a4c183620f853d9bfc279ebd9c3396",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "I'm going back!\\nHome, to Mahal!"
+   "origin": "recomp:content",
+   "text": "We're going back!\\nHome, to Mahal!"
   },
   {
    "key": "cutins[record=174]",
@@ -1407,8 +1407,8 @@
    "jp": "無様だな！{00}。こんなところでオサラバとはな！",
    "jp_sha256": "1a661dbd451d2c9227dac164040a04a0f61070378e9a3291a2780ee3c922cfb9",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Pathetic!\\nWho'd have thought we'd say goodbye here!"
+   "origin": "recomp:content",
+   "text": "Pathetic!\\nSo this is where we say goodbye!"
   },
   {
    "key": "cutins[record=177]",
@@ -1423,8 +1423,8 @@
    "jp": "オレは死んでいった者たちにかわって{00}。怨念返しするだけなんだ！",
    "jp_sha256": "a46d4c4f635f51fa2499d634de67f2f655f2d7ae352f26c5af45143c05a82b3d",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "On behalf of everyone who died,\\nI'm just paying back their grudges!"
+   "origin": "recomp:content",
+   "text": "For everyone who's died,\\nI'm just settling the score!"
   },
   {
    "key": "cutins[record=179]",
@@ -1543,8 +1543,8 @@
    "jp": "オレは一人だけで{00}。戦ってるんじゃない！",
    "jp_sha256": "5cf9115ba67a6e1be3ba9d6938d4ef52bb93177b26ad716e4a81da7e6b427514",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "I'm not\\nfighting alone!"
+   "origin": "recomp:content",
+   "text": "I'm not fighting alone!"
   },
   {
    "key": "cutins[record=194]",
@@ -1671,8 +1671,8 @@
    "jp": "人は変わっていくものだ……{00}。だからこそ、やり直すこともできる",
    "jp_sha256": "7a1586257e166605b80268e51197556e5f16e7a27ab6daf507e132d859356cb9",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "People change...\\nAnd that is exactly why they can start over"
+   "origin": "recomp:content",
+   "text": "People change...\\nAnd that is exactly why they can start over."
   },
   {
    "key": "cutins[record=210]",
@@ -1871,16 +1871,16 @@
    "jp": "俺は間違いなく身勝手な人の独善に対し{00}。みんなの意思を背負って戦っている！",
    "jp_sha256": "94ca91886e4c228e37b8f5789b0c335592e2192f2e31a4949b6c76e661651491",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Make no mistake: against the self-righteousness of selfish people,\\nI'm fighting with everyone's will on my shoulders!"
+   "origin": "recomp:content",
+   "text": "You bet I'm fighting selfish, self-righteous people,\\nwith everyone's will on my shoulders!"
   },
   {
    "key": "cutins[record=235]",
    "jp": "憎しみを生むもの……{00}。憎しみを育てる血を吐き出せっ！",
    "jp_sha256": "84afefe8c3d9d2b4772a455a0134a09e00696a983496a41eac974ef5cd31e9ef",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "The thing that gives birth to hatred...\\nSpit out the blood that nurtures hatred!"
+   "origin": "recomp:content",
+   "text": "The thing that breeds hatred...\\nSpit out the blood that feeds hatred!"
   },
   {
    "key": "cutins[record=236]",
@@ -1911,8 +1911,8 @@
    "jp": "祖国のためなんてカッコはつけねえ！{00}。オレは、オレの誇りのために戦う！",
    "jp_sha256": "30b7e0f8dd953a2569fcc75ca055e31c6a82c1a4df01e395a44b2c0ab8a261ed",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "I won't put on airs about fighting for the homeland!\\nMe, I fight for my pride!"
+   "origin": "recomp:content",
+   "text": "I won't act like it's for my country!\\nMe, I fight for my pride!"
   },
   {
    "key": "cutins[record=240]",
@@ -1935,8 +1935,8 @@
    "jp": "祖国のためなんてカッコはつけねえ！{00}。オレは、オレの誇りのために戦う！",
    "jp_sha256": "30b7e0f8dd953a2569fcc75ca055e31c6a82c1a4df01e395a44b2c0ab8a261ed",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "I won't put on airs about fighting for the homeland!\\nMe, I fight for my pride!"
+   "origin": "recomp:content",
+   "text": "I won't act like it's for my country!\\nMe, I fight for my pride!"
   },
   {
    "key": "cutins[record=243]",
@@ -2023,8 +2023,8 @@
    "jp": "マツナガの家名にかけて……{00}。この戦い、負けるわけにはいかない！",
    "jp_sha256": "22c64090a6d0f86d641fa475b13c890217389e57fb9736b9baba7f1b8e87be49",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "On the name of the Matsunaga family...\\nThis is one battle I cannot lose!"
+   "origin": "recomp:content",
+   "text": "On the Matsunaga name...\\nThis is one battle I cannot lose!"
   },
   {
    "key": "cutins[record=254]",
@@ -2047,8 +2047,8 @@
    "jp": "このターンXに戦いを挑むとは……{00}。全力で応えねばならんようだな！",
    "jp_sha256": "d81924c95fb87df2bfe7cb3c2a1d68222cd8f10bb012388c431bf8c30ab1a0f2",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "To challenge this Turn X...\\nIt seems I must answer with everything I have!"
+   "origin": "recomp:content",
+   "text": "You dare challenge this Turn X...\\nIt seems I must answer with everything I have!"
   },
   {
    "key": "cutins[record=257]",
@@ -2095,8 +2095,8 @@
    "jp": "古きものの全てが{00}。悪しきものではないでしょうに！",
    "jp_sha256": "d7aafa0edc1fb5777222192b7ab4630a5464d33e301d5881987eb46cd6f73d97",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Not everything old\\nis evil, surely!"
+   "origin": "recomp:content",
+   "text": "Surely not everything old\\nis evil!"
   },
   {
    "key": "cutins[record=263]",
@@ -2127,8 +2127,8 @@
    "jp": "美意識を気取った体裁は必要ない！{00}。これは戦争なのだ！",
    "jp_sha256": "e1f45add6fe34f5a053f07f7e3dbbec8e94f3a4a8f1664d9f6d298ef32064d7d",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "There's no need for appearances dressed up as aesthetics!\\nThis is war!"
+   "origin": "recomp:content",
+   "text": "There's no need for refined appearances!\\nThis is war!"
   },
   {
    "key": "cutins[record=267]",
@@ -2159,8 +2159,8 @@
    "jp": "どこまでも生き抜いてみせる！！{00}。誰よりも厳しく、戦士としてな！",
    "jp_sha256": "9e610a22a02995bbf4d72fd49d1700a766921be82939a0ccc2d5da20bda89c43",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "I will go on living, to the very end!!\\nMore harshly than anyone—as a warrior!"
+   "origin": "recomp:content",
+   "text": "I am going to live till the bitter end!!\\nI will live the hard life of a warrior!"
   },
   {
    "key": "cutins[record=271]",
@@ -2183,16 +2183,16 @@
    "jp": "どこまでも生き抜いてみせる！！{00}。誰よりも厳しく、戦士としてな！",
    "jp_sha256": "9e610a22a02995bbf4d72fd49d1700a766921be82939a0ccc2d5da20bda89c43",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "I will go on living, to the very end!!\\nMore harshly than anyone—as a warrior!"
+   "origin": "recomp:content",
+   "text": "I am going to live till the bitter end!!\\nI will live the hard life of a warrior!"
   },
   {
    "key": "cutins[record=274]",
    "jp": "私の読みが正しかったな！{00}。こんな私でも少しは役立つという事だ！",
    "jp_sha256": "164a514acaa5f333996480934d33608dc95f46531dd7a346d9b23cf5a77b7ec1",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "It seems I read this correctly!\\nEven someone like me can be of some use!"
+   "origin": "recomp:content",
+   "text": "So I read it right!\\nEven someone like me can be of some use!"
   },
   {
    "key": "cutins[record=275]",
@@ -2207,8 +2207,8 @@
    "jp": "おとなしく棺桶で眠っているわけには{00}。いかんのでな！",
    "jp_sha256": "cb482c1092686777c672bf7aefbaf109831b90a66044839b6a5603f8440f77c9",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "I can't just lie quietly\\nsleeping in my coffin, you see!"
+   "origin": "recomp:content",
+   "text": "I can hardly lie quietly\\nin my coffin, you see!"
   },
   {
    "key": "cutins[record=277]",
@@ -2223,8 +2223,8 @@
    "jp": "美意識を気取った体裁は必要ない！{00}。これは戦争なのだ！",
    "jp_sha256": "e1f45add6fe34f5a053f07f7e3dbbec8e94f3a4a8f1664d9f6d298ef32064d7d",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "There's no need for appearances dressed up as aesthetics!\\nThis is war!"
+   "origin": "recomp:content",
+   "text": "There's no need for refined appearances!\\nThis is war!"
   },
   {
    "key": "cutins[record=279]",
@@ -2255,8 +2255,8 @@
    "jp": "おとなしく棺桶で眠っているわけには{00}。いかんのでな！",
    "jp_sha256": "cb482c1092686777c672bf7aefbaf109831b90a66044839b6a5603f8440f77c9",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "I can't just lie quietly\\nsleeping in my coffin, you see!"
+   "origin": "recomp:content",
+   "text": "I can hardly lie quietly\\nin my coffin, you see!"
   },
   {
    "key": "cutins[record=283]",
@@ -2615,8 +2615,8 @@
    "jp": "アナタに……力を",
    "jp_sha256": "903253c661de26e4fb7def34329a8c4145ff450f01683bd2e6adc0076b0397ea",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "I give you... power."
+   "origin": "recomp:content",
+   "text": "I will give you... power."
   },
   {
    "key": "cutins[record=328]",
@@ -2695,8 +2695,8 @@
    "jp": "俺は軍人だ…ザビ家の伝統を創る軍人だ{00}。……死にはせん！",
    "jp_sha256": "9169c2c6cd6c61d351302e447be8de918a82f3e701b25be7ed541d78574276a5",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "I'm a soldier... a soldier who builds the Zabi family's tradition.\\n...I will not die!"
+   "origin": "recomp:content",
+   "text": "I'm a soldier... a soldier building the\\nZabi tradition. ...I will not die!"
   },
   {
    "key": "cutins[record=338]",
@@ -2911,8 +2911,8 @@
    "jp": "さあ、行こう……ターンXよ{00}。敗北を得るための戦いへ……",
    "jp_sha256": "f1bc5b130e2e8a6241de471e3778456724ef41e5706053bf2a607bec58e0bac9",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Now, let us go... Turn X,\\nto a battle to gain defeat..."
+   "origin": "recomp:content",
+   "text": "Now, let us go... Turn X,\\nto the battle where we win our defeat..."
   },
   {
    "key": "cutins[record=365]",
@@ -2951,8 +2951,8 @@
    "jp": "確かに終わるさ……{00}。敵であるものを全て滅ぼせばな……",
    "jp_sha256": "b4b35af9d49450999883013982d35eba31fd9c019b6077f511c9aea105749f42",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "It will end, certainly...\\nonce everything that is our enemy is destroyed..."
+   "origin": "recomp:content",
+   "text": "Oh, it will end all right...\\nonce every last enemy is destroyed..."
   },
   {
    "key": "cutins[record=370]",
@@ -2967,16 +2967,16 @@
    "jp": "貴方はここで死すべき人だ……！",
    "jp_sha256": "a8c176c137ce7a154b5e040369b34f2cf61dd166d15d4eb7c61c8be5900e60b3",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "You are a man who should die here...!"
+   "origin": "recomp:content",
+   "text": "You deserve to die right here...!"
   },
   {
    "key": "cutins[record=372]",
    "jp": "確かに終わるさ……{00}。敵であるものを全て滅ぼせばな……",
    "jp_sha256": "b4b35af9d49450999883013982d35eba31fd9c019b6077f511c9aea105749f42",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "It will end, certainly...\\nonce everything that is our enemy is destroyed..."
+   "origin": "recomp:content",
+   "text": "Oh, it will end all right...\\nonce every last enemy is destroyed..."
   },
   {
    "key": "cutins[record=373]",
@@ -3039,8 +3039,8 @@
    "jp": "ダメなのよ！{01}言葉だけじゃ！",
    "jp_sha256": "141d4a41773a95fbb54cdbb6db65758788a16012fe8fe634cf528fe7f1188eff",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "It's no good!{01}Not with words alone!"
+   "origin": "recomp:content",
+   "text": "It's no good!{01}Words alone aren't enough!"
   },
   {
    "key": "cutins[record=381]",
@@ -3055,8 +3055,8 @@
    "jp": "こんなところで朽ち果てる{00}。己の身を呪うがいい！",
    "jp_sha256": "3c131f9be7745a657929091b289f035af9b7b89bafcb197d2664c7da53f15545",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Rot away in a place like this\\nand curse your own fate!"
+   "origin": "recomp:content",
+   "text": "You'll rot away in a place like this.\\nCurse your own fate!"
   },
   {
    "key": "cutins[record=383]",
@@ -3079,8 +3079,8 @@
    "jp": "こんなところで朽ち果てる{00}。己の身を呪うがいい！",
    "jp_sha256": "3c131f9be7745a657929091b289f035af9b7b89bafcb197d2664c7da53f15545",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "Rot away in a place like this\\nand curse your own fate!"
+   "origin": "recomp:content",
+   "text": "You'll rot away in a place like this.\\nCurse your own fate!"
   },
   {
    "key": "cutins[record=386]",
@@ -3111,16 +3111,16 @@
    "jp": "肉体があるから……やれるのさ！",
    "jp_sha256": "17a8305c676600d04f65d3680d8f72b5cabcfed34d7b06ac61207f590465eca8",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "It's because we have bodies... that we can do this!"
+   "origin": "recomp:content",
+   "text": "It's because I have a body...\\nthat I can do this!"
   },
   {
    "key": "cutins[record=390]",
    "jp": "地球の愚かな人間を{00}。許すわけにはいかないのだ！",
    "jp_sha256": "28bcb8a9953c460619aef28b5e78545acdb823216643b08cfda274e2a0de75fa",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "The foolish people of Earth\\ncannot be forgiven!"
+   "origin": "recomp:content",
+   "text": "I cannot forgive\\nthe foolish people of Earth!"
   },
   {
    "key": "cutins[record=391]",
@@ -3135,16 +3135,16 @@
    "jp": "肉体があるから……やれるのさ！",
    "jp_sha256": "17a8305c676600d04f65d3680d8f72b5cabcfed34d7b06ac61207f590465eca8",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "It's because we have bodies... that we can do this!"
+   "origin": "recomp:content",
+   "text": "It's because I have a body...\\nthat I can do this!"
   },
   {
    "key": "cutins[record=393]",
    "jp": "地球の愚かな人間を{00}。許すわけにはいかないのだ！",
    "jp_sha256": "28bcb8a9953c460619aef28b5e78545acdb823216643b08cfda274e2a0de75fa",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "The foolish people of Earth\\ncannot be forgiven!"
+   "origin": "recomp:content",
+   "text": "I cannot forgive\\nthe foolish people of Earth!"
   },
   {
    "key": "cutins[record=394]",
@@ -3159,8 +3159,8 @@
    "jp": "ダメなのよ！{01}言葉だけじゃ！",
    "jp_sha256": "141d4a41773a95fbb54cdbb6db65758788a16012fe8fe634cf528fe7f1188eff",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "It's no good!{01}Not with words alone!"
+   "origin": "recomp:content",
+   "text": "It's no good!{01}Words alone aren't enough!"
   },
   {
    "key": "cutins[record=396]",
@@ -3175,8 +3175,8 @@
    "jp": "こんなところで朽ち果てる{00}。己の身を呪うがいい！",
    "jp_sha256": "3c131f9be7745a657929091b289f035af9b7b89bafcb197d2664c7da53f15545",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "Rot away in a place like this\\nand curse your own fate!"
+   "origin": "recomp:content",
+   "text": "You'll rot away in a place like this.\\nCurse your own fate!"
   },
   {
    "key": "cutins[record=398]",
@@ -3215,16 +3215,16 @@
    "jp": "人は生きる限り一人だよ……！！",
    "jp_sha256": "0483fe2fb627cb4c9f5ba5efd8ba3f51253f8ec09802bfa5774afa751d6d6dd2",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "As long as people live, they are alone...!!"
+   "origin": "recomp:content",
+   "text": "People are alone as long as they live...!!"
   },
   {
    "key": "cutins[record=403]",
    "jp": "私一人で……全て沈めてみせる！",
    "jp_sha256": "14e63cf64094bf42757dc501c4c16400aa87ac4763354ac851adf793eb512788",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "By myself... I'll sink them all!"
+   "origin": "recomp:content",
+   "text": "All by myself... I'll sink them all!"
   },
   {
    "key": "cutins[record=404]",
@@ -3248,7 +3248,7 @@
    "jp_sha256": "9ef781aa700f57e8b76e4f0c68380ba834bff85eb8ca3411b2182d481ff5b186",
    "status": "draft",
    "origin": "recomp:content",
-   "text": "I want to beat Amuro... I do too!"
+   "text": "I want to beat Amuro...\\nEven I do!"
   },
   {
    "key": "cutins[record=407]",
@@ -3256,7 +3256,7 @@
    "jp_sha256": "8b470f8b534b638cd9e80ce3745210b1358beada8489a540a0b4fb4c67a5e143",
    "status": "draft",
    "origin": "recomp:content",
-   "text": "In a place like this...\\nI won't die alone and lonely!!"
+   "text": "In a place like this...?\\nLike hell I'll die all alone!!"
   },
   {
    "key": "cutins[record=408]",
@@ -3287,8 +3287,8 @@
    "jp": "こんなのは当たった内には入らない！",
    "jp_sha256": "571361af1706f44e589323f86f7f4ade024bdcb4dd92dcdf1ace5cce95ca48b9",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Something like this doesn't count as a hit!"
+   "origin": "recomp:content",
+   "text": "A shot like that\\ndoesn't count as a hit!"
   },
   {
    "key": "cutins[record=412]",
@@ -3375,16 +3375,16 @@
    "jp": "今、ここにある世界を信じてみろ！！",
    "jp_sha256": "de80dcdd26dae6142a2231262490ea662790b798388669a1df4e28cb3894a806",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Try believing in the world that is here, right now!!"
+   "origin": "recomp:content",
+   "text": "Believe in the world we live in today!!"
   },
   {
    "key": "cutins[record=423]",
    "jp": "強者など、どこにもいない！{00}。人類全てが弱者なんだ！！",
    "jp_sha256": "425f052c6c87dc842259662d838dccc0fb6264ff1500295ada42c7c49e514cd3",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "There are no strong ones anywhere!\\nAll of humanity is weak!!"
+   "origin": "recomp:content",
+   "text": "Nobody is strong!\\nAll of humanity is weak!!"
   },
   {
    "key": "cutins[record=424]",
@@ -3479,8 +3479,8 @@
    "jp": "カミーユをいじめるなら{00}。私が許さないっ！",
    "jp_sha256": "b77e6a5c0fa545d398fe2891186340ee2007967c0e41faeac0c911d8c3e6640d",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "If you pick on Kamille,\\nI won't forgive you!"
+   "origin": "recomp:content",
+   "text": "If you pick on Kamille,\\nI'll never forgive you!"
   },
   {
    "key": "cutins[record=436]",
@@ -3568,7 +3568,7 @@
    "jp_sha256": "8676e26fa6935c511de9844dcf95415530d76c95ba7ed02824013eac36afdfcd",
    "status": "draft",
    "origin": "recomp:content",
-   "text": "I keep telling you... everything you people do\\nis just plain happy-go-lucky!!"
+   "text": "I keep telling you... everything you do\\nis just plain clueless!!"
   },
   {
    "key": "cutins[record=447]",
@@ -3591,8 +3591,8 @@
    "jp": "一人じゃないみたいなんだ…私…",
    "jp_sha256": "41eb1f8ac91484460d7b88e144bf574b4286d2107e3f3daa0aa186d62d7f6cbb",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "It's like I'm not alone anymore... Me..."
+   "origin": "recomp:content",
+   "text": "It's like... I'm not alone anymore..."
   },
   {
    "key": "cutins[record=450]",
@@ -3727,16 +3727,16 @@
    "jp": "なんと無防備な！{00}。的にしてくださいと言っている！？",
    "jp_sha256": "72b5c06bdf519857cd7ff2d125fd94267f2e7db8059c3ca1ab798f6c77afa964",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "How defenseless!\\nAre you asking me to use you for target practice?!"
+   "origin": "recomp:content",
+   "text": "How defenseless!\\nAre you asking to be target practice?!"
   },
   {
    "key": "cutins[record=467]",
    "jp": "前ばかり見てるからだ、ボケナス！",
    "jp_sha256": "d9d8c44c287abb4409bfe4f151263934cc9e73525b7892916304471742fe9855",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "That's what you get for only looking ahead, you dimwit!"
+   "origin": "recomp:content",
+   "text": "That's what you get for only\\nlooking ahead, you dimwit!"
   },
   {
    "key": "cutins[record=468]",
@@ -3831,32 +3831,32 @@
    "jp": "本艦が降伏……{00}。復隊する事はありません！",
    "jp_sha256": "22b2f6e0b053d890857c1b3688110a3c7b4f87c5f1d66e61942cf4a89642079b",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "This ship will not surrender...\\nnor will it rejoin the fleet!"
+   "origin": "recomp:content",
+   "text": "No surrender,\\nno return to the military!"
   },
   {
    "key": "cutins[record=480]",
    "jp": "乱暴でもなんでも！{00}。……戦争をしているんです！",
    "jp_sha256": "62ec8ce996ed992e13f6d071b40fbff15f60ec6167086d2940c7585c5c9ff142",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Rough or not, I don't care!\\n...We're fighting a war!"
+   "origin": "recomp:content",
+   "text": "Call it rough if you like!\\n...We're fighting a war!"
   },
   {
    "key": "cutins[record=481]",
    "jp": "小さくとも強い火は消えぬと……{00}。私たちは信じています",
    "jp_sha256": "62744bee538448f7123b77d20bd28655a5b75962195c125f17f753d7e7b87615",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "A small but strong flame will never die...\\nThat is what we believe."
+   "origin": "recomp:content",
+   "text": "That light may be small, but it burns\\nbrightly. We believe in it."
   },
   {
    "key": "cutins[record=482]",
    "jp": "本艦が降伏……{00}。復隊する事はありません！",
    "jp_sha256": "22b2f6e0b053d890857c1b3688110a3c7b4f87c5f1d66e61942cf4a89642079b",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "This ship will not surrender...\\nnor will it rejoin the fleet!"
+   "origin": "recomp:content",
+   "text": "No surrender,\\nno return to the military!"
   },
   {
    "key": "cutins[record=483]",
@@ -3871,16 +3871,16 @@
    "jp": "小さくとも強い火は消えぬと……{00}。私たちは信じています",
    "jp_sha256": "62744bee538448f7123b77d20bd28655a5b75962195c125f17f753d7e7b87615",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "A small but strong flame will never die...\\nThat is what we believe."
+   "origin": "recomp:content",
+   "text": "That light may be small, but it burns\\nbrightly. We believe in it."
   },
   {
    "key": "cutins[record=485]",
    "jp": "『守るから……私の本当の想いが{00}。{01}アナタを守るから……！』",
    "jp_sha256": "b838acb0492ba674ed14c2ec1054d670ddf409d137b0971d67902518016a8912",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "\"I'll protect you... My true feelings\\n{01}will protect you...!\""
+   "origin": "recomp:content",
+   "text": "\"I'll always protect you...\\n{01}My true feelings will protect you...!\""
   },
   {
    "key": "cutins[record=486]",
@@ -3943,8 +3943,8 @@
    "jp": "戦わなきゃ守れねえから戦うんだ！",
    "jp_sha256": "32652b12f68317708aeb112f02ae1dfc09637536be82b409d5dd840fc29a6ed5",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "If we don't fight, we can't protect anyone—so we fight!"
+   "origin": "recomp:content",
+   "text": "We fight because unless we fight,\\nwe can't protect anyone!"
   },
   {
    "key": "cutins[record=494]",
@@ -3975,16 +3975,16 @@
    "jp": "敵だと言うのならば、私を撃ちますか？",
    "jp_sha256": "670bde02aba8506cda25e7542f22bcccad9a922e073d69e69041743d1778445c",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "If you say I am your enemy, will you shoot me?"
+   "origin": "recomp:content",
+   "text": "If I am to be your enemy,\\nwill you shoot me?"
   },
   {
    "key": "cutins[record=498]",
    "jp": "思いだけでも、力だけでも{00}。できないことがあります……だから",
    "jp_sha256": "04c410c1e2d587a0b14e887b70042942e1ce40bbb49d966b4db6c4d1cb31b6e6",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "With will alone, or with strength alone,\\nthere are things that cannot be done... And so—"
+   "origin": "recomp:content",
+   "text": "Neither will alone nor strength alone\\nwill be enough... That's why."
   },
   {
    "key": "cutins[record=499]",
@@ -3999,16 +3999,16 @@
    "jp": "どうかこの果てない争いの連鎖を{00}。……断ち切る力を！",
    "jp_sha256": "4f8bf3a827245fab1ac23e1a9f391babf469a58137ce035462054e16d748e804",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "This endless chain of conflict—please, grant us\\n...the power to break it!"
+   "origin": "recomp:content",
+   "text": "This endless chain of conflict... Please,\\ngrant us the power to break it!"
   },
   {
    "key": "cutins[record=501]",
    "jp": "帰って来てくださいね……ここへ{00}。……私の元へ",
    "jp_sha256": "4b7001f5e9ac4c575ae787612203a8b1c3153f4427bcf5ccb1dcc140a13e78cb",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Please come back... to this place,\\n...to me."
+   "origin": "recomp:content",
+   "text": "Please come back... here.\\n...Back to me."
   },
   {
    "key": "cutins[record=502]",
@@ -4103,8 +4103,8 @@
    "jp": "こんな私たちでも{00}。見習ってくれればありがたい",
    "jp_sha256": "0c24c5a125e87d1857e433a5f45daa0dd4c3ad90741182cf887cd68552847f08",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Even from the likes of us,\\nI'd be grateful if you learned something"
+   "origin": "recomp:content",
+   "text": "Even the likes of us...\\nI'd be grateful if you learned from us"
   },
   {
    "key": "cutins[record=514]",
@@ -4167,16 +4167,16 @@
    "jp": "思想とか信念じゃない…ぎりぎりの所に{00}。いないと生きている気がしないのよ！",
    "jp_sha256": "4cdea10b00017d5a337e14be1cb4817e0023e91b232bdad6fed796cb7364635a",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "It's not ideology or conviction... Unless I'm on the very edge,\\nI don't feel like I'm alive!"
+   "origin": "recomp:content",
+   "text": "It's not ideology or conviction...\\nI only feel alive when I'm on the edge!"
   },
   {
    "key": "cutins[record=522]",
    "jp": "アタシにはアタシというものがあるわ{00}。アナタに関心をもってもらいたくないの",
    "jp_sha256": "5530469e1ea2c7d8d599c2c96d2d320370a299560e20f9790a890517c9def0e2",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "I have a self of my own.\\nI don't want your concern"
+   "origin": "recomp:content",
+   "text": "I'm my own person.\\nI don't want your concern"
   },
   {
    "key": "cutins[record=523]",
@@ -4215,16 +4215,16 @@
    "jp": "かまわん！{01}全てを破壊せよ！！",
    "jp_sha256": "b398dadfa810cee74d4598bfc7bf945f116c99ef478ea50a7a46a4cff0e0a415",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Never mind that!{01}Destroy everything!!"
+   "origin": "recomp:content",
+   "text": "I don't care!{01}Destroy everything!!"
   },
   {
    "key": "cutins[record=528]",
    "jp": "正しいのだ……おまえのその行為は{00}。そして、私のこの行為もまた正しいのだ",
    "jp_sha256": "765fc97f798c5277924e282f5817c80947aed98a88940bac8679c927be2f1b03",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "What you did... is right.\\nAnd what I am doing now is right as well"
+   "origin": "recomp:content",
+   "text": "What you did... is right.\\nAnd what I am doing now is right as well."
   },
   {
    "key": "cutins[record=529]",
@@ -4271,8 +4271,8 @@
    "jp": "人々の心を動かすのは{00}。勝者ではないのです……",
    "jp_sha256": "e3e03cf31079c75ba896c9ed60512e6fdf334002fefd4b45539d763f6dfa644c",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "What moves people's hearts\\nis not the victor..."
+   "origin": "recomp:content",
+   "text": "It is not the victor\\nwho moves the hearts of the people..."
   },
   {
    "key": "cutins[record=535]",
@@ -4327,8 +4327,8 @@
    "jp": "ホワイトドールのご加護は無いのか！？{00}。……動けーっ！",
    "jp_sha256": "972332a177779b711f88b0ed4815124e413ee5fcf69faa7643d3c279865a01d5",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Is there no divine protection from the White Doll?!\\n...Move!"
+   "origin": "recomp:content",
+   "text": "Won't the White Doll protect me?!\\n...Mooove!"
   },
   {
    "key": "cutins[record=542]",
@@ -4343,8 +4343,8 @@
    "jp": "人の命を大事にしない人とは{00}。誰とでも戦います！",
    "jp_sha256": "d155c7736eab0f4d7f8fb331ff134bb0e931d0cf91386702c1ea6fda5336be98",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "If they don't value human life,\\nI'll fight anyone!"
+   "origin": "recomp:content",
+   "text": "I'll fight anyone\\nwho doesn't value human life!"
   },
   {
    "key": "cutins[record=544]",
@@ -4367,8 +4367,8 @@
    "jp": "人の英知が造ったものなら……{00}。人を救ってみせろおーっ！",
    "jp_sha256": "00200e8e0eef7f3c6897770b3b2a7c861b6664c0322eee9d3edc27de8d8b98b8",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "If you were made by human wisdom...\\nthen show me you can save people!"
+   "origin": "recomp:content",
+   "text": "If you were made by human wisdom...\\nthen show me you can save people!!"
   },
   {
    "key": "cutins[record=547]",
@@ -4391,8 +4391,8 @@
    "jp": "まだ、戦争がしたいのか！？{00}。あんた達は！",
    "jp_sha256": "e33ab4c09fccc30bb732a8aab1a975c7df8506050801ca951657a6c58f77bebb",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "You still want a war?!\\nYou people!"
+   "origin": "recomp:content",
+   "text": "You still want another war?!\\nYou people!"
   },
   {
    "key": "cutins[record=550]",
@@ -4407,16 +4407,16 @@
    "jp": "そんな好き勝手……させるもんか！！",
    "jp_sha256": "abd6f6f67c75b03653250dd488d53af267258a685e6df36baa566c40095150a5",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "I won't let you... do as you please like that!!"
+   "origin": "recomp:content",
+   "text": "I won't... let you do as you please!!"
   },
   {
    "key": "cutins[record=552]",
    "jp": "まだ、戦争がしたいのか！？{00}。あんた達は！",
    "jp_sha256": "e33ab4c09fccc30bb732a8aab1a975c7df8506050801ca951657a6c58f77bebb",
    "status": "draft",
-   "origin": "same-jp",
-   "text": "You still want a war?!\\nYou people!"
+   "origin": "recomp:content",
+   "text": "You still want another war?!\\nYou people!"
   },
   {
    "key": "cutins[record=553]",
@@ -4431,8 +4431,8 @@
    "jp": "格好悪いってんじゃねえ！？{00}。そーいうの！",
    "jp_sha256": "e4c6aaf526f63997004ff36d3cdca96482ebb5754e879e83706ea57cc55b313a",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Isn't that just lame?!\\nThat kind of thing!"
+   "origin": "recomp:content",
+   "text": "Isn't that just lame?!\\nActing like that!"
   },
   {
    "key": "cutins[record=555]",
@@ -4447,8 +4447,8 @@
    "jp": "浮かれてるバカの演出……じゃねーの？",
    "jp_sha256": "50b57c4983c4a0e62821c3838b1bd7b22c58f41d7aa73f541d5e6dfb4770d8e4",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "A giddy idiot's showboating... isn't it?"
+   "origin": "recomp:content",
+   "text": "Some giddy idiot's idea of a show... right?"
   },
   {
    "key": "cutins[record=557]",
@@ -4495,16 +4495,16 @@
    "jp": "おふざけでない！{00}。全く問題にならない！",
    "jp_sha256": "0d25dda6bec320b339942d662be2628f71a22ebfef2201e909037efb49e072be",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Don't be absurd!\\nThat is out of the question!"
+   "origin": "recomp:content",
+   "text": "Don't be absurd!\\nThat isn't even worth considering!"
   },
   {
    "key": "cutins[record=563]",
    "jp": "意外と……甘いようで",
    "jp_sha256": "e69170203fb8297be5fd637e3b5de41afd3e65b81e23045f9669c05eada65d47",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Surprisingly... soft, I see"
+   "origin": "recomp:content",
+   "text": "You're softer... than I expected"
   },
   {
    "key": "cutins[record=564]",
@@ -4751,8 +4751,8 @@
    "jp": "使ってみせましょう……{00}。私のこの力を、みなのために",
    "jp_sha256": "02eb376850ddf3fd5ae5db5e4a9cf61203107b59d847f36feacf9afd90821bfb",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "I will show you how I use it...\\nthis power of mine, for everyone's sake"
+   "origin": "recomp:content",
+   "text": "I shall put it to use...\\nthis power of mine, for everyone's sake"
   },
   {
    "key": "cutins[record=595]",
@@ -4815,8 +4815,8 @@
    "jp": "トチ狂ってお友達にでも{00}。なりに来たのかい！？",
    "jp_sha256": "60c6811386644d49168838524334bc2822c200b71b6f6e494266181a04a0ae9e",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Did you lose your mind\\nand come to make friends!?"
+   "origin": "recomp:content",
+   "text": "Did you lose your mind\\nand come to make friends?!"
   },
   {
    "key": "cutins[record=603]",
@@ -5055,8 +5055,8 @@
    "jp": "戦いに汚いきれいはない！{00}。これは戦争なのだよ！",
    "jp_sha256": "5609813b8970d17c691951e7634e71ec1fb5f7c5df44d8a73402e4b55146de9a",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "There's no dirty or clean in a fight!\\nThis is war!"
+   "origin": "recomp:content",
+   "text": "There's no such thing as fighting dirty!\\nThis is war!"
   },
   {
    "key": "cutins[record=633]",
@@ -5079,8 +5079,8 @@
    "jp": "地球などーーいらぬと言っておる！",
    "jp_sha256": "091943f2465a50f8a46da516bf2f2fa46cb843ffdf99301a1d215d90aeec8a23",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "The Earth—I said I don't need it!"
+   "origin": "recomp:content",
+   "text": "Earth? I said I don't need it!"
   },
   {
    "key": "cutins[record=636]",
@@ -5103,8 +5103,8 @@
    "jp": "貴様には内から湧き上がる{00}。衝動は判るまい！",
    "jp_sha256": "cb5587fe1083d49d27bd767e72901012e49724a62b6843b00746b4f5ed2af12b",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "You could never understand\\nthe urge surging up from within!"
+   "origin": "recomp:content",
+   "text": "You could never understand\\nthis urge welling up from within me!"
   },
   {
    "key": "cutins[record=639]",
@@ -5223,8 +5223,8 @@
    "jp": "相まみえる相手がいて{00}。むざむざ矛を収められるか！",
    "jp_sha256": "d789b2b5e4af1599d4db880e7cad9b8526af71641aaf6dd46983ba23e20f474a",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "With a foe to cross blades with,\\nhow can I meekly lay down my arms!"
+   "origin": "recomp:content",
+   "text": "With a foe to cross blades with,\\nhow can I just lay down my arms?!"
   },
   {
    "key": "cutins[record=654]",
@@ -5232,7 +5232,7 @@
    "jp_sha256": "c0c8f59ff8539573ebec946881f443e612c118b378994f9f19c5240526cbb53f",
    "status": "draft",
    "origin": "recomp:content",
-   "text": "The Mahiroo Corps' Big Dipper formation—\\nthink you can take it!?"
+   "text": "The Mahiroo Corps' Big Dipper Formation—\\nthink you can take it?!"
   },
   {
    "key": "cutins[record=655]",
@@ -5247,8 +5247,8 @@
    "jp": "俺は本気なんだよ……わかる！？",
    "jp_sha256": "3e5660c49fdd8b6408866022447032ed4ed3b34f14a364067e2ba227f75e354c",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "I'm serious, you know... got that!?"
+   "origin": "recomp:content",
+   "text": "I'm serious, you know... got that?!"
   },
   {
    "key": "cutins[record=657]",
@@ -5335,8 +5335,8 @@
    "jp": "ティターンズに逆らうことの{00}。無意味さを教えてやる！",
    "jp_sha256": "99f3ac589ed005d4b18307dacf0391e2068943f7fdafd214fc7563053824867a",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "I'll teach you how meaningless it is\\nto defy the Titans!"
+   "origin": "recomp:content",
+   "text": "I'll teach you how pointless it is\\nto defy the Titans!"
   },
   {
    "key": "cutins[record=668]",
@@ -5351,8 +5351,8 @@
    "jp": "私がティターンズそのものなのだ！{00}。負けるわけがない！！",
    "jp_sha256": "5cce3df706f51c750ba34a6d63ad481ee8fe7aff9f5b7b222f613f5623efe90f",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "I am the Titans themselves!\\nI cannot lose!!"
+   "origin": "recomp:content",
+   "text": "I am the Titans!\\nI cannot lose!!"
   },
   {
    "key": "cutins[record=670]",
@@ -5367,16 +5367,16 @@
    "jp": "生の感情丸出しで戦うなど……{00}。これでは人に品性を求めるなど絶望的だ",
    "jp_sha256": "b6809e8aa342c05a4d52aec60e2605cb1775de31d85a40e13fd9dab746a07f90",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Fighting with your raw emotions bared...\\nIt's hopeless to expect decency from people like this"
+   "origin": "recomp:content",
+   "text": "With your raw emotions bared in battle...\\nit's hopeless to expect decency of people"
   },
   {
    "key": "cutins[record=672]",
    "jp": "そういうことだ……すまないな",
    "jp_sha256": "c0ad8ef29fa8ac4460f9ca4f41dc73b17feed662128c2dd2a631bc5e452da15d",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "That's how it is... forgive me"
+   "origin": "recomp:content",
+   "text": "That's how it is... my apologies"
   },
   {
    "key": "cutins[record=673]",
@@ -5391,8 +5391,8 @@
    "jp": "『戦いにきれい汚いはない！』",
    "jp_sha256": "e4f26463f769220ddd1c7de21d2f5f8aa846b08232e7f9f74a54b38da50609b0",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "\"There's no clean or dirty in a fight!\""
+   "origin": "recomp:content",
+   "text": "\"There's no fair or foul in battle!\""
   },
   {
    "key": "cutins[record=675]",
@@ -5431,8 +5431,8 @@
    "jp": "悪に悪の報いが……！{00}。罪には罪の報いが下されるのだ！",
    "jp_sha256": "30a79bf0c307da54dfb3dea232f21ff55bd54a3cd084f29592d38b595c8169af",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Evil reaps evil's reward...!\\nAnd sin shall meet sin's punishment!"
+   "origin": "recomp:content",
+   "text": "Evil reaps evil's reward...!\\nAnd sin shall be repaid in kind!"
   },
   {
    "key": "cutins[record=680]",
@@ -5519,16 +5519,16 @@
    "jp": "まだ、子供の間合いだな！",
    "jp_sha256": "52ed0e096ecb1ce154d9579ca5f8b5cd0d3e12e89925f61e3706df8c1e3b6f78",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "You still fight at a kid's range!"
+   "origin": "recomp:content",
+   "text": "Your sense of range is still a kid's!"
   },
   {
    "key": "cutins[record=691]",
    "jp": "気持ちはわかるが、無理だね！",
    "jp_sha256": "b1fdd79e00c8defbe079111d4b5534a16a63df9d475cdde7336c14763c32fa92",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "I know how you feel, but it's no use!"
+   "origin": "recomp:content",
+   "text": "I know how you feel, but no chance!"
   },
   {
    "key": "cutins[record=692]",
@@ -5543,32 +5543,32 @@
    "jp": "いい男になれる素質はあるんだよ{00}。……あんたには",
    "jp_sha256": "d118ff1d8cdf1e183cb8963580f4869104aea27b33b6dc76e6f57513f5e2ce07",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "You've got the makings of a good man\\n...you do"
+   "origin": "recomp:content",
+   "text": "You've got the makings of a good man\\n...you really do"
   },
   {
    "key": "cutins[record=694]",
    "jp": "ここで見過ごさば、その代価……{00}。我らの命で払わねばならなくなる",
    "jp_sha256": "6d42edb7c3acba28ae56d2fa4721eeb80b2c4b03df124c65559ee793043ef920",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "If we let this pass, the price...\\nwill have to be paid with our lives"
+   "origin": "recomp:content",
+   "text": "If we let this slip now,\\nwe'll have to pay for it with our lives."
   },
   {
    "key": "cutins[record=695]",
    "jp": "この辺で消えてくれると{00}。嬉しいんだがね？",
    "jp_sha256": "b1b349809fdf683fd8ce508dcabe771e5c66d6fa97a52a8ddee347078bbe4081",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "If you'd just disappear about now,\\nI'd be delighted, you know?"
+   "origin": "recomp:content",
+   "text": "I'd be quite pleased\\nif you'd vanish right about now."
   },
   {
    "key": "cutins[record=696]",
    "jp": "戦場では命など安いものだ{00}。……一瞬で失われる",
    "jp_sha256": "13244face278a4620a9fb13dc05ad66cd21606beb7d9feb745ec568b3a1d00da",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Life is cheap on the battlefield\\n...gone in an instant"
+   "origin": "recomp:content",
+   "text": "Life is cheap on the battlefield...\\nGone in an instant."
   },
   {
    "key": "cutins[record=697]",
@@ -5591,8 +5591,8 @@
    "jp": "これが人の夢！{01}人の望み！{00}。人の業！",
    "jp_sha256": "849129ac0f3c0a1b58123a64941ebc80226d8b8e6308e0534d5c281849a8866f",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "This is the dream of man!{01}The desire of man!\\nThe karma of man!"
+   "origin": "recomp:content",
+   "text": "This is mankind's dream!{01}Mankind's desire!\\nMankind's destiny!"
   },
   {
    "key": "cutins[record=700]",
@@ -5727,8 +5727,8 @@
    "jp": "あの忌々しいヤツら！{00}。一機残らず叩き落すンだよっ！！",
    "jp_sha256": "a31a897789bc5db1b62baf07e57ed363a385598d65f21f9dbf8397ed0002495e",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Those damned pests!\\nEvery last one of them, shoot them down!!"
+   "origin": "recomp:content",
+   "text": "Those damned pests!\\nShoot down every last one of them!!"
   },
   {
    "key": "cutins[record=717]",
@@ -5752,7 +5752,7 @@
    "jp_sha256": "921e052dc7793d249de5df5dfef3df737d7d2b729ae2f6d5b750e19aea295fa2",
    "status": "draft",
    "origin": "recomp:content",
-   "text": "Hurry up and fire, and hurry up and end\\nthis war... if you please"
+   "text": "Hurry up and fire, and get\\nthis war over with... please"
   },
   {
    "key": "cutins[record=720]",
@@ -5887,8 +5887,8 @@
    "jp": "人類の未来を案じるから戦うんだ！",
    "jp_sha256": "03462983a4302448d1497785475f43dd1c1b4385203a74a2c8008e74e863fac0",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "The future of mankind is why we fight!"
+   "origin": "recomp:content",
+   "text": "We fight because we care about\\nthe future of mankind!"
   },
   {
    "key": "cutins[record=737]",
@@ -5943,8 +5943,8 @@
    "jp": "作戦はEマイナーだ！",
    "jp_sha256": "8c4f1cb9cafdd9b4345f03ceb95522b98f1f9de4fe4d895b98fe3d4f351e394f",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "The operation is E minor!"
+   "origin": "recomp:content",
+   "text": "Battle plan: E minor!"
   },
   {
    "key": "cutins[record=744]",
@@ -5959,8 +5959,8 @@
    "jp": "市民兵ごときが勝てると思うな！",
    "jp_sha256": "e9459c780455418e7ca9a3667e01cb70a7d3e49931953778d141484f8e7e67b6",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Mere militia! Don't think you can win!"
+   "origin": "recomp:content",
+   "text": "Don't think mere militia can win!"
   },
   {
    "key": "cutins[record=746]",
@@ -5991,8 +5991,8 @@
    "jp": "カマイタチの陣で肉薄する！",
    "jp_sha256": "22736dc05f2480d1223ab6ec149761d417fb3dddb10a6cfc3382d3d98be6423c",
    "status": "draft",
-   "origin": "recomp:work",
-   "text": "Close in with the Kamaitachi formation!"
+   "origin": "recomp:content",
+   "text": "Close in with the Kamaitachi Formation!"
   },
   {
    "key": "cutins[record=750]",

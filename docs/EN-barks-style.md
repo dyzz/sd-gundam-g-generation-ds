@@ -31,7 +31,7 @@ English line. Every id in the batch must be present, with a non-empty string.
 - Keep the emotional punctuation of the Japanese:
   - `……` becomes `...`
   - `！！` becomes `!!`
-  - `！？` becomes `!?`
+  - `！？` becomes `?!`, as in the dialogue
   - a stutter becomes `I-I...`
   - a drawn-out yell may become `Take thiiis!`
 - Use ASCII only:
