@@ -52,12 +52,13 @@ from desmume.controls import Keys, keymask  # noqa: E402
 from desmume.emulator import DeSmuME  # noqa: E402
 
 TEST_DIR = Path(__file__).resolve().parents[1]
-GOLDEN = TEST_DIR / "golden"
 
 CAVE = 0x0211C1FC
 # the clamp chain is entered by BL from 0x1359A / 0x134AE: the clamped width
 # is in r0 at these return sites
 CLAMP_RETURN_SITES = (0x0201359E, 0x020134B2)
+
+EV_FLAGS = 0x0227D3C4       # harness.EV_FLAGS (g_EventData)
 
 BOTTOM = (0, 192, 256, 384)
 # ID page (top screen): panel detail regions, rows 0xd..0x15 -> y 104..176.
@@ -97,17 +98,6 @@ def text_ink(img, box):
     return n
 
 
-def template_mae(frame, template, box):
-    import numpy as np
-    f = np.asarray(frame.convert("L"), dtype=float)
-    t = np.asarray(template.convert("L"), dtype=float)
-    l, tp, r, b = box
-    crop = f[tp:b, l:r]
-    if crop.shape != t.shape:
-        return 999.0
-    return float(abs(crop - t).mean())
-
-
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("rom", type=Path)
@@ -115,9 +105,6 @@ def main() -> int:
     args = ap.parse_args()
     out = args.out or Path(tempfile.mkdtemp(prefix="battle-info-pages-"))
     out.mkdir(parents=True, exist_ok=True)
-
-    from PIL import Image
-    join_tmpl = Image.open(GOLDEN / "join_choice_template.png")
 
     emu = DeSmuME()
     emu.volume_set(0)
@@ -156,12 +143,11 @@ def main() -> int:
     press(emu, "A", settle=150)
     press(emu, "A", settle=150)
     joined = deploy = False
-    box = (5, 149, 200, 191)
     for i in range(500):
         press(emu, "A", settle=30)
         frame = emu.screenshot()
-        if not joined and template_mae(frame, join_tmpl, box) < 11.0:
-            cycles(emu, 40)
+        if not joined and mem.read_long(EV_FLAGS) & 8:      # a choice is on screen
+            cycles(emu, 180)               # until both options are typed
             press(emu, "A", settle=50)     # option 1
             joined = True
             continue

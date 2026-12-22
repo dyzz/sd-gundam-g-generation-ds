@@ -73,8 +73,6 @@ def main():
         emu.kill()
         return 2
 
-    tmpl = hz.load_gray(hz.GOLDEN / "join_choice_template.png")
-    choice_box = (5, 168, 200, 210)
     prev = None
     still = 0
     worst = 0
@@ -88,15 +86,14 @@ def main():
             if not emu.shot(p):
                 continue
             g = hz.load_gray(p)
-            if not joined and hz.template_mae(g, tmpl, choice_box) < 11.0:
-                emu.wait(0.5)
-                emu.key("DOWN", pause=0.5)
-                emu.key("A", pause=0.6)
+            if not joined and hz.answer_join(emu, out, "step"):
                 joined = True
                 hz.log(f"JOIN choice answered at step {i}")
             if prev is not None:
                 d = hz.frame_delta(g, prev)
-                if d < 0.5:
+                # a short line fading in on black moves the average less than 0.5
+                # (_STG00's opening: 0.48) but hundreds of pixels; a blinking page cursor < 100
+                if d < 0.5 and int((abs(g - prev) > 24).sum()) < 150:
                     still += 1
                     if still > worst:
                         worst, worst_at = still, i

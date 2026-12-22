@@ -51,7 +51,7 @@ THE STAGE-WARP CHEAT (how it was found, and why it is exactly this)
 
 Per stage: load the popup savestate → poke the descriptor redirect → press A
 (Load) → verify the BackStage buffer is the target record's CARD → release the
-poke → 進撃 → grind A through the intro/briefing (answering the ally-JOIN choice)
+poke → 進撃 → grind A through the intro/briefing (option 1 of any choice)
 until the bottom-screen luma rises above ~95 (the deploy/battle map, as
 harness.grind_to_deploy detects) → dump 0x0232C800 to record the `_STG` the
 battle actually runs.
@@ -275,8 +275,8 @@ class FreezeWatch:
 def grind_stage(emu: hz.Emulator, out: Path, tag: str, steps: int,
                 still_limit: int):
     """Press A through the intro/briefing until the deploy/battle map
-    (bottom-screen luma > MAP_LUMA).  Answers the ally-JOIN choice (option 2)
-    via the golden template.
+    (bottom-screen luma > MAP_LUMA).  The A presses take option 1 of
+    any choice, which leads to the map too.
 
     Returns (verdict, reached_step, longest_still_run, black):
       "PASS"      reached the deploy/battle map.
@@ -287,25 +287,13 @@ def grind_stage(emu: hz.Emulator, out: Path, tag: str, steps: int,
                   hard freeze, and is reported UNREACHED by the caller).
       "UNREACHED" budget exhausted with frames still changing.
     """
-    join_tmpl = hz.load_gray(hz.GOLDEN / "join_choice_template.png")
-    join_box = (5, 168, 200, 210)
     watch = FreezeWatch(still_limit)
-    joined = False
     for i in range(steps):
         emu.key("A", pause=0.5)
         p = out / f"{tag}_{i:03d}.png"
         if not emu.shot(p):
             continue
         g = hz.load_gray(p)
-        # ally-JOIN choice box → take option 2 (matches harness.grind_to_deploy)
-        if not joined and hz.template_mae(g, join_tmpl, join_box) < 11.0:
-            emu.wait(0.5)
-            emu.key("DOWN", hold_ms=140, pause=0.5)
-            emu.key("A", hold_ms=250, pause=0.6)
-            joined = True
-            hz.log(f"[{tag}] JOIN choice answered at step {i}")
-            watch.reset()
-            continue
         # reached the deploy/battle map? (bottom screen bright, as
         # harness.grind_to_deploy detects).  A few-step guard avoids the bright
         # BackStage frame that can linger for one capture right after 進撃.

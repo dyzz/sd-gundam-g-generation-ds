@@ -23,12 +23,16 @@ freeze with two oracles:
                    spin 0xFFFF0104 (or the filesystem/memcpy abort cluster)
                    == frozen.  Skipped gracefully if the stub is busy.
 
-Run it 3x for a shipping verdict (the freeze was non-deterministic).
+Run it 3x for a shipping verdict (the freeze was non-deterministic), with
+different --delay values on the mds backend.
 
 Options:
   --display N     X display (default auto)
   --gdb-port N    ARM9 gdb stub port (default 3333; must match the melonDS
                   config the harness writes)
+  --delay N       wait N extra frames on the title first (default 0): the mds
+                  backend is deterministic, so repeat runs need different values
+                  to draw different random numbers
   --min-still S   still seconds that count as FREEZE (default 4.0)
 
 Exit 0 = combat played through the cut-ins (CLEAN); 1 = FREEZE; 2 = the grind
@@ -161,6 +165,7 @@ def main():
     ap.add_argument("rom")
     ap.add_argument("--display", type=int, default=None)
     ap.add_argument("--gdb-port", type=int, default=3333)
+    ap.add_argument("--delay", type=int, default=0)
     ap.add_argument("--min-still", type=float, default=4.0)
     a = ap.parse_args()
     rom = Path(a.rom).resolve()
@@ -182,10 +187,15 @@ def main():
             print("input preflight failed: the environment is not accepting game input — "
                   "no ROM verdict (exit 3)", file=sys.stderr)
             return 3
+        emu.wait(a.delay / 60)
         emu.key("A", hold_ms=250, pause=2.0)   # confirm はじめから on the menu
         hz.log(f"New Game confirmed; waiting ~{hz.INTRO_CRAWL_S}s intro crawl …")
         emu.wait(hz.INTRO_CRAWL_S)
-        deploy = hz.grind_to_deploy(emu, out, tag="g")
+        try:
+            deploy = hz.grind_to_deploy(emu, out, tag="g")
+        except hz.JoinError as e:
+            print(e, file=sys.stderr)
+            deploy = None
         if deploy is None:
             print("could not reach the deploy map (navigation flake) — rerun", file=sys.stderr)
             return 2

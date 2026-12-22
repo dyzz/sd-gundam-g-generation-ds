@@ -882,29 +882,48 @@ def start_new_game(emu: Emulator, out: Path | None = None):
     emu.wait(INTRO_CRAWL_S)
 
 
+# g_EventData, the running event script's state (fixed RAM, the same in every edition)
+EV_FLAGS = 0x0227D3C4       # u32; bit 3: a choice is on screen
+EV_CHOICE = 0x0227D3CE      # u8: the answer to the last choice, 0 = first option
+
+
+class JoinError(RuntimeError):
+    """The first stage's choice did not take the wanted option (navigation, not a ROM verdict)."""
+
+
+def answer_join(emu: Emulator, out: Path, tag: str = "grind", second: bool = True) -> bool:
+    """If the first stage's one choice (command from the ship / go out in an MS) is on
+    screen, take option 2 (Char's own squad, the one the combat tests use) or 1 and
+    return True; else return False.  Read from the event state in RAM, not from the
+    picture: a golden crop of the box went stale with every wording or plate change."""
+    ram = Path(out) / f"{tag}_ram.bin"
+    if not int.from_bytes(emu.ram_dump(EV_FLAGS, 4, ram), "little") & 8:
+        return False
+    emu.wait(3.0)                           # keys are ignored until both options are typed
+    if second:
+        emu.key("DOWN", pause=0.5)
+    emu.shot(Path(out) / f"{tag}_join.png")
+    emu.key("A", hold_ms=250, pause=0.6)
+    if emu.ram_dump(EV_CHOICE, 1, ram)[0] != int(second):   # written when the choice is confirmed
+        raise JoinError(f"JOIN choice: option {1 + second} was not taken")
+    return True
+
+
 def grind_to_deploy(emu: Emulator, out: Path, max_steps: int = 400,
                     join_second_option: bool = True, tag: str = "grind"):
     """Advance the (long, scripted) first-stage intro with A presses until the
-    deploy map (bottom-screen luma > 95).  On the ally-JOIN choice box (detected
-    with test/golden/join_choice_template.png) picks option 2 when asked (the
-    squad the combat tests use).  Returns the deploy frame path or None."""
-    tmpl = load_gray(GOLDEN / "join_choice_template.png")
-    box = (5, 168, 200, 210)
+    deploy map (bottom-screen luma > 95), answering the choice (answer_join).
+    Returns the deploy frame path or None."""
     joined = False
     for i in range(max_steps):
         emu.key("A", pause=0.45)
         p = out / f"{tag}_{i:03d}.png"
         emu.shot(p)
-        g = load_gray(p)
-        if not joined and template_mae(g, tmpl, box) < 11.0:
-            emu.wait(0.6)
-            if join_second_option:
-                emu.key("DOWN", pause=0.5)
-            emu.key("A", pause=0.6)
+        if not joined and answer_join(emu, out, tag, join_second_option):
             joined = True
             log(f"JOIN choice answered at step {i}")
             continue
-        if joined and mean_luma(g, BOTTOM_SCREEN) > 95.0:
+        if joined and mean_luma(load_gray(p), BOTTOM_SCREEN) > 95.0:
             log(f"deploy map reached at step {i}")
             return p
     log("deploy map NOT reached within the step budget")
