@@ -55,6 +55,24 @@ class ZhHantCorporaTest(unittest.TestCase):
             self.assertEqual(int(cave["string_refs"]["P24"], 16), home)
             self.assertEqual(bytes.fromhex(cave["new_hex"]).count(home.to_bytes(4, "little")), 1)
 
+    def test_alias_tokens_leave_pixels_alone(self):
+        """resolve_aliases re-aims text tokens; the same byte pair in a picture is pixels."""
+        spec = importlib.util.spec_from_file_location("zh_hant_build_rom", REPO / "build/zh_hant/build_rom.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        from utils import text_codec as T
+        old, new = T.encode_slot(2300).hex(), T.encode_slot(2301).hex()
+        with tempfile.TemporaryDirectory() as tmp:
+            zh = Path(tmp) / "data/zh"
+            zh.mkdir(parents=True)
+            (zh / "text.json").write_text(json.dumps({"payload_hex": old}), encoding="utf-8")
+            (zh / "picture.json").write_text(json.dumps(
+                {"format": "graphics", "regions": [{"offset": "0x0", "zh_hex": old}]}), encoding="utf-8")
+            self.assertEqual(module.resolve_aliases(Path(tmp), {2300: 2301}), 1)
+            read = lambda name: json.loads((zh / name).read_text(encoding="utf-8"))
+            self.assertEqual(read("text.json")["payload_hex"], new)
+            self.assertEqual(read("picture.json")["regions"][0]["zh_hex"], old)
+
     def test_drawn_briefing_strings_are_not_corpus_text(self):
         """A pool-B string an event line draws is laid out from event_text: no entry of its own."""
         from utils import text_codec as T

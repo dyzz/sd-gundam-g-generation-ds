@@ -232,6 +232,8 @@ def resolve_aliases(work: Path, promoted: dict[int, int]) -> int:
         if path.relative_to(work / "data/zh").as_posix().startswith(("stages/", "event_text.json")):
             continue        # laid out in this table; script bytes and pointers are not tokens
         doc = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(doc, dict) and doc.get("format") == "graphics":
+            continue        # pixels: a byte pair may look like a token (444.bin, SE模式)
         before = count
         fix(doc)
         if count != before:
