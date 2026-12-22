@@ -169,15 +169,13 @@ for _base, _speed, _choice, _key, _wait in (('map events', 0x2BB8A, 0x2BC1C, 0x2
     ]
 
 
-PLATE_WHY = ('Speaker plate of the story dialogue in the 12x12 dialogue font (user request 2026-12-17 「人名我们也回归'
-             '原来的大字，加宽那个条，只改中文」「只在剧情对话这里」): 9 characters of 12 px on a 14-cell plate. '
+PLATE_WHY = ('Speaker plate of the story dialogue and the battle quotes in the 12x12 dialogue font (user request 2026-12-17 「人名我们也回归'
+             '原来的大字，加宽那个条，只改中文」；战斗台词 2026-12-22 「改成大字」): 9 characters of 12 px on a 14-cell plate. '
              'Chinese editions only; build/en/build_rom.py restores the JP plate. ')
 PLATE = [
     (0x2BDCC, 'Plate_CommitName', "对白名牌: MsgWin_DrawText's TextWork_CommitMain(&name) call -> cave",
      PLATE_WHY + "The window draws the name in the 8 px font on a 10-cell surface as before; the cave draws the same "
      "name again from the atlas cells of the table at L.PLATE_MAP_RAM and sends a 14-cell surface to OBJ VRAM."),
-    (0x6573A, 'Plate_OpenQuote', "对白名牌: BtlLine_ShowTalk's Talk_Open call -> cave",
-     PLATE_WHY + "Battle quotes share the window; the cave marks them so that their plate stays as it was."),
 ] + [(off, 'Plate_DrawFrame', f"对白名牌: {where} plate frame BgMap_CopyRectAttr call -> cave",
       PLATE_WHY + "The cave makes the replaced call, then moves the frame's right edge 4 cells to the right.")
      for off, where in ((0x2BB7C, 'Talk_Open'), (0x2C034, 'window style 6'), (0x2C1CE, 'window style 3'),

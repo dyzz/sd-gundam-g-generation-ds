@@ -1,5 +1,5 @@
-/* Speaker plate of the story dialogue window in the 12x12 dialogue font, 14 cells wide (JP: 8x16 font, 10 cells).
-   Every other screen, battle quotes included, keeps the 8 px names, so the name stays one string in the renderB table; Plate_CommitName turns
+/* Speaker plate of the dialogue window (story dialogue and battle quotes) in the 12x12 dialogue font, 14 cells wide (JP: 8x16 font, 10 cells).
+   Every other screen keeps the 8 px names, so the name stays one string in the renderB table; Plate_CommitName turns
    its cells into atlas cells with the map utils/speaker_plate.py builds at L.PLATE_MAP_RAM. The Chinese editions
    only: the English build puts the JP plate back (code_patches.json entries with "edition": "zh"). */
 typedef unsigned char u8;
@@ -20,7 +20,6 @@ typedef struct TextWork {
 
 void Text_DrawCodes(TextWork* tw);
 void TextWork_CommitMain(TextWork* tw);
-void Talk_Open(void);
 void Win_SetRect(s32 win, s32 x1, s32 y1, s32 x2, s32 y2);
 void BgMap_CopyRectAttr(u16* map, s32 x, s32 y, void* screen, s32 z, s32 chr, s32 pal);
 
@@ -32,20 +31,9 @@ extern volatile u16 g_EventSpeaker;     /* g_EventData.speaker */
 #define DOT     0xDB                    /* the renderB cell of the middle dot */
 #define PEN_Y   3                       /* 12 px ink on the rows of the JP 8x16 ink */
 
-/* set while BtlLine_ShowTalk shows a battle quote: its plate keeps the JP look (8 px name, 10-cell plate) */
-static u8 s_Quote;
-
-/* replaces `bl Talk_Open` in BtlLine_ShowTalk, the one way the battle quotes reach the story dialogue's window
-   (the dialogue played in battle cutscenes comes through BtlTalk_Open) */
-void Plate_OpenQuote(void) {
-    s_Quote = 1;
-    Talk_Open();
-    s_Quote = 0;
-}
-
 /* replaces `bl TextWork_CommitMain(&name)` in MsgWin_DrawText: the name has been parsed into tw->codes (padded with
-   cell 0 to 10) and drawn in font 0; draw it again on a surface as wide as the name sprite, in font 1 unless it is a
-   battle quote, and send that instead */
+   cell 0 to 10) and drawn in font 0; draw it again in font 1 on a surface as wide as the name sprite and send that
+   instead */
 void Plate_CommitName(TextWork* tw) {
     u32 surface[PLATE_W * 2 * 8];
     volatile u32* p = surface;
@@ -58,11 +46,7 @@ void Plate_CommitName(TextWork* tw) {
     tw->buf = (u8*)surface;
     tw->w = PLATE_W;
     tw->penX = tw->penY = 0;
-    if (!g_EventSpeaker)
-        ;
-    else if (s_Quote)
-        Text_DrawCodes(tw);
-    else {
+    if (g_EventSpeaker) {
         full = tw->codes[9];            /* 10 characters (two of them dots) only fit with narrow dots */
         tw->flags |= 1;
         tw->penY = PEN_Y;
@@ -86,8 +70,6 @@ void Plate_CommitName(TextWork* tw) {
 void Plate_DrawFrame(u16* map, s32 x, s32 y, void* screen, s32 z, s32 chr, s32 pal) {
     s32 r, i;
     BgMap_CopyRectAttr(map, x, y, screen, z, chr, pal);
-    if (s_Quote)
-        return;
     Win_SetRect(1, 0xC, 0x8A, 0x65 + (PLATE_W - JP_W) * 8, 0x98);
     map += y * 32 + x + JP_W;
     for (r = 0; r < 2; r++, map += 32) {

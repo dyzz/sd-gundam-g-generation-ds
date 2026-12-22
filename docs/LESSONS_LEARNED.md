@@ -250,8 +250,8 @@ Guard: a uniformity detector (no label mixes atlas-CJK and renderB-CJK) + vision
   together again (both create sites, body base, both cursor literals, all SEVEN frame
   copies — the v1.x widen wrapped only two, so window styles 1/2/3 and the battle
   module drew a short frame), and the frame cave sets WIN1 itself instead of four
-  immediates.  Battle quotes share the window: the hook on `BtlLine_ShowTalk` keeps
-  them JP.  Mind the module names: the battle quotes go through `Talk_Open`, the
+  immediates.  Battle quotes share the window: a hook on `BtlLine_ShowTalk` kept them
+  JP until 2026-12-22 (owner: 「改成大字」); without it they get the same plate.  Mind the module names: the battle quotes go through `Talk_Open`, the
   battle cutscene dialogue through `BtlTalk_Open`.
 
 ### A14. Narrow glyph advance = advance patch + ink-left-of-advance repaint, in ALL width models

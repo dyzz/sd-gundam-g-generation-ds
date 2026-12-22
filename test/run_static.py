@@ -574,11 +574,11 @@ NAMEPLATE_JP_BYTES = {
     0x2BCEE: bytes.fromhex("d8a80021"), 0x2BD10: bytes.fromhex("d8a81e90"),
     0x2BDE8: bytes.fromhex("41b0"), 0x2BDEA: bytes.fromhex("f0bc"),
     0x2BDF0: bytes.fromhex("80020000"), 0x2BDF8: bytes.fromhex("e8100000"),
+    0x6573A: bytes.fromhex("c6f7edf9"),     # battle quotes: BtlLine_ShowTalk calls Talk_Open itself, same plate
 }
 # Thumb `bl` sites: (JP target, cave function)
 NAMEPLATE_HOOKS = {
     0x2BDCC: (0x02013704, "Plate_CommitName"),
-    0x6573A: (0x0202BB18, "Plate_OpenQuote"),
     **{off: (0x02016984, "Plate_DrawFrame")
        for off in (0x2BB7C, 0x2C034, 0x2C1CE, 0x2C29C, 0x2C38E, 0x651AA, 0x65404)},
 }
@@ -1020,10 +1020,10 @@ def gate_nameplate_render_path(rep, ctx):
 
 
 def gate_dialogue_nameplate_geometry(rep, ctx):
-    """The story dialogue's speaker plate: 12x12 names on a 14-cell plate, as one unit.
+    """The speaker plate of story dialogue and battle quotes: 12x12 names, 14 cells, one unit.
 
     (1) the sprite width / body tile / cursor tile edits are all in place: a partial
-    set tears the plate or overlaps the body text with the cursor tiles; (2) the nine
+    set tears the plate or overlaps the body text with the cursor tiles; (2) the eight
     cave calls reach the function of that name in the QOL cave, and the JP image holds the
     call they replace; (3) the sites of the former widen are JP; (4) the table at
     L.PLATE_MAP_RAM gives, for every cell of every translated pilot name the char-DB

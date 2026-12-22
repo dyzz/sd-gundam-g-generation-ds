@@ -109,7 +109,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
   renderB-meaning, e.g. 0xD9=！ 0x7C=… 0xDB=・ 0xD8=？ 0x7A=、 0x92=近).  A new
   one-byte CJK/ASCII token there = garble (wrong JP glyph) or a sunk/thin
   misaligned glyph.
-  **Exception — translated char-DB pilot names**: the Chinese story dialogue's
+  **Exception — translated char-DB pilot names**: the Chinese story dialogue's and battle quotes'
   speaker plate redraws them in 12px through the table of `utils/speaker_plate.py`
   (renderB cell → the character's registered atlas cell; every pilot-name character
   is a renderA character too), so the original-payload one-byte allowance does NOT

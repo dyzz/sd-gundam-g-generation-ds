@@ -1,7 +1,7 @@
-"""The story dialogue's speaker plate in the 12x12 dialogue font (2026-12-17).
+"""The speaker plate of story dialogue and battle quotes in the 12x12 dialogue font (2026-12-17, quotes 2026-12-22).
 
 Pilot names are one string each in the renderB table (8 px cells, utils/renderb_names.py), read by
-every name field of the game.  On the plate above the story dialogue they are drawn in the dialogue
+every name field of the game.  On that plate they are drawn in the dialogue
 font: data/patches/qol/nameplate.c looks every renderB cell of the name up in the table built here
 and draws the atlas cell.  The table is ``{u16 renderB cell, u16 atlas cell}`` pairs in ascending
 order, closed by a zero pair, at ``L.PLATE_MAP_RAM`` in pool A above the UI string bank.
