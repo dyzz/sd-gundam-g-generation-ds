@@ -27,11 +27,17 @@ baselines in `test/golden/` — never against a previous translated build.
 .venv/bin/python test/run_static.py <rom> --self-test          # prove the gates can fail
 ```
 
+`--edition tw|hk|en` picks the gates of another edition's ROM (`en`: the structure gates only; its text
+is checked by `build/en/check_rom.py`).
+
 Exit 0 iff every gate passes.  One line on what each gate protects against:
 
 | gate | protects against |
 |---|---|
 | `audio_header` | broken music/SFX — the sound-data streaming header word must stay retail |
+| `grown_files` | a data file that outgrew its JP size running over what is loaded behind it — each needs its load address and checked length in `golden/grown_files.json` |
+| `obj_cell_tiles` | a redrawn sprite copying more tiles than its OBJ VRAM span — every cell copies as many as JP |
+| `documented_hashes` | README / BUILD_GUIDE naming the hash of an older build |
 | `ui_text_dispatch` | the unit-info/ID screen garble — a NOP at the UI decoder branch renders every UI string as raw glyphs |
 | `nameplate_render_path` | illegible or vertically misaligned speaker names — the two-tile descriptor keeps the JP mode0 flag (0x80) and penY +0: names are renderB |
 | `dialogue_nameplate_geometry` | a partial (re-)widen of the speaker plate: every plate/body/cursor/IF-module site, the 0x12D680 area and `c31.bin` must stay JP (name 780..799, body 800..907, cursor 912..915); the 编成 detail-plate name width pair 0x54BE0/0x5487E must stay JP 10 tiles |
@@ -95,6 +101,10 @@ Every test is standalone with `--help`; shared plumbing in
 Tests advance the game only through `emu.key / emu.tap / emu.wait` and read
 time with `emu.now()` — a `time.sleep()` in a test does nothing on the mds
 backend.
+
+`build/live_tests.py zh=<rom> [en=<rom> …]` runs the release set (boot, dialogue grind, combat cut-in,
+the smoke stages in four shards) side by side and remembers the ROMs that passed;
+`build/build_editions.py` calls it, `build/make_release.py` asks for its results.
 
 ```bash
 # no-input render smoke (~1 min) — title renders, matches golden, emu at speed

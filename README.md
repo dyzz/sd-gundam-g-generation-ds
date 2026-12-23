@@ -179,8 +179,11 @@ mismatch. The English edition is built on top of the Chinese ROM (`build/en/buil
 ([docs/ZH_HANT.md](docs/ZH_HANT.md)).
 
 `build/build_editions.py --jp <Japanese ROM>` takes the text master and builds and checks all four,
-side by side where they can run that way (about a minute and a half on a 48-core machine). It starts
-from an earlier Simplified ROM at `work/polish/zh.nds` and expects the fonts in `../fonts`.
+side by side where they can run that way (about a minute on 16 cores), and expects the fonts in
+`../fonts`. With [mds-runner](test/README.md) built it then plays every new ROM through the live tests
+(several minutes; a ROM that passed is not played again; `--no-live` skips them). Four jobs run at a time; `--jobs N` changes that.
+`build/make_release.py v2.x --jp <Japanese ROM> --out DIR` packs the four patches and `checksums.txt`
+after checking that everything is committed, tested and documented.
 
 All four editions preserve the Japanese ASGJ header CRC16 (`0x77DC`). After packing,
 the builder adjusts reserved header bytes `0xB0–0xB1` and verifies the checksum.
@@ -188,8 +191,8 @@ This preserves a lookup key used by some flashcart menus. R4 save compatibility
 still needs hardware testing.
 
 Simplified Chinese SHA-1 for this revision:
-* Standard image `6950723912d506b879038ffd81511b664d2bb25c`
-* 32 MiB padded image (`--pad32m`) `f5bc6660b63ff94fb17ba1aa7b119cb98d27af16`
+* Standard image `274acdb036fc384f0bbd7eee1d29f6b371720b7d`
+* 32 MiB padded image (`--pad32m`) `86aaabf85e5018297437d17daa3e76b10631e626`
 
 | Document | Contents |
 | --- | --- |

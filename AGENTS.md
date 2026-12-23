@@ -279,7 +279,7 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 
 `build/build.py` from a clean tree (strict manifest verify; refresh via
 `build/refresh_manifest.py` after intended data changes), then:
-1. `test/run_static.py <rom>` — ALL 82 gates (the last, `unit_tests`, runs `test/test_*.py`), including the ratchets
+1. `test/run_static.py <rom>` — ALL gates (the last, `unit_tests`, runs `test/test_*.py`), including the ratchets
    (`translation_coverage`, `unit_weapon_names`, `id_command_names`,
    `bank_onebyte_regression`, `autoload_bank_loader_safety`),
    `pool_trampoline_tokens` (zero JP-band 2-byte
@@ -288,12 +288,19 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 2. `test/coverage_render.py <rom> --out /tmp/coverage` — offline render of EVERY text
    line via the pixel oracle (`test/render_oracle.py`, parity-anchored to live emulator
    by `test/test_render_oracle_parity.py`); zero new algorithmic findings;
-3. `test/live/test_boot_smoke.py <rom>` — live boot + golden dialogue (×2 for release);
+3. `build/live_tests.py <edition>=<rom> …` — boot + golden dialogue, the opening story, a battle
+   cut-in and the smoke stages, on every edition;
 4. for text-surface changes: a live screenshot of the affected surface
    (`test/live/drive_id_page.py` for ID/ability pages), or an oracle render when the
    surface is not reachable by harness navigation.
-The deliverable must be byte-reproducible, and `README.md`'s expected sha1s (main +
-pad32m) must match the actual build output — they are the user's verification anchor.
+`build/build_editions.py` does all of this for the four editions (the English ROM: `build/en/check_rom.py`
+and `run_static.py --edition en`); `build/make_release.py` packs a release and refuses an unready one.
+The deliverable must be byte-reproducible, and the sha1s the documents quote (main + pad32m) must match
+the actual build output — they are the user's verification anchor: `build/refresh_manifest.py` writes
+them (`utils/doc_hashes.py`), gate `documented_hashes` holds them.
+A data file that outgrows its JP size needs its load address looked up and a row in
+`test/golden/grown_files.json` (gate `grown_files`); a new English code patch a row in
+`test/golden/arm9_allowed_regions_en.json`.
 Scaled judgment (glyph identity, naturalness) fans out to subagent fleets over
 `coverage_render.py --sheets` output — never to a human playthrough.
 See docs/TESTING_APPROACH.md §3.5.

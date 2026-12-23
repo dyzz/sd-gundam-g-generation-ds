@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """refresh_manifest.py — recompute data/manifest.json component + output hashes
-from the current data (the intended new translation state), then verify a
-clean no-skip build reproduces them.
+from the current data (the intended new translation state) and the hashes the documents
+quote (utils/doc_hashes.py), then verify a clean no-skip build reproduces them.
 """
 import argparse
 import hashlib
@@ -12,7 +12,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
-from utils import arm9_layout, data_files, gallery_titles, guide, profile_index, rom, stage_text  # noqa: E402
+from utils import arm9_layout, data_files, doc_hashes, gallery_titles, guide, profile_index, rom, stage_text  # noqa: E402
 
 
 def sha1(b: bytes) -> str:
@@ -94,6 +94,8 @@ def main():
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n',
                              encoding='utf-8')
     print(f'{len(changed)} component hashes refreshed')
+    if docs := doc_hashes.refresh(manifest):
+        print('documents updated:', ', '.join(docs))
     print('output_rom     ', manifest['output_rom'])
     print('output_rom_pad ', manifest['output_rom_padded'])
 

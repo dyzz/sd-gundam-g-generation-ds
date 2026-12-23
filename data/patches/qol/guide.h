@@ -23,5 +23,6 @@ typedef struct {
     u16 ui, text, adv, cells, index, tagWidth, titleX, pad;
     u32 progress, progressSize;
     u8 evMask[16];                      /* gallery bits the progress page counts */
+    u32 nuke, nukeSize;                 /* nuke_fx.c, read by nuke.c (NUKE_HEAD_WORD) */
 } Head;
 #define HD ((const Head*)GUIDE_FILE_RAM)

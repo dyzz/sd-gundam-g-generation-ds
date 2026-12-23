@@ -50,7 +50,7 @@ def main() -> int:
     doc = json.loads((data / guide.SOURCE).read_text(encoding="utf-8"))
     font = Font(data)
     font.slots, font.atlas = han.slots, han.atlas
-    guide.build(doc, guide.zh_titles(data, jp), font, b"")
+    guide.build(doc, guide.zh_titles(data, jp), font, b"", b"")
     out.write_text(json.dumps({
         "_about": "in-game guide characters without an atlas cell (build/generate_guide_glyphs.py): Fusion Pixel 12px "
                   "(OFL-1.1) in the atlas grammar, 36 bytes each",

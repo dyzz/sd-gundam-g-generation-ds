@@ -904,6 +904,12 @@ tail (54) and the ID-detail tail (32).
 * mds-runner new game, before and after macros: the STG00 opening, 70 pages through the choice and the first battle, reads the same and
   draws English with the one-byte cells, choice brackets and English plates.
 
+The structure gates of `test/run_static.py --edition en` (`ENGLISH_GATES`, those that compare with the JP
+ROM instead of the Simplified text) run on the English ROM as well: resource sizes, code changes
+(`test/golden/arm9_allowed_regions_en.json` lists the English patches), stage scripts (a run of display
+blocks counts as one, since a long block is built as several), grown files, sprite cells, bark framing.
+`build/build_editions.py` runs both and then the live tests.
+
 ## Build
 
 ```

@@ -186,11 +186,13 @@ def _cut(pieces: list[str], match) -> list[str]:
 
 
 def choose(rows: list[str], cost, budget: int, max_ids: int, max_words: int = 12,
-           per_round: int = 64, min_net: int = 8) -> list[str]:
+           per_round: int = 64, min_net: int = 8, run=lambda f, items: [f(x) for x in items]) -> list[str]:
     """greedy phrase macros over the English rows, by bytes saved: a phrase is whole words
     (optionally with its trailing space), used n times it saves n * (cost - 2) bytes and
-    costs cost + 1 payload bytes. cost(phrase) = its encoded bytes."""
+    costs cost + 1 payload bytes. cost(phrase) = its encoded bytes. run(f, items) = [f(x) for x in
+    items], for a caller that can share the first round's costs out."""
     pieces = [[r] for r in rows]
+    words = [frozenset(_WORD.findall(r)) for r in rows]       # cuts only take words away
     chosen: list[str] = []
     used = 0
     cache: dict[str, int] = {}
@@ -208,17 +210,20 @@ def choose(rows: list[str], cost, budget: int, max_ids: int, max_words: int = 12
 
     for ps in pieces:
         count(ps, 1)
-    while len(chosen) < max_ids:
+    todo = [ph for ph, n in cnt.items() if n >= 2 and n * (2 * len(ph) - 2) - 3 >= min_net]
+    cache.update(zip(todo, run(cost, todo)))
+    left = todo            # the phrases that may still be worth it: a cut only lowers counts, so one that
+    while len(chosen) < max_ids:                      # saves too little now never comes back
         scored = []
-        for ph, n in cnt.items():
+        for ph in left:
+            n = cnt[ph]
             if n < 2 or n * (2 * len(ph) - 2) - 3 < min_net:
                 continue
-            c = cache.get(ph)
-            if c is None:
-                c = cache[ph] = cost(ph)
+            c = cache[ph]
             net = n * (c - 2) - (c + 1)
             if net >= min_net:
                 scored.append((net, ph, c))
+        left = [ph for _net, ph, _c in scored]
         scored.sort(key=lambda t: (-t[0], t[1]))
         pick: list[str] = []
         for _net, ph, c in scored:
@@ -244,6 +249,8 @@ def choose(rows: list[str], cost, budget: int, max_ids: int, max_words: int = 12
                     return ph
             return None
         for k, ps in enumerate(pieces):      # recount only the rows a phrase was cut from
+            if len(chosen) > len(pick) and words[k].isdisjoint(first):
+                continue                     # nothing to cut (the first round also strips every row)
             new = _cut(ps, match)
             if new != ps:
                 count(ps, -1)

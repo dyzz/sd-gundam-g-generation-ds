@@ -1,0 +1,235 @@
+{
+ "_what": "Gate code_image_parity, --edition en: the arm9 places the English build patches beyond arm9_allowed_regions.json (file offsets). Written from the patch tables of build/en; a new English code patch needs its row here.",
+ "regions": [
+  {
+   "lo": "0x012C50",
+   "hi": "0x012C54",
+   "what": "map columns at least the code count, call into the English cave (build_rom.COMMIT_SITES)"
+  },
+  {
+   "lo": "0x013242",
+   "hi": "0x013248",
+   "what": "proportional advance of the text cell writer (build_rom.ADV_SITES)"
+  },
+  {
+   "lo": "0x013266",
+   "hi": "0x01326C",
+   "what": "proportional advance of the text cell writer (build_rom.ADV_SITES)"
+  },
+  {
+   "lo": "0x0134B4",
+   "hi": "0x0134B8",
+   "what": "map columns at least the code count, call into the English cave (build_rom.COMMIT_SITES)"
+  },
+  {
+   "lo": "0x0135A0",
+   "hi": "0x0135A4",
+   "what": "map columns at least the code count, call into the English cave (build_rom.COMMIT_SITES)"
+  },
+  {
+   "lo": "0x018FB0",
+   "hi": "0x018FB4",
+   "what": "phase banner: OBJ tile base of TURN (build_rom.PHASE_VRAM)"
+  },
+  {
+   "lo": "0x02B6C8",
+   "hi": "0x02B6CC",
+   "what": "narration rows measured by pixels, story (talk_block.py)"
+  },
+  {
+   "lo": "0x02B71E",
+   "hi": "0x02B76C",
+   "what": "narration rows placed by pixels, story (talk_block.py)"
+  },
+  {
+   "lo": "0x02BB96",
+   "hi": "0x02BB98",
+   "what": "Talk rows: a page shows up to 64 codes (build_rom.SHOW_ALL)"
+  },
+  {
+   "lo": "0x02BBD0",
+   "hi": "0x02BBD2",
+   "what": "Talk rows: a page shows up to 64 codes (build_rom.SHOW_ALL)"
+  },
+  {
+   "lo": "0x02BBFA",
+   "hi": "0x02BBFC",
+   "what": "Talk rows: a page shows up to 64 codes (build_rom.SHOW_ALL)"
+  },
+  {
+   "lo": "0x02BD76",
+   "hi": "0x02BD78",
+   "what": "Talk rows: the row clamp counts 32 codes (build_rom.ROW_CLAMP)"
+  },
+  {
+   "lo": "0x02BD7A",
+   "hi": "0x02BD7C",
+   "what": "Talk rows: the row clamp counts 32 codes (build_rom.ROW_CLAMP)"
+  },
+  {
+   "lo": "0x02BDA2",
+   "hi": "0x02BDA4",
+   "what": "Talk rows: the row clamp counts 32 codes (build_rom.ROW_CLAMP)"
+  },
+  {
+   "lo": "0x02BDA6",
+   "hi": "0x02BDA8",
+   "what": "Talk rows: the row clamp counts 32 codes (build_rom.ROW_CLAMP)"
+  },
+  {
+   "lo": "0x0382D2",
+   "hi": "0x0382D6",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x038320",
+   "hi": "0x038324",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x0397D8",
+   "hi": "0x0397FA",
+   "what": "Turn N: operation info (turn_text.py)"
+  },
+  {
+   "lo": "0x039DEA",
+   "hi": "0x039DEC",
+   "what": "stage results: x of None (build_rom.RESULT_NONE_X)"
+  },
+  {
+   "lo": "0x03A8E8",
+   "hi": "0x03A90E",
+   "what": "Turn N: stage overview (turn_text.py)"
+  },
+  {
+   "lo": "0x03AFD6",
+   "hi": "0x03AFFE",
+   "what": "Turn N: stage overview init (turn_text.py)"
+  },
+  {
+   "lo": "0x03D1A0",
+   "hi": "0x03D1A4",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x03D1D2",
+   "hi": "0x03D1D6",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x0560E0",
+   "hi": "0x0560E4",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x05610E",
+   "hi": "0x056112",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x057246",
+   "hi": "0x05724A",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x057274",
+   "hi": "0x057278",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x05D8C4",
+   "hi": "0x05D8CA",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x05D8D0",
+   "hi": "0x05D8D2",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x05D8EC",
+   "hi": "0x05D8F6",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x05D8FA",
+   "hi": "0x05D8FC",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x05D916",
+   "hi": "0x05D918",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x05D920",
+   "hi": "0x05D922",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x05D934",
+   "hi": "0x05D936",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x05D942",
+   "hi": "0x05D944",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x05D956",
+   "hi": "0x05D958",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x0654E4",
+   "hi": "0x0654E8",
+   "what": "narration rows measured by pixels, battle (talk_block.py)"
+  },
+  {
+   "lo": "0x06553A",
+   "hi": "0x065588",
+   "what": "narration rows placed by pixels, battle (talk_block.py)"
+  },
+  {
+   "lo": "0x07ECB8",
+   "hi": "0x07ECBC",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x07ED6A",
+   "hi": "0x07ED6C",
+   "what": "formation line: 64 px label (build_rom.WIDEN)"
+  },
+  {
+   "lo": "0x0850C6",
+   "hi": "0x0850C8",
+   "what": "Turn N: save list, empty slot (turn_text.py)"
+  },
+  {
+   "lo": "0x0852DC",
+   "hi": "0x0852EE",
+   "what": "Turn N: save list (turn_text.py)"
+  },
+  {
+   "lo": "0x08FAFE",
+   "hi": "0x08FB02",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x08FB46",
+   "hi": "0x08FB4A",
+   "what": "combined weapon-type icons (combo_icons.CODE)"
+  },
+  {
+   "lo": "0x09B130",
+   "hi": "0x09B134",
+   "what": "units bios load to 0x06410000 (build_rom.BIOS)"
+  },
+  {
+   "lo": "0x09B194",
+   "hi": "0x09B198",
+   "what": "characters bios load to 0x06410000 (build_rom.BIOS)"
+  }
+ ]
+}

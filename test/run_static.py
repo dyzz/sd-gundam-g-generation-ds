@@ -387,13 +387,15 @@ def reach_desyncs(d: bytes, base: int = STG_BASE):
     return sorted(set(flags))
 
 
-def cfg_iso_divergences(dj: bytes, dz: bytes, swaps: dict | None = None):
+def cfg_iso_divergences(dj: bytes, dz: bytes, swaps: dict | None = None, paged: bool = False):
     """NOP/skip-tolerant lockstep walk of the JP and candidate control-flow graphs
     from the shared scene-entry pointers.  A correctly rebuilt stage file is
     STRUCTURALLY ISOMORPHIC to the JP original (same event opcodes, jumps rebased,
     only display payloads / jump operand values differ).  ``swaps`` maps a JP pc
     to the one (jp op, candidate op) substitution a documented gameplay fix makes
     there (``stage_gameplay_swaps``); both ops must be plain, equal-size ops.
+    ``paged``: a run of display blocks counts as one (the English build splits a
+    long block into several, docs/EN.md "Long blocks"; the JP does the same).
     Returns (ndiv, first)."""
     swaps = swaps or {}
     nj, nz = len(dj), len(dz)
@@ -411,6 +413,12 @@ def cfg_iso_divergences(dj: bytes, dz: bytes, swaps: dict | None = None):
         o = d[pc]
         return ("display" if o == DISPLAY_OP else "ret" if o == RET_OP
                 else "jump" if o in JUMP_OPS else "op")
+
+    def past_run(d, pc, n):
+        """the pc after the display blocks that follow, for ``paged``"""
+        while paged and (q := skip(d, pc, n)) < n and d[q] == DISPLAY_OP and (t := token_term(d, q + 1)) >= 0:
+            pc = t + 2
+        return pc
 
     while work:
         pcj, pcz = work.pop()
@@ -441,7 +449,7 @@ def cfg_iso_divergences(dj: bytes, dz: bytes, swaps: dict | None = None):
                     if first is None:
                         first = (pcj, pcz, "unterm", "unterm")
                     break
-                pcj, pcz = tj + 2, tz + 2
+                pcj, pcz = past_run(dj, tj + 2, nj), past_run(dz, tz + 2, nz)
                 continue
             if kj == "ret":
                 break
@@ -1697,7 +1705,10 @@ def gate_code_image_parity(rep, ctx):
     change to game code/data — the class of edit that breaks combat."""
     aj, az = ctx["jp_a9"], ctx["a9"]
     spec = json.loads((GOLDEN / "arm9_allowed_regions.json").read_text())
-    regions = sorted((int(r["lo"], 16), int(r["hi"], 16)) for r in spec["regions"])
+    rows = spec["regions"]
+    if ctx["edition"] == "en":      # built on the Simplified ROM, with code patches of its own
+        rows = rows + json.loads((GOLDEN / "arm9_allowed_regions_en.json").read_text())["regions"]
+    regions = sorted((int(r["lo"], 16), int(r["hi"], 16)) for r in rows)
     forbidden = [(int(r["lo"], 16), int(r["hi"], 16), r["what"]) for r in spec["forbidden"]]
     # self-check the baseline: no allowed window may cross a forbidden band
     for lo, hi in regions:
@@ -2242,7 +2253,7 @@ def gate_stage_script_integrity(rep, ctx):
                 unterm.append((fn, bs))
         for f in reach_desyncs(dz):
             reaches.append((fn,) + f)
-        ndiv, first = cfg_iso_divergences(dj, dz, stage_gameplay_swaps(fn, dj))
+        ndiv, first = cfg_iso_divergences(dj, dz, stage_gameplay_swaps(fn, dj), ctx["edition"] == "en")
         if ndiv:
             isos.append((fn, ndiv, first))
     if gaps or reaches or isos or unterm:
@@ -5681,6 +5692,15 @@ def gate_ingame_guide(rep, ctx):
     # 金手指 GP02核弹可用 (nuke.c) sits in the same code; its weapon needs the animation record of 21e.bin
     if bl_target(a9, 0x106DC) != sym["Nuke_DisabledHook"]:
         problems.append("Unit_CanUseWeapon does not ask Nuke_DisabledHook")
+    # and its fire scene (nuke_fx.c) rides at the end of guide.bin, where the head says; the effect's call loads it
+    if bl_target(aj, 0x69222) != 0x02094F6C or bl_target(a9, 0x69222) != sym["Nuke_Fire"]:
+        problems.append("the call of fire effect 0x3D does not go to Nuke_Fire")
+    scene, gfile = bytes.fromhex(spec["nuke_hex"]), ctx["cand_file"](G.FILE)
+    at, size = struct.unpack_from("<II", gfile, 48)
+    if (sym["Nuke_FireScene"], int(spec["nuke_ram"], 16)) != (0x023BF000, 0x023BF000) or len(scene) > 0x1000:
+        problems.append("the GP02's fire scene is linked elsewhere, or too long")
+    if gfile[at:at + size] != scene or at % 4 or at + size != len(gfile):
+        problems.append("guide.bin's head does not name the GP02's fire scene")
     if not any(ctx["cand"].files[ctx["cand"].filenames["21e.bin"]][176:264]):
         problems.append("21e.bin: the GP02's atomic bazooka has no animation record")
     for off, new in ((0x17102, "0521"), (0x17152, "0521"), (0x171E4, "0520")):
@@ -6464,6 +6484,73 @@ def gate_resource_sizes(rep, ctx):
                 else " match the files"))
 
 
+def gate_grown_files(rep, ctx):
+    """A data file longer than the JP one needs an entry in test/golden/grown_files.json: where it is
+    loaded and the length checked there.  The game has no allocator: a file goes to a fixed address
+    or behind the last one in a work area (Res_LoadToWork 0x0201F538, which starts over at the base when
+    a file does not fit), so growth nobody looked at runs into whatever comes next.  Stage files have
+    a cap of their own (stage_file_structure)."""
+    caps = json.loads((GOLDEN / "grown_files.json").read_text(encoding="utf-8"))["files"]
+    jp, bad, grown = ctx["jp"], [], 0
+    for i, old in enumerate(jp.files):
+        name = jp.filenames.filenameOf(i)
+        if not name or name in ctx["stg_names"]:
+            continue
+        new = ctx["cand_file"](name)
+        if new is None or len(new) <= len(old):
+            continue
+        grown += 1
+        cap = caps.get(name, {}).get("cap")
+        if cap is None:
+            bad.append(f"{name}: {len(old)} -> {len(new)} B, no entry")
+        elif len(new) > cap:
+            bad.append(f"{name}: {len(new)} B > {cap}")
+    rep.add("grown_files", not bad, f"{grown} data files outgrow the JP ones"
+            + ("; look up where they are loaded, then test/golden/grown_files.json: " + "; ".join(bad[:8]) if bad
+               else ", each within its checked length"))
+
+
+def gate_obj_cell_tiles(rep, ctx):
+    """A sprite copies the tiles of the cell it shows into its own OBJ VRAM span, sized by the JP bank:
+    every cell must copy as many as the JP one, however many tiles the file has gained."""
+    from utils.obj_bank import ObjBank
+    jp, bad, seen = ctx["jp"], [], 0
+    for i, old in enumerate(jp.files):
+        name = jp.filenames.filenameOf(i)
+        new = ctx["cand_file"](name) if name else None
+        if new is None or new == bytes(old):
+            continue
+        try:
+            before = [[len(c.slots) for c in a] for a in ObjBank(bytes(old)).anims]
+        except Exception:
+            continue                        # not an OBJ bank
+        seen += 1
+        try:
+            after = [[len(c.slots) for c in a] for a in ObjBank(new).anims]
+        except Exception as x:
+            bad.append(f"{name}: no longer reads as an OBJ bank ({x})")
+            continue
+        if before != after:
+            k = next((k for k, (a, b) in enumerate(zip(before, after)) if a != b), "count")
+            bad.append(f"{name}: animation {k} copies other tile counts than JP")
+    rep.add("obj_cell_tiles", not bad and seen > 0, "; ".join(bad[:8]) if bad
+            else f"{seen} changed OBJ banks: every cell copies as many tiles as the JP one")
+
+
+def gate_documented_hashes(rep, ctx):
+    """The README and build guide quote the hash of the ROM a reader should get (utils/doc_hashes.py)."""
+    from utils import doc_hashes
+    if _repo_tree_only(rep, ctx, "documented_hashes"):
+        return
+    manifest = json.loads((REPO / "data/manifest.json").read_text(encoding="utf-8"))
+    bad = doc_hashes.stale(manifest)
+    got = hashlib.sha1(ctx["raw"]).hexdigest()
+    if got != manifest["output_rom"]["sha1"]:
+        bad.append(f"the ROM under test is {got}, the manifest has {manifest['output_rom']['sha1']}")
+    rep.add("documented_hashes", not bad, "; ".join(bad[:6]) + " (build/refresh_manifest.py writes them)" if bad
+            else f"{len(doc_hashes.QUOTES)} quotes match data/manifest.json and the ROM")
+
+
 def gate_button_plate_residue(rep, ctx):
     """Every atlas_graphics label table, painted with empty text, leaves no speck in the
     lettering's colours in or beside its clear rectangles.  3b6's 出售 / 修理 slope column was
@@ -6517,6 +6604,9 @@ GATES = [
     gate_button_plate_residue,
     gate_profile_index,
     gate_resource_sizes,
+    gate_grown_files,
+    gate_obj_cell_tiles,
+    gate_documented_hashes,
     gate_ui_text_dispatch,
     gate_nameplate_render_path,
     gate_dialogue_nameplate_geometry,
@@ -6596,8 +6686,27 @@ GATES = [
     gate_special_team_dialogue,
     gate_unit_tests,
 ]
+# --edition en: the gates that read the game's structure against the JP ROM.  The others compare with the
+# Simplified text, tables or drawings; build/en/check_rom.py holds the English ones.
+ENGLISH_GATES = {
+    gate_audio_header, gate_resource_sizes, gate_grown_files, gate_obj_cell_tiles,
+    gate_ui_text_dispatch, gate_nameplate_render_path,
+    gate_engine_a_clamp_scope, gate_assignment_id_tile_partition, gate_assignment_unit_name_tile_partition,
+    gate_assignment_carrier_slot_frames, gate_ui_font_atlas_dispatch, gate_post_clear_pilot_cids,
+    gate_code_image_parity, gate_unit_icon_bank_frozen, gate_obj_run_slots, gate_dialogue_dict_frozen,
+    gate_font_relocation, gate_relocated_pointer_sanity, gate_charmap_font_consistency, gate_stage_header_alignment,
+    gate_stage_file_structure, gate_stage_script_integrity, gate_inline_dialogue_blocks,
+    gate_event_lookup_table_frozen, gate_event_script_pointers, gate_battle_voice_structure, gate_bark_framing,
+    gate_cutin_offset_table, gate_name_pointer_band, gate_briefing_pointer_targets, gate_chat_log,
+    gate_patch_literal_safety, gate_hp_format_liveness,
+}
 RATCHET_GATES = {gate_translation_coverage, gate_unit_weapon_names, gate_id_command_names,
                  gate_bank_onebyte_regression}
+
+
+def gates() -> list:
+    """the gates of this edition"""
+    return [g for g in GATES if g in ENGLISH_GATES] if EDITION == "en" else GATES
 
 
 def _run_gate(gate, ctx, update) -> Report:
@@ -6622,7 +6731,7 @@ def _gate_worker(index: int) -> tuple[list, str]:
     import io
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
-        rep = _run_gate(GATES[index], _FORK_CTX, False)
+        rep = _run_gate(gates()[index], _FORK_CTX, False)
     return rep.rows, out.getvalue()
 
 
@@ -6644,13 +6753,13 @@ def run_all(rom_path: Path, jp_path: Path, update=False, jobs: int = 1) -> Repor
         _FORK_CTX = ctx
         try:
             with ProcessPoolExecutor(jobs, mp_context=multiprocessing.get_context("fork")) as pool:
-                for rows, text in pool.map(_gate_worker, range(len(GATES))):
+                for rows, text in pool.map(_gate_worker, range(len(gates()))):
                     print(text, end="", flush=True)
                     rep.rows += rows
         finally:
             _FORK_CTX = None
         return rep
-    for gate in GATES:
+    for gate in gates():
         rep.rows += _run_gate(gate, ctx, update).rows
     return rep
 
@@ -7313,6 +7422,36 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
     expect_fail("write a stray byte into a bark framing gap",
                 ["bark_framing"], mut_bark)
 
+    def swap_file(name, change):
+        def mutate(ctx):
+            real = ctx["cand_file"]
+            ctx["cand_file"] = lambda n, _real=real: change(_real(n)) if n == name else _real(n)
+        return mutate
+    expect_fail("grow the battle weapon list past its 0x1000-byte stack buffer",
+                ["grown_files"], swap_file("31e.bin", lambda d: d + bytes(0x1001 - len(d))))
+    expect_fail("grow a file nobody looked at", ["grown_files"], swap_file("322.bin", lambda d: d + bytes(4)))
+
+    def longer_run(d):
+        """one more tile in the first long tile run of the title bank"""
+        from utils.obj_bank import ObjBank
+        b, tiles = bytearray(d), [[len(c.slots) for c in a] for a in ObjBank(d).anims]
+        for at in range(0x14, struct.unpack_from("<I", d, 8)[0] - 4, 2):
+            tok, n = struct.unpack_from("<2H", d, at)
+            if tok & 0xC000 == 0x8000 and 4 < n < 64:
+                struct.pack_into("<H", b, at + 2, n + 1)
+                try:
+                    if [[len(c.slots) for c in a] for a in ObjBank(bytes(b)).anims] != tiles:
+                        return bytes(b)
+                except Exception:
+                    pass
+                struct.pack_into("<H", b, at + 2, n)
+        raise AssertionError("no tile run to lengthen")
+    expect_fail("let a sprite cell copy one tile more than JP", ["obj_cell_tiles"], swap_file("42d.bin", longer_run))
+
+    def mut_doc(ctx):
+        ctx["raw"] = ctx["raw"][:-1] + bytes([ctx["raw"][-1] ^ 1])
+    expect_fail("test another ROM than the documents name", ["documented_hashes"], mut_doc)
+
     # translation gates must be RED on the untranslated JP source itself
     print("[red-check] JP source ROM through the translation gates:")
     ctx = build_context(jp_path, jp_path)
@@ -7348,11 +7487,11 @@ def main():
     ap.add_argument("--self-test", action="store_true",
                     help="prove gate teeth (RED checks on mutated images + the JP ROM)")
     ap.add_argument("--json", default=None, help="also write results as JSON")
-    ap.add_argument("--edition", choices=("zh", "tw", "hk"), default="zh",
+    ap.add_argument("--edition", choices=("zh", "tw", "hk", "en"), default="zh",
                     help="the edition of the ROM (default zh). tw / hk run in the Traditional build's clone "
                          "(build/zh_hant/build_rom.py), whose data/zh holds that edition's text and code table: "
                          "the checks of the repository's own data tree skip there (the zh run makes them) and "
-                         "translation_coverage takes the edition's baseline")
+                         "translation_coverage takes the edition's baseline. en runs the ENGLISH_GATES in this checkout")
     ap.add_argument("--jobs", type=int, default=min(8, os.cpu_count() or 1),
                     help="gates run side by side (default: %(default)s; 1 = one after another)")
     a = ap.parse_args()

@@ -37,6 +37,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness as hz
 
+SAME_PX = 40            # fewer changed pixels: the same picture
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
@@ -73,7 +75,7 @@ def main():
         emu.kill()
         return 2
 
-    prev = None
+    held = []         # the pictures of the current still run
     still = 0
     worst = 0
     worst_at = -1
@@ -89,20 +91,21 @@ def main():
             if not joined and hz.answer_join(emu, out, "step"):
                 joined = True
                 hz.log(f"JOIN choice answered at step {i}")
-            if prev is not None:
-                d = hz.frame_delta(g, prev)
-                # a short line fading in on black moves the average less than 0.5
-                # (_STG00's opening: 0.48) but hundreds of pixels; a blinking page cursor < 100
-                if d < 0.5 and int((abs(g - prev) > 24).sum()) < 150:
-                    still += 1
-                    if still > worst:
-                        worst, worst_at = still, i
-                    if still >= a.still_frames:
-                        frozen_at = i
-                        break
-                else:
-                    still = 0
-            prev = g
+            # A picture counts as progress when the run has not shown it yet: a short line fading in on
+            # black moves few pixels (the English "Earth orbit..." of _STG00: about 120), while a
+            # blinking page cursor (< 100) only comes back to pictures already seen.
+            apart = [(hz.frame_delta(g, h), int((abs(g - h) > 24).sum())) for h in held]
+            if any(d < 0.5 and n < SAME_PX for d, n in apart):
+                still += 1
+                if still > worst:
+                    worst, worst_at = still, i
+                if still >= a.still_frames:
+                    frozen_at = i
+                    break
+            else:
+                still = 0
+                d, n = apart[-1] if apart else (99, 0)
+                held = held + [g] if d < 0.5 and n < 150 else [g]
             if i % 25 == 24:
                 hz.log(f"step {i + 1}/{a.steps}  longest-still-run {worst}")
     finally:

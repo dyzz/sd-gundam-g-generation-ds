@@ -398,6 +398,8 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("rom", nargs="?", default="sd-gundam-g-generation-zh.nds")
     ap.add_argument("--stages", default="smoke")
+    ap.add_argument("--shard", default="1/1", metavar="K/N",
+                    help="run only every N-th stage of the list, from the K-th (N runs side by side cover it)")
     ap.add_argument("--display", type=int, default=None)
     ap.add_argument("--steps", type=int, default=170)
     ap.add_argument("--still-frames", type=int, default=26)
@@ -420,7 +422,8 @@ def main() -> int:
         return 2
 
     sm = StageMap(rom)
-    stages = resolve_stage_list(sm, a.stages)   # list of (record_index, label)
+    k, n = (int(x) for x in a.shard.split("/"))
+    stages = resolve_stage_list(sm, a.stages)[k - 1::n]   # list of (record_index, label)
     if not stages:
         print("no mappable stages requested", file=sys.stderr)
         return 2

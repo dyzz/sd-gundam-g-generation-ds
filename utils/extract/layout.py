@@ -46,6 +46,9 @@ GUIDE_SAVE_RAM = 0x02358000      # what the page covers in VRAM, 0x6820
 GUIDE_STAGE_RAM = 0x0235F000     # the running stage's block
 GUIDE_PROGRESS_RAM = 0x02361000  # the progress block
 GUIDE_PROGRESS_END = 0x02365000
+NUKE_FX_RAM = 0x023BF000         # the GP02's fire scene (data/patches/qol/nuke_fx.c, carried by guide.bin): the end of the
+NUKE_FX_END = 0x023C0000         # battle effects' work area; the 0x400 bytes below it hold the palette meanwhile
+NUKE_HEAD_WORD = 12              # guide.bin head, word number: its offset in the file and its size
 TRAMPOLINE_SPLIT = 2196          # slot >= this -> renderA atlas even on renderB path
 MP_LIST_START = 0xB0C            # ModuleParams autoload-list start word
 AUTOLOAD_SRC_OFF = 0x1B6860      # autoload source cursor origin (ITCM+DTCM head)

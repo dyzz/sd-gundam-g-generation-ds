@@ -27,6 +27,8 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import multiprocessing
+import os
 import re
 import struct
 import sys
@@ -651,34 +653,60 @@ def layout_block(face: T.Face, raw: bytes, text: str, talk: int = 0):
     return ("pages", pages, lead)
 
 
+_WORK = None            # the job of side_by_side, inherited by the forks
+
+
+def _part(items: list) -> list:
+    return [_WORK(x) for x in items]
+
+
+def side_by_side(work, items: list, jobs: int = int(os.environ.get("BUILD_JOBS", 2))) -> list:
+    """[work(x) for x in items], shared out over forks of this process: work only reads"""
+    global _WORK
+    if jobs < 2 or len(items) < 2 * jobs or "fork" not in multiprocessing.get_all_start_methods():
+        return [work(x) for x in items]
+    n = 4 * jobs
+    _WORK = work
+    try:
+        with multiprocessing.get_context("fork").Pool(jobs) as pool:
+            parts = pool.map(_part, [items[k::n] for k in range(n)], chunksize=1)
+    finally:
+        _WORK = None
+    return [parts[i % n][i // n] for i in range(len(items))]
+
+
 def lay_out_all(face, jrom, stages, plates):
-    out, errors = {}, []
+    """-> {(stage, offset): layout_block}, the errors; in file order"""
     heads, zh_lines = load_heads(), load_zh_lines()
-    for src in sorted((ZH / "stages").glob("_STG*.json")):
-        en = stages.get(src.stem, {})
-        jp = jrom.getFileByName(src.stem + ".bin")
+    files = {p.stem: jrom.getFileByName(p.stem + ".bin") for p in sorted((ZH / "stages").glob("_STG*.json"))}
+
+    def lay_out(stem: str) -> tuple[dict, list[str]]:
+        out, errors = {}, []
+        en, jp = stages.get(stem, {}), files[stem]
         talk = {o: len(TB.rows(jp, o)) for o in TB.block_offsets(jp)}
-        for e in json.loads(src.read_text())["edits"]:
+        for e in json.loads((ZH / "stages" / f"{stem}.json").read_text())["edits"]:
             off = int(e["jp_offset"], 16)
             if e["kind"] not in TEXT_KINDS or off not in en:
                 continue
-            if (src.stem, off) in zh_lines:
-                a, b = zh_lines[(src.stem, off)]
-                try:
-                    out[(src.stem, off)] = layout_block(face, bytes.fromhex(e["zh_hex"])[a:b], en[off],
-                                                        talk.get(heads.get((src.stem, off), off), 0))
-                except ValueError as x:
-                    errors.append(f"{src.stem} 0x{off:X}: {x}")
+            start = heads.get((stem, off), off)
+            if (stem, off) in zh_lines:
+                a, b = zh_lines[(stem, off)]
+                raw = bytes.fromhex(e["zh_hex"])[a:b]
+            elif not off <= start < off + e["jp_len"] or jp[start] != 0x15:
+                errors.append(f"{stem} 0x{off:X}: text_at 0x{start:X} is not a 0x15 in the block")
                 continue
-            start = heads.get((src.stem, off), off)
-            if not off <= start < off + e["jp_len"] or jp[start] != 0x15:
-                errors.append(f"{src.stem} 0x{off:X}: text_at 0x{start:X} is not a 0x15 in the block")
-                continue
-            raw = bytes(jp[start:off + e["jp_len"]])
+            else:
+                raw = bytes(jp[start:off + e["jp_len"]])
             try:
-                out[(src.stem, off)] = layout_block(face, raw, en[off], talk.get(start, 0))
+                out[(stem, off)] = layout_block(face, raw, en[off], talk.get(start, 0))
             except ValueError as x:
-                errors.append(f"{src.stem} 0x{off:X}: {x}")
+                errors.append(f"{stem} 0x{off:X}: {x}")
+        return out, errors
+
+    out, errors = {}, []
+    for part, bad in side_by_side(lay_out, list(files)):
+        out.update(part)
+        errors += bad
     return out, errors
 
 
@@ -997,7 +1025,7 @@ def build(args, held: dict[str, dict]) -> dict:
     lines += detail_lines
     wide = (BK.W, max(face.width(t) for t in wnames.values()),
             max(len(T.cells_of(face, t)) for t in wnames.values()))
-    bark_pages = {k: T.paginate(face, t, wide) for k, t in barks.items()}
+    bark_pages = dict(zip(barks, side_by_side(lambda t: T.paginate(face, t, wide), list(barks.values()))))
     lines += [part for pages in bark_pages.values() for p in pages for ln in p for part in ln.split(BK.W)
               if part.strip()]
     lines += list(wnames.values())
@@ -1069,7 +1097,7 @@ def build(args, held: dict[str, dict]) -> dict:
         except ValueError:
             return 0                       # no cells cover it: never a macro
     room = sum(e - s for s, e in runs)
-    picked = D.choose(rows, cost, budget=room * 97 // 100, max_ids=len(free_ids))
+    picked = D.choose(rows, cost, budget=room * 97 // 100, max_ids=len(free_ids), run=side_by_side)
     payload = {ph: plain(ph) + b"\0" for ph in picked}
     at_dict = D.pack(payload, runs)
     picked = [ph for ph in picked if ph in at_dict]
