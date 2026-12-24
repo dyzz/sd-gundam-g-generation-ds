@@ -80,6 +80,11 @@ WIDEN = [(0x7ED6A, "0220", "0820")]
 # StageClear_DrawResults (0x02039C00): "None" (no parts received) at x 0x80 sat flush against the
 # Items row's divider; `movs r1, #0x80` of that one call -> 0x88 (part names keep 0x80).
 RESULT_NONE_X = [(0x39DEA, "8021", "8821")]
+# Text_Printf formats (a positive width puts 8 / 12 px blanks before a string of fewer codes):
+# BtlLongRangeAsk_DrawLeft prints 対象 as "S2"; "Tg" is one code, so it stood 8 px right with its g
+# cut off: "S1".  The chapter card's "S5S4" right-aligns 17b / 09Sp by code count, which leaves
+# uneven gaps after "Session" when the cells are proportional: the number left-aligned after one blank, "S5 S-4".
+FORMATS = [(0x5B23C, "b0521b02", "6c5b1b02"), (0x1B4230, "53355334000000", "533520532d3400")]
 # Map_ShowPhaseBanner (0x02018DBC) loads each bank's whole tile block into main OBJ VRAM at fixed
 # tile bases: 4a2 (owner word + PHASE) at 0x100, 4a1 (TURN) at 0x1C8, the digits 4a3 at 0x1FA.
 # PLAYER / ENEMY take two more columns of the shared PHASE tiles (copies per animation), so 4a2
@@ -1140,7 +1145,7 @@ def build(args, held: dict[str, dict]) -> dict:
     for font, cave in ((1, CAVE1), (0, CAVE0)):
         site, old = ADV_SITES[font]
         arm9.patch(site, old, bl(RAM + site, RAM + cave) + b"\xc0\x46")
-    for off, old, new in ROW_CLAMP + SHOW_ALL + WIDEN + RESULT_NONE_X + PHASE_VRAM + COMBO_CODE:
+    for off, old, new in ROW_CLAMP + SHOW_ALL + WIDEN + RESULT_NONE_X + FORMATS + PHASE_VRAM + COMBO_CODE:
         arm9.patch(off, old, new)
     cave_free = (TAB2 + len(tab2) + 3) & ~3
     arm9.b[cave_free:cave_free + 16] = cave_commit()

@@ -137,6 +137,11 @@
    "what": "combined weapon-type icons (combo_icons.CODE)"
   },
   {
+   "lo": "0x05B23C",
+   "hi": "0x05B240",
+   "what": "long-range confirm screen: Tg printed as S1, not S2 (build_rom.FORMATS)"
+  },
+  {
    "lo": "0x05D8C4",
    "hi": "0x05D8CA",
    "what": "combined weapon-type icons (combo_icons.CODE)"
@@ -230,6 +235,11 @@
    "lo": "0x09B194",
    "hi": "0x09B198",
    "what": "characters bios load to 0x06410000 (build_rom.BIOS)"
+  },
+  {
+   "lo": "0x1B4230",
+   "hi": "0x1B4237",
+   "what": "chapter card format S5S4 -> S5 S-4 (build_rom.FORMATS)"
   }
  ]
 }

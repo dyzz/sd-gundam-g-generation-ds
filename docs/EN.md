@@ -155,6 +155,10 @@ Other code patches, with the old bytes asserted:
   a 16-byte cave right after `tab2`. It raises `cols` to `tw->count` (what JP mapped for the
   same codes), then does the two instructions it replaced. The stored "Lv" label pads with
   {01} (renderB blank) to its JP 8 codes.
+* **Formats counted in codes.** `Text_Printf` puts a blank before a string of fewer codes than
+  its `S<n>`. The long-range confirm screen prints "Tg" (one code) as `S1`, not `S2`, and the
+  chapter card uses `S5 S-4`, not `S5S4`, so the number starts at one place after "Session"
+  (`build_rom.FORMATS`; gate `label_code_counts`).
 * **Defence order.** `BtlS_DrawFormationLine` (0x0207ED3C) shows 散開 / 維持 under each
   defending unit of a long-range battle in 2 tiles. `movs r0, #2` at 0x7ED6A is both `tw->w`
   and the code count. 8 gives 64 px for "Spread" / "Hold": the row is empty to the right,

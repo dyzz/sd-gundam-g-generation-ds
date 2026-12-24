@@ -462,6 +462,11 @@
    "what": "learn-level digits one cell left (BackStage panel ID COMMAND rows): 等级 9习得 instead of 等级 9得 (code_patches.json)"
   },
   {
+   "lo": "0x059710",
+   "hi": "0x059714",
+   "what": "long-range result panel: 命中 / Hits label format S3 -> S2 (literal of BtlLongRangeResult_DrawPanel)"
+  },
+  {
    "lo": "0x05E428",
    "hi": "0x05E42C",
    "what": "金手指 经验值倍率 (battle): BtlSim_DistributeExp's Pilot_GetClass call -> cave"

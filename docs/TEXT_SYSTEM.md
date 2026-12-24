@@ -405,6 +405,13 @@ its field; staying ≤ it cannot overflow). Width counting expands dictionary ma
 recursively (JP lines are macro-compressed; counting a macro as one cell undercounts JP and
 false-flags the ZH).
 
+**Fields counted in codes.** `Text_Printf` (0x02013BE0) `S<n>` right-aligns: a label of fewer codes
+than n gets blanks in front (8 px mode0, 12 px mode1), so a translation shorter than the Japanese
+moves right and its end is cut off by the box (命中 in ヒット's `S3`, long-range result panel, fixed by the
+0x59710 patch to `S2`). `S-<n>` and `Text_SetString(.., n)` pad behind the text and drop the codes
+past n. Gate `label_code_counts` holds every label and name in such a field, in all editions; its
+fixed-label table is `test/golden/label_code_limits.json`.
+
 Measured field budgets (px unless noted):
 
 | surface | budget |

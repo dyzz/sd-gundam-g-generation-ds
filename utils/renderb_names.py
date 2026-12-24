@@ -131,7 +131,8 @@ MODE0_LABELS = {
     # 0x0214AD50 ヒット (命中, site 0x5970C) is mode0 too, but it is the fifth
     # label of the long-range result panel (BtlLongRangeResult_DrawPanel):
     # 攻击 / 对象 / 击破 / 战舰 are 12 px there, so it stays 12 px ZH-band text
-    # in atlas_tail_labels (user report 2026-12-18: the one small label)
+    # in atlas_tail_labels (user report 2026-12-18: the one small label); its
+    # format is "S2", not the JP "S3" (code patch 0x59710)
     0x0214AE83: "セッション",          # 章节 (battle terrain page, 0x39908 / 0x3B084)
     0x0214AE8A: "ターン",              # 回 (0x39914 / 0x3B0AC)
     0x0214B00B: "フリーバトル",        # 自由战斗: save-list / battle-header fallback title

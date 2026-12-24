@@ -72,6 +72,7 @@ in-game failure the gate protects against.
   patch_literal_safety        cave scratch in the stage buffer / caves paving live JP data
                               (audits code_patches.json AND raw_regions.json writers)
   hp_format_liveness          blank battle HP readouts (the ISSUE-6 "D4"/"/D4" paving class)
+  label_code_counts           a label shifted or cut by a field counted in codes (命中 in ヒット's "S3")
   button_plate_residue        specks of the old lettering's shadow left beside a redrawn button label
   resource_sizes              a grown file whose tail the next loaded resource overwrites
   profile_index               profile lists out of pinyin order / stale keys after a rename
@@ -91,6 +92,7 @@ import bisect
 import hashlib
 import json
 import os
+import re
 import struct
 import sys
 import time
@@ -6048,6 +6050,106 @@ def gate_hp_format_liveness(rep, ctx):
                 "0x1B3E90 (every battle HP readout renders)")
 
 
+#: every Text_Printf format with a %S field (0x02013BE0): literal offset -> what each field prints.
+#: A field is a list of label pointer offsets, or the name of a table column (_text_column).  "card" is
+#: exempt from the padding rule: ZH 章节 carries two blanks of its own to stand right-aligned
+#: beside the number, English Session keeps the same place on every card.
+TEXT_FORMATS = {
+    0x24094: [("pilot", 0)], 0x2409C: [("unit", 0)],                 # S-10 / S-13 dev list
+    0x2A2F8: [([0x2A2F4], "card"), ("card_label", 1)],               # S5S4 chapter card
+    0x2A300: [("card_title", 1)],                                    # S-15
+    0x3527C: [([0x35278, 0x35280], 0)],                              # S1D2 terrain bonus sign
+    0x596F8: [([0x596F4, 0x596FC, 0x59700, 0x59704, 0x59708], 1)],   # S2 long-range result panel
+    0x59710: [([0x5970C], 0)],                                       # S3 its ヒット / 命中 / Hits
+    0x5A068: [("weapon", 0)], 0x5B220: [("weapon", 0)],              # S-12
+    0x5B23C: [([0x5B238], 0)],                                       # S2 long-range confirm 対象
+    0x5D884: [([0x5D880], 0)],                                       # S1 no-ammo dash
+}
+
+
+def _text_column(name):
+    from utils.extract import layout as XL
+    units = [XL.MASTER_TABLE + u * XL.MASTER_STRIDE for u in range((XL.CHARDB - XL.MASTER_TABLE) // XL.MASTER_STRIDE)]
+    stages = [XL.STAGE_DESC + r * XL.STAGE_DESC_STRIDE for r in range(XL.STAGE_DESC_N)]
+    return {"pilot": [XL.CHARDB + k * XL.CHARDB_STRIDE + XL.PILOT_NAME_FIELD for k in range(XL.CHARDB_COUNT)],
+            "unit": [u + XL.UNIT_NAME_FIELD for u in units],
+            "weapon": [u + XL.WEAPON_BLOCK + w * XL.WEAPON_STRIDE for u in units for w in range(XL.WEAPONS_PER_UNIT)],
+            "card_label": [s + XL.STAGE_DESC_CARD_LABEL for s in stages],
+            "card_title": [s + XL.STAGE_DESC_CARD_TITLE for s in stages]}[name]
+
+
+def _text_codes(a9, site, mode):
+    """how many codes the game parses from the string the pointer at ``site`` reaches (Text_ParseString:
+    0xF0xx macros expand through the font's dictionary); None when it is no string pointer"""
+    table = 0x12D770 if mode == 1 else 0x1444B4
+    raw = _read_string_any_bank(a9, struct.unpack_from("<I", a9, site)[0])
+
+    def count(raw):
+        n = 0
+        for _o, tok, _ln in text_codec.iter_tokens(raw):
+            if tok >= 0xF000:
+                at = table + struct.unpack_from("<H", a9, table + 2 * (tok - 0xF000))[0]
+                n += count(a9[at:a9.index(b"\0", at)])
+            else:
+                n += 1
+        return n
+    return None if raw is None else count(raw)
+
+
+def gate_label_code_counts(rep, ctx):
+    """A label of another length than the Japanese one in a field counted in CODES (2026-12-24: the
+    long-range result panel printed 命中 with ヒット's "S3": one blank before it, 8 px right of
+    the label below, 中 cut in half; English "Tg" in an "S2" the same way).
+    (1) Text_Printf "S<n>": fewer codes than n are padded with blanks BEFORE the string, so the count
+    must be n -- a column the JP right-aligns itself (stage labels) may pad where the cells are all
+    12 px, not in English, whose proportional cells leave ragged gaps; "S-<n>" (left-aligned) and
+    (2) Text_SetString(.., n) cut off the codes past n: no label the JP fits may exceed it
+    (test/golden/label_code_limits.json).  Every referenced "S" format must be in TEXT_FORMATS."""
+    aj, az = ctx["jp_a9"], ctx["a9"]
+    bad, n_checked = [], 0
+    refs = {}
+    for o in range(0, len(aj) - 3, 4):
+        refs.setdefault(struct.unpack_from("<I", aj, o)[0], []).append(o)
+    for m in re.finditer(rb"[SDTXPFBCx%/*0-9+ -]+(?=\0)", aj[0x1B3000:]):
+        for k in range(len(m.group())):
+            if b"S" in m.group()[k:]:
+                bad += [f"format {m.group()[k:].decode()!r} of literal {o:#x} is not in TEXT_FORMATS"
+                        for o in refs.get(RAM_BASE + 0x1B3000 + m.start() + k, ()) if o not in TEXT_FORMATS]
+    for lit, fields in TEXT_FORMATS.items():
+        widths = {}
+        for which, a9 in (("jp", aj), ("zh", az)):
+            fmt = _read_string_any_bank(a9, struct.unpack_from("<I", a9, lit)[0]) or b""
+            widths[which] = [int(w or 0) for w in re.findall(rb"S(-?\d*)", fmt)]
+        if len(widths["zh"]) != len(fields):
+            bad.append(f"format at literal {lit:#x} has {len(widths['zh'])} string fields, not {len(fields)}")
+            continue
+        for (what, mode), wj, wz in zip(fields, widths["jp"], widths["zh"]):
+            card, mode = mode == "card", 1 if mode == "card" else mode
+            sites = what if isinstance(what, list) else _text_column(what)
+            jp = {s: _text_codes(aj, s, mode) for s in sites}
+            zh = {s: _text_codes(az, s, mode) for s in sites}
+            jp_pads = ctx["edition"] != "en" and wj > 0 and any(c is not None and c < wj for c in jp.values())
+            for s in sites:
+                if zh[s] is None:
+                    continue
+                n_checked += 1
+                if zh[s] > abs(wz) > 0 and not (jp[s] is not None and jp[s] > abs(wj)):
+                    bad.append(f"label @{s:#x}: {zh[s]} codes in S{wz} (literal {lit:#x})")
+                elif 0 < zh[s] < wz and not jp_pads and not card:
+                    bad.append(f"label @{s:#x}: {zh[s]} code(s) in S{wz} (literal {lit:#x}), "
+                               f"{wz - zh[s]} blank(s) before it")
+    for e in json.loads((GOLDEN / "label_code_limits.json").read_text())["labels"]:
+        site, limit = int(e["site"], 16), e["codes"]
+        zh, jp = _text_codes(az, site, e["mode"]), _text_codes(aj, site, e["mode"])
+        limit = az[int(e["codes_at"], 16)] if "codes_at" in e else limit
+        n_checked += 1
+        if zh is None or zh > limit and jp <= e["codes"]:
+            bad.append(f"{e['label']} @{site:#x}: {zh} codes, the game draws {limit}")
+    rep.add("label_code_counts", not bad,
+            f"{len(bad)} label(s): " + "; ".join(bad[:6]) if bad else
+            f"{n_checked} labels and names fit their code-counted fields, none shifted by padding")
+
+
 def gate_capacity_headroom(rep, ctx):
     """Glyph and text-pool headroom (utils/capacity.py): free renderB cells
     (mode0), free ZH-band and JP-band atlas cells (mode1), and the byte tail of
@@ -6679,6 +6781,7 @@ GATES = [
     gate_bark_map_row_liveness,
     gate_patch_literal_safety,
     gate_hp_format_liveness,
+    gate_label_code_counts,
     gate_gallery_titles,
     gate_offline_coverage,
     gate_extraction_fresh,
@@ -6698,7 +6801,7 @@ ENGLISH_GATES = {
     gate_stage_file_structure, gate_stage_script_integrity, gate_inline_dialogue_blocks,
     gate_event_lookup_table_frozen, gate_event_script_pointers, gate_battle_voice_structure, gate_bark_framing,
     gate_cutin_offset_table, gate_name_pointer_band, gate_briefing_pointer_targets, gate_chat_log,
-    gate_patch_literal_safety, gate_hp_format_liveness,
+    gate_patch_literal_safety, gate_hp_format_liveness, gate_label_code_counts,
 }
 RATCHET_GATES = {gate_translation_coverage, gate_unit_weapon_names, gate_id_command_names,
                  gate_bank_onebyte_regression}
@@ -7005,6 +7108,12 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
     expect_fail("re-centre the first trampoline Latin duplicate (shift its ink right)",
                 ["trampoline_latin"],
                 lambda c: mut_a9(c, _tl, bytes(1) + c["a9"][_tl:_tl + trampoline_latin.CELL - 1]))
+    expect_fail("print 命中 with the JP three-code format again (one blank before it)",
+                ["label_code_counts"],
+                lambda c: mut_a9(c, 0x59710, c["jp_a9"][0x59710:0x59714]), saying="blank(s) before it")
+    expect_fail("aim the two-code 回避 label at a longer string",
+                ["label_code_counts"],
+                lambda c: mut_a9(c, 0x33C48, c["a9"][0x33C10:0x33C14]), saying="g_StrStatEvade")
     expect_fail("flip a byte of combat code (outside every allowed region)",
                 ["code_image_parity"],
                 lambda c: mut_a9(c, 0x40000, bytes([c["a9"][0x40000] ^ 0xFF])))

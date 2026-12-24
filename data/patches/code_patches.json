@@ -191,6 +191,13 @@
    "why": "the three left ID-command titles share one sequential engine-B char-tile bank starting at 0x263; at the registered 64px title budget each draw can consume r7=12 tiles per 8px row, so 3 titles x 2 rows reserve through tile 0x2AA.  The JP right-ability bank started at 0x29F and therefore overwrote tiles 0x29F..0x2A2 in the third title's lower row, producing wrong/missing glyph strokes.  Starting abilities at the exact non-overlap boundary 0x2AB leaves their own worst-case 72-tile reservation ending at 0x2F2, below the next 0x300 bank."
   },
   {
+   "file_offset": "0x59710",
+   "old_hex": "b4521b02",
+   "new_hex": "b0521b02",
+   "what": "long-range result panel: 命中 / Hits label format S3 -> S2",
+   "why": "BtlLongRangeResult_DrawPanel (0x020593B4) prints ヒット at x 208 with the format \"S3\": three codes, right-aligned. The translated label is two codes, so the formatter put one 8 px blank before it: 8 px right of 战舰 below it, and the last 8 px of 中 cut off by the 24 px box. The literal now points at the panel's own \"S2\" (0x021B52B0), which its other labels use. All four editions (English Hits is two codes too)."
+  },
+  {
    "file_offset": "0x6588E",
    "old_hex": "062800d0",
    "new_hex": "2af1c1fb",

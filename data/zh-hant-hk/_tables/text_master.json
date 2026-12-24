@@ -1,6 +1,6 @@
 {
  "_about": "What build/zh_hant/import_corpus.py knows beside the text master (sdgundam-recomp content/locales/zh-Hant), in the form of data/text_master.json. revision = the master commit the corpus was last imported from. overrides = the strings that keep an NDS text of their own: master = the first 16 hex digits of the SHA-256 of the master text each stands for, why = the limit that forces it.",
- "revision": "d52cb573ce34d1c5dbdd1f79495d9b1954d57782",
+ "revision": "cdf79d302a5114fb01af925db6e7fe01df4b871e",
  "overrides": [
   {
    "surface": "bio-char",
