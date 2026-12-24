@@ -84,6 +84,14 @@ Bg1_GetCharBase = 0x0201F46D;
 Sprite_CreateMain = 0x0200E9D1;
 Sprite_DeleteMain = 0x0200E821;
 BtlWepFx_Fire3D = 0x02094F6D;
+BgMap_CopyRect = 0x0204277D;
+BgMap_SetTilePalette = 0x020425F9;
+Config_SetOwnBattleAnim = 0x02060D5D;
+BstgConfig_InitBg = 0x02051371;
+BstgConfig_DrawValues = 0x0205112D;     /* replaced by Set_DrawValues (settings.c) */
+BstgConfig_DrawRowCursor = 0x02050B8D;  /* replaced by Set_DrawRowCursor */
+BstgConfig_ChangeValue = 0x020509C9;    /* replaced by Set_ChangeValue */
+g_SpriteRecs = 0x021BBBB4;
 ENTRY(Qol_Frame)
 SECTIONS {
   /* the dialogue log, linked into pool A (L.LOG_CODE_RAM); named first, so the cave's wildcards leave it alone */
@@ -92,7 +100,10 @@ SECTIONS {
      callers call these); its screen part rides in .guide */
   .savecore 0x02085AD8 : { KEEP(*saveslots.c.o(.text.Svc_ListFree .text.Svc_GetLatest .text.Svc_ReadCards))
                           *saveslots.c.o(.text.Svc_Scan .text.Svc_Logical .bss.svc_* .data.svc_* .rodata.svc_*) . = ALIGN(4); }
-  /* its card drawing (L.SAVE_UI_RAM, pool A below the speaker-plate table); the rest rides in .guide */
+  /* the 設定 screen's rows (Chinese editions), over the original functions 0x020509C8..0x02051370 (dead once their
+     callers call these) */
+  .settings 0x020509C8 : { KEEP(*settings.c.o(.text.Set_*)) *settings.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
+  /* the save slots' card drawing (L.SAVE_UI_RAM, pool A below the speaker-plate table); the rest rides in .guide */
   .saveui 0x0232AD00 : { KEEP(*saveslots.c.o(.text.Svu_DrawCards)) *saveslots.c.o(.text.Svu_DrawTabs .text.Svu_Row .rodata.svu_* .bss.svu_* .data.svu_*) . = ALIGN(4); }
   /* the in-game guide: the resident part (L.GUIDE_CODE_RAM), and its page code as guide.bin holds it
      (L.GUIDE_FILE_RAM + L.GUIDE_HEAD) */

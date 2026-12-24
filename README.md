@@ -114,6 +114,11 @@ The same in all four editions.
   no longer be done. L/R switch to the second page, your progress on every hidden character and unit.
   Left/Right turn the page, B closes.
 
+**Speaker name size** (Chinese editions)
+
+- Settings has a row for the names above dialogue and battle quotes: large (12 px on a wider plate, the
+  default) or small (the Japanese 8 px plate). It is kept in your save.
+
 **Dialogue log** (all editions)
 
 - Press SELECT during story dialogue to read back the last 128 lines: Up/Down scroll, Left/Right
@@ -191,8 +196,8 @@ This preserves a lookup key used by some flashcart menus. R4 save compatibility
 still needs hardware testing.
 
 Simplified Chinese SHA-1 for this revision:
-* Standard image `c1fc9329a3703b9407f63aeccd59ef09af092a98`
-* 32 MiB padded image (`--pad32m`) `fea8bec7d8ba09c6a05ed815e2d7b28b0fe6491e`
+* Standard image `24947da98ac17dc0c18f4cadfbced171915b9ff0`
+* 32 MiB padded image (`--pad32m`) `018363e5ec40379e786433817feb3272ccb18d98`
 
 | Document | Contents |
 | --- | --- |

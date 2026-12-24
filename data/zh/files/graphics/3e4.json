@@ -11,7 +11,7 @@
   "gfx_offset": 912,
   "gfx_len": 4704
  },
- "expected_used_tiles": 133,
+ "expected_used_tiles": 117,
  "button_styles": {
   "light": {
    "width": 32,
@@ -155,5 +155,64 @@
    "width": 96,
    "height": 16
   }
- ]
+ ],
+ "chinese_layout": {
+  "what": "大 / 小 of the row 对话姓名, over the 通常 / 高速 buttons no screen of the game draws.",
+  "drop_preserve": [
+   "left light normal/high-speed group",
+   "right light normal/high-speed group",
+   "left dark normal/high-speed group",
+   "right dark normal/high-speed group"
+  ],
+  "button_groups": [
+   {
+    "id": "light_name_size_values",
+    "style": "light",
+    "origins": [
+     {
+      "x": 0,
+      "y": 32
+     },
+     {
+      "x": 112,
+      "y": 32
+     }
+    ],
+    "buttons": [
+     {
+      "text": "大",
+      "dx": 0
+     },
+     {
+      "text": "小",
+      "dx": 32
+     }
+    ]
+   },
+   {
+    "id": "dark_name_size_values",
+    "style": "dark",
+    "origins": [
+     {
+      "x": 0,
+      "y": 96
+     },
+     {
+      "x": 112,
+      "y": 96
+     }
+    ],
+    "buttons": [
+     {
+      "text": "大",
+      "dx": 0
+     },
+     {
+      "text": "小",
+      "dx": 32
+     }
+    ]
+   }
+  ]
+ }
 }

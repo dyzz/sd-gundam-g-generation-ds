@@ -200,7 +200,21 @@ class SettingsGraphicsTest(unittest.TestCase):
         )
         self.assertIn("normal/high-speed", preserved)
 
-    def test_button_rebuild_restores_lower_bevel_below_text(self):
+    def test_chinese_layout_adds_the_name_size_row(self):
+        for name in ("3e3", "3e4"):
+            table = json.loads((GRAPHICS / f"{name}.json").read_text(encoding="utf-8"))
+            before = json.dumps(table)
+            out = settings_graphics.chinese_layout(table)
+            self.assertEqual(json.dumps(table), before)      # English builds from the same table
+            self.assertNotIn("chinese_layout", out)
+        base = settings_graphics.chinese_layout(
+            json.loads((GRAPHICS / "3e3.json").read_text(encoding="utf-8")))
+        lines = [label["clear"]["y"] for label in base["transparent_labels"] if label["x"] == 8]
+        self.assertEqual(sorted(lines), [24, 40, 56, 72, 96, 112, 128, 144])
+        for label in base["transparent_labels"]:             # the text stays inside its own row
+            self.assertLessEqual(label["y"] + 12, label["clear"]["y"] + label["clear"]["height"])
+
+    def test_button_keeps_the_whole_glyph_with_its_bottom_shadow(self):
         source = synthetic_resource(width=4, height=2, tile_capacity=16)
         table = synthetic_table(source)
         table["solid_labels"] = []
@@ -236,8 +250,12 @@ class SettingsGraphicsTest(unittest.TestCase):
             char_slots={"A": 0},
         )
         canvas, _ = static_graphics.decode_index_canvas(output)
-        self.assertEqual(canvas[13], [2, 3] + [4] * 28 + [3, 2])
-        self.assertIn(2, canvas[12][10:22])
+        left = next(x for x in range(2, 30) if canvas[7][x] == 2)
+        cell = static_graphics.ATLAS_CELL
+        for y in range(2, 2 + cell):                         # rows 2..13, the last on the lower bevel
+            self.assertEqual(canvas[y][left:left + cell], [2] * cell)
+        self.assertEqual(canvas[13][:left], ([2, 3] + [4] * 28)[:left])
+        self.assertEqual(canvas[14], [2] + [3] * 30 + [2])
 
 
 if __name__ == "__main__":

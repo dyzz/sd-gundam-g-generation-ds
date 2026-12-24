@@ -11,7 +11,7 @@
   "gfx_offset": 1552,
   "gfx_len": 8192
  },
- "expected_used_tiles": 204,
+ "expected_used_tiles": 193,
  "solid_labels": [
   {
    "id": "header_system",
@@ -318,5 +318,57 @@
     "shadow": 3
    }
   }
- ]
+ ],
+ "chinese_layout": {
+  "what": "The row 对话姓名 大 / 小 at map lines 9-10, the message settings together; 指令执行确认 moves from 10 to 12 and 战斗指示 from 13 to 14 (the lines of s_row in data/patches/qol/settings.c, which draws every value before the screen shows, so the moved rows' values are not baked here).",
+  "blank": [
+   {
+    "x": 0,
+    "y": 72,
+    "width": 256,
+    "height": 56
+   }
+  ],
+  "label_y": {
+   "command_confirmation": 98,
+   "battle_instruction": 114
+  },
+  "drop_origins": {
+   "toggle_values": [
+    {
+     "x": 184,
+     "y": 80
+    }
+   ],
+   "battle_instruction_values": [
+    {
+     "x": 152,
+     "y": 104
+    }
+   ]
+  },
+  "transparent_labels": [
+   {
+    "id": "dialogue_name_size",
+    "text": "对话姓名",
+    "x": 8,
+    "y": 74,
+    "clear": {
+     "x": 8,
+     "y": 72,
+     "width": 168,
+     "height": 16,
+     "old_indices": [
+      2,
+      15
+     ],
+     "background": 0
+    },
+    "palette_indices": {
+     "stroke": 15,
+     "shadow": 2
+    }
+   }
+  ]
+ }
 }

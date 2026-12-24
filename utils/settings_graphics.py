@@ -12,6 +12,7 @@ repacks each canvas inside its original tile budget.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 from typing import Any
 
@@ -243,6 +244,10 @@ def _paint_button(
     for row_index, row in enumerate(frame_rows):
         canvas[y + row_index][x:x + width] = row
 
+    # With text_y 2 the bottom row of the drop shadow lies on the lower inner
+    # bevel, as in the JP art (近接 / 射撃). It stays: on the chosen button the
+    # stroke is pale and the shadow carries the character, so without that row
+    # 大 loses its feet and 小 its hook.
     text_width = static_graphics.text_glyphs(text, atlas, char_slots, where)[1]
     if text_width > width:
         raise ValueError(
@@ -264,9 +269,6 @@ def _paint_button(
         shadow=shadow,
         where=where,
     )
-    # The atlas drop shadow lands on the lower inner bevel at y=2. Restore
-    # that bevel after drawing; the glyph stroke ends one row above it.
-    canvas[y + height - 3][x:x + width] = frame_rows[2]
 
 
 def _paint_button_groups(
@@ -443,6 +445,37 @@ def _verify_preserved_regions(
                 )
 
 
+def chinese_layout(table: dict) -> dict:
+    """The table of the Chinese editions: their screen has one row more than the game's (对话姓名,
+    data/patches/qol/settings.c), given in the table's "chinese_layout" beside the original rows. English
+    keeps those and drops the block (build/en/image_text.py)."""
+    extra = table.get("chinese_layout")
+    if extra is None:
+        return table
+    out = copy.deepcopy(table)
+    del out["chinese_layout"]
+    labels = {label["id"]: label for label in out.get("transparent_labels", [])}
+    for name, y in extra.get("label_y", {}).items():
+        label = labels[name]
+        label["clear"]["y"] += y - label["y"]
+        label["y"] = y
+    groups = {group["id"]: group for group in out.get("button_groups", [])}
+    for name, dropped in extra.get("drop_origins", {}).items():
+        kept = [o for o in groups[name]["origins"] if o not in dropped]
+        if len(kept) != len(groups[name]["origins"]) - len(dropped):
+            raise ValueError(f"{table['file']}: {name} has no such button origin")
+        groups[name]["origins"] = kept
+    dropped = extra.get("drop_preserve", [])
+    regions = out.get("preserve_regions", [])
+    if any(what not in {r["what"] for r in regions} for what in dropped):
+        raise ValueError(f"{table['file']}: no such preserved region")
+    out["preserve_regions"] = [r for r in regions if r["what"] not in dropped]
+    out["blank"] = extra.get("blank", [])
+    for key in ("transparent_labels", "button_groups"):
+        out[key] = out.get(key, []) + copy.deepcopy(extra.get(key, []))
+    return out
+
+
 def repaint_settings(
     source: bytes,
     table: dict,
@@ -461,6 +494,12 @@ def repaint_settings(
         raise AssertionError(f"{table['file']}: tile-map decode drift")
     original_canvas = [row[:] for row in canvas]
 
+    for index, blank in enumerate(table.get("blank", [])):
+        where = f"{table['file']} blank {index}"
+        box = _box(blank, where=where)
+        _assert_bounds(box, width=len(canvas[0]), height=len(canvas), where=where)
+        for y in range(box[1], box[3]):
+            canvas[y][box[0]:box[2]] = [0] * (box[2] - box[0])
     for index, label in enumerate(table.get("solid_labels", [])):
         _paint_solid_label(
             canvas,

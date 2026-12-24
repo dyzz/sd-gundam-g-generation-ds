@@ -1601,11 +1601,55 @@ def gate_map_command_menu_graphics(rep, ctx):
             "compressed bytes; parts and pointers byte-exact JP")
 
 
+# 設定's extra row 对话姓名 大 / 小 (data/patches/qol/settings.c): BstgConfig_Main's calls and row-count immediates
+SETTINGS_CODE = (0x509C8, 0x51370)
+SETTINGS_CALLS = {0x50788: "Set_InitBg", 0x50806: "Set_Cancel", 0x5078E: "Set_DrawValues", 0x508DA: "Set_DrawValues",
+                  0x50794: "Set_DrawRowCursor", 0x508E0: "Set_DrawRowCursor", 0x508FA: "Set_DrawRowCursor",
+                  0x5081A: "Set_ChangeValue", 0x5086A: "Set_ChangeValue"}
+SETTINGS_BYTES = {0x50804: "c046", 0x5082E: "0829", 0x5083C: "0829", 0x5089C: "0820", 0x508AE: "0829"}
+SETTINGS_ROWS = ("text_speed", "page_speed", "message_skip", "dialogue_name_size", "command_confirmation",
+                 "battle_instruction", "other_battle_animation", "own_battle_animation_new_game_plus")
+SETTINGS_NAME_SIZE = 0x0227E2D5
+
+
+def _settings_row_problems(a9) -> list[str]:
+    """The calls reach the replacements, and every row's values stand on the map lines of its label (3e3.json)."""
+    import re
+    from utils import data_files, settings_graphics
+    problems = []
+    lo, hi = SETTINGS_CODE
+    entry = next(e for e in json.loads((REPO / "data/patches/code_patches.json").read_text(encoding="utf-8"))["entries"]
+                 if int(e["file_offset"], 16) == lo)
+    funcs = {k: int(v, 16) for k, v in re.findall(r"(\w+) \(0x([0-9A-F]{8})\)", entry["what"])}
+    for off, name in SETTINGS_CALLS.items():
+        h, low = struct.unpack_from("<HH", a9, off)
+        d = (h & 0x7FF) << 12 | (low & 0x7FF) << 1
+        target = RAM_BASE + off + 4 + (d - (1 << 23) if d & (1 << 22) else d)
+        if h >> 11 != 0x1E or low >> 11 != 0x1F or target != funcs.get(name):
+            problems.append(f"0x{off:X} does not call {name}")
+    for off, want in SETTINGS_BYTES.items():
+        if a9[off:off + 2].hex() != want:
+            problems.append(f"0x{off:X} = {a9[off:off + 2].hex()}, not {want}")
+    table = settings_graphics.chinese_layout(data_files._load_table(data_files.DATA_FILE_TABLES["3e3.bin"]))
+    label = {x["id"]: x["clear"]["y"] // 8 for x in table["transparent_labels"]}
+    at = a9.find(struct.pack("<I4B", 0x0227CCDC, 0, 4, 2, 0x14), lo, hi)     # s_row[0]
+    if at < 0:
+        return problems + ["the row table is not in the replaced code"]
+    for i, name in enumerate(SETTINGS_ROWS):
+        addr, y = struct.unpack_from("<I", a9, at + 12 * i)[0], a9[at + 12 * i + 8]
+        if y != label[name]:
+            problems.append(f"{name}: values on map line {y}, label on {label[name]}")
+        if (addr == SETTINGS_NAME_SIZE) != (name == "dialogue_name_size"):
+            problems.append(f"{name}: value at 0x{addr:08X}")
+    return problems
+
+
 def gate_settings_graphics(rep, ctx):
     """Rebuild both settings BG resources from the Japanese ROM and require the
     candidate files to match. The semantic writer pins source hashes/geometry,
     preserved focus-only regions, fixed file lengths, tile budgets, all option
-    descriptions, and the hidden-until-New-Game+ row."""
+    descriptions, and the hidden-until-New-Game+ row. The rows the code draws
+    (settings.c) must stand beside their labels."""
     try:
         if str(REPO) not in sys.path:
             sys.path.insert(0, str(REPO))
@@ -1630,6 +1674,10 @@ def gate_settings_graphics(rep, ctx):
                 {entry & 0x3FF for entry in mapping.entries}
             )
             facts.append(f"{name} {used_tiles}/{mapping.gfx_len // 32} tiles")
+        rows = _settings_row_problems(ctx["a9"])
+        if rows:
+            rep.add("settings_graphics", False, "; ".join(rows[:5]))
+            return
     except Exception as exc:
         rep.add(
             "settings_graphics",
@@ -1649,7 +1697,7 @@ def gate_settings_graphics(rep, ctx):
             "settings_graphics",
             True,
             "; ".join(facts)
-            + "; first-play/NG+ visibility remains runtime-owned",
+            + f"; {len(SETTINGS_ROWS)} rows drawn beside their labels, 对话姓名 among them",
         )
 
 
@@ -7444,6 +7492,8 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
                 "(the unaudited-writer hole)",
                 ["patch_literal_safety"], mut_raw_region_paved)
 
+    expect_fail("the 設定 screen's 决定 back on row 7 (the last setting could not be reached)",
+                ["settings_graphics"], lambda c: mut_a9(c, 0x508AE, bytes.fromhex("0729")))
     expect_fail("repoint an HP format-string consumer literal to a strings-band copy "
                 "(the PR #11 fix shape; every HP readout follows this word)",
                 ["hp_format_liveness"],

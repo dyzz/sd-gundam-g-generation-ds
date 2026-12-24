@@ -417,6 +417,76 @@
    "what": "設定 rows always 8: 自軍の戦闘表示 on the first playthrough (A1)"
   },
   {
+   "lo": "0x050788",
+   "hi": "0x05078C",
+   "what": "設定姓名大小: BstgConfig_InitBg call -> Set_InitBg"
+  },
+  {
+   "lo": "0x05078E",
+   "hi": "0x050792",
+   "what": "設定姓名大小: BstgConfig_DrawValues call -> Set_DrawValues"
+  },
+  {
+   "lo": "0x050794",
+   "hi": "0x050798",
+   "what": "設定姓名大小: BstgConfig_DrawRowCursor call -> Set_DrawRowCursor"
+  },
+  {
+   "lo": "0x050804",
+   "hi": "0x050806",
+   "what": "設定姓名大小: the load of the saved own-battles value left to Set_Cancel (nop)"
+  },
+  {
+   "lo": "0x050806",
+   "hi": "0x05080A",
+   "what": "設定姓名大小: B's last restore, Config_SetOwnBattleAnim call -> Set_Cancel"
+  },
+  {
+   "lo": "0x05081A",
+   "hi": "0x05081E",
+   "what": "設定姓名大小: BstgConfig_ChangeValue call -> Set_ChangeValue"
+  },
+  {
+   "lo": "0x05082E",
+   "hi": "0x050830",
+   "what": "設定姓名大小: A on row 8 decides"
+  },
+  {
+   "lo": "0x05083C",
+   "hi": "0x05083E",
+   "what": "設定姓名大小: A wraps after row 8"
+  },
+  {
+   "lo": "0x05086A",
+   "hi": "0x05086E",
+   "what": "設定姓名大小: BstgConfig_ChangeValue call -> Set_ChangeValue"
+  },
+  {
+   "lo": "0x05089C",
+   "hi": "0x05089E",
+   "what": "設定姓名大小: up from the first row goes to row 8"
+  },
+  {
+   "lo": "0x0508AE",
+   "hi": "0x0508B0",
+   "what": "設定姓名大小: down wraps after row 8"
+  },
+  {
+   "lo": "0x0508DA",
+   "hi": "0x0508DE",
+   "what": "設定姓名大小: BstgConfig_DrawValues call -> Set_DrawValues"
+  },
+  {
+   "lo": "0x0508E0",
+   "hi": "0x0508E4",
+   "what": "設定姓名大小: BstgConfig_DrawRowCursor call -> Set_DrawRowCursor"
+  },
+  {
+   "lo": "0x0508FA",
+   "hi": "0x0508FE",
+   "what": "設定姓名大小: BstgConfig_DrawRowCursor call -> Set_DrawRowCursor"
+  },
+  {
    "lo": "0x050910",
    "hi": "0x050914",
    "what": "設定: loop-end Cursor_PalFlashMain call -> Qol_ConfigFrame: hint on BG3, SELECT opens the 金手指 page"
@@ -425,6 +495,11 @@
    "lo": "0x05091C",
    "hi": "0x050920",
    "what": "設定: exit Fade_OutType(2) call -> Qol_ConfigExit (clears the hint layer)"
+  },
+  {
+   "lo": "0x0509C8",
+   "hi": "0x051370",
+   "what": "設定姓名大小: the screen's rows (settings.c)"
   },
   {
    "lo": "0x054204",

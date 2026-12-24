@@ -602,7 +602,7 @@ def _build_settings_graphics(table: dict, jp: bytes) -> bytes:
     atlas = font_atlas.load_effective_atlas(DATA_DIR)
     return settings_graphics.repaint_settings(
         jp,
-        table,
+        settings_graphics.chinese_layout(table),
         atlas=atlas,
         char_slots=charmap["two_byte_zh"],
     )
