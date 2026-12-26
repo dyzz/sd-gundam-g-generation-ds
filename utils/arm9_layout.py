@@ -868,8 +868,21 @@ def build_arm9(jp_arm9: bytes, data_dir: Path | str | None = None,
     font = font_atlas.load_effective_atlas(data_dir)
     ui_ram, ui_bank = _bank_bytes(data_dir, "zh/placements/ui_names_bank.json")
     # the speaker plate's name table rides in the same autoload block (utils/speaker_plate.py)
-    if ui_ram + len(ui_bank) > L.SAVE_UI_RAM:
-        raise ValueError("UI bank runs into the save-slot screen code")
+    if ui_ram + len(ui_bank) > L.CAPTURE_CODE_RAM:
+        raise ValueError("UI bank runs into the capture code")
+    # START skip and repairs in the bank's hole, the capture reasons behind it (data/patches/qol/battle.c, capture.c,
+    # compiled by build_cave.py)
+    battle, capture = (_load(data_dir, f"patches/{n}.json") for n in ("battle", "capture"))
+    battle_code, capture_code = bytes.fromhex(battle["hex"]), bytes.fromhex(capture["hex"])
+    if (int(battle["ram"], 16) != L.BATTLE_CODE_RAM or L.BATTLE_CODE_RAM + len(battle_code) > L.BATTLE_CODE_END
+            or int(capture["ram"], 16) != L.CAPTURE_CODE_RAM or L.CAPTURE_CODE_END > L.SAVE_UI_RAM
+            or L.CAPTURE_CODE_RAM + len(capture_code) > L.CAPTURE_CODE_END or len(capture_code) % 4):
+        raise ValueError("battle or capture code leaves its pool A block")
+    lo, hi = L.BATTLE_CODE_RAM - ui_ram, L.BATTLE_CODE_END - ui_ram
+    if len(ui_bank) < hi or any(ui_bank[lo:hi]):
+        raise ValueError("the battle code's hole in the UI bank is not empty")
+    ui_bank = ui_bank[:lo] + battle_code.ljust(hi - lo, b"\0") + ui_bank[hi:]
+    ui_bank = ui_bank.ljust(L.CAPTURE_CODE_RAM - ui_ram, b"\0") + capture_code
     # the nine save slots' card drawing (data/patches/qol/saveslots.c, compiled by build_cave.py)
     save_ui = _load(data_dir, "patches/save_slots.json")
     save_code = bytes.fromhex(save_ui["hex"])

@@ -156,18 +156,11 @@
  ],
  "blocks": [
   {
-   "off": "0x4A4",
-   "len": 15,
-   "text": "ン尉おかがき{00}く一俺下何",
-   "scene": 0,
-   "order": 0
-  },
-  {
    "off": "0x1672",
    "len": 17,
    "text": "全艦、所定の配置につきました",
    "scene": 2,
-   "order": 1,
+   "order": 0,
    "branch": true,
    "speaker": 140
   },
@@ -176,7 +169,7 @@
    "len": 11,
    "text": "……クワトロ大尉は？",
    "scene": 2,
-   "order": 2,
+   "order": 1,
    "branch": true,
    "speaker": 185
   },
@@ -185,7 +178,7 @@
    "len": 29,
    "text": "現在は後方で待機中{00}合図があり次第突入の手はずです",
    "scene": 2,
-   "order": 3,
+   "order": 2,
    "branch": true,
    "speaker": 140
   },
@@ -194,7 +187,7 @@
    "len": 18,
    "text": "……よし！{00}では、作戦開始だ！",
    "scene": 2,
-   "order": 4,
+   "order": 3,
    "branch": true,
    "speaker": 185
   },
@@ -203,7 +196,7 @@
    "len": 29,
    "text": "少しでも多くの敵戦力をひきつけ{00}突入のチャンスを作る！",
    "scene": 2,
-   "order": 5,
+   "order": 4,
    "branch": true,
    "speaker": 185
   },
@@ -212,7 +205,7 @@
    "len": 14,
    "text": "総員、攻撃開始せよ！！",
    "scene": 2,
-   "order": 6,
+   "order": 5,
    "branch": true,
    "speaker": 185
   },
@@ -221,7 +214,7 @@
    "len": 10,
    "text": "……始まったか",
    "scene": 2,
-   "order": 7,
+   "order": 6,
    "branch": true,
    "speaker": 94
   },
@@ -230,7 +223,7 @@
    "len": 19,
    "text": "ディアナ女王、{00}準備はよろしいですか？",
    "scene": 2,
-   "order": 8,
+   "order": 7,
    "branch": true,
    "speaker": 94
   },
@@ -239,7 +232,7 @@
    "len": 17,
    "text": "……はい{00}どうぞ、おかまいなく",
    "scene": 2,
-   "order": 9,
+   "order": 8,
    "branch": true,
    "speaker": 506
   },
@@ -248,7 +241,7 @@
    "len": 21,
    "text": "レコア少尉、ディアナ女王の{00}護衛は任せたぞ",
    "scene": 2,
-   "order": 10,
+   "order": 9,
    "branch": true,
    "speaker": 94
   },
@@ -257,7 +250,7 @@
    "len": 7,
    "text": "……はい",
    "scene": 2,
-   "order": 11,
+   "order": 10,
    "branch": true,
    "speaker": 221
   },
@@ -266,7 +259,7 @@
    "len": 26,
    "text": "……いかん！{00}この艦をやられてしまっては……！",
    "scene": 2,
-   "order": 12,
+   "order": 11,
    "branch": true,
    "speaker": 185
   },
@@ -275,7 +268,7 @@
    "len": 7,
    "text": "……ん？",
    "scene": 2,
-   "order": 13,
+   "order": 12,
    "branch": true,
    "speaker": 185
   },
@@ -284,7 +277,7 @@
    "len": 25,
    "text": "ジュドーはどうした？{00}ZZが出ていないようだが……",
    "scene": 2,
-   "order": 14,
+   "order": 13,
    "branch": true,
    "speaker": 185
   },
@@ -293,7 +286,7 @@
    "len": 10,
    "text": "え？{01}ジュドーが？",
    "scene": 2,
-   "order": 15,
+   "order": 14,
    "branch": true,
    "speaker": 140
   },
@@ -302,7 +295,7 @@
    "len": 13,
    "text": "……このあたりでいいか",
    "scene": 2,
-   "order": 16,
+   "order": 15,
    "branch": true,
    "speaker": 104
   },
@@ -311,7 +304,7 @@
    "len": 28,
    "text": "待っててくれ、リィナ{00}今お兄ちゃんが助けに行く……",
    "scene": 2,
-   "order": 17,
+   "order": 16,
    "branch": true,
    "speaker": 104
   },
@@ -320,7 +313,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 18,
+   "order": 17,
    "branch": true,
    "speaker": 14
   },
@@ -329,7 +322,7 @@
    "len": 15,
    "text": "……ん？{00}ありゃあ、ガトーか",
    "scene": 2,
-   "order": 19,
+   "order": 18,
    "branch": true,
    "speaker": 107
   },
@@ -338,7 +331,7 @@
    "len": 21,
    "text": "動きが重いな……あの男らしくない",
    "scene": 2,
-   "order": 20,
+   "order": 19,
    "branch": true,
    "speaker": 112
   },
@@ -347,7 +340,7 @@
    "len": 18,
    "text": "アイツも色々事情があるんだろうよ",
    "scene": 2,
-   "order": 21,
+   "order": 20,
    "branch": true,
    "speaker": 107
   },
@@ -356,7 +349,7 @@
    "len": 20,
    "text": "……迷いを抱えているということか",
    "scene": 2,
-   "order": 22,
+   "order": 21,
    "branch": true,
    "speaker": 112
   },
@@ -365,7 +358,7 @@
    "len": 11,
    "text": "ふむ、ならば……",
    "scene": 2,
-   "order": 23,
+   "order": 22,
    "branch": true,
    "speaker": 112
   },
@@ -374,7 +367,7 @@
    "len": 23,
    "text": "迷いを抱えているようだな、{00}アナベル·ガトー",
    "scene": 2,
-   "order": 24,
+   "order": 23,
    "branch": true,
    "speaker": 112
   },
@@ -383,7 +376,7 @@
    "len": 17,
    "text": "む……{00}シン·マツナガ殿か……",
    "scene": 2,
-   "order": 25,
+   "order": 24,
    "branch": true,
    "speaker": 14
   },
@@ -392,7 +385,7 @@
    "len": 33,
    "text": "教えてくれ！{01}貴方はなぜ、{00}エゥーゴとして戦っていられるのだ！？",
    "scene": 2,
-   "order": 26,
+   "order": 25,
    "branch": true,
    "speaker": 14
   },
@@ -401,7 +394,7 @@
    "len": 28,
    "text": "貴官も同じであろう{00}自らが信ずるもののために、だ",
    "scene": 2,
-   "order": 27,
+   "order": 26,
    "branch": true,
    "speaker": 112
   },
@@ -410,7 +403,7 @@
    "len": 34,
    "text": "私はジオンの大義を信じてきた{00}……だが、この現実はなんなのだ！？",
    "scene": 2,
-   "order": 28,
+   "order": 27,
    "branch": true,
    "speaker": 14
   },
@@ -419,7 +412,7 @@
    "len": 31,
    "text": "互いに隠謀を巡らせ……{00}同じジオンの人間が相打つなど！！",
    "scene": 2,
-   "order": 29,
+   "order": 28,
    "branch": true,
    "speaker": 14
   },
@@ -428,7 +421,7 @@
    "len": 37,
    "text": "私は一年戦争でそのことを知った{00}故に私は今、ここでこうして戦っている",
    "scene": 2,
-   "order": 30,
+   "order": 29,
    "branch": true,
    "speaker": 112
   },
@@ -437,7 +430,7 @@
    "len": 19,
    "text": "それが、貴方の信ずるものだと？",
    "scene": 2,
-   "order": 31,
+   "order": 30,
    "branch": true,
    "speaker": 14
   },
@@ -446,7 +439,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 32,
+   "order": 31,
    "branch": true,
    "speaker": 112
   },
@@ -455,7 +448,7 @@
    "len": 9,
    "text": "マツナガ殿……",
    "scene": 2,
-   "order": 33,
+   "order": 32,
    "branch": true,
    "speaker": 14
   },
@@ -464,7 +457,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 34,
+   "order": 33,
    "branch": true,
    "speaker": 14
   },
@@ -473,7 +466,7 @@
    "len": 20,
    "text": "……アナベル·ガトー！？{00}どういうつもりだ！！",
    "scene": 2,
-   "order": 35,
+   "order": 34,
    "branch": true,
    "speaker": 318
   },
@@ -482,7 +475,7 @@
    "len": 32,
    "text": "今ようやく……私は道を見つけた{00}己が信じて進むべき道を",
    "scene": 2,
-   "order": 36,
+   "order": 35,
    "branch": true,
    "speaker": 14
   },
@@ -491,7 +484,7 @@
    "len": 35,
    "text": "ジオンだけのためでない……{00}より多くの者たちのために戦う道を！！",
    "scene": 2,
-   "order": 37,
+   "order": 36,
    "branch": true,
    "speaker": 14
   },
@@ -500,7 +493,7 @@
    "len": 12,
    "text": "……グレミー·トト！！",
    "scene": 2,
-   "order": 38,
+   "order": 37,
    "branch": true,
    "speaker": 14
   },
@@ -509,7 +502,7 @@
    "len": 30,
    "text": "貴様の言うジオンの血の王国は{00}この私が防いでみせる！",
    "scene": 2,
-   "order": 39,
+   "order": 38,
    "branch": true,
    "speaker": 14
   },
@@ -518,7 +511,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 40,
+   "order": 39,
    "branch": true,
    "speaker": 27
   },
@@ -527,7 +520,7 @@
    "len": 22,
    "text": "ガトー……{00}道を見つけたか、お主は……",
    "scene": 2,
-   "order": 41,
+   "order": 40,
    "branch": true,
    "speaker": 27
   },
@@ -536,7 +529,7 @@
    "len": 24,
    "text": "ぬうっ！！{00}ま、まだ、これしきのこと……",
    "scene": 2,
-   "order": 42,
+   "order": 41,
    "branch": true,
    "speaker": 14
   },
@@ -545,7 +538,7 @@
    "len": 12,
    "text": "いや、終わりだガトー",
    "scene": 2,
-   "order": 43,
+   "order": 42,
    "branch": true,
    "speaker": 72
   },
@@ -554,7 +547,7 @@
    "len": 6,
    "text": "っ！？",
    "scene": 2,
-   "order": 44,
+   "order": 43,
    "branch": true,
    "speaker": 14
   },
@@ -563,7 +556,7 @@
    "len": 12,
    "text": "……ふふ、そうだな",
    "scene": 2,
-   "order": 45,
+   "order": 44,
    "branch": true,
    "speaker": 14
   },
@@ -572,7 +565,7 @@
    "len": 13,
    "text": "貴様の言う通りだ……",
    "scene": 2,
-   "order": 46,
+   "order": 45,
    "branch": true,
    "speaker": 14
   },
@@ -581,7 +574,7 @@
    "len": 31,
    "text": "迷いを抱えて戦っていた時点で……{00}私は…既に敗れて……",
    "scene": 2,
-   "order": 47,
+   "order": 46,
    "branch": true,
    "speaker": 14
   },
@@ -590,7 +583,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 48,
+   "order": 47,
    "branch": true,
    "speaker": 72
   },
@@ -599,7 +592,7 @@
    "len": 18,
    "text": "アナベル·ガトー……惜しい男だった",
    "scene": 2,
-   "order": 49,
+   "order": 48,
    "branch": true,
    "speaker": 112
   },
@@ -608,7 +601,7 @@
    "len": 21,
    "text": "行く道さえ違わねば貴殿とは……",
    "scene": 2,
-   "order": 50,
+   "order": 49,
    "branch": true,
    "speaker": 112
   },
@@ -617,7 +610,7 @@
    "len": 14,
    "text": "フィ、フィル少佐……！！",
    "scene": 2,
-   "order": 51,
+   "order": 50,
    "branch": true,
    "speaker": 417
   },
@@ -626,7 +619,7 @@
    "len": 18,
    "text": "え、ええい……！{00}全軍後退だ！",
    "scene": 2,
-   "order": 52,
+   "order": 51,
    "branch": true,
    "speaker": 180
   },
@@ -635,7 +628,7 @@
    "len": 24,
    "text": "確かにリィナ·アーシタには{00}気の毒なことをした……",
    "scene": 2,
-   "order": 53,
+   "order": 52,
    "branch": true,
    "speaker": 318
   },
@@ -644,7 +637,7 @@
    "len": 30,
    "text": "が、私はその程度の犠牲で{00}立ち止まるわけにはいかないのだ！",
    "scene": 2,
-   "order": 54,
+   "order": 53,
    "branch": true,
    "speaker": 318
   },
@@ -653,7 +646,7 @@
    "len": 33,
    "text": "我が面前に立ち塞がるのなら{00}貴様を討つ！{01}ジュドー·アーシタ！",
    "scene": 2,
-   "order": 55,
+   "order": 54,
    "branch": true,
    "speaker": 318
   },
@@ -662,7 +655,7 @@
    "len": 19,
    "text": "その程度の犠牲？{00}…違うっ！！",
    "scene": 2,
-   "order": 56,
+   "order": 55,
    "branch": true,
    "speaker": 104
   },
@@ -671,7 +664,7 @@
    "len": 27,
    "text": "命っていうのは{00}もっとずっと重たいもんだろう！？",
    "scene": 2,
-   "order": 57,
+   "order": 56,
    "branch": true,
    "speaker": 104
   },
@@ -680,7 +673,7 @@
    "len": 41,
    "text": "私はザビ家の血の王国を打ち立てる！{00}それに勝るものなどありはしない！",
    "scene": 2,
-   "order": 58,
+   "order": 57,
    "branch": true,
    "speaker": 318
   },
@@ -689,7 +682,7 @@
    "len": 12,
    "text": "……グレミー·トト！！",
    "scene": 2,
-   "order": 59,
+   "order": 58,
    "branch": true,
    "speaker": 104
   },
@@ -698,7 +691,7 @@
    "len": 12,
    "text": "な、なんだ……！？",
    "scene": 2,
-   "order": 60,
+   "order": 59,
    "branch": true,
    "speaker": 318
   },
@@ -707,7 +700,7 @@
    "len": 11,
    "text": "……そうだ、ジュドー",
    "scene": 2,
-   "order": 61,
+   "order": 60,
    "branch": true,
    "speaker": 43
   },
@@ -716,7 +709,7 @@
    "len": 26,
    "text": "君の怒りから発した{00}その感情は間違っていない",
    "scene": 2,
-   "order": 62,
+   "order": 61,
    "branch": true,
    "speaker": 43
   },
@@ -725,7 +718,7 @@
    "len": 35,
    "text": "お前は血のことを言ってるんだろうけど{00}その原点はどこから来た！？",
    "scene": 2,
-   "order": 63,
+   "order": 62,
    "branch": true,
    "speaker": 105
   },
@@ -734,7 +727,7 @@
    "len": 11,
    "text": "……地球だろ！！",
    "scene": 2,
-   "order": 64,
+   "order": 63,
    "branch": true,
    "speaker": 105
   },
@@ -743,7 +736,7 @@
    "len": 33,
    "text": "ザビ家の血なんて、{00}その中の何千億分の一じゃないか！！",
    "scene": 2,
-   "order": 65,
+   "order": 64,
    "branch": true,
    "speaker": 105
   },
@@ -752,7 +745,7 @@
    "len": 30,
    "text": "今はそんな小さなことに{00}こだわってる余裕なんかないんだ！！",
    "scene": 2,
-   "order": 66,
+   "order": 65,
    "branch": true,
    "speaker": 105
   },
@@ -761,7 +754,7 @@
    "len": 26,
    "text": "こっ、これは……いったい何のマネだ{00}ジュドー·アーシタ！？",
    "scene": 2,
-   "order": 67,
+   "order": 66,
    "branch": true,
    "speaker": 318
   },
@@ -770,7 +763,7 @@
    "len": 30,
    "text": "このような小ざかしい手で{00}私を惑わそうというのか！？",
    "scene": 2,
-   "order": 68,
+   "order": 67,
    "branch": true,
    "speaker": 318
   },
@@ -779,7 +772,7 @@
    "len": 24,
    "text": "アンタみたいな{00}小さなことにこだわる人間は……",
    "scene": 2,
-   "order": 69,
+   "order": 68,
    "branch": true,
    "speaker": 105
   },
@@ -788,7 +781,7 @@
    "len": 28,
    "text": "……倒さなくちゃ{00}地球に明日は見えないんだよ！！",
    "scene": 2,
-   "order": 70,
+   "order": 69,
    "branch": true,
    "speaker": 105
   },
@@ -797,7 +790,7 @@
    "len": 16,
    "text": "くっ！{01}バ、バカな……！！",
    "scene": 2,
-   "order": 71,
+   "order": 70,
    "branch": true,
    "speaker": 318
   },
@@ -806,7 +799,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 72,
+   "order": 71,
    "branch": true,
    "speaker": 105
   },
@@ -815,7 +808,7 @@
    "len": 24,
    "text": "その金色のモビルスーツ！{00}親衛隊のハリー·オードだな！",
    "scene": 2,
-   "order": 73,
+   "order": 72,
    "branch": true,
    "speaker": 337
   },
@@ -824,7 +817,7 @@
    "len": 27,
    "text": "ほう、この私もずいぶんと{00}有名人になったものだな……",
    "scene": 2,
-   "order": 74,
+   "order": 73,
    "branch": true,
    "speaker": 173
   },
@@ -833,7 +826,7 @@
    "len": 29,
    "text": "たとえ本人を見間違えようと{00}そのモビルスーツは違えようはない！",
    "scene": 2,
-   "order": 75,
+   "order": 74,
    "branch": true,
    "speaker": 337
   },
@@ -842,7 +835,7 @@
    "len": 19,
    "text": "その不恰好な舶来モノ……",
    "scene": 2,
-   "order": 76,
+   "order": 75,
    "branch": true,
    "speaker": 337
   },
@@ -851,7 +844,7 @@
    "len": 14,
    "text": "ユニバァァーース！！",
    "scene": 2,
-   "order": 77,
+   "order": 76,
    "branch": true,
    "speaker": 173
   },
@@ -860,7 +853,7 @@
    "len": 17,
    "text": "なっ！？{00}い、いきなりなにを……",
    "scene": 2,
-   "order": 78,
+   "order": 77,
    "branch": true,
    "speaker": 337
   },
@@ -869,7 +862,7 @@
    "len": 30,
    "text": "その危険な物言い……{00}これ以上許すわけにはいかんのだ！",
    "scene": 2,
-   "order": 79,
+   "order": 78,
    "branch": true,
    "speaker": 173
   },
@@ -878,7 +871,7 @@
    "len": 24,
    "text": "ほう……なかなかやるな{00}さすがはディアナ女王の親衛隊",
    "scene": 2,
-   "order": 80,
+   "order": 79,
    "branch": true,
    "speaker": 337
   },
@@ -887,7 +880,7 @@
    "len": 11,
    "text": "……貴様の方こそ",
    "scene": 2,
-   "order": 81,
+   "order": 80,
    "branch": true,
    "speaker": 173
   },
@@ -896,7 +889,7 @@
    "len": 39,
    "text": "ハマーンなどという馬の骨に従うだけの{00}男かと思ったが、やるではないか",
    "scene": 2,
-   "order": 82,
+   "order": 81,
    "branch": true,
    "speaker": 173
   },
@@ -905,7 +898,7 @@
    "len": 8,
    "text": "……っ！！",
    "scene": 2,
-   "order": 83,
+   "order": 82,
    "branch": true,
    "speaker": 337
   },
@@ -914,7 +907,7 @@
    "len": 23,
    "text": "貴様っ！{00}その言葉、聞き捨てならん！！",
    "scene": 2,
-   "order": 84,
+   "order": 83,
    "branch": true,
    "speaker": 337
   },
@@ -923,7 +916,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 85,
+   "order": 84,
    "branch": true,
    "speaker": 185
   },
@@ -932,7 +925,7 @@
    "len": 17,
    "text": "なにをやっているんだ……全く",
    "scene": 2,
-   "order": 86,
+   "order": 85,
    "branch": true,
    "speaker": 185
   },
@@ -941,7 +934,7 @@
    "len": 27,
    "text": "くっ……！{00}運命の女神は私に微笑まぬというのか？",
    "scene": 2,
-   "order": 87,
+   "order": 86,
    "branch": true,
    "speaker": 318
   },
@@ -950,7 +943,7 @@
    "len": 18,
    "text": "次はこうは行かんぞ、エゥーゴ！！",
    "scene": 2,
-   "order": 88,
+   "order": 87,
    "branch": true,
    "speaker": 318
   },
@@ -959,7 +952,7 @@
    "len": 17,
    "text": "デ、デラーズ閣下！{00}どうか脱出を！",
    "scene": 2,
-   "order": 89,
+   "order": 88,
    "branch": true,
    "speaker": 426
   },
@@ -968,7 +961,7 @@
    "len": 24,
    "text": "……いや{00}醜くあがく生は選ぶまい……",
    "scene": 2,
-   "order": 90,
+   "order": 89,
    "branch": true,
    "speaker": 27
   },
@@ -977,7 +970,7 @@
    "len": 27,
    "text": "後は我らが志を愛け継ぐ者に{00}託すのみ……！！",
    "scene": 2,
-   "order": 91,
+   "order": 90,
    "branch": true,
    "speaker": 27
   },
@@ -986,7 +979,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 92,
+   "order": 91,
    "branch": true,
    "speaker": 14
   },
@@ -995,7 +988,7 @@
    "len": 21,
    "text": "デラーズ閣下……{00}立派な最期でありました",
    "scene": 2,
-   "order": 93,
+   "order": 92,
    "branch": true,
    "speaker": 14
   },
@@ -1004,7 +997,7 @@
    "len": 27,
    "text": "やめて、プルツー！{00}グレミーと一緒にいちゃダメだよ！",
    "scene": 2,
-   "order": 94,
+   "order": 93,
    "branch": true,
    "speaker": 29
   },
@@ -1013,7 +1006,7 @@
    "len": 12,
    "text": "お、おまえ……！？",
    "scene": 2,
-   "order": 95,
+   "order": 94,
    "branch": true,
    "speaker": 187
   },
@@ -1022,7 +1015,7 @@
    "len": 17,
    "text": "くうっ！{01}お、おまえか！？",
    "scene": 2,
-   "order": 96,
+   "order": 95,
    "branch": true,
    "speaker": 187
   },
@@ -1031,7 +1024,7 @@
    "len": 29,
    "text": "さっきからアタシの{00}頭の中に入りこもうとするのは！！",
    "scene": 2,
-   "order": 97,
+   "order": 96,
    "branch": true,
    "speaker": 187
   },
@@ -1040,7 +1033,7 @@
    "len": 12,
    "text": "ジュドーは敵じゃない！",
    "scene": 2,
-   "order": 98,
+   "order": 97,
    "branch": true,
    "speaker": 29
   },
@@ -1049,7 +1042,7 @@
    "len": 32,
    "text": "ジュドーと一緒にいると気持ちいいって{00}ことがなぜわからないの！？",
    "scene": 2,
-   "order": 99,
+   "order": 98,
    "branch": true,
    "speaker": 29
   },
@@ -1058,7 +1051,7 @@
    "len": 29,
    "text": "くっ……や、やめろ！{00}アタシの頭の中に入るなぁ！！",
    "scene": 2,
-   "order": 100,
+   "order": 99,
    "branch": true,
    "speaker": 187
   },
@@ -1067,7 +1060,7 @@
    "len": 11,
    "text": "フィル·アッカマン！",
    "scene": 2,
-   "order": 101,
+   "order": 100,
    "branch": true,
    "speaker": 173
   },
@@ -1076,7 +1069,7 @@
    "len": 37,
    "text": "ディアナさまのお力となるべき戦力を{00}よくもハマーンなどに売ってくれたな！",
    "scene": 2,
-   "order": 102,
+   "order": 101,
    "branch": true,
    "speaker": 173
   },
@@ -1085,7 +1078,7 @@
    "len": 31,
    "text": "ディアナさまのやり方では{00}野蛮な地球人を抑えることはできん！",
    "scene": 2,
-   "order": 103,
+   "order": 102,
    "branch": true,
    "speaker": 179
   },
@@ -1094,7 +1087,7 @@
    "len": 30,
    "text": "私は私なりのやり方でムーンレィスの{00}ための国家を作るのだ！！",
    "scene": 2,
-   "order": 104,
+   "order": 103,
    "branch": true,
    "speaker": 179
   },
@@ -1103,7 +1096,7 @@
    "len": 22,
    "text": "……なるほど{00}行くべき道を見つけたか、ガトー",
    "scene": 2,
-   "order": 105,
+   "order": 104,
    "branch": true,
    "speaker": 27
   },
@@ -1112,7 +1105,7 @@
    "len": 9,
    "text": "デラーズ閣下……",
    "scene": 2,
-   "order": 106,
+   "order": 105,
    "branch": true,
    "speaker": 14
   },
@@ -1121,7 +1114,7 @@
    "len": 11,
    "text": "……なにも言うな",
    "scene": 2,
-   "order": 107,
+   "order": 106,
    "branch": true,
    "speaker": 27
   },
@@ -1130,7 +1123,7 @@
    "len": 36,
    "text": "お前は自らの信じた道を行くがいい{00}わしはそれに全力で答える所存！",
    "scene": 2,
-   "order": 108,
+   "order": 107,
    "branch": true,
    "speaker": 27
   },
@@ -1139,7 +1132,7 @@
    "len": 26,
    "text": "さあ、行け、ガトー！！{00}我が屍を踏み越えて！",
    "scene": 2,
-   "order": 109,
+   "order": 108,
    "branch": true,
    "speaker": 27
   },
@@ -1148,7 +1141,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 110,
+   "order": 109,
    "branch": true,
    "speaker": 14
   },
@@ -1157,7 +1150,7 @@
    "len": 13,
    "text": "デラーズ閣下……御免！！",
    "scene": 2,
-   "order": 111,
+   "order": 110,
    "branch": true,
    "speaker": 14
   },
@@ -1166,7 +1159,7 @@
    "len": 24,
    "text": "お前だ！{00}お前がいるとアタシは不愉快になる！！",
    "scene": 2,
-   "order": 112,
+   "order": 111,
    "branch": true,
    "speaker": 187
   },
@@ -1175,7 +1168,7 @@
    "len": 35,
    "text": "違うっ！それは不愉快なんじゃない！！{00}アナタの心が痛んでるの！",
    "scene": 2,
-   "order": 113,
+   "order": 112,
    "branch": true,
    "speaker": 29
   },
@@ -1184,7 +1177,7 @@
    "len": 22,
    "text": "こんなことしてちゃダメだよ{00}プルツー！！",
    "scene": 2,
-   "order": 114,
+   "order": 113,
    "branch": true,
    "speaker": 29
   },
@@ -1193,7 +1186,7 @@
    "len": 14,
    "text": "やめるんだ、プルツー！",
    "scene": 2,
-   "order": 115,
+   "order": 114,
    "branch": true,
    "speaker": 104
   },
@@ -1202,7 +1195,7 @@
    "len": 31,
    "text": "オマエは本当はそんな子じゃない！{00}もっと優しい子のはずだ！",
    "scene": 2,
-   "order": 116,
+   "order": 115,
    "branch": true,
    "speaker": 104
   },
@@ -1211,7 +1204,7 @@
    "len": 22,
    "text": "やめろ！{00}アイツとアタシを一緒にするな！！",
    "scene": 2,
-   "order": 117,
+   "order": 116,
    "branch": true,
    "speaker": 187
   },
@@ -1220,7 +1213,7 @@
    "len": 13,
    "text": "アタシはプルツーだ！！",
    "scene": 2,
-   "order": 118,
+   "order": 117,
    "branch": true,
    "speaker": 187
   },
@@ -1229,7 +1222,7 @@
    "len": 35,
    "text": "その首もらうぞ、ガンダム！！{00}貴様を倒せば良い手柄になる！",
    "scene": 2,
-   "order": 119,
+   "order": 118,
    "branch": true,
    "speaker": 350
   },
@@ -1238,7 +1231,7 @@
    "len": 28,
    "text": "オマエは……！！{00}そんなことのために戦ってるのかぁっ！",
    "scene": 2,
-   "order": 120,
+   "order": 119,
    "branch": true,
    "speaker": 104
   },
@@ -1247,7 +1240,7 @@
    "len": 17,
    "text": "エゥーゴめ……{00}思った以上にやる",
    "scene": 2,
-   "order": 121,
+   "order": 120,
    "branch": true,
    "speaker": 164
   },
@@ -1256,7 +1249,7 @@
    "len": 22,
    "text": "グレミー·トトと{00}デラーズ·フリートはどうした！？",
    "scene": 2,
-   "order": 122,
+   "order": 121,
    "branch": true,
    "speaker": 164
   },
@@ -1265,7 +1258,7 @@
    "len": 27,
    "text": "こちらに急行しているとのことですが{00}まだ、連絡は……",
    "scene": 2,
-   "order": 123,
+   "order": 122,
    "branch": true,
    "speaker": 429
   },
@@ -1274,7 +1267,7 @@
    "len": 11,
    "text": "ちっ、グレミーめ……",
    "scene": 2,
-   "order": 124,
+   "order": 123,
    "branch": true,
    "speaker": 164
   },
@@ -1283,7 +1276,7 @@
    "len": 8,
    "text": "……っ！？",
    "scene": 2,
-   "order": 125,
+   "order": 124,
    "branch": true,
    "speaker": 164
   },
@@ -1292,7 +1285,7 @@
    "len": 13,
    "text": "この感じは、まさか……",
    "scene": 2,
-   "order": 126,
+   "order": 125,
    "branch": true,
    "speaker": 164
   },
@@ -1301,7 +1294,7 @@
    "len": 9,
    "text": "ハマーンさま！？",
    "scene": 2,
-   "order": 127,
+   "order": 126,
    "branch": true,
    "speaker": 429
   },
@@ -1310,7 +1303,7 @@
    "len": 6,
    "text": "う……",
    "scene": 2,
-   "order": 128,
+   "order": 127,
    "branch": true,
    "speaker": 104
   },
@@ -1319,7 +1312,7 @@
    "len": 12,
    "text": "ふふ……やはり来たか",
    "scene": 2,
-   "order": 129,
+   "order": 128,
    "branch": true,
    "speaker": 164
   },
@@ -1328,7 +1321,7 @@
    "len": 27,
    "text": "ここで待っていれば{00}お前と会えると思っていた",
    "scene": 2,
-   "order": 130,
+   "order": 129,
    "branch": true,
    "speaker": 164
   },
@@ -1337,7 +1330,7 @@
    "len": 12,
    "text": "お、お兄ちゃん……",
    "scene": 2,
-   "order": 131,
+   "order": 130,
    "branch": true,
    "speaker": 215
   },
@@ -1346,7 +1339,7 @@
    "len": 20,
    "text": "……リィナ！？{00}くそっ、人質かよ！！",
    "scene": 2,
-   "order": 132,
+   "order": 131,
    "branch": true,
    "speaker": 104
   },
@@ -1355,7 +1348,7 @@
    "len": 13,
    "text": "……私はお前が欲しい",
    "scene": 2,
-   "order": 133,
+   "order": 132,
    "branch": true,
    "speaker": 164
   },
@@ -1364,7 +1357,7 @@
    "len": 22,
    "text": "ジュドー·アーシタ……{00}おまえは見なかったか？",
    "scene": 2,
-   "order": 134,
+   "order": 133,
    "branch": true,
    "speaker": 164
   },
@@ -1373,7 +1366,7 @@
    "len": 25,
    "text": "議事堂で無様に慌てふためく{00}連邦の議員たちを？",
    "scene": 2,
-   "order": 135,
+   "order": 134,
    "branch": true,
    "speaker": 164
   },
@@ -1382,7 +1375,7 @@
    "len": 30,
    "text": "ああした俗物どもが{00}この地球を腐らせている根源なのだ",
    "scene": 2,
-   "order": 136,
+   "order": 135,
    "branch": true,
    "speaker": 164
   },
@@ -1391,7 +1384,7 @@
    "len": 24,
    "text": "だからって{00}アンタに正義があるとは思えない！！",
    "scene": 2,
-   "order": 137,
+   "order": 136,
    "branch": true,
    "speaker": 104
   },
@@ -1400,7 +1393,7 @@
    "len": 32,
    "text": "私はアステロイドベルトで暗く冷たい{00}宇宙を見つめながら何年も生きてきた…",
    "scene": 2,
-   "order": 138,
+   "order": 137,
    "branch": true,
    "speaker": 164
   },
@@ -1409,7 +1402,7 @@
    "len": 26,
    "text": "その間に地球の愚かな人間たちは{00}なにをした！？",
    "scene": 2,
-   "order": 139,
+   "order": 138,
    "branch": true,
    "speaker": 164
   },
@@ -1418,7 +1411,7 @@
    "len": 33,
    "text": "地球の汚染を顧みず、{00}あろうことか汚染を拡大させてきた！！",
    "scene": 2,
-   "order": 140,
+   "order": 139,
    "branch": true,
    "speaker": 164
   },
@@ -1427,7 +1420,7 @@
    "len": 19,
    "text": "それを許すわけにはいかない！！",
    "scene": 2,
-   "order": 141,
+   "order": 140,
    "branch": true,
    "speaker": 164
   },
@@ -1436,7 +1429,7 @@
    "len": 9,
    "text": "ハマーン……！！",
    "scene": 2,
-   "order": 142,
+   "order": 141,
    "branch": true,
    "speaker": 104
   },
@@ -1445,7 +1438,7 @@
    "len": 21,
    "text": "……っ！{00}どうやらしゃべりすぎたようだ",
    "scene": 2,
-   "order": 143,
+   "order": 142,
    "branch": true,
    "speaker": 164
   },
@@ -1454,7 +1447,7 @@
    "len": 35,
    "text": "不思議なものだ……私はお前といると{00}すらすらと本心を喋ってしまう",
    "scene": 2,
-   "order": 144,
+   "order": 143,
    "branch": true,
    "speaker": 164
   },
@@ -1463,7 +1456,7 @@
    "len": 28,
    "text": "そんなこと言っても、{00}オレはアンタのものにはならない！",
    "scene": 2,
-   "order": 145,
+   "order": 144,
    "branch": true,
    "speaker": 104
   },
@@ -1472,7 +1465,7 @@
    "len": 29,
    "text": "お前には確かにニュータイプの{00}要素というものを感じる……",
    "scene": 2,
-   "order": 146,
+   "order": 145,
    "branch": true,
    "speaker": 164
   },
@@ -1481,7 +1474,7 @@
    "len": 29,
    "text": "だが、お前は流れに{00}乗るということを知らなすぎる",
    "scene": 2,
-   "order": 147,
+   "order": 146,
    "branch": true,
    "speaker": 164
   },
@@ -1490,7 +1483,7 @@
    "len": 23,
    "text": "直感に頼っていれば、いずれ破滅するぞ",
    "scene": 2,
-   "order": 148,
+   "order": 147,
    "branch": true,
    "speaker": 164
   },
@@ -1499,7 +1492,7 @@
    "len": 29,
    "text": "ニュータイプなんて知らないね！{00}オレはリィナを助けるだけだ！",
    "scene": 2,
-   "order": 149,
+   "order": 148,
    "branch": true,
    "speaker": 104
   },
@@ -1508,7 +1501,7 @@
    "len": 8,
    "text": "……っ！！",
    "scene": 2,
-   "order": 150,
+   "order": 149,
    "branch": true,
    "speaker": 164
   },
@@ -1517,7 +1510,7 @@
    "len": 29,
    "text": "この後におよんで、{00}わたくしの感情で動くとは……！！",
    "scene": 2,
-   "order": 151,
+   "order": 150,
    "branch": true,
    "speaker": 164
   },
@@ -1526,7 +1519,7 @@
    "len": 32,
    "text": "始めは私に期待を抱かせ、{00}最後の最後で私を裏切る……！！",
    "scene": 2,
-   "order": 152,
+   "order": 151,
    "branch": true,
    "speaker": 164
   },
@@ -1535,7 +1528,7 @@
    "len": 15,
    "text": "ジュドー·アーシタ、オマエもだ！！",
    "scene": 2,
-   "order": 153,
+   "order": 152,
    "branch": true,
    "speaker": 164
   },
@@ -1544,7 +1537,7 @@
    "len": 21,
    "text": "……っ！！{00}お兄ちゃん……逃げて！！",
    "scene": 2,
-   "order": 154,
+   "order": 153,
    "branch": true,
    "speaker": 215
   },
@@ -1553,7 +1546,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 155,
+   "order": 154,
    "branch": true,
    "speaker": 185
   },
@@ -1562,7 +1555,7 @@
    "len": 14,
    "text": "どうしました、ブライト艦長？",
    "scene": 2,
-   "order": 156,
+   "order": 155,
    "branch": true,
    "speaker": 140
   },
@@ -1571,7 +1564,7 @@
    "len": 26,
    "text": "さっきから、どうも敵軍の{00}動きが鈍いようだが……",
    "scene": 2,
-   "order": 157,
+   "order": 156,
    "branch": true,
    "speaker": 185
   },
@@ -1580,7 +1573,7 @@
    "len": 28,
    "text": "……そういえば敵の数も{00}思ったほど多くないですね",
    "scene": 2,
-   "order": 158,
+   "order": 157,
    "branch": true,
    "speaker": 140
   },
@@ -1589,7 +1582,7 @@
    "len": 25,
    "text": "ネオ·ジオンの側に{00}なにかあったというのか？",
    "scene": 2,
-   "order": 159,
+   "order": 158,
    "branch": true,
    "speaker": 185
   },
@@ -1598,7 +1591,7 @@
    "len": 20,
    "text": "うっ……！！{00}お、お兄…ちゃん……",
    "scene": 2,
-   "order": 160,
+   "order": 159,
    "branch": true,
    "speaker": 215
   },
@@ -1607,7 +1600,7 @@
    "len": 7,
    "text": "リィナ！？",
    "scene": 2,
-   "order": 161,
+   "order": 160,
    "branch": true,
    "speaker": 104
   },
@@ -1616,7 +1609,7 @@
    "len": 12,
    "text": "ハマーン、キサマぁっ！！",
    "scene": 2,
-   "order": 162,
+   "order": 161,
    "branch": true,
    "speaker": 104
   },
@@ -1625,7 +1618,7 @@
    "len": 8,
    "text": "……っ！！",
    "scene": 2,
-   "order": 163,
+   "order": 162,
    "branch": true,
    "speaker": 104
   },
@@ -1634,7 +1627,7 @@
    "len": 19,
    "text": "口のきき方には気をつけるのだな",
    "scene": 2,
-   "order": 164,
+   "order": 163,
    "branch": true,
    "speaker": 164
   },
@@ -1643,7 +1636,7 @@
    "len": 10,
    "text": "くそっ……！！",
    "scene": 2,
-   "order": 165,
+   "order": 164,
    "branch": true,
    "speaker": 104
   },
@@ -1652,7 +1645,7 @@
    "len": 23,
    "text": "に、逃げて……{00}逃げて…お兄、ちゃん……",
    "scene": 2,
-   "order": 166,
+   "order": 165,
    "branch": true,
    "speaker": 215
   },
@@ -1661,7 +1654,7 @@
    "len": 22,
    "text": "だっ、ダメだ！{00}リィナを残してなんて……",
    "scene": 2,
-   "order": 167,
+   "order": 166,
    "branch": true,
    "speaker": 104
   },
@@ -1670,7 +1663,7 @@
    "len": 27,
    "text": "はっ！{01}キライだね！{00}そういうべたべたしたのは！",
    "scene": 2,
-   "order": 168,
+   "order": 167,
    "branch": true,
    "speaker": 164
   },
@@ -1679,7 +1672,7 @@
    "len": 20,
    "text": "続きは天国とかでやるんだな！！",
    "scene": 2,
-   "order": 169,
+   "order": 168,
    "branch": true,
    "speaker": 164
   },
@@ -1688,7 +1681,7 @@
    "len": 8,
    "text": "くそっ……",
    "scene": 2,
-   "order": 170,
+   "order": 169,
    "branch": true,
    "speaker": 104
   },
@@ -1697,7 +1690,7 @@
    "len": 11,
    "text": "っ！{01}壁が！？",
    "scene": 2,
-   "order": 171,
+   "order": 170,
    "branch": true,
    "speaker": 164
   },
@@ -1706,7 +1699,7 @@
    "len": 9,
    "text": "……リィナ！！",
    "scene": 2,
-   "order": 172,
+   "order": 171,
    "branch": true,
    "speaker": 104
   },
@@ -1715,7 +1708,7 @@
    "len": 14,
    "text": "ダメ……{00}に、逃げて…",
    "scene": 2,
-   "order": 173,
+   "order": 172,
    "branch": true,
    "speaker": 215
   },
@@ -1724,7 +1717,7 @@
    "len": 13,
    "text": "リィナぁぁぁーーっ！！",
    "scene": 2,
-   "order": 174,
+   "order": 173,
    "branch": true,
    "speaker": 104
   },
@@ -1733,7 +1726,7 @@
    "len": 32,
    "text": "ネオ·ジオンの勇士たちよ！{00}今こそ逆賊ハマーンを討つのだ！！",
    "scene": 2,
-   "order": 175,
+   "order": 174,
    "branch": true,
    "speaker": 318
   },
@@ -1742,7 +1735,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 176,
+   "order": 175,
    "branch": true,
    "speaker": 104
   },
@@ -1751,7 +1744,7 @@
    "len": 12,
    "text": "……ジュドー·アーシタ！？",
    "scene": 2,
-   "order": 177,
+   "order": 176,
    "branch": true,
    "speaker": 318
   },
@@ -1760,7 +1753,7 @@
    "len": 24,
    "text": "……オマエたちか{00}オマエたちが攻撃したんだな！",
    "scene": 2,
-   "order": 178,
+   "order": 177,
    "branch": true,
    "speaker": 104
   },
@@ -1769,7 +1762,7 @@
    "len": 18,
    "text": "オマエたちのせいでリィナは……！！",
    "scene": 2,
-   "order": 179,
+   "order": 178,
    "branch": true,
    "speaker": 104
   },
@@ -1778,7 +1771,7 @@
    "len": 15,
    "text": "なにっ、リィナ·アーシタが！？",
    "scene": 2,
-   "order": 180,
+   "order": 179,
    "branch": true,
    "speaker": 318
   },
@@ -1787,7 +1780,7 @@
    "len": 20,
    "text": "許せないんだよ、オマエらぁぁっ！！",
    "scene": 2,
-   "order": 181,
+   "order": 180,
    "branch": true,
    "speaker": 104
   },
@@ -1796,7 +1789,7 @@
    "len": 19,
    "text": "ブライト艦長！{00}クワトロ大尉から連絡！！",
    "scene": 2,
-   "order": 182,
+   "order": 181,
    "branch": true,
    "speaker": 140
   },
@@ -1805,7 +1798,7 @@
    "len": 14,
    "text": "議事堂に到達したそうです",
    "scene": 2,
-   "order": 183,
+   "order": 182,
    "branch": true,
    "speaker": 140
   },
@@ -1814,7 +1807,7 @@
    "len": 14,
    "text": "よし、あと一息だな！！",
    "scene": 2,
-   "order": 184,
+   "order": 183,
    "branch": true,
    "speaker": 185
   },
@@ -1823,7 +1816,7 @@
    "len": 12,
    "text": "ディアナ女王、こちらへ！",
    "scene": 2,
-   "order": 185,
+   "order": 184,
    "branch": true,
    "speaker": 221
   },
@@ -1832,7 +1825,7 @@
    "len": 9,
    "text": "あ、はい……",
    "scene": 2,
-   "order": 186,
+   "order": 185,
    "branch": true,
    "speaker": 506
   },
@@ -1841,7 +1834,7 @@
    "len": 12,
    "text": "待て、レコア少尉！",
    "scene": 2,
-   "order": 187,
+   "order": 186,
    "branch": true,
    "speaker": 94
   },
@@ -1850,7 +1843,7 @@
    "len": 8,
    "text": "……え！？",
    "scene": 2,
-   "order": 188,
+   "order": 187,
    "branch": true,
    "speaker": 221
   },
@@ -1859,7 +1852,7 @@
    "len": 12,
    "text": "貴様ら、エゥーゴか！！",
    "scene": 2,
-   "order": 189,
+   "order": 188,
    "branch": true,
    "speaker": 435
   },
@@ -1868,7 +1861,7 @@
    "len": 20,
    "text": "ええい！{00}議事堂を目前にして……！！",
    "scene": 2,
-   "order": 190,
+   "order": 189,
    "branch": true,
    "speaker": 94
   },
@@ -1877,7 +1870,7 @@
    "len": 17,
    "text": "今のうちだ、議事堂へ急げ！！",
    "scene": 2,
-   "order": 191,
+   "order": 190,
    "branch": true,
    "narration": true
   },
@@ -1886,7 +1879,7 @@
    "len": 10,
    "text": "っ！{01}アムロ！？",
    "scene": 2,
-   "order": 192,
+   "order": 191,
    "branch": true,
    "speaker": 94
   },
@@ -1895,7 +1888,7 @@
    "len": 17,
    "text": "議事堂へ急ぐんだ、シャア！！",
    "scene": 2,
-   "order": 193,
+   "order": 192,
    "branch": true,
    "speaker": 19
   },
@@ -1904,7 +1897,7 @@
    "len": 9,
    "text": "……了解した",
    "scene": 2,
-   "order": 194,
+   "order": 193,
    "branch": true,
    "speaker": 94
   },
@@ -1913,7 +1906,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 195,
+   "order": 194,
    "branch": true,
    "speaker": 19
   },
@@ -1922,7 +1915,7 @@
    "len": 16,
    "text": "アムロ！{00}来てくれたのか！！",
    "scene": 2,
-   "order": 196,
+   "order": 195,
    "branch": true,
    "speaker": 185
   },
@@ -1931,7 +1924,7 @@
    "len": 34,
    "text": "シャアが復活したと聞いたからな{00}俺もうかうかしてはいられないさ",
    "scene": 2,
-   "order": 197,
+   "order": 196,
    "branch": true,
    "speaker": 19
   },
@@ -1940,7 +1933,7 @@
    "len": 25,
    "text": "その様子なら、{00}ブランクの心配はなさそうだな",
    "scene": 2,
-   "order": 198,
+   "order": 197,
    "branch": true,
    "speaker": 185
   },
@@ -1949,7 +1942,7 @@
    "len": 25,
    "text": "任せてくれ、{00}腕はサビついちゃいないつもりだ",
    "scene": 2,
-   "order": 199,
+   "order": 198,
    "branch": true,
    "speaker": 19
   },
@@ -1958,7 +1951,7 @@
    "len": 13,
    "text": "では、頼むぞアムロ！",
    "scene": 2,
-   "order": 200,
+   "order": 199,
    "branch": true,
    "speaker": 185
   },
@@ -1967,7 +1960,7 @@
    "len": 10,
    "text": "了解だ、ブライト！",
    "scene": 2,
-   "order": 201,
+   "order": 200,
    "branch": true,
    "speaker": 19
   },
@@ -1976,7 +1969,7 @@
    "len": 15,
    "text": "敵部隊、反応ありません！！",
    "scene": 2,
-   "order": 202,
+   "order": 201,
    "branch": true,
    "speaker": 140
   },
@@ -1985,7 +1978,7 @@
    "len": 17,
    "text": "……クワトロ大尉はどうなった！？",
    "scene": 2,
-   "order": 203,
+   "order": 202,
    "branch": true,
    "speaker": 185
   },
@@ -1994,7 +1987,7 @@
    "len": 16,
    "text": "なっ、なんだね君たちは！？",
    "scene": 2,
-   "order": 204,
+   "order": 203,
    "branch": true,
    "speaker": 525
   },
@@ -2003,7 +1996,7 @@
    "len": 21,
    "text": "私はディアナ·ソレル{00}ムーンレィスの女王であります",
    "scene": 2,
-   "order": 205,
+   "order": 204,
    "branch": true,
    "speaker": 506
   },
@@ -2012,7 +2005,7 @@
    "len": 12,
    "text": "なっ、ディアナ女王！？",
    "scene": 2,
-   "order": 206,
+   "order": 205,
    "branch": true,
    "speaker": 526
   },
@@ -2021,7 +2014,7 @@
    "len": 28,
    "text": "議員の皆さんにお願いします{00}まずは、こちらのクワトロ大尉……",
    "scene": 2,
-   "order": 207,
+   "order": 206,
    "branch": true,
    "speaker": 506
   },
@@ -2030,7 +2023,7 @@
    "len": 25,
    "text": "いえ、シャア·アズナブル氏の{00}話を聞いてください",
    "scene": 2,
-   "order": 208,
+   "order": 207,
    "branch": true,
    "speaker": 506
   },
@@ -2039,7 +2032,7 @@
    "len": 29,
    "text": "シャア·アズナブルだって！？{00}ジオンの赤い彗星がなんの用だ！？",
    "scene": 2,
-   "order": 209,
+   "order": 208,
    "branch": true,
    "speaker": 525
   },
@@ -2048,7 +2041,7 @@
    "len": 34,
    "text": "……私は、この場を借り{00}ジオンの遺志を継ぐ者として語りたい",
    "scene": 2,
-   "order": 210,
+   "order": 209,
    "branch": true,
    "speaker": 94
   },
@@ -2057,7 +2050,7 @@
    "len": 17,
    "text": "ジオンの赤い彗星ではなく……",
    "scene": 2,
-   "order": 211,
+   "order": 210,
    "branch": true,
    "speaker": 94
   },
@@ -2066,7 +2059,7 @@
    "len": 24,
    "text": "ジオン·ダイクンの子{00}キャスバル·レム·ダイクンとして",
    "scene": 2,
-   "order": 212,
+   "order": 211,
    "branch": true,
    "speaker": 94
   },
@@ -2075,7 +2068,7 @@
    "len": 8,
    "text": "……っ！！",
    "scene": 2,
-   "order": 213,
+   "order": 212,
    "branch": true,
    "speaker": 525
   },
@@ -2084,7 +2077,7 @@
    "len": 15,
    "text": "うまくいったようだな……",
    "scene": 2,
-   "order": 214,
+   "order": 213,
    "branch": true,
    "speaker": 194
   },
@@ -2093,7 +2086,7 @@
    "len": 21,
    "text": "よし！{00}総員、議事堂の守りにつけ！！",
    "scene": 2,
-   "order": 215,
+   "order": 214,
    "branch": true,
    "speaker": 185
   },
@@ -2102,7 +2095,7 @@
    "len": 22,
    "text": "……今、地球圏の争いを収めるため、",
    "scene": 2,
-   "order": 216,
+   "order": 215,
    "branch": true,
    "speaker": 94
   },
@@ -2111,7 +2104,7 @@
    "len": 24,
    "text": "議員の皆様にはもう一度、{00}考えていただきたい",
    "scene": 2,
-   "order": 217,
+   "order": 216,
    "branch": true,
    "speaker": 94
   },
@@ -2120,7 +2113,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 218,
+   "order": 217,
    "branch": true,
    "speaker": 526
   },
@@ -2129,7 +2122,7 @@
    "len": 24,
    "text": "…クワトロ大尉の説得、{00}うまくいっているようね",
    "scene": 2,
-   "order": 219,
+   "order": 218,
    "branch": true,
    "speaker": 221
   },
@@ -2138,7 +2131,7 @@
    "len": 13,
    "text": "さて、それはどうかな？",
    "scene": 2,
-   "order": 220,
+   "order": 219,
    "branch": true,
    "speaker": 524
   },
@@ -2147,7 +2140,7 @@
    "len": 7,
    "text": "……ふふ",
    "scene": 2,
-   "order": 221,
+   "order": 220,
    "branch": true,
    "speaker": 333
   },
@@ -2156,7 +2149,7 @@
    "len": 10,
    "text": "パプテマス·シロッコ！？",
    "scene": 2,
-   "order": 222,
+   "order": 221,
    "branch": true,
    "speaker": 221
   },
@@ -2165,7 +2158,7 @@
    "len": 38,
    "text": "議員どもはエゥーゴがネオ·ジオンを{00}追い払ったから、追従してるにすぎない",
    "scene": 2,
-   "order": 223,
+   "order": 222,
    "branch": true,
    "speaker": 333
   },
@@ -2174,7 +2167,7 @@
    "len": 20,
    "text": "今、ここでまた危険に直面し……",
    "scene": 2,
-   "order": 224,
+   "order": 223,
    "branch": true,
    "speaker": 333
   },
@@ -2183,7 +2176,7 @@
    "len": 35,
    "text": "エゥーゴがそれから自分たちを{00}守れないとわかればどうなるか……ふふ",
    "scene": 2,
-   "order": 225,
+   "order": 224,
    "branch": true,
    "speaker": 333
   },
@@ -2192,7 +2185,7 @@
    "len": 15,
    "text": "っ！{01}そうはさせない！！",
    "scene": 2,
-   "order": 226,
+   "order": 225,
    "branch": true,
    "speaker": 221
   },
@@ -2201,7 +2194,7 @@
    "len": 23,
    "text": "ほう、勇ましいことだ{00}シャアへの献身か？",
    "scene": 2,
-   "order": 227,
+   "order": 226,
    "branch": true,
    "speaker": 333
   },
@@ -2210,7 +2203,7 @@
    "len": 29,
    "text": "……が、安心したまえ{00}今この場で事を起こす気はない",
    "scene": 2,
-   "order": 228,
+   "order": 227,
    "branch": true,
    "speaker": 333
   },
@@ -2219,7 +2212,7 @@
    "len": 9,
    "text": "なんですって？",
    "scene": 2,
-   "order": 229,
+   "order": 228,
    "branch": true,
    "speaker": 221
   },
@@ -2228,7 +2221,7 @@
    "len": 29,
    "text": "むろん、シャアの目論みは{00}潰させてもらうつもりだが……",
    "scene": 2,
-   "order": 230,
+   "order": 229,
    "branch": true,
    "speaker": 333
   },
@@ -2237,7 +2230,7 @@
    "len": 25,
    "text": "……その前に、レコア·ロンド{00}君を迎えに来たのだ",
    "scene": 2,
-   "order": 231,
+   "order": 230,
    "branch": true,
    "speaker": 333
   },
@@ -2246,7 +2239,7 @@
    "len": 14,
    "text": "っ！{01}わ、私を……！？",
    "scene": 2,
-   "order": 232,
+   "order": 231,
    "branch": true,
    "speaker": 221
   },
@@ -2255,7 +2248,7 @@
    "len": 33,
    "text": "そうだ。君の心はシャアへの{00}報われぬ想いに傷ついている",
    "scene": 2,
-   "order": 233,
+   "order": 232,
    "branch": true,
    "speaker": 333
   },
@@ -2264,7 +2257,7 @@
    "len": 26,
    "text": "そのような女性を{00}私は放っておくことなどできない",
    "scene": 2,
-   "order": 234,
+   "order": 233,
    "branch": true,
    "speaker": 333
   },
@@ -2273,7 +2266,7 @@
    "len": 31,
    "text": "さあ、私と来たまえ{00}私ならば君の心を癒すことができる",
    "scene": 2,
-   "order": 235,
+   "order": 234,
    "branch": true,
    "speaker": 333
   },
@@ -2282,7 +2275,7 @@
    "len": 12,
    "text": "っ！{01}ふざけるな！！",
    "scene": 2,
-   "order": 236,
+   "order": 235,
    "branch": true,
    "speaker": 221
   },
@@ -2291,7 +2284,7 @@
    "len": 25,
    "text": "パプテマス·シロッコ！{00}ここでお前を倒せばティターンズは…！",
    "scene": 2,
-   "order": 237,
+   "order": 236,
    "branch": true,
    "speaker": 221
   },
@@ -2300,7 +2293,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 238,
+   "order": 237,
    "branch": true,
    "speaker": 333
   },
@@ -2309,7 +2302,7 @@
    "len": 8,
    "text": "ダメよ！！",
    "scene": 2,
-   "order": 239,
+   "order": 238,
    "branch": true,
    "speaker": 524
   },
@@ -2318,7 +2311,7 @@
    "len": 8,
    "text": "……っ！？",
    "scene": 2,
-   "order": 240,
+   "order": 239,
    "branch": true,
    "speaker": 221
   },
@@ -2327,7 +2320,7 @@
    "len": 16,
    "text": "……その男は殺させない",
    "scene": 2,
-   "order": 241,
+   "order": 240,
    "branch": true,
    "speaker": 304
   },
@@ -2336,7 +2329,7 @@
    "len": 9,
    "text": "あ、あなた……",
    "scene": 2,
-   "order": 242,
+   "order": 241,
    "branch": true,
    "speaker": 221
   },
@@ -2345,7 +2338,7 @@
    "len": 22,
    "text": "……ねえ{00}シロッコというのでしょう、アナタ？",
    "scene": 2,
-   "order": 243,
+   "order": 242,
    "branch": true,
    "speaker": 304
   },
@@ -2354,7 +2347,7 @@
    "len": 28,
    "text": "その女が行かないのなら、{00}代わりに私を連れて行って",
    "scene": 2,
-   "order": 244,
+   "order": 243,
    "branch": true,
    "speaker": 304
   },
@@ -2363,7 +2356,7 @@
    "len": 14,
    "text": "君は……エゥーゴの人間か？",
    "scene": 2,
-   "order": 245,
+   "order": 244,
    "branch": true,
    "speaker": 333
   },
@@ -2372,7 +2365,7 @@
    "len": 21,
    "text": "……いいえ{00}あいつらとはたまたま一緒にいただけ",
    "scene": 2,
-   "order": 246,
+   "order": 245,
    "branch": true,
    "speaker": 304
   },
@@ -2381,7 +2374,7 @@
    "len": 15,
    "text": "もう、私うんざりなのよ",
    "scene": 2,
-   "order": 247,
+   "order": 246,
    "branch": true,
    "speaker": 304
   },
@@ -2390,7 +2383,7 @@
    "len": 32,
    "text": "地球の未来がだとか正義だとか{00}うるさく言うだけの連中には！！",
    "scene": 2,
-   "order": 248,
+   "order": 247,
    "branch": true,
    "speaker": 304
   },
@@ -2399,7 +2392,7 @@
    "len": 21,
    "text": "……名前を聞かせてもらえないかね？",
    "scene": 2,
-   "order": 249,
+   "order": 248,
    "branch": true,
    "speaker": 333
   },
@@ -2408,7 +2401,7 @@
    "len": 11,
    "text": "私はカテジナ·ルースよ",
    "scene": 2,
-   "order": 250,
+   "order": 249,
    "branch": true,
    "speaker": 304
   },
@@ -2417,7 +2410,7 @@
    "len": 26,
    "text": "ほう、カテジナか……良い名前だ{00}ではカテジナ嬢……",
    "scene": 2,
-   "order": 251,
+   "order": 250,
    "branch": true,
    "speaker": 333
   },
@@ -2426,7 +2419,7 @@
    "len": 24,
    "text": "待ちなさい、カテジナ·ルース！{00}その男は……",
    "scene": 2,
-   "order": 252,
+   "order": 251,
    "branch": true,
    "speaker": 221
   },
@@ -2435,7 +2428,7 @@
    "len": 23,
    "text": "私は待つだけの女になんか{00}なりたくないの",
    "scene": 2,
-   "order": 253,
+   "order": 252,
    "branch": true,
    "speaker": 304
   },
@@ -2444,7 +2437,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 254,
+   "order": 253,
    "branch": true,
    "speaker": 221
   },
@@ -2453,7 +2446,7 @@
    "len": 10,
    "text": "カテジナ·ルース……",
    "scene": 2,
-   "order": 255,
+   "order": 254,
    "branch": true,
    "speaker": 221
   },
@@ -2462,7 +2455,7 @@
    "len": 28,
    "text": "あなたはどうしてそうも簡単に{00}自分の居場所を捨てられるの？",
    "scene": 2,
-   "order": 256,
+   "order": 255,
    "branch": true,
    "speaker": 221
   },
@@ -2471,7 +2464,7 @@
    "len": 9,
    "text": "わ、私は……",
    "scene": 2,
-   "order": 257,
+   "order": 256,
    "branch": true,
    "speaker": 221
   },
@@ -2480,7 +2473,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 258,
+   "order": 257,
    "branch": true,
    "speaker": 221
   },
@@ -2489,7 +2482,7 @@
    "len": 14,
    "text": "なんだ？……銃声？",
    "scene": 2,
-   "order": 259,
+   "order": 258,
    "branch": true,
    "speaker": 94
   },
@@ -2498,7 +2491,7 @@
    "len": 8,
    "text": "クワトロ大尉！",
    "scene": 2,
-   "order": 260,
+   "order": 259,
    "branch": true,
    "speaker": 402
   },
@@ -2507,7 +2500,7 @@
    "len": 8,
    "text": "どうした！？",
    "scene": 2,
-   "order": 261,
+   "order": 260,
    "branch": true,
    "speaker": 94
   },
@@ -2516,7 +2509,7 @@
    "len": 10,
    "text": "そ、それが……",
    "scene": 2,
-   "order": 262,
+   "order": 261,
    "branch": true,
    "speaker": 402
   },
@@ -2525,7 +2518,7 @@
    "len": 9,
    "text": "………………",
    "scene": 2,
-   "order": 263,
+   "order": 262,
    "branch": true,
    "speaker": 402
   },
@@ -2534,7 +2527,7 @@
    "len": 8,
    "text": "なにっ！？",
    "scene": 2,
-   "order": 264,
+   "order": 263,
    "branch": true,
    "speaker": 94
   },
@@ -2543,7 +2536,7 @@
    "len": 11,
    "text": "っ！{01}敵襲か！？",
    "scene": 2,
-   "order": 265,
+   "order": 264,
    "branch": true,
    "speaker": 185
   },
@@ -2552,7 +2545,7 @@
    "len": 13,
    "text": "ブライト艦長、ティターンズだ！！",
    "scene": 2,
-   "order": 266,
+   "order": 265,
    "branch": true,
    "speaker": 94
   },
@@ -2561,7 +2554,7 @@
    "len": 10,
    "text": "……クワトロ大尉！",
    "scene": 2,
-   "order": 267,
+   "order": 266,
    "branch": true,
    "speaker": 185
   },
@@ -2570,7 +2563,7 @@
    "len": 17,
    "text": "奴らは議事堂を制圧するつもりだ",
    "scene": 2,
-   "order": 268,
+   "order": 267,
    "branch": true,
    "speaker": 94
   },
@@ -2579,7 +2572,7 @@
    "len": 25,
    "text": "議事堂だと！？{00}だが、あそこにはまだ議員たちが！",
    "scene": 2,
-   "order": 269,
+   "order": 268,
    "branch": true,
    "speaker": 194
   },
@@ -2588,7 +2581,7 @@
    "len": 21,
    "text": "……総員第一戦闘配備だ！{00}急げ！！",
    "scene": 2,
-   "order": 270,
+   "order": 269,
    "branch": true,
    "speaker": 185
   },
@@ -2597,7 +2590,7 @@
    "len": 15,
    "text": "ふふ……始まったようだね",
    "scene": 2,
-   "order": 271,
+   "order": 270,
    "branch": true,
    "speaker": 5
   },
@@ -2606,7 +2599,7 @@
    "len": 17,
    "text": "さあ、ボクらも行こうか、セラ",
    "scene": 2,
-   "order": 272,
+   "order": 271,
    "branch": true,
    "speaker": 5
   },
@@ -2615,328 +2608,9 @@
    "len": 10,
    "text": "……イエス、マスター",
    "scene": 2,
-   "order": 273,
+   "order": 272,
    "branch": true,
    "speaker": 123
-  },
-  {
-   "off": "0x2A",
-   "len": 6,
-   "text": "{01}{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x3E",
-   "len": 5,
-   "text": "{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x52",
-   "len": 5,
-   "text": "{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x62",
-   "len": 9,
-   "text": "お{01}1·、{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x76",
-   "len": 9,
-   "text": "お{01}ー？、{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x8A",
-   "len": 9,
-   "text": "お{01}『！、{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x9E",
-   "len": 9,
-   "text": "お{01}）…{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0xB2",
-   "len": 9,
-   "text": "お{01}）…{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0xC6",
-   "len": 9,
-   "text": "お{01}）…{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0xDA",
-   "len": 9,
-   "text": "お{01}』（{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0xEE",
-   "len": 9,
-   "text": "お{01}』（{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x102",
-   "len": 9,
-   "text": "お{01}』（{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x116",
-   "len": 9,
-   "text": "お{01}）『{00}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x12A",
-   "len": 9,
-   "text": "お{01}）『{00}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x13E",
-   "len": 9,
-   "text": "お{01}）『{00}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x152",
-   "len": 9,
-   "text": "お{01}1『{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x166",
-   "len": 9,
-   "text": "お{01}1『{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x17A",
-   "len": 9,
-   "text": "お{01}1『{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x18E",
-   "len": 9,
-   "text": "お{01}3）{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x1A2",
-   "len": 9,
-   "text": "お{01}3）{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x1B6",
-   "len": 9,
-   "text": "お{01}3）{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x1CA",
-   "len": 10,
-   "text": "お{01}々々、{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x1DE",
-   "len": 9,
-   "text": "お{01}々…{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x1F2",
-   "len": 9,
-   "text": "お{01}々…{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x206",
-   "len": 9,
-   "text": "お{01}？（{00}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x21A",
-   "len": 9,
-   "text": "お{01}？（{00}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x22E",
-   "len": 9,
-   "text": "お{01}！『。{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x242",
-   "len": 9,
-   "text": "お{01}ー『。{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x256",
-   "len": 9,
-   "text": "お{01}·）{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x26A",
-   "len": 9,
-   "text": "お{01}…）{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x27E",
-   "len": 10,
-   "text": "お。D。{01}{01}、",
-   "reachable": false
-  },
-  {
-   "off": "0x292",
-   "len": 10,
-   "text": "お。I。{01}{01}。",
-   "reachable": false
-  },
-  {
-   "off": "0x2A6",
-   "len": 9,
-   "text": "お。I。{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x2BA",
-   "len": 9,
-   "text": "お。I。{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x2CE",
-   "len": 10,
-   "text": "お。3？{01}{01}、",
-   "reachable": false
-  },
-  {
-   "off": "0x2E2",
-   "len": 9,
-   "text": "お。3？{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x2F6",
-   "len": 9,
-   "text": "お。3？{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x30A",
-   "len": 9,
-   "text": "お。2、{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x31E",
-   "len": 9,
-   "text": "お。2、{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x332",
-   "len": 9,
-   "text": "お。2、{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x346",
-   "len": 9,
-   "text": "お。3。{00}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x35A",
-   "len": 9,
-   "text": "お。3。{00}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x36E",
-   "len": 9,
-   "text": "お。3。{00}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x382",
-   "len": 10,
-   "text": "お。D？{01}{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x396",
-   "len": 9,
-   "text": "お。D？{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x3AA",
-   "len": 9,
-   "text": "お。D？{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x3BE",
-   "len": 9,
-   "text": "お。M！{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x3D2",
-   "len": 9,
-   "text": "お。M！{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x3E6",
-   "len": 9,
-   "text": "お。M！{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x3FA",
-   "len": 9,
-   "text": "お。M·、{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x40E",
-   "len": 10,
-   "text": "お。M·、{01}{01}",
-   "reachable": false
-  },
-  {
-   "off": "0x15FC",
-   "len": 95,
-   "text": "{00}ゃ{00}ェ{00}>{00}そ{00}ュ{00}ウ{00}連{00}う{00}る{00}え{00}ろ{00}く{00}ザ{00}こ{00}ツ{00}1{00}じ{00}·{00}1{00}ラ{00}{01}{01}Sぁあいうえおかダチッツテ{01}デ、トドナ。ネハバパ·々ビベブミメちっつぞラてリずン下がー我とぬ開』官",
-   "reachable": false
-  },
-  {
-   "off": "0x1629",
-   "len": 50,
-   "text": "あいうえおかダチッツテ{01}デ、トドナ。ネハバパ·々ビベブミメちっつぞラてリずン下がー我とぬ開』官",
-   "reachable": false,
-   "priming": true
   },
   {
    "off": "0x570C",

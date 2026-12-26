@@ -93,6 +93,7 @@ DATA_FILE_TABLES = {
     "21e.bin": "system/21e.json",                  # GP02 weapon animation records
     "42d.bin": "graphics/42d.json",
     "388.bin": "graphics/388.json",
+    "c43.bin": "graphics/c43.json",
     "3d3.bin": "graphics/3d3.json",
     "3d4.bin": "graphics/3d4.json",
     "3d5.bin": "graphics/3d5.json",
@@ -580,6 +581,33 @@ def _build_graphics(table: dict, jp: bytes) -> bytes:
     return bytes(buf)
 
 
+def _build_title_version(table: dict, jp: bytes) -> bytes:
+    """The title's lower screen with the patch version in its corner: white with a dark outline, in the picture's
+    own colours. The file is flags, w, h, offsets / sizes of map, tiles and palette; map cell n shows tile n."""
+    chars, chars_size, pal, pal_size = struct.unpack_from("<4H", jp, 8)
+    if struct.unpack_from("<4H", jp) != (0, 0x1820, 16, 0x600) or chars_size != 768 * 64 \
+            or struct.unpack_from("<768H", jp, 16) != tuple(range(768)):
+        raise ValueError("c43.bin: not the title picture")
+    colours = [struct.unpack_from("<H", jp, pal + 2 * i)[0] for i in range(pal_size // 2)]
+    light = [(c & 31) + (c >> 5 & 31) + (c >> 10 & 31) for c in colours]
+    ink, edge = light.index(max(light)), light.index(min(light))
+    dots, x = set(), 0
+    for ch in table["version"]:
+        rows = table["glyphs"][ch]
+        dots |= {(x + i, y) for y, row in enumerate(rows) for i, c in enumerate(row) if c == "#"}
+        x += len(rows[0]) + 1
+    left, top = table["right"] - (x - 1), table["top"]
+    outline = {(a + i, b + j) for a, b in dots for i in (-1, 0, 1) for j in (-1, 0, 1)} - dots
+    buf = bytearray(jp)
+    for cells, colour in ((outline, edge), (dots, ink)):
+        for a, b in cells:
+            a, b = a + left, b + top
+            if not (0 <= a < 256 and 0 <= b < 192):
+                raise ValueError("title version: outside the screen")
+            buf[chars + (b // 8 * 32 + a // 8) * 64 + b % 8 * 8 + a % 8] = colour
+    return bytes(buf)
+
+
 def _build_atlas_graphics(table: dict, jp: bytes) -> bytes:
     """Static BG labels rebuilt from the committed 12x12 atlas (ZH-band
     cells; symbols such as × and ： that only exist as retained JP cells fall
@@ -671,6 +699,7 @@ _BUILDERS = {
     "atlas_graphics": _build_atlas_graphics,
     "settings_graphics": _build_settings_graphics,
     "save_load_graphics": _build_save_load_graphics,
+    "title_version": _build_title_version,
     "bio_bank": _build_bio_bank,
     "weapon_list": _build_weapon_list,
 }

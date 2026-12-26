@@ -92,6 +92,64 @@ BstgConfig_DrawValues = 0x0205112D;     /* replaced by Set_DrawValues (settings.
 BstgConfig_DrawRowCursor = 0x02050B8D;  /* replaced by Set_DrawRowCursor */
 BstgConfig_ChangeValue = 0x020509C9;    /* replaced by Set_ChangeValue */
 g_SpriteRecs = 0x021BBBB4;
+Bios_SetJmp = 0x02000B89;   /* the Thumb veneers of __setjmp / longjmp */
+Bios_LongJmp = 0x02002545;
+BtlScene_Run = 0x02063EC9;
+BtlDemo_CheckAbort = 0x0207E1DD;
+BtlS_PlayResultAnim = 0x0207F64D;
+BtlBg_ClearState = 0x02067771;
+BtlS_RefreshFull = 0x0207FF79;
+BtlDisp_CopyFromSim = 0x020583C9;
+BtlScene_InitGraphics = 0x02063CF5;
+BtlScene_PlaceUnits = 0x02063585;
+BtlDisp_GetSideBg = 0x02067A79;
+BtlBg_SetupDefault = 0x020676E9;
+BtlBg_Setup = 0x02067609;
+BrightFade_OutMain = 0x02016375;
+BtlScene_BrightFadeIn = 0x02060F61;
+BtlAnim_FreeAllSprites = 0x0206356D;
+BtlSprAnim_ClearAll = 0x020665F1;
+BtlTask_ClearAll = 0x0206CAE5;
+BtlScene_InitDispCnt = 0x02063CBD;
+BtlMsg_Close = 0x02065005;
+Task_Clear = 0x02012741;
+Fade_ResetFlags = 0x02016709;
+MsgWin_SetBgTileBase = 0x0202B4E9;
+MsgWin_SetObjTileBase = 0x0202B4D5;
+Scene_TransOut = 0x020120E5;
+NNS_SndPlayerStopSeqByPlayerNo = 0x020A5FE9;
+Sound_StopRepeatSE = 0x0202D2A5;
+MapCmd_CanCapture = 0x0201CCA9;
+Capture_CountAdjacentArmy = 0x0201CF51;
+Army_IsHostile = 0x0201075D;
+Unit_GetArmy = 0x020110C9;
+Unit_IsShip = 0x020107B9;
+Unit_GetX = 0x02011249;
+Unit_GetY = 0x02011219;
+Unit_GetMecha = 0x02011369;
+Unit_GetHP = 0x020112E5;
+Mecha_GetMaxHP = 0x0201011D;
+Mecha_GetSizeClass = 0x02010189;
+Mecha_GetWeaponName = 0x02010015;
+Cell_CountUnits = 0x0201161D;
+MapCell_Get = 0x020116A9;
+Roster_CountByState = 0x0200FB49;
+Map_GetSize = 0x0202CAC9;
+Hex_GetDistance = 0x02006E51;
+Terrain_IsPassableAt = 0x0200F831;
+Unit_GetScatterOffsetX = 0x02010F49;
+Unit_GetScatterOffsetY = 0x02010F39;
+Unit_SetScatterOffset = 0x02010F21;
+MapCmd_Dispatch = 0x0201DE25;
+MapCmdMenu_Open = 0x0201DA29;
+BgMap_Fill = 0x02014C6D;
+Chr_CopyMainBg = 0x02016B75;
+TextSprite_CreateMain = 0x020143E5;
+Text_SetStringA = 0x02012F59;
+Field_FrameEnd = 0x02029B49;
+Pilot_GetAttackHitBonus = 0x02098E55;
+Pilot_GetDerived = 0x0200F305;
+EvBtlCmd_SetSlotField = 0x0209563D;
 ENTRY(Qol_Frame)
 SECTIONS {
   /* the dialogue log, linked into pool A (L.LOG_CODE_RAM); named first, so the cave's wildcards leave it alone */
@@ -103,6 +161,11 @@ SECTIONS {
   /* the 設定 screen's rows (Chinese editions), over the original functions 0x020509C8..0x02051370 (dead once their
      callers call these) */
   .settings 0x020509C8 : { KEEP(*settings.c.o(.text.Set_*)) *settings.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
+  /* battle.c, and two functions of cheat.c the cave has no room for (L.BATTLE_CODE_RAM, a hole of pool A's UI bank);
+     capture.c (L.CAPTURE_CODE_RAM, pool A below the save slots' card drawing) */
+  .capture 0x0232A980 : { KEEP(*capture.c.o(.text.Cap_*)) *capture.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
+  .battle 0x0232A1E4 : { KEEP(*battle.c.o(.text.Skip_* .text.Fix_*)) *battle.c.o(.text* .rodata* .data* .bss* COMMON)
+            KEEP(*cheat.c.o(.text.Fix_ApplyFormation)) *cheat.c.o(.text.Fix_DropOwnedSlot) . = ALIGN(4); }
   /* the save slots' card drawing (L.SAVE_UI_RAM, pool A below the speaker-plate table); the rest rides in .guide */
   .saveui 0x0232AD00 : { KEEP(*saveslots.c.o(.text.Svu_DrawCards)) *saveslots.c.o(.text.Svu_DrawTabs .text.Svu_Row .rodata.svu_* .bss.svu_* .data.svu_*) . = ALIGN(4); }
   /* the in-game guide: the resident part (L.GUIDE_CODE_RAM), and its page code as guide.bin holds it

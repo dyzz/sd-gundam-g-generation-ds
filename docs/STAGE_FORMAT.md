@@ -24,28 +24,38 @@ translation depends on.
 ## 2. Container layout
 
 ```
-0x0000  u32   scene/event count
-0x0004  ptr   ┐
-0x0008  ptr   │  header section pointers — ABSOLUTE RAM addresses
-0x000C  ptr   │  (compiled for base 0x0232C800)
-0x0010  ptr   │
-0x0014  ptr   │
-0x0018  ptr   ┘
-0x001C  ...   per-scene/event setup table (speaker-id records etc.)
-  ...
-        ...   bytecode script (dialogue blocks + event opcodes), data tables, name table
+0x0000  u32   number of unit records
+0x0004  ptr   squad records, 7 bytes each: leader pilot + up to 6 members
+0x0008  ptr   unit groups: count, then {u32 n, u32 list_ptr}; a list byte >= 0x80 is a squad record
+0x000C  ptr   event main function — the ONLY code entry
+0x0010  ptr   map layers
+0x0014  ptr   stage results: 101 pilots x 3 variants x 12 bytes (character, state, unit after the stage)
+0x0018  ptr   script data, 0xE4 bytes
+0x001C  ...   unit records, 0x14 bytes each
+  ...         the tables above, in header order (all but the event main function)
+        ...   id lists (at most 0x5C bytes; no pointer in any stage aims at them and the game code
+              does not read them), then the bytecode: dialogue blocks + event opcodes
 ```
+
+The pointers are ABSOLUTE RAM addresses (base 0x0232C800).
+
+* **Everything before the event code is game data, never text**
+  (`walkers.stage_text_start`).  Until 2026-12-26 all header pointers were taken for scene entries;
+  the walk ran through the squad table of `_STG05`, read the record `15 79 7A 00 00` as the line マミ,
+  and its translation removed eight enemies.  The ids `15 16 17 18` in the id lists of `_STGX6A_2`
+  were taken for a line too (no effect in the game: the lists are unused).  The builder refuses such an edit, and gate
+  `stage_tables_frozen` compares the tables with JP in every edition.
 
 * **All pointers in the file are absolute** (`0x0232Cxxx`–`0x0233xxxx`), scattered at
   *unaligned* positions through the script (opcode operands, record arrays, header).
   A typical stage has 2,000–3,000 of them.
-* **header[0x08] is the name table**: entries of `{u32 nchars, u32 string_ptr}` (8 B each);
-  the engine loads `string_ptr` with a 32-bit `ldr`.
+* **header[0x08] is the unit-group table**: entries of `{u32 n, u32 list_ptr}` (8 B each);
+  the engine loads `list_ptr` with a 32-bit `ldr`.
 * **Alignment sensitivity**: header slots **`0x04, 0x08, 0x10, 0x14, 0x18`** point at tables
   the engine reads with 32-bit `ldr`s; the original aligns all five to 4 bytes in 101/101
   files. Slot `0x0C` (the dialogue/event section) is byte-accessed and exempt. ARMv5 does
   not fault an unaligned `ldr` — it **rotates** the aligned word, yielding a wild value; a
-  +2-byte net growth ahead of the name table produced exactly that crash (black screen
+  +2-byte net growth ahead of that table produced exactly that crash (black screen
   loading one stage from a New-Game+ save). **Alignment of those five tables is
   load-bearing**; see §5.
 
@@ -63,7 +73,7 @@ The script is a stream of opcodes; the ones that matter to translation:
 | `0x0C..0x0D` | wraps 『option』 segments | **choice block** (player decision) |
 
 * **Reachability**: the set of display blocks the player can see = the CFG walk from the
-  scene-entry pointers, following in-range GOTO/CALL/CGOTO to a fixpoint. This — not a
+  event main function, following in-range GOTO/CALL/CGOTO to a fixpoint. This — not a
   linear `0x15` scan — is the only correct block enumeration (a `0x15` byte occurs inside
   CALL operands whose targets are `0x0233_15_xx`; treating those as blocks corrupts event
   code — the single most damaging bug family of the project).

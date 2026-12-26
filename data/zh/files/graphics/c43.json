@@ -1,0 +1,22 @@
+{
+ "_about": "Title screen, lower screen (c43.bin: 256x192 in 768 tiles of 256 colours, one map cell each): the patch version in the bottom right corner, beside the copyright lines. Every edition carries it. `version` is the release the tree is on the way to; build/make_release.py refuses another one. Drawn by utils/data_files.py _build_title_version.",
+ "file": "c43.bin",
+ "format": "title_version",
+ "version": "v2.3",
+ "right": 252,
+ "top": 181,
+ "glyphs": {
+  "v": ["     ", "     ", "#   #", "#   #", "#   #", " # # ", "  #  "],
+  ".": [" ", " ", " ", " ", " ", " ", "#"],
+  "0": [" ## ", "#  #", "#  #", "#  #", "#  #", "#  #", " ## "],
+  "1": [" # ", "## ", " # ", " # ", " # ", " # ", "###"],
+  "2": [" ## ", "#  #", "   #", "  # ", " #  ", "#   ", "####"],
+  "3": [" ## ", "#  #", "   #", " ## ", "   #", "#  #", " ## "],
+  "4": ["  # ", " ## ", "# # ", "# # ", "####", "  # ", "  # "],
+  "5": ["####", "#   ", "### ", "   #", "   #", "#  #", " ## "],
+  "6": [" ## ", "#   ", "### ", "#  #", "#  #", "#  #", " ## "],
+  "7": ["####", "   #", "  # ", "  # ", " #  ", " #  ", " #  "],
+  "8": [" ## ", "#  #", "#  #", " ## ", "#  #", "#  #", " ## "],
+  "9": [" ## ", "#  #", "#  #", " ###", "   #", "   #", " ## "]
+ }
+}

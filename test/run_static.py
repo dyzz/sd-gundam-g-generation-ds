@@ -18,6 +18,7 @@ in-game failure the gate protects against.
   ui_text_dispatch            the unit-info/ID screen 乱码 (garble) regression
   nameplate_render_path       illegible or vertically misaligned speaker names
   dialogue_nameplate_geometry a torn 14-cell speaker plate / cursor overlap / a wrong 12px name glyph
+  battle_code                 START skip / capture reasons / original-bug repairs: code or a hook missing in the image
   chat_log                    the SELECT dialogue log jumping into pool A garbage / its state loaded over at boot
   ingame_guide                START menu 攻略: a wrong jump, stale page code, text of an older guide.json, a dead condition
   glyph_row_clip              scoped row-wrap guard incl. battle-current weapon 96px / ID 64px
@@ -108,9 +109,9 @@ DEFAULT_JP = REPO / "0098 - SD Gundam G Generation DS (Japan).nds"
 CHARMAP_PATH = REPO / "data" / "charmap.json"
 
 sys.path.insert(0, str(REPO))
-from utils.extract import walkers as extract_walkers  # noqa: E402
+from utils.extract import layout, walkers as extract_walkers  # noqa: E402
 from utils.extract.gamerom import GameROM  # noqa: E402
-from utils import text_codec, trampoline_latin  # noqa: E402
+from utils import stage_text, text_codec, trampoline_latin  # noqa: E402
 
 RAM_BASE = 0x02000000
 
@@ -241,22 +242,13 @@ VM_REGION_SHA1 = "3808629bdc7da1321df30ede1b52e06f1755631e"
 VM_JUMPTABLE_RAM = 0x0203207E
 VM_HANDLER_STUBS = {0x00: 0x02032064, 0x01: 0x020320B2, 0x02: 0x020320B4,
                     0x13: 0x02032126, 0x15: 0x02032136, 0x16: 0x0203213C}
-STG_HEADER_MAX = 128
 
 
 def header_entries(d: bytes, base: int = STG_BASE):
-    """Scene-entry points: the contiguous run of in-range u32 pointers at the file
-    head (from offset 4), stopping at the first out-of-buffer word."""
-    n = len(d)
-    ents, i = [], 4
-    while i + 4 <= n and len(ents) < STG_HEADER_MAX:
-        p = struct.unpack_from("<I", d, i)[0]
-        if base <= p < base + n:
-            ents.append(p - base)
-            i += 4
-        else:
-            break
-    return ents
+    """The code entries of a stage file: the event main function (header word 0x0C).  The other header
+    pointers are data tables (gate ``stage_tables_frozen``), not scenes."""
+    p = struct.unpack_from("<I", d, layout.STG_EVENT_MAIN)[0]
+    return [p - base] if base <= p < base + len(d) else []
 
 
 def gap_desync(d: bytes, start: int, base: int = STG_BASE):
@@ -389,17 +381,31 @@ def reach_desyncs(d: bytes, base: int = STG_BASE):
     return sorted(set(flags))
 
 
-def cfg_iso_divergences(dj: bytes, dz: bytes, swaps: dict | None = None, paged: bool = False):
+def stage_baseline(fn: str, dj: bytes) -> bytes:
+    """the JP stage file with its documented gameplay edits (data/zh/stages, kind "gameplay") applied"""
+    path = REPO / "data" / "zh" / "stages" / (Path(fn).stem + ".json")
+    return stage_text.apply_gameplay(dj, json.loads(path.read_text(encoding="utf-8"))) if path.exists() else dj
+
+
+def stage_operand_edits(dj: bytes, edition: str) -> set:
+    """JP offsets whose operand bytes may differ from ``stage_baseline``: in the Chinese editions the x origins
+    of the centred narration (utils/talk_origin.py)."""
+    from utils import talk_origin
+    if edition == "en":
+        return set()
+    return {site + k for site, *_ in talk_origin.sites(dj, STG_BASE) for k in (0, 1)}
+
+
+def cfg_iso_divergences(dj: bytes, dz: bytes, paged: bool = False,
+                        free: set = frozenset()):
     """NOP/skip-tolerant lockstep walk of the JP and candidate control-flow graphs
     from the shared scene-entry pointers.  A correctly rebuilt stage file is
     STRUCTURALLY ISOMORPHIC to the JP original (same event opcodes, jumps rebased,
-    only display payloads / jump operand values differ).  ``swaps`` maps a JP pc
-    to the one (jp op, candidate op) substitution a documented gameplay fix makes
-    there (``stage_gameplay_swaps``); both ops must be plain, equal-size ops.
+    only display payloads / jump operand values differ; a pushed number, a flag or a
+    unit is the JP one unless its offset is in ``free``).
     ``paged``: a run of display blocks counts as one (the English build splits a
     long block into several, docs/EN.md "Long blocks"; the JP does the same).
     Returns (ndiv, first)."""
-    swaps = swaps or {}
     nj, nz = len(dj), len(dz)
     hj, hz = header_entries(dj), header_entries(dz)
     if len(hj) != len(hz):
@@ -436,9 +442,7 @@ def cfg_iso_divergences(dj: bytes, dz: bytes, swaps: dict | None = None, paged: 
             visited.add(pcj)
             kj, kz = kind(dj, pcj), kind(dz, pcz)
             oj, oz = dj[pcj], dz[pcz]
-            swapped = (kj == kz == "op" and swaps.get(pcj) == (oj, oz)
-                       and OPSZ.get(oj) == OPSZ.get(oz))
-            if not swapped and (kj != kz or (kj in ("op", "jump") and oj != oz)):
+            if kj != kz or (kj in ("op", "jump") and oj != oz):
                 divs += 1
                 if first is None:
                     first = (pcj, pcz, f"{kj}/0x{oj:02x}", f"{kz}/0x{oz:02x}")
@@ -473,29 +477,17 @@ def cfg_iso_divergences(dj: bytes, dz: bytes, swaps: dict | None = None, paged: 
                 pcj += 1 + OPSZ[oj]
                 pcz += 1 + OPSZ[oj]
                 continue
-            pcj += 1 + OPSZ.get(oj, 0)
+            size = OPSZ.get(oj, 0)
+            for k in range(1, 1 + size):
+                if dj[pcj + k:pcj + k + 1] != dz[pcz + k:pcz + k + 1] and pcj + k not in free:
+                    divs += 1
+                    if first is None:
+                        first = (pcj, pcz, f"operand {dj[pcj + 1:pcj + 1 + size].hex()}",
+                                 dz[pcz + 1:pcz + 1 + size].hex())
+                    break
+            pcj += 1 + size
             pcz += 1 + OPSZ.get(oz, 0)
     return divs, first
-
-
-def stage_gameplay_swaps(fn: str, dj: bytes) -> dict:
-    """{JP pc: (jp op, zh op)} for the documented ``kind: "gameplay"`` script edits
-    of stage file ``fn`` (data/zh/stages/<stem>.json) that keep the JP length and
-    swap only the opcode byte (e.g. _STG20A 0xFF0D push-imm 0 -> push-local 4, the
-    carrier-freeze fix).  Anything else a gameplay edit changes still has to pass
-    the lockstep walk."""
-    path = REPO / "data" / "zh" / "stages" / (Path(fn).stem + ".json")
-    if not path.exists():
-        return {}
-    out = {}
-    for e in json.loads(path.read_text(encoding="utf-8")).get("edits", []):
-        if e.get("kind") != "gameplay":
-            continue
-        off, n = int(e["jp_offset"], 16), int(e["jp_len"])
-        new = bytes.fromhex(e["zh_hex"])
-        if len(new) == n and n >= 1 and off + n <= len(dj):
-            out[off] = (dj[off], new[0])
-    return out
 
 
 def audit_opcode_model(a9: bytes):
@@ -2276,6 +2268,27 @@ def gate_stage_file_structure(rep, ctx):
                 f"{len(ctx['stg_names'])} stage files <= buffer cap, 0 dangling pointers")
 
 
+def gate_stage_tables_frozen(rep, ctx):
+    """The data tables of every stage file (unit records, squads, unit groups, map layers, stage results,
+    script data) are the JP bytes, but for the documented gameplay edits.  In stage 05 a squad record was
+    once translated as a line of text, and eight enemies never appeared."""
+    bad, size = [], 0
+    for fn in ctx["stg_names"]:
+        jp, cand = ctx["jp_file"](fn), ctx["cand_file"](fn)
+        if jp is None or cand is None:
+            bad.append(f"{fn}: missing")
+            continue
+        want = bytearray(stage_baseline(fn, jp)[:extract_walkers.stage_text_start(jp)])
+        event = slice(layout.STG_EVENT_MAIN, layout.STG_EVENT_MAIN + 4)
+        want[event] = cand[event]    # moves with the text; stage_script_integrity follows it
+        size += len(want)
+        diff = [i for i, v in enumerate(want) if cand[i:i + 1] != bytes([v])]
+        if diff:
+            bad.append(f"{fn}: {len(diff)} table bytes differ from JP, first at {diff[0]:#x}")
+    rep.add("stage_tables_frozen", not bad, "; ".join(bad[:6]) if bad else
+            f"{len(ctx['stg_names'])} stage files, {size} table bytes equal JP (gameplay edits applied)")
+
+
 def gate_stage_script_integrity(rep, ctx):
     """The stage-dialogue bytecode VM must never be led off a cliff: (0) the arm9
     VM dispatch is byte-identical to the audited reference (so this model applies);
@@ -2303,7 +2316,8 @@ def gate_stage_script_integrity(rep, ctx):
                 unterm.append((fn, bs))
         for f in reach_desyncs(dz):
             reaches.append((fn,) + f)
-        ndiv, first = cfg_iso_divergences(dj, dz, stage_gameplay_swaps(fn, dj), ctx["edition"] == "en")
+        ndiv, first = cfg_iso_divergences(base := stage_baseline(fn, dj), dz, ctx["edition"] == "en",
+                                          stage_operand_edits(base, ctx["edition"]))
         if ndiv:
             isos.append((fn, ndiv, first))
     if gaps or reaches or isos or unterm:
@@ -2508,11 +2522,14 @@ def gate_stage_operand_relocation(rep, ctx):
         dz = ctx["cand_file"](fn)
         if dj is None or dz is None:
             continue
+        dj = stage_baseline(fn, dj)
         spec_path = stages_dir / (Path(fn).stem + ".json")
         edits = []
         if spec_path.exists():
             spec = json.loads(spec_path.read_text(encoding="utf-8"))
             for e in spec.get("edits", []):
+                if e.get("kind") == "gameplay":
+                    continue                  # in the baseline already
                 edits.append((int(e["jp_offset"], 16), e["jp_len"],
                               bytes.fromhex(e["zh_hex"])))
             for ins in spec.get("inserts", []):
@@ -5650,6 +5667,47 @@ def _autoload(a9: bytes):
     return out
 
 
+BATTLE_CODES = {"battle": (layout.BATTLE_CODE_RAM, layout.BATTLE_CODE_END, ("跳过战斗", "原版修正")),
+                "capture": (layout.CAPTURE_CODE_RAM, layout.CAPTURE_CODE_END, ("捕获原因",))}
+
+
+def gate_battle_code(rep, ctx):
+    """START skip, capture reasons and the repairs of battle.c (all editions; the English ROM is checked by
+    build/en/check_rom.py en_battle_code): (1) data/patches/battle.json and capture.json are in the image where the
+    boot autoload copy puts them, inside their blocks; (2) every code_patches entry of theirs is in the image, and a
+    call among them aims at a function of its block; (3) every function named Skip_*, Cap_* or Fix_* there is called."""
+    a9, problems, sizes, n = ctx["a9"], [], [], 0
+    entries = json.loads((REPO / "data/patches/code_patches.json").read_text(encoding="utf-8"))["entries"]
+    called = set()
+    for name, (lo, hi, what) in BATTLE_CODES.items():
+        doc = json.loads((REPO / f"data/patches/{name}.json").read_text(encoding="utf-8"))
+        code, funcs = bytes.fromhex(doc["hex"]), {k: int(v, 16) for k, v in doc["symbols"].items()}
+        sizes.append(f"{name} {len(code)} B")
+        if int(doc["ram"], 16) != lo or lo + len(code) > hi:
+            problems.append(f"{name}: code leaves 0x{lo:08X}..0x{hi:08X}")
+        home = [(ram, src) for ram, size, src in _autoload(a9) if ram <= lo and lo + len(code) <= ram + size]
+        if not home or a9[home[0][1] + lo - home[0][0]:][:len(code)] != code:
+            problems.append(f"{name}: the image's code is not {name}.json's")
+        for e in entries:
+            if not e["what"].startswith(what):
+                continue
+            off, new = int(e["file_offset"], 16), bytes.fromhex(e["new_hex"])
+            n += 1
+            if a9[off:off + len(new)] != new:
+                problems.append(f"{name}: hook 0x{off:X} is not in the image")
+            if len(new) == 4:
+                h, l = struct.unpack("<HH", new)
+                d = (h & 0x7FF) << 12 | (l & 0x7FF) << 1
+                tgt = RAM_BASE + off + 4 + (d - (1 << 23) if d & (1 << 22) else d)
+                if tgt not in funcs.values():
+                    problems.append(f"{name}: hook 0x{off:X} calls 0x{tgt:08X}, no function of the block")
+                called.add(tgt)
+        for k, v in funcs.items():
+            if k.startswith(("Skip_", "Cap_", "Fix_")) and k != "Fix_ApplyFormation" and v not in called:
+                problems.append(f"{name}: {k} is never called")
+    rep.add("battle_code", not problems, "; ".join(problems[:6]) or f"{', '.join(sizes)} in the pool A copy, {n} hooks")
+
+
 def gate_chat_log(rep, ctx):
     """The SELECT dialogue log (all editions; the English ROM is checked by build/en/check_rom.py en_chat_log).
 
@@ -6782,6 +6840,7 @@ GATES = [
     gate_glyph_style_uniformity,
     gate_stage_header_alignment,
     gate_stage_file_structure,
+    gate_stage_tables_frozen,
     gate_stage_script_integrity,
     gate_inline_dialogue_blocks,
     gate_event_lookup_table_frozen,
@@ -6823,6 +6882,7 @@ GATES = [
     gate_placement_span_safety,
     gate_cheat_page,
     gate_chat_log,
+    gate_battle_code,
     gate_ingame_guide,
     gate_briefing_pointer_targets,
     gate_autoload_bank_loader_safety,
@@ -6846,7 +6906,7 @@ ENGLISH_GATES = {
     gate_assignment_carrier_slot_frames, gate_ui_font_atlas_dispatch, gate_post_clear_pilot_cids,
     gate_code_image_parity, gate_unit_icon_bank_frozen, gate_obj_run_slots, gate_dialogue_dict_frozen,
     gate_font_relocation, gate_relocated_pointer_sanity, gate_charmap_font_consistency, gate_stage_header_alignment,
-    gate_stage_file_structure, gate_stage_script_integrity, gate_inline_dialogue_blocks,
+    gate_stage_file_structure, gate_stage_tables_frozen, gate_stage_script_integrity, gate_inline_dialogue_blocks,
     gate_event_lookup_table_frozen, gate_event_script_pointers, gate_battle_voice_structure, gate_bark_framing,
     gate_cutin_offset_table, gate_name_pointer_band, gate_briefing_pointer_targets, gate_chat_log,
     gate_patch_literal_safety, gate_hp_format_liveness, gate_label_code_counts,
@@ -7028,6 +7088,17 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
         ctx["a9"] = bytes(a)
     expect_fail("flip one bit of the dialogue log's code in pool A",
                 ["chat_log"], mut_log_code)
+
+    expect_fail("put back the JP BtlDemo_CheckAbort call (START never leaves a battle scene)",
+                ["battle_code"], lambda c: mut_a9(c, 0x63C92, c["jp_a9"][0x63C92:0x63C96]))
+
+    def mut_capture_code(ctx):
+        a = bytearray(ctx["a9"])
+        for ram, size, src in _autoload(ctx["a9"]):
+            if ram <= layout.CAPTURE_CODE_RAM < ram + size:
+                a[src + layout.CAPTURE_CODE_RAM - ram + 8] ^= 1
+        ctx["a9"] = bytes(a)
+    expect_fail("flip one bit of the capture reasons' code in pool A", ["battle_code"], mut_capture_code)
 
     expect_fail("put back the JP MapSysMenu_Draw call of one START menu state (four items there)",
                 ["ingame_guide"], lambda c: mut_a9(c, 0x17178, c["jp_a9"][0x17178:0x1717C]))
@@ -7513,11 +7584,28 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
         ctx["cand_file"] = cand_file
 
     def corrupt_event_call(d):
-        # overwrite a scene-entry pointer table word -> CFG diverges from JP
-        struct.pack_into("<I", d, 8, STG_BASE + 0x20)
+        # point the event main function at a data table -> CFG diverges from JP
+        struct.pack_into("<I", d, 0x0C, STG_BASE + 0x20)
         return bytes(d)
     expect_fail("corrupt a stage file's event control flow",
                 ["stage_script_integrity"], lambda c: mut_stg(c, corrupt_event_call))
+
+    def change_operand(d):
+        # the first number the event main function pushes
+        pc = struct.unpack_from("<I", d, layout.STG_EVENT_MAIN)[0] - STG_BASE
+        while d[pc] != 0x06:
+            pc += 1 + OPSZ.get(d[pc], 0)
+        d[pc + 1] ^= 1
+        return bytes(d)
+    expect_fail("change a number pushed by a stage's event script",
+                ["stage_script_integrity"], lambda c: mut_stg(c, change_operand))
+
+    def squad_as_text(d):
+        # a unit record pilot changed, as the stage 05 squad record was
+        d[layout.STG_TABLES + 4] ^= 1
+        return bytes(d)
+    expect_fail("change one byte of a stage's unit records (the stage 05 lost-enemies class)",
+                ["stage_tables_frozen"], lambda c: mut_stg(c, squad_as_text))
 
     def mut_glyph(ctx):
         # erase the drop shadow of one ZH glyph (paint value-2 pixels to 0)

@@ -1,5 +1,5 @@
 {
- "about": "The 金手指 (cheat) page of the Simplified patch's QoL cave (data/patches/qol/cheat.c): its 73 strings, in the cave's s_str order, drawn by Text_DrawStringMain in mode0 (renderB). build_rom finds s_str by the Simplified label addresses (data/zh/placements/atlas_tail_labels.json, key cheat_page) and re-aims each entry like a UI label site. px: room from the string's pen x to the next thing drawn on its row (hint 8 -> OK button at 200; title 16 -> page number at 160; page number 160 -> 248; rows 32 -> values at 192; values 192 -> 248; footers 32 -> 144 and 144 -> 248).",
+ "about": "The 金手指 (cheat) page of the Simplified patch's QoL cave (data/patches/qol/cheat.c): its 75 strings (the last two are the capture reasons of capture.c), in the cave's s_str order, drawn by Text_DrawStringMain in mode0 (renderB). build_rom finds s_str by the Simplified label addresses (data/zh/placements/atlas_tail_labels.json, key cheat_page) and re-aims each entry like a UI label site. px: room from the string's pen x to the next thing drawn on its row (hint 8 -> OK button at 200; title 16 -> page number at 160; page number 160 -> 248; rows 32 -> values at 192; values 192 -> 248; footers 32 -> 144 and 144 -> 248).",
  "codes": 32,
  "strings": [
   {"name": "TITLE", "zh": "金手指", "px": 144, "text": ["Cheats"]},
@@ -74,6 +74,8 @@
   {"name": "P29", "zh": "罗兰月光蝶", "px": 152, "text": ["Loran Moonlight Butterfly", "Loran Moonlight"]},
   {"name": "NO", "zh": "未获得", "px": 56, "text": ["Not Yet", "No"]},
   {"name": "CHT", "zh": "金手指", "px": 56, "text": ["Cheat"]},
-  {"name": "YES", "zh": "已获得", "px": 56, "text": ["Got", "Yes"]}
+  {"name": "YES", "zh": "已获得", "px": 56, "text": ["Got", "Yes"]},
+  {"name": "C1", "zh": "该敌机不能捕获", "px": 240, "text": ["This enemy cannot be captured"]},
+  {"name": "C2", "zh": "不能捕获：本关已达40台", "px": 240, "text": ["Cannot capture: 40 taken in this stage"]}
  ]
 }

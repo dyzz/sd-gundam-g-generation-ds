@@ -87,8 +87,20 @@ The same in all four editions.
 - Parts cannot be dismantled when that part is already at 99.
 - The faction switch in stage 20A no longer mixes allies and enemies in one squad (the original
   could freeze when ships recovered units).
+- Clearing the final stage no longer turns a pilot back: Kamille keeps his Hyper version, Jerid his
+  awakened one.
 - On load, hangar units with an ID past the unit table are removed (such a save crashed the
   original on entering the base).
+- Clearing a stage no longer loses pilots: D. Trial after 13A, Leila (once Zero has talked her over) from
+  21A on in route A, Shani and Matsunaga after 06SP. After 11B Zero no longer falls back to his version from
+  before Leila persuaded him.
+- Treize destroying the Turn X or Kai destroying Gihren in a counterattack, Yazan attacking Kamille,
+  Domon being attacked, and eleven more battle conversations now count whichever side attacks first.
+- Zechs's event battle in 10SP no longer plays a wrong animation or freezes.
+- The pilot skill that adds 15% to the hit rate of indirect attacks now works.
+- After an indirect attack sinks a ship with units aboard, allies and enemies no longer end up on the
+  same hex.
+- A 10% capture rate is no longer shown as 0%.
 
 **Rules**
 
@@ -105,6 +117,20 @@ The same in all four editions.
 
 - Hold R+A during a story scene: it plays at four times the speed and the dialogue turns its own
   pages. Let go and it returns to normal. It works in the EV gallery too.
+
+**Skip battle animations**
+
+- Press START or B during a battle animation to go straight to the damage, EXP and tension count. Hold it to
+  skip an indirect attack with several targets.
+
+**Why a capture is not possible**
+
+- When an enemy is ready to be captured but the story rules it out, or the stage's 40 captures are used up,
+  Capture is listed in grey; choose it to read the reason.
+
+**Patch version on the title screen**
+
+- In the lower right corner of the touch screen.
 
 **In-game guide**
 
@@ -196,8 +222,8 @@ This preserves a lookup key used by some flashcart menus. R4 save compatibility
 still needs hardware testing.
 
 Simplified Chinese SHA-1 for this revision:
-* Standard image `fc7b3ed3effdc4906a1cb733f3989bf4e3a156bd`
-* 32 MiB padded image (`--pad32m`) `53bd8df065542a2eac3a49cff64a0471ae1de827`
+* Standard image `8acf7343b5ebb0f66f5f415580fa1e3128b1cbd7`
+* 32 MiB padded image (`--pad32m`) `c149582d5fc94ccf4d03e0014f2c56e8824f3342`
 
 | Document | Contents |
 | --- | --- |

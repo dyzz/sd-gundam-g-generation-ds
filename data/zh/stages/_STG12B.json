@@ -1460,6 +1460,14 @@
    "zh_hex": "15e55ee84ce831e7f6ec69eabde261eb83e666090900eb9de938ea37e9b1e62ee84ce831eab9ebc4e6bf87eb76e7ed0000"
   },
   {
+   "jp_offset": "0x54b0",
+   "jp_len": 1,
+   "kind": "gameplay",
+   "what": "夏尼／克罗特／奥尔加攻击克瓦特罗时也触发对话",
+   "why": "原版脚本笔误：守方判断写成 29（西格，此关不登场），应为 30（克瓦特罗），与先攻时的判断和说话人一致。",
+   "zh_hex": "1e"
+  },
+  {
    "jp_offset": "0xaeda",
    "jp_len": 14,
    "kind": "dialogue",

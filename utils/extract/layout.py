@@ -27,8 +27,12 @@ RENDERB_CELL = 32                # 8x16 2bpp renderB cell bytes
 ZH_ATLAS_RAM = 0x023027A0        # appended atlas RAM base in the ZH build
 ZH_BRIEF_RAM = 0x02121000        # retired resident JP atlas, after EV/TEAM caves
 ZH_BRIEF_SIZE = 0xA3D8           # briefing/help + chapter-title fragment
-SAVE_UI_RAM = 0x0232AD00         # nine save slots, screen part (data/patches/qol/saveslots.c): pool A, between the UI
-SAVE_UI_END = 0x0232B000         # string bank (which grows up to SAVE_UI_RAM) and the speaker-plate table
+BATTLE_CODE_RAM = 0x0232A1E4     # START skip and repairs (data/patches/qol/battle.c): a hole in pool A's UI string bank,
+BATTLE_CODE_END = 0x0232A5E4     # behind the ledger's effect_bank_overflow block
+CAPTURE_CODE_RAM = 0x0232A980    # capture reasons (data/patches/qol/capture.c): pool A, between the UI string bank, which
+CAPTURE_CODE_END = 0x0232AD00    # grows up to CAPTURE_CODE_RAM, and the save slots' screen part
+SAVE_UI_RAM = 0x0232AD00         # nine save slots, screen part (data/patches/qol/saveslots.c): pool A, below the
+SAVE_UI_END = 0x0232B000         # speaker-plate table
 PLATE_MAP_RAM = 0x0232B000       # speaker-plate name table (utils/speaker_plate.py): pool A, above the UI
 PLATE_MAP_END = 0x0232B600       # string bank, which grows below it
 LOG_CODE_RAM = 0x0232B600        # dialogue log code (data/patches/qol/chatlog.c): pool A above the plate table,
@@ -310,7 +314,16 @@ STG_OPSZ = {0x00: 0, 0x01: 0, 0x02: 4, 0x03: 2, 0x04: 1, 0x05: 2, 0x06: 2, 0x07:
             0x19: 1}
 STG_JUMP_OPS = (0x02, 0x13, 0x16)   # GOTO / CALL / CGOTO, u32 absolute target
 STG_DISPLAY, STG_RET, STG_GOTO, STG_CGOTO = 0x15, 0x01, 0x02, 0x16
-STG_HEADER_MAX = 128
+# Header of a stage file: u32 unit-record count, then six pointers in file order except the event
+# main function: 0x04 squad records, 0x08 unit groups, 0x0C event main (the ONLY code entry), 0x10 map
+# layers, 0x14 per-pilot stage results, 0x18 script data; the unit records follow at 0x1C.
+STG_EVENT_MAIN = 0x0C
+STG_SCRIPT_DATA = 0x18
+STG_TABLES = 0x1C                # unit records .. script data: game data, never text
+STG_SCRIPT_DATA_SIZE = 0xE4      # its fixed part; id lists nothing points at and the event code follow
+STG_ID_LISTS_MAX = 0x100         # the lists take 0x5C bytes at most; a longer lead-in (_STG98, _STG99)
+                                 # holds routines no event calls, with lines of their own
+STG_EVENT_SCENE = 2              # the event main function's number in the dump's `scene` field
 
 # ---------------------------------------------------------------------------
 # JP string pools referenced by literal pointers in code/tables.  Sites (code

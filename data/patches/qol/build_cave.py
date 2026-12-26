@@ -18,6 +18,8 @@ Writes:
     UI bank's autoload copy, after the speaker-plate table);
   * data/patches/guide.json: the guide's resident part for L.GUIDE_CODE_RAM (the same autoload copy) and the page
     code and the GP02's fire scene (nuke_fx.c) utils/guide.py puts into guide.bin;
+  * data/patches/battle.json, capture.json: battle.c for L.BATTLE_CODE_RAM and capture.c for L.CAPTURE_CODE_RAM, the
+    same autoload copy;
   * test/golden/arm9_allowed_regions.json: the trampoline sites.
 The cave entry carries "string_refs" {name: RAM address}; gate cheat_page checks them against the labels.
 """
@@ -33,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
 
-from utils import guide, text_codec as tc  # noqa: E402
+from utils import guide, renderb_names as RN  # noqa: E402
 from utils.extract import layout as L  # noqa: E402
 
 LLVM = Path(os.environ.get('LLVM_BIN', '/opt/homebrew/opt/llvm/bin'))
@@ -42,7 +44,7 @@ CAVE_LO, CAVE_HI = L.QOL_CAVE
 CAVE = 0x02000000 + CAVE_LO
 
 SOURCES = ('cheat.c', 'fastforward.c', 'nameplate.c', 'chatlog.c', 'guide.c', 'guide_page.c', 'nuke.c', 'nuke_fx.c', 'saveslots.c',
-           'settings.c')
+           'settings.c', 'battle.c', 'capture.c')
 
 LABELS = {
     'TITLE': '金手指',
@@ -67,6 +69,7 @@ LABELS = {
     'P24': '卡缪觉醒', 'P25': '卡缪真觉醒', 'P26': '西格攻击模式', 'P27': '希罗ZERO系统',
     'P28': '卡洛德卫星加农炮', 'P29': '罗兰月光蝶',                                     # P0..P29: page 3 rows (s_done order)
     'NO': '未获得', 'CHT': '金手指', 'YES': '已获得',                       # page 3 values: I_NO + cheated, I_YES
+    'C1': '该敌机不能捕获', 'C2': '不能捕获：本关已达40台',                      # C1, C2: capture.c's reasons
 }
 
 CHEAT_WHY = ('QoL cheat (金手指 page row, off by default; the cave reads its toggle byte at 0x0227E2C8+n on every '
@@ -302,6 +305,49 @@ TRAMPOLINES += [
      SAVE_WHY + 'Makes the replaced call, then turns the page on L / R / LEFT / RIGHT and when UP / DOWN wrapped.')
     for off, fn in ((0x8437A, 'Save_LoadMenu'), (0x84664, 'Save_SaveMenu'))]
 
+
+SKIP_WHY = ('START or B, held, leaves a battle scene and goes straight to its result (user request 2026-12-26 「中途跳过动画」「全部开工」). '
+            'The battle is computed before its scene; only the picture is cut. data/patches/qol/battle.c at '
+            'L.BATTLE_CODE_RAM. All editions. ')
+CAP_WHY = ('The unit command menu says why an enemy cannot be captured (user requests 2026-12-26 「不能捕获时说明原因」「必须是捕获能按的时候」): '
+           'an enemy ready for capture but barred by the stage, or 40 captures made: 捕获 is listed in grey and choosing it shows '
+           'the reason. data/patches/qol/capture.c. All editions. ')
+FIX_WHY = 'Repair of an original bug (user request 2026-12-26 「全部开工」), data/patches/qol/battle.c. All editions. '
+TRAMPOLINES += [(off, 'Skip_Scene', f"跳过战斗: {where} BtlScene_Run call -> pool A",
+                 SKIP_WHY + 'Sets the jump back, plays the scene and, when it was left, clears up and shows the result.')
+                for off, where in ((0x57C58, "the indirect attack's"), (0x57E66, "the indirect attack's per-target"),
+                                   (0x58324, "the battle's"))] + [
+    (0x63C92, 'Skip_Check', "跳过战斗: BtlS_WaitFrame's BtlDemo_CheckAbort call -> pool A",
+     SKIP_WHY + 'Every frame of a scene: makes the replaced call, then leaves the scene while START is held, or B pressed since the attack began.'),
+    (0x63F4A, 'Skip_ResultAnim', "跳过战斗: BtlScene_Run's BtlS_PlayResultAnim call -> pool A",
+     SKIP_WHY + 'The end of the scene plays through.'),
+    (0x63F64, 'Skip_ResultAnim', "跳过战斗: BtlScene_Run's BtlS_PlayResultAnim call (last target) -> pool A",
+     SKIP_WHY + 'The end of the scene plays through.'),
+    (0x63F96, 'Skip_ClearState', "跳过战斗: BtlScene_Run's BtlBg_ClearState call -> pool A",
+     SKIP_WHY + 'The end of the scene plays through.'),
+] + [(off, 'Cap_CanCapture', '捕获原因: MapCmdMenu_Open\'s MapCmd_CanCapture call -> pool A',
+      CAP_WHY + 'Lists the command as well when an adjacent enemy meets every rule but flag 0x40, and notes the reason.')
+     for off in (0x1DBD0, 0x1DC90)] + [
+    (0x1D77E, 'Cap_DrawItem', "捕获原因: MapCmdMenu_DrawList's BgMap_CopyRectAttr call -> pool A",
+     CAP_WHY + "The item in the menu art's grey palette."),
+    (0x1DEA0, 'Cap_Dispatch', "捕获原因: MapS_CmdMenu's MapCmd_Dispatch call -> pool A",
+     CAP_WHY + 'Shows the reason and opens the menu again.'),
+    (0x95FFA, 'Fix_AttackHitBonus', "原版修正: BtlCalc_HitModDiff's Pilot_GetAttackHitBonus call -> pool A",
+     FIX_WHY + 'The pilot skill 间接攻击命中率 +15% (skill effect 39, value 0xB) was computed and read nowhere; it now counts in '
+     'indirect attacks, in the preview and in the roll.'),
+    (0x2FFA4, 'Fix_SetSlotField', "原版修正: script 14:90's EvBtlCmd_SetSlotField call -> pool A",
+     FIX_WHY + 'An event battle that asks for a weapon the unit does not have shows its first one. The missing one played '
+     'stray memory as an animation and hung (stage 10SP, Zechs in a Taurus).'),
+    (0x1C574, 'Fix_ScatterX', "原版修正: Unit_AnimSlideTeam's Unit_GetScatterOffsetX call -> pool A",
+     FIX_WHY + 'A unit pushed aside by an indirect attack was promised a cell before the attack; the cargo of a ship '
+     'destroyed in it could take that cell, and friend and enemy stood on one. It now takes the nearest free cell.'),
+]
+# (file offset, new bytes, what, why)
+FIX_EDITS = [
+    (0x19842, '092d', '原版修正: capture rate 10 shown as 10, not 0 (cmp r5, #10 -> #9)',
+     'Capture_ShowRate drew the tens digit above 10 only. ' + 'User request 2026-12-26 「全部开工」. All editions.'),
+]
+
 # the tab digits 4..9 (c34's 1..3 style, 10 rows x 8 px, palette 2: 1 the tab, e the face, d / a the edges)
 SAVE_DIGITS = [
     ('1111dee1', '111deee1', '11aeeee1', '11eedee1', '1aea1ee1', '1ee11ee1', '1eeeeee1', '1eeeeee1', '11111ee1',
@@ -389,7 +435,6 @@ def place_labels() -> dict[str, int]:
     raw = p.read_text(encoding='utf-8')
     doc = json.loads(raw)
     base, end = int(doc['file_offset'], 16), int(doc['end'], 16)
-    cm = tc.load_charmap()
     mine = {e['cheat_page']: e for e in doc['entries'] if 'cheat_page' in e}
     for name in list(mine):
         if name not in LABELS:
@@ -398,7 +443,7 @@ def place_labels() -> dict[str, int]:
         e = mine.get(name)
         if e is not None and e['text'] == text:
             continue        # its payload is renderB by now (build/encode_renderb_names.py): keep the slot
-        payload = tc.encode(text, cm, surface='bank') + b'\0'
+        payload = RN.encode(text) + b'\0'      # raises on a character without a name glyph: see AGENTS.md
         if e is not None:
             doc['entries'].remove(e)
         used = max((int(x['offset'], 16) + len(x['payload_hex']) // 2 for x in doc['entries']), default=0)
@@ -411,7 +456,7 @@ def place_labels() -> dict[str, int]:
 
 
 def compile_cave(tmp: Path, addrs: dict[str, int]) -> tuple[dict[str, bytes], dict[str, int]]:
-    """section bytes {text, chatlog, guide, guidepage, nukefx, savecore, saveui, settings} and the symbols"""
+    """section bytes {text, chatlog, guide, guidepage, nukefx, savecore, saveui, settings, battle, capture} and the symbols"""
     (HERE / 'guide_ui.h').write_text(
         '/* generated by build_cave.py from utils/guide.py: the strings guide_page.c names */\nenum { '
         + ', '.join('U_' + k.upper() for k in guide.UI) + ' };\n', encoding='utf-8')
@@ -442,7 +487,7 @@ def compile_cave(tmp: Path, addrs: dict[str, int]) -> tuple[dict[str, bytes], di
                         '-Werror', '-c', str(HERE / src), '-o', objs[-1]], check=True)
     subprocess.run([LLD, '-T', str(HERE / 'qol.ld'), '--gc-sections', '--fatal-warnings', *objs, '-o', str(elf)], check=True)
     parts = {}
-    for sec in ('text', 'chatlog', 'guide', 'guidepage', 'nukefx', 'savecore', 'saveui', 'settings'):
+    for sec in ('text', 'chatlog', 'guide', 'guidepage', 'nukefx', 'savecore', 'saveui', 'settings', 'battle', 'capture'):
         out = tmp / f'{sec}.bin'
         subprocess.run([str(LLVM / 'llvm-objcopy'), '-O', 'binary', '-j', f'.{sec}', str(elf), str(out)], check=True)
         parts[sec] = out.read_bytes()
@@ -468,6 +513,12 @@ def main() -> None:
     sui_syms = {k: a for k, a in syms.items() if L.SAVE_UI_RAM <= a < L.SAVE_UI_END}
     assert min(sui_syms.values()) == L.SAVE_UI_RAM and L.SAVE_UI_RAM + len(sui) <= L.SAVE_UI_END, hex(len(sui))
     assert syms['Svc_ListFree'] >= 0x02000000 + SAVE_CORE[0] and SAVE_CORE[0] + len(core) <= SAVE_CORE[1], hex(len(core))
+    battle, capture = parts['battle'], parts['capture']
+    battle_syms = {k: a for k, a in syms.items() if L.BATTLE_CODE_RAM <= a < L.BATTLE_CODE_END}
+    capture_syms = {k: a for k, a in syms.items() if L.CAPTURE_CODE_RAM <= a < L.CAPTURE_CODE_END}
+    for code, cs, lo, hi in ((battle, battle_syms, L.BATTLE_CODE_RAM, L.BATTLE_CODE_END),
+                             (capture, capture_syms, L.CAPTURE_CODE_RAM, L.CAPTURE_CODE_END)):
+        assert min(cs.values()) == lo and lo + len(code) <= hi, hex(len(code))
     # data symbols come without the Thumb bit; the guide's two parts by their ranges
     guide_syms = {k: a for k, a in syms.items() if L.GUIDE_CODE_RAM <= a < L.GUIDE_CODE_END}
     page_syms = {k: syms.pop(k) for k, a in list(syms.items()) if a >= L.GUIDE_FILE_RAM}
@@ -477,8 +528,9 @@ def main() -> None:
     assert syms['Qol_Frame'] == CAVE and CAVE_LO + len(body) <= CAVE_HI, (hex(len(body)), syms.get('Qol_Frame'))
     log_syms = {k: a for k, a in syms.items() if L.LOG_CODE_RAM <= a < L.LOG_CODE_END}
     assert min(log_syms.values()) == L.LOG_CODE_RAM and L.LOG_CODE_RAM + len(log) <= L.LOG_CODE_END, hex(len(log))
-    assert all(a < L.SAVE_UI_RAM for k, a in syms.items()
-               if k not in log_syms and k not in guide_syms and k not in sui_syms and a >= CAVE)
+    assert all(a < L.BATTLE_CODE_RAM for k, a in syms.items()
+               if k not in log_syms and k not in guide_syms and k not in sui_syms and k not in battle_syms
+               and k not in capture_syms and a >= CAVE)
     for name, a in addrs.items():
         assert a.to_bytes(4, 'little') in body, f'label {name} not referenced by the cave'
     pj = ROOT / 'data/patches/code_patches.json'
@@ -536,7 +588,7 @@ def main() -> None:
     assert all(jp[off + 1] in (0x20, 0x21) and jp[off] == 4 for off, *_ in GUIDE_EDITS)
     table = (GUIDE_TABLE, syms['Guide_Handlers'].to_bytes(4, 'little').hex(),
              f"攻略: the menu's handler table -> Guide_Handlers 0x{syms['Guide_Handlers']:08X}", GUIDE_WHY)
-    edits = [(off, new, what, PLATE_WHY + why) for off, new, what, why in PLATE_EDITS] + GUIDE_EDITS + [table] + SET_EDITS
+    edits = [(off, new, what, PLATE_WHY + why) for off, new, what, why in PLATE_EDITS] + GUIDE_EDITS + [table] + SET_EDITS + FIX_EDITS
     for off, new, what, why in edits:
         n = len(new) // 2
         e = by_off.get(off)
@@ -621,6 +673,19 @@ def main() -> None:
         'state': f'0x{L.LOG_STATE_RAM:08X}..0x{L.LOG_STATE_END:08X}',
         'symbols': {k: f'0x{a:08X}' for k, a in sorted(log_syms.items(), key=lambda x: x[1]) if k[0].isupper()},
         'hex': log.hex()}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    for name, about, code, cs, lo, hi in (
+            ('battle', 'START or B skips a battle scene, and repairs of the original game (data/patches/qol/battle.c), in the hole '
+             'of the UI string bank behind the effect-bank overflow. Its calls are the code_patches.json entries whose what '
+             'starts with 跳过战斗 or 原版修正.', battle, battle_syms, L.BATTLE_CODE_RAM, L.BATTLE_CODE_END),
+            ('capture', 'The reasons an enemy cannot be captured (data/patches/qol/capture.c), between the UI string bank and '
+             'the save slots\' screen part. Its calls are the code_patches.json entries whose what starts with 捕获原因.',
+             capture, capture_syms, L.CAPTURE_CODE_RAM, L.CAPTURE_CODE_END)):
+        (ROOT / f'data/patches/{name}.json').write_text(json.dumps({
+            '_about': f'{about} Written by build_cave.py; utils/arm9_layout.py puts `hex` at `ram` (pool A, layout.py) in the '
+                      'UI bank\'s boot autoload copy.',
+            'ram': f'0x{lo:08X}', 'end': f'0x{hi:08X}',
+            'symbols': {k: f'0x{a:08X}' for k, a in sorted(cs.items(), key=lambda x: x[1]) if k[0].isupper()},
+            'hex': code.hex()}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     (ROOT / 'data/patches/save_slots.json').write_text(json.dumps({
         '_about': ('Nine save slots, screen part (data/patches/qol/saveslots.c, Svu_*), written by build_cave.py: '
                    'utils/arm9_layout.py puts `hex` at `ram` (L.SAVE_UI_RAM, pool A between the UI string bank and the '
@@ -644,6 +709,8 @@ def main() -> None:
     print(f'dialogue log {len(log):#x} bytes of {L.LOG_CODE_END - L.LOG_CODE_RAM:#x};')
     print(f'save-slot core {len(core):#x} bytes of {SAVE_CORE[1] - SAVE_CORE[0]:#x}, '
           f'screen {len(sui):#x} bytes of {L.SAVE_UI_END - L.SAVE_UI_RAM:#x};')
+    print(f'battle {len(battle):#x} bytes of {L.BATTLE_CODE_END - L.BATTLE_CODE_RAM:#x}, '
+          f'capture {len(capture):#x} bytes of {L.CAPTURE_CODE_END - L.CAPTURE_CODE_RAM:#x};')
     print(f'settings rows {len(settings):#x} bytes of {SET_CODE[1] - SET_CODE[0]:#x};')
     print(f'cave {len(body):#x} bytes of {CAVE_HI - CAVE_LO:#x};',
           ', '.join(f'{k}={syms[k]:#x}' for k in public))

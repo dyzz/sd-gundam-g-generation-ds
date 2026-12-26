@@ -1,5 +1,5 @@
 {
- "_about": "UI labels re-homed in the tail of the retired original glyph atlas, after resident pool B (file 0x12B3D8..0x12C3D8, ledger pool retired_atlas_tail_labels; 0x12C3D8..0x12D770 is the cheat-page code cave (data/patches/qol); the JP atlas has no reader once the font literal is retargeted, and the dialogue/name macro store begins at 0x12D770). data/zh/ui.json labels re-aim every literal pointer site to these strings. Surface: bank — two-byte ZH-band tokens only.",
+ "_about": "UI labels re-homed in the tail of the retired original glyph atlas, after resident pool B (file 0x12B3D8..0x12C3D8, ledger pool retired_atlas_tail_labels; 0x12C3D8..0x12D770 is the cheat-page code cave (data/patches/qol); the JP atlas has no reader once the font literal is retargeted, and the dialogue/name macro store begins at 0x12D770). data/zh/ui.json labels re-aim every literal pointer site to these strings. The two reasons why a unit cannot be captured (data/patches/qol/capture.c) are here too. Surface: bank — two-byte ZH-band tokens only.",
  "file_offset": "0x12B3D8",
  "end": "0x12C3D8",
  "entries": [
@@ -1470,6 +1470,18 @@
    "text": "GP02核弹可用",
    "payload_hex": "e00de014e00103e0ede1bde0c5d3000000",
    "cheat_page": "L7"
+  },
+  {
+   "offset": "0xADB",
+   "text": "该敌机不能捕获",
+   "payload_hex": "e44be24ae268e426e3decae40100",
+   "cheat_page": "C1"
+  },
+  {
+   "offset": "0xAE9",
+   "text": "不能捕获：本关已达40台",
+   "payload_hex": "e426e3decae401e6f8cde0c6e1a4e49ee002e001e34500",
+   "cheat_page": "C2"
   }
  ]
 }

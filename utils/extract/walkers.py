@@ -892,26 +892,29 @@ def event_text_blocks(rom: GameROM) -> list[dict]:
 # ---------------------------------------------------------------------------
 # stage script files: event-VM walk (play order) + linear block scan (universe)
 # ---------------------------------------------------------------------------
-def _stage_scene_entries(d: bytes) -> list[int]:
-    """Scene-entry offsets: contiguous run of in-buffer u32 pointers at the
-    file head (from 0x04), stopping at the first out-of-buffer word."""
-    n = len(d)
-    ents, i = [], 4
-    while i + 4 <= n and len(ents) < L.STG_HEADER_MAX:
-        p = u32(d, i)
-        if L.STG_BASE <= p < L.STG_BASE + n:
-            ents.append(p - L.STG_BASE)
-            i += 4
-        else:
-            break
-    return ents
+def stage_text_start(d: bytes) -> int:
+    """End of a stage file's data (unit records, squads, unit groups, map layers, stage results, script
+    data and its id lists).  A 0x15 before it is a pilot, a coordinate or an id, never a line (stage 05:
+    the squad record 15 79 7A 00 00 was once read, and translated, as a name; _STGX6A_2: the ids
+    14 15 16 17 18).  The scans may still open a block in the id lists that runs into the code (the
+    "mega-block" spans of the shipped edits); one that ends before the code is data."""
+    fixed = u32(d, L.STG_SCRIPT_DATA) - L.STG_BASE + L.STG_SCRIPT_DATA_SIZE
+    code = min(_stage_walk(d)[1])
+    return code if code - fixed < L.STG_ID_LISTS_MAX else fixed
 
 
 def stage_block_order(d: bytes) -> list[tuple[int, int, bool]]:
+    """The display blocks of ``_stage_walk``."""
+    return _stage_walk(d)[0]
+
+
+def _stage_walk(d: bytes) -> tuple[list[tuple[int, int, bool]], set[int]]:
     """Reachable DISPLAY blocks of a stage file in CONSOLE PLAY ORDER:
     (scene_index, block_offset, is_branch).  Ordered DFS over the event VM's
     control flow (GOTO reroutes; CALL/CGOTO recurse then fall through);
-    is_branch marks blocks reached only across a CGOTO conditional edge."""
+    is_branch marks blocks reached only across a CGOTO conditional edge.
+    The one entry is the event main function: the other header pointers are
+    data tables.  Also the set of code offsets visited."""
     n = len(d)
     end = L.STG_BASE + n
     order: list[tuple[int, int, bool]] = []
@@ -946,9 +949,8 @@ def stage_block_order(d: bytes) -> list[tuple[int, int, bool]]:
                 continue
             pc += 1 + L.STG_OPSZ.get(op, 0)
 
-    for scene, entry in enumerate(_stage_scene_entries(d)):
-        run(entry, scene, False)
-    return order
+    run(u32(d, L.STG_EVENT_MAIN) - L.STG_BASE, L.STG_EVENT_SCENE, False)
+    return order, seen
 
 
 def _linear_stage_blocks(d: bytes) -> list[tuple[int, int]]:
@@ -956,11 +958,12 @@ def _linear_stage_blocks(d: bytes) -> list[tuple[int, int]]:
     marker with a token-aware terminator whose payload contains at least one
     2-byte glyph token (the same heuristic the static gates use)."""
     out = []
-    i, n = 0, len(d)
+    text = stage_text_start(d)
+    i, n = u32(d, L.STG_SCRIPT_DATA) - L.STG_BASE + L.STG_SCRIPT_DATA_SIZE, len(d)
     while i < n - 2:
         if d[i] == 0x15:
             t = text_codec.find_terminator(d, i + 1)
-            if t > i + 1 and any(x >= 0xE0 for x in d[i + 1:t]):
+            if t > i + 1 and t + 2 > text and any(x >= 0xE0 for x in d[i + 1:t]):
                 out.append((i, t + 2))
                 i = t + 2
                 continue
@@ -975,12 +978,12 @@ def _candidate_stage_blocks(d: bytes) -> list[tuple[int, int]]:
     dispatches dynamically — at the cost of false candidates inside bytecode;
     callers keep only candidates that don't overlap higher-confidence blocks."""
     out = []
-    n = len(d)
-    for i in range(n - 2):
+    n, text = len(d), stage_text_start(d)
+    for i in range(u32(d, L.STG_SCRIPT_DATA) - L.STG_BASE + L.STG_SCRIPT_DATA_SIZE, n - 2):
         if d[i] != 0x15:
             continue
         t = text_codec.find_terminator(d, i + 1)
-        if t > i + 1:
+        if t > i + 1 and t + 2 > text:
             out.append((i, t + 2))
     return out
 

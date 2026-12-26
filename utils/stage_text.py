@@ -63,6 +63,7 @@ from itertools import accumulate
 from pathlib import Path
 
 from . import text_codec
+from .extract.walkers import stage_text_start
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 STAGES_DIR = DATA_DIR / "zh" / "stages"
@@ -411,6 +412,22 @@ def talk_dicts(jp_arm9: bytes, built_arm9: bytes):
             text_codec.make_macro_expander(built_arm9, L.DICT_TEXT))
 
 
+def apply_gameplay(jp_bytes: bytes, stage_data: dict) -> bytes:
+    """The original file with its ``kind: "gameplay"`` edits (script and table fixes) applied.
+
+    They keep the length and are written in the original's coordinates, pointer operands included, so the text
+    edits that follow relocate them like every other pointer.  A stage file is compared with this, not with the
+    bare original (test/run_static.py)."""
+    out = bytearray(jp_bytes)
+    for e in stage_data.get("edits", []):
+        if e.get("kind") == "gameplay":
+            at, new = int(e["jp_offset"], 16), bytes.fromhex(e["zh_hex"])
+            if len(new) != e["jp_len"] or at + len(new) > len(out):
+                raise AssertionError(f"{stage_data.get('file')}: gameplay edit {e['jp_offset']} changes the size")
+            out[at:at + len(new)] = new
+    return bytes(out)
+
+
 def build_stage_file(jp_bytes: bytes, stage_data: dict, dicts=None) -> bytes:
     """Rebuild one translated stage file from its original bytes + edit data.
 
@@ -426,8 +443,16 @@ def build_stage_file(jp_bytes: bytes, stage_data: dict, dicts=None) -> bytes:
             f"{stage_data.get('file')}: source file is {len(jp_bytes)} B, "
             f"expected {stage_data['source_size']} B — wrong input ROM?")
 
+    jp_bytes = apply_gameplay(jp_bytes, stage_data)
     edits: list[tuple[int, int, bytes]] = []
+    tables_end = stage_text_start(jp_bytes)
     for e in stage_data.get("edits", []):
+        if e.get("kind") == "gameplay":
+            continue
+        if int(e["jp_offset"], 16) + e["jp_len"] <= tables_end:
+            raise AssertionError(
+                f"{stage_data.get('file')}: {e['jp_offset']} lies in the data tables "
+                f"(they end at {tables_end:#x}), it is no text")
         edits.append((int(e["jp_offset"], 16), e["jp_len"],
                       bytes.fromhex(e["zh_hex"])))
     for ins in stage_data.get("inserts", []):

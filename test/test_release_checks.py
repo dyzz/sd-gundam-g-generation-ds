@@ -54,9 +54,9 @@ class RomFaults(unittest.TestCase):
 
 
 def script(*blocks: bytes, end: bytes = b"\x01") -> bytes:
-    """a stage file: one entry, the display blocks, the last op"""
+    """a stage file: the event main function (header word 0x0C), the display blocks, the last op"""
     body = b"".join(b"\x15" + b + b"\x00\x00" for b in blocks) + end
-    return struct.pack("<3I", 0, run_static.STG_BASE + 12, 0) + body + bytes(8)
+    return struct.pack("<5I", 0, 0, 0, run_static.STG_BASE + 20, 0) + body + bytes(8)
 
 
 class PagedWalk(unittest.TestCase):

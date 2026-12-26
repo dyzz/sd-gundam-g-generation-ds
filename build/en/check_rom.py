@@ -55,6 +55,7 @@ literals, the atlas cells, the stage files and the char-DB.
                     keeps the JP's talk-block count, each block at most the JP's rows, each row
                     (macros expanded) <= 216 px and <= 32 codes (TextWork.codes[0x21])
   en_file_sizes     g_FileSizes (0x0216BCD4) matches every resource's length
+  en_battle_code    START skip, capture reasons and repairs: their code once, every hook in place
   en_chat_log       the SELECT dialogue log's nine calls kept, the speaker plate the JP one (the log
                     reads the body tile base 0x14 at 0x2BD2E), the log code in the ARM9 once
   en_obj_vram       the phase banner's banks fit the OBJ VRAM tiles Map_ShowPhaseBanner gives them
@@ -485,6 +486,16 @@ def main(argv=None) -> int:
         fail("en_chat_log", "MsgWin_DrawText's body tile base is not the JP 0x14")
     if a.count(bytes.fromhex(json.loads((REPO / "data/patches/chat_log.json").read_text())["hex"])) != 1:
         fail("en_chat_log", "the log code is not in the ARM9 once")
+
+    # ---- START skip, capture reasons, repairs (battle.c, capture.c; gate battle_code checks the Simplified ROM)
+    res["en_battle_code"] = []
+    for p in json.loads((REPO / "data/patches/code_patches.json").read_text())["entries"]:
+        o, new = int(p["file_offset"], 16), bytes.fromhex(p["new_hex"])
+        if p["what"].startswith(("跳过战斗", "捕获原因", "原版修正")) and (p.get("edition") or a[o:o + len(new)] != new):
+            fail("en_battle_code", f"hook at 0x{o:X}")
+    for name in ("battle", "capture"):
+        if a.count(bytes.fromhex(json.loads((REPO / f"data/patches/{name}.json").read_text())["hex"])) != 1:
+            fail("en_battle_code", f"the {name} code is not in the ARM9 once")
 
     # ---- battle barks and 31e, through the English tables
     res["en_barks"] = []

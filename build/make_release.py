@@ -93,6 +93,9 @@ def main() -> int:
     args = ap.parse_args()
     if not re.fullmatch(r"v\d+\.\d+(\.\d+)?", args.version):
         ap.error("the version reads v2.2 or v2.2.1")
+    shown = json.loads((REPO / "data/zh/files/graphics/c43.json").read_text(encoding="utf-8"))["version"]
+    if args.version != shown:
+        ap.error(f"the title screen shows {shown}: change `version` in data/zh/files/graphics/c43.json and rebuild")
     if args.out.exists() and any(args.out.iterdir()):
         ap.error(f"{args.out} is not empty")
     manifest = json.loads((REPO / "data/manifest.json").read_text(encoding="utf-8"))

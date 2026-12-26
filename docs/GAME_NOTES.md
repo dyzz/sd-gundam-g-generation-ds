@@ -41,7 +41,9 @@ compressed tile text, session-number chrome).
   setter now ignores only a slot-16 CID 43 write when Kamille is already the earned normal
   Hyper CID 44 (unearned CID 43, true-Hyper CID 45, and the unavailable branch are unchanged),
   while `_STGSP7S.bin` corrects Jerid's lone baseline typo CID 82→84 and preserves the earned
-  Turn-X CID 85 branch selected by flag `0x4F`.
+  Turn-X CID 85 branch selected by flag `0x4F`.  `_STGXXS.bin` (Special Exercise, route C) has the same
+  82 in its result table, but it is never applied: `Stage_ApplyResultToRoster` runs only for stages
+  below 100 (`Stage_IsSpecialStage`) or after a game clear, and this one is stage 110.
 * **索敵 (free battle)** both levels the roster and *gates* the SP-arc transitions
   (24a→SP1a, 24b→SP1b, SP2b→SP3b, SP3a→SP4a, SP3b→SP4b, SP2b→SP4b, 11SP→SP4s).
 * **二周目 / New Game+**: clear-count ≥1 unlocks route choices that a first playthrough

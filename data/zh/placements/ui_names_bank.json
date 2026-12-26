@@ -1,7 +1,7 @@
 {
- "_about": "Autoload string bank copied to RAM 0x02328720 at boot (3rd autoload payload), packed from offset 0. Only [0x02328720, 0x0232C800) survives the stage/work buffers, so `capacity` (0x40E0) caps `size`; `size` is the used length rounded up to a word. Above 0x02190000: never a unit/pilot name (deploy freeze), fine for weapon names, summaries and UI labels. Entries: offset(relative), decoded text, canonical payload; gaps between entries are zero bytes.",
+ "_about": "Autoload string bank copied to RAM 0x02328720 at boot (3rd autoload payload), packed from offset 0. The bank itself ends at 0x0232A980 (offset 0x2260), where the capture code starts, and leaves offsets 0x1AC4..0x1EC4 to the battle code (utils/extract/layout.py); `capacity` does not count the code blocks. Only [0x02328720, 0x0232C800) survives the stage/work buffers, so `capacity` (0x40E0) caps `size`; `size` is the used length rounded up to a word. Above 0x02190000: never a unit/pilot name (deploy freeze), fine for weapon names, summaries and UI labels. Entries: offset(relative), decoded text, canonical payload; gaps between entries are zero bytes.",
  "ram_base": "0x2328720",
- "size": "0x2440",
+ "size": "0x2240",
  "capacity": "0x40E0",
  "entries": [
   {
@@ -1348,82 +1348,82 @@
    "source": "hangar/part_names.json#39"
   },
   {
-   "offset": "0x2379",
+   "offset": "0x2179",
    "text": "帕尔杜斯3连装诱导弹",
    "payload_hex": "e1a9e191e26ce25404e4ace31ee44ee18ee1bd00"
   },
   {
-   "offset": "0x238E",
+   "offset": "0x218E",
    "text": "双联超高初速防盾炮",
    "payload_hex": "e5dee3bae378e1efe284e32de46be280e2ed00"
   },
   {
-   "offset": "0x23A2",
+   "offset": "0x21A2",
    "text": "光束炮",
    "payload_hex": "e1d2e32ae2ed00"
   },
   {
-   "offset": "0x23AA",
+   "offset": "0x21AA",
    "text": "狼牙棒型光束步枪",
    "payload_hex": "e4f1e2fee469e18ae1d2e32ae294e27300"
   },
   {
-   "offset": "0x23BC",
+   "offset": "0x21BC",
    "text": "狼牙棒",
    "payload_hex": "e4f1e2fee46900"
   },
   {
-   "offset": "0x23C4",
+   "offset": "0x21C4",
    "text": "有线钩爪臂",
    "payload_hex": "e4aae38fe4cae2fbe3d000"
   },
   {
-   "offset": "0x23D0",
+   "offset": "0x21D0",
    "text": "臂部光束枪",
    "payload_hex": "e3d0c7e1d2e32ae27300"
   },
   {
-   "offset": "0x23DB",
+   "offset": "0x21DB",
    "text": "机动兵装荚舱",
    "payload_hex": "e268e0f9c9e31ee3efe3df00"
   },
   {
-   "offset": "0x23E8",
+   "offset": "0x21E8",
    "text": "反射有线感应炮",
    "payload_hex": "e3fea8e4aae38fe102e0b5e2ed00"
   },
   {
-   "offset": "0x23F7",
+   "offset": "0x21F7",
    "text": "3连导弹荚舱",
    "payload_hex": "04e4ace18ee1bde3efe3df00"
   },
   {
-   "offset": "0x2404",
+   "offset": "0x2204",
    "text": "机关炮",
    "payload_hex": "e268e0c6e2ed00"
   },
   {
-   "offset": "0x240C",
+   "offset": "0x220C",
    "text": "有线感应炮",
    "payload_hex": "e4aae38fe102e0b5e2ed00"
   },
   {
-   "offset": "0x2418",
+   "offset": "0x2218",
    "text": "光束斩舰刀",
    "payload_hex": "e1d2e32ae253e3d9e3aa00"
   },
   {
-   "offset": "0x2424",
+   "offset": "0x2224",
    "text": "导弹荚舱",
    "payload_hex": "e18ee1bde3efe3df00"
   },
   {
-   "offset": "0x242D",
+   "offset": "0x222D",
    "text": "大型热能军刀",
    "payload_hex": "bae18ae2f6e3dee0d1e3aa00"
   },
   {
-   "offset": "0x2439",
+   "offset": "0x2239",
    "text": "浮游炮",
    "payload_hex": "e42ee2d3e2ed00"
   }

@@ -72,6 +72,8 @@
 #define I_NO 70 /* 未获得 */
 #define I_CHT 71 /* 金手指 */
 #define I_YES 72 /* 已获得 */
+#define I_C1 73 /* 该敌机不能捕获 */
+#define I_C2 74 /* 不能捕获：本关已达40台 */
 #ifdef NO_LABEL_TABLE                 /* saveslots.c: the table cheat.c defines */
 extern const u8* const volatile s_str[];
 #else
@@ -149,5 +151,7 @@ const u8* const volatile s_str[] = {
     (const u8*)0x0212BE12,
     (const u8*)0x0212BE19,
     (const u8*)0x0212BE20,
+    (const u8*)0x0212BEB3,
+    (const u8*)0x0212BEC1,
 };
 #endif

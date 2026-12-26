@@ -12,7 +12,7 @@
   "31e.bin": {"cap": 4096, "where": "read whole into 0x1000-byte stack buffers (BtlMsg_LoadRes_31E 0x02065750, BtlLine_Next)"},
   "31f.bin": {"cap": 6144, "where": "read whole to 0x02351590 (BtlScene_DamageNumber 0x02062D28); 0x02352D90 is used beside it"},
   "323.bin": {"cap": 16384, "where": "read whole to the work buffer (*0x021B1E20); the field work area starts at +0x4000 (Prof_DrawDetailFrame 0x0209DE34)"},
-  "324.bin": {"cap": 88472, "where": "character bios, read record by record; gate bio_load_buffer, en_bios"},
+  "324.bin": {"cap": 88528, "where": "character bios, read record by record; gate bio_load_buffer, en_bios"},
   "380.bin": {"cap": 16384, "where": "read whole to 0x06418000; g_AuxWorkBuf starts at 0x0641C000"},
   "421.bin": {"cap": 16384, "where": "read whole to 0x06418000; g_AuxWorkBuf starts at 0x0641C000"},
   "42b.bin": {"cap": 3908, "where": "no loader in the code refers to it"},
@@ -28,7 +28,7 @@
   "b39.bin": {"cap": 16384, "where": "read whole to the work buffer (*0x021B1E20); the field work area starts at +0x4000 (Prof_DrawDetailFrame 0x0209DE34)"},
   "b40.bin": {"cap": 16384, "where": "read whole to the work buffer + 0x20000 (BstgTree_InitSelectList 0x02052C34)"},
   "b74.bin": {"cap": 16384, "where": "read whole to the work buffer (*0x021B1E20); the field work area starts at +0x4000 (SndTestSE_InitObjsAndList 0x0209ACF0)"},
-  "c4b.bin": {"cap": 64716, "where": "unit bios, read record by record; gate bio_load_buffer, en_bios"},
+  "c4b.bin": {"cap": 64788, "where": "unit bios, read record by record; gate bio_load_buffer, en_bios"},
   "c4f.bin": {"cap": 1540, "where": "battle quotes, read record by record; gates bark_framing, en_barks"}
  }
 }

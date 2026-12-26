@@ -172,9 +172,39 @@
    "what": "金手指 我方无限行动: Unit_TeamEndAction's Unit_GetMapStat call -> cave"
   },
   {
+   "lo": "0x019842",
+   "hi": "0x019844",
+   "what": "原版修正: capture rate 10 shown as 10, not 0 (cmp r5, #10 -> #9)"
+  },
+  {
    "lo": "0x0198C4",
    "hi": "0x0198C8",
    "what": "金手指 捕获必定成功: MapS_CaptureExecute's Rand_Range(100) call -> cave"
+  },
+  {
+   "lo": "0x01C574",
+   "hi": "0x01C578",
+   "what": "原版修正: Unit_AnimSlideTeam's Unit_GetScatterOffsetX call -> pool A"
+  },
+  {
+   "lo": "0x01D77E",
+   "hi": "0x01D782",
+   "what": "捕获原因: MapCmdMenu_DrawList's BgMap_CopyRectAttr call -> pool A"
+  },
+  {
+   "lo": "0x01DBD0",
+   "hi": "0x01DBD4",
+   "what": "捕获原因: MapCmdMenu_Open's MapCmd_CanCapture call -> pool A"
+  },
+  {
+   "lo": "0x01DC90",
+   "hi": "0x01DC94",
+   "what": "捕获原因: MapCmdMenu_Open's MapCmd_CanCapture call -> pool A"
+  },
+  {
+   "lo": "0x01DEA0",
+   "hi": "0x01DEA4",
+   "what": "捕获原因: MapS_CmdMenu's MapCmd_Dispatch call -> pool A"
   },
   {
    "lo": "0x02A9CE",
@@ -315,6 +345,11 @@
    "lo": "0x02EE70",
    "hi": "0x02EE78",
    "what": "快进: EventCmd_Dispatch (native command 14:xx) -> cave"
+  },
+  {
+   "lo": "0x02FFA4",
+   "hi": "0x02FFA8",
+   "what": "原版修正: script 14:90's EvBtlCmd_SetSlotField call -> pool A"
   },
   {
    "lo": "0x0326A2",
@@ -537,6 +572,21 @@
    "what": "learn-level digits one cell left (BackStage panel ID COMMAND rows): 等级 9习得 instead of 等级 9得 (code_patches.json)"
   },
   {
+   "lo": "0x057C58",
+   "hi": "0x057C5C",
+   "what": "跳过战斗: the indirect attack's BtlScene_Run call -> pool A"
+  },
+  {
+   "lo": "0x057E66",
+   "hi": "0x057E6A",
+   "what": "跳过战斗: the indirect attack's per-target BtlScene_Run call -> pool A"
+  },
+  {
+   "lo": "0x058324",
+   "hi": "0x058328",
+   "what": "跳过战斗: the battle's BtlScene_Run call -> pool A"
+  },
+  {
    "lo": "0x059710",
    "hi": "0x059714",
    "what": "long-range result panel: 命中 / Hits label format S3 -> S2 (literal of BtlLongRangeResult_DrawPanel)"
@@ -545,6 +595,26 @@
    "lo": "0x05E428",
    "hi": "0x05E42C",
    "what": "金手指 经验值倍率 (battle): BtlSim_DistributeExp's Pilot_GetClass call -> cave"
+  },
+  {
+   "lo": "0x063C92",
+   "hi": "0x063C96",
+   "what": "跳过战斗: BtlS_WaitFrame's BtlDemo_CheckAbort call -> pool A"
+  },
+  {
+   "lo": "0x063F4A",
+   "hi": "0x063F4E",
+   "what": "跳过战斗: BtlScene_Run's BtlS_PlayResultAnim call -> pool A"
+  },
+  {
+   "lo": "0x063F64",
+   "hi": "0x063F68",
+   "what": "跳过战斗: BtlScene_Run's BtlS_PlayResultAnim call (last target) -> pool A"
+  },
+  {
+   "lo": "0x063F96",
+   "hi": "0x063F9A",
+   "what": "跳过战斗: BtlScene_Run's BtlBg_ClearState call -> pool A"
   },
   {
    "lo": "0x06516A",
@@ -725,6 +795,11 @@
    "lo": "0x086D04",
    "hi": "0x086D08",
    "what": "title: special mode and extras offered without a game clear (Save_IsCleared returns 1)"
+  },
+  {
+   "lo": "0x095FFA",
+   "hi": "0x095FFE",
+   "what": "原版修正: BtlCalc_HitModDiff's Pilot_GetAttackHitBonus call -> pool A"
   },
   {
    "lo": "0x098DC8",
