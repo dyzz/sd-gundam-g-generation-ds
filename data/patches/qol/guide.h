@@ -24,5 +24,7 @@ typedef struct {
     u32 progress, progressSize;
     u8 evMask[16];                      /* gallery bits the progress page counts */
     u32 nuke, nukeSize;                 /* nuke_fx.c, read by nuke.c (NUKE_HEAD_WORD) */
+    u32 icons, iconSize;               /* map_icons.c, read at field entry / restore */
 } Head;
+_Static_assert(sizeof(Head) == GUIDE_HEAD, "guide header size");
 #define HD ((const Head*)GUIDE_FILE_RAM)

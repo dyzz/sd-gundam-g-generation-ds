@@ -200,7 +200,7 @@ class SettingsGraphicsTest(unittest.TestCase):
         )
         self.assertIn("normal/high-speed", preserved)
 
-    def test_chinese_layout_adds_the_name_size_row(self):
+    def test_chinese_layout_adds_name_size_and_map_icons(self):
         for name in ("3e3", "3e4"):
             table = json.loads((GRAPHICS / f"{name}.json").read_text(encoding="utf-8"))
             before = json.dumps(table)
@@ -210,9 +210,34 @@ class SettingsGraphicsTest(unittest.TestCase):
         base = settings_graphics.chinese_layout(
             json.loads((GRAPHICS / "3e3.json").read_text(encoding="utf-8")))
         lines = [label["clear"]["y"] for label in base["transparent_labels"] if label["x"] == 8]
-        self.assertEqual(sorted(lines), [24, 40, 56, 72, 96, 112, 128, 144])
+        self.assertEqual(sorted(lines), list(range(24, 153, 16)))
         for label in base["transparent_labels"]:             # the text stays inside its own row
             self.assertLessEqual(label["y"] + 12, label["clear"]["y"] + label["clear"]["height"])
+
+    def test_map_icon_choices_share_the_settings_cursor_geometry(self):
+        def source(file):
+            return settings_graphics.chinese_layout(
+                json.loads((GRAPHICS / file).read_text(encoding="utf-8")))
+
+        labels = {v["id"]: v for v in source("3e3.json")["transparent_labels"]}
+        self.assertEqual(labels["map_icons"]["text"], "地图头像")
+        self.assertEqual(labels["map_icons"]["clear"]["y"], 11 * 8)
+        groups = {v["id"]: v for v in source("3e4.json")["button_groups"]}
+        for style, y in (("light", 2), ("dark", 10)):
+            values = groups[f"{style}_map_values"]
+            self.assertEqual(values["origins"], [{"x": 64, "y": 8 * y}])
+            self.assertEqual([(v["text"], v["dx"]) for v in values["buttons"]],
+                             [("原版", 0), ("新版", 14 * 8)])
+
+    def test_traditional_settings_have_both_map_icon_button_states(self):
+        for edition in ("zh-hant", "zh-hant-hk"):
+            folder = REPO / "data" / edition / "files" / "graphics"
+            entries = {v["key"]: v["text"] for f in ("3e3.json", "3e4.json")
+                       for v in json.loads((folder / f).read_text(encoding="utf-8"))["entries"]}
+            self.assertEqual(entries["chinese_layout.transparent_labels[id=map_icons].text"], "地圖頭像")
+            for style in ("light", "dark"):
+                group = f"chinese_layout.button_groups[id={style}_map_values]"
+                self.assertEqual([entries[f"{group}.buttons[{i}].text"] for i in (0, 1)], ["原版", "新版"])
 
     def test_button_keeps_the_whole_glyph_with_its_bottom_shadow(self):
         source = synthetic_resource(width=4, height=2, tile_capacity=16)

@@ -355,3 +355,21 @@ SPECIAL_TEAM_RECORD_HEADER_SIZE = 8  # 00 05 voiceset(u16) 00 06 cid(u16)
 SPECIAL_TEAM_PAGE_CONTROL = bytes.fromhex("00 03")
 SPECIAL_TEAM_CONTINUE = bytes.fromhex("00 03 00 02")
 SPECIAL_TEAM_FINAL = bytes.fromhex("00 03 00 01")
+
+# Tactical map. Mecha_GetIconId reads the sprite number from the master record.
+MAP_UNIT_COUNT = 676             # including the sentinel, records 610..630 are reserved
+MAP_ICON_FIELD = 8
+MAP_ICON_BASE = 0x14BD84
+MAP_ICON_STRIDE = 9 * 32         # 3 × 3 4bpp tiles
+MAP_ICON_COUNT = 250
+MAP_ICON_PALETTE = 0x15D6C4
+MAP_ICON_MARKS = 0x15D8C8        # 2, 3, acted
+MAP_ICON_RAM = 0x023A8000        # battle FX scratch during the field, above the cursor's HP bar pack
+MAP_ICON_END = NUKE_FX_RAM - 0x400  # the nuke palette is below the code
+MAP_ICON_HEAD_WORD = 14          # guide.bin final two header words, independent of the page and GP02
+MAP_ICON_ART_COUNT = 216
+MAP_ICON_X3 = 62                 # 1-based slot, master IDs 217..219
+MAP_ICON_RIDS = 4 + 64 * 2       # magic and RGB555 palette
+MAP_ICON_ART = MAP_ICON_RIDS + MAP_UNIT_COUNT
+MAP_ICON_RECORD = 2 * 16 + MAP_ICON_STRIDE
+MAP_ICON_SIZE = MAP_ICON_ART + (MAP_ICON_ART_COUNT + 1) * MAP_ICON_RECORD  # last is X3 facing right

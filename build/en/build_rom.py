@@ -863,14 +863,17 @@ def place_names(arm9, blobs: dict[str, bytes], regions, low: set[str]):
 def restore_jp_plate(arm9) -> None:
     """The Chinese editions widen the story dialogue's speaker plate for 12x12 names
     (data/patches/qol/nameplate.c); the English names keep the JP plate: put the JP bytes back
-    at every code patch marked "edition": "zh". The cave and its table stay, unreached."""
+    at every code patch marked "edition": "zh". The shared settings code reads the row
+    count from the A-button comparison: omit the name size and keep the map icons."""
     patches = json.loads((REPO / "data/patches/code_patches.json").read_text(encoding="utf-8"))
-    marked = [p for p in patches["entries"] if p.get("edition") == "zh"]
+    marked = [p for p in patches["entries"] if p.get("edition") == "zh" or "en_hex" in p]
     assert marked
     for p in marked:
         off, old, new = int(p["file_offset"], 16), bytes.fromhex(p["old_hex"]), bytes.fromhex(p["new_hex"])
         assert bytes(arm9.b[off:off + len(new)]) == new, p["file_offset"]
-        arm9.b[off:off + len(old)] = old
+        english = bytes.fromhex(p["en_hex"]) if "en_hex" in p else old
+        assert len(english) == len(new)
+        arm9.b[off:off + len(new)] = english
 
 
 def restore_jp_talk_origins(arm9, jp_arm9: bytes) -> None:

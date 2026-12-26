@@ -1202,122 +1202,111 @@
   {
    "file_offset": "0x50788",
    "old_hex": "00f0f2fd",
-   "new_hex": "00f042f9",
-   "what": "設定姓名大小: BstgConfig_InitBg call -> Set_InitBg 0x02050A10",
-   "why": "設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker plate in 12 px or as the JP one (nameplate.c), kept in the system record's byte 0x0227E2D5. data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. Notes the value on entry.",
-   "edition": "zh"
+   "new_hex": "00f040f9",
+   "what": "設定: BstgConfig_InitBg call -> Set_InitBg 0x02050A0C",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. Notes the value on entry."
   },
   {
    "file_offset": "0x50806",
    "old_hex": "10f0a9fa",
    "new_hex": "00f091f9",
-   "what": "設定姓名大小: B's last restore, Config_SetOwnBattleAnim call -> Set_Cancel 0x02050B2C",
-   "why": "設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker plate in 12 px or as the JP one (nameplate.c), kept in the system record's byte 0x0227E2D5. data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. Gives back the value on entry too; takes the work in r0 (0x50804).",
-   "edition": "zh"
+   "what": "設定: B's last restore, Config_SetOwnBattleAnim call -> Set_Cancel 0x02050B2C",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. Gives back the value on entry too; takes the work in r0 (0x50804)."
   },
   {
    "file_offset": "0x5078E",
    "old_hex": "00f0cdfc",
    "new_hex": "00f01bf9",
-   "what": "設定姓名大小: BstgConfig_DrawValues call -> Set_DrawValues 0x020509C8",
-   "why": "設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker plate in 12 px or as the JP one (nameplate.c), kept in the system record's byte 0x0227E2D5. data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. The table-driven copy of the replaced function.",
-   "edition": "zh"
+   "what": "設定: BstgConfig_DrawValues call -> Set_DrawValues 0x020509C8",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. The table-driven copy of the replaced function."
   },
   {
    "file_offset": "0x508DA",
    "old_hex": "00f027fc",
    "new_hex": "00f075f8",
-   "what": "設定姓名大小: BstgConfig_DrawValues call -> Set_DrawValues 0x020509C8",
-   "why": "設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker plate in 12 px or as the JP one (nameplate.c), kept in the system record's byte 0x0227E2D5. data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. The table-driven copy of the replaced function.",
-   "edition": "zh"
+   "what": "設定: BstgConfig_DrawValues call -> Set_DrawValues 0x020509C8",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. The table-driven copy of the replaced function."
   },
   {
    "file_offset": "0x50794",
    "old_hex": "00f0faf9",
    "new_hex": "00f046f9",
-   "what": "設定姓名大小: BstgConfig_DrawRowCursor call -> Set_DrawRowCursor 0x02050A24",
-   "why": "設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker plate in 12 px or as the JP one (nameplate.c), kept in the system record's byte 0x0227E2D5. data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. The table-driven copy of the replaced function.",
-   "edition": "zh"
+   "what": "設定: BstgConfig_DrawRowCursor call -> Set_DrawRowCursor 0x02050A24",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. The table-driven copy of the replaced function."
   },
   {
    "file_offset": "0x508E0",
    "old_hex": "00f054f9",
    "new_hex": "00f0a0f8",
-   "what": "設定姓名大小: BstgConfig_DrawRowCursor call -> Set_DrawRowCursor 0x02050A24",
-   "why": "設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker plate in 12 px or as the JP one (nameplate.c), kept in the system record's byte 0x0227E2D5. data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. The table-driven copy of the replaced function.",
-   "edition": "zh"
+   "what": "設定: BstgConfig_DrawRowCursor call -> Set_DrawRowCursor 0x02050A24",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. The table-driven copy of the replaced function."
   },
   {
    "file_offset": "0x508FA",
    "old_hex": "00f047f9",
    "new_hex": "00f093f8",
-   "what": "設定姓名大小: BstgConfig_DrawRowCursor call -> Set_DrawRowCursor 0x02050A24",
-   "why": "設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker plate in 12 px or as the JP one (nameplate.c), kept in the system record's byte 0x0227E2D5. data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. The table-driven copy of the replaced function.",
-   "edition": "zh"
+   "what": "設定: BstgConfig_DrawRowCursor call -> Set_DrawRowCursor 0x02050A24",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. The table-driven copy of the replaced function."
   },
   {
    "file_offset": "0x5081A",
    "old_hex": "00f0d5f8",
-   "new_hex": "00f05df9",
-   "what": "設定姓名大小: BstgConfig_ChangeValue call -> Set_ChangeValue 0x02050AD8",
-   "why": "設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker plate in 12 px or as the JP one (nameplate.c), kept in the system record's byte 0x0227E2D5. data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. The table-driven copy of the replaced function.",
-   "edition": "zh"
+   "new_hex": "00f051f9",
+   "what": "設定: BstgConfig_ChangeValue call -> Set_ChangeValue 0x02050AC0",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. The table-driven copy of the replaced function."
   },
   {
    "file_offset": "0x5086A",
    "old_hex": "00f0adf8",
-   "new_hex": "00f035f9",
-   "what": "設定姓名大小: BstgConfig_ChangeValue call -> Set_ChangeValue 0x02050AD8",
-   "why": "設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker plate in 12 px or as the JP one (nameplate.c), kept in the system record's byte 0x0227E2D5. data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. The table-driven copy of the replaced function.",
-   "edition": "zh"
+   "new_hex": "00f029f9",
+   "what": "設定: BstgConfig_ChangeValue call -> Set_ChangeValue 0x02050AC0",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. The table-driven copy of the replaced function."
   },
   {
    "file_offset": "0x50804",
    "old_hex": "007b",
    "new_hex": "c046",
-   "what": "設定姓名大小: the load of the saved own-battles value left to Set_Cancel (nop)",
-   "why": "設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker plate in 12 px or as the JP one (nameplate.c), kept in the system record's byte 0x0227E2D5. data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. ",
-   "edition": "zh"
+   "what": "設定: the load of the saved own-battles value left to Set_Cancel (nop)",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. "
   },
   {
    "file_offset": "0x5082E",
    "old_hex": "0729",
-   "new_hex": "0829",
-   "what": "設定姓名大小: A on row 8 decides",
-   "why": "設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker plate in 12 px or as the JP one (nameplate.c), kept in the system record's byte 0x0227E2D5. data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. BstgConfig_Main: 決定 is row 8, not 7. ",
-   "edition": "zh"
+   "new_hex": "0929",
+   "what": "設定: A on row 9 decides",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. BstgConfig_Main: 決定 is row 9 in Chinese, 8 in English. ",
+   "en_hex": "0829"
   },
   {
    "file_offset": "0x5083C",
    "old_hex": "0729",
-   "new_hex": "0829",
-   "what": "設定姓名大小: A wraps after row 8",
-   "why": "設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker plate in 12 px or as the JP one (nameplate.c), kept in the system record's byte 0x0227E2D5. data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. BstgConfig_Main: 決定 is row 8, not 7. ",
-   "edition": "zh"
+   "new_hex": "0929",
+   "what": "設定: A wraps after row 9",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. BstgConfig_Main: 決定 is row 9 in Chinese, 8 in English. ",
+   "en_hex": "0829"
   },
   {
    "file_offset": "0x5089C",
    "old_hex": "0720",
-   "new_hex": "0820",
-   "what": "設定姓名大小: up from the first row goes to row 8",
-   "why": "設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker plate in 12 px or as the JP one (nameplate.c), kept in the system record's byte 0x0227E2D5. data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. BstgConfig_Main: 決定 is row 8, not 7. ",
-   "edition": "zh"
+   "new_hex": "0920",
+   "what": "設定: up from the first row goes to row 9",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. BstgConfig_Main: 決定 is row 9 in Chinese, 8 in English. ",
+   "en_hex": "0820"
   },
   {
    "file_offset": "0x508AE",
    "old_hex": "0729",
-   "new_hex": "0829",
-   "what": "設定姓名大小: down wraps after row 8",
-   "why": "設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker plate in 12 px or as the JP one (nameplate.c), kept in the system record's byte 0x0227E2D5. data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. BstgConfig_Main: 決定 is row 8, not 7. ",
-   "edition": "zh"
+   "new_hex": "0929",
+   "what": "設定: down wraps after row 9",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. BstgConfig_Main: 決定 is row 9 in Chinese, 8 in English. ",
+   "en_hex": "0829"
   },
   {
    "file_offset": "0x509C8",
-   "old_hex": "10b50c1c0078062800d9d7e000187844008900040014784400470f003d007f00bd00fb002901670110f01cfa0119002901db032903dd84204df03cffbee0211d40180421b1f726fc081c10f0c1f991204df030ffb2e010f0fff9011c012907d10020c043844203d184204df023ffa5e0002905d1012c03d184204df01bff9de0201d08180421b1f705fc081c10f09af991204df00fff91e010f0c4f9002801d1012000e00020012805d1012c03d184204df000ff82e0002807d10021c9438c4203d184204df0f6fe78e010f075f991204df0f0fe72e010f09ff9002801d1012000e00020012805d1012c03d184204df0e1fe63e0002807d10021c9438c4203d184204df0d7fe59e010f050f991204df0d1fe53e010f074f90119002901db022903dd84204df0c6fe48e0e11c40180321b1f7b0fb081c10f033f991204df0bafe3ce010f04bf9002801d1012000e00020012805d1012c03d184204df0abfe2de0002807d10021c9438c4203d184204df0a1fe23e010f008f991204df09bfe1de010f038f9002801d1012000e00020012805d1012c03d184204df08cfe0ee0002807d10021c9438c4203d184204df082fe04e010f0eff891204df07cfe10bc08bc18470000f0b583b00178072900d9b4e249187944098909040914794408471100ad005301ff01a90247031904c5046824c1784a1e30235a43eb498c540021c278541e5c43e94a1155c278541e5c43e84a1153e849c278551e5d434c5be64a14404c53c278551e5d434c5be44a14404c53e349c078401e58430c1810f013f940001430c00060811820a08103200090082001900220",
-   "new_hex": "f0b581b000240e4d2600a819210000f0b3f80c36602ef8d1182415200090094d0226009f280021003a003300f1f700fe7f1c182ff6d1641c1e2cf2d101b0f0bdbc0b050200e0000680b503490978417100f0aafc80bdc046d5e22702f0b585b0c6780078082814d20c21414325484418200000f0abf805000e21200000f07cf8a0796843e1794018c500e77a207ac0001ae00396182415200490194d0426b820029026200190049f280021003a003300f1f7befd7f1c182ff6d1641c1e2cf2d1a820039e029d019f302171430e4a51180a001e3a002313700a001f3a17700a00223a13800a00243a10800800263805802c390888054a02400a8005b0f0bdc04600e00006bc0b0502b4bb1b02ffaf000070b50678072e22d80d000c20704310490c18200000f052f801008420491914d46279914211d2012e03d1491c0320084008e00120b040d422104202d04842484100e008002168087091204df0abfe70bdbc0b050280b54179024a1170007b10f011f980bdd5e22702f0b585b00391050000f024f804006a7aeb79287aaf79049769790226794300af43c720270398074309483900f1f706feaa7ae879297aab7900ad4ac504994c43e11923180248f1f7f9fd05b0f0bdc04600e00006016809780079032807d0022806d0012807d1491e032008407047491e48424841704708007047d4d4dccc27020004021403000868ddcc27020104021405101268decc27020202041707020a69d5e227020302041709040c69dfcc2702020204170c020a69e1cc2702000304130e060e69e4cc27020202041710020a69e2cc27020202041712020a69",
-   "what": "設定姓名大小: the screen's rows, Set_DrawValues (0x020509C8), Set_InitBg (0x02050A10), Set_DrawRowCursor (0x02050A24), Set_ChangeValue (0x02050AD8), Set_Cancel (0x02050B2C)",
-   "why": "設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker plate in 12 px or as the JP one (nameplate.c), kept in the system record's byte 0x0227E2D5. data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. Linked over BstgConfig_ChangeValue, BstgConfig_DrawRowCursor and BstgConfig_DrawValues, whose only callers now call these.",
-   "edition": "zh"
+   "old_hex": "10b50c1c0078062800d9d7e000187844008900040014784400470f003d007f00bd00fb002901670110f01cfa0119002901db032903dd84204df03cffbee0211d40180421b1f726fc081c10f0c1f991204df030ffb2e010f0fff9011c012907d10020c043844203d184204df023ffa5e0002905d1012c03d184204df01bff9de0201d08180421b1f705fc081c10f09af991204df00fff91e010f0c4f9002801d1012000e00020012805d1012c03d184204df000ff82e0002807d10021c9438c4203d184204df0f6fe78e010f075f991204df0f0fe72e010f09ff9002801d1012000e00020012805d1012c03d184204df0e1fe63e0002807d10021c9438c4203d184204df0d7fe59e010f050f991204df0d1fe53e010f074f90119002901db022903dd84204df0c6fe48e0e11c40180321b1f7b0fb081c10f033f991204df0bafe3ce010f04bf9002801d1012000e00020012805d1012c03d184204df0abfe2de0002807d10021c9438c4203d184204df0a1fe23e010f008f991204df09bfe1de010f038f9002801d1012000e00020012805d1012c03d184204df08cfe0ee0002807d10021c9438c4203d184204df082fe04e010f0eff891204df07cfe10bc08bc18470000f0b583b00178072900d9b4e249187944098909040914794408471100ad005301ff01a90247031904c5046824c1784a1e30235a43eb498c540021c278541e5c43e94a1155c278541e5c43e84a1153e849c278551e5d434c5be64a14404c53c278551e5d434c5be44a14404c53e349c078401e58430c1810f013f940001430c00060811820a081032000900820019002200290db482e2100221423f1f7a9fd10f0fff8041c10f0fcf8031c03200090022001900290d24861002e3108225b001433f1f796fd57e26824c1784a1e30235a43c4498c540021c278541e5c43c24a1155c278541e5c43c14a1153c149c278551e5d434c5bbf4a14404c53c278551e5d434c5bbd4a14404c53bc49c078401e58430c1810f0bff8bb49085c40001430c00060812820a081052000900820019002200290b3482e2110221423f1f759fd10f0a9f8041c10f0a6f8031c05200090022001900290aa48ab4d295d49002e311222eb5c5b001433f1f743fd04e26924c1784a1e30235a439b498c540021c278541e5c43994a1155c278541e5c43974a11539749c278551e5d434c5b964a14404c53c278551e5d434c5b934a14404c539349c078401e58430c1810f052f8002801d0b82000e0d82060813820a08107200090082001900222029289482e211723f1f707fd10f03df8002801d0172400e01b2410f036f8002801d0202100e024210720009004200190022002907d480e310a22231cf1f7edfcaee16924c1784a1e30235a4370498c540021c278541e5c436e4a1155c278541e5c436c4a11536c49c278551e5d434c5b6b4a14404c53c278551e5d434c5b684a14404c536849c078401e58430c180ff0f6ff002801d0b82000e0d82060815020a0810a20009008200190022202925e482e211723f1f7b1fc0ff0e1ff002801d0172400e01b240ff0daff002801d0202100e024210a220092042001900220029052480e31231cf1f798fc59e16924c1784a1e30235a4345498c540021c278541e5c43434a1155c278541e5c43424a11534249c278551e5d434c5b404a14404c53c278551e5d434c5b3e4a14404c533d49c078401e58430c180ff095ff80001330c00060816820a0810d2000900c2001900220029035482e2106221323f1f75dfc0ff081ff041c0ff07eff031c0d20009004200190022002902c48a1002e310e229b001333f1f749fc0ae16924c1784a1e30235a431e498c540021c278541e5c431c4a1155c278541e5c431a4a11531a49c278551e5d434c5b194a14404c53c278551e5d434c5b164a14404c531649c078401e58430c180ff034ff002801d0b82000e0d82060818020a0811020009008200190022202920c482e211723f1f70dfc0ff01fff002814d0172413e0c046c5bb1b02c6bb1b02c2bb1b02b8bb1b02ffbfffffffefffffb4bb1b0200e000066c7e17021b240ff005ff002801d0202100e0242110200090042001900220029056480e310a22231cf1f7e0fba1e06924c1784a1e30235a4351498c540021c278541e5c434f4a1155c278541e5c434e4a11534e49c278551e5d434c5b4c4a14404c53c278551e5d434c5b4a4a14404c534949c078401e58430c180ff0d7fe002801d0b82000e0d82060819020a08112200090082001900222029238482e211723f1f7a4fb0ff0c2fe002801d0172400e01b240ff0bbfe002801d0202100e024211220009004200190022002902b480e310a22231cf1f78afb4be02624c1784a1e30235a4326498c540025c1784a1e5a4324498d54c1784a1e5a4323498d522349c278561e5e438c5b214a14408c53c278561e5e438c5b1f4a14408c531e49c078401e58430918b8204881a8208881134c152604271be0201c291c18310904090c321c3b1cf1f790fa201c291c18310904090c16223b1cf1f787fa201c291c18310904090c17223b1cf1f77efa6d1c062de1db03b0f0bc08bc1847c04600e00006c5bb1b02c6bb1b02c2bb1b02b8bb1b02ffbfffffffefffffb4bb1b02f0b583b0041c0320009008200190022002908a48202100221423f1f719fb0ff06ffe051c0ff06cfe031c0320009002200190029081486900203108225b001433f1f706fb0520009008200190022002907a48202110221423f1f7fafa0ff04afe051c0ff047fe061c052000900220019002907248724b595d4900203112229b5d5b001433f1f7e4fa072000900820019002220292694820211723f1f7d9fa0ff00ffe002801d0172500e01b250ff008fe002801d0202100e024210720009004200190022002905d480a222b1cf1f7c0fa0a2000900820019002220292574820211723f1f7b5fa0ff0e5fd002801d0172500e01b250ff0defd002801d0",
+   "new_hex": "f8b500260d4d0c2734000d480078844210d2032cb446604604d30948017808394842484178432818310000f0a7f80c35641ceae7022000f01bf9f8bd900c05022e08050280b504490a7842714978817000f0aafc80bdc046d5e2270270b5c678007821490a78904206d203280bd30a78083a5142514107e0042000f0f9f8b8202622a82116e000210c2251435043174a10184418200000f003f905000e21200000f06cf8a0796843e1794018c000e27a217ac900302373430d4ce3181c001e3c002525701c001f3c22701a00223a15801a00243a11801900263908802c3b188804490140198070bd2e080502900c0502b4bb1b02ffaf0000b0b50d00007817490a78904229d2032804d30a78083a5142514100e000210c2251435043104a10184418200000f0bcf801008420491912d4627991420fd22079022805d0012806d1491c0320084003e04842484100e008002168087091204df0adfeb0bd2e080502900c050280b54179034a117081785170007b10f00ff980bdd5e22702f0b58db00e00050000f08cf82a6837498a4246d10221002e07918c46664600d0042600210a22069209220392012205920e2204920b910890022954d009918142069800d003982a5ce879297aab79009101930799029109994b431b180598414004984143283122480a93f1f7e5fd0b99a879814211d20a980c910c180b9f022f08d0287a3a181a4821003300f1f712fd7f1cf4e70c99491ceae70999491c0898cae7e9790b9104006b7a2a7a6979a8790c9002274143009201910297202006430b4831001a000b9bf1f7b6fdaa7ae879297aab7900ad8ac50c994c43a11923180348f1f7a9fd0db0f0bdc046d6e2270200e00006f8b50400182515200090084e1e2d0cd0009f182f07d0300029003a002300f1f7cffc7f1cf5e76d1cf0e7f8bd00e00006016809780079032807d0022806d0012807d1491e032008407047491e48424841704708007047d4d4dccc27020004021403000868ddcc27020104021405101268decc27020202041707020a69d5e227020302041709040c69d6e22702030204170b020a69dfcc2702020204170d020a69e1cc2702000304130f060e69e4cc27020202041711020a69e2cc27020202041713020a69b0b592b0002001000200bff7e1ff1d480078012801d112b0b0bd02a801901a4801a9002440232200c6f762f9184802998142f0d1154b11989842ecd1154d0195109a114801a9c6f753f9286812498842e1d1124801888022114301804188114341802020009003200d4a40232100bcf777fd0094281d042321002200c5f75effc9e7c046d6e22702c4110502681201004744453200803a024d4932330a00000400000106f0b585b002920d0007005e20784331494618707a012101400491708804a900f043f9f4880390002832d0002c50d05920c00084424cd83000029900f069f90290a001254945183078c00010210140039844180026049f482e3ad0039831003a0000f0a4f93100029a00f07af9002108290bd00f220240a25c03061b0fe35c1b029a186a52891c000af1e76d18761ce2e712480078012808d111480088000604d5104800681049884212d038002900029abff792fd680e02280ad8202000906001054942180920430103202900bcf7e2fc05b0f0bd90f4280200000106d6e227020a00000400803a024d493233f0b587b003920c0006005e2070432e494518687a012738400690688806a900f0cdf80590002845d0039e28482018c10a032900d30227400a0290072800d200272800310000f0eef80490092e00d0029f2878c000102103910840059909180197380000f055f9802000272100002802d080c1401efae70698029008253e00482e16d005983100029a00f01af93100049a00f0f0f8172eac46614600d839002f2e039a00d80a0091006050241d761ce6e7019807e030002100039abff717fd3000c0f768f807b0f0bd90f4280200e0bff9f0b587b014000e00070001200840069006a9380000f06af800280dd00500304805942418610a03298c46604600d30320022908d8290007e0380031002200bff733fc700849e02749019000f0f9f8802000260599002802d040c1401efae706980490600a03900f270296482e34d028003100049a00f0bcf8039903290ed3029a11001f2a09d803093840285c164c205c90400143121d1800f3e70800102271079446614600d57021172e01d8002300e008232f2e00d81a009200059b9a18b300d218535804041c43545051180a6a000c10430862761cc8e7019807b0f0bdc0460000c0f9ce110502de110502b0b50200134803780020012b21d0124b1b881b061dd5114b1c68114dac4218d19408a82c15d89a188423d25c002a10d0d82a0ed83e2a07d10868002803d000200860d92200e03e2205208001504305494018b0bdd6e227020a00000400803a024d493233e8813a02f8b506220a400124022a10d10c2285560b22865609070cd44178c90707d1007a012804d130002900c0f7a0fa04002000f8bd00242700032ff9d0300029003a00c0f7dafa002800d0641c7f1cf3e7d4d4f0b507291edc012314009c43022c19d18900520151180c4a895800220f2402251f2a0fd80e00d640264009d0052e9c46664600d02e00964027009740b8433043121dede7f0bdc04688d815022030002a18d08a008018c9100c4a51568900405810210200ca41424009491140090a0822d04148400109074a0a4000010649014088187047890040587047c0461e12050200ff00ff0f0f0f0ff0f0f0f010b54001064a80180122064b102a06d08c5c6400e45a0480801c521cf6e710bd0202000504803a0267756964652e62696e000001101215180f1c1f24292d31373b3e0001010203030303040404040d0505060202030304040405050602070707080807030503090404020a0a0a0b0a0b02030c0c0d0c02030c0d05030e0e0e0f0f0f1000f01000f01000f0d4",
+   "what": "設定: the screen's rows, Set_DrawValues (0x020509C8), Set_InitBg (0x02050A0C), Set_DrawRowCursor (0x02050A24), Set_ChangeValue (0x02050AC0), Set_Cancel (0x02050B2C), Icon_Load (0x02050CFC), Icon_Field (0x02050DA0), Icon_Obj (0x02050E8C), Icon_Actor (0x02050F5C)",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. Linked over BstgConfig_ChangeValue, BstgConfig_DrawRowCursor and BstgConfig_DrawValues, whose only callers now call these."
   },
   {
    "file_offset": "0x57C58",
@@ -1423,6 +1412,111 @@
    "new_hex": "092d",
    "what": "原版修正: capture rate 10 shown as 10, not 0 (cmp r5, #10 -> #9)",
    "why": "Capture_ShowRate drew the tens digit above 10 only. User request 2026-12-26 「全部开工」. All editions."
+  },
+  {
+   "file_offset": "0x29CE6",
+   "old_hex": "e6f7f1ff",
+   "new_hex": "27f009f8",
+   "what": "地图头像: Icon_Load 0x02050CFC",
+   "why": "地图头像: map_icons.c (the former settings code area). 24px artwork keyed by master ID, facing by army, grey by acted status. Disabled calls follow the original field path."
+  },
+  {
+   "file_offset": "0x29E20",
+   "old_hex": "e6f754ff",
+   "new_hex": "26f06cff",
+   "what": "地图头像: Icon_Load 0x02050CFC",
+   "why": "地图头像: map_icons.c (the former settings code area). 24px artwork keyed by master ID, facing by army, grey by acted status. Disabled calls follow the original field path."
+  },
+  {
+   "file_offset": "0x29346",
+   "old_hex": "e7f717fb",
+   "new_hex": "27f02bfd",
+   "what": "地图头像: Icon_Field 0x02050DA0",
+   "why": "地图头像: map_icons.c (the former settings code area). 24px artwork keyed by master ID, facing by army, grey by acted status. Disabled calls follow the original field path."
+  },
+  {
+   "file_offset": "0x10C38",
+   "old_hex": "fff79efe",
+   "new_hex": "40f0b2f8",
+   "what": "地图头像: Icon_Field 0x02050DA0",
+   "why": "地图头像: map_icons.c (the former settings code area). 24px artwork keyed by master ID, facing by army, grey by acted status. Disabled calls follow the original field path."
+  },
+  {
+   "file_offset": "0x178A4",
+   "old_hex": "f9f768f8",
+   "new_hex": "39f0f2fa",
+   "what": "地图头像: Icon_Obj 0x02050E8C",
+   "why": "地图头像: map_icons.c (the former settings code area). 24px artwork keyed by master ID, facing by army, grey by acted status. Disabled calls follow the original field path."
+  },
+  {
+   "file_offset": "0x1C5C8",
+   "old_hex": "f4f7d6f9",
+   "new_hex": "34f060fc",
+   "what": "地图头像: Icon_Obj 0x02050E8C",
+   "why": "地图头像: map_icons.c (the former settings code area). 24px artwork keyed by master ID, facing by army, grey by acted status. Disabled calls follow the original field path."
+  },
+  {
+   "file_offset": "0x1C71A",
+   "old_hex": "f4f72df9",
+   "new_hex": "34f0b7fb",
+   "what": "地图头像: Icon_Obj 0x02050E8C",
+   "why": "地图头像: map_icons.c (the former settings code area). 24px artwork keyed by master ID, facing by army, grey by acted status. Disabled calls follow the original field path."
+  },
+  {
+   "file_offset": "0x2934A",
+   "old_hex": "2806",
+   "new_hex": "1ae0",
+   "what": "地图头像: Icon_Field also uploads the tile buffer, branch to 0x29382",
+   "why": "地图头像: map_icons.c (the former settings code area). 24px artwork keyed by master ID, facing by army, grey by acted status. Disabled calls follow the original field path."
+  },
+  {
+   "file_offset": "0x178A8",
+   "old_hex": "0498f9f7b9fb",
+   "new_hex": "c046c046c046",
+   "what": "地图头像: Icon_Obj returns the palette directly",
+   "why": "地图头像: map_icons.c (the former settings code area). 24px artwork keyed by master ID, facing by army, grey by acted status. Disabled calls follow the original field path."
+  },
+  {
+   "file_offset": "0x1C5CC",
+   "old_hex": "301cf4f727fd",
+   "new_hex": "c046c046c046",
+   "what": "地图头像: Icon_Obj returns the palette directly",
+   "why": "地图头像: map_icons.c (the former settings code area). 24px artwork keyed by master ID, facing by army, grey by acted status. Disabled calls follow the original field path."
+  },
+  {
+   "file_offset": "0x1C71E",
+   "old_hex": "201cf4f77efc",
+   "new_hex": "c046c046c046",
+   "what": "地图头像: Icon_Obj returns the palette directly",
+   "why": "地图头像: map_icons.c (the former settings code area). 24px artwork keyed by master ID, facing by army, grey by acted status. Disabled calls follow the original field path."
+  },
+  {
+   "file_offset": "0x5079E",
+   "old_hex": "895c",
+   "new_hex": "8178",
+   "what": "設定: read back saved map style (ldrb r1, [r0,#2]) at entry",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. "
+  },
+  {
+   "file_offset": "0x508EC",
+   "old_hex": "405c",
+   "new_hex": "a078",
+   "what": "設定: keep saved map style (ldrb r0, [r4,#2]) on focus change",
+   "why": "設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at 0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. "
+  },
+  {
+   "file_offset": "0x2D1C4",
+   "old_hex": "e3f71efb",
+   "new_hex": "23f0cafe",
+   "what": "地图头像: Icon_Actor 0x02050F5C",
+   "why": "地图头像: map_icons.c (the former settings code area). 24px artwork keyed by master ID, facing by army, grey by acted status. Disabled calls follow the original field path."
+  },
+  {
+   "file_offset": "0x2D1C8",
+   "old_hex": "e803000c",
+   "new_hex": "c046c046",
+   "what": "地图头像: Icon_Actor returns the palette directly",
+   "why": "地图头像: map_icons.c (the former settings code area). 24px artwork keyed by master ID, facing by army, grey by acted status. Disabled calls follow the original field path."
   }
  ],
  "_paved_ref_allowlist": {

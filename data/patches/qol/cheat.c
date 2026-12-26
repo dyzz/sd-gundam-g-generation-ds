@@ -84,7 +84,7 @@ s32 Fast_IsRealFrame(void);                   /* fastforward.c */
 
 #define CHEAT ((volatile u8*)0x0227E2C8)
 enum { C_SUPPLY, C_PARTS, C_SP, C_ACTIONS, C_EXP, C_INCOME, C_CAPTURE, C_COUNT, C_GALLERY = C_COUNT, C_PBITS, C_NUKE = C_PBITS + 4 };
-/* CHEAT[13]: no cheat, the 設定 row 对话姓名 (settings.c NAME_SIZE)
+/* CHEAT[13..14]: settings.c, 对话姓名 and 地图头像
    C_PBITS..+3: one bit per page-3 row, set when the cheat (not the game) turned the row on */
 
 #define g_StoryFlags  ((volatile u8*)0x0227CDBC)    /* 256 bits, Flag_SetGlobal 0x0202D528 (story_flags.h) */

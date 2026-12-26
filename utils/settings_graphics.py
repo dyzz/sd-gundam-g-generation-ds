@@ -446,9 +446,8 @@ def _verify_preserved_regions(
 
 
 def chinese_layout(table: dict) -> dict:
-    """The table of the Chinese editions: their screen has one row more than the game's (对话姓名,
-    data/patches/qol/settings.c), given in the table's "chinese_layout" beside the original rows. English
-    keeps those and drops the block (build/en/image_text.py)."""
+    """Resolve the 3e3/3e4 settings with the speaker-size and map-icon rows.
+    The English adaptation omits speaker size in build/en/image_text.py."""
     extra = table.get("chinese_layout")
     if extra is None:
         return table

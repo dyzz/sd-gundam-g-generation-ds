@@ -150,6 +150,11 @@ Field_FrameEnd = 0x02029B49;
 Pilot_GetAttackHitBonus = 0x02098E55;
 Pilot_GetDerived = 0x0200F305;
 EvBtlCmd_SetSlotField = 0x0209563D;
+UnitPal_LoadMain4 = 0x02010CCD;
+Mecha_BuildIconSprite = 0x02010805;
+Unit_BuildIconTiles = 0x02010979;
+Unit_GetIconPalette = 0x02011021;
+Pal_LoadMainBg = 0x02016C39;
 ENTRY(Qol_Frame)
 SECTIONS {
   /* the dialogue log, linked into pool A (L.LOG_CODE_RAM); named first, so the cave's wildcards leave it alone */
@@ -158,9 +163,10 @@ SECTIONS {
      callers call these); its screen part rides in .guide */
   .savecore 0x02085AD8 : { KEEP(*saveslots.c.o(.text.Svc_ListFree .text.Svc_GetLatest .text.Svc_ReadCards))
                           *saveslots.c.o(.text.Svc_Scan .text.Svc_Logical .bss.svc_* .data.svc_* .rodata.svc_*) . = ALIGN(4); }
-  /* the 設定 screen's rows (Chinese editions), over the original functions 0x020509C8..0x02051370 (dead once their
+  /* the settings rows and tactical icons, over the original functions 0x020509C8..0x02051370 (dead once their
      callers call these) */
-  .settings 0x020509C8 : { KEEP(*settings.c.o(.text.Set_*)) *settings.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
+  .settings 0x020509C8 : { KEEP(*settings.c.o(.text.Set_*)) *settings.c.o(.text* .rodata* .data* .bss* COMMON)
+      KEEP(*map_icons.c.o(.text.Icon_*)) *map_icons.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
   /* battle.c, and two functions of cheat.c the cave has no room for (L.BATTLE_CODE_RAM, a hole of pool A's UI bank);
      capture.c (L.CAPTURE_CODE_RAM, pool A below the save slots' card drawing) */
   .capture 0x0232A980 : { KEEP(*capture.c.o(.text.Cap_*)) *capture.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }

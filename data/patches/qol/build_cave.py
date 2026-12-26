@@ -8,7 +8,7 @@ overridable with $LLVM_BIN / $LLD):
 
     python data/patches/qol/build_cave.py /path/to/jp-rom.nds
 
-settings.c (the 設定 screen's rows, Chinese editions) is linked over the original functions it replaces.
+settings.c and map_icons.c (the 設定 screen and tactical icons) are linked over the original functions they replace.
 
 Writes:
   * data/zh/placements/atlas_tail_labels.json: the page labels, one entry each with key "cheat_page"
@@ -44,7 +44,7 @@ CAVE_LO, CAVE_HI = L.QOL_CAVE
 CAVE = 0x02000000 + CAVE_LO
 
 SOURCES = ('cheat.c', 'fastforward.c', 'nameplate.c', 'chatlog.c', 'guide.c', 'guide_page.c', 'nuke.c', 'nuke_fx.c', 'saveslots.c',
-           'settings.c', 'battle.c', 'capture.c')
+           'settings.c', 'map_icons.c', 'battle.c', 'capture.c')
 
 LABELS = {
     'TITLE': '金手指',
@@ -207,15 +207,14 @@ PLATE_EDITS = [
 ]
 PLATE_SITES = {p[0] for p in PLATE + PLATE_EDITS}
 
-SET_WHY = ('設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker '
-           'plate in 12 px or as the JP one (nameplate.c), kept in the system record\'s byte 0x0227E2D5. '
-           'data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. ')
+SET_WHY = ('設定: 对话姓名 (Chinese speaker plate size at 0x0227E2D5), 地图头像 (new or original at '
+           '0x0227E2D6). Both are stored in the system record. See settings.c and map_icons.c. ')
 SET_CODE = (0x509C8, 0x51370)   # BstgConfig_ChangeValue, _DrawRowCursor, _DrawValues: dead once these calls are moved
 SETTINGS = [
-    (0x50788, 'Set_InitBg', '設定姓名大小: BstgConfig_InitBg call -> Set_InitBg', SET_WHY + 'Notes the value on entry.'),
-    (0x50806, 'Set_Cancel', "設定姓名大小: B's last restore, Config_SetOwnBattleAnim call -> Set_Cancel",
+    (0x50788, 'Set_InitBg', '設定: BstgConfig_InitBg call -> Set_InitBg', SET_WHY + 'Notes the value on entry.'),
+    (0x50806, 'Set_Cancel', "設定: B's last restore, Config_SetOwnBattleAnim call -> Set_Cancel",
      SET_WHY + 'Gives back the value on entry too; takes the work in r0 (0x50804).'),
-] + [(off, sym, f'設定姓名大小: {old} call -> {sym}', SET_WHY + 'The table-driven copy of the replaced function.')
+] + [(off, sym, f'設定: {old} call -> {sym}', SET_WHY + 'The table-driven copy of the replaced function.')
      for off, sym, old in ((0x5078E, 'Set_DrawValues', 'BstgConfig_DrawValues'),
                            (0x508DA, 'Set_DrawValues', 'BstgConfig_DrawValues'),
                            (0x50794, 'Set_DrawRowCursor', 'BstgConfig_DrawRowCursor'),
@@ -224,15 +223,31 @@ SETTINGS = [
                            (0x5081A, 'Set_ChangeValue', 'BstgConfig_ChangeValue'),
                            (0x5086A, 'Set_ChangeValue', 'BstgConfig_ChangeValue'))]
 TRAMPOLINES += SETTINGS
-SET_LAST = 'BstgConfig_Main: 決定 is row 8, not 7. '
+SET_LAST = 'BstgConfig_Main: 決定 is row 9 in Chinese, 8 in English. '
+SET_EN = {0x5082E: '0829', 0x5083C: '0829', 0x5089C: '0820', 0x508AE: '0829'}
 SET_EDITS = [
-    (0x50804, 'c046', '設定姓名大小: the load of the saved own-battles value left to Set_Cancel (nop)', SET_WHY),
-    (0x5082E, '0829', '設定姓名大小: A on row 8 decides', SET_WHY + SET_LAST),
-    (0x5083C, '0829', '設定姓名大小: A wraps after row 8', SET_WHY + SET_LAST),
-    (0x5089C, '0820', '設定姓名大小: up from the first row goes to row 8', SET_WHY + SET_LAST),
-    (0x508AE, '0829', '設定姓名大小: down wraps after row 8', SET_WHY + SET_LAST),
+    # The old nChoices table ends at row 7. All consumers now read the replacement rows directly.
+    (0x5079E, '8178', '設定: read back saved map style (ldrb r1, [r0,#2]) at entry', SET_WHY),
+    (0x508EC, 'a078', '設定: keep saved map style (ldrb r0, [r4,#2]) on focus change', SET_WHY),
+    (0x50804, 'c046', '設定: the load of the saved own-battles value left to Set_Cancel (nop)', SET_WHY),
+    (0x5082E, '0929', '設定: A on row 9 decides', SET_WHY + SET_LAST),
+    (0x5083C, '0929', '設定: A wraps after row 9', SET_WHY + SET_LAST),
+    (0x5089C, '0920', '設定: up from the first row goes to row 9', SET_WHY + SET_LAST),
+    (0x508AE, '0929', '設定: down wraps after row 9', SET_WHY + SET_LAST),
 ]
-SET_SITES = {p[0] for p in SETTINGS + SET_EDITS} | {SET_CODE[0]}
+ICON_WHY = ("地图头像: map_icons.c (the former settings code area). 24px artwork keyed by master ID, "
+            "facing by army, grey by acted status. Disabled calls follow the original field path.")
+ICON_HOOKS = [(off, name, '地图头像: ' + name, ICON_WHY) for name, sites in (
+    ('Icon_Load', (0x29CE6, 0x29E20)), ('Icon_Actor', (0x2D1C4,)), ('Icon_Field', (0x29346, 0x10C38)),
+    ('Icon_Obj', (0x178A4, 0x1C5C8, 0x1C71A))) for off in sites]
+TRAMPOLINES += ICON_HOOKS
+SET_EDITS += [
+    (0x2D1C8, 'c046c046', '地图头像: Icon_Actor returns the palette directly', ICON_WHY),
+    (0x2934A, '1ae0', '地图头像: Icon_Field also uploads the tile buffer, branch to 0x29382', ICON_WHY),
+    *((off, 'c046c046c046', '地图头像: Icon_Obj returns the palette directly', ICON_WHY)
+      for off in (0x178A8, 0x1C5CC, 0x1C71E)),
+]
+SET_SITES = {p[0] for p in SETTINGS + ICON_HOOKS + SET_EDITS} | {SET_CODE[0]}
 
 
 LOG_WHY = ('Dialogue log (user request 2026-12-17 「对白记录」, keys 「用 SELECT」): SELECT during a story message opens '
@@ -475,12 +490,14 @@ def compile_cave(tmp: Path, addrs: dict[str, int]) -> tuple[dict[str, bytes], di
     elf = tmp / 'qol.elf'
     rams = {k: getattr(L, k) for k in ('LOG_STATE_RAM', 'LOG_STATE_END', 'GUIDE_HEAD', 'GUIDE_WORK_RAM', 'GUIDE_FILE_RAM',
                                        'GUIDE_SAVE_RAM', 'GUIDE_STAGE_RAM', 'GUIDE_PROGRESS_RAM', 'NUKE_FX_RAM',
-                                       'NUKE_HEAD_WORD')}
+                                       'NUKE_HEAD_WORD', 'MAP_ICON_RAM', 'MAP_ICON_SIZE', 'MAP_ICON_MARKS', 'MAP_ICON_X3',
+                                       'MAP_ICON_ART_COUNT', 'MAP_UNIT_COUNT')}
     rams['GUIDE_PAGE_RAM'] = L.GUIDE_FILE_RAM + L.GUIDE_HEAD
     objs = []
     for src in SOURCES:
         objs.append(str(tmp / (src + '.o')))
-        subprocess.run([str(LLVM / 'clang'), '--target=thumbv5te-none-eabi', '-mcpu=arm946e-s', '-mthumb', '-Os',
+        subprocess.run([str(LLVM / 'clang'), '--target=thumbv5te-none-eabi', '-mcpu=arm946e-s', '-mthumb',
+                        '-Oz' if src in ('settings.c', 'map_icons.c') else '-Os',
                         *(f'-D{k}={v:#x}' for k, v in rams.items()),
                         '-ffreestanding', '-fno-builtin', '-nostdlib', '-ffunction-sections', '-fdata-sections',
                         '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-mno-unaligned-access', '-Wall',
@@ -507,7 +524,9 @@ def main() -> None:
         parts, syms = compile_cave(Path(t), addrs)
     settings = parts['settings']
     assert min(a for k, a in syms.items() if k.startswith('Set_')) == 0x02000000 + SET_CODE[0]
-    assert SET_CODE[0] + len(settings) <= SET_CODE[1], hex(len(settings))
+    # Keep the final block of the old DrawValues untouched. The JP instruction
+    # bytes at 0x5131A also form a pointer signature scanned by the event gate.
+    assert SET_CODE[0] + len(settings) <= 0x51318, hex(len(settings))
     body, log, resident, page, fx, core, sui = (parts[k] for k in ('text', 'chatlog', 'guide', 'guidepage', 'nukefx',
                                                                   'savecore', 'saveui'))
     sui_syms = {k: a for k, a in syms.items() if L.SAVE_UI_RAM <= a < L.SAVE_UI_END}
@@ -605,18 +624,21 @@ def main() -> None:
         entries.append(se)
     se['old_hex'] = jp[SET_CODE[0]:SET_CODE[0] + len(settings)].hex()
     se['new_hex'] = settings.hex()
-    se['what'] = '設定姓名大小: the screen\'s rows, ' + ', '.join(
-        f'{k} (0x{a:08X})' for k, a in sorted(syms.items(), key=lambda x: x[1]) if k.startswith('Set_'))
+    se['what'] = '設定: the screen\'s rows, ' + ', '.join(
+        f'{k} (0x{a:08X})' for k, a in sorted(syms.items(), key=lambda x: x[1]) if k.startswith(('Set_', 'Icon_')))
     se['why'] = SET_WHY + ('Linked over BstgConfig_ChangeValue, BstgConfig_DrawRowCursor and BstgConfig_DrawValues, whose '
                            'only callers now call these.')
     if SET_CODE[0] not in known:
         regions['regions'].append({'lo': f'0x{SET_CODE[0]:06X}', 'hi': f'0x{SET_CODE[1]:06X}',
-                                   'what': "設定姓名大小: the screen's rows (settings.c)"})
+                                   'what': "設定: the screen's rows (settings.c)"})
     for e in entries:                     # what the English build takes back
-        if int(e['file_offset'], 16) in PLATE_SITES | SET_SITES:
+        off = int(e['file_offset'], 16)
+        if off in PLATE_SITES:
             e['edition'] = 'zh'
-        elif int(e['file_offset'], 16) in LOG_SITES:
+        elif off in LOG_SITES | SET_SITES:
             e.pop('edition', None)
+        if off in SET_EN:
+            e['en_hex'] = SET_EN[off]
     ce = by_off.get(SAVE_CORE[0])
     if ce is None:
         ce = {'file_offset': f'0x{SAVE_CORE[0]:X}'}

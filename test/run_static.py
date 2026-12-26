@@ -34,6 +34,7 @@ in-game failure the gate protects against.
   map_command_menu_graphics  map command-menu label tiles differ from the JP-source rebuild
   code_image_parity           ANY unexplained arm9 byte change vs the JP source (combat!)
   unit_icon_bank_frozen       Turn A / unit thumbnails corrupted by misplaced text bytes
+  map_icons                   field icon bank, grey inks, selector and rendering hooks
   obj_run_slots               sprite leaks through 0x4000 slot runs (4a2 phase-banner sign, 489 band ends)
   dialogue_dict_frozen        the battle-entry freeze from a clobbered dialogue dictionary
   font_relocation             boot crash / unreadable text from a bad font relocation
@@ -1593,15 +1594,16 @@ def gate_map_command_menu_graphics(rep, ctx):
             "compressed bytes; parts and pointers byte-exact JP")
 
 
-# 設定's extra row 对话姓名 大 / 小 (data/patches/qol/settings.c): BstgConfig_Main's calls and row-count immediates
+# 設定's extra rows 对话姓名 and 地图头像 (data/patches/qol/settings.c): BstgConfig_Main's calls and row-count immediates
 SETTINGS_CODE = (0x509C8, 0x51370)
 SETTINGS_CALLS = {0x50788: "Set_InitBg", 0x50806: "Set_Cancel", 0x5078E: "Set_DrawValues", 0x508DA: "Set_DrawValues",
                   0x50794: "Set_DrawRowCursor", 0x508E0: "Set_DrawRowCursor", 0x508FA: "Set_DrawRowCursor",
                   0x5081A: "Set_ChangeValue", 0x5086A: "Set_ChangeValue"}
-SETTINGS_BYTES = {0x50804: "c046", 0x5082E: "0829", 0x5083C: "0829", 0x5089C: "0820", 0x508AE: "0829"}
-SETTINGS_ROWS = ("text_speed", "page_speed", "message_skip", "dialogue_name_size", "command_confirmation",
+SETTINGS_BYTES = {0x5079E: "8178", 0x508EC: "a078", 0x50804: "c046", 0x5082E: "0929",
+                  0x5083C: "0929", 0x5089C: "0920", 0x508AE: "0929"}
+SETTINGS_ROWS = ("text_speed", "page_speed", "message_skip", "dialogue_name_size", "map_icons", "command_confirmation",
                  "battle_instruction", "other_battle_animation", "own_battle_animation_new_game_plus")
-SETTINGS_NAME_SIZE = 0x0227E2D5
+SETTINGS_EXTRAS = {0x0227E2D5: "dialogue_name_size", 0x0227E2D6: "map_icons"}
 
 
 def _settings_row_problems(a9) -> list[str]:
@@ -1631,7 +1633,7 @@ def _settings_row_problems(a9) -> list[str]:
         addr, y = struct.unpack_from("<I", a9, at + 12 * i)[0], a9[at + 12 * i + 8]
         if y != label[name]:
             problems.append(f"{name}: values on map line {y}, label on {label[name]}")
-        if (addr == SETTINGS_NAME_SIZE) != (name == "dialogue_name_size"):
+        if SETTINGS_EXTRAS.get(addr) != (name if name in SETTINGS_EXTRAS.values() else None):
             problems.append(f"{name}: value at 0x{addr:08X}")
     return problems
 
@@ -1689,7 +1691,7 @@ def gate_settings_graphics(rep, ctx):
             "settings_graphics",
             True,
             "; ".join(facts)
-            + f"; {len(SETTINGS_ROWS)} rows drawn beside their labels, 对话姓名 among them",
+            + f"; {len(SETTINGS_ROWS)} rows drawn beside their labels, including 对话姓名 and 地图头像",
         )
 
 
@@ -1828,6 +1830,36 @@ def gate_unit_icon_bank_frozen(rep, ctx):
             f"{changed} unit-thumbnail byte(s) differ from JP; first in slot {slot + 1:03d}, "
             f"tile {tile}, tile-byte {tile_byte} @0x{off:X}: "
             f"jp={jp[rel]:02x} got={got[rel]:02x}")
+
+
+def gate_map_icons(rep, ctx):
+    """Optional field renderer. The original 4bpp thumbnails have their own independent gate."""
+    from utils import guide
+    from utils.extract import map_icons
+    problems = []
+    try:
+        bank = map_icons.from_guide(ctx["cand_file"](guide.FILE))
+        map_icons.validate(bank, ctx["jp_a9"])
+        if bank != (REPO / "data/patches/map_icons.bin").read_bytes():
+            problems.append("map icons differ from source")
+    except (KeyError, ValueError, struct.error) as exc:
+        problems.append(str(exc))
+    az = ctx["a9"]
+    calls = (0x29CE6, 0x29E20, 0x29346, 0x10C38, 0x178A4, 0x1C5C8, 0x1C71A, 0x2D1C4)
+    tails = (0x2934A, 0x178A8, 0x1C5CC, 0x1C71E, 0x2D1C8)
+    patches = {int(e["file_offset"], 16): e for e in json.loads(
+        (REPO / "data/patches/code_patches.json").read_text(encoding="utf-8"))["entries"]}
+    english = ctx.get("edition") == "en"
+    for off in (*calls, *tails, *SETTINGS_CALLS, *SETTINGS_BYTES, SETTINGS_CODE[0]):
+        entry = patches[off]
+        data = bytes.fromhex(entry.get("en_hex", entry["new_hex"]) if english else entry["new_hex"])
+        if az[off:off + len(data)] != data:
+            problems.append(f"icon or selector patch at 0x{off:X}")
+    last = 8 if english else 9
+    if any(az[p] != last for p in (0x5082E, 0x5083C, 0x5089C, 0x508AE)):
+        problems.append(f"confirm row is not {last}")
+    rep.add("map_icons", not problems, "; ".join(problems[:4]) if problems else
+            f"654 mecha, 216 icons + right X3, 63 visible inks, normal + acted, {last} settings rows")
 
 
 def gate_obj_run_slots(rep, ctx):
@@ -6831,6 +6863,7 @@ GATES = [
     gate_map_command_menu_graphics,
     gate_code_image_parity,
     gate_unit_icon_bank_frozen,
+    gate_map_icons,
     gate_obj_run_slots,
     gate_dialogue_dict_frozen,
     gate_font_relocation,
@@ -6904,7 +6937,7 @@ ENGLISH_GATES = {
     gate_ui_text_dispatch, gate_nameplate_render_path,
     gate_engine_a_clamp_scope, gate_assignment_id_tile_partition, gate_assignment_unit_name_tile_partition,
     gate_assignment_carrier_slot_frames, gate_ui_font_atlas_dispatch, gate_post_clear_pilot_cids,
-    gate_code_image_parity, gate_unit_icon_bank_frozen, gate_obj_run_slots, gate_dialogue_dict_frozen,
+    gate_code_image_parity, gate_unit_icon_bank_frozen, gate_map_icons, gate_obj_run_slots, gate_dialogue_dict_frozen,
     gate_font_relocation, gate_relocated_pointer_sanity, gate_charmap_font_consistency, gate_stage_header_alignment,
     gate_stage_file_structure, gate_stage_tables_frozen, gate_stage_script_integrity, gate_inline_dialogue_blocks,
     gate_event_lookup_table_frozen, gate_event_script_pointers, gate_battle_voice_structure, gate_bark_framing,
@@ -7246,6 +7279,8 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
                 ["unit_icon_bank_frozen"],
                 lambda c: mut_a9(c, UNIT_ICON_BANK_LO + 8,
                                  bytes([c["a9"][UNIT_ICON_BANK_LO + 8] ^ 0xE9])))
+    expect_fail("remove the map actor hook", ["map_icons"],
+                lambda c: mut_a9(c, 0x2D1C4, c["jp_a9"][0x2D1C4:0x2D1C8]))
     expect_fail("corrupt the stage-VM dispatch code",
                 ["stage_script_integrity", "code_image_parity"],
                 lambda c: mut_a9(c, VM_REGION[0] + 8, b"\x00\x00"))

@@ -3,7 +3,7 @@
 
     .venv/bin/python build/live_tests.py zh=zh.nds [tw=…] [hk=…] [en=…] [--results live.json] [--again]
 
-Every edition runs the boot test, the opening story, a battle cut-in and the start of the smoke stages
+Every edition runs the boot test, opening story, a battle cut-in, map settings and the smoke stages
 (TESTS). mds-runner advances frame by frame, so the results do not depend on the load of the machine.
 A ROM that passed keeps its result in --results until the ROM, the tests or the emulator change.
 Needs mds-runner: MDS_RUNNER_BIN, or ../sdgundam-melonds-runner/build/mds-runner. Exit 1 if a test
@@ -29,6 +29,7 @@ STAGE_SHARDS = 4
 TESTS = {
     **{f"stages {k}/{STAGE_SHARDS}": ("test_stage_start.py", "--shard", f"{k}/{STAGE_SHARDS}")
        for k in range(1, STAGE_SHARDS + 1)},
+    "map icons": ("test_map_icons.py",),
     "story": ("test_dialogue_grind.py",),
     "battle": ("test_combat_cutin.py",),
     "boot": ("test_boot_smoke.py",),
@@ -84,6 +85,8 @@ class Live:
     def _run(self, name: str, rom: Path, sha: str, test: str) -> str | None:
         log = self.logs / f"live-{name}-{test.replace(' ', '-').replace('/', 'of')}.log"
         script, *more = TESTS[test]
+        if script == "test_map_icons.py":
+            more.extend(["--out", str(log.with_suffix("").resolve())])
         env = {**os.environ, "SDGLIVE_BACKEND": "mds", "MDS_RUNNER_BIN": str(RUNNER), "PYTHONDONTWRITEBYTECODE": "1"}
         t0 = time.time()
         with log.open("w") as out:

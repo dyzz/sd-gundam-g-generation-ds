@@ -22,6 +22,11 @@
    "what": "金手指 GP02核弹可用: Unit_CanUseWeapon's Weapon_IsDisabled call -> pool A (nuke.c)"
   },
   {
+   "lo": "0x010C38",
+   "hi": "0x010C3C",
+   "what": "地图头像: Icon_Field"
+  },
+  {
    "lo": "0x012C4A",
    "hi": "0x012C50",
    "what": "background copy-helper trampoline (char-tile over-advance clamp; ghost-glyph fix)"
@@ -152,6 +157,16 @@
    "what": "攻略: MapSysMenu_Draw call -> pool A"
   },
   {
+   "lo": "0x0178A4",
+   "hi": "0x0178A8",
+   "what": "地图头像: Icon_Obj"
+  },
+  {
+   "lo": "0x0178A8",
+   "hi": "0x0178AE",
+   "what": "地图头像: Icon_Obj returns the palette directly"
+  },
+  {
    "lo": "0x0180E8",
    "hi": "0x0180EC",
    "what": "Stage_EndProc special-stage BL -> SX-1 guest-reset cave 0x0218F500 (特别演习 replay fix)"
@@ -187,6 +202,26 @@
    "what": "原版修正: Unit_AnimSlideTeam's Unit_GetScatterOffsetX call -> pool A"
   },
   {
+   "lo": "0x01C5C8",
+   "hi": "0x01C5CC",
+   "what": "地图头像: Icon_Obj"
+  },
+  {
+   "lo": "0x01C5CC",
+   "hi": "0x01C5D2",
+   "what": "地图头像: Icon_Obj returns the palette directly"
+  },
+  {
+   "lo": "0x01C71A",
+   "hi": "0x01C71E",
+   "what": "地图头像: Icon_Obj"
+  },
+  {
+   "lo": "0x01C71E",
+   "hi": "0x01C724",
+   "what": "地图头像: Icon_Obj returns the palette directly"
+  },
+  {
    "lo": "0x01D77E",
    "hi": "0x01D782",
    "what": "捕获原因: MapCmdMenu_DrawList's BgMap_CopyRectAttr call -> pool A"
@@ -205,6 +240,26 @@
    "lo": "0x01DEA0",
    "hi": "0x01DEA4",
    "what": "捕获原因: MapS_CmdMenu's MapCmd_Dispatch call -> pool A"
+  },
+  {
+   "lo": "0x029346",
+   "hi": "0x02934A",
+   "what": "地图头像: Icon_Field"
+  },
+  {
+   "lo": "0x02934A",
+   "hi": "0x02934C",
+   "what": "地图头像: Icon_Field also uploads the tile buffer, branch to 0x29382"
+  },
+  {
+   "lo": "0x029CE6",
+   "hi": "0x029CEA",
+   "what": "地图头像: Icon_Load"
+  },
+  {
+   "lo": "0x029E20",
+   "hi": "0x029E24",
+   "what": "地图头像: Icon_Load"
   },
   {
    "lo": "0x02A9CE",
@@ -315,6 +370,16 @@
    "lo": "0x02C38E",
    "hi": "0x02C392",
    "what": "对白名牌: window style 1 plate frame BgMap_CopyRectAttr call -> cave"
+  },
+  {
+   "lo": "0x02D1C4",
+   "hi": "0x02D1C8",
+   "what": "地图头像: Icon_Actor"
+  },
+  {
+   "lo": "0x02D1C8",
+   "hi": "0x02D1CC",
+   "what": "地图头像: Icon_Actor returns the palette directly"
   },
   {
    "lo": "0x02D69C",
@@ -467,6 +532,11 @@
    "what": "設定姓名大小: BstgConfig_DrawRowCursor call -> Set_DrawRowCursor"
   },
   {
+   "lo": "0x05079E",
+   "hi": "0x0507A0",
+   "what": "設定: ignore original choice count at entry"
+  },
+  {
    "lo": "0x050804",
    "hi": "0x050806",
    "what": "設定姓名大小: the load of the saved own-battles value left to Set_Cancel (nop)"
@@ -515,6 +585,11 @@
    "lo": "0x0508E0",
    "hi": "0x0508E4",
    "what": "設定姓名大小: BstgConfig_DrawRowCursor call -> Set_DrawRowCursor"
+  },
+  {
+   "lo": "0x0508EC",
+   "hi": "0x0508EE",
+   "what": "設定: ignore original choice count on focus change"
   },
   {
    "lo": "0x0508FA",

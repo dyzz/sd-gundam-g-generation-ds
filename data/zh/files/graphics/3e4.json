@@ -11,7 +11,7 @@
   "gfx_offset": 912,
   "gfx_len": 4704
  },
- "expected_used_tiles": 117,
+ "expected_used_tiles": 141,
  "button_styles": {
   "light": {
    "width": 32,
@@ -157,7 +157,7 @@
   }
  ],
  "chinese_layout": {
-  "what": "大 / 小 of the row 对话姓名, over the 通常 / 高速 buttons no screen of the game draws.",
+  "what": "Name size replaces the unused normal/high-speed group. The two map styles share the empty four columns after each toggle. settings.c sets the focus palette.",
   "drop_preserve": [
    "left light normal/high-speed group",
    "right light normal/high-speed group",
@@ -210,6 +210,46 @@
      {
       "text": "小",
       "dx": 32
+     }
+    ]
+   },
+   {
+    "id": "light_map_values",
+    "style": "light",
+    "origins": [
+     {
+      "x": 64,
+      "y": 16
+     }
+    ],
+    "buttons": [
+     {
+      "text": "原版",
+      "dx": 0
+     },
+     {
+      "text": "新版",
+      "dx": 112
+     }
+    ]
+   },
+   {
+    "id": "dark_map_values",
+    "style": "dark",
+    "origins": [
+     {
+      "x": 64,
+      "y": 80
+     }
+    ],
+    "buttons": [
+     {
+      "text": "原版",
+      "dx": 0
+     },
+     {
+      "text": "新版",
+      "dx": 112
      }
     ]
    }

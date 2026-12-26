@@ -132,7 +132,17 @@ def english_tables(face: T.Face, doc: dict) -> tuple[dict[str, dict], dict, list
         # the Simplified output's fingerprints (tile counts, hashes); capacity is still checked
         t.pop("expected", None)
         t.pop("expected_used_tiles", None)
-        t.pop("chinese_layout", None)       # the row 对话姓名 of the Chinese 設定 screen
+        if "chinese_layout" in t:
+            t = settings_graphics.chinese_layout(t)
+            # English has no name-size setting. Preserve the gap between the
+            # message and field options. The original speed assets stay unused.
+            if name == "3e3":
+                t["transparent_labels"] = [v for v in t["transparent_labels"] if v["id"] != "dialogue_name_size"]
+            elif name == "3e4":
+                for group in t["button_groups"]:
+                    if group["id"].endswith("_name_size_values"):
+                        t["blank"].extend(dict(origin, width=64, height=16) for origin in group["origins"])
+                t["button_groups"] = [v for v in t["button_groups"] if not v["id"].endswith("_name_size_values")]
         cands_of = {**st["global"], **st["files"].get(name, {})}
         left = set(st["left"].get(name, []))
         widen = {int(k): v for k, v in st["widen"].get(name, {}).items()}

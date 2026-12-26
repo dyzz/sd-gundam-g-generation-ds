@@ -140,6 +140,14 @@ The same in all four editions.
   no longer be done. L/R switch to the second page, your progress on every hidden character and unit.
   Left/Right turn the page, B closes.
 
+**Map icons** (all editions)
+
+- Units on the map show redrawn icons. To go back to the original ones, choose Map Icons → Orig in Config
+  and confirm with OK.
+  Allies face left, enemies and third parties face right. Units keep their own
+  colours until their action ends, then turn grey until they can act again.
+  B cancels changes. Save in-game to keep the setting.
+
 **Speaker name size** (Chinese editions)
 
 - Settings has a row for the names above dialogue and battle quotes: large (12 px on a wider plate, the
@@ -222,8 +230,8 @@ This preserves a lookup key used by some flashcart menus. R4 save compatibility
 still needs hardware testing.
 
 Simplified Chinese SHA-1 for this revision:
-* Standard image `8acf7343b5ebb0f66f5f415580fa1e3128b1cbd7`
-* 32 MiB padded image (`--pad32m`) `c149582d5fc94ccf4d03e0014f2c56e8824f3342`
+* Standard image `2350cfb35c6136181d6e5a49d606d44c9df8348a`
+* 32 MiB padded image (`--pad32m`) `6f7a1a86e150afdd6c9a8d5e7875580fe2d1c68a`
 
 | Document | Contents |
 | --- | --- |

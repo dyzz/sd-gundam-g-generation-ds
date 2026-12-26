@@ -19,8 +19,8 @@ Conditions are worked out on the running save (data/patches/qol/guide_page.c): |
   tN turn <= N    sNN stage number 0xNN (during a search the one to return to)    kN searches >= N
 
 The file: Head (64 bytes, guide.h), the page code (data/patches/guide.json), index, texts, glyphs: the fixed part,
-loaded at L.GUIDE_FILE_RAM; then the progress block and one block per stage; last, no part of the guide, the GP02's
-fire scene (data/patches/qol/nuke_fx.c), which the head's words L.NUKE_HEAD_WORD name (offset, size). A text byte below 0x10 is a colour,
+loaded at L.GUIDE_FILE_RAM, then progress and one block per stage. Two independent payloads follow.
+Header words 14 and 15 locate the field icon bank. Words 12 and 13 locate the GP02 fire scene (nuke_fx.c). A text byte below 0x10 is a colour,
 0x10..0x17 + a byte a glyph, 0x18.. one of the 232 most used glyphs; a glyph is a 12x12 cell of 36 bytes.
 """
 from __future__ import annotations
@@ -32,7 +32,7 @@ from collections import Counter
 from pathlib import Path
 
 from . import font_atlas
-from .extract import layout as L
+from .extract import layout as L, map_icons
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 FILE = "guide.bin"
@@ -377,7 +377,7 @@ def _block(b: Builder, entries: list[Entry]) -> bytes:
     return raw + bytes(-len(raw) % 4)
 
 
-def build(doc: dict, titles: dict[int, tuple], font, code: bytes, scene: bytes) -> tuple[bytes, dict]:
+def build(doc: dict, titles: dict[int, tuple], font, code: bytes, scene: bytes, icons: bytes = b"") -> tuple[bytes, dict]:
     """guide.bin and a report; ``titles``: stage number -> (code, title) of its chapter card, or
     (code, title, shorter title, ..): the first that fits is taken"""
     b = Builder(font)
@@ -458,6 +458,8 @@ def build(doc: dict, titles: dict[int, tuple], font, code: bytes, scene: bytes) 
         mask[bit >> 3] |= 1 << (bit & 7)
     struct.pack_into("<4sI8HII16s", out, 0, MAGIC, fixed, ui_tab, text_at, adv_at, cell_at, index_at, tag, b.title_x, 0,
                      progress, len(raw[0]), bytes(mask))
+    if icons:
+        struct.pack_into("<II", out, 4 * L.MAP_ICON_HEAD_WORD, put(icons), len(icons))
     struct.pack_into("<II", out, 4 * L.NUKE_HEAD_WORD, put(scene), len(scene))
     return bytes(out), {"bytes": len(out), "fixed": fixed, "glyphs": len(order), "entries": sum(map(len, blocks)),
                         "largest_stage_block": max(map(len, raw[1:])), "progress_block": len(raw[0]),
@@ -491,9 +493,16 @@ def carried_code(data_dir: Path = DATA) -> tuple[bytes, bytes]:
     return bytes.fromhex(spec["page_hex"]), bytes.fromhex(spec["nuke_hex"])
 
 
+def _icons(data_dir: Path, jp_arm9: bytes) -> bytes:
+    bank = (data_dir / "patches/map_icons.bin").read_bytes()
+    map_icons.validate(bank, jp_arm9)
+    return bank
+
+
 def build_zh(data_dir: Path, jp_arm9: bytes) -> tuple[bytes, dict]:
     doc = json.loads((data_dir / SOURCE).read_text(encoding="utf-8"))
-    return build(doc, zh_titles(data_dir, jp_arm9), HanFont(data_dir), *carried_code(data_dir))
+    return build(doc, zh_titles(data_dir, jp_arm9), HanFont(data_dir), *carried_code(data_dir),
+                 _icons(data_dir, jp_arm9))
 
 
 def english_doc(data_dir: Path = DATA) -> dict:
@@ -527,4 +536,5 @@ def en_titles(data_dir: Path, jp_arm9: bytes) -> dict[int, tuple]:
 
 
 def build_en(data_dir: Path, jp_arm9: bytes, face) -> tuple[bytes, dict]:
-    return build(english_doc(data_dir), en_titles(data_dir, jp_arm9), FaceFont(face), *carried_code(data_dir))
+    return build(english_doc(data_dir), en_titles(data_dir, jp_arm9), FaceFont(face), *carried_code(data_dir),
+                 _icons(data_dir, jp_arm9))

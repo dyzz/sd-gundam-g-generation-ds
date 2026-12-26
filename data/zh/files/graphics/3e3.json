@@ -11,7 +11,7 @@
   "gfx_offset": 1552,
   "gfx_len": 8192
  },
- "expected_used_tiles": 193,
+ "expected_used_tiles": 205,
  "solid_labels": [
   {
    "id": "header_system",
@@ -320,24 +320,34 @@
   }
  ],
  "chinese_layout": {
-  "what": "The row 对话姓名 大 / 小 at map lines 9-10, the message settings together; 指令执行确认 moves from 10 to 12 and 战斗指示 from 13 to 14 (the lines of s_row in data/patches/qol/settings.c, which draws every value before the screen shows, so the moved rows' values are not baked here).",
+  "what": "The 9 map lines start at 3,5,...,19. The settings code draws every value before the screen shows. Keep only the first toggle in the base canvas.",
   "blank": [
    {
     "x": 0,
     "y": 72,
     "width": 256,
-    "height": 56
+    "height": 96
    }
   ],
   "label_y": {
-   "command_confirmation": 98,
-   "battle_instruction": 114
+   "command_confirmation": 106,
+   "battle_instruction": 122,
+   "other_battle_animation": 139,
+   "own_battle_animation_new_game_plus": 155
   },
   "drop_origins": {
    "toggle_values": [
     {
      "x": 184,
      "y": 80
+    },
+    {
+     "x": 184,
+     "y": 128
+    },
+    {
+     "x": 184,
+     "y": 144
     }
    ],
    "battle_instruction_values": [
@@ -356,6 +366,27 @@
     "clear": {
      "x": 8,
      "y": 72,
+     "width": 168,
+     "height": 16,
+     "old_indices": [
+      2,
+      15
+     ],
+     "background": 0
+    },
+    "palette_indices": {
+     "stroke": 15,
+     "shadow": 2
+    }
+   },
+   {
+    "id": "map_icons",
+    "text": "地图头像",
+    "x": 8,
+    "y": 90,
+    "clear": {
+     "x": 8,
+     "y": 88,
      "width": 168,
      "height": 16,
      "old_indices": [
