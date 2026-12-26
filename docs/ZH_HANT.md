@@ -218,7 +218,7 @@ there; the zh run of the same commit makes them:
 
 Pass 2 also redraws the image text, all with `--edition zh-hant`:
 
-* the packed buttons (`generate_pack_labels.py`: 發進, 全機射擊, 攻擊開始 ...), the ID cut-in plates
+* the packed buttons (`generate_pack_labels.py`: 出擊, 全機射擊, 攻擊開始 ...), the ID cut-in plates
   (`generate_cutin_labels.py`) and the special-defense names (`generate_spdef_labels.py`). A button
   with `keep_jp` (待機, 決定, 戦闘開始) keeps the JP drawing; the last two tables carry their own
   Traditional words, the same for Taiwan and Hong Kong;

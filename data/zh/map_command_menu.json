@@ -1,6 +1,6 @@
 {
  "format": "arm9_map_command_menu",
- "what": "Map unit command menu labels (BG art in ARM9, g_MenuGfx 0x02168468; MapCmdMenu_DrawList / _DrawSub, decomp cmd_C.c). Simplified glyphs from the effective 12x12 atlas replace the JP ones at the same origins; ID, 交信 and 全体 keep their art. 発進 is 发进 (the dialogue's word; 出击 is the BackStage sortie screen). Written by utils/map_command_menu.py.",
+ "what": "Map unit command menu labels (BG art in ARM9, g_MenuGfx 0x02168468; MapCmdMenu_DrawList / _DrawSub, decomp cmd_C.c). Simplified glyphs from the effective 12x12 atlas replace the JP ones at the same origins; ID, 交信 and 全体 keep their art. 発進 is 出击, the dialogue's word for units leaving their carrier. Written by utils/map_command_menu.py.",
  "source": {
   "arm9_base": "0x02000000",
   "arm9_size": 1797560,
@@ -173,7 +173,7 @@
   {
    "part": 19,
    "jp": "発進",
-   "zh": "发进",
+   "zh": "出击",
    "background": "9x2",
    "clear": [
     17,
@@ -183,12 +183,12 @@
    ],
    "draw": [
     [
-     "发",
+     "出",
      18,
      2
     ],
     [
-     "进",
+     "击",
      33,
      2
     ]
@@ -388,6 +388,6 @@
   }
  ],
  "expected": {
-  "decoded_sha256": "24a9b6725e6f79199c2045559d2108a0ae28369198a4820acb18ba5b97a990eb"
+  "decoded_sha256": "aa9e1bfe7c7e03a9d17b11b3da1bad26f9f070a5430b375dcfe0759cd90d53da"
  }
 }

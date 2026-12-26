@@ -3,14 +3,14 @@
  "what": "BG-art button labels and small icons inside packed NitroFS resources (u32 table offset, then [0] LZSS chars, [1] palette, [2..] BG map parts). build/generate_pack_labels.py repaints them in the existing tiles (utils/map_command_menu.py: atlas or hand-drawn drop-shadow glyphs on the reconstructed button face; the 8px icon masks of build/generate_icon_glyphs.py), recompresses the chars into their original block and writes data/zh/files/graphics/<file>.json. keep_jp: the editions whose own text is the JP drawing; a Traditional build also keeps the JP icons (実 / 単 / 間).",
  "files": {
   "486.bin": {
-   "what": "Launch / split-move unit selection (MoveSel, mui_A.c 0x486): the 発進 and 移動 buttons, four palette states each (parts 29-32, 33-36). 発進 is 发进 as in the map command menu.",
+   "what": "Launch / split-move unit selection (MoveSel, mui_A.c 0x486): the 発進 and 移動 buttons, four palette states each (parts 29-32, 33-36). 発進 is 出击 as in the map command menu.",
    "first_part": 2,
    "last_part": 51,
    "palette_indices": {"stroke": 15, "shadow": 2},
    "background_parts": {"5x3": [29, 33]},
    "labels": [
-    {"part": 29, "jp": "発進", "zh": "发进", "background": "5x3", "clear": [8, 5, 32, 18],
-     "draw": [["发", 8, 6], ["进", 20, 6]]},
+    {"part": 29, "jp": "発進", "zh": "出击", "background": "5x3", "clear": [8, 5, 32, 18],
+     "draw": [["出", 8, 6], ["击", 20, 6]]},
     {"part": 33, "jp": "移動", "zh": "移动", "background": "5x3", "clear": [20, 5, 32, 18],
      "draw": [["动", 20, 6]]}
    ],
