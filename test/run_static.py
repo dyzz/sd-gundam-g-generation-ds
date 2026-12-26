@@ -5780,7 +5780,7 @@ def gate_ingame_guide(rep, ctx):
     bits = set(doc["events"].values())
     for s in doc["stages"]:
         for e in s["entries"]:
-            conds = [e.get(k, "") for k in ("show", "done", "miss")] + [ln.get("if", "") for ln in e["lines"]]
+            conds = [e.get(k, "") for k in ("show", "done", "miss", "need")] + [ln.get("if", "") for ln in e["lines"]]
             for t in (t for c in conds if c for t in G.terms(c)):
                 if t[0] == "e" and not 0 < int(t[1:]) < 64:        # u16[64] at 0x0227D23C
                     problems.append(f"{e['id']}: event block {t}")

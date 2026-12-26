@@ -192,6 +192,14 @@
   {
    "id": "here",
    "text": "本关　{text}"
+  },
+  {
+   "id": "need",
+   "text": "需SP模式"
+  },
+  {
+   "id": "need_line",
+   "text": "需SP模式：过关前在金手指第2页打开。"
   }
  ],
  "stages": [
@@ -260,11 +268,14 @@
      "id": "01.02",
      "kind": "H",
      "text": "蕾拉",
-     "show": "f14",
+     "need": "f14",
      "auto": true,
      "lines": [
       {
        "text": "SP模式过关后自动加入。"
+      },
+      {
+       "text": "关掉SP模式的话，过关时会离队。"
       }
      ]
     },
@@ -293,7 +304,7 @@
      "id": "x1-before.01",
      "kind": "H",
      "text": "米莎·施泰纳",
-     "show": "f14",
+     "need": "f14",
      "done": "f03",
      "miss": "!t4",
      "lines": [
@@ -343,7 +354,7 @@
      "id": "x1-after.03",
      "kind": "H",
      "text": "米莎·施泰纳",
-     "show": "f14&f03",
+     "show": "f03",
      "auto": true,
      "lines": [
       {
@@ -456,7 +467,7 @@
      "id": "03-after.01",
      "kind": "R",
      "text": "04A／04B",
-     "show": "f14",
+     "need": "f14",
      "lines": [
       {
        "text": "过关后选择：救援进入04B，放弃进入04A。"
@@ -645,7 +656,10 @@
      "id": "05.01",
      "kind": "R",
      "text": "第三路线",
-     "show": "f14&f15&f16",
+     "need": "f14&f15&f16",
+     "need_line": {
+      "text": "只有A线、B线都通关过的SP模式存档才能进入。过关前可在金手指第2页打开这三项。"
+     },
      "done": "f06",
      "miss": "e2",
      "lines": [
@@ -690,17 +704,6 @@
      ],
      "exp": [
       "80"
-     ]
-    },
-    {
-     "id": "05.04",
-     "kind": "N",
-     "text": "第三路线",
-     "show": "f14&!(f15&f16)",
-     "lines": [
-      {
-       "text": "A线、B线都通关过的SP模式存档才能进入。"
-      }
      ]
     },
     {
@@ -763,7 +766,7 @@
     {
      "id": "05.09",
      "kind": "E",
-     "show": "f14&f03",
+     "show": "f03",
      "done": "e26",
      "lines": [
       {
@@ -1183,11 +1186,14 @@
      "id": "10a.01",
      "kind": "H",
      "text": "巴宁",
-     "show": "f14",
+     "need": "f14",
      "auto": true,
      "lines": [
       {
        "text": "SP模式过关后自动加入。"
+      },
+      {
+       "text": "关掉SP模式的话，过关时会离队。"
       }
      ]
     },
@@ -1433,7 +1439,10 @@
      "id": "x5a.02",
      "kind": "H",
      "text": "蒂珐",
-     "show": "f14|f15|f16",
+     "need": "f14|f15|f16",
+     "need_line": {
+      "text": "需SP模式，或通关过A线、B线之一：过关前在金手指第2页打开。"
+     },
      "auto": true,
      "lines": [
       {
@@ -1485,6 +1494,9 @@
      "lines": [
       {
        "text": "普露与普露兹交战2次，第二次普露死亡。20A再争取普露兹。普露驾驶卡碧尼MkⅡ才会登记EV。"
+      },
+      {
+       "text": "想两人都留下就最多交战1次，20A打开SP模式再争取普露兹。"
       }
      ],
      "exp": [
@@ -1873,7 +1885,7 @@
      "id": "x6a.01",
      "kind": "H",
      "text": "瑟拉",
-     "show": "f14",
+     "need": "f14",
      "done": "e7|f3F",
      "lines": [
       {
@@ -1909,20 +1921,27 @@
      "id": "20a.01",
      "kind": "H",
      "text": "普露兹 2／2",
+     "show": "f1E",
      "done": "e25|f3E",
-     "miss": "!f1E&!f14",
      "lines": [
       {
-       "if": "f1E",
        "text": "由捷度与普露兹交信。"
-      },
+      }
+     ],
+     "exp": [
+      "160"
+     ]
+    },
+    {
+     "id": "20a.08",
+     "kind": "H",
+     "text": "普露兹 2／2",
+     "show": "!f1E",
+     "need": "f14",
+     "done": "e25|f3E",
+     "lines": [
       {
-       "if": "!f1E&f14",
        "text": "捷度与普露组队，由捷度与普露兹交信。"
-      },
-      {
-       "if": "!f1E&!f14",
-       "text": "普露在14A没有死亡，普通模式不能加入。"
       }
      ],
      "exp": [
@@ -1933,7 +1952,10 @@
      "id": "20a.02",
      "kind": "H",
      "text": "蒙夏·贝特·阿德尔",
-     "show": "f14",
+     "need": "f14",
+     "need_line": {
+      "text": "巴宁要先加入：在前面的关卡过关前，到金手指第2页打开SP模式。"
+     },
      "done": "e24|f24",
      "lines": [
       {
@@ -1962,11 +1984,14 @@
      "id": "20a.04",
      "kind": "H",
      "text": "莉娜",
-     "show": "f14",
+     "need": "f14",
      "auto": true,
      "lines": [
       {
        "text": "过关后自动加入。"
+      },
+      {
+       "text": "关掉SP模式的话，过关时会离队。"
       }
      ]
     },
@@ -2413,7 +2438,10 @@
      "id": "x5b.02",
      "kind": "H",
      "text": "蒂珐",
-     "show": "f14|f15|f16",
+     "need": "f14|f15|f16",
+     "need_line": {
+      "text": "需SP模式，或通关过A线、B线之一：过关前在金手指第2页打开。"
+     },
      "auto": true,
      "lines": [
       {
@@ -3870,8 +3898,8 @@
    "id": "p04",
    "kind": "P",
    "text": "蕾拉",
-   "show": "f14",
-   "done": "f6A",
+   "need": "f14",
+   "done": "f14&f6A",
    "steps": [
     {
      "stages": [
@@ -3888,7 +3916,7 @@
    "id": "p05",
    "kind": "P",
    "text": "米莎·施泰纳",
-   "show": "f14",
+   "need": "f14",
    "done": "f03",
    "miss": "(f6E|f6F)&!f02|f70&!f03",
    "steps": [
@@ -4092,7 +4120,8 @@
    "id": "p12",
    "kind": "P",
    "text": "瑟拉",
-   "show": "f14&(!f2F&!f0A&!f06|f2F)",
+   "show": "!f2F&!f0A&!f06|f2F",
+   "need": "f14",
    "done": "f3F",
    "miss": "f72&!f07|f9D&!f3F",
    "steps": [
@@ -4121,8 +4150,9 @@
    "id": "p13",
    "kind": "P",
    "text": "巴宁",
-   "show": "f2F&f14",
-   "done": "f81",
+   "show": "f2F",
+   "need": "f14",
+   "done": "f14&f81",
    "steps": [
     {
      "stages": [
@@ -4237,9 +4267,9 @@
    "id": "p18",
    "kind": "P",
    "text": "普露兹",
-   "show": "f2F&!f14",
+   "show": "f2F&(f1E|!f14&!f8F)",
    "done": "f3E",
-   "miss": "f8F&!f1E|f9F&!f3E",
+   "miss": "f9F&!f3E",
    "steps": [
     {
      "stages": [
@@ -4266,7 +4296,8 @@
    "id": "p19",
    "kind": "P",
    "text": "普露兹",
-   "show": "f2F&f14",
+   "show": "f2F&!f1E&(f14|f8F)",
+   "need": "f14",
    "done": "f3E",
    "miss": "f9F&!f3E",
    "steps": [
@@ -4295,7 +4326,8 @@
    "id": "p20",
    "kind": "P",
    "text": "蒙夏·贝特·阿德尔",
-   "show": "f2F&f14",
+   "show": "f2F",
+   "need": "f14",
    "done": "f24",
    "miss": "f9F&!f24",
    "steps": [
@@ -4314,8 +4346,9 @@
    "id": "p21",
    "kind": "P",
    "text": "莉娜",
-   "show": "f2F&f14",
-   "done": "f9F",
+   "show": "f2F",
+   "need": "f14",
+   "done": "f14&f9F",
    "steps": [
     {
      "stages": [
@@ -4461,9 +4494,10 @@
    "id": "p29",
    "kind": "P",
    "text": "蒂珐",
-   "show": "f2F&(f14|f15|f16)",
+   "show": "f2F",
+   "need": "f14|f15|f16",
    "done": "f35",
-   "miss": "f8B&!f31",
+   "miss": "f8B&!f31|f8D&!f35",
    "steps": [
     {
      "stages": [
@@ -4538,9 +4572,10 @@
    "id": "p32",
    "kind": "P",
    "text": "蒂珐",
-   "show": "f0A&(f14|f15|f16)",
+   "show": "f0A",
+   "need": "f14|f15|f16",
    "done": "f35",
-   "miss": "f82&!f30|f86&!f32",
+   "miss": "f82&!f30|f86&!f32|f8E&!f35",
    "steps": [
     {
      "stages": [

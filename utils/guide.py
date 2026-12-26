@@ -10,6 +10,9 @@ data/en/guide.json). One entry is one block of the page:
   steps (P)            the first step not ``done`` is named; "here" replaces it on one of its ``stages``;
                        ``count`` [c, n]: the text once per value n..0 of script counter c
   dead (P)             the words when the character can no longer join
+  need, need_line      what the save must be for the entry to work (SP mode). While it is not, and the entry is
+                       neither done nor missed, the entry stands without a status and says so first (``need_line``,
+                       by default the ui string need_line); a progress row then names no step but ui ``need``
 
 Conditions are worked out on the running save (data/patches/qol/guide_page.c): | or, & and, ! not, ( ) over
   fNN story flag 0xNN    vN gallery bit    eN event block N of the running stage is done    cK>=N script counter
@@ -43,9 +46,9 @@ UI = ("guide", "stage", "progress", "done", "can", "missed", "auto", "tag_route"
       "events", "slash", "ev", "foot", "none", "common", "route_a", "route_b", "route_3", "sp", "again", "first",
       "search", "check", "cross", "dot")
 #: the strings the builder puts together
-WORDS = ("exp", "times", "event", "join", "seen", "unseen", "here")
+WORDS = ("exp", "times", "event", "join", "seen", "unseen", "here", "need", "need_line")
 KIND = dict(R=1, H=2, W=3, N=4, E=5, P=6, S=7)
-WHITE, GOLD, GREEN, RED, EXP = 1, 4, 7, 8, 5
+WHITE, GOLD, GREEN, RED, ORANGE, EXP = 1, 4, 7, 8, 9, 5
 TEXT_W, EVENT_W, NOTE_W, RIGHT = 224, 228, 232, 248
 PAGE_LINES = 10                            # 136 px of 13 px rows
 TABLE, STRIDE, RECORDS = 0x17555C, 0x34, 101      # stage table: stage number, +0x20 / +0x24 code and title of the card
@@ -290,6 +293,21 @@ def _rewards(ui: dict, e: dict, events: dict[int, int]) -> list[tuple[str, list[
             (f"!({seen})", head + gap + [ui["unseen"].format(ev=names)])]
 
 
+def _all_of(*conds: str) -> str:
+    return "&".join(f"({c})" for c in conds if c)
+
+
+def _modes(ui: dict, e: dict) -> list[dict]:
+    """an entry with ``need`` as two: with its status, and what it takes while the save is not so"""
+    if "need" not in e or e["kind"] == "P":
+        return [e]
+    known = "|".join(f"({e[k]})" for k in ("need", "done", "miss") if e.get(k))
+    other = {k: v for k, v in e.items() if k not in ("done", "miss", "auto")}
+    first = {"text": chr(ORANGE) + (e["need_line"]["text"] if "need_line" in e else ui["need_line"])}
+    return [{**e, "show": _all_of(e.get("show", ""), known)},
+            {**other, "show": _all_of(e.get("show", ""), f"!({known})"), "lines": [first, *e["lines"]]}]
+
+
 def _entry(b: Builder, ui: dict, e: dict, doc: dict, numbers: dict[str, list[int]]) -> Entry:
     events = {int(k): v for k, v in doc["events"].items()}
     kind, colour = e["kind"], chr(EXP)
@@ -301,6 +319,8 @@ def _entry(b: Builder, ui: dict, e: dict, doc: dict, numbers: dict[str, list[int
             lines.append((e["dead"]["if"], chr(RED) + e["dead"]["text"]))
         if e.get("miss"):
             lines.append((e["miss"], chr(RED) + ui["missed"]))
+        if e.get("need"):
+            lines.append((f"!({e['need']})", chr(ORANGE) + ui["need"]))
         for s in e["steps"]:
             todo = f"!({s['done']})" if s.get("done") else ""
             join = "&" if todo else ""
@@ -365,7 +385,7 @@ def build(doc: dict, titles: dict[int, tuple], font, code: bytes, scene: bytes) 
     tag = max(b.width(ui[k]) for k in UI if k.startswith("tag_")) + 3
     b.title_x = 8 + tag + 5
     numbers = {s["id"]: s["numbers"] for s in doc["stages"]}
-    blocks = [[_entry(b, ui, e, doc, numbers) for e in part]
+    blocks = [[_entry(b, ui, m, doc, numbers) for e in part for m in _modes(ui, e)]
               for part in [doc["progress"], *(s["entries"] for s in doc["stages"])]]
     gap = "　" if ui["join"] == "・" else "  "
     count = b.width(ui["slash"]) + 2 * b.width("8")       # "2／5" at the right end, "10／12" for long blocks
