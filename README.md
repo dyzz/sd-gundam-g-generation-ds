@@ -83,7 +83,7 @@ The same in all four editions.
 - Repair counts can no longer exceed what you can pay, so supply points never go negative.
 - Dispose no longer sells units that are in a detached squad.
 - Search enemies no longer wrap around to level 50.
-- Guest pilots reset properly after a Special Exercise is replayed.
+- When a Special Exercise is replayed, the enemy aces are set to your current level again and start awakened.
 - Parts cannot be dismantled when that part is already at 99.
 - The faction switch in stage 20A no longer mixes allies and enemies in one squad (the original
   could freeze when ships recovered units).
@@ -91,8 +91,8 @@ The same in all four editions.
   awakened one.
 - On load, hangar units with an ID past the unit table are removed (such a save crashed the
   original on entering the base).
-- Clearing a stage no longer loses pilots: D. Trial after 13A, Leila (once Zero has talked her over) from
-  21A on in route A, Shani and Matsunaga after 06SP. After 11B Zero no longer falls back to his version from
+- Clearing a stage no longer loses pilots: D. Trial after 13A, Shani and Matsunaga after 06SP, and Leila
+  late in route A when a cheat brought her in. After 11B Zero no longer falls back to his version from
   before Leila persuaded him.
 - Treize destroying the Turn X or Kai destroying Gihren in a counterattack, Yazan attacking Kamille,
   Domon being attacked, and eleven more battle conversations now count whichever side attacks first.
@@ -101,6 +101,27 @@ The same in all four editions.
 - After an indirect attack sinks a ship with units aboard, allies and enemies no longer end up on the
   same hex.
 - A 10% capture rate is no longer shown as 0%.
+- The enemy AI judges by the real maximum HP when to use its repair commands, and no longer picks the
+  wrong weapon in its first normal attack after an indirect one.
+- When the enemy makes an indirect attack, each side regenerates HP once (the attacker did so once and
+  again for every target squad, the defenders never).
+- After an indirect attack on several squads, levels gained on the earlier ones are shown as well.
+- An upgraded unit that a joining pilot brings raises the one you already own (Strike Rouge in 21B).
+- After loading a suspend save, seals and move locks end in the right side's phase.
+- Zabine leaves the team when he turns traitor in SP4 and meets you in SP5 as the enemy's version, as he
+  already did when the save after the stage was loaded.
+- Kincade and Tobia after SP4 and Harry after 17A get their joining level at once when you play straight
+  on, not one stage later.
+- X5A: the turn condition of the event that brings the Gundam X holds from turn 2 on, not only on turn 2
+  (the other one, Garrod below 66% HP, is unchanged).
+- X6B: the victory and defeat conditions always change for the duel with Master Asia.
+- 21B and 24B: scenes written for a team with Domon, which never appeared, now play when he is with you.
+- Rezin's own unit recognizes her as its pilot.
+- When the enemy attacks and you back out of the confirm screen after picking an ID command that keeps the enemy
+  from acting, the enemy gets its weapons back (the SP came back, but the enemy still could not attack).
+- 11A: Chara Soon's squad has its third Gaza D, which its squad table lists but which never appeared.
+- English edition: loading a route B clear save no longer freezes in Murrue's closing scene, and the staff
+  credits of the endings are readable (their lines piled up and also garbled the save screen that follows).
 
 **Rules**
 
@@ -222,8 +243,8 @@ This preserves a lookup key used by some flashcart menus. R4 save compatibility
 still needs hardware testing.
 
 Simplified Chinese SHA-1 for this revision:
-* Standard image `8acf7343b5ebb0f66f5f415580fa1e3128b1cbd7`
-* 32 MiB padded image (`--pad32m`) `c149582d5fc94ccf4d03e0014f2c56e8824f3342`
+* Standard image `8e595a361213494ef342b87114e8d2a9d0743758`
+* 32 MiB padded image (`--pad32m`) `18b4a50a7235043c3eb2025488c01a88d2c0724c`
 
 | Document | Contents |
 | --- | --- |

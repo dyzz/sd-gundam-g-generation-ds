@@ -150,6 +150,28 @@ Field_FrameEnd = 0x02029B49;
 Pilot_GetAttackHitBonus = 0x02098E55;
 Pilot_GetDerived = 0x0200F305;
 EvBtlCmd_SetSlotField = 0x0209563D;
+Unit_GetPilot = 0x020112C5;
+Pilot_GetLevel = 0x0200F6D9;
+Pilot_GetStateByScript = 0x0200F6F9;
+MapAI_EvalTeamHealIDCmd = 0x02005B31;
+MapAI_SelectIDCmdSlot = 0x02005CC5;
+Pilot_RefreshMods = 0x02096815;
+Pilot_GetCmdRangeBase = 0x0200F479;
+Pilot_GetCommandRange = 0x02098EA9;
+Pilot_GetIDCmdEffect = 0x0200F215;
+_s32_div_f = 0x0200225D; /* the Thumb veneer */
+MapAI_ChooseTeamWeapons = 0x0200560D;
+BtlSim_RunLongRange = 0x0205FC6D;
+BtlSim_Init = 0x02060029;
+BtlInfo_Main = 0x0205BE25;
+Team_EndBattleIDCmds = 0x02026C59;
+Roster_GetMecha = 0x0200FC4D;
+Roster_SetMecha = 0x0200FC3D;
+Roster_SetPilot = 0x0200FC1D;
+Mecha_GetVariant = 0x020101C9;
+MechaForm_Get = 0x0202D295;
+MechaForm_AddVariant = 0x0202D281;
+Gallery_RegisterMecha = 0x0202D42D;
 ENTRY(Qol_Frame)
 SECTIONS {
   /* the dialogue log, linked into pool A (L.LOG_CODE_RAM); named first, so the cave's wildcards leave it alone */
@@ -163,11 +185,13 @@ SECTIONS {
   .settings 0x020509C8 : { KEEP(*settings.c.o(.text.Set_*)) *settings.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
   /* battle.c, and two functions of cheat.c the cave has no room for (L.BATTLE_CODE_RAM, a hole of pool A's UI bank);
      capture.c (L.CAPTURE_CODE_RAM, pool A below the save slots' card drawing) */
-  .capture 0x0232A980 : { KEEP(*capture.c.o(.text.Cap_*)) *capture.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
+  .capture 0x0232A980 : { KEEP(*capture.c.o(.text.Cap_* .text.Fix_*)) *capture.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
   .battle 0x0232A1E4 : { KEEP(*battle.c.o(.text.Skip_* .text.Fix_*)) *battle.c.o(.text* .rodata* .data* .bss* COMMON)
             KEEP(*cheat.c.o(.text.Fix_ApplyFormation)) *cheat.c.o(.text.Fix_DropOwnedSlot) . = ALIGN(4); }
   /* the save slots' card drawing (L.SAVE_UI_RAM, pool A below the speaker-plate table); the rest rides in .guide */
-  .saveui 0x0232AD00 : { KEEP(*saveslots.c.o(.text.Svu_DrawCards)) *saveslots.c.o(.text.Svu_DrawTabs .text.Svu_Row .rodata.svu_* .bss.svu_* .data.svu_*) . = ALIGN(4); }
+  .saveui 0x0232AD40 : { KEEP(*saveslots.c.o(.text.Svu_DrawCards)) *saveslots.c.o(.text.Svu_DrawTabs .text.Svu_Row .rodata.svu_* .bss.svu_* .data.svu_*) . = ALIGN(4); }
+  /* repair.c (L.REPAIR_CODE_RAM, pool A between the log's code and the guide's) */
+  .repair 0x0232BE00 : { KEEP(*repair.c.o(.text.Fix_*)) *repair.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
   /* the in-game guide: the resident part (L.GUIDE_CODE_RAM), and its page code as guide.bin holds it
      (L.GUIDE_FILE_RAM + L.GUIDE_HEAD) */
   .guide 0x0232C000 : { KEEP(*guide.c.o(.text.Guide_*)) KEEP(*guide.c.o(.rodata.Guide_Handlers)) *guide.c.o(.text* .rodata* .data* .bss* COMMON) KEEP(*nuke.c.o(.text.Nuke_*))

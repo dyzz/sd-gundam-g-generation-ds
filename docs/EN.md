@@ -605,13 +605,18 @@ chapter text (`data/zh/event_text.json` spans). English from the recomp
 `content/locales/en/event-text.tsv`, by the JP blocks inside each span joined; 8 more by offset
 from `work/stages` (the fork's JP decoder reads 捉 as 抑 + `{00}` there).
 
+* **Staff credits** (stage files, not event text) are narration blocks: `utils/talk_blocks.credit_offsets`
+  finds them by their opening routine, `en_text.credit_rows` keeps the source's rows without the {01}
+  column pads, and the build writes the block's width, by which the script centres it.
 * **One page each.** An entry is a `0x15` page of two rows inside the script stream, locked to
   its length. 33 recomp texts needed two pages; they carry a shorter `edited` text (the recomp
   text stays in `recomp`).
 * **Rows.** A row is inline (bytes + `00`) or a pointer line `[u32][0x01 pads]00` into pool B,
   which the briefing hook (cave 0x18F480) follows. Each entry takes the mix that uses the least
   pool B; the slack goes into the last pointer line's pads, or as trailing blanks after an
-  inline row. A pool string never starts at an address ending in 00.
+  inline row. Trailing blanks are codes of that row: past 32 they leave `TextWork.codes` (25 + 18
+  froze the route B clear save in v2.2), so such an entry takes a pointer line, whose pads are none.
+  A pool string never starts at an address ending in 00.
 * **Pool B.** 0x02121000..+0x9AA0 held only Simplified event rows; the stage-title fragment
   above stays. English uses about 25.7 KB of 39.6 KB; the rest is name region `pool-b`.
 * **No macros in pool rows.** `Text_PushCode` expands a macro through `Text_ParseString`, whose

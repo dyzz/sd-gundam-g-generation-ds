@@ -18,8 +18,8 @@ Writes:
     UI bank's autoload copy, after the speaker-plate table);
   * data/patches/guide.json: the guide's resident part for L.GUIDE_CODE_RAM (the same autoload copy) and the page
     code and the GP02's fire scene (nuke_fx.c) utils/guide.py puts into guide.bin;
-  * data/patches/battle.json, capture.json: battle.c for L.BATTLE_CODE_RAM and capture.c for L.CAPTURE_CODE_RAM, the
-    same autoload copy;
+  * data/patches/battle.json, capture.json, repair.json: battle.c for L.BATTLE_CODE_RAM, capture.c for L.CAPTURE_CODE_RAM
+    and repair.c for L.REPAIR_CODE_RAM, the same autoload copy;
   * test/golden/arm9_allowed_regions.json: the trampoline sites.
 The cave entry carries "string_refs" {name: RAM address}; gate cheat_page checks them against the labels.
 """
@@ -44,7 +44,7 @@ CAVE_LO, CAVE_HI = L.QOL_CAVE
 CAVE = 0x02000000 + CAVE_LO
 
 SOURCES = ('cheat.c', 'fastforward.c', 'nameplate.c', 'chatlog.c', 'guide.c', 'guide_page.c', 'nuke.c', 'nuke_fx.c', 'saveslots.c',
-           'settings.c', 'battle.c', 'capture.c')
+           'settings.c', 'battle.c', 'capture.c', 'repair.c')
 
 LABELS = {
     'TITLE': '金手指',
@@ -313,6 +313,7 @@ CAP_WHY = ('The unit command menu says why an enemy cannot be captured (user req
            'an enemy ready for capture but barred by the stage, or 40 captures made: 捕获 is listed in grey and choosing it shows '
            'the reason. data/patches/qol/capture.c. All editions. ')
 FIX_WHY = 'Repair of an original bug (user request 2026-12-26 「全部开工」), data/patches/qol/battle.c. All editions. '
+REPAIR_WHY = 'Repair of an original bug (user request 2026-12-29 「原版bug修复完吧」), data/patches/qol/repair.c. All editions. '
 TRAMPOLINES += [(off, 'Skip_Scene', f"跳过战斗: {where} BtlScene_Run call -> pool A",
                  SKIP_WHY + 'Sets the jump back, plays the scene and, when it was left, clears up and shows the result.')
                 for off, where in ((0x57C58, "the indirect attack's"), (0x57E66, "the indirect attack's per-target"),
@@ -341,12 +342,47 @@ TRAMPOLINES += [(off, 'Skip_Scene', f"跳过战斗: {where} BtlScene_Run call ->
     (0x1C574, 'Fix_ScatterX', "原版修正: Unit_AnimSlideTeam's Unit_GetScatterOffsetX call -> pool A",
      FIX_WHY + 'A unit pushed aside by an indirect attack was promised a cell before the attack; the cargo of a ship '
      'destroyed in it could take that cell, and friend and enemy stood on one. It now takes the nearest free cell.'),
+    (0x5FA36, 'Fix_RegenSide', "原版修正: BtlSim_BattleStartRegen's test of slot 3 -> pool A",
+     REPAIR_WHY + 'In an indirect attack by an enemy the attacker regenerated once for every target and the defenders never '
+     'did; now each side does once.'),
+    (0x607E, 'Fix_ChooseWeapons', "原版修正: MapAI_ExecuteAttack's MapAI_ChooseTeamWeapons call -> pool A",
+     REPAIR_WHY + 'The AI judged its weapons by the kind of the last battle: after an indirect attack or the weapon check '
+     'its next normal attack was weighed as an indirect one.'),
+    (0x57BC0, 'Fix_NoteLevels', "原版修正: BtlLongRange_Execute's BtlSim_RunLongRange call -> pool A",
+     REPAIR_WHY.replace('repair.c', 'capture.c') + 'Notes the levels before an indirect attack for Fix_StartLevels.'),
+    (0x57E9C, 'Fix_StartLevels', "原版修正: BtlLongRange_Execute's Team_EndBattleIDCmds call -> pool A",
+     REPAIR_WHY.replace('repair.c', 'capture.c') + 'The level-up window after an indirect attack showed only a level gained on the last target team.'),
+    (0x2DFBE, 'Fix_ResultPilot', "原版修正: Stage_ApplyResultToRoster's Roster_SetPilot call -> pool A",
+     REPAIR_WHY + 'A machine a joining pilot brings at an enhancement level stayed at +0 when the player already owned one '
+     '(Strike Rouge, 21B). It is raised, never lowered.'),
+    (0x2DE40, 'Fix_ResultState', "原版修正: Stage_ApplyResultToRoster's Pilot_GetStateByScript call -> pool A",
+     REPAIR_WHY + 'Zabine, who deserts after SP4A / SP4B / SP4S, stayed in the team and met the player in SP5 as the player\'s own '
+     'pilot, unless the save after the stage was loaded. Kincade and Tobia (SP4) and Harry (17A) got their joining '
+     'level and state one stage late the same way.'),
+    (0x5156, 'Fix_AreaHealRate', "原版修正: MapAI_TryMapIDCmd_AreaHeal's MapAI_EvalTeamHealIDCmd call -> pool A",
+     REPAIR_WHY + 'The AI weighed an area repair by the HP of every unit in command range, its enemies too, with a wrong '
+     'maximum HP, and as 0 % with nobody there. It now goes by the units the command can heal.'),
+    (0x5820E, 'Fix_ConfirmInit', "原版修正: BtlPre_Main's BtlSim_Init call before the confirm screen -> pool A",
+     REPAIR_WHY.replace('repair.c', 'capture.c').replace('「原版bug修复完吧」', '「取消“行动封印”，敌人仍不能攻击：修掉」')
+     + 'Notes the weapons of both teams for Fix_ConfirmScene.'),
+    (0x5821E, 'Fix_ConfirmScene', "原版修正: BtlPre_Main's BtlInfo_Main call -> pool A",
+     REPAIR_WHY.replace('repair.c', 'capture.c').replace('「原版bug修复完吧」', '「取消“行动封印”，敌人仍不能攻击：修掉」')
+     + 'B on the confirm screen gave the SP of an ID command back but left the enemies it had sealed without action.'),
 ]
+EDIT_WHY = 'Repair of an original bug (user request 2026-12-29 「原版bug修复完吧」). All editions. '
 # (file offset, new bytes, what, why)
 FIX_EDITS = [
     (0x19842, '092d', '原版修正: capture rate 10 shown as 10, not 0 (cmp r5, #10 -> #9)',
      'Capture_ShowRate drew the tens digit above 10 only. ' + 'User request 2026-12-26 「全部开工」. All editions.'),
-]
+] + [
+    (off, new, '原版修正: team HP rate of the AI: Unit_GetHP -> Unit_GetMecha before Mecha_GetMaxHP',
+     EDIT_WHY + 'The maximum HP was looked up with the current HP as the machine number, so the AI used its repair commands at '
+     'full HP or never.') for off, new in ((0x5C74, '0bf078fb'),)] + [
+    (off, '5910', '原版修正: suspend save, the phase of a seal / move lock (asrs r1, r3, #3 -> #1)',
+     EDIT_WHY + 'The suspend save packs which army set a seal or a move lock above its turns; loading took the wrong bits, so '
+     'the lock ran out in the wrong phase.') for off in (0x86274, 0x86284)] + [
+    (off, 'e800', "原版修正: Lezun's Geara Doga names her as its pilot (character base id 0 -> 232)",
+     EDIT_WHY + "The bonus of a pilot's own machine: mecha 193-195 named nobody.") for off in (0x10D652, 0x10D6B2, 0x10D712)]
 
 # the tab digits 4..9 (c34's 1..3 style, 10 rows x 8 px, palette 2: 1 the tab, e the face, d / a the edges)
 SAVE_DIGITS = [
@@ -456,7 +492,7 @@ def place_labels() -> dict[str, int]:
 
 
 def compile_cave(tmp: Path, addrs: dict[str, int]) -> tuple[dict[str, bytes], dict[str, int]]:
-    """section bytes {text, chatlog, guide, guidepage, nukefx, savecore, saveui, settings, battle, capture} and the symbols"""
+    """section bytes {text, chatlog, guide, guidepage, nukefx, savecore, saveui, settings, battle, capture, repair} and the symbols"""
     (HERE / 'guide_ui.h').write_text(
         '/* generated by build_cave.py from utils/guide.py: the strings guide_page.c names */\nenum { '
         + ', '.join('U_' + k.upper() for k in guide.UI) + ' };\n', encoding='utf-8')
@@ -487,7 +523,8 @@ def compile_cave(tmp: Path, addrs: dict[str, int]) -> tuple[dict[str, bytes], di
                         '-Werror', '-c', str(HERE / src), '-o', objs[-1]], check=True)
     subprocess.run([LLD, '-T', str(HERE / 'qol.ld'), '--gc-sections', '--fatal-warnings', *objs, '-o', str(elf)], check=True)
     parts = {}
-    for sec in ('text', 'chatlog', 'guide', 'guidepage', 'nukefx', 'savecore', 'saveui', 'settings', 'battle', 'capture'):
+    for sec in ('text', 'chatlog', 'guide', 'guidepage', 'nukefx', 'savecore', 'saveui', 'settings', 'battle', 'capture',
+                'repair'):
         out = tmp / f'{sec}.bin'
         subprocess.run([str(LLVM / 'llvm-objcopy'), '-O', 'binary', '-j', f'.{sec}', str(elf), str(out)], check=True)
         parts[sec] = out.read_bytes()
@@ -513,11 +550,13 @@ def main() -> None:
     sui_syms = {k: a for k, a in syms.items() if L.SAVE_UI_RAM <= a < L.SAVE_UI_END}
     assert min(sui_syms.values()) == L.SAVE_UI_RAM and L.SAVE_UI_RAM + len(sui) <= L.SAVE_UI_END, hex(len(sui))
     assert syms['Svc_ListFree'] >= 0x02000000 + SAVE_CORE[0] and SAVE_CORE[0] + len(core) <= SAVE_CORE[1], hex(len(core))
-    battle, capture = parts['battle'], parts['capture']
+    battle, capture, repair = parts['battle'], parts['capture'], parts['repair']
     battle_syms = {k: a for k, a in syms.items() if L.BATTLE_CODE_RAM <= a < L.BATTLE_CODE_END}
     capture_syms = {k: a for k, a in syms.items() if L.CAPTURE_CODE_RAM <= a < L.CAPTURE_CODE_END}
+    repair_syms = {k: a for k, a in syms.items() if L.REPAIR_CODE_RAM <= a < L.REPAIR_CODE_END}
     for code, cs, lo, hi in ((battle, battle_syms, L.BATTLE_CODE_RAM, L.BATTLE_CODE_END),
-                             (capture, capture_syms, L.CAPTURE_CODE_RAM, L.CAPTURE_CODE_END)):
+                             (capture, capture_syms, L.CAPTURE_CODE_RAM, L.CAPTURE_CODE_END),
+                             (repair, repair_syms, L.REPAIR_CODE_RAM, L.REPAIR_CODE_END)):
         assert min(cs.values()) == lo and lo + len(code) <= hi, hex(len(code))
     # data symbols come without the Thumb bit; the guide's two parts by their ranges
     guide_syms = {k: a for k, a in syms.items() if L.GUIDE_CODE_RAM <= a < L.GUIDE_CODE_END}
@@ -530,7 +569,7 @@ def main() -> None:
     assert min(log_syms.values()) == L.LOG_CODE_RAM and L.LOG_CODE_RAM + len(log) <= L.LOG_CODE_END, hex(len(log))
     assert all(a < L.BATTLE_CODE_RAM for k, a in syms.items()
                if k not in log_syms and k not in guide_syms and k not in sui_syms and k not in battle_syms
-               and k not in capture_syms and a >= CAVE)
+               and k not in capture_syms and k not in repair_syms and a >= CAVE)
     for name, a in addrs.items():
         assert a.to_bytes(4, 'little') in body, f'label {name} not referenced by the cave'
     pj = ROOT / 'data/patches/code_patches.json'
@@ -679,7 +718,10 @@ def main() -> None:
              'starts with 跳过战斗 or 原版修正.', battle, battle_syms, L.BATTLE_CODE_RAM, L.BATTLE_CODE_END),
             ('capture', 'The reasons an enemy cannot be captured (data/patches/qol/capture.c), between the UI string bank and '
              'the save slots\' screen part. Its calls are the code_patches.json entries whose what starts with 捕获原因.',
-             capture, capture_syms, L.CAPTURE_CODE_RAM, L.CAPTURE_CODE_END)):
+             capture, capture_syms, L.CAPTURE_CODE_RAM, L.CAPTURE_CODE_END),
+            ('repair', 'More repairs of the original game (data/patches/qol/repair.c), between the dialogue log\'s code and the '
+             'guide\'s. Its calls are among the code_patches.json entries whose what starts with 原版修正.',
+             repair, repair_syms, L.REPAIR_CODE_RAM, L.REPAIR_CODE_END)):
         (ROOT / f'data/patches/{name}.json').write_text(json.dumps({
             '_about': f'{about} Written by build_cave.py; utils/arm9_layout.py puts `hex` at `ram` (pool A, layout.py) in the '
                       'UI bank\'s boot autoload copy.',
@@ -710,7 +752,8 @@ def main() -> None:
     print(f'save-slot core {len(core):#x} bytes of {SAVE_CORE[1] - SAVE_CORE[0]:#x}, '
           f'screen {len(sui):#x} bytes of {L.SAVE_UI_END - L.SAVE_UI_RAM:#x};')
     print(f'battle {len(battle):#x} bytes of {L.BATTLE_CODE_END - L.BATTLE_CODE_RAM:#x}, '
-          f'capture {len(capture):#x} bytes of {L.CAPTURE_CODE_END - L.CAPTURE_CODE_RAM:#x};')
+          f'capture {len(capture):#x} bytes of {L.CAPTURE_CODE_END - L.CAPTURE_CODE_RAM:#x}, '
+          f'repair {len(repair):#x} bytes of {L.REPAIR_CODE_END - L.REPAIR_CODE_RAM:#x};')
     print(f'settings rows {len(settings):#x} bytes of {SET_CODE[1] - SET_CODE[0]:#x};')
     print(f'cave {len(body):#x} bytes of {CAVE_HI - CAVE_LO:#x};',
           ', '.join(f'{k}={syms[k]:#x}' for k in public))

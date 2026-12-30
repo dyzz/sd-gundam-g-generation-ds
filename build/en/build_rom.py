@@ -634,9 +634,17 @@ def load_unit_weapon_names(face) -> dict[int, tuple[str, str, int, int]]:
 
 
 # ---------------------------------------------------------------- layout
-def layout_block(face: T.Face, raw: bytes, text: str, talk: int = 0):
+def credit_codes(face: T.Face, rows: list[str]) -> int:
+    """the width of a credits block in the script's 12 px codes"""
+    return max(1, round(max(map(face.width, rows)) / 12))
+
+
+def layout_block(face: T.Face, raw: bytes, text: str, talk: int = 0, credit: bool = False):
     """-> ("choice", [options]) | ("pages", [[l1, l2?], ...], lead cells) | ("talk", [[rows]], 0).
-    talk: the JP row count of a narration block (utils/talk_blocks.py), 0 for dialogue"""
+    talk: the JP row count of a narration block (utils/talk_blocks.py), 0 for dialogue;
+    credit: the narration block is one of the staff credits"""
+    if credit:
+        return ("talk", [T.credit_rows(face, text, talk)], 0)
     if talk:
         return ("talk", [T.talk_rows(face, T.normalize(text), talk)], 0)
     if T.is_choice(raw):
@@ -689,6 +697,7 @@ def lay_out_all(face, jrom, stages, plates):
         out, errors = {}, []
         en, jp = stages.get(stem, {}), files[stem]
         talk = {o: len(TB.rows(jp, o)) for o in TB.block_offsets(jp)}
+        credits = set(TB.credit_offsets(jp))
         for e in json.loads((ZH / "stages" / f"{stem}.json").read_text())["edits"]:
             off = int(e["jp_offset"], 16)
             if e["kind"] not in TEXT_KINDS or off not in en:
@@ -703,7 +712,7 @@ def lay_out_all(face, jrom, stages, plates):
             else:
                 raw = bytes(jp[start:off + e["jp_len"]])
             try:
-                out[(stem, off)] = layout_block(face, raw, en[off], talk.get(start, 0))
+                out[(stem, off)] = layout_block(face, raw, en[off], talk.get(start, 0), start in credits)
             except ValueError as x:
                 errors.append(f"{stem} 0x{off:X}: {x}")
         return out, errors
@@ -1242,6 +1251,9 @@ def build(args, held: dict[str, dict]) -> dict:
         if cur[:1] != b"\x15" or cur[-2:] != b"\0\0":
             raise SystemExit(f"event 0x{o:X}: not a 0x15 ... 00 00 page in the Simplified ROM")
         rows = [enc(r) for r in ev_rows[o]]
+        last = T.codes_of(T.units_of(face, ev_rows[o][-1], True, macros), macros)
+        if last > T.ROW_CODES:
+            last = len(T.cells_of(face, ev_rows[o][-1]))
         prows = [plain(r) for r in ev_rows[o]]          # pool rows: no macros (see POOL_B)
         room = n - 2
         best = None
@@ -1249,6 +1261,8 @@ def build(args, held: dict[str, dict]) -> dict:
             src = sum(5 if mask >> k & 1 else len(r) + 1 for k, r in enumerate(rows))
             if src > room:
                 continue
+            if not mask and last + room - src > T.ROW_CODES:    # the pads are codes of the last row:
+                continue                                      # over 32 they leave TextWork.codes
             cost = sum(len(prows[k]) + 1 for k in range(len(rows)) if mask >> k & 1 and prows[k] + b"\0" not in pool_at)
             if best is None or (cost, bin(mask).count("1")) < best[0]:
                 best = ((cost, bin(mask).count("1")), mask, src)
@@ -1589,6 +1603,7 @@ def build(args, held: dict[str, dict]) -> dict:
             continue
         sd = json.loads(src.read_text())
         jp = jrom.getFileByName(src.stem + ".bin")
+        credits, widths = set(TB.credit_offsets(jp)), []
         mine = {}
         for e in sd["edits"]:
             key = (src.stem, int(e["jp_offset"], 16))
@@ -1614,8 +1629,13 @@ def build(args, held: dict[str, dict]) -> dict:
                                          for p in pages) + b"\0"
                 stats["choices"] += 1
             elif kind == "talk":         # one block, one sprite row each (Talk_DrawBlock)
-                blob += b"\x15" + b"".join(enc(r, limit=T.TALK_CODES) + b"\0" for r in pages[0]) + b"\0"
+                blob += b"\x15" + b"".join((enc(r, limit=T.TALK_CODES) or b"\x01") + b"\0"
+                                                   for r in pages[0]) + b"\0"
                 stats["talk_blocks"] += 1
+                line_at = heads.get(key, off)
+                if line_at in credits:        # the script centres the block by this width
+                    widths.append({"kind": "gameplay", "jp_offset": hex(TB.credit_width_at(line_at)), "jp_len": 2,
+                                   "zh_hex": struct.pack("<H", credit_codes(face, pages[0])).hex()})
             else:
                 for p in pages:
                     blob += b"\x15" + b"\x01" * lead + enc(p[0], limit=T.ROW_CODES - lead) + b"\0"
@@ -1635,6 +1655,7 @@ def build(args, held: dict[str, dict]) -> dict:
             if zh_span:
                 mine[f"{src.stem}@{e['jp_offset']}"].update(
                     zh_head=zb[:zh_span[0]].hex(), zh_tail=zb[zh_span[1]:].hex())
+        sd["edits"] += widths
         sd.pop("built_size", None)
         stage_text.STAGE_BUFFER_SIZE, buf = 0x40000, stage_text.STAGE_BUFFER_SIZE
         try:

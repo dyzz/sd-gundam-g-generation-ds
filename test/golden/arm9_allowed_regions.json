@@ -12,6 +12,21 @@
    "what": "特殊模式: Proc_NewGameSpecial's Flag_SetGlobal(0x14, 1) call -> cave (marks of a first ending)"
   },
   {
+   "lo": "0x005156",
+   "hi": "0x00515A",
+   "what": "原版修正: MapAI_TryMapIDCmd_AreaHeal's MapAI_EvalTeamHealIDCmd call -> pool A"
+  },
+  {
+   "lo": "0x005C74",
+   "hi": "0x005C78",
+   "what": "原版修正: team HP rate of the AI: Unit_GetHP -> Unit_GetMecha before Mecha_GetMaxHP"
+  },
+  {
+   "lo": "0x00607E",
+   "hi": "0x006082",
+   "what": "原版修正: MapAI_ExecuteAttack's MapAI_ChooseTeamWeapons call -> pool A"
+  },
+  {
    "lo": "0x0F744",
    "hi": "0x0F750",
    "what": "pilot-CID setter trampoline: preserve earned Kamille CID 44 against the post-clear default-CID 43 replay"
@@ -342,6 +357,16 @@
    "what": "快进: Event_Run's VM_Run call -> cave"
   },
   {
+   "lo": "0x02DE40",
+   "hi": "0x02DE44",
+   "what": "原版修正: Stage_ApplyResultToRoster's Pilot_GetStateByScript call -> pool A"
+  },
+  {
+   "lo": "0x02DFBE",
+   "hi": "0x02DFC2",
+   "what": "原版修正: Stage_ApplyResultToRoster's Roster_SetPilot call -> pool A"
+  },
+  {
    "lo": "0x02EE70",
    "hi": "0x02EE78",
    "what": "快进: EventCmd_Dispatch (native command 14:xx) -> cave"
@@ -572,6 +597,11 @@
    "what": "learn-level digits one cell left (BackStage panel ID COMMAND rows): 等级 9习得 instead of 等级 9得 (code_patches.json)"
   },
   {
+   "lo": "0x057BC0",
+   "hi": "0x057BC4",
+   "what": "原版修正: BtlLongRange_Execute's BtlSim_RunLongRange call -> pool A"
+  },
+  {
    "lo": "0x057C58",
    "hi": "0x057C5C",
    "what": "跳过战斗: the indirect attack's BtlScene_Run call -> pool A"
@@ -580,6 +610,21 @@
    "lo": "0x057E66",
    "hi": "0x057E6A",
    "what": "跳过战斗: the indirect attack's per-target BtlScene_Run call -> pool A"
+  },
+  {
+   "lo": "0x057E9C",
+   "hi": "0x057EA0",
+   "what": "原版修正: BtlLongRange_Execute's Team_EndBattleIDCmds call -> pool A"
+  },
+  {
+   "lo": "0x05820E",
+   "hi": "0x058212",
+   "what": "原版修正: BtlPre_Main's BtlSim_Init call before the confirm screen -> pool A"
+  },
+  {
+   "lo": "0x05821E",
+   "hi": "0x058222",
+   "what": "原版修正: BtlPre_Main's BtlInfo_Main call -> pool A"
   },
   {
    "lo": "0x058324",
@@ -595,6 +640,11 @@
    "lo": "0x05E428",
    "hi": "0x05E42C",
    "what": "金手指 经验值倍率 (battle): BtlSim_DistributeExp's Pilot_GetClass call -> cave"
+  },
+  {
+   "lo": "0x05FA36",
+   "hi": "0x05FA3A",
+   "what": "原版修正: BtlSim_BattleStartRegen's test of slot 3 -> pool A"
   },
   {
    "lo": "0x063C92",
@@ -792,6 +842,16 @@
    "what": "读档: Save_ApplyCommonBody's Save_ApplyFormation call -> cave (drop owned slots with a bad mecha id)"
   },
   {
+   "lo": "0x086274",
+   "hi": "0x086276",
+   "what": "原版修正: suspend save, the phase of a seal / move lock (asrs r1, r3, #3 -> #1)"
+  },
+  {
+   "lo": "0x086284",
+   "hi": "0x086286",
+   "what": "原版修正: suspend save, the phase of a seal / move lock (asrs r1, r3, #3 -> #1)"
+  },
+  {
    "lo": "0x086D04",
    "hi": "0x086D08",
    "what": "title: special mode and extras offered without a game clear (Save_IsCleared returns 1)"
@@ -845,6 +905,21 @@
    "lo": "0x0F9448",
    "hi": "0x0FC650",
    "what": "ID-command effect-detail string pool (translated in place)"
+  },
+  {
+   "lo": "0x10D652",
+   "hi": "0x10D654",
+   "what": "原版修正: Lezun's Geara Doga names her as its pilot (character base id 0 -> 232)"
+  },
+  {
+   "lo": "0x10D6B2",
+   "hi": "0x10D6B4",
+   "what": "原版修正: Lezun's Geara Doga names her as its pilot (character base id 0 -> 232)"
+  },
+  {
+   "lo": "0x10D712",
+   "hi": "0x10D714",
+   "what": "原版修正: Lezun's Geara Doga names her as its pilot (character base id 0 -> 232)"
   },
   {
    "lo": "0x11A2A0",

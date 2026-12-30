@@ -19,22 +19,50 @@ block the script centred to centre its own rows (utils/talk_origin.py).
 The script calls every such block as a function of its own, `04 00 15 ... 00 00 01`
 (reserve 0 locals, the block, return); dialogue is never framed this way. A runtime break on
 Talk_DrawBlock over the stage 00 ending hit exactly its `04 00 15` blocks.
+
+The staff credits of the endings (7 files, 32 blocks each) are talk blocks too, framed by a
+call of their own opening routine, which turns the flag on and sets alignment 2:
+
+    04 00  06 <y>  06 <n>  13 <open>  00 02  15 ... 00 00  06 <frames>  13 <close>  00 01  01
+
+``open`` starts `04 02 06 22 00 13`; it puts the block at x = 128 - 6n, n = the codes of its
+longest row (`credit_width_at`). Only the one 0x15 after the call is closed again: a second one
+stays on the screen (English v2.0-v2.2 split the credits into pages, 2026-12-30).
 """
 
 from __future__ import annotations
 
 import re
+import struct
 
+STAGE_RAM = 0x0232C800  # where a stage file is loaded
 ROW_CODES = 18          # 0x6C0 / (2 rows x 32 B) = 27 tiles = 18 codes x 1.5 tiles
 ROW_PX = 216            # 18 x 12 px
 ALIGN3_ROW_BYTES = 32   # line[0x20] of the justified mode
 
 _HEAD = re.compile(rb"\x04\x00\x15")
+_CREDIT = re.compile(rb"\x06..\x06..\x13(....)\x00\x02\x15", re.S)
+_CREDIT_OPEN = bytes.fromhex("040206220013")
 
 
 def block_offsets(data: bytes) -> list[int]:
     """offsets of the 0x15 opcode of every talk block in a stage file"""
-    return [m.start() + 2 for m in _HEAD.finditer(data)]
+    return sorted([m.start() + 2 for m in _HEAD.finditer(data)] + credit_offsets(data))
+
+
+def credit_offsets(data: bytes) -> list[int]:
+    """offsets of the 0x15 opcode of every staff credits block in a stage file"""
+    out = []
+    for m in _CREDIT.finditer(data):
+        callee = struct.unpack("<I", m.group(1))[0] - STAGE_RAM
+        if 0 <= callee < len(data) and data[callee:callee + len(_CREDIT_OPEN)] == _CREDIT_OPEN:
+            out.append(m.end() - 1)
+    return out
+
+
+def credit_width_at(off: int) -> int:
+    """where the u16 row width (in 12 px codes) of the credits block at off stands"""
+    return off - 9
 
 
 def rows(data: bytes, off: int) -> list[bytes]:

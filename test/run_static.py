@@ -389,10 +389,11 @@ def stage_baseline(fn: str, dj: bytes) -> bytes:
 
 def stage_operand_edits(dj: bytes, edition: str) -> set:
     """JP offsets whose operand bytes may differ from ``stage_baseline``: in the Chinese editions the x origins
-    of the centred narration (utils/talk_origin.py)."""
-    from utils import talk_origin
+    of the centred narration (utils/talk_origin.py), in English the widths of the staff credits, which
+    build/en/check_rom.py holds to the drawn rows (en_talk_blocks)."""
+    from utils import talk_blocks, talk_origin
     if edition == "en":
-        return set()
+        return {talk_blocks.credit_width_at(o) + k for o in talk_blocks.credit_offsets(dj) for k in (0, 1)}
     return {site + k for site, *_ in talk_origin.sites(dj, STG_BASE) for k in (0, 1)}
 
 
@@ -5651,7 +5652,7 @@ CHAT_LOG_SITES = {
     0x2BBD2: (0x0202C468, "Log_FrameEnd"),      # Talk_Open's typing loop
     0x651EE: (0x020656D0, "Log_BtlFrameEnd"),   # BtlTalk_Open's typing loop: BtlMsg_FrameEnd
 }
-CHAT_LOG_CODE = (0x0232B600, 0x0232C000)        # pool A, above the speaker-plate table
+CHAT_LOG_CODE = (0x0232B600, 0x0232BE00)        # pool A, above the speaker-plate table
 CHAT_LOG_STATE = (0x0232C400, 0x0232C800)       # never loaded: the log survives a soft reset
 
 
@@ -5668,17 +5669,21 @@ def _autoload(a9: bytes):
 
 
 BATTLE_CODES = {"battle": (layout.BATTLE_CODE_RAM, layout.BATTLE_CODE_END, ("跳过战斗", "原版修正")),
-                "capture": (layout.CAPTURE_CODE_RAM, layout.CAPTURE_CODE_END, ("捕获原因",))}
+                "capture": (layout.CAPTURE_CODE_RAM, layout.CAPTURE_CODE_END, ("捕获原因",)),
+                "repair": (layout.REPAIR_CODE_RAM, layout.REPAIR_CODE_END, ("原版修正",))}
 
 
 def gate_battle_code(rep, ctx):
-    """START skip, capture reasons and the repairs of battle.c (all editions; the English ROM is checked by
-    build/en/check_rom.py en_battle_code): (1) data/patches/battle.json and capture.json are in the image where the
+    """START skip, capture reasons and the repairs of battle.c and repair.c (all editions; the English ROM is checked by
+    build/en/check_rom.py en_battle_code): (1) data/patches/battle.json, capture.json and repair.json are in the image where the
     boot autoload copy puts them, inside their blocks; (2) every code_patches entry of theirs is in the image, and a
-    call among them aims at a function of its block; (3) every function named Skip_*, Cap_* or Fix_* there is called."""
+    call among them aims at a function of its block (原版修正: of battle, repair or capture, or it is a repaired call
+    of the original); (3) every function named Skip_*, Cap_* or Fix_* there is called."""
     a9, problems, sizes, n = ctx["a9"], [], [], 0
     entries = json.loads((REPO / "data/patches/code_patches.json").read_text(encoding="utf-8"))["entries"]
     called = set()
+    every = {int(v, 16) for name in BATTLE_CODES
+             for v in json.loads((REPO / f"data/patches/{name}.json").read_text(encoding="utf-8"))["symbols"].values()}
     for name, (lo, hi, what) in BATTLE_CODES.items():
         doc = json.loads((REPO / f"data/patches/{name}.json").read_text(encoding="utf-8"))
         code, funcs = bytes.fromhex(doc["hex"]), {k: int(v, 16) for k, v in doc["symbols"].items()}
@@ -5695,12 +5700,12 @@ def gate_battle_code(rep, ctx):
             n += 1
             if a9[off:off + len(new)] != new:
                 problems.append(f"{name}: hook 0x{off:X} is not in the image")
-            if len(new) == 4:
+            if " -> pool A" in e["what"]:
                 h, l = struct.unpack("<HH", new)
                 d = (h & 0x7FF) << 12 | (l & 0x7FF) << 1
                 tgt = RAM_BASE + off + 4 + (d - (1 << 23) if d & (1 << 22) else d)
-                if tgt not in funcs.values():
-                    problems.append(f"{name}: hook 0x{off:X} calls 0x{tgt:08X}, no function of the block")
+                if h >> 11 != 0x1E or l >> 11 != 0x1F or tgt not in every:
+                    problems.append(f"{name}: hook 0x{off:X} calls 0x{tgt:08X}, no function of these blocks")
                 called.add(tgt)
         for k, v in funcs.items():
             if k.startswith(("Skip_", "Cap_", "Fix_")) and k != "Fix_ApplyFormation" and v not in called:

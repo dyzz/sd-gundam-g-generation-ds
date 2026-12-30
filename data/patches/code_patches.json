@@ -1125,43 +1125,43 @@
   {
    "file_offset": "0x84164",
    "old_hex": "00f058ff",
-   "new_hex": "a6f2ccfd",
-   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards 0x0232AD00",
+   "new_hex": "a6f2ecfd",
+   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards 0x0232AD40",
    "why": "Nine save slots (user request 2026-12-21 「先做 9 位翻页版」): the save and load screens show three pages of the original three cards (L / R or LEFT / RIGHT, or UP / DOWN past the first / last card). Logical slots 0..2 and 4..9, the system record stays slot 3, so saves of the original game read unchanged. data/patches/qol/saveslots.c: the core (Svc_*) over the dead original summary / scan functions 0x02085AD8..0x02085D48, the screen (Svu_*) in pool A after the guide. All editions. Makes the replaced call, then draws the page label and, on pages 2 and 3, the number tabs 4..9."
   },
   {
    "file_offset": "0x84318",
    "old_hex": "00f07efe",
-   "new_hex": "a6f2f2fc",
-   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards 0x0232AD00",
+   "new_hex": "a6f212fd",
+   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards 0x0232AD40",
    "why": "Nine save slots (user request 2026-12-21 「先做 9 位翻页版」): the save and load screens show three pages of the original three cards (L / R or LEFT / RIGHT, or UP / DOWN past the first / last card). Logical slots 0..2 and 4..9, the system record stays slot 3, so saves of the original game read unchanged. data/patches/qol/saveslots.c: the core (Svc_*) over the dead original summary / scan functions 0x02085AD8..0x02085D48, the screen (Svu_*) in pool A after the guide. All editions. Makes the replaced call, then draws the page label and, on pages 2 and 3, the number tabs 4..9."
   },
   {
    "file_offset": "0x8432C",
    "old_hex": "00f074fe",
-   "new_hex": "a6f2e8fc",
-   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards 0x0232AD00",
+   "new_hex": "a6f208fd",
+   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards 0x0232AD40",
    "why": "Nine save slots (user request 2026-12-21 「先做 9 位翻页版」): the save and load screens show three pages of the original three cards (L / R or LEFT / RIGHT, or UP / DOWN past the first / last card). Logical slots 0..2 and 4..9, the system record stays slot 3, so saves of the original game read unchanged. data/patches/qol/saveslots.c: the core (Svc_*) over the dead original summary / scan functions 0x02085AD8..0x02085D48, the screen (Svu_*) in pool A after the guide. All editions. Makes the replaced call, then draws the page label and, on pages 2 and 3, the number tabs 4..9."
   },
   {
    "file_offset": "0x8447C",
    "old_hex": "00f0ccfd",
-   "new_hex": "a6f240fc",
-   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards 0x0232AD00",
+   "new_hex": "a6f260fc",
+   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards 0x0232AD40",
    "why": "Nine save slots (user request 2026-12-21 「先做 9 位翻页版」): the save and load screens show three pages of the original three cards (L / R or LEFT / RIGHT, or UP / DOWN past the first / last card). Logical slots 0..2 and 4..9, the system record stays slot 3, so saves of the original game read unchanged. data/patches/qol/saveslots.c: the core (Svc_*) over the dead original summary / scan functions 0x02085AD8..0x02085D48, the screen (Svu_*) in pool A after the guide. All editions. Makes the replaced call, then draws the page label and, on pages 2 and 3, the number tabs 4..9."
   },
   {
    "file_offset": "0x84602",
    "old_hex": "00f009fd",
-   "new_hex": "a6f27dfb",
-   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards 0x0232AD00",
+   "new_hex": "a6f29dfb",
+   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards 0x0232AD40",
    "why": "Nine save slots (user request 2026-12-21 「先做 9 位翻页版」): the save and load screens show three pages of the original three cards (L / R or LEFT / RIGHT, or UP / DOWN past the first / last card). Logical slots 0..2 and 4..9, the system record stays slot 3, so saves of the original game read unchanged. data/patches/qol/saveslots.c: the core (Svc_*) over the dead original summary / scan functions 0x02085AD8..0x02085D48, the screen (Svu_*) in pool A after the guide. All editions. Makes the replaced call, then draws the page label and, on pages 2 and 3, the number tabs 4..9."
   },
   {
    "file_offset": "0x84616",
    "old_hex": "00f0fffc",
-   "new_hex": "a6f273fb",
-   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards 0x0232AD00",
+   "new_hex": "a6f293fb",
+   "what": "9存档位: SaveMenu_DrawCards call -> Svu_DrawCards 0x0232AD40",
    "why": "Nine save slots (user request 2026-12-21 「先做 9 位翻页版」): the save and load screens show three pages of the original three cards (L / R or LEFT / RIGHT, or UP / DOWN past the first / last card). Logical slots 0..2 and 4..9, the system record stays slot 3, so saves of the original game read unchanged. data/patches/qol/saveslots.c: the core (Svc_*) over the dead original summary / scan functions 0x02085AD8..0x02085D48, the screen (Svu_*) in pool A after the guide. All editions. Makes the replaced call, then draws the page label and, on pages 2 and 3, the number tabs 4..9."
   },
   {
@@ -1423,6 +1423,111 @@
    "new_hex": "092d",
    "what": "原版修正: capture rate 10 shown as 10, not 0 (cmp r5, #10 -> #9)",
    "why": "Capture_ShowRate drew the tens digit above 10 only. User request 2026-12-26 「全部开工」. All editions."
+  },
+  {
+   "file_offset": "0x5FA36",
+   "old_hex": "1748007c",
+   "new_hex": "ccf2e3f9",
+   "what": "原版修正: BtlSim_BattleStartRegen's test of slot 3 -> pool A 0x0232BE00",
+   "why": "Repair of an original bug (user request 2026-12-29 「原版bug修复完吧」), data/patches/qol/repair.c. All editions. In an indirect attack by an enemy the attacker regenerated once for every target and the defenders never did; now each side does once."
+  },
+  {
+   "file_offset": "0x607E",
+   "old_hex": "fff7c5fa",
+   "new_hex": "25f3d5fe",
+   "what": "原版修正: MapAI_ExecuteAttack's MapAI_ChooseTeamWeapons call -> pool A 0x0232BE2C",
+   "why": "Repair of an original bug (user request 2026-12-29 「原版bug修复完吧」), data/patches/qol/repair.c. All editions. The AI judged its weapons by the kind of the last battle: after an indirect attack or the weapon check its next normal attack was weighed as an indirect one."
+  },
+  {
+   "file_offset": "0x57BC0",
+   "old_hex": "08f054f8",
+   "new_hex": "d3f23ef8",
+   "what": "原版修正: BtlLongRange_Execute's BtlSim_RunLongRange call -> pool A 0x0232AC40",
+   "why": "Repair of an original bug (user request 2026-12-29 「原版bug修复完吧」), data/patches/qol/capture.c. All editions. Notes the levels before an indirect attack for Fix_StartLevels."
+  },
+  {
+   "file_offset": "0x57E9C",
+   "old_hex": "cef7dcfe",
+   "new_hex": "d2f2eefe",
+   "what": "原版修正: BtlLongRange_Execute's Team_EndBattleIDCmds call -> pool A 0x0232AC7C",
+   "why": "Repair of an original bug (user request 2026-12-29 「原版bug修复完吧」), data/patches/qol/capture.c. All editions. The level-up window after an indirect attack showed only a level gained on the last target team."
+  },
+  {
+   "file_offset": "0x2DFBE",
+   "old_hex": "e1f72dfe",
+   "new_hex": "fdf2d1ff",
+   "what": "原版修正: Stage_ApplyResultToRoster's Roster_SetPilot call -> pool A 0x0232BF64",
+   "why": "Repair of an original bug (user request 2026-12-29 「原版bug修复完吧」), data/patches/qol/repair.c. All editions. A machine a joining pilot brings at an enhancement level stayed at +0 when the player already owned one (Strike Rouge, 21B). It is raised, never lowered."
+  },
+  {
+   "file_offset": "0x2DE40",
+   "old_hex": "e1f75afc",
+   "new_hex": "fef295f8",
+   "what": "原版修正: Stage_ApplyResultToRoster's Pilot_GetStateByScript call -> pool A 0x0232BF6E",
+   "why": "Repair of an original bug (user request 2026-12-29 「原版bug修复完吧」), data/patches/qol/repair.c. All editions. Zabine, who deserts after SP4A / SP4B / SP4S, stayed in the team and met the player in SP5 as the player's own pilot, unless the save after the stage was loaded. Kincade and Tobia (SP4) and Harry (17A) got their joining level and state one stage late the same way."
+  },
+  {
+   "file_offset": "0x5C74",
+   "old_hex": "0bf036fb",
+   "new_hex": "0bf078fb",
+   "what": "原版修正: team HP rate of the AI: Unit_GetHP -> Unit_GetMecha before Mecha_GetMaxHP",
+   "why": "Repair of an original bug (user request 2026-12-29 「原版bug修复完吧」). All editions. The maximum HP was looked up with the current HP as the machine number, so the AI used its repair commands at full HP or never."
+  },
+  {
+   "file_offset": "0x86274",
+   "old_hex": "d910",
+   "new_hex": "5910",
+   "what": "原版修正: suspend save, the phase of a seal / move lock (asrs r1, r3, #3 -> #1)",
+   "why": "Repair of an original bug (user request 2026-12-29 「原版bug修复完吧」). All editions. The suspend save packs which army set a seal or a move lock above its turns; loading took the wrong bits, so the lock ran out in the wrong phase."
+  },
+  {
+   "file_offset": "0x86284",
+   "old_hex": "d910",
+   "new_hex": "5910",
+   "what": "原版修正: suspend save, the phase of a seal / move lock (asrs r1, r3, #3 -> #1)",
+   "why": "Repair of an original bug (user request 2026-12-29 「原版bug修复完吧」). All editions. The suspend save packs which army set a seal or a move lock above its turns; loading took the wrong bits, so the lock ran out in the wrong phase."
+  },
+  {
+   "file_offset": "0x10D652",
+   "old_hex": "0000",
+   "new_hex": "e800",
+   "what": "原版修正: Lezun's Geara Doga names her as its pilot (character base id 0 -> 232)",
+   "why": "Repair of an original bug (user request 2026-12-29 「原版bug修复完吧」). All editions. The bonus of a pilot's own machine: mecha 193-195 named nobody."
+  },
+  {
+   "file_offset": "0x10D6B2",
+   "old_hex": "0000",
+   "new_hex": "e800",
+   "what": "原版修正: Lezun's Geara Doga names her as its pilot (character base id 0 -> 232)",
+   "why": "Repair of an original bug (user request 2026-12-29 「原版bug修复完吧」). All editions. The bonus of a pilot's own machine: mecha 193-195 named nobody."
+  },
+  {
+   "file_offset": "0x10D712",
+   "old_hex": "0000",
+   "new_hex": "e800",
+   "what": "原版修正: Lezun's Geara Doga names her as its pilot (character base id 0 -> 232)",
+   "why": "Repair of an original bug (user request 2026-12-29 「原版bug修复完吧」). All editions. The bonus of a pilot's own machine: mecha 193-195 named nobody."
+  },
+  {
+   "file_offset": "0x5156",
+   "old_hex": "00f0ebfc",
+   "new_hex": "26f373fe",
+   "what": "原版修正: MapAI_TryMapIDCmd_AreaHeal's MapAI_EvalTeamHealIDCmd call -> pool A 0x0232BE40",
+   "why": "Repair of an original bug (user request 2026-12-29 「原版bug修复完吧」), data/patches/qol/repair.c. All editions. The AI weighed an area repair by the HP of every unit in command range, its enemies too, with a wrong maximum HP, and as 0 % with nobody there. It now goes by the units the command can heal."
+  },
+  {
+   "file_offset": "0x5820E",
+   "old_hex": "07f00bff",
+   "new_hex": "d2f249fd",
+   "what": "原版修正: BtlPre_Main's BtlSim_Init call before the confirm screen -> pool A 0x0232ACA4",
+   "why": "Repair of an original bug (user request 2026-12-29 「取消“行动封印”，敌人仍不能攻击：修掉」), data/patches/qol/capture.c. All editions. Notes the weapons of both teams for Fix_ConfirmScene."
+  },
+  {
+   "file_offset": "0x5821E",
+   "old_hex": "03f001fe",
+   "new_hex": "d2f248fd",
+   "what": "原版修正: BtlPre_Main's BtlInfo_Main call -> pool A 0x0232ACB2",
+   "why": "Repair of an original bug (user request 2026-12-29 「取消“行动封印”，敌人仍不能攻击：修掉」), data/patches/qol/capture.c. All editions. B on the confirm screen gave the SP of an ID command back but left the enemies it had sealed without action."
   }
  ],
  "_paved_ref_allowlist": {

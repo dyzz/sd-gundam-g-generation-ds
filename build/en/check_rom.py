@@ -281,7 +281,7 @@ def main(argv=None) -> int:
         fail("en_turn", f"reads {read!r}")
     for msg in TT.strings_fit(sum(map(adv, pre)) + 2 * max(map(adv, dig)), len(pre) + 2):
         fail("en_turn", msg)
-    n_talk = 0
+    n_talk = n_credit = 0
     for name in TB.stage_names(jrom):
         jp, built = bytes(jrom.getFileByName(name)), bytes(rom.getFileByName(name))
         jo, bo = TB.block_offsets(jp), TB.block_offsets(built)
@@ -298,8 +298,22 @@ def main(argv=None) -> int:
                 px = row_px(toks)
                 if px > TK.ROW_PX or len(toks) > T.TALK_CODES:
                     fail("en_talk_blocks", f"{name} JP 0x{j:X} row {k + 1}: {px} px, {len(toks)} codes")
-    if n_talk != 175:
-        fail("en_talk_blocks", f"{n_talk} talk blocks, expected 175")
+        # the staff credits: centred by the width the script gives, in 12 px codes, and one closed block each
+        for j, b in zip(TB.credit_offsets(jp), TB.credit_offsets(built)):
+            n_credit += 1
+            br = TB.rows(built, b)
+            px = max(row_px(tokens(r, dn)) for r in br if r != b"\x01")
+            given = struct.unpack_from("<H", built, TB.credit_width_at(b))[0]
+            english = f"{name[:-4]}@{hex(j)}" in lay["blocks"]     # most of _STG98's stay Japanese
+            if english and abs(12 * given - px) > 6:
+                fail("en_talk_blocks", f"{name} JP 0x{j:X}: credits {px} px wide, placed as {12 * given} px")
+            if len(br) != len(TB.rows(jp, j)):
+                fail("en_talk_blocks", f"{name} JP 0x{j:X}: credits of {len(br)} rows")
+            end = b + 1 + sum(len(r) + 1 for r in br) + 1
+            if built[end:].lstrip(b"\0")[:1] != b"\x06":
+                fail("en_talk_blocks", f"{name} JP 0x{j:X}: the credits block is not closed after its text")
+    if (n_talk, n_credit) != (399, 224):
+        fail("en_talk_blocks", f"{n_talk} talk blocks, {n_credit} of them credits, expected 399 / 224")
 
     # ---- dialogue
     res["en_dialogue_rows"], res["en_choices"], res["en_stage_cap"] = [], [], []
@@ -360,7 +374,7 @@ def main(argv=None) -> int:
             for p in pages:
                 lines = p.split(b"\0")
                 lines = lines[:lines.index(b"")] if b"" in lines else lines
-                if not 1 <= len(lines) <= 2:
+                if not 1 <= len(lines) <= (2 if blk["kind"] != "talk" else 16):    # talk: one sprite a row
                     fail("en_dialogue_rows", f"{key}: a page of {len(lines)} rows")
                 rows += lines
             want = [ln for p in blk["pages"] for ln in p]
@@ -493,7 +507,7 @@ def main(argv=None) -> int:
         o, new = int(p["file_offset"], 16), bytes.fromhex(p["new_hex"])
         if p["what"].startswith(("跳过战斗", "捕获原因", "原版修正")) and (p.get("edition") or a[o:o + len(new)] != new):
             fail("en_battle_code", f"hook at 0x{o:X}")
-    for name in ("battle", "capture"):
+    for name in ("battle", "capture", "repair"):
         if a.count(bytes.fromhex(json.loads((REPO / f"data/patches/{name}.json").read_text())["hex"])) != 1:
             fail("en_battle_code", f"the {name} code is not in the ARM9 once")
 
@@ -950,6 +964,8 @@ def main(argv=None) -> int:
                     e += 2 if blk[e] >= 0xE0 else 1
                 row = blk[i:e]
             toks = tokens(row, dn, seen)
+            if len(toks) > T.ROW_CODES:            # the pads count: TextWork.codes holds 33
+                fail("en_events", f"{off_s}: a row of {len(toks)} codes with its pad blanks")
             while toks and toks[-1] == 1:          # trailing pad blanks
                 toks.pop()
             if 1 in toks or any(1 < t < 0x16 for t in toks):

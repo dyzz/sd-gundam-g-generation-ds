@@ -156,3 +156,58 @@ void Cap_Dispatch(u16 cmd) {
     Field_FrameEnd();
     MapCmdMenu_Open(CMD_CAPTURE);
 }
+
+/* ---- two repairs of the original game (the others: repair.c, whose block is full) ---- */
+u8 Pilot_GetLevel(u8 pilot);
+u8 Unit_GetPilot(u8 uid);
+void BtlSim_RunLongRange(void);
+void Team_EndBattleIDCmds(u8* team);
+#define SIM_UID(i)   REG8(0x0227DE74 + (i) * 0x44)        /* g_BtlSim: slots 0-2 the player's side, 3-5 the other */
+#define SIM_LEVEL(i) REG8(0x0227DE74 + (i) * 0x44 + 0x41) /* pilotLevelBefore */
+
+static u8 s_level[6];
+
+/* BtlLongRange_Execute, `bl BtlSim_RunLongRange` (before the first target) and `bl Team_EndBattleIDCmds` (after the
+   last): the level-up window compares with the level before the battle with the last target team, so a level gained on
+   an earlier one was not shown. Give it the levels from before the attack */
+void Fix_NoteLevels(void) {
+    s32 i;
+    for (i = 0; i < 6; i++)
+        s_level[i] = SIM_UID(i) ? Pilot_GetLevel(Unit_GetPilot(SIM_UID(i))) : 0;
+    BtlSim_RunLongRange();
+}
+void Fix_StartLevels(u8* team) {
+    s32 i;
+    for (i = 0; i < 6; i++)
+        if (s_level[i])
+            SIM_LEVEL(i) = s_level[i];
+    Team_EndBattleIDCmds(team);
+}
+
+/* BtlPre_Main, `bl BtlSim_Init` and `bl BtlInfo_Main` (the confirm screen): setting the battle up lets an ID command
+   that seals the other team (kind 0x15) put its weapons to "no action". B gave the SP and the command back, but not the
+   weapons, so an attacking enemy stayed sealed for free. Give back the weapons from before */
+#define UNIT_WEAPON(uid) REG8(0x0228F490 + (uid) * 0x5E + 0x1F)
+void BtlSim_Init(void);
+s32 BtlInfo_Main(s32 canCancel, void* unused);
+static u8 s_weapon[6];
+static __attribute__((noinline)) void copy_weapons(s32 back) {
+    volatile u8* uid = &SIM_UID(0);
+    u8* w = s_weapon;
+    for (; w < s_weapon + 6; w++, uid += 0x44) {
+        volatile u8* p = &UNIT_WEAPON(*uid);
+        if (back)
+            *p = *w;
+        *w = *p;
+    }
+}
+void Fix_ConfirmInit(void) {
+    copy_weapons(0);
+    BtlSim_Init();
+}
+s32 Fix_ConfirmScene(s32 canCancel, void* unused) {
+    s32 ret = BtlInfo_Main(canCancel, unused);
+    if (ret)                              /* B */
+        copy_weapons(1);
+    return ret;
+}

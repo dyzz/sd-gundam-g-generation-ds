@@ -10,6 +10,7 @@ space 3px.
 """
 from __future__ import annotations
 
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -345,6 +346,26 @@ def talk_rows(face: Face, text: str, max_rows: int) -> list[str]:
         raise ValueError(f"narration needs {need} rows of {TALK_PX} px / {TALK_CODES} codes, "
                          f"the JP block has {max_rows}: {text!r}")
     return list(res[2])
+
+
+CREDIT_GAP = " " * 4            # 12 px between the two names of a row
+
+
+def credit_rows(face: Face, text: str, n_rows: int) -> list[str]:
+    """a staff credits block: its own rows, a blank one "". The source pads a row with {01} to fill
+    the Japanese columns; the game centres a row by its pixels, so the pads at its ends go and the
+    run between two names becomes CREDIT_GAP (two pads are a space where a longer run parts names)."""
+    out = []
+    for raw in text.replace("\\n", "\n").split("\n"):
+        r = raw.replace("{01}", "\x01").strip("\x01 ")
+        parts = re.split("\x01{3,}" if "\x01" * 3 in r else "\x01{2,}", r)
+        row = CREDIT_GAP.join(normalize(p.replace("\x01", " ")) for p in parts)
+        if not line_ok(face, row, TALK_PX, TALK_CODES):
+            raise ValueError(f"credits row over {TALK_PX} px / {TALK_CODES} codes: {row!r}")
+        out.append(row)
+    if len(out) != n_rows:
+        raise ValueError(f"credits block of {len(out)} rows, the JP has {n_rows}: {text!r}")
+    return out
 
 
 def is_choice(raw: bytes) -> bool:

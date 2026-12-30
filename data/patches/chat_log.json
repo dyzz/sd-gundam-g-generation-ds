@@ -1,7 +1,7 @@
 {
  "_about": "Dialogue log code (data/patches/qol/chatlog.c), written by build_cave.py: utils/arm9_layout.py puts `hex` at `ram` (L.LOG_CODE_RAM, pool A above the speaker-plate table) in the UI bank's boot autoload copy; its calls are the code_patches.json entries whose what starts with 对白记录. The state lives at L.LOG_STATE_RAM, outside every autoload copy.",
  "ram": "0x0232B600",
- "end": "0x0232C000",
+ "end": "0x0232BE00",
  "state": "0x0232C400..0x0232C800",
  "symbols": {
   "Log_Message": "0x0232B600",
