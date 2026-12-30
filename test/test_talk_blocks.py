@@ -6,6 +6,8 @@ import unittest
 
 from utils import talk_blocks as TB
 from utils.en_text import credit_rows
+from utils.stage_text import talk_origin_edits
+from utils.text_master import credit_columns
 
 
 class FakeFace:
@@ -51,6 +53,20 @@ class CreditsTest(unittest.TestCase):
     def test_a_block_with_another_row_count_stops_the_build(self):
         with self.assertRaises(ValueError):
             credit_rows(FakeFace(), "Sales\\nAb", 3)
+
+    def test_a_translated_block_is_centred_by_its_own_width(self):
+        data, at = script(bytes.fromhex("040206220013"))
+        none = lambda _i: None      # noqa: E731
+        new = b"\x15\x30\x31\x32\x33\x00\x01\x00\x32\x00\x00"
+        got = talk_origin_edits(data, [(at, 8, new)], (none, none))
+        self.assertEqual(got, [(TB.credit_width_at(at), 2, b"\x04\x00")])
+        self.assertEqual(talk_origin_edits(data, [], (none, none)), [])      # not translated: as it was
+
+    def test_columns_stay_in_line(self):
+        p = "{01}"
+        self.assertEqual(credit_columns(["谢", p, f"广{p}启{p * 3}武士", f"本间{p}Sa{p * 3}丸{p}和", f"西{p}诚{p * 3}"]),
+                         ["谢", p, f"广{p}启{p * 5}武士", f"本间{p}Sa{p * 3}丸{p}和", f"西{p}诚{p * 8}"])
+        self.assertEqual(credit_columns([f"程序{p}", p, f"关{p * 2}良子"]), [f"程序{p}", p, f"关{p * 2}良子"])
 
 
 if __name__ == "__main__":

@@ -386,10 +386,10 @@ def check_table_alignment(data: bytes) -> None:
 def talk_origin_edits(jp_bytes: bytes, edits: list[tuple[int, int, bytes]],
                       dicts) -> list[tuple[int, int, bytes]]:
     """Same-length edits of the `06 <x>` operands that centre the narration
-    blocks of a stage file, moved for the translated row widths
+    blocks and the staff credits of a stage file, moved for the translated row widths
     (utils/talk_origin.py).  ``dicts`` = (JP, translated) DICT_TEXT macro
     expanders."""
-    from . import talk_origin as TO
+    from . import talk_blocks as TB, talk_origin as TO
 
     jp_expand, zh_expand = dicts
     by_off = {off: new for off, old_len, new in edits if old_len}
@@ -402,6 +402,10 @@ def talk_origin_edits(jp_bytes: bytes, edits: list[tuple[int, int, bytes]],
                            TO.row_codes(new, 0, zh_expand))
         if moved != x:
             out.append((site, 2, struct.pack("<h", moved)))
+    for block in TB.credit_offsets(jp_bytes):       # the staff credits: the script centres by this width
+        new = by_off.get(block)
+        if new is not None and new[:1] == b"\x15":
+            out.append((TB.credit_width_at(block), 2, struct.pack("<H", TO.row_codes(new, 0, zh_expand))))
     return out
 
 

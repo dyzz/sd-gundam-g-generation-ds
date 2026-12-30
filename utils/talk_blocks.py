@@ -37,6 +37,7 @@ import struct
 
 STAGE_RAM = 0x0232C800  # where a stage file is loaded
 ROW_CODES = 18          # 0x6C0 / (2 rows x 32 B) = 27 tiles = 18 codes x 1.5 tiles
+TEXT_CODES = 32         # Text_ParseString: TextWork.codes[0x21], a code each and the end
 ROW_PX = 216            # 18 x 12 px
 ALIGN3_ROW_BYTES = 32   # line[0x20] of the justified mode
 
@@ -121,6 +122,11 @@ def check_file(name: str, jp: bytes, built: bytes, expand) -> list[str]:
             n, _nb = codes(r, expand)
             if n > ROW_CODES:
                 bad.append(f"{name} JP 0x{j:X} row {k + 1}: {n} codes, the buffer holds {ROW_CODES}")
+    for j, b in zip(credit_offsets(jp), credit_offsets(built)):
+        width = max((codes(r, expand)[0] for r in rows(built, b)), default=0)
+        given = struct.unpack_from("<H", built, credit_width_at(b))[0]
+        if given != width and rows(built, b) != rows(jp, j):       # most of _STG98's stay Japanese
+            bad.append(f"{name} JP 0x{j:X}: credits {width} codes wide, centred as {given}")
     return bad
 
 

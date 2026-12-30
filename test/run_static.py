@@ -389,12 +389,13 @@ def stage_baseline(fn: str, dj: bytes) -> bytes:
 
 def stage_operand_edits(dj: bytes, edition: str) -> set:
     """JP offsets whose operand bytes may differ from ``stage_baseline``: in the Chinese editions the x origins
-    of the centred narration (utils/talk_origin.py), in English the widths of the staff credits, which
-    build/en/check_rom.py holds to the drawn rows (en_talk_blocks)."""
+    of the centred narration (utils/talk_origin.py); in every edition the widths of the staff credits, which
+    talk_block_rows and in English build/en/check_rom.py (en_talk_blocks) hold to the drawn rows."""
     from utils import talk_blocks, talk_origin
-    if edition == "en":
-        return {talk_blocks.credit_width_at(o) + k for o in talk_blocks.credit_offsets(dj) for k in (0, 1)}
-    return {site + k for site, *_ in talk_origin.sites(dj, STG_BASE) for k in (0, 1)}
+    sites = {talk_blocks.credit_width_at(o) for o in talk_blocks.credit_offsets(dj)}
+    if edition != "en":
+        sites |= {site for site, *_ in talk_origin.sites(dj, STG_BASE)}
+    return {site + k for site in sites for k in (0, 1)}
 
 
 def cfg_iso_divergences(dj: bytes, dz: bytes, paged: bool = False,
@@ -2548,6 +2549,7 @@ def gate_stage_operand_relocation(rep, ctx):
             i = bisect.bisect_right(ends, pos)
             return cum[i - 1] if i else 0
 
+        moved = stage_operand_edits(dj, ctx["edition"])      # x and widths the build re-centres
         exclude = bytearray(len(dj))
         owner = [None] * len(dj)
         for k, (off, ln, _nb) in enumerate(edits):
@@ -2608,7 +2610,7 @@ def gate_stage_operand_relocation(rep, ctx):
             good = unmasked = 0
             for i in range(K):
                 q = t + i
-                if q >= len(dj) or exclude[q] or selspan[q]:
+                if q >= len(dj) or exclude[q] or selspan[q] or q in moved:
                     continue
                 unmasked += 1
                 ci = v - STG_BASE + i + (shift(q) - shift(t))
@@ -6626,20 +6628,27 @@ def gate_briefing_pointer_targets(rep, ctx):
     pad, the byte itself not a NUL.  Read from the built image.  Catches a
     tool that rewrites address bytes as glyph tokens (the 3c regression
     re-aimed 14 briefing lines at code and other strings) and a pointer one
-    byte into a string (the first glyph drawn from a split token)."""
-    from utils import text_codec as TC
+    byte into a string (the first glyph drawn from a split token).  No inline row
+    holds more than 32 codes, its 0x01 filler included: TextWork.codes holds 33 and
+    a longer row runs over what follows it (the English 2.2 route B clear save froze
+    on 25 codes + 18 of filler)."""
+    from utils import talk_blocks as TB, text_codec as TC
     az = ctx["a9"]
     problems = []
     lits = struct.unpack_from("<4I", az, TC.BRIEFING_HOOK_LITERALS)
     if lits != TC.BRIEFING_SOURCE_RANGE + TC.BRIEFING_POINTER_RANGE:
         problems.append(f"hook bounds {[hex(x) for x in lits]} differ from text_codec")
     ev = json.loads((REPO / "data/zh/event_text.json").read_text())
+    expand = TC.make_macro_expander(az, TB.DICT_TEXT)
     n = 0
     for e in ev["entries"]:
         off = int(e["offset"], 16)
         raw = az[off:off + e["length"]]
-        for _s, _e, ptr in TC.iter_event_lines(raw):
+        for s, t, ptr in TC.iter_event_lines(raw):
             if ptr is None:
+                codes = TB.codes(raw[s:t], expand)[0]
+                if raw[:1] == b"\x15" and codes > TB.TEXT_CODES:
+                    problems.append(f"@{e['offset']} has a row of {codes} codes, the buffer holds {TB.TEXT_CODES}")
                 continue
             n += 1
             t = ptr - RAM_BASE
@@ -6653,7 +6662,7 @@ def gate_briefing_pointer_targets(rep, ctx):
             problems.append(f"EV03 fragment @{o + RAM_BASE:#010x} holds a 0xF0xx macro")
     rep.add("briefing_pointer_targets", not problems,
             f"{len(problems)} bad pointer line(s): " + "; ".join(problems[:5]) if problems else
-            f"{n} pointer lines aim at pool-B string starts inside the hook window")
+            f"{n} pointer lines aim at pool-B string starts inside the hook window; inline rows <= {TB.TEXT_CODES} codes")
 
 
 def gate_profile_index(rep, ctx):

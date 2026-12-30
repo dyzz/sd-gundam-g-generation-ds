@@ -148,7 +148,8 @@ class Importer:
                 continue
             credit = text.count("\\n") > 1              # a staff card: as many rows as the Japanese
             height = max(2, ja.count("{00}") + 1) if credit else 2
-            self.stage.append((stem, e["jp_offset"], start, self.rows(text, height, f"{stem} {e['jp_offset']}")))
+            rows = self.rows(text, height, f"{stem} {e['jp_offset']}")
+            self.stage.append((stem, e["jp_offset"], start, M.credit_columns(rows) if credit else rows))
 
         blocks = {int(b["off"], 16): b["text"] for b in load("data/jp/event_text.json")["blocks"]}
         self.events = {}

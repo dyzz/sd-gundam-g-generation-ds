@@ -36,6 +36,9 @@ How the text fits:
 
 * Rows keep the master's breaks when they fit 18 codes; otherwise `text_master.wrap` breaks the line
   again, keeping names and Latin words whole.
+* A staff credits block keeps its rows; `text_master.credit_columns` puts its columns in line for the
+  translated names, and the build writes its width so that the script centres it
+  (`stage_text.talk_origin_edits`).
 * A stage file over the 0x13400 cap drops the padding of its records first, then uses the one-byte
   codes whose cell is identical. If it is still over, shorten the line in the master.
 * Briefing and event lines are laid out again in pool B, the chapter titles in their fragment of the

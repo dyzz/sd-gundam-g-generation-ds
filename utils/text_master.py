@@ -186,6 +186,21 @@ def fit(text: str, columns: int, height: int) -> str:
     return "over"
 
 
+def credit_columns(rows: list[str]) -> list[str]:
+    """The rows of a staff credits block with their columns in line again: the game centres each row by
+    itself, so the Japanese lists pad every row to one width, and a translated name of another length
+    shifts its row. A gap of 3 or more blanks starts the second column, which goes where the longest first
+    column puts it; a row that ends in 2 or more blanks (a short row of a list) is filled to the widest."""
+    def length(row: str) -> int:
+        return len(re.sub(r"\{[^}]*\}", ".", row))
+    pad = "{01}"
+    split = [re.fullmatch(r"(.*?[^}])((?:\{01\}){3,})([^{].*)", r) for r in rows]
+    start = max((length(m[1] + m[2]) for m in split if m), default=0)
+    out = [m[1] + pad * (start - length(m[1])) + m[3] if m else r for m, r in zip(split, rows)]
+    widest = max(map(length, out), default=0)
+    return [r + pad * (widest - length(r)) if r.endswith(pad * 2) else r for r in out]
+
+
 def wrap(text: str, columns: int, height: int, words: tuple[str, ...] = ()) -> list[str] | None:
     """New row breaks for a text whose own do not fit: the fewest rows, a break after a mark where one
     is near the middle, never inside one of ``words`` (names) or a Latin word unless nothing else
