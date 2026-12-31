@@ -21,7 +21,7 @@
 Four complete translations of *SD Gundam G Generation DS* (SDガンダム GGENERATION DS, Bandai,
 2005): English, Simplified Chinese, and Traditional Chinese in Taiwan and Hong Kong wording. Each
 edition is a patch for the Japanese cartridge. Every line a player reads is translated, the menus
-and labels drawn as pictures are redrawn, and a handful of bugs in the original are fixed.
+and labels drawn as pictures are redrawn, and more than twenty bugs of the original are fixed.
 
 > **Requires your own Japanese ROM.** Neither this repository nor the downloads contain any game
 > data. The patches apply to the unpatched Japanese cartridge (game code ASGJ): 33,554,432 bytes,
@@ -29,7 +29,7 @@ and labels drawn as pictures are redrawn, and a handful of bugs in the original 
 
 | Four editions | Patch in the browser | Original bug fixes | Cheat menu |
 | --- | --- | --- | --- |
-| EN · 简体 · 繁體（台灣）· 繁體（香港） | Nothing is uploaded; or use any xdelta tool | Seven fixes, two of them freezes and crashes | Off by default, three pages in Settings |
+| EN · 简体 · 繁體（台灣）· 繁體（香港） | Nothing is uploaded; or use any xdelta tool | More than 20, freezes and crashes included | Off by default, three pages in Settings |
 
 ## In game
 
@@ -91,7 +91,7 @@ The same in all four editions.
   awakened one.
 - On load, hangar units with an ID past the unit table are removed (such a save crashed the
   original on entering the base).
-- Clearing a stage no longer loses pilots: D. Trial after 13A, Shani and Matsunaga after 06SP, and Leila
+- Clearing a stage no longer loses pilots: Dee Triel after 13A, Shani and Matsunaga after 06SP, and Leila
   late in route A when a cheat brought her in. After 11B Zero no longer falls back to his version from
   before Leila persuaded him.
 - Treize destroying the Turn X or Kai destroying Gihren in a counterattack, Yazan attacking Kamille,
@@ -119,7 +119,7 @@ The same in all four editions.
 - Rezin's own unit recognizes her as its pilot.
 - When the enemy attacks and you back out of the confirm screen after picking an ID command that keeps the enemy
   from acting, the enemy gets its weapons back (the SP came back, but the enemy still could not attack).
-- 11A: Chara Soon's squad has its third Gaza D, which its squad table lists but which never appeared.
+- 11A: Chara Soon's squad has its third Gaza-D, which its squad table lists but which never appeared.
 - English edition: loading a route B clear save no longer freezes in Murrue's closing scene, and the staff
   credits of the endings are readable (their lines piled up and also garbled the save screen that follows).
 
