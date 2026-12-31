@@ -64,11 +64,15 @@ void Sound_StopRepeatSE(void);
 #define EV_SPEAKER REG16(0x0227D3D6)
 #define BTLS_FLAGS REG32(0x0227D068)
 #define SE_PLAYER 11
-#define SPRITES REG32(0x021BD3B4)         /* g_SpriteS[0].activeHead: a new sprite goes to the head of the list */
+#define SPRITES REG32(0x021BD3B4)         /* g_SpriteS[0].activeHead */
+#define SPR(h) ((u8*)0x021BBBB4 + ((h) - 1) * 0x30)
+#define SPR_NEXT(h) SPR(h)[0x13]
+#define SPR_OLD(h)  SPR(h)[0x1C]          /* colors256: the game reads bit 0 only and a new sprite starts at 0 */
+#define OLD 0x80
 
 static u8 s_skip;                         /* the scene may be left */
 static u8 s_b;                            /* B has been up during this attack */
-static u32 s_pc, s_flags, s_sprites;
+static u32 s_pc, s_flags;
 static u16 s_speaker;
 
 /* `bl BtlDemo_CheckAbort` in BtlS_WaitFrame */
@@ -105,10 +109,13 @@ static void clear_scene(void) {
 
 /* `bl BtlScene_Run` in the battle and the indirect attack */
 static void play_scene(s32 mode) {
+    u32 h, next;
+    u8* p;
     s_pc = VM_PC;
     s_flags = EV_FLAGS;
     s_speaker = EV_SPEAKER;
-    s_sprites = SPRITES;
+    for (p = &SPR_OLD(1); p < &SPR_OLD(129); p += 0x30)   /* the map's: its cursors are made once for the stage */
+        *p |= OLD;
     if (Bios_SetJmp(JMPBUF) == 0) {
         s_skip = 1;
         BtlScene_Run(mode);
@@ -130,8 +137,11 @@ static void play_scene(s32 mode) {
     REG16(0x04000050) = 0;                /* BLDCNT; the windows off */
     REG32(0x04000000) &= ~0xE000;
     clear_scene();
-    while (SPRITES && SPRITES != s_sprites)   /* those of the effects and cut-ins */
-        Sprite_DeleteMain(SPRITES);
+    for (h = SPRITES; h; h = next) {      /* those of the effects and cut-ins. No sprite of before can serve as the end */
+        next = SPR_NEXT(h);               /* mark: the scene deletes some itself, and their numbers are used again */
+        if (!(SPR_OLD(h) & OLD))
+            Sprite_DeleteMain(h);
+    }
     if (BtlDisp_GetBattleType() == 1 || ((mode & 2) && (BTLS_FLAGS & 0x20))) {
         BtlDisp_CopyFromSim();
         BtlScene_InitGraphics();
@@ -156,19 +166,6 @@ void Skip_Scene(s32 mode) {
 }
 
 /* ---------------------------------------------------------------- repairs of the original game */
-s16 Pilot_GetAttackHitBonus(u8 pilot);
-s16 Pilot_GetDerived(u8 pilot, s32 i);
-#define BATTLE_TYPE REG8(0x0227DE73)      /* g_BtlSimHdr: 1 normal, 2 indirect, set with the teams (BtlCtx_Init) */
-
-/* BtlCalc_HitModDiff's `bl Pilot_GetAttackHitBonus`: the skill 间接攻击命中率 +15% (value 0xB of a pilot) was
-   computed and never read */
-s32 Fix_AttackHitBonus(u8 pilot) {
-    s32 v = Pilot_GetAttackHitBonus(pilot);
-    if (BATTLE_TYPE == 2)
-        v += Pilot_GetDerived(pilot, 0xB);
-    return v;
-}
-
 void EvBtlCmd_SetSlotField(u8 field, u8 slot, s32 k, s32 v);
 u32 Mecha_GetWeaponName(u16 mecha, u8 weapon);
 #define DISP_MECHA(slot) REG16(0x0227DCF0 + (slot) * 0x40)

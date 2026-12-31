@@ -143,6 +143,9 @@ the smoke stages in four shards) side by side and remembers the ROMs that passed
 # ARM9-PC oracles (BIOS abort spin = freeze)
 .venv/bin/python test/live/test_combat_cutin.py <rom> [--gdb-port 3333]
 
+# START in the first battle: the scene ends and the map keeps its cursor sprites (~1 min)
+.venv/bin/python test/live/test_battle_skip.py <rom>
+
 # per-stage start->battle-map no-freeze grind (~1 min/stage): WARP into each
 # story stage with the descriptor cheat, advance its opening dialogue to the
 # deploy/battle map; FAIL if any stage hard-freezes (see below)

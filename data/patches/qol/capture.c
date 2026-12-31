@@ -211,3 +211,17 @@ s32 Fix_ConfirmScene(s32 canCancel, void* unused) {
         copy_weapons(1);
     return ret;
 }
+
+/* ---------------------------------------------------------------- a repair for which battle.c has no room */
+s16 Pilot_GetAttackHitBonus(u8 pilot);
+s16 Pilot_GetDerived(u8 pilot, s32 i);
+#define BATTLE_TYPE REG8(0x0227DE73)      /* g_BtlSimHdr: 1 normal, 2 indirect, set with the teams (BtlCtx_Init) */
+
+/* BtlCalc_HitModDiff's `bl Pilot_GetAttackHitBonus`: the skill 间接攻击命中率 +15% (value 0xB of a pilot) was
+   computed and never read */
+s32 Fix_AttackHitBonus(u8 pilot) {
+    s32 v = Pilot_GetAttackHitBonus(pilot);
+    if (BATTLE_TYPE == 2)
+        v += Pilot_GetDerived(pilot, 0xB);
+    return v;
+}

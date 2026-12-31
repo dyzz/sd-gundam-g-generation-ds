@@ -663,8 +663,8 @@
   {
    "file_offset": "0x8604E",
    "old_hex": "00f05df8",
-   "new_hex": "a4f273fa",
-   "what": "读档: Save_ApplyCommonBody's Save_ApplyFormation call -> cave (drop owned slots with a bad mecha id) 0x0232A538",
+   "new_hex": "a4f26ffa",
+   "what": "读档: Save_ApplyCommonBody's Save_ApplyFormation call -> cave (drop owned slots with a bad mecha id) 0x0232A530",
    "why": "Game/save bug guard (user request 2026-12-11 「加上检查」). A player save carried owned slot 21 = mecha 0x97EF (CRC valid, re-saved ever since; origin not reproducible from the save). BackStage_Main then calls Mecha_GetVariant(0x97EF), which reads g_Mecha (0x020B94BC, stride 0xD8, ids 1..0x2A3) ~8 MB past RAM: a data abort on accurate emulators, likely on hardware. Save_ApplyCommonBody (0x02085FFC, shared by the BackStage and map records) applies the owned slots, then the formation rows. The cave makes the replaced Save_ApplyFormation call, then empties every owned slot whose mecha id is above 0x2A3 and removes it from the formation rows (members closed up; a battleship slot clears its row), as Formation_RemoveSlot / Roster_RemoveShip do. Valid saves are untouched."
   },
   {
@@ -1400,22 +1400,22 @@
   {
    "file_offset": "0x95FFA",
    "old_hex": "02f02bff",
-   "new_hex": "94f241f9",
-   "what": "原版修正: BtlCalc_HitModDiff's Pilot_GetAttackHitBonus call -> pool A 0x0232A280",
+   "new_hex": "94f265fe",
+   "what": "原版修正: BtlCalc_HitModDiff's Pilot_GetAttackHitBonus call -> pool A 0x0232ACC8",
    "why": "Repair of an original bug (user request 2026-12-26 「全部开工」), data/patches/qol/battle.c. All editions. The pilot skill 间接攻击命中率 +15% (skill effect 39, value 0xB) was computed and read nowhere; it now counts in indirect attacks, in the preview and in the roll."
   },
   {
    "file_offset": "0x2FFA4",
    "old_hex": "65f04afb",
-   "new_hex": "faf27ef9",
-   "what": "原版修正: script 14:90's EvBtlCmd_SetSlotField call -> pool A 0x0232A2A4",
+   "new_hex": "faf26cf9",
+   "what": "原版修正: script 14:90's EvBtlCmd_SetSlotField call -> pool A 0x0232A280",
    "why": "Repair of an original bug (user request 2026-12-26 「全部开工」), data/patches/qol/battle.c. All editions. An event battle that asks for a weapon the unit does not have shows its first one. The missing one played stray memory as an animation and hung (stage 10SP, Zechs in a Taurus)."
   },
   {
    "file_offset": "0x1C574",
    "old_hex": "f4f7e8fc",
-   "new_hex": "0df3b4fe",
-   "what": "原版修正: Unit_AnimSlideTeam's Unit_GetScatterOffsetX call -> pool A 0x0232A2E0",
+   "new_hex": "0df3a2fe",
+   "what": "原版修正: Unit_AnimSlideTeam's Unit_GetScatterOffsetX call -> pool A 0x0232A2BC",
    "why": "Repair of an original bug (user request 2026-12-26 「全部开工」), data/patches/qol/battle.c. All editions. A unit pushed aside by an indirect attack was promised a cell before the attack; the cargo of a ship destroyed in it could take that cell, and friend and enemy stood on one. It now takes the nearest free cell."
   },
   {

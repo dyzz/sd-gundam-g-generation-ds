@@ -3,7 +3,7 @@
 
     .venv/bin/python build/live_tests.py zh=zh.nds [tw=…] [hk=…] [en=…] [--results live.json] [--again]
 
-Every edition runs the boot test, the opening story, a battle cut-in and the start of the smoke stages
+Every edition runs the boot test, the opening story, a battle cut-in, a skipped battle and the start of the smoke stages
 (TESTS). mds-runner advances frame by frame, so the results do not depend on the load of the machine.
 A ROM that passed keeps its result in --results until the ROM, the tests or the emulator change.
 Needs mds-runner: MDS_RUNNER_BIN, or ../sdgundam-melonds-runner/build/mds-runner. Exit 1 if a test
@@ -31,6 +31,7 @@ TESTS = {
        for k in range(1, STAGE_SHARDS + 1)},
     "story": ("test_dialogue_grind.py",),
     "battle": ("test_combat_cutin.py",),
+    "battle skip": ("test_battle_skip.py",),
     "boot": ("test_boot_smoke.py",),
 }                                                   # the longest first
 TIMEOUT = 600
