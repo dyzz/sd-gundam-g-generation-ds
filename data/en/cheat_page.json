@@ -1,5 +1,5 @@
 {
- "about": "The 金手指 (cheat) page of the Simplified patch's QoL cave (data/patches/qol/cheat.c): its 75 strings (the last two are the capture reasons of capture.c), in the cave's s_str order, drawn by Text_DrawStringMain in mode0 (renderB). build_rom finds s_str by the Simplified label addresses (data/zh/placements/atlas_tail_labels.json, key cheat_page) and re-aims each entry like a UI label site. px: room from the string's pen x to the next thing drawn on its row (hint 8 -> OK button at 200; title 16 -> page number at 160; page number 160 -> 248; rows 32 -> values at 192; values 192 -> 248; footers 32 -> 144 and 144 -> 248).",
+ "about": "The 金手指 (cheat) page of the Simplified patch's QoL cave (data/patches/qol/cheat.c): its 76 strings (the last two are the capture reasons of capture.c), in the cave's s_str order, drawn by Text_DrawStringMain in mode0 (renderB). build_rom finds s_str by the Simplified label addresses (data/zh/placements/atlas_tail_labels.json, key cheat_page) and re-aims each entry like a UI label site. px: room from the string's pen x to the next thing drawn on its row (hint 8 -> OK button at 200; title 16 -> page number at 160; page number 160 -> 248; rows 32 -> values at 192; values 192 -> 248; footers 32 -> 144 and 144 -> 248).",
  "codes": 32,
  "strings": [
   {"name": "TITLE", "zh": "金手指", "px": 144, "text": ["Cheats"]},
@@ -27,6 +27,7 @@
   {"name": "PG3", "zh": "（LR）3／3", "px": 88, "text": ["L/R 3/3", "LR 3/3", "3/3"]},
   {"name": "G0", "zh": "EV／资料全开", "px": 152, "text": ["All EVs & Profiles", "All EV/Profiles", "Full Gallery"]},
   {"name": "G1", "zh": "SP模式", "px": 152, "text": ["SP Mode"]},
+  {"name": "G8", "zh": "直接进第三路线", "px": 152, "text": ["Enter Third Route", "Third Route"]},
   {"name": "G2", "zh": "已通关A线", "px": 152, "text": ["Cleared Route A", "Route A Cleared"]},
   {"name": "G3", "zh": "已通关B线", "px": 152, "text": ["Cleared Route B", "Route B Cleared"]},
   {"name": "G4", "zh": "已通关第三路线", "px": 152, "text": ["Cleared Third Route", "Third Route Cleared"]},

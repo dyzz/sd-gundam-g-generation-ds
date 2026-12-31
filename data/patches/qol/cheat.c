@@ -213,12 +213,20 @@ u32 Cheat_GalleryGate(void) {
 /* ---------------------------------------------------------------- cheat pages */
 static u16 s_rowsSaved[ROWS_COUNT * 32];
 
+/* FLAG_THIRD_ROUTE: stage 05 sets it when Amuro falls without Char in an SP game after both routes; its closing scene,
+   its result table and the way on to 06SP read it. The row sets it beforehand, and the stage's script
+   (data/zh/stages/_STG05.json, gameplay) then plays Amuro's third-route scene without those conditions. Once 05 is
+   cleared (FLAG_CLEARED_STG05) the team has been settled for one route, so the row is locked. */
+#define THIRD_ROUTE 0x06
+#define CLEARED_STG05 0x72
+
 /* page 2 rows: what each one reads and writes */
 enum { K_CHEAT, K_FLAG, K_SEARCH, K_SPMODE };
 typedef struct Row { u8 kind, arg; } Row;
 static const Row s_hidden[] = {
     { K_CHEAT, C_GALLERY },
     { K_SPMODE, 0x14 },                        /* FLAG_SP_MODE + g_SpecialGame */
+    { K_FLAG, THIRD_ROUTE },                   /* 05 goes on to 06SP however it is cleared; see THIRD_ROUTE */
     { K_FLAG, 0x15 },                          /* FLAG_EVER_CLEARED_ROUTE_A */
     { K_FLAG, 0x16 },                          /* FLAG_EVER_CLEARED_ROUTE_B */
     { K_FLAG, 0x17 },                          /* FLAG_EVER_CLEARED_ROUTE_SP */
@@ -317,8 +325,11 @@ void Cheat_NewSpecialGame(s32 flag, s32 on) {
 static u8 nvalues(s32 page, s32 row) {
     if (page == 2)
         return (s_done[row].shown_only || (done_get(row) && !cheated(row))) ? 0 : 2;   /* got in play: locked */
-    if (page)
+    if (page) {
+        if (s_hidden[row].arg == THIRD_ROUTE && flag_get(CLEARED_STG05))
+            return 0;
         return s_hidden[row].kind == K_SEARCH ? SEARCH_MAX + 1 : 2;
+    }
     return (row == C_EXP || row == C_INCOME) ? 4 : 2;
 }
 

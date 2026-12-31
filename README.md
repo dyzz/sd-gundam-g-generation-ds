@@ -185,8 +185,9 @@ Open Settings, from the base or from the map’s START menu, and press SELECT; L
 
 1. **Cheats**: max supply points, 99 of every part, allied SP never drops, unlimited actions, EXP and
    income multipliers (×1/×2/×3/×5), captures always succeed, GP02 nuke usable (the original never lets anyone fire it).
-2. **Secrets**: every EV and profile in the gallery, the story flags (SP mode, routes cleared) and
-   the Search count.
+2. **Secrets**: every EV and profile in the gallery, the story flags (SP mode, routes cleared), Enter
+   Third Route (turn it on before clearing stage 05 and 06SP follows, in a normal game too) and the
+   Search count.
 3. **Secret Characters**: 30 hidden pilots and awakenings. What you have already earned is locked;
    what you lack can be switched on, and it joins when a later stage ends.
 
@@ -243,8 +244,8 @@ This preserves a lookup key used by some flashcart menus. R4 save compatibility
 still needs hardware testing.
 
 Simplified Chinese SHA-1 for this revision:
-* Standard image `b2df60111d97d1ed0ada1deae509f8bfdbb79093`
-* 32 MiB padded image (`--pad32m`) `3ffd9559e236966b2a74bb3e7936fee108e9264b`
+* Standard image `a85546ef9acd15e52b12bee589d9d8c9c52021c4`
+* 32 MiB padded image (`--pad32m`) `bc226f221e0d1197a3935cbf7d66258d1cd086f7`
 
 | Document | Contents |
 | --- | --- |

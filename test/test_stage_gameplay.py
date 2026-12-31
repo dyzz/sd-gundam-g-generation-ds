@@ -6,7 +6,8 @@
 (1) each states what and why, keeps the length and changes something; (2) after them no stage result table puts two
 pilots of the player on one place of one ship (06SP had two such pairs), apart from the pairs of the original that never
 meet; (3) no pilot whom the tables before and after keep in the team is dropped by one stage (Dee, 13A; Leila); (4) every
-table tests Zero's persuasion (flag 0x2D) before the fast clear of 07B (flag 0x2C), as the first row that holds wins (11B)."""
+table tests Zero's persuasion (flag 0x2D) before the fast clear of 07B (flag 0x2C), as the first row that holds wins (11B); (5) stage 05: without the cheat's flag 0x06 the conditions of Amuro's
+two last scenes are the original's, with it the third route's scene plays and the duel with Char does not."""
 from __future__ import annotations
 
 import json
@@ -33,6 +34,37 @@ def results(raw: bytes) -> dict:
             r = raw[at + (p * VARIANTS + v) * ROW:][:ROW]
             out[p, v] = (struct.unpack_from("<H", r)[0], r[2], r[10], r[11])
     return out
+
+
+def run(raw: bytes, at: int, stop: set, flags: set) -> int:
+    """the few script operations the conditions of stage 05 use; the address in ``stop`` reached, or a function's value"""
+    st = []
+    while at not in stop:
+        op = raw[at]
+        if op == 0x01:                                                    # return the top value
+            return st[-1]
+        if op == 0x04:
+            at += 2
+        elif op == 0x06:
+            st.append(struct.unpack_from("<H", raw, at + 1)[0])
+            at += 3
+        elif op == 0x19:                                                  # story flag
+            st.append(int(raw[at + 1] in flags))
+            at += 2
+        elif op in (0x11, 0x12):
+            b, a = st.pop(), st.pop()
+            st.append(int((a == b) == (op == 0x11)))
+            at += 1
+        elif op == 0x13:
+            st.append(run(raw, struct.unpack_from("<I", raw, at + 1)[0] - BASE, set(), flags))
+            at += 7
+        elif op == 0x02 or op == 0x16 and st.pop():
+            at = struct.unpack_from("<I", raw, at + 1)[0] - BASE
+        elif op == 0x16:
+            at += 5
+        else:
+            raise AssertionError(f"operation {op:#x} at {at:#x}")
+    return at
 
 
 class StageGameplay(unittest.TestCase):
@@ -87,6 +119,17 @@ class StageGameplay(unittest.TestCase):
                 n += 1
                 self.assertLess(rows[127], rows[128], name)
         self.assertGreater(n, 20)
+
+    def test_third_route_switch(self):
+        jp, new = self.jp["_STG05"], self.new["_STG05"]
+        play, skip = 0xA10C, 0xA201
+        for bits in range(16):
+            flags = {f for i, f in enumerate((0x06, 0x14, 0x15, 0x16)) if bits >> i & 1}
+            scene = run(new, 0xA0B8, {play, skip}, flags)
+            before = run(jp, 0xA0B8, {play, skip}, flags)
+            self.assertEqual(before == play, {0x14, 0x15, 0x16} <= flags)
+            self.assertEqual(scene, play if 0x06 in flags else before, flags)
+            self.assertEqual(bool(run(new, 0x8C57, set(), flags)), 0x06 not in flags)     # the duel with Char
 
 
 if __name__ == "__main__":

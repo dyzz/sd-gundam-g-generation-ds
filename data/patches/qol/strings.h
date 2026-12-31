@@ -24,56 +24,57 @@
 #define I_PG3 22 /* （LR）3／3 */
 #define I_G0 23 /* EV／资料全开 */
 #define I_G1 24 /* SP模式 */
-#define I_G2 25 /* 已通关A线 */
-#define I_G3 26 /* 已通关B线 */
-#define I_G4 27 /* 已通关第三路线 */
-#define I_G5 28 /* 已通关SP7 */
-#define I_G6 29 /* 已通关A或B线 */
-#define I_G7 30 /* 索敌次数 */
-#define I_N0 31 /* 0 */
-#define I_N1 32 /* 1 */
-#define I_N2 33 /* 2 */
-#define I_N3 34 /* 3 */
-#define I_N4 35 /* 4 */
-#define I_N5 36 /* 5 */
-#define I_N6 37 /* 6 */
-#define I_N7 38 /* 7 */
-#define I_TITLE3 39 /* 隐藏角色与觉醒 */
-#define I_P0 40 /* 巴尼·克莉丝 */
-#define I_P1 41 /* 施泰纳队 */
-#define I_P2 42 /* 天田士郎·爱娜 */
-#define I_P3 43 /* 零·蕾拉 */
-#define I_P4 44 /* 西玛 */
-#define I_P5 45 /* 西格·蜜安 */
-#define I_P6 46 /* 爱玛 */
-#define I_P7 47 /* 普露 */
-#define I_P8 48 /* 卡多·凯利 */
-#define I_P9 49 /* 村雨凤 */
-#define I_P10 50 /* 瑟拉 */
-#define I_P11 51 /* 普露兹 */
-#define I_P12 52 /* 蒙夏等三人 */
-#define I_P13 53 /* 迪安娜 */
-#define I_P14 54 /* 菲尔 */
-#define I_P15 55 /* 哈曼 */
-#define I_P16 56 /* 夏亚 */
-#define I_P17 57 /* 多蒙 */
-#define I_P18 58 /* 卡洛德 */
-#define I_P19 59 /* 蒂珐 */
-#define I_P20 60 /* 奥尔加等四人 */
-#define I_P21 61 /* 东方不败 */
-#define I_P22 62 /* 倒X */
-#define I_P23 63 /* 捷度觉醒 */
-#define I_P24 64 /* 卡缪觉醒 */
-#define I_P25 65 /* 卡缪真觉醒 */
-#define I_P26 66 /* 西格攻击模式 */
-#define I_P27 67 /* 希罗ZERO系统 */
-#define I_P28 68 /* 卡洛德卫星加农炮 */
-#define I_P29 69 /* 罗兰月光蝶 */
-#define I_NO 70 /* 未获得 */
-#define I_CHT 71 /* 金手指 */
-#define I_YES 72 /* 已获得 */
-#define I_C1 73 /* 该敌机不能捕获 */
-#define I_C2 74 /* 不能捕获：本关已达40台 */
+#define I_G8 25 /* 直接进第三路线 */
+#define I_G2 26 /* 已通关A线 */
+#define I_G3 27 /* 已通关B线 */
+#define I_G4 28 /* 已通关第三路线 */
+#define I_G5 29 /* 已通关SP7 */
+#define I_G6 30 /* 已通关A或B线 */
+#define I_G7 31 /* 索敌次数 */
+#define I_N0 32 /* 0 */
+#define I_N1 33 /* 1 */
+#define I_N2 34 /* 2 */
+#define I_N3 35 /* 3 */
+#define I_N4 36 /* 4 */
+#define I_N5 37 /* 5 */
+#define I_N6 38 /* 6 */
+#define I_N7 39 /* 7 */
+#define I_TITLE3 40 /* 隐藏角色与觉醒 */
+#define I_P0 41 /* 巴尼·克莉丝 */
+#define I_P1 42 /* 施泰纳队 */
+#define I_P2 43 /* 天田士郎·爱娜 */
+#define I_P3 44 /* 零·蕾拉 */
+#define I_P4 45 /* 西玛 */
+#define I_P5 46 /* 西格·蜜安 */
+#define I_P6 47 /* 爱玛 */
+#define I_P7 48 /* 普露 */
+#define I_P8 49 /* 卡多·凯利 */
+#define I_P9 50 /* 村雨凤 */
+#define I_P10 51 /* 瑟拉 */
+#define I_P11 52 /* 普露兹 */
+#define I_P12 53 /* 蒙夏等三人 */
+#define I_P13 54 /* 迪安娜 */
+#define I_P14 55 /* 菲尔 */
+#define I_P15 56 /* 哈曼 */
+#define I_P16 57 /* 夏亚 */
+#define I_P17 58 /* 多蒙 */
+#define I_P18 59 /* 卡洛德 */
+#define I_P19 60 /* 蒂珐 */
+#define I_P20 61 /* 奥尔加等四人 */
+#define I_P21 62 /* 东方不败 */
+#define I_P22 63 /* 倒X */
+#define I_P23 64 /* 捷度觉醒 */
+#define I_P24 65 /* 卡缪觉醒 */
+#define I_P25 66 /* 卡缪真觉醒 */
+#define I_P26 67 /* 西格攻击模式 */
+#define I_P27 68 /* 希罗ZERO系统 */
+#define I_P28 69 /* 卡洛德卫星加农炮 */
+#define I_P29 70 /* 罗兰月光蝶 */
+#define I_NO 71 /* 未获得 */
+#define I_CHT 72 /* 金手指 */
+#define I_YES 73 /* 已获得 */
+#define I_C1 74 /* 该敌机不能捕获 */
+#define I_C2 75 /* 不能捕获：本关已达40台 */
 #ifdef NO_LABEL_TABLE                 /* saveslots.c: the table cheat.c defines */
 extern const u8* const volatile s_str[];
 #else
@@ -103,6 +104,7 @@ const u8* const volatile s_str[] = {
     (const u8*)0x0212BCCF,
     (const u8*)0x0212BC37,
     (const u8*)0x0212BC46,
+    (const u8*)0x0212BED8,
     (const u8*)0x0212BC4F,
     (const u8*)0x0212BC5A,
     (const u8*)0x0212BC65,

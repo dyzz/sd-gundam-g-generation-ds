@@ -16,9 +16,9 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
 * Input: the Japanese cartridge dump, sha1 `12443b91297a57bcd2ace8da989c26ae635a79fd`.
-* Output: `sd-gundam-g-generation-zh.nds`, 30,214,152 B, sha1
-  `b2df60111d97d1ed0ada1deae509f8bfdbb79093` (`data/manifest.json` is the reference); with `--pad32m` also the 32 MiB 0xFF-padded
-  image (sha1 `3ffd9559e236966b2a74bb3e7936fee108e9264b`). (`data/manifest.json` is the
+* Output: `sd-gundam-g-generation-zh.nds`, 30,214,248 B, sha1
+  `a85546ef9acd15e52b12bee589d9d8c9c52021c4` (`data/manifest.json` is the reference); with `--pad32m` also the 32 MiB 0xFF-padded
+  image (sha1 `bc226f221e0d1197a3935cbf7d66258d1cd086f7`). (`data/manifest.json` is the
   authoritative record of all three hashes.)
 * The build is a **single deterministic pass** (~5 s). Every component is verified against
   `data/manifest.json`; the final ROM hash is verified last. `--skip-verify` downgrades
