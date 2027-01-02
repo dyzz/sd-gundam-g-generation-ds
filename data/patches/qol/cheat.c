@@ -1,7 +1,7 @@
 /* Cheat page (金手指) for SD Gundam G Generation DS (ASGJ), Chinese patch.
    Code cave at RAM 0x0212C3D8 (retired JP 12x12 atlas tail, after the tail-label pool). Thumb, ARMv5TE.
    - SELECT on the 設定 screen (base and map START menu) opens the cheat pages; L / R switch pages.
-     Page 1: 8 cheats. Page 2 (hidden elements): each row shows the current state and changes it -- EV / gallery
+     Page 1: 9 cheats. Page 2 (hidden elements): each row shows the current state and changes it -- EV / gallery
      all open (the game's own GBA-link "all galleries" gate, 0x0209B004), SP mode and the route-clear story flags
      the second-run branches test, and the search count that leads to the SP stages.
      Page 3 (hidden characters and awakenings): 30 rows scrolled 8 at a time; a row is got when the story
@@ -36,6 +36,7 @@ void Fade_OutType(s32 type);
 void Save_ApplyFormation(void* src);
 u32 Unit_GetMapStat(u32 uid);
 u32 Rand_Range(u32 n);
+u32 Mecha_GetWeaponMaxAmmo(u32 mecha, s32 w);
 s32 Fast_IsRealFrame(void);                   /* fastforward.c */
 
 #define REG32(a) (*(volatile u32*)(a))
@@ -80,10 +81,11 @@ s32 Fast_IsRealFrame(void);                   /* fastforward.c */
 #define g_PartsInv     ((volatile u8*)0x0227CDDC)   /* u8 x 40, part n at [n-1], max 99 (Part_Inc) */
 #define g_InBackstage  REG8(0x0227CC1C)
 #define PILOT(p)       ((volatile u8*)(0x02289F90 + (p) * 0x34))   /* +4 unit, +5 tension (SP) */
-#define MAPUNIT(u)     ((volatile u8*)(0x0228F490 + (u) * 0x5E))   /* +0 flags, +8 mapStat, +9 army, +A pilot */
+#define MAPUNIT(u)     ((volatile u8*)(0x0228F490 + (u) * 0x5E))   /* +0 flags, +2 mecha, +8 mapStat, +9 army, +A pilot,
+                                                                      +16 ammo of weapons 0..5 */
 
 #define CHEAT ((volatile u8*)0x0227E2C8)
-enum { C_SUPPLY, C_PARTS, C_SP, C_ACTIONS, C_EXP, C_INCOME, C_CAPTURE, C_COUNT, C_GALLERY = C_COUNT, C_PBITS, C_NUKE = C_PBITS + 4 };
+enum { C_SUPPLY, C_PARTS, C_SP, C_ACTIONS, C_EXP, C_INCOME, C_CAPTURE, C_COUNT, C_GALLERY = C_COUNT, C_PBITS, C_NUKE = C_PBITS + 4, C_AMMO = C_NUKE + 2 };
 /* CHEAT[13]: no cheat, the 設定 row 对话姓名 (settings.c NAME_SIZE)
    C_PBITS..+3: one bit per page-3 row, set when the cheat (not the game) turned the row on */
 
@@ -105,18 +107,23 @@ void* memset(void* d, int c, unsigned n) { u8* p = d; while (n--) *p++ = (u8)c; 
 static const u8 s_mulValue[4] = { 1, 2, 3, 5 };
 
 static void Cheat_Frame(void) {
-    s32 i;
+    s32 i, w;
+    u8 sp = CHEAT[C_SP], ammo = CHEAT[C_AMMO] == 1;
     if (CHEAT[C_SUPPLY])
         g_SupplyPoints = 999999;
     if (CHEAT[C_PARTS])
         for (i = 0; i < 40; i++)
             g_PartsInv[i] = 99;
-    if (CHEAT[C_SP] && !g_InBackstage) {       /* player units on the map: SP (pilot tension) stays at 99 */
+    if ((sp || ammo) && !g_InBackstage) {      /* player units on the map: SP (pilot tension) stays at 99, ammo full */
         for (i = 1; i <= 0x80; i++) {
             volatile u8* u = MAPUNIT(i);
             u8 p = u[0xA];
-            if ((u[0] & 1) && u[8] == 1 && u[9] == 0 && p != 0 && p <= 200)
+            if (!(u[0] & 1) || u[8] != 1 || u[9] != 0)
+                continue;
+            if (sp && p != 0 && p <= 200)
                 PILOT(p)[5] = 99;
+            for (w = 0; ammo && w < 6; w++)
+                u[0x16 + w] = Mecha_GetWeaponMaxAmmo(*(volatile u16*)(u + 2), w);
         }
     }
 }
@@ -273,6 +280,7 @@ static const Done s_done[] = {
 };
 #define DONE_COUNT ((s32)(sizeof s_done / sizeof s_done[0]))
 #define PAGES 3
+#define CHEAT_ROWS 9
 #define VISIBLE 8
 
 static u8 flag_get(u8 f) { return (g_StoryFlags[f >> 3] >> (f & 7)) & 1; }
@@ -301,10 +309,11 @@ static void flag_put(u8 f, u8 v) {
 /* page 3: 1 = switched on by the cheat, 0 = not got (or got in play: see nvalues) */
 static u8 cheated(s32 row) { return pbit_get(row) && flag_get(s_done[row].a); }
 
-static s32 rows(s32 page) { return page == 2 ? DONE_COUNT : page ? HIDDEN_COUNT : C_COUNT + 1; }
+static s32 rows(s32 page) { return page == 2 ? DONE_COUNT : page ? HIDDEN_COUNT : CHEAT_ROWS; }
 
-/* page 1: the byte of a row; the eighth row (nuke.c) came after the bytes behind C_COUNT were in use */
-static volatile u8* cheat_byte(s32 row) { return &CHEAT[row == C_COUNT ? C_NUKE : row]; }
+/* page 1: the byte of a row (我方弹药无限 stands beside 我方SP不减; nuke.c reads C_NUKE) */
+static const u8 s_cheats[CHEAT_ROWS] = { C_SUPPLY, C_PARTS, C_SP, C_AMMO, C_ACTIONS, C_EXP, C_INCOME, C_CAPTURE, C_NUKE };
+static volatile u8* cheat_byte(s32 row) { return &CHEAT[s_cheats[row]]; }
 
 /* The game offers the special game only after an ending, so its story expects the marks STG24A / STG24B leave:
    0x53 (the choice to 07B after STG06 / STGX2, scenes up to STG24B) and 0x15 or 0x16 (both open the third route in
@@ -330,7 +339,7 @@ static u8 nvalues(s32 page, s32 row) {
             return 0;
         return s_hidden[row].kind == K_SEARCH ? SEARCH_MAX + 1 : 2;
     }
-    return (row == C_EXP || row == C_INCOME) ? 4 : 2;
+    return (s_cheats[row] == C_EXP || s_cheats[row] == C_INCOME) ? 4 : 2;
 }
 
 static u8 value_get(s32 page, s32 row) {
@@ -427,7 +436,7 @@ static void CheatPage_Run(void) {
     u16 bg3cnt = BG3CNT;
     s32 page = 0, sel = 0, top = 0;
     s32 i;
-    for (i = 0; i <= C_COUNT; i++)             /* a fresh record may hold anything outside the range */
+    for (i = 0; i < CHEAT_ROWS; i++)           /* a fresh record may hold anything outside the range */
         if (value_get(0, i) >= nvalues(0, i))
             value_set(0, i, 0);
     if (CHEAT[C_GALLERY] > 1)

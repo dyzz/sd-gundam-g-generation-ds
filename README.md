@@ -185,7 +185,7 @@ The same in all four editions.
 
 Open Settings, from the base or from the map’s START menu, and press SELECT; L/R switch pages.
 
-1. **Cheats**: max supply points, 99 of every part, allied SP never drops, unlimited actions, EXP and
+1. **Cheats**: max supply points, 99 of every part, allied SP never drops, unlimited allied ammo, unlimited actions, EXP and
    income multipliers (×1/×2/×3/×5), captures always succeed, GP02 nuke usable (the original never lets anyone fire it).
 2. **Secrets**: every EV and profile in the gallery, the story flags (SP mode, routes cleared), Enter
    Third Route (turn it on before clearing stage 05 and 06SP follows, in a normal game too) and the
@@ -246,8 +246,8 @@ This preserves a lookup key used by some flashcart menus. R4 save compatibility
 still needs hardware testing.
 
 Simplified Chinese SHA-1 for this revision:
-* Standard image `2fef93d7bd2e122437a0adf9eafd5a06645be374`
-* 32 MiB padded image (`--pad32m`) `c3023fea84aa47bbd555b0fad8718caf5a257803`
+* Standard image `2c4dd4aff1d728235082c7fcf9130a86c286515c`
+* 32 MiB padded image (`--pad32m`) `76f5313c4b8bedd971c58c879d5370d841cbe233`
 
 | Document | Contents |
 | --- | --- |

@@ -49,8 +49,8 @@ SOURCES = ('cheat.c', 'fastforward.c', 'nameplate.c', 'chatlog.c', 'guide.c', 'g
 LABELS = {
     'TITLE': '金手指',
     'HINT': 'SELECT键打开金手指',
-    'L0': '补给点保持最大', 'L1': '全部部件99件', 'L2': '我方SP不减', 'L3': '我方无限行动',
-    'L4': '经验值倍率', 'L5': '补给点收入倍率', 'L6': '捕获必定成功', 'L7': 'GP02核弹可用',      # L0..L7: consecutive (rows)
+    'L0': '补给点保持最大', 'L1': '全部部件99件', 'L2': '我方SP不减', 'L8': '我方弹药无限', 'L3': '我方无限行动',
+    'L4': '经验值倍率', 'L5': '补给点收入倍率', 'L6': '捕获必定成功', 'L7': 'GP02核弹可用',      # page 1 rows, in this order (s_cheats)
     'OFF': '关', 'ON': '开',                                              # OFF, ON: indexed by the toggle
     'M1': '1倍', 'M2': '2倍', 'M3': '3倍', 'M5': '5倍',                   # indexed by the multiplier choice
     'FOOT': 'B键返回', 'FOOT2': '存档时保存', 'FOOT3': '方向键更改',
@@ -83,7 +83,7 @@ TRAMPOLINES = [
      CHEAT_WHY + "Sys_WaitVBlank (0x02016DE0) runs once per frame on the main thread. Qol_Frame makes the replaced "
      "NNS_SndMain call, then: 补给点保持最大 writes 999999 to 0x0227CCBC; 全部部件99件 writes 99 to the 40 part "
      "counters at 0x0227CDDC; 我方SP不减 (map only, g_InBackstage == 0) sets tension 99 for the pilot of every "
-     "placed army-0 map unit."),
+     "placed army-0 map unit; 我方弹药无限 (same units) keeps the ammo of all six weapons at the weapon's maximum."),
     (0x50910, 'Qol_ConfigFrame',
      "設定: loop-end Cursor_PalFlashMain call -> Qol_ConfigFrame: hint on BG3, SELECT opens the 金手指 page",
      "QoL cheat page (user request 2026-12-07 「做第二页」: a second settings page). BstgConfig_Main (0x020506D8) "

@@ -13,6 +13,7 @@ Save_ApplyFormation = 0x0208610D;
 Gba_GetLinkState = 0x020324DD;
 Flag_SetGlobal = 0x0202D529;
 Weapon_IsDisabled = 0x02010001;
+Mecha_GetWeaponMaxAmmo = 0x0200FF11;
 OS_WaitIrq = 0x02016E21; /* the Thumb veneer; OS_WaitIrq itself is ARM code */
 SpriteS_VBlankMain = 0x0200DBF9;
 SpriteS_VBlankSub = 0x0200DBED;
