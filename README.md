@@ -244,8 +244,8 @@ This preserves a lookup key used by some flashcart menus. R4 save compatibility
 still needs hardware testing.
 
 Simplified Chinese SHA-1 for this revision:
-* Standard image `b48b6e4906e69c7412674a87ac1383fc4aeef148`
-* 32 MiB padded image (`--pad32m`) `4e9bf9faf09bb1f6cec2a1f37b5f6981ecd5f3fd`
+* Standard image `b6a554bd20b0d1d47903e281336ff6ab8c7b3e0b`
+* 32 MiB padded image (`--pad32m`) `a628ecc4749ed93200393ff744757a29f5bdabaa`
 
 | Document | Contents |
 | --- | --- |
