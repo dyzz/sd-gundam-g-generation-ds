@@ -288,8 +288,10 @@ Two fonts, one byte grammar (see `docs/TEXT_SYSTEM.md`):
 2. `test/coverage_render.py <rom> --out /tmp/coverage` — offline render of EVERY text
    line via the pixel oracle (`test/render_oracle.py`, parity-anchored to live emulator
    by `test/test_render_oracle_parity.py`); zero new algorithmic findings;
-3. `build/live_tests.py <edition>=<rom> …` — boot + golden dialogue, the opening story, a battle
-   cut-in and the smoke stages, on every edition;
+3. `build/live_tests.py <edition>=<rom> …` — each path once: boot + golden dialogue and the
+   opening story up to a battle cut-in on every edition, each smoke stage on one edition, the battle skip at
+   double speed on both code builds (`--full`: everything on every edition).  Keep it short: read in the
+   decompiled code what a change can reach, and add a live case only for a path that none covers;
 4. for text-surface changes: a live screenshot of the affected surface
    (`test/live/drive_id_page.py` for ID/ability pages), or an oracle render when the
    surface is not reachable by harness navigation.

@@ -114,7 +114,7 @@ def main() -> int:
         bad.append(f"no emulator at {live_tests.RUNNER}: the live tests cannot be confirmed")
     else:
         live = live_tests.Live(args.roms / "live.json", args.roms / "logs")
-        bad += [f"{e}: live tests not passed: {', '.join(m)}" for e in data if (m := live.missing(roms[e]))]
+        bad += [f"{e}: live tests not passed: {', '.join(m)}" for e in data if (m := live.missing(e, roms[e]))]
     if bad:
         print("NOT READY", *bad, sep="\n  ")
         return 1

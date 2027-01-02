@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """test_battle_skip.py — START leaves a battle scene and the map keeps its cursors.
 
-    .venv/bin/python test/live/test_battle_skip.py <rom.nds>
+    .venv/bin/python test/live/test_battle_skip.py <rom.nds> [--double]
 
 The map's three marker sprites (the cursor among them) are made once for a stage.  v2.3 deleted them when a
 battle was skipped: the game ran on without a cursor, which no freeze test can see.  Plays New Game up to the
 first battle (the way of test_combat_cutin.py), holds START in the scene and reads the sprite list on the map.
+
+--double: the game runs at 2x (設定 游戏速度) from the opening story on. Every screen waits for its frames in the one
+function Sys_WaitVBlank, so this way through story, map, battle and back covers the speed setting.
 
 Exit 0 = the scene was left and all three are still in the list; 1 = not; 2 = no battle reached.
 """
@@ -20,6 +23,7 @@ from test_combat_cutin import combat_nav
 
 SPRITE_RECS, SPRITE_SIZE, NEXT = 0x021BBBB4, 0x30, 0x13     # g_SpriteS[0]: 128 records, a list of 1-based handles
 ACTIVE_HEAD = 0x021BD3B4
+GAME_SPEED = 0x0227E2D7                                     # the setting's byte: 1 = double
 MARKERS = 0x0227F8BC                                        # g_MapView.marker[3], 8 bytes each, the handle first
 
 
@@ -47,6 +51,8 @@ def main() -> int:
             return 3
         emu.key("A", hold_ms=250, pause=2.0)
         emu.wait(hz.INTRO_CRAWL_S)
+        if "--double" in sys.argv[2:]:      # not before: the mode menu returns to the title in half the time
+            emu.poke([f"{GAME_SPEED:x} 1 1"])
         if hz.grind_to_deploy(emu, out, tag="g") is None:
             print("could not reach the deploy map", file=sys.stderr)
             return 2

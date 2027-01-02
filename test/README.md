@@ -102,8 +102,9 @@ Tests advance the game only through `emu.key / emu.tap / emu.wait` and read
 time with `emu.now()` — a `time.sleep()` in a test does nothing on the mds
 backend.
 
-`build/live_tests.py zh=<rom> [en=<rom> …]` runs the release set (boot, dialogue grind, combat cut-in,
-the smoke stages in four shards) side by side and remembers the ROMs that passed;
+`build/live_tests.py zh=<rom> [en=<rom> …]` runs the release set side by side and remembers the ROMs that passed:
+each path once (`PLAN`), boot and the opening up to a battle cut-in on every edition, each smoke stage on one edition,
+the battle skip at double speed on the Chinese and the English code; `--full` plays everything on every edition.
 `build/build_editions.py` calls it, `build/make_release.py` asks for its results.
 
 ```bash

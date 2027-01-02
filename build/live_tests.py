@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Play the built ROMs in the emulator: the live tests of test/live, side by side.
 
-    .venv/bin/python build/live_tests.py zh=zh.nds [tw=…] [hk=…] [en=…] [--results live.json] [--again]
+    .venv/bin/python build/live_tests.py zh=zh.nds [tw=…] [hk=…] [en=…] [--results live.json] [--again] [--full]
 
-Every edition runs the boot test, the opening story, a battle cut-in, a skipped battle and the start of the smoke stages
-(TESTS). mds-runner advances frame by frame, so the results do not depend on the load of the machine.
+Each path through the code is played once (PLAN): every edition boots and plays its opening story up to a battle
+cut-in; the smoke stages are shared out among the editions, for their scripts are held by static gates in each; the
+battle skip, played at double speed from the opening on, runs once per code build (Chinese, English). --full plays
+every test on every edition. mds-runner advances frame by frame, so the results do not depend on the load of the machine.
 A ROM that passed keeps its result in --results until the ROM, the tests or the emulator change.
 Needs mds-runner: MDS_RUNNER_BIN, or ../sdgundam-melonds-runner/build/mds-runner. Exit 1 if a test
 fails, 3 if there is no emulator.
@@ -31,9 +33,15 @@ TESTS = {
        for k in range(1, STAGE_SHARDS + 1)},
     "story": ("test_dialogue_grind.py",),
     "battle": ("test_combat_cutin.py",),
-    "battle skip": ("test_battle_skip.py",),
+    "battle skip 2x": ("test_battle_skip.py", "--double"),
     "boot": ("test_boot_smoke.py",),
 }                                                   # the longest first
+PLAN = {
+    "zh": ("battle skip 2x", "stages 1/4", "battle", "boot"),
+    "tw": ("stages 3/4", "battle", "boot"),
+    "hk": ("stages 4/4", "battle", "boot"),
+    "en": ("stages 2/4", "battle skip 2x", "battle", "boot"),
+}                                                   # "story" is the way to "battle"
 TIMEOUT = 600
 JOBS = 4                                            # emulators at once: each keeps a core busy
 
@@ -58,9 +66,10 @@ def setup() -> str:
 class Live:
     """the tests of several ROMs over one pool: add() them, then run()"""
 
-    def __init__(self, results: Path, logs: Path, jobs: int | None = None, again: bool = False, say=print):
+    def __init__(self, results: Path, logs: Path, jobs: int | None = None, again: bool = False, say=print,
+                 full: bool = False):
         self.results, self.logs, self.again, self.say = results, logs, again, say
-        self.workers = jobs or JOBS
+        self.workers, self.full = jobs or JOBS, full
         self.lock, self.setup, self.todo = threading.Lock(), setup(), []
         logs.mkdir(parents=True, exist_ok=True)
 
@@ -71,13 +80,13 @@ class Live:
             return {}
         return kept["passed"] if kept.get("setup") == self.setup else {}
 
-    def missing(self, rom: Path) -> list[str]:
-        """the tests this ROM has not passed yet"""
+    def missing(self, name: str, rom: Path) -> list[str]:
+        """the tests of this edition that the ROM has not passed yet"""
         done = self._load().get(_sha(rom), {})
-        return [t for t in TESTS if self.again or t not in done]
+        return [t for t in (TESTS if self.full else PLAN[name]) if self.again or t not in done]
 
     def add(self, name: str, rom: Path) -> None:
-        todo = self.missing(rom)
+        todo = self.missing(name, rom)
         if not todo:
             self.say(f"{name}: live tests passed before on this ROM")
         self.todo += [(name, rom, _sha(rom), t) for t in todo]
@@ -118,13 +127,16 @@ def main() -> int:
     ap.add_argument("--results", type=Path, default=REPO / "work/live.json")
     ap.add_argument("--jobs", type=int, default=JOBS, help="emulators at once (default: %(default)s)")
     ap.add_argument("--again", action="store_true", help="run the tests a ROM has passed before, too")
+    ap.add_argument("--full", action="store_true", help="every test on every edition")
     args = ap.parse_args()
     if not available():
         print(f"no emulator at {RUNNER} (MDS_RUNNER_BIN)", file=sys.stderr)
         return 3
-    live = Live(args.results, args.results.parent / "logs", args.jobs, args.again)
+    live = Live(args.results, args.results.parent / "logs", args.jobs, args.again, full=args.full)
     for item in args.roms:
         name, _, path = item.partition("=")
+        if name not in PLAN:
+            ap.error(f"{item}: the edition is one of {', '.join(PLAN)}")
         live.add(name, Path(path).resolve())
     bad = live.run()
     print(*bad, sep="\n")
