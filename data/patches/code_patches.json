@@ -1529,6 +1529,13 @@
    "new_hex": "d2f248fd",
    "what": "原版修正: BtlPre_Main's BtlInfo_Main call -> pool A 0x0232ACB2",
    "why": "Repair of an original bug (user request 2026-12-29 「取消“行动封印”，敌人仍不能攻击：修掉」), data/patches/qol/capture.c. All editions. B on the confirm screen gave the SP of an ID command back but left the enemies it had sealed without action."
+  },
+  {
+   "file_offset": "0x11AC8",
+   "old_hex": "5502",
+   "new_hex": "5402",
+   "what": "配色: Norma's Imperator, grey only until it is upgraded twice (Mecha_GetPaletteFileId, last id 0x255 -> 0x254)",
+   "why": "User request 2027-01-02 (player wish: the grey machine that joins after 11SP should be pink again). All editions. The mecha 0x253-0x255 took the grey palette file 0xA1C; now only 0x253, as it joins, and 0x254, upgraded once. 0x255, upgraded twice, uses the palette of its own sprite banks, the boss's. Triah (0x250-0x252) has its own test and stays grey."
   }
  ],
  "_paved_ref_allowlist": {

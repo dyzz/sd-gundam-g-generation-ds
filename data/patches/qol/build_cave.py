@@ -384,6 +384,13 @@ FIX_EDITS = [
      'the lock ran out in the wrong phase.') for off in (0x86274, 0x86284)] + [
     (off, 'e800', "原版修正: Lezun's Geara Doga names her as its pilot (character base id 0 -> 232)",
      EDIT_WHY + "The bonus of a pilot's own machine: mecha 193-195 named nobody.") for off in (0x10D652, 0x10D6B2, 0x10D712)]
+# not a repair: a wish of the players
+LOOK_EDITS = [
+    (0x11AC8, '5402', "配色: Norma's Imperator, grey only until it is upgraded twice (Mecha_GetPaletteFileId, last id 0x255 -> 0x254)",
+     'User request 2027-01-02 (player wish: the grey machine that joins after 11SP should be pink again). All editions. The '
+     'mecha 0x253-0x255 took the grey palette file 0xA1C; now only 0x253, as it joins, and 0x254, upgraded once. 0x255, upgraded twice, uses the '
+     "palette of its own sprite banks, the boss's. Triah (0x250-0x252) has its own test and stays grey."),
+]
 
 # the tab digits 4..9 (c34's 1..3 style, 10 rows x 8 px, palette 2: 1 the tab, e the face, d / a the edges)
 SAVE_DIGITS = [
@@ -628,7 +635,7 @@ def main() -> None:
     assert all(jp[off + 1] in (0x20, 0x21) and jp[off] == 4 for off, *_ in GUIDE_EDITS)
     table = (GUIDE_TABLE, syms['Guide_Handlers'].to_bytes(4, 'little').hex(),
              f"攻略: the menu's handler table -> Guide_Handlers 0x{syms['Guide_Handlers']:08X}", GUIDE_WHY)
-    edits = [(off, new, what, PLATE_WHY + why) for off, new, what, why in PLATE_EDITS] + GUIDE_EDITS + [table] + SET_EDITS + FIX_EDITS
+    edits = [(off, new, what, PLATE_WHY + why) for off, new, what, why in PLATE_EDITS] + GUIDE_EDITS + [table] + SET_EDITS + FIX_EDITS + LOOK_EDITS
     for off, new, what, why in edits:
         n = len(new) // 2
         e = by_off.get(off)

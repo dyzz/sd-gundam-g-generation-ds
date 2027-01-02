@@ -37,6 +37,11 @@
    "what": "金手指 GP02核弹可用: Unit_CanUseWeapon's Weapon_IsDisabled call -> pool A (nuke.c)"
   },
   {
+   "lo": "0x011AC8",
+   "hi": "0x011ACA",
+   "what": "配色: Norma's Imperator, grey only until it is upgraded twice (Mecha_GetPaletteFileId, last id 0x255 -> 0x254)"
+  },
+  {
    "lo": "0x012C4A",
    "hi": "0x012C50",
    "what": "background copy-helper trampoline (char-tile over-advance clamp; ghost-glyph fix)"

@@ -131,6 +131,8 @@ The same in all four editions.
 - SP stages appear after one Search battle instead of three or four.
 - The Eternal carries 6 units, like every other ship (was 2).
 - Capturing the Turn X no longer needs a pilot at level 30.
+- Norma's Imperator joins in grey and turns pink again, as it was as the boss, once it is upgraded
+  twice (it stayed grey).
 - “Show ally battle animations” is available from the first playthrough, and loading a save keeps
   your choice.
 
@@ -244,8 +246,8 @@ This preserves a lookup key used by some flashcart menus. R4 save compatibility
 still needs hardware testing.
 
 Simplified Chinese SHA-1 for this revision:
-* Standard image `b6a554bd20b0d1d47903e281336ff6ab8c7b3e0b`
-* 32 MiB padded image (`--pad32m`) `a628ecc4749ed93200393ff744757a29f5bdabaa`
+* Standard image `2fef93d7bd2e122437a0adf9eafd5a06645be374`
+* 32 MiB padded image (`--pad32m`) `c3023fea84aa47bbd555b0fad8718caf5a257803`
 
 | Document | Contents |
 | --- | --- |
