@@ -4,6 +4,7 @@
    - Every wait in the game ends in Sys_WaitVBlank. While the keys are held, three frames out of four do not wait
      for the VBlank interrupt: the work of its handler (sprite upload, tasks, VRAM queue) is done at once and the
      game goes on. Sound and the per-frame cheats keep their 60 calls a second (Fast_IsRealFrame).
+   - 游戏速度 2 倍 (設定, settings.c) is the same with every second frame, everywhere, no key held.
    - Text pages are drawn at once and do not wait for a key.
    - Only inside an event script (VM_Run), and not in its choice menus or in the BackStage screens it opens.
    R is not read by the game during events. No script instruction is skipped or changed. */
@@ -30,8 +31,11 @@ void Talk_Choice(void);
 #define OS_RestoreInterrupts ((u32 (*)(u32))0x020A4D18)
 
 #define PAD_HELD (*(volatile u16*)0x021B6874)
+#define PAD_REPEAT (*(volatile u32*)0x021B6878)
+#define PAD_TRIG (*(volatile u32*)0x021B687C)
 #define PAD_A 0x1
 #define PAD_R 0x100
+#define SPEED (*(volatile u8*)0x0227E2D7)            /* settings.c: 1 = double, anything else = normal */
 #define IRQ_CHECK (*(volatile u32*)0x027C3FF8)     /* bit 0: a VBlank interrupt has come */
 
 /* The stack of the event VM is 0x022923F0..0x022963F0 and is not checked. The scripts' "wait until the sound
@@ -50,7 +54,7 @@ void Talk_Choice(void);
 static struct {
     u8 event;                                      /* an event script is running */
     u8 menu;                                       /* > 0: in a choice menu or another screen */
-    u8 count;                                      /* frames, modulo 4 */
+    u8 count;                                      /* frames since the last one that waited */
     u8 skipped;                                    /* the last Sys_WaitVBlank did not wait, no VBlank passed */
 } s_fast;
 
@@ -62,20 +66,31 @@ s32 Fast_IsRealFrame(void) {
     return !s_fast.skipped;
 }
 
-/* replaces `bl OS_WaitIrq` in Sys_WaitVBlank (0x02016DE8) */
+/* replaces `bl OS_WaitIrq` in Sys_WaitVBlank (0x02016DE8); linked over the 設定 functions (qol.ld .settings) */
 void Fast_WaitVBlank(s32 clear, u32 mask) {
-    if (Fast_IsOn() && VM_SP < VM_STACK_HALF && (++s_fast.count & 3)) {
-        u32 state = OS_DisableInterrupts();
+    u32 state, frames = Fast_IsOn() ? 4 : SPEED == 1 ? 2 : 1;
+    if (s_fast.event && VM_SP >= VM_STACK_HALF)
+        frames = 1;
+    if (++s_fast.count < frames) {
+        state = OS_DisableInterrupts();
         SpriteS_VBlankMain();
         SpriteS_VBlankSub();
         Task_RunAll();
         Vram_FlushTransferQueue();
-        OS_RestoreInterrupts(state);
         s_fast.skipped = !(IRQ_CHECK & 1);
         IRQ_CHECK &= ~1;
+        if (s_fast.skipped) {                      /* the keys are read in the VBlank: a press counts once */
+            PAD_TRIG = 0;
+            PAD_REPEAT = 0;
+        }
+        OS_RestoreInterrupts(state);
         return;
     }
+    s_fast.count = 0;
     OS_WaitIrq(clear, mask);
+    state = OS_DisableInterrupts();                /* the flag stays set after the wait: the next frame must not see it */
+    IRQ_CHECK &= ~1;
+    OS_RestoreInterrupts(state);
     s_fast.skipped = 0;
 }
 

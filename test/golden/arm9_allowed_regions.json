@@ -887,6 +887,11 @@
    "what": "memcpy veneer literal repoint (wild-source guard trampoline)"
   },
   {
+   "lo": "0x0A2580",
+   "hi": "0x0A2584",
+   "what": "文件查找: FS_ConvertPathToFileID call -> File_Find"
+  },
+  {
    "lo": "0x0A48F8",
    "hi": "0x0A48FC",
    "what": "heap arena floor literal (raised above the relocated text/font banks)"

@@ -3,6 +3,15 @@
  "status": "draft",
  "structured": {
   "global": {
+   "游戏速度": [
+    "Game Speed"
+   ],
+   "1倍": [
+    "x1"
+   ],
+   "2倍": [
+    "x2"
+   ],
    "战斗": [
     "Battle",
     "Btl"
@@ -444,9 +453,117 @@
     }
    }
   },
+  "layout": {
+   "3e3": {
+    "what": "The row 游戏速度 x1 / x2 at map lines 9-10; 指令执行确认 moves to line 12 and 战斗指示 to 14 (the English rows of s_row in data/patches/qol/settings.c). Keys as in the Simplified chinese_layout.",
+    "blank": [
+     {
+      "x": 0,
+      "y": 72,
+      "width": 256,
+      "height": 56
+     }
+    ],
+    "label_y": {
+     "command_confirmation": 98,
+     "battle_instruction": 114
+    },
+    "drop_origins": {
+     "toggle_values": [
+      {
+       "x": 184,
+       "y": 80
+      }
+     ],
+     "battle_instruction_values": [
+      {
+       "x": 152,
+       "y": 104
+      }
+     ]
+    },
+    "transparent_labels": [
+     {
+      "id": "game_speed",
+      "text": "游戏速度",
+      "x": 8,
+      "y": 74,
+      "clear": {
+       "x": 8,
+       "y": 72,
+       "width": 168,
+       "height": 16,
+       "old_indices": [
+        2,
+        15
+       ],
+       "background": 0
+      },
+      "palette_indices": {
+       "stroke": 15,
+       "shadow": 2
+      }
+     }
+    ]
+   }
+  },
   "add": {
    "3e4": {
     "button_groups": [
+     {
+      "id": "light_game_speed_values",
+      "style": "light",
+      "origins": [
+       {
+        "x": 64,
+        "y": 16,
+        "palette": 2
+       },
+       {
+        "x": 176,
+        "y": 16,
+        "palette": 4
+       }
+      ],
+      "buttons": [
+       {
+        "text": "1倍",
+        "dx": 0
+       },
+       {
+        "text": "2倍",
+        "dx": 0,
+        "dy": 16
+       }
+      ]
+     },
+     {
+      "id": "dark_game_speed_values",
+      "style": "dark",
+      "origins": [
+       {
+        "x": 64,
+        "y": 80,
+        "palette": 2
+       },
+       {
+        "x": 176,
+        "y": 80,
+        "palette": 4
+       }
+      ],
+      "buttons": [
+       {
+        "text": "1倍",
+        "dx": 0
+       },
+       {
+        "text": "2倍",
+        "dx": 0,
+        "dy": 16
+       }
+      ]
+     },
      {
       "id": "light_speed_values",
       "style": "light",

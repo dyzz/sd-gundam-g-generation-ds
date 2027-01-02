@@ -1595,15 +1595,15 @@ def gate_map_command_menu_graphics(rep, ctx):
             "compressed bytes; parts and pointers byte-exact JP")
 
 
-# 設定's extra row 对话姓名 大 / 小 (data/patches/qol/settings.c): BstgConfig_Main's calls and row-count immediates
+# 設定's extra rows 对话姓名 大 / 小 and 游戏速度 1倍 / 2倍 (data/patches/qol/settings.c): BstgConfig_Main's calls and row-count immediates
 SETTINGS_CODE = (0x509C8, 0x51370)
 SETTINGS_CALLS = {0x50788: "Set_InitBg", 0x50806: "Set_Cancel", 0x5078E: "Set_DrawValues", 0x508DA: "Set_DrawValues",
                   0x50794: "Set_DrawRowCursor", 0x508E0: "Set_DrawRowCursor", 0x508FA: "Set_DrawRowCursor",
                   0x5081A: "Set_ChangeValue", 0x5086A: "Set_ChangeValue"}
-SETTINGS_BYTES = {0x50804: "c046", 0x5082E: "0829", 0x5083C: "0829", 0x5089C: "0820", 0x508AE: "0829"}
-SETTINGS_ROWS = ("text_speed", "page_speed", "message_skip", "dialogue_name_size", "command_confirmation",
+SETTINGS_BYTES = {0x50804: "c046", 0x5082E: "0929", 0x5083C: "0929", 0x5089C: "0920", 0x508AE: "0929"}
+SETTINGS_ROWS = ("text_speed", "page_speed", "message_skip", "dialogue_name_size", "game_speed", "command_confirmation",
                  "battle_instruction", "other_battle_animation", "own_battle_animation_new_game_plus")
-SETTINGS_NAME_SIZE = 0x0227E2D5
+SETTINGS_OWN = {"dialogue_name_size": 0x0227E2D5, "game_speed": 0x0227E2D7}      # bytes of the save record
 
 
 def _settings_row_problems(a9) -> list[str]:
@@ -1633,7 +1633,7 @@ def _settings_row_problems(a9) -> list[str]:
         addr, y = struct.unpack_from("<I", a9, at + 12 * i)[0], a9[at + 12 * i + 8]
         if y != label[name]:
             problems.append(f"{name}: values on map line {y}, label on {label[name]}")
-        if (addr == SETTINGS_NAME_SIZE) != (name == "dialogue_name_size"):
+        if addr != SETTINGS_OWN.get(name, addr) or (addr in SETTINGS_OWN.values()) != (name in SETTINGS_OWN):
             problems.append(f"{name}: value at 0x{addr:08X}")
     return problems
 
@@ -1691,7 +1691,7 @@ def gate_settings_graphics(rep, ctx):
             "settings_graphics",
             True,
             "; ".join(facts)
-            + f"; {len(SETTINGS_ROWS)} rows drawn beside their labels, 对话姓名 among them",
+            + f"; {len(SETTINGS_ROWS)} rows drawn beside their labels, 对话姓名 and 游戏速度 among them",
         )
 
 
@@ -5584,8 +5584,8 @@ def gate_cheat_page(rep, ctx):
     entry must be the start of the matching "cheat_page" placement in the image,
     the cave in the image must still hold that address word, and every call site
     must still be a Thumb bl into the cave.  The event fast-forward lives in the same
-    cave: each of its call sites must reach its own function (the addresses are in the
-    cave entry's "what")."""
+    cave, its frame wait over the 設定 functions: each of its call sites must reach its own
+    function (the addresses are in the two entries' "what")."""
     import re
     from utils.extract.layout import QOL_CAVE
     a9 = ctx["a9"]
@@ -5616,6 +5616,8 @@ def gate_cheat_page(rep, ctx):
         if struct.pack("<I", a) not in body:
             problems.append(f"{name}: cave in the image no longer holds {addr}")
     funcs = {n: int(a, 16) for n, a in re.findall(r"(\w+) \((0x[0-9A-F]{8})\)", cave["what"])}
+    funcs.update((n, int(a, 16)) for n, a in re.findall(r"(Fast_\w+) \((0x[0-9A-F]{8})\)", next(
+        e["what"] for e in ctx["patches_spec"]["entries"] if int(e["file_offset"], 16) == SETTINGS_CODE[0])))
     fast = {off: name for name, offs in FAST_SITES.items() for off in offs}
     for off in QOL_SITES + tuple(fast):
         hw1, hw2 = struct.unpack_from("<HH", a9, off)
@@ -5626,7 +5628,8 @@ def gate_cheat_page(rep, ctx):
         if d & 0x400000:
             d -= 0x800000
         tgt = RAM_BASE + off + 4 + d
-        if not RAM_BASE + lo <= tgt < RAM_BASE + hi:
+        home = SETTINGS_CODE if fast.get(off) == "Fast_WaitVBlank" else (lo, hi)
+        if not RAM_BASE + home[0] <= tgt < RAM_BASE + home[1]:
             problems.append(f"site 0x{off:X} calls 0x{tgt:08X}, outside the cave")
         elif off in fast and tgt != funcs.get(fast[off]):
             problems.append(f"site 0x{off:X} calls 0x{tgt:08X}, not {fast[off]}")
@@ -5639,6 +5642,47 @@ def gate_cheat_page(rep, ctx):
         rep.add("cheat_page", True,
                 f"{len(labels)} labels at their placement addresses, {len(QOL_SITES) + len(fast) + 1} call sites into "
                 f"the cave 0x{lo:X}..0x{hi:X} ({len(body)} B)")
+
+
+FILE_SITE = 0xA2580         # FS_OpenFile's call of FS_ConvertPathToFileID
+
+
+def _file_id(name: str):
+    """data/patches/qol/fileid.c File_Find, None where it leaves the name to the game's search"""
+    stem, dot, _ = name.partition(".")
+    if not dot or not 1 <= len(stem) <= 3 or stem.strip("0123456789abcdef") or int(stem, 16) > 0xC4F:
+        return None
+    v, bits = int(stem, 16), 4 * len(stem)
+    fid, lo = 101 if v >> bits - 4 > 9 else 0, 0
+    for i in (4, 8, 12) if v else ():
+        fid += ((v >> bits - i) + (i < bits) if i <= bits else min(v << i - bits, 0xC50)) - lo
+        lo = 1 << i
+    return fid
+
+
+def gate_file_id_lookup(rep, ctx):
+    """FS_OpenFile takes the id of a "%x.bin" from its number (data/patches/qol/fileid.c): the call must reach File_Find,
+    and the formula must give the id the ROM's directory gives, for every file. A file added in the middle of the name
+    order would open its neighbours."""
+    import re
+    a9, problems = ctx["a9"], []
+    what = next(e["what"] for e in ctx["patches_spec"]["entries"] if int(e["file_offset"], 16) == SETTINGS_CODE[0])
+    want = int(re.search(r"File_Find \((0x[0-9A-F]{8})\)", what).group(1), 16)
+    h, low = struct.unpack_from("<HH", a9, FILE_SITE)
+    d = (h & 0x7FF) << 12 | (low & 0x7FF) << 1
+    if h >> 11 != 0x1E or low >> 11 != 0x1F or RAM_BASE + FILE_SITE + 4 + (d - (1 << 23) if d & (1 << 22) else d) != want:
+        problems.append(f"0x{FILE_SITE:X} does not call File_Find")
+    names = ctx["cand"].filenames
+    n = 0
+    for fid in range(len(ctx["cand"].files)):
+        name = names.filenameOf(fid)
+        if name is None:
+            continue
+        got = _file_id(name.rsplit("/", 1)[-1])
+        n += got is not None
+        if got is not None and got != fid:
+            problems.append(f"{name}: id {fid}, File_Find gives {got}")
+    rep.add("file_id_lookup", not problems and n > 3000, "; ".join(problems[:5]) or f"{n} files found by their number")
 
 
 # The dialogue log's call sites (data/patches/qol/chatlog.c): file offset -> (JP callee, log function).
@@ -6895,6 +6939,7 @@ GATES = [
     gate_bio_load_buffer,
     gate_placement_span_safety,
     gate_cheat_page,
+    gate_file_id_lookup,
     gate_chat_log,
     gate_battle_code,
     gate_ingame_guide,
@@ -6922,7 +6967,7 @@ ENGLISH_GATES = {
     gate_font_relocation, gate_relocated_pointer_sanity, gate_charmap_font_consistency, gate_stage_header_alignment,
     gate_stage_file_structure, gate_stage_tables_frozen, gate_stage_script_integrity, gate_inline_dialogue_blocks,
     gate_event_lookup_table_frozen, gate_event_script_pointers, gate_battle_voice_structure, gate_bark_framing,
-    gate_cutin_offset_table, gate_name_pointer_band, gate_briefing_pointer_targets, gate_chat_log,
+    gate_cutin_offset_table, gate_name_pointer_band, gate_briefing_pointer_targets, gate_chat_log, gate_file_id_lookup,
     gate_patch_literal_safety, gate_hp_format_liveness, gate_label_code_counts,
 }
 RATCHET_GATES = {gate_translation_coverage, gate_unit_weapon_names, gate_id_command_names,
@@ -7522,6 +7567,8 @@ def self_test(rom_path: Path, jp_path: Path) -> int:
         ctx["a9"] = bytes(a)
     expect_fail("event fast-forward detour reaches the wrong cave function",
                 ["cheat_page"], mut_fast_site)
+    expect_fail("FS_OpenFile calls the game's own directory search again", ["file_id_lookup"],
+                lambda c: mut_a9(c, FILE_SITE, c["jp_a9"][FILE_SITE:FILE_SITE + 4]))
 
     expect_fail("two writers claim the same head byte (vacated-span reuse class)",
                 ["placement_span_safety"], mut_placement_overlap)

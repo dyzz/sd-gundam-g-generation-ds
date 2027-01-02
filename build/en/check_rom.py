@@ -501,6 +501,27 @@ def main(argv=None) -> int:
     if a.count(bytes.fromhex(json.loads((REPO / "data/patches/chat_log.json").read_text())["hex"])) != 1:
         fail("en_chat_log", "the log code is not in the ARM9 once")
 
+    # ---- the 設定 screen: the row 游戏速度 (settings.c, Set_English), its row count, and the lines of its labels
+    res["en_settings"] = []
+    patches = json.loads((REPO / "data/patches/code_patches.json").read_text())["entries"]
+    for p in patches:
+        o = int(p["file_offset"], 16)
+        if "en_hex" in p and a[o:o + len(p["en_hex"]) // 2] != bytes.fromhex(p["en_hex"]):
+            fail("en_settings", f"0x{o:X} is not the English code")
+        if p["what"].startswith(("設定姓名大小", "快进", "文件查找")) and "en_hex" not in p and (
+                p.get("edition") or a[o:o + len(p["new_hex"]) // 2] != bytes.fromhex(p["new_hex"])):
+            fail("en_settings", f"hook at 0x{o:X}")
+    from utils import settings_graphics
+    zt = json.loads((REPO / "data/zh/files/graphics/3e3.json").read_text())
+    zt.pop("chinese_layout")
+    layout = json.loads((REPO / "data/en/image_text.json").read_text())["structured"]["layout"]["3e3"]
+    label = {x["id"]: x["clear"]["y"] // 8 for x in settings_graphics.apply_layout(zt, layout)["transparent_labels"]}
+    at = a.find(struct.pack("<I4B", 0x0227CCDC, 0, 4, 2, 0x14), 0x509C8, 0x51370) + 12 * 9      # s_row's English rows
+    lines = [a[at + 12 * i + 8] for i in range(8)]
+    if lines != [label[k] for k in ("text_speed", "page_speed", "message_skip", "game_speed", "command_confirmation",
+                                    "battle_instruction", "other_battle_animation", "own_battle_animation_new_game_plus")]:
+        fail("en_settings", f"values on map lines {lines}, labels on {label}")
+
     # ---- START skip, capture reasons, repairs (battle.c, capture.c; gate battle_code checks the Simplified ROM)
     res["en_battle_code"] = []
     for p in json.loads((REPO / "data/patches/code_patches.json").read_text())["entries"]:

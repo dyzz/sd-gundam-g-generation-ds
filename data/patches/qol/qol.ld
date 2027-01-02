@@ -173,17 +173,20 @@ Mecha_GetVariant = 0x020101C9;
 MechaForm_Get = 0x0202D295;
 MechaForm_AddVariant = 0x0202D281;
 Gallery_RegisterMecha = 0x0202D42D;
+FS_ConvertPathToFileID = 0x020A2639;
 ENTRY(Qol_Frame)
 SECTIONS {
   /* the dialogue log, linked into pool A (L.LOG_CODE_RAM); named first, so the cave's wildcards leave it alone */
   .chatlog 0x0232B600 : { KEEP(*chatlog.c.o(.text.Log_*)) *chatlog.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
+  /* (before .savecore: both are writable and lie in ascending order in one segment)
+     the 設定 screen's rows, the frame wait of fastforward.c and the file lookup (fileid.c), over the original functions 0x020509C8..0x02051370 (dead once their
+     callers call these) */
+  .settings 0x020509C8 : { KEEP(*settings.c.o(.text.Set_*)) *settings.c.o(.text* .rodata* .data* .bss* COMMON)
+            KEEP(*fastforward.c.o(.text.Fast_WaitVBlank)) KEEP(*fileid.c.o(.text.File_*)) *fileid.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
   /* nine save slots, core part: over the original summary / scan functions 0x02085AD8..0x02085D48 (dead once their
      callers call these); its screen part rides in .guide */
   .savecore 0x02085AD8 : { KEEP(*saveslots.c.o(.text.Svc_ListFree .text.Svc_GetLatest .text.Svc_ReadCards))
                           *saveslots.c.o(.text.Svc_Scan .text.Svc_Logical .bss.svc_* .data.svc_* .rodata.svc_*) . = ALIGN(4); }
-  /* the 設定 screen's rows (Chinese editions), over the original functions 0x020509C8..0x02051370 (dead once their
-     callers call these) */
-  .settings 0x020509C8 : { KEEP(*settings.c.o(.text.Set_*)) *settings.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }
   /* battle.c, and two functions of cheat.c the cave has no room for (L.BATTLE_CODE_RAM, a hole of pool A's UI bank);
      capture.c (L.CAPTURE_CODE_RAM, pool A below the save slots' card drawing) */
   .capture 0x0232A980 : { KEEP(*capture.c.o(.text.Cap_* .text.Fix_*)) *capture.c.o(.text* .rodata* .data* .bss* COMMON) . = ALIGN(4); }

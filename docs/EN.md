@@ -629,7 +629,7 @@ from `work/stages` (the fork's JP decoder reads 捉 as 抑 + `{00}` there).
 
 `data/en/image_text.json` reletters the 38 graphics files whose Simplified labels are
 semantic tables: 35 `atlas_graphics` (hub menus, breadcrumbs, tabs, badges, sort buttons),
-`settings_graphics` 3e3 / 3e4 and the save / load container c34; 158 labels.
+`settings_graphics` 3e3 / 3e4 (with the added row Game Speed, `layout` and `add`) and the save / load container c34; 158 labels.
 
 * **Same builders.** `build/en/image_text.py` copies each Simplified table, swaps every label
   text for the first English candidate that fits its box, and runs the fork's own writer on the

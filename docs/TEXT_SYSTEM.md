@@ -215,10 +215,15 @@ The player can have the JP plate back (2026-12-24): the 設定 screen of the Chi
 editions has a row 对话姓名 大 / 小 (`data/patches/qol/settings.c`), kept in the
 system save record's byte 0x0227E2D5 (1 = small, anything else = large).  Small sends
 the 8px name the window drew and leaves the 10-cell frame alone; the dialogue log keeps
-12px names.  settings.c draws all rows from one table, linked over the three original
-functions 0x020509C8..0x02051370; the row's label and buttons, and the two rows that
-move for it, are the `chinese_layout` blocks of `3e3.json` / `3e4.json`.  Gate
-`settings_graphics` holds the table's lines to the labels'.  English has neither.
+12px names.  English does not have the row.  Every edition has the row 游戏速度 1倍 / 2倍
+(2027-01-02, byte 0x0227E2D7, 1 = double; `Fast_WaitVBlank` in `fastforward.c`).
+settings.c draws all rows from one table, linked over the three original functions
+0x020509C8..0x02051370; the labels and buttons of both rows, and the rows that move for
+them, are the `chinese_layout` blocks of `3e3.json` / `3e4.json`.  Gate
+`settings_graphics` holds the table's lines to the labels'.  English has its own eight
+rows in the same table: `build/en/build_rom.py` writes the `"en_hex"` bytes of
+code_patches.json (the word `Set_English`, the row counts), the labels are `layout` and
+`add` of `data/en/image_text.json`, check `en_settings`.
 
 ### Two independent code tables (2026-12-09)
 

@@ -11,7 +11,7 @@
   "gfx_offset": 912,
   "gfx_len": 4704
  },
- "expected_used_tiles": 117,
+ "expected_used_tiles": 137,
  "button_styles": {
   "light": {
    "width": 32,
@@ -157,7 +157,7 @@
   }
  ],
  "chinese_layout": {
-  "what": "大 / 小 of the row 对话姓名, over the 通常 / 高速 buttons no screen of the game draws.",
+  "what": "大 / 小 of the row 对话姓名, over the 通常 / 高速 buttons no screen of the game draws; 1倍 / 2倍 of the row 游戏速度, in the free cells right of 开 / 关 and of 大 / 小.",
   "drop_preserve": [
    "left light normal/high-speed group",
    "right light normal/high-speed group",
@@ -210,6 +210,60 @@
      {
       "text": "小",
       "dx": 32
+     }
+    ]
+   },
+   {
+    "id": "light_game_speed_values",
+    "style": "light",
+    "origins": [
+     {
+      "x": 64,
+      "y": 16,
+      "palette": 2
+     },
+     {
+      "x": 176,
+      "y": 16,
+      "palette": 4
+     }
+    ],
+    "buttons": [
+     {
+      "text": "1倍",
+      "dx": 0
+     },
+     {
+      "text": "2倍",
+      "dx": 0,
+      "dy": 16
+     }
+    ]
+   },
+   {
+    "id": "dark_game_speed_values",
+    "style": "dark",
+    "origins": [
+     {
+      "x": 64,
+      "y": 80,
+      "palette": 2
+     },
+     {
+      "x": 176,
+      "y": 80,
+      "palette": 4
+     }
+    ],
+    "buttons": [
+     {
+      "text": "1倍",
+      "dx": 0
+     },
+     {
+      "text": "2倍",
+      "dx": 0,
+      "dy": 16
      }
     ]
    }

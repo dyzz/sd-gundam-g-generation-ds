@@ -8,7 +8,8 @@ overridable with $LLVM_BIN / $LLD):
 
     python data/patches/qol/build_cave.py /path/to/jp-rom.nds
 
-settings.c (the 設定 screen's rows, Chinese editions) is linked over the original functions it replaces.
+settings.c (the 設定 screen's rows) is linked over the original functions it replaces, and with it what the cave has no
+room for: the frame wait of fastforward.c and fileid.c (files opened by their number).
 
 Writes:
   * data/zh/placements/atlas_tail_labels.json: the page labels, one entry each with key "cheat_page"
@@ -44,7 +45,7 @@ CAVE_LO, CAVE_HI = L.QOL_CAVE
 CAVE = 0x02000000 + CAVE_LO
 
 SOURCES = ('cheat.c', 'fastforward.c', 'nameplate.c', 'chatlog.c', 'guide.c', 'guide_page.c', 'nuke.c', 'nuke_fx.c', 'saveslots.c',
-           'settings.c', 'battle.c', 'capture.c', 'repair.c')
+           'settings.c', 'fileid.c', 'battle.c', 'capture.c', 'repair.c')
 
 LABELS = {
     'TITLE': '金手指',
@@ -161,8 +162,8 @@ FAST_TALK = FAST_WHY + ('Talk window of the {0}. While the keys are held the pag
 TRAMPOLINES += [
     (0x16DE8, 'Fast_WaitVBlank',
      "快进: Sys_WaitVBlank's OS_WaitIrq call -> cave",
-     FAST_WHY + "Sys_WaitVBlank (0x02016DE0) is where every frame of the game waits. Three frames out of four do the "
-     "VBlank handler's work at once instead of waiting; Qol_Frame leaves those out, so the sound driver keeps its "
+     FAST_WHY + "Sys_WaitVBlank (0x02016DE0) is where every frame of the game waits. Three frames out of four (with "
+     "游戏速度 2 倍, settings.c: every second frame, everywhere) do the VBlank handler's work at once instead of waiting; Qol_Frame leaves those out, so the sound driver keeps its "
      "60 calls a second. The event VM stack (0x022923F0, 0x4000 bytes, unchecked) is kept below its half: the "
      "scripts' wait-for-SE loop leaves words on it every turn."),
     (0x2D69C, 'Fast_RunEvent', "快进: Stage_RunVMScript's VM_Run call -> cave", FAST_RUN),
@@ -210,7 +211,8 @@ PLATE_SITES = {p[0] for p in PLATE + PLATE_EDITS}
 
 SET_WHY = ('設定 row 对话姓名 大 / 小 (user request 2026-12-24 「能否给姓名版的大/小字增加选项切换」, 「放进設定主画面」): the speaker '
            'plate in 12 px or as the JP one (nameplate.c), kept in the system record\'s byte 0x0227E2D5. '
-           'data/patches/qol/settings.c. Chinese editions only, the English build restores the JP code. ')
+           'data/patches/qol/settings.c. Chinese editions only. Row 游戏速度 1 倍 / 2 倍 (user request 2027-01-02 「做进四个版本」), '
+           'every edition: byte 0x0227E2D7, fastforward.c. English has one row less (Set_English, "en_hex"). ')
 SET_CODE = (0x509C8, 0x51370)   # BstgConfig_ChangeValue, _DrawRowCursor, _DrawValues: dead once these calls are moved
 SETTINGS = [
     (0x50788, 'Set_InitBg', '設定姓名大小: BstgConfig_InitBg call -> Set_InitBg', SET_WHY + 'Notes the value on entry.'),
@@ -225,15 +227,19 @@ SETTINGS = [
                            (0x5081A, 'Set_ChangeValue', 'BstgConfig_ChangeValue'),
                            (0x5086A, 'Set_ChangeValue', 'BstgConfig_ChangeValue'))]
 TRAMPOLINES += SETTINGS
-SET_LAST = 'BstgConfig_Main: 決定 is row 8, not 7. '
+SET_LAST = 'BstgConfig_Main: 決定 is row 9 (English: 8), not 7. '
 SET_EDITS = [
     (0x50804, 'c046', '設定姓名大小: the load of the saved own-battles value left to Set_Cancel (nop)', SET_WHY),
-    (0x5082E, '0829', '設定姓名大小: A on row 8 decides', SET_WHY + SET_LAST),
-    (0x5083C, '0829', '設定姓名大小: A wraps after row 8', SET_WHY + SET_LAST),
-    (0x5089C, '0820', '設定姓名大小: up from the first row goes to row 8', SET_WHY + SET_LAST),
-    (0x508AE, '0829', '設定姓名大小: down wraps after row 8', SET_WHY + SET_LAST),
+    (0x5082E, '0929', '設定姓名大小: A on row 9 decides', SET_WHY + SET_LAST),
+    (0x5083C, '0929', '設定姓名大小: A wraps after row 9', SET_WHY + SET_LAST),
+    (0x5089C, '0920', '設定姓名大小: up from the first row goes to row 9', SET_WHY + SET_LAST),
+    (0x508AE, '0929', '設定姓名大小: down wraps after row 9', SET_WHY + SET_LAST),
 ]
 SET_SITES = {p[0] for p in SETTINGS + SET_EDITS} | {SET_CODE[0]}
+SET_EN = {off: '08' + new[2:] for off, new, *_ in SET_EDITS[1:]}     # the English screen's row count
+FILE_WHY = ('FS_OpenFile searches the directory by name, entry by entry; File_Find (data/patches/qol/fileid.c) gives the id of a '
+            '"%x.bin" from its number, other names go to the replaced function. Gate file_id_lookup. ')
+TRAMPOLINES += [(0xA2580, 'File_Find', '文件查找: FS_ConvertPathToFileID call -> File_Find', FILE_WHY)]
 
 
 LOG_WHY = ('Dialogue log (user request 2026-12-17 「对白记录」, keys 「用 SELECT」): SELECT during a story message opens '
@@ -653,17 +659,24 @@ def main() -> None:
     se['old_hex'] = jp[SET_CODE[0]:SET_CODE[0] + len(settings)].hex()
     se['new_hex'] = settings.hex()
     se['what'] = '設定姓名大小: the screen\'s rows, ' + ', '.join(
-        f'{k} (0x{a:08X})' for k, a in sorted(syms.items(), key=lambda x: x[1]) if k.startswith('Set_'))
+        f'{k} (0x{a:08X})' for k, a in sorted(syms.items(), key=lambda x: x[1])
+        if k.startswith(('Set_', 'Fast_WaitVBlank', 'File_Find')))
+    en = syms['Set_English'] - 0x02000000 - SET_CODE[0]
+    assert settings[en:en + 4] == bytes(4)
+    se['en_hex'] = (settings[:en] + b'\x01\0\0\0' + settings[en + 4:]).hex()
     se['why'] = SET_WHY + ('Linked over BstgConfig_ChangeValue, BstgConfig_DrawRowCursor and BstgConfig_DrawValues, whose '
-                           'only callers now call these.')
+                           'only callers now call these; behind them the frame wait of fastforward.c and fileid.c.')
     if SET_CODE[0] not in known:
         regions['regions'].append({'lo': f'0x{SET_CODE[0]:06X}', 'hi': f'0x{SET_CODE[1]:06X}',
                                    'what': "設定姓名大小: the screen's rows (settings.c)"})
-    for e in entries:                     # what the English build takes back
-        if int(e['file_offset'], 16) in PLATE_SITES | SET_SITES:
+    for e in entries:                     # what the English build takes back ("edition") or writes instead ("en_hex")
+        off = int(e['file_offset'], 16)
+        if off in PLATE_SITES:
             e['edition'] = 'zh'
-        elif int(e['file_offset'], 16) in LOG_SITES:
+        elif off in LOG_SITES | SET_SITES:
             e.pop('edition', None)
+        if off in SET_EN:
+            e['en_hex'] = SET_EN[off]
     ce = by_off.get(SAVE_CORE[0])
     if ce is None:
         ce = {'file_offset': f'0x{SAVE_CORE[0]:X}'}

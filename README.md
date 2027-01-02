@@ -141,6 +141,13 @@ The same in all four editions.
 - Hold R+A during a story scene: it plays at four times the speed and the dialogue turns its own
   pages. Let go and it returns to normal. It works in the EV gallery too.
 
+**Double game speed**
+
+- Game Speed on the Config screen: x1 (default) or x2. At x2, battle animations, unit moves, enemy turns, story
+  scenes and menus all run twice as fast, with music and sound effects as usual. It is saved with the game.
+  Holding R+A in a story scene still gives four times the speed.
+- Files open faster too, which shortens the loading pauses at x1 as well.
+
 **Skip battle animations**
 
 - Press START or B during a battle animation to go straight to the damage, EXP and tension count. Hold it to
@@ -246,8 +253,8 @@ This preserves a lookup key used by some flashcart menus. R4 save compatibility
 still needs hardware testing.
 
 Simplified Chinese SHA-1 for this revision:
-* Standard image `2c4dd4aff1d728235082c7fcf9130a86c286515c`
-* 32 MiB padded image (`--pad32m`) `76f5313c4b8bedd971c58c879d5370d841cbe233`
+* Standard image `fefd8442538b58362fa15ed87397874269e6f76d`
+* 32 MiB padded image (`--pad32m`) `94747d5398aba892090f72ab166885ab9d9849c1`
 
 | Document | Contents |
 | --- | --- |

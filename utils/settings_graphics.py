@@ -446,14 +446,18 @@ def _verify_preserved_regions(
 
 
 def chinese_layout(table: dict) -> dict:
-    """The table of the Chinese editions: their screen has one row more than the game's (对话姓名,
-    data/patches/qol/settings.c), given in the table's "chinese_layout" beside the original rows. English
-    keeps those and drops the block (build/en/image_text.py)."""
+    """The table of the Chinese editions: their screen has two rows more than the game's (对话姓名 and
+    游戏速度, data/patches/qol/settings.c), given in the table's "chinese_layout" beside the original
+    rows. English drops the block for a layout of its own (build/en/image_text.py)."""
     extra = table.get("chinese_layout")
     if extra is None:
         return table
+    return apply_layout({k: v for k, v in table.items() if k != "chinese_layout"}, extra)
+
+
+def apply_layout(table: dict, extra: dict) -> dict:
+    """a copy of ``table`` with the rows of ``extra`` added and the rows that move for them moved"""
     out = copy.deepcopy(table)
-    del out["chinese_layout"]
     labels = {label["id"]: label for label in out.get("transparent_labels", [])}
     for name, y in extra.get("label_y", {}).items():
         label = labels[name]
@@ -474,6 +478,25 @@ def chinese_layout(table: dict) -> dict:
     for key in ("transparent_labels", "button_groups"):
         out[key] = out.get(key, []) + copy.deepcopy(extra.get(key, []))
     return out
+
+
+def _set_button_palettes(data: bytes, mapping: static_graphics.TileMap, table: dict) -> bytes:
+    """An origin's "palette": the 16-colour palette of its buttons' map cells, for buttons over cells the
+    original leaves empty (palette 0)."""
+    out = bytearray(data)
+    for group in table.get("button_groups", []):
+        style = table["button_styles"][group["style"]]
+        for origin in group["origins"]:
+            if "palette" not in origin:
+                continue
+            for button in group["buttons"]:
+                x0 = (origin["x"] + button["dx"]) // 8
+                y0 = (origin["y"] + button.get("dy", 0)) // 8
+                for y in range(y0, y0 + style["height"] // 8):
+                    for x in range(x0, x0 + style["width"] // 8):
+                        at = mapping.screen_offset + 2 * (y * mapping.width_tiles + x)
+                        out[at + 1] = out[at + 1] & 0x0F | origin["palette"] << 4
+    return bytes(out)
 
 
 def repaint_settings(
@@ -537,6 +560,7 @@ def repaint_settings(
     )
     if len(output) != len(source):
         raise AssertionError(f"{table['file']}: fixed-capacity writer grew file")
+    output = _set_button_palettes(output, mapping, table)
     used_tiles = len(
         {
             entry & 0x3FF

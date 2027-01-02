@@ -200,7 +200,7 @@ class SettingsGraphicsTest(unittest.TestCase):
         )
         self.assertIn("normal/high-speed", preserved)
 
-    def test_chinese_layout_adds_the_name_size_row(self):
+    def test_chinese_layout_adds_its_two_rows(self):
         for name in ("3e3", "3e4"):
             table = json.loads((GRAPHICS / f"{name}.json").read_text(encoding="utf-8"))
             before = json.dumps(table)
@@ -210,7 +210,7 @@ class SettingsGraphicsTest(unittest.TestCase):
         base = settings_graphics.chinese_layout(
             json.loads((GRAPHICS / "3e3.json").read_text(encoding="utf-8")))
         lines = [label["clear"]["y"] for label in base["transparent_labels"] if label["x"] == 8]
-        self.assertEqual(sorted(lines), [24, 40, 56, 72, 96, 112, 128, 144])
+        self.assertEqual(sorted(lines), [24, 40, 56, 72, 88, 104, 120, 136, 152])
         for label in base["transparent_labels"]:             # the text stays inside its own row
             self.assertLessEqual(label["y"] + 12, label["clear"]["y"] + label["clear"]["height"])
 

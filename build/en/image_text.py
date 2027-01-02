@@ -132,7 +132,9 @@ def english_tables(face: T.Face, doc: dict) -> tuple[dict[str, dict], dict, list
         # the Simplified output's fingerprints (tile counts, hashes); capacity is still checked
         t.pop("expected", None)
         t.pop("expected_used_tiles", None)
-        t.pop("chinese_layout", None)       # the row 对话姓名 of the Chinese 設定 screen
+        t.pop("chinese_layout", None)       # the extra rows of the Chinese 設定 screen
+        if name in st.get("layout", {}):    # English has 游戏速度 only
+            t = settings_graphics.apply_layout(t, st["layout"][name])
         cands_of = {**st["global"], **st["files"].get(name, {})}
         left = set(st["left"].get(name, []))
         widen = {int(k): v for k, v in st["widen"].get(name, {}).items()}
